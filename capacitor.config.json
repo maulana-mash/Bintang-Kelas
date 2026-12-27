@@ -1,0 +1,9 @@
+{
+  "appId": "id.bintangkelas.koko",
+  "appName": "Bintang Kelas",
+  "webDir": "www",
+  "backgroundColor": "#171442",
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "ios": { "contentInset": "never", "allowsLinkPreview": false },
+  "plugins": { "SystemBars": { "style": "DARK", "insetsHandling": "css" } }
+}

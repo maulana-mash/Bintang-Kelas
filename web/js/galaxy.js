@@ -1,0 +1,440 @@
+import { ico } from './icons.js';
+import {
+  app,
+  $,
+  $$,
+  esc,
+  img,
+  koko,
+  label,
+  link,
+  page,
+  back,
+  profile,
+  write,
+  prog,
+  earn,
+  beep,
+  burst,
+  stars,
+  focusEl,
+  stopVoice,
+  speak,
+  toast,
+} from './ui.js';
+import { looks, wallet, token, worn, buddy, applyLook, selectLook, rewardSummary } from './wallet.js';
+import { journey, lessonWorld } from './worlds.js';
+import { missions } from './expeditions.js';
+import { training, session } from './learn.js';
+
+const selectedGrade = () =>
+  Number.isInteger(profile().kelas) && profile().kelas >= 0 && profile().kelas <= 9 ? profile().kelas : 3;
+const missionWins = (m, all) => all[m.key]?.stars || 0;
+const missionCount = (ms, all) => ms.filter((m) => missionWins(m, all) > 0).length;
+const galaxyGrade = (n) =>
+  `<label class="mapGrade">${ico('graduation-cap', 21)}<select aria-label="Kelas misi" id="mapGrade">${Array.from({ length: 10 }, (_, k) => `<option value="${k}" ${n === k ? 'selected' : ''}>${label(k)}</option>`).join('')}</select>${ico('chevron-down', 16)}</label>`;
+function bindGrade() {
+  const sel = $('#mapGrade');
+  if (sel)
+    sel.onchange = () => {
+      const grade = Number(sel.value);
+      sel.value = profile().kelas;
+      guardAction(() => {
+        write('bk_profil_v1', { ...profile(), kelas: grade });
+        window.dispatchEvent(new Event('bk-change'));
+        window.dispatchEvent(new Event('hashchange'));
+        $('#mapGrade')?.focus({ preventScroll: true });
+      });
+    };
+}
+function mapStatus(ms, all) {
+  return `<span class="miniStars" title="${missionCount(ms, all)} dari 3 misi selesai" aria-label="${missionCount(ms, all)} dari 3 misi selesai">${ms.map((m) => ico('star', 18, missionWins(m, all) ? 'done' : '')).join('')}</span>`;
+}
+function nextTask(n, all, world) {
+  const track = world.stops.flatMap((p) => missions(p, n));
+  return track.find((m) => !missionWins(m, all)) || track.find((m) => missionWins(m, all) < 3);
+}
+const mapRoute = `<svg aria-hidden="true" viewBox="0 0 1000 330" preserveAspectRatio="none" class="routeLine horizontal"><path d="M95 100 C180 72 177 219 296 218 S391 68 500 73 S593 220 704 218 S810 74 905 100"/></svg>
+ <svg aria-hidden="true" class="routeLine vertical" viewBox="0 0 340 520" preserveAspectRatio="none"><path d="M84 61 C146 4 228 29 259 120 C107 120 234 235 84 235 C138 235 204 279 259 295 C105 298 239 420 84 420"/></svg>`;
+export function mapHome(rest = '', previewId = '') {
+  const active = wallet().active,
+    preview = looks.find((l) => l.id === previewId);
+  const skin = preview || active,
+    world = journey(skin.id),
+    n = selectedGrade(),
+    all = prog();
+  const task = nextTask(n, all, world);
+  const count = missionCount(
+    world.stops.flatMap((p) => missions(p, n)),
+    all,
+  );
+  const backToCloset = 'kostum/' + skin.id;
+  const intro = world.culture
+    ? 'Pilih rumah adat dan temukan cerita dari lima daerah!'
+    : world.id === 'surya'
+      ? 'Ikuti jejak cahaya dan pilih bintang tujuanmu!'
+      : 'Pilih ' + world.word + ', selesaikan misi, dan kumpulkan bintang!';
+
+  const target = preview ? backToCloset : task ? task.href : 'kostum';
+  const launchNote = preview
+    ? 'Pratinjau peta'
+    : !task
+      ? 'Semua misi sempurna'
+      : count === 15
+        ? 'Perbaiki rekormu'
+        : count
+          ? 'Misi selanjutnya'
+          : 'Misi pertama';
+  const launchTitle = preview ? skin.name : task ? task.name : 'Semua tujuan sudah dijelajahi!';
+  const detail = preview
+    ? 'Intip peta tanpa menukar bintang.'
+    : task
+      ? (task.planet.house?.region || task.planet.title) +
+        ' · ' +
+        (task.items ? task.items.length + ' soal' : '3 pasangan')
+      : 'Pilih kostum favoritmu di Stasiun Koko.';
+  app.innerHTML = `<section class="galaxyStage ${preview ? 'trial' : ''}" data-look="${skin.id}" aria-labelledby="mapTitle">
+ <div class="mapWrap">
+ <div class="mapTitle"><h1 id="mapTitle">${world.heading} <span>${world.highlight}</span></h1>
+ <p>${preview ? 'Ketuk gambar untuk mengenal setiap tujuan.' : intro}</p></div>
+ <div class="mapHUD">${preview ? back(backToCloset, 'Kostum') : galaxyGrade(n)}
+ ${preview ? `<span class="mapScore">${ico('eye', 18)} Pratinjau</span>` : `<a href="#/progres" class="mapScore" aria-label="${count} dari 15 misi selesai, buka progres">${ico('flag', 18)} ${count}/15 misi <span><i style="width:${(count * 100) / 15}%"></i></span></a>`}</div>
+ <nav class="universe" aria-label="Peta ${world.name}">${mapRoute}
+ ${world.stops
+   .map((p, i) => {
+     const ms = missions(p, n),
+       score = missionCount(ms, all),
+       tag = preview ? 'button' : 'a';
+     return `<${tag} class="world world-${i}" ${preview ? 'data-visit="' + i + '"' : 'href="#/' + p.route + '"'} style="--planet:${p.color}" aria-label="${p.title}, ${p.subject}${preview ? '' : ', ' + score + ' dari 3 misi selesai'}">
+ <span class="planetArt">${!preview && score === 3 ? ico('badge-check', 30, 'achieved') : ''}${img(p.art)}</span>
+ <b>${p.title}</b>${world.culture ? `<small class="schoolTag">${p.discipline}</small>` : ''}
+ ${preview ? '' : mapStatus(ms, all)}
+ </${tag}>`;
+   })
+   .join('')}</nav>
+ <section class="launch">
+ <button id="hiKoko" title="Sapa Koko" aria-label="Sapa Koko">${img(worn(skin))}</button>
+ <span class="speech" role="status"></span>
+ <div class="missionCopy">
+ <div>${ico(preview ? 'eye' : 'flag', 16)} ${launchNote}</div>
+ <b>${esc(launchTitle)}</b><small>${detail}</small>
+ </div>
+ <a class="btn sun launchBtn" href="#/${target}">${ico(preview || !task ? 'shirt' : skin.id === 'orbit' ? 'rocket' : world.icon, 22)} ${preview ? 'Kembali' : task ? 'Mulai misi' : 'Pilih kostum'}</a>
+ </section>
+ <a class="station" href="#/${backToCloset}" title="Stasiun Koko · Buka koleksi kostum">${img(skin.id === 'orbit' ? 'dunia-stasiun' : buddy(skin))}<span>${ico('shirt', 18)} Kostum Koko</span></a>
+ </div>
+ ${preview ? '<dialog class="postcard" aria-labelledby="cardName"></dialog>' : ''}
+ </section>${rest}`;
+  if (preview) $$('[data-visit]').forEach((node, i) => (node.onclick = () => showPlace(world.stops[i])));
+  bindGrade();
+  const button = $('#hiKoko'),
+    speech = $('.speech');
+  const replies = [
+    'Hai, ' + (profile().nama || 'teman') + '! Tos dulu!',
+    'Yuk, pilih ' + world.word + ' favoritmu!',
+    'Tukar bintangmu di Stasiun Koko!',
+    'Coba lagi untuk menambah bintang!',
+  ];
+
+  let step = 0,
+    timer;
+  button.onclick = () => {
+    speech.textContent = replies[step++ % replies.length];
+    clearTimeout(timer);
+    button.classList.remove('greet');
+    button.querySelector('.burst')?.remove();
+    void button.offsetWidth;
+    button.classList.add('greet');
+    burst(button);
+    beep();
+    timer = setTimeout(() => {
+      speech.textContent = '';
+      button.classList.remove('greet');
+    }, 2900);
+  };
+}
+function showPlace(p) {
+  const el = $('.postcard');
+  const label = p.house
+    ? p.house.people === p.house.region
+      ? 'Arsitektur tradisional ' + p.house.people
+      : 'Masyarakat ' + p.house.people + ' · ' + p.house.region
+    : p.subject;
+  el.innerHTML = `<div class="cardPic">${img(p.art)}<button id="closeCard" class="round" aria-label="Tutup">${ico('x')}</button></div>
+ <div class="cardText"><h2 id="cardName">${p.title}</h2>
+ <strong>${label}</strong><p>${p.story}</p>${p.house ? `<p>${p.house.fact}</p>` : ''}
+ <div class="actions">${window.KokoDevice || 'speechSynthesis' in window ? `<button class="btn soft" id="hearAbout">${ico('volume-2', 20)} Dengarkan</button>` : ''}
+ <button id="understood" class="btn primary">Mengerti ${ico('check', 20)}</button></div></div>`;
+  el.querySelector('#closeCard').onclick = el.querySelector('#understood').onclick = () => el.close();
+  if ($('#hearAbout'))
+    $('#hearAbout').onclick = () => speak([p.title, label, p.story, p.house?.fact].join('. '));
+  el.onclose = () => stopVoice();
+  el.onclick = (e) => {
+    if (e.target === el) {
+      const r = el.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+        el.close();
+    }
+  };
+
+  el.showModal();
+}
+const unknown = () =>
+  page(
+    'Tujuan belum ditemukan',
+    'Pilih tujuan dari peta untuk mulai belajar.',
+    link('', 'Kembali ke peta'),
+  );
+const atPlanet = () => `<a class="return" href="#/">${ico('arrow-left', 19)} Kembali ke peta</a>`;
+export function planetView(id, culture = false) {
+  const world = lessonWorld(culture),
+    p = world.stops.find((v) => v.id === id);
+  if (!p) return unknown();
+  const n = selectedGrade(),
+    all = prog(),
+    ms = missions(p, n),
+    complete = missionCount(ms, all);
+  app.innerHTML = `<section class="galaxyStage planetView" data-look="${world.id}"><div class="wrap">
+ <div class="row">${atPlanet()}${galaxyGrade(n)}</div>
+ <div class="planetSplit" style="--planet:${p.color}">
+ <div class="planetFeature">${img(p.art)}<h1>${p.title}</h1><b>${p.house ? p.house.region + ' · ' : ''}${p.discipline}</b>
+ <p>${p.story}</p>
+ ${p.house ? `<button class="readCard" id="houseCard">${ico('book-open', 18)} Kartu budaya ${ico('chevron-right', 18)}</button>` : ''}</div>
+ <div class="itinerary">
+ <div class="row"><h2>Pilih misi</h2><span>${complete}/3 selesai</span></div>
+ ${ms
+   .map(
+     (
+       m,
+       i,
+     ) => `<a href="#/${m.href}" class="missionRow"><span class="missionNumber">${missionWins(m, all) ? ico('check', 25) : i + 1}</span>
+ <span><b>${esc(m.name)}</b><small>${m.items ? (culture && !i ? 'Tebak gambar dan asal' : m.items.length + ' soal pilihan') : 'Pasangkan 3 kartu'}</small>${stars(missionWins(m, all))}</span>${ico('chevron-right', 23)}</a>`,
+   )
+   .join('')}
+ <p>${ico('lightbulb', 19)} ${complete === 3 ? 'Semua misi selesai. Kamu bisa memperbaiki skor atau memilih tujuan lain.' : 'Raih minimal satu bintang untuk menyelesaikan setiap misi.'}</p>
+ </div></div>
+ <div class="planetSwitcher">${world.stops.map((q) => `<a href="#/${q.route}" aria-label="${q.title} · ${q.subject}" ${q === p ? 'aria-current="page"' : ''}>${img(q.art)}<span>${q.short}</span></a>`).join('')}</div>
+ <dialog class="postcard" aria-labelledby="cardName"></dialog>
+ </div></section>`;
+  if ($('#houseCard')) $('#houseCard').onclick = () => showPlace(p);
+  bindGrade();
+}
+
+function missionReport(m, st, meta) {
+  const all = prog(),
+    next = nextTask(m.n, all, lessonWorld(!!m.planet.house));
+  const score = missionWins(m, all),
+    ok = st.stars > 0;
+  const nextLink = ok && next && next.key !== m.key ? next.href : '';
+  const fullPlanet = missionCount(missions(m.planet, m.n), all) === 3;
+  const holder = $('#missionPanel');
+  holder.innerHTML = `<div class="result adventureResult">
+ ${img(worn(), 'reportKoko')}<h2 tabindex="-1">${ok ? (st.stars === 3 ? 'Sempurna, Kapten!' : 'Misi selesai!') : 'Yuk, coba lagi!'}</h2>
+ ${stars(st.stars)}<p>${m.pairs ? `${st.total} pasangan ditemukan. ${st.benar} cocok pada percobaan pertama.` : `${st.benar} dari ${st.total} jawaban pertama benar.`} Rekor misi ini ${score}/3 bintang.</p>
+ ${fullPlanet ? `<div class="award">${ico('badge-check', 24)} Penjelajah ${m.planet.title} · 3/3 misi</div>` : ''}${rewardSummary(st.added)}
+ <p>${!ok ? 'Cari satu jawaban benar pada percobaan pertama agar misi selesai.' : st.added ? 'Bintang baru sudah masuk ke saldo kostummu.' : 'Hanya kenaikan rekor bintang yang menambah saldo.'}</p>
+ <div class="actions"><button id="again" class="btn soft">${ico('rotate-ccw', 18)} Ulangi</button>
+ ${ok ? link(nextLink, nextLink ? 'Misi berikutnya' : 'Kembali ke peta', nextLink ? 'arrow-right' : 'globe') : ''}</div>
+ ${st.stars < 3 ? coachingCard() : ''}<a class="more" href="#/${m.planet.route}">Kembali ke ${m.planet.title}</a>
+ </div>`;
+  $('#again').onclick = () => missionView(m.planet.id, m.i, m.n, !!m.planet.house);
+  focusEl($('.result h2'));
+  if (ok) burst($('.result'));
+}
+
+function matching(el, m, meta) {
+  const done = new Set(),
+    missed = new Set();
+  let pick = -1;
+  const tried = new Set();
+  const sequence = Math.random() < 0.5 ? [1, 2, 0] : [2, 0, 1];
+  el.innerHTML = `<h2>Cari pasangannya</h2>
+  <p>Seret kartu kiri ke pasangannya di kanan, atau ketuk keduanya. Pasangan yang langsung cocok bernilai satu bintang.</p>
+  <div class="pairs"><div>${m.pairs.map(([a], i) => `<button data-left="${i}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>
+  <div>${sequence.map((i) => `<button data-right="${i}">${esc(m.pairs[i][1])}</button>`).join('')}</div></div>
+  <div class="pairInfo" role="status">${koko()} <span>Pilih satu kartu di kiri.</span></div><div class="row"><b id="countPairs">0/3 cocok</b><button hidden id="allPairs" class="btn primary">Lihat hasil ${ico('arrow-right')}</button></div>`;
+  const lhs = $$('[data-left]', el),
+    rhs = $$('[data-right]', el),
+    say = $('.pairInfo span');
+  function reset() {
+    lhs.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.left === pick)));
+    rhs.forEach((b) => b.classList.remove('incorrect'));
+  }
+  lhs.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        pick = i;
+        reset();
+        say.textContent = 'Apa pasangan untuk “' + m.pairs[i][0] + '”?';
+      }),
+  );
+  rhs.forEach(
+    (b) =>
+      (b.onclick = () => {
+        if (pick < 0) {
+          say.textContent = 'Pilih kartu di kiri terlebih dahulu.';
+          return;
+        }
+        reset();
+        const hit = +b.dataset.right === pick;
+        logChoice(meta, null, pick, hit, tried.has(pick));
+        tried.add(pick);
+        if (!hit) {
+          missed.add(pick);
+          beep(false);
+          b.classList.add('incorrect');
+          say.textContent = 'Belum cocok. Coba kartu kanan yang lain.';
+          return;
+        }
+        done.add(pick);
+        pulseKoko();
+        beep();
+        say.textContent = m.pairs[pick].join(' dan ') + ' cocok!';
+        for (const target of [b, lhs[pick]]) {
+          target.disabled = true;
+          target.innerHTML += ico('check', 18);
+        }
+        $('#countPairs').textContent = done.size + '/3 cocok';
+        pick = -1;
+        reset();
+        if (done.size === 3) {
+          $('#allPairs').hidden = false;
+          focusEl($('#allPairs'));
+          burst($('.pairInfo'));
+        } else focusEl(lhs.find((x) => !x.disabled));
+      }),
+  );
+  dragTiles(lhs, '[data-right]', (a, b) => {
+    a.click();
+    b.click();
+  });
+  $('#allPairs').onclick = () => {
+    const st = earn(meta.key, meta.title, meta.href, 3 - missed.size, 3);
+    missionReport(m, st, meta);
+  };
+}
+export function missionView(id, index, grade, culture = false) {
+  const p = lessonWorld(culture).stops.find((w) => w.id === id),
+    n = Number(grade),
+    i = Number(index);
+  if (!p || !Number.isInteger(n) || n < 0 || n > 9 || !Number.isInteger(i) || i < 0 || i > 2)
+    return unknown();
+  const m = missions(p, n)[i],
+    meta = { key: m.key, href: m.href, title: p.title + ' · ' + m.name };
+
+  app.innerHTML = `<section class="wrap page narrow flight">
+  <div class="row">${back(p.route, p.title)}<span>${label(n)}</span></div>
+  <div class="missionHead">${img(p.art)}<div><h1>${esc(m.name)}</h1>
+  <p>Misi ${i + 1} dari 3 · ${p.discipline}</p></div></div>
+  ${culture ? '<button id="houseCard" class="textBtn missionCard">' + ico('book-open', 18) + ' Baca kartu budaya</button><dialog class="postcard" aria-labelledby="cardName"></dialog>' : ''}<article id="missionPanel" class="workspace sheet"></article>
+ </section>`;
+  const el = $('#missionPanel');
+  if (culture) $('#houseCard').onclick = () => showPlace(p);
+  if (m.pairs) matching(el, m, meta);
+  else {
+    const st = session();
+    training(el, m.items, meta, st, () => missionReport(m, st.result, meta));
+  }
+}
+
+export function closet(requested) {
+  let selected = looks.find((l) => l.id === requested) || wallet().active;
+  app.innerHTML = `<section class="galaxyStage closet"><div class="wrap">
+ <div class="row">${atPlanet()}<button class="dailyInfo" id="infoStars">${ico('circle-help', 19)} Cara dapat bintang</button></div>
+ <div class="closetLayout">
+  <div class="previewSide"></div>
+  <div class="closetList">
+   <div class="row"><h1>Kostum Koko</h1><span id="ownedText"></span></div>
+   <p>Pilih kostum, lalu intip petanya sebelum menukar bintang.</p>
+   <div id="costumes"></div>
+   <div class="accountLine" id="walletNote"></div>
+  </div>
+ </div>
+ <dialog id="shopDialog" aria-labelledby="shopTitle"></dialog>
+ </div></section>`;
+  const panel = $('.previewSide'),
+    dialog = $('#shopDialog');
+  function draw(celebrate = false) {
+    const { active, bought, balance, lifetime, spent } = wallet();
+    const isActive = active.id === selected.id,
+      owned = Object.hasOwn(bought, selected.id);
+    const missing = selected.cost - balance;
+    $('.closet').dataset.look = selected.id;
+    $('#ownedText').textContent = Object.keys(bought).length + ' dari ' + looks.length + ' dimiliki';
+    $('#costumes').innerHTML = looks
+      .map((item) => {
+        const unlocked = Object.hasOwn(bought, item.id),
+          used = item.id === active.id;
+        return `<button class="costume" data-item="${item.id}" aria-pressed="${item === selected}">${img(worn(item))}
+    <span><b>${item.name}</b><small>${item.world}</small></span>
+    ${used ? `<span class="owned wearing">${ico('check', 17)} Dipakai</span>` : unlocked ? `<span class="owned">Dimiliki</span>` : token(item.cost)}
+    </button>`;
+      })
+      .join('');
+    $('#walletNote').innerHTML =
+      `<span>Saldo ${token(balance)}</span><small>${lifetime} diperoleh · ${spent} dipakai</small>`;
+    panel.innerHTML = `<div class="lookDisplay ${celebrate ? 'equipping' : ''}">
+    ${img(worn(selected), 'model')}${img(buddy(selected), 'familiar')}
+    </div><h2>${selected.name}</h2>
+    <p>${isActive ? 'Tema aktif' : 'Pratinjau'} · ${selected.world} · ${selected.pet}</p>
+    <a class="mapPeek" href="#/pratinjau/${selected.id}">
+       <span>${journey(selected.id)
+         .stops.map((p) => img(p.art))
+         .join('')}</span><b>${ico('eye', 19)} Lihat peta ${ico('chevron-right', 17)}</b>
+     </a><div class="buying">
+    ${isActive ? link('', 'Kembali ke peta', journey().icon, 'sun') : owned ? `<button id="wear" class="btn sun">${ico('shirt')} Pakai kostum</button>` : missing > 0 ? `<strong>Kurang ${missing} bintang</strong>${link('', 'Cari bintang', journey().icon, 'sun')}` : `<button id="buy" class="btn sun">Tukar ${token(selected.cost)} bintang</button>`}
+    </div>`;
+    $$('[data-item]').forEach(
+      (btn) =>
+        (btn.onclick = () => {
+          const fromKey = btn.matches(':focus-visible');
+          selected = looks.find((l) => l.id === btn.dataset.item);
+          draw();
+          if (fromKey) $('[data-item="' + selected.id + '"]').focus({ preventScroll: true });
+          if (matchMedia('(max-width: 800px)').matches && panel.getBoundingClientRect().top < 0)
+            panel.scrollIntoView({ block: 'start' });
+        }),
+    );
+    if ($('#wear')) $('#wear').onclick = () => equip(false);
+    if ($('#buy')) $('#buy').onclick = () => confirmTrade();
+    if (celebrate) {
+      burst($('.lookDisplay'));
+      beep();
+      toast(selected.name + ' dipakai!');
+    }
+  }
+  function equip(pay) {
+    const before = wallet().active.id;
+    if (!selectLook(selected.id, pay)) {
+      toast('Saldo belum cukup. Coba satu misi lagi.');
+      draw();
+      return;
+    }
+    draw(before !== selected.id);
+    focusEl($('.buying a'));
+  }
+  function confirmTrade() {
+    const { balance, bought } = wallet();
+    if (balance < selected.cost || Object.hasOwn(bought, selected.id)) return draw();
+    dialog.innerHTML = `<div class="exchange">${img(worn(selected))}<h2 id="shopTitle">Buka ${selected.name}?</h2>
+    <p>Tukar <b>${selected.cost} bintang</b> untuk membuka kostum ini dan langsung memakainya. Setelah itu kamu bebas berganti kostum.</p>
+    <div class="walletMath">${token(balance)} ${ico('arrow-right', 22)} ${token(balance - selected.cost)} <small>Sisa saldo</small></div>
+    <p>Bintang di rapor tetap utuh.</p><div class="actions"><button class="btn soft" id="no" autofocus>Batal</button><button class="btn primary" id="yes">Tukar &amp; pakai</button></div></div>`;
+    $('#no').onclick = () => dialog.close();
+    $('#yes').onclick = () => {
+      $('#yes').disabled = true;
+      dialog.close();
+      equip(true);
+    };
+    dialog.showModal();
+  }
+  $('#infoStars').onclick = () => {
+    dialog.innerHTML = `<div class="exchange">${img('bintang')}<h2 id="shopTitle">Bintang Koko</h2>
+  <p>Kerjakan misi di peta, latihan kelas, kuis cepat, atau ujian. Setiap kegiatan memberi hingga tiga bintang dari jawaban pertamamu.</p>
+  <p>Jika rekor naik dari dua menjadi tiga, saldo bertambah satu. Menghapus nilai lalu mengulang latihan tidak menggandakan bintang.</p>
+  <p>Hanya saldo yang berkurang saat ditukar. Koleksi dan riwayat tersimpan di perangkat ini.</p><button class="btn primary" id="got">Mengerti</button></div>`;
+    $('#got').onclick = () => dialog.close();
+    dialog.showModal();
+  };
+  draw();
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Petualangan Galaksi Koko • Bintang Kelas</title>
+    <meta
+      name="description"
+      content="Jelajahi enam dunia belajar dari PAUD sampai SMP, selesaikan misi dan tukar bintang dengan kostum Koko."
+    />
+    <meta name="theme-color" content="#211958" />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo-mark.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./bintang.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#app">Lewati menu</a>
+    <header id="header">
+      <div class="wrap top">
+        <a class="brand" href="#/" aria-label="Bintang Kelas, kembali ke beranda"
+          ><img width="51" height="49" src="./assets/logo-mark.svg" alt="" />Bintang<span>Kelas</span></a
+        >
+        <nav aria-label="Menu utama" id="nav"></nav>
+        <div class="controls" id="controls"></div>
+      </div>
+    </header>
+    <main id="app" tabindex="-1">
+      <noscript>Aktifkan JavaScript untuk belajar bersama Koko.</noscript>
+    </main>
+    <nav id="dock" aria-label="Menu cepat"></nav>
+    <footer>
+      <div class="wrap end">
+        <a class="brand" href="#/"
+          ><img width="37" height="36" src="./assets/logo-mark.svg" alt="" />Bintang<span>Kelas</span></a
+        >
+        <nav aria-label="Informasi">
+          <a href="#/fitur">Panduan</a><a href="#/akses">Akses terbuka</a><a href="#/bantuan">Bantuan</a
+          ><a href="#/privasi">Privasi</a><a href="#/syarat">Ketentuan</a>
+        </nav>
+      </div>
+    </footer>
+    <dialog id="profil" aria-labelledby="profileTitle">
+      <form id="profileForm">
+        <div class="row">
+          <h2 id="profileTitle">Profil belajar</h2>
+          <button class="round" type="button" data-close aria-label="Tutup"></button>
+        </div>
+        <div class="profileStrip">
+          <div id="activeKid"></div>
+          <button class="btn soft" id="chooseChild" type="button">Ganti profil</button>
+        </div>
+        <div class="menuDuo">
+          <button type="button" id="kidHome" class="textBtn">Lihat progres</button
+          ><button type="button" id="openParent" class="textBtn">Area Orang Tua</button>
+        </div>
+        <label
+          >Nama panggilan<input id="name" maxlength="24" placeholder="Misalnya, Rani" autocomplete="off"
+        /></label>
+        <label>Kelas pilihan<select id="grade"></select></label>
+        <label>Tingkat latihan Koko<select id="difficulty"></select></label>
+        <label class="switch"
+          ><input type="checkbox" id="vibrate" /><span
+            >Getaran lembut<small>Saat jawaban benar dan misi selesai, jika HP mendukung.</small></span
+          ></label
+        >
+        <label class="switch"
+          ><input type="checkbox" id="liteMode" /><span
+            >Mode HP ringan<small>Kurangi gambar latar, efek dan animasi.</small></span
+          ></label
+        >
+        <label class="switch"
+          ><input type="checkbox" id="focusMode" /><span
+            >Mode fokus<small>Kurangi hiasan dan gunakan huruf yang lebih sederhana.</small></span
+          ></label
+        >
+        <label class="switch"
+          ><input type="checkbox" id="still" /><span
+            >Kurangi gerakan<small>Ikuti juga pengaturan gerak perangkat.</small></span
+          ></label
+        >
+        <button type="submit" class="btn primary">Simpan profil</button>
+      </form>
+      <details class="copyPanel" id="copyPanel">
+        <summary>Cadangkan atau pulihkan progres</summary>
+        <p>
+          Cadangan hanya untuk anak yang aktif. Simpan perubahan profil lebih dahulu. Simpan berkas
+          bersama orang tua.
+        </p>
+        <div>
+          <button type="button" class="btn soft" id="saveBackup">Cadangkan</button
+          ><button type="button" class="btn soft" id="chooseBackup">Pulihkan</button>
+        </div>
+        <input hidden type="file" accept=".json,application/json" id="loadBackup" />
+        <p id="backupResult" role="status"></p>
+      </details>
+    </dialog>
+    <dialog id="menu" aria-labelledby="menuTitle">
+      <div class="row">
+        <h2 id="menuTitle">Menu</h2>
+        <button class="round" data-close aria-label="Tutup"></button>
+      </div>
+      <nav aria-label="Menu ponsel" id="mobileNav"></nav>
+    </dialog>
+    <div id="notice" role="status"></div>
+  </body>
+</html>
