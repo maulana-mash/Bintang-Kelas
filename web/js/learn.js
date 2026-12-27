@@ -25,7 +25,14 @@ import {
 } from './ui.js';
 import { KELAS_SD, KELAS_SMP, KELAS_TK, MAPEL_MODUL, slugMapel, UJIAN } from './data.js';
 import { preschool, mainIndex, specific, labFor, practiceExamples } from './materi.js';
-import { mountBlokLab, mountPecahanLab, mountGerhanaLab } from './lab.js';
+import {
+  mountBlokLab,
+  mountPecahanLab,
+  mountGerhanaLab,
+  mountJamLab,
+  mountListrikLab,
+  mountMagnetLab,
+} from './lab.js';
 
 const grades = [...KELAS_SD, ...KELAS_SMP].sort((a, b) => a.kelas - b.kelas);
 const missing = () =>
@@ -98,7 +105,13 @@ export function classes(arg) {
      const key = slugMapel(name);
      const rows = MAPEL_MODUL[key].bab
        .map((b, j) => {
-         if (b.kelas || (b.pemula && n > 2)) return '';
+          if (
+            b.kelas ||
+            (b.pemula && n > 2) ||
+            (b.minKelas && n < b.minKelas) ||
+            (b.maxKelas && n > b.maxKelas)
+          )
+            return '';
          return listLink(`bab/${n}/${key}/${j}`, b.judul, history[`K${n}-${key}-${j}`]);
        })
        .filter(Boolean);
@@ -193,7 +206,8 @@ export function training(el, items, meta, state, done) {
       state.first[i] ??= pick;
       state.chosen[i] = pick;
       const ok = pick === s.kunci;
-      beep(ok);
+      if (typeof bgmStinger === 'function') bgmStinger(ok ? 'win' : 'nudge');
+      else beep(ok);
       training(el, items, meta, state, done);
       if (swapped) $('#trade', el)?.click();
       if (ok) {
@@ -246,6 +260,7 @@ function resultBox(el, st, meta, restart) {
   $('#again', el).onclick = restart;
   focusEl($('h2', el));
   if (pct === 100) burst($('.result', el));
+  if (st.stars > 0 && typeof bgmStinger === 'function') bgmStinger('fanfare');
 }
 function standalone(items, meta, prev) {
   page(meta.title, '', '<div id="practice" class="sheet workspace"></div>', prev, 'narrow');
@@ -315,7 +330,13 @@ export function lesson(n, key, i) {
   const item = grades.find((g) => g.kelas === n);
   const mod = Object.hasOwn(MAPEL_MODUL, key) && MAPEL_MODUL[key],
     bab = mod?.bab?.[i];
-  if (!item?.mapel.map(slugMapel).includes(key) || !bab || (bab.kelas && bab.kelas !== n))
+  if (
+    !item?.mapel.map(slugMapel).includes(key) ||
+    !bab ||
+    (bab.kelas && bab.kelas !== n) ||
+    (bab.minKelas && n < bab.minKelas) ||
+    (bab.maxKelas && n > bab.maxKelas)
+  )
     return missing();
   const lab = labFor(key, i, bab),
     meta = {
@@ -354,6 +375,9 @@ export function lesson(n, key, i) {
       if (lab === 'gerhana') mountGerhanaLab(el);
       else if (lab === 'pecahan') mountPecahanLab(el);
       else if (lab === 'blok') mountBlokLab(el, n === 2 ? 35 : 235);
+      else if (lab === 'jam') mountJamLab(el);
+      else if (lab === 'listrik') mountListrikLab(el);
+      else if (lab === 'magnet') mountMagnetLab(el);
       else example(el, key + '-' + i, bab);
     } else if (tab === 'misi') {
       if (state.finished) state = session();
@@ -377,18 +401,43 @@ export function lesson(n, key, i) {
 
 const examPacks = () => {
   const math = MAPEL_MODUL.matematika.bab,
+    ipas = MAPEL_MODUL.ipas.bab,
     bindo = MAPEL_MODUL['bahasa-indonesia'].bab;
   return [
-    [...specific(3).soal, ...math[0].soal],
-    [...specific(4).soal, ...specific(5).soal, ...math[2].soal],
+    // STS (8 soal): Matematika dasar + IPAS + Bahasa Indonesia kelas 3–4
     [
-      specific(6).soal[0],
-      math[3].soal[0],
-      specific(7).soal[2],
-      specific(8).soal[2],
-      specific(9).soal[0],
-      bindo[0].soal[0],
+      specific(3).soal[0],
+      specific(3).soal[2],
+      math[0].soal[0],
+      math[0].soal[3],
+      math[2].soal[0],
+      ipas[4].soal[1],
+      bindo[0].soal[1],
       bindo[1].soal[0],
+    ],
+    // SAS (9 soal): Campuran Matematika, IPAS, dan Bahasa Indonesia kelas 4–6
+    [
+      specific(4).soal[0],
+      specific(5).soal[2],
+      math[1].soal[4],
+      math[4].soal[2],
+      math[5].soal[3],
+      math[6].soal[4],
+      ipas[5].soal[3],
+      ipas[6].soal[2],
+      bindo[3].soal[1],
+    ],
+    // TKA (9 soal): Numerasi & Literasi Kritis HOTS kelas 6 SD dan kelas 9 SMP
+    [
+      specific(6).soal[2],
+      math[3].soal[0],
+      math[7].soal[3],
+      specific(7).soal[2],
+      specific(8).soal[3],
+      math[9].soal[4],
+      math[10].soal[2],
+      bindo[5].soal[1],
+      bindo[5].soal[2],
     ],
   ];
 };
@@ -403,7 +452,7 @@ export function exam(code) {
     page(
       'Latihan ujian',
       'Contoh latihan mandiri dari materi yang tersedia. Soal ini bukan soal resmi sekolah.',
-      `<div class="columns">${UJIAN.map((u, i) => `<article class="sheet pack"><h2>${u.kode}</h2><b>${u.nama}</b><p>${['Matematika kelas 3', 'Matematika kelas 4–5', 'Matematika dan Bahasa Indonesia kelas 6–9'][i]} · ${packs[i].length} soal</p>${link('ujian/' + u.kode, 'Pilih paket')}</article>`).join('')}</div>`,
+      `<div class="columns">${UJIAN.map((u, i) => `<article class="sheet pack"><h2>${u.kode}</h2><b>${u.nama}</b><p>${['Matematika, IPAS & Bahasa Indonesia kelas 3–4', 'Campuran topik inti & HOTS kelas 4–6', 'Numerasi & literasi kritis kelas 6 SD–9 SMP'][i]} · ${packs[i].length} soal</p>${link('ujian/' + u.kode, 'Pilih paket')}</article>`).join('')}</div>`,
     );
     return;
   }

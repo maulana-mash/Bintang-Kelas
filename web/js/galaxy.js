@@ -63,6 +63,7 @@ export function mapHome(rest = '', previewId = '') {
     world = journey(skin.id),
     n = selectedGrade(),
     all = prog();
+  if (typeof bgmSetLook === 'function') bgmSetLook(skin.id);
   const task = nextTask(n, all, world);
   const count = missionCount(
     world.stops.flatMap((p) => missions(p, n)),
@@ -141,15 +142,16 @@ export function mapHome(rest = '', previewId = '') {
   button.onclick = () => {
     speech.textContent = replies[step++ % replies.length];
     clearTimeout(timer);
-    button.classList.remove('greet');
+    button.classList.remove('greet', 'kokoTap');
     button.querySelector('.burst')?.remove();
     void button.offsetWidth;
-    button.classList.add('greet');
+    button.classList.add('greet', 'kokoTap');
     burst(button);
-    beep();
+    if (typeof bgmStinger === 'function') bgmStinger('koko');
+    else beep();
     timer = setTimeout(() => {
       speech.textContent = '';
-      button.classList.remove('greet');
+      button.classList.remove('greet', 'kokoTap');
     }, 2900);
   };
 }
@@ -239,7 +241,10 @@ function missionReport(m, st, meta) {
  </div>`;
   $('#again').onclick = () => missionView(m.planet.id, m.i, m.n, !!m.planet.house);
   focusEl($('.result h2'));
-  if (ok) burst($('.result'));
+  if (ok) {
+    burst($('.result'));
+    if (typeof bgmStinger === 'function') bgmStinger('fanfare');
+  }
 }
 
 function matching(el, m, meta) {
@@ -281,14 +286,16 @@ function matching(el, m, meta) {
         tried.add(pick);
         if (!hit) {
           missed.add(pick);
-          beep(false);
+          if (typeof bgmStinger === 'function') bgmStinger('nudge');
+          else beep(false);
           b.classList.add('incorrect');
           say.textContent = 'Belum cocok. Coba kartu kanan yang lain.';
           return;
         }
         done.add(pick);
         pulseKoko();
-        beep();
+        if (typeof bgmStinger === 'function') bgmStinger('win');
+        else beep();
         say.textContent = m.pairs[pick].join(' dan ') + ' cocok!';
         for (const target of [b, lhs[pick]]) {
           target.disabled = true;
@@ -354,12 +361,13 @@ export function closet(requested) {
  </div></section>`;
   const panel = $('.previewSide'),
     dialog = $('#shopDialog');
-  function draw(celebrate = false) {
+  function draw(celebrate = false, react = '') {
     const { active, bought, balance, lifetime, spent } = wallet();
     const isActive = active.id === selected.id,
       owned = Object.hasOwn(bought, selected.id);
     const missing = selected.cost - balance;
     $('.closet').dataset.look = selected.id;
+    if (typeof bgmSetLook === 'function') bgmSetLook(selected.id, react === 'preview');
     $('#ownedText').textContent = Object.keys(bought).length + ' dari ' + looks.length + ' dimiliki';
     $('#costumes').innerHTML = looks
       .map((item) => {
@@ -373,8 +381,9 @@ export function closet(requested) {
       .join('');
     $('#walletNote').innerHTML =
       `<span>Saldo ${token(balance)}</span><small>${lifetime} diperoleh · ${spent} dipakai</small>`;
-    panel.innerHTML = `<div class="lookDisplay ${celebrate ? 'equipping' : ''}">
-    ${img(worn(selected), 'model')}${img(buddy(selected), 'familiar')}
+    const animClass = celebrate ? 'equipping' : react === 'preview' ? 'switching' : '';
+    panel.innerHTML = `<div class="lookDisplay ${animClass}" role="button" tabindex="0" aria-label="Sapa Koko dengan kostum ${esc(selected.name)}">
+    <span class="kokoAura" aria-hidden="true"></span>${img(worn(selected), 'model')}${img(buddy(selected), 'familiar')}
     </div><h2>${selected.name}</h2>
     <p>${isActive ? 'Tema aktif' : 'Pratinjau'} · ${selected.world} · ${selected.pet}</p>
     <a class="mapPeek" href="#/pratinjau/${selected.id}">
@@ -384,23 +393,49 @@ export function closet(requested) {
      </a><div class="buying">
     ${isActive ? link('', 'Kembali ke peta', journey().icon, 'sun') : owned ? `<button id="wear" class="btn sun">${ico('shirt')} Pakai kostum</button>` : missing > 0 ? `<strong>Kurang ${missing} bintang</strong>${link('', 'Cari bintang', journey().icon, 'sun')}` : `<button id="buy" class="btn sun">Tukar ${token(selected.cost)} bintang</button>`}
     </div>`;
+    const stage = $('.lookDisplay', panel);
+    if (stage) {
+      const tapStage = () => {
+        stage.classList.remove('equipping', 'switching', 'tapped');
+        stage.querySelector('.burst')?.remove();
+        void stage.offsetWidth;
+        stage.classList.add('tapped');
+        burst(stage);
+        if (typeof bgmStinger === 'function') bgmStinger('koko', selected.id);
+        else beep();
+      };
+      stage.onclick = tapStage;
+      stage.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          tapStage();
+        }
+      };
+    }
     $$('[data-item]').forEach(
       (btn) =>
         (btn.onclick = () => {
           const fromKey = btn.matches(':focus-visible');
-          selected = looks.find((l) => l.id === btn.dataset.item);
-          draw();
+          const next = looks.find((l) => l.id === btn.dataset.item);
+          const changed = next && next.id !== selected.id;
+          selected = next || selected;
+          draw(false, 'preview');
+          if (!changed && typeof bgmStinger === 'function') bgmStinger('switch', selected.id);
           if (fromKey) $('[data-item="' + selected.id + '"]').focus({ preventScroll: true });
-          if (matchMedia('(max-width: 800px)').matches && panel.getBoundingClientRect().top < 0)
+          const isStacked = matchMedia('(max-width: 679px)').matches;
+          if (isStacked && panel.getBoundingClientRect().top < 0)
             panel.scrollIntoView({ block: 'start' });
         }),
     );
     if ($('#wear')) $('#wear').onclick = () => equip(false);
     if ($('#buy')) $('#buy').onclick = () => confirmTrade();
     if (celebrate) {
-      burst($('.lookDisplay'));
-      beep();
+      burst(stage);
+      if (typeof bgmStinger === 'function') bgmStinger('equip', selected.id);
+      else beep();
       toast(selected.name + ' dipakai!');
+    } else if (react === 'preview') {
+      burst(stage);
     }
   }
   function equip(pay) {
@@ -410,8 +445,9 @@ export function closet(requested) {
       draw();
       return;
     }
-    draw(before !== selected.id);
-    focusEl($('.buying a'));
+    draw(true, 'equip');
+    const backBtn = $('.buying a');
+    if (backBtn) backBtn.focus({ preventScroll: true });
   }
   function confirmTrade() {
     const { balance, bought } = wallet();

@@ -101,6 +101,10 @@ const paths = {
     '<line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" />',
   globe:
     '<circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" />',
+  music:
+    '<path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />',
+  'music-off':
+    '<path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /><path d="m2 2 20 20" />',
 };
 function ico(name, size = 21, cls = '') {
   if (!paths[name]) throw Error('Ikon belum ada: ' + name);
@@ -160,7 +164,7 @@ function toast(msg) {
   const el = $('#notice');
   el.textContent = msg;
   clearTimeout(msgTimer);
-  msgTimer = setTimeout(() => (el.textContent = ''), 3200);
+  msgTimer = setTimeout(() => (el.textContent = ''), 2400);
 }
 
 const memory = new Map();
@@ -222,6 +226,7 @@ function applySettings() {
   document.documentElement.classList.toggle('lite', !!lite);
   document.documentElement.classList.toggle('focus', !!focus);
   document.documentElement.classList.toggle('still', !!(focus || still || lite));
+  if (typeof bgmSync === 'function') bgmSync();
 }
 let ctx;
 function beep(ok = true) {
@@ -243,6 +248,7 @@ function beep(ok = true) {
   } catch {}
 }
 function stopVoice() {
+  if (typeof bgmDuck === 'function') bgmDuck(false);
   if (window.KokoDevice) window.KokoDevice.stop();
   else window.speechSynthesis?.cancel();
 }
@@ -254,13 +260,21 @@ function speak(str) {
     .replace(/(\d)\s*[x×]\s*(?=\d)/gi, '$1 kali ')
     .replaceAll('÷', ' dibagi ')
     .replaceAll('____', ' titik titik ');
-  if (window.KokoDevice) return window.KokoDevice.say(normal);
+  if (window.KokoDevice) {
+    if (typeof bgmDuck === 'function') bgmDuck(true, Math.min(12000, Math.max(2200, normal.length * 85)));
+    return window.KokoDevice.say(normal);
+  }
   if (!('speechSynthesis' in window)) return toast('Fitur suara tidak tersedia.');
   stopVoice();
   const utter = new SpeechSynthesisUtterance(normal);
   utter.lang = 'id-ID';
   utter.rate = 0.87;
+  if (typeof bgmDuck === 'function') bgmDuck(true, Math.min(15000, Math.max(2500, normal.length * 90)));
+  utter.onend = () => {
+    if (typeof bgmDuck === 'function') bgmDuck(false);
+  };
   utter.onerror = (e) => {
+    if (typeof bgmDuck === 'function') bgmDuck(false);
     if (!['canceled', 'interrupted'].includes(e.error))
       toast('Suara tidak tersedia. Coba suara bahasa Indonesia di perangkat lain.');
   };
@@ -290,7 +304,7 @@ const UJIAN = [
   {
     kode: 'STS',
     nama: 'Sumatif Tengah Semester',
-    ket: 'Bab yang dipelajari sampai tengah semester.',
+    ket: 'Latihan berjenjang untuk menguji pemahaman konsep tengah semester.',
     cap: 'Terbuka penuh',
     warna: 'toska',
     ikon: 'calendar',
@@ -298,7 +312,7 @@ const UJIAN = [
   {
     kode: 'SAS',
     nama: 'Sumatif Akhir Semester',
-    ket: 'Campuran topik dalam latihan ini.',
+    ket: 'Campuran topik inti dan penerapan soal cerita akhir semester.',
     cap: 'Terbuka penuh',
     warna: 'biru',
     ikon: 'layers',
@@ -306,7 +320,7 @@ const UJIAN = [
   {
     kode: 'TKA',
     nama: 'Tes Kemampuan Akademik',
-    ket: 'Matematika dan Bahasa Indonesia untuk latihan kelas 6 dan kelas 9 SMP.',
+    ket: 'Numerasi dan literasi kritis HOTS untuk latihan kelas 6 SD dan kelas 9 SMP.',
     cap: 'Latihan contoh',
     warna: 'senja',
     ikon: 'trophy',
@@ -374,8 +388,15 @@ const KELAS_TK = [
     usia: '3–4 tahun',
     warna: 'toska',
     art: 'bumi',
-    desc: 'Mengenal warna, bentuk, dan berhitung benda.',
-    aktivitas: ['Hitung Apel 1–5', 'Kenal Warna Dasar', 'Lingkaran, Persegi & Segitiga'],
+    desc: 'Mengenal warna, bentuk, ukuran, tubuh, hewan, dan berhitung benda.',
+    aktivitas: [
+      'Hitung Apel 1–5',
+      'Kenal Warna Dasar',
+      'Lingkaran, Persegi & Segitiga',
+      'Besar–Kecil & Panjang–Pendek',
+      'Bagian Tubuh & Fungsinya',
+      'Suara & Tempat Hidup Hewan',
+    ],
   },
   {
     id: 'daun',
@@ -383,8 +404,15 @@ const KELAS_TK = [
     usia: '4–5 tahun',
     warna: 'biru',
     art: 'bulan',
-    desc: 'Huruf vokal & konsonan, angka 1–10, dan pola sederhana.',
-    aktivitas: ['Huruf Vokal A, I, U, E, O', 'Hitung Mundur 10–1', 'Lanjutkan Pola Warna'],
+    desc: 'Huruf vokal, angka 1–10, pola warna dan bentuk, serta kebiasaan baik.',
+    aktivitas: [
+      'Huruf Vokal A, I, U, E, O',
+      'Hitung Mundur 10–1',
+      'Lanjutkan Pola Warna',
+      'Hitung Benda 6–10',
+      'Pola Bentuk Sederhana',
+      'Kebiasaan Baik Harian',
+    ],
   },
   {
     id: 'bunga',
@@ -392,8 +420,15 @@ const KELAS_TK = [
     usia: '5–6 tahun',
     warna: 'mawar',
     art: 'bintang',
-    desc: 'Suku kata, penjumlahan awal, dan kesiapan masuk kelas 1 SD.',
-    aktivitas: ['Susun Suku Kata', 'Menjumlahkan Bintang', 'Mana Lebih Banyak'],
+    desc: 'Suku kata, penjumlahan, pengurangan awal, waktu, dan siap masuk SD.',
+    aktivitas: [
+      'Susun Suku Kata',
+      'Menjumlahkan Bintang',
+      'Mana Lebih Banyak',
+      'Pengurangan Sederhana 1–10',
+      'Mengenal Jam & Waktu',
+      'Membaca Kata Bermakna',
+    ],
   },
 ];
 
@@ -403,7 +438,7 @@ const KELAS_SMP = [
   { kelas: 9, label: '9', warna: 'senja', art: 'teleskop', mapel: ['Matematika', 'Bahasa Indonesia'] },
 ];
 
-// Konten lengkap tiap mata pelajaran (semua bab terbuka dan bisa dikerjakan!)
+// Konten lengkap tiap mata pelajaran (standar PPA 2025, 17 Kaidah Puspendik, dan EYD Edisi V)
 const MAPEL_MODUL = {
   matematika: {
     nama: 'Matematika',
@@ -412,79 +447,163 @@ const MAPEL_MODUL = {
       {
         judul: 'Bilangan Cacah & Nilai Tempat',
         ringkas: [
-          'Setiap angka memiliki nilai sesuai posisinya: ribuan, ratusan, puluhan, dan satuan.',
-          'Contoh: pada 235, angka 2 bernilai 200, angka 3 bernilai 30, dan angka 5 bernilai 5.',
-          'Saat membandingkan bilangan, selalu mulai dari nilai tempat paling kiri.',
+          'Setiap angka memiliki nilai sesuai posisinya: puluh ribuan, ribuan, ratusan, puluhan, dan satuan.',
+          'Contoh: pada bilangan 235, angka 2 bernilai 200, angka 3 bernilai 30, dan angka 5 bernilai 5.',
+          'Saat membandingkan dua bilangan, selalu mulai dari nilai tempat paling kiri.',
         ],
-        tips: 'Jangan terkecoh angka terakhir yang besar; periksa ratusan dan puluhan terlebih dahulu.',
+        tips: 'Jangan terkecoh oleh angka satuan yang besar; periksa nilai tempat terbesar terlebih dahulu.',
         lab: 'blok',
         soal: [
           {
-            tanya: 'Pada bilangan 472, berapa nilai angka 7?',
-            opsi: ['7', '70', '700', '47'],
+            tanya: 'Pada bilangan 472, berapakah nilai angka 7?',
+            opsi: ['7', '47', '70', '700'],
             kunci: '70',
             jebakan: {
-              7: 'Angka satuannya 2. Angka 7 menempati kolom puluhan.',
-              700: '700 adalah nilai jika 7 di posisi ratusan.',
-              47: '47 menggabungkan ratusan dan puluhan tanpa memisahkan nilainya.',
+              7: 'Angka satuannya adalah 2, sedangkan angka 7 menempati posisi puluhan.',
+              47: 'Bilangan 47 menggabungkan ratusan dan puluhan tanpa memisahkan nilai tempatnya.',
+              700: 'Nilai 700 berlaku apabila angka 7 berada di posisi ratusan.',
             },
             langkah: [
-              'Urutkan posisi: 4 (ratusan), 7 (puluhan), 2 (satuan).',
+              'Urutkan posisi: 4 (ratusan), 7 (puluhan), dan 2 (satuan).',
               'Nilai 7 puluhan = 7 × 10 = <b>70</b>.',
             ],
           },
           {
-            tanya: 'Mana bilangan yang lebih besar: 419 atau 491?',
-            opsi: ['419', '491', 'Sama besar', 'Tidak bisa dibandingkan'],
+            tanya: 'Di antara bilangan berikut, manakah yang nilainya lebih besar daripada 419?',
+            opsi: ['409', '418', '419', '491'],
             kunci: '491',
             jebakan: {
-              419: 'Jangan melihat angka 9 di satuan. Ratusan sama-sama 4, bandingkan puluhannya: 1 < 9.',
-              'Sama besar': 'Angka penyusunnya sama, tetapi posisinya berbeda sehingga nilainya berbeda.',
+              409: 'Ratusannya sama-sama 4, tetapi puluhannya 0 lebih kecil daripada 1.',
+              418: 'Ratusan dan puluhannya sama, tetapi satuan 8 lebih kecil daripada 9.',
+              419: 'Bilangan 419 sama besar dengan 419, bukan lebih besar.',
             },
             langkah: [
-              'Ratusan sama: sama-sama 4.',
-              'Puluhan berbeda: 9 lebih besar dari 1.',
-              'Jadi <b>491</b> lebih besar dari 419.',
+              'Bandingkan ratusan: semua sama-sama 4.',
+              'Bandingkan puluhan: 9 lebih besar daripada 1, sehingga <b>491</b> lebih besar daripada 419.',
+            ],
+          },
+          {
+            tanya: 'Bilangan yang tersusun atas 3 ribuan, 5 ratusan, 0 puluhan, dan 8 satuan adalah ....',
+            opsi: ['3.058', '3.508', '3.580', '3.850'],
+            kunci: '3.508',
+            jebakan: {
+              '3.058': 'Pada 3.058, angka 5 menempati puluhan, bukan ratusan.',
+              '3.580': 'Pada 3.580, angka 8 berada di puluhan dan satuannya 0.',
+              '3.850': 'Posisi ratusan dan puluhan tertukar.',
+            },
+            langkah: [
+              'Tuliskan sesuai kolom: 3.000 + 500 + 0 + 8.',
+              'Hasil gabungannya adalah <b>3.508</b>.',
+            ],
+          },
+          {
+            tanya: 'Skor gim empat tim adalah: Elang 2.450, Rajawali 2.540, Merpati 2.405, dan Garuda 2.504. Tim manakah yang memperoleh skor tertinggi?',
+            opsi: ['Elang', 'Garuda', 'Merpati', 'Rajawali'],
+            kunci: 'Rajawali',
+            jebakan: {
+              Elang: 'Ratusan Elang adalah 4, masih lebih kecil daripada 5.',
+              Garuda: 'Ratusan Garuda adalah 5, tetapi puluhannya 0 lebih kecil daripada 4 milik Rajawali.',
+              Merpati: 'Merpati memiliki skor paling kecil, yaitu 2.405.',
+            },
+            langkah: [
+              'Semua ribuan sama (2). Lihat ratusan terbesar: Garuda (2.504) dan Rajawali (2.540).',
+              'Bandingkan puluhan: 4 lebih besar daripada 0, jadi skor tertinggi adalah <b>Rajawali</b>.',
+            ],
+          },
+          {
+            tanya: 'Koko memiliki kartu angka 2, 5, 7, dan 1. Bilangan terbesar berangka empat yang dapat disusun tanpa mengulang kartu adalah ....',
+            opsi: ['5.721', '7.251', '7.512', '7.521'],
+            kunci: '7.521',
+            jebakan: {
+              '5.721': 'Letakkan kartu terbesar (7) di posisi ribuan agar nilainya paling besar.',
+              '7.251': 'Ratusan 2 lebih kecil daripada 5.',
+              '7.512': 'Puluhan 1 lebih kecil daripada 2.',
+            },
+            langkah: [
+              'Untuk mendapat nilai terbesar, urutkan angka dari terbesar ke terkecil di kiri ke kanan.',
+              'Urutannya 7, 5, 2, 1 sehingga menjadi <b>7.521</b>.',
             ],
           },
         ],
       },
       {
-        judul: 'Pecahan dan Desimal',
+        judul: 'Pecahan, Desimal & Persen',
         ringkas: [
           'Pecahan menunjukkan bagian dari satu utuh yang dibagi sama besar.',
-          'Pembilang berada di atas (bagian yang dipilih), penyebut berada di bawah (total semua bagian).',
-          'Untuk membandingkan desimal, samakan jumlah angka di belakang koma (mis. 0,5 = 0,50).',
+          'Pembilang berada di atas (bagian yang dipilih), sedangkan penyebut berada di bawah (jumlah seluruh bagian).',
+          'Untuk membandingkan desimal, samakan banyak angka di belakang koma (misalnya 0,5 = 0,50).',
         ],
-        tips: 'Penyebut tidak ikut dijumlahkan saat menjumlahkan pecahan berpenyebut sama.',
+        tips: 'Saat menjumlahkan pecahan berpenyebut sama, jumlahkan pembilangnya saja; penyebutnya tetap.',
         lab: 'pecahan',
         soal: [
           {
-            tanya: 'Mana yang lebih besar: 0,5 atau 0,25?',
-            opsi: ['0,25', '0,5', 'Sama besar', '0,05'],
+            tanya: 'Di antara bilangan desimal berikut, manakah yang paling besar?',
+            opsi: ['0,05', '0,25', '0,45', '0,5'],
             kunci: '0,5',
             jebakan: {
-              '0,25': '25 memang tampak lebih besar dari 5, tetapi 0,5 sama dengan 0,50.',
-              'Sama besar': '0,50 tidak sama dengan 0,25.',
+              '0,05': 'Angka persepuluhannya 0, jadi nilainya paling kecil.',
+              '0,25': 'Angka 25 tampak besar, tetapi 0,5 sama dengan 0,50 yang lebih besar daripada 0,25.',
+              '0,45': 'Bandingkan 0,45 dengan 0,50; lima puluh perseratus lebih besar.',
             },
             langkah: [
-              'Samakan angka di belakang koma: 0,5 = 0,50.',
-              'Bandingkan 50 perseratus dan 25 perseratus.',
-              'Jadi <b>0,5</b> lebih besar.',
+              'Samakan menjadi dua angka di belakang koma: 0,05; 0,25; 0,45; dan 0,50.',
+              'Nilai terbesar adalah 0,50 atau <b>0,5</b>.',
             ],
           },
           {
-            tanya: 'Sebuah kue dipotong 8 bagian sama besar dan dimakan 3 bagian. Pecahannya adalah?',
-            opsi: ['3/5', '3/8', '5/8', '8/3'],
+            tanya: 'Sebuah kue dipotong menjadi 8 bagian sama besar lalu dimakan 3 bagian. Pecahan yang menyatakan bagian kue yang dimakan adalah ....',
+            opsi: ['3/8', '3/5', '5/8', '8/3'],
             kunci: '3/8',
             jebakan: {
-              '3/5': '5 adalah sisa kue, bukan total semua bagian. Penyebut selalu total bagian.',
-              '5/8': '5/8 adalah bagian yang tersisa, bukan yang dimakan.',
+              '3/5': 'Angka 5 adalah sisa kue, bukan jumlah seluruh bagian.',
+              '5/8': 'Pecahan 5/8 menyatakan bagian kue yang tersisa, bukan yang dimakan.',
+              '8/3': 'Pembilang dan penyebutnya tertukar.',
             },
             langkah: [
               'Total semua bagian (penyebut) = 8.',
-              'Bagian dimakan (pembilang) = 3.',
-              'Pecahannya adalah <b>3/8</b>.',
+              'Bagian yang dimakan (pembilang) = 3, sehingga pecahannya adalah <b>3/8</b>.',
+            ],
+          },
+          {
+            tanya: 'Bentuk pecahan biasa paling sederhana dari 0,75 adalah ....',
+            opsi: ['1/4', '2/3', '3/4', '4/5'],
+            kunci: '3/4',
+            jebakan: {
+              '1/4': 'Nilai 1/4 sama dengan 0,25.',
+              '2/3': 'Nilai 2/3 mendekati 0,67.',
+              '4/5': 'Nilai 4/5 sama dengan 0,80.',
+            },
+            langkah: [
+              'Ubah 0,75 menjadi 75/100.',
+              'Bagi pembilang dan penyebut dengan 25: 75 ÷ 25 = 3 dan 100 ÷ 25 = 4, hasilnya <b>3/4</b>.',
+            ],
+          },
+          {
+            tanya: 'Hasil penjumlahan 2/9 + 5/9 adalah ....',
+            opsi: ['7/18', '7/9', '10/9', '10/18'],
+            kunci: '7/9',
+            jebakan: {
+              '7/18': 'Penyebut yang sudah sama tidak perlu ikut dijumlahkan.',
+              '10/9': 'Operasinya penjumlahan (2 + 5), bukan perkalian (2 × 5).',
+              '10/18': 'Pembilang dikalikan dan penyebut dijumlahkan; keduanya kurang tepat.',
+            },
+            langkah: [
+              'Penyebut sudah sama, yaitu 9.',
+              'Jumlahkan pembilang: 2 + 5 = 7, sehingga hasilnya <b>7/9</b>.',
+            ],
+          },
+          {
+            tanya: 'Harga sebuah tas adalah Rp80.000 dan toko memberikan potongan 25%. Berapakah harga tas yang harus dibayar?',
+            opsi: ['Rp20.000', 'Rp55.000', 'Rp60.000', 'Rp65.000'],
+            kunci: 'Rp60.000',
+            jebakan: {
+              'Rp20.000': 'Rp20.000 adalah besar potongannya, bukan harga yang harus dibayar.',
+              'Rp55.000': 'Potongan 25% berarti 1/4 dari Rp80.000, bukan Rp25.000.',
+              'Rp65.000': 'Periksa kembali pengurangan Rp80.000 − Rp20.000.',
+            },
+            langkah: [
+              'Hitung potongan: 25% = 1/4, sehingga 1/4 × Rp80.000 = Rp20.000.',
+              'Harga bayar = Rp80.000 − Rp20.000 = <b>Rp60.000</b>.',
             ],
           },
         ],
@@ -492,64 +611,746 @@ const MAPEL_MODUL = {
       {
         judul: 'Operasi Hitung Bersusun & Porogapit',
         ringkas: [
-          'Penjumlahan dan pengurangan bersusun selalu dikerjakan dari kolom satuan (kanan ke kiri).',
-          'Jika angka atas lebih kecil pada pengurangan, pinjam 1 puluhan dari kolom di kirinya.',
-          'Pada porogapit, ulangi langkah: bagi, kali, kurang, lalu turunkan angka berikutnya.',
+          'Penjumlahan dan pengurangan bersusun selalu dikerjakan mulai dari kolom satuan (kanan ke kiri).',
+          'Jika angka atas lebih kecil pada pengurangan, tukar 1 puluhan menjadi 10 satuan.',
+          'Pada pembagian porogapit, ulangi urutan: bagi, kali, kurang, lalu turunkan angka berikutnya.',
         ],
-        tips: 'Pastikan sisa pembagian sementara selalu lebih kecil daripada pembaginya.',
+        tips: 'Pastikan sisa pembagian sementara selalu lebih kecil daripada bilangan pembaginya.',
         lab: 'blok',
         soal: [
           {
-            tanya: 'Berapa hasil 63 − 28?',
-            opsi: ['45', '35', '91', '34'],
+            tanya: 'Berapakah hasil 63 − 28?',
+            opsi: ['34', '35', '45', '91'],
             kunci: '35',
             jebakan: {
-              45: 'Tukar satu puluhan menjadi 10 satuan. Sekarang ada 13 satuan dan tersisa 5 puluhan.',
-              91: 'Perhatikan tandanya: minus berarti dikurangi.',
               34: 'Hitung ulang 13 − 8 = 5, bukan 4.',
+              45: 'Tukar satu puluhan menjadi 10 satuan. Sekarang ada 13 satuan dan tersisa 5 puluhan.',
+              91: 'Perhatikan tanda operasinya: minus berarti dikurangi, bukan ditambah.',
             },
             langkah: [
-              'Pinjam 1 puluhan: 6 jadi 5, 3 jadi 13.',
-              '13 − 8 = 5 dan 5 − 2 = 3.',
-              'Hasilnya adalah <b>35</b>.',
+              'Tukar 1 puluhan: 6 menjadi 5 dan 3 menjadi 13.',
+              'Hitung 13 − 8 = 5 dan 5 − 2 = 3, sehingga hasilnya <b>35</b>.',
             ],
           },
           {
-            tanya: 'Berapa hasil 156 ÷ 4?',
-            opsi: ['29', '39', '31', '38'],
+            tanya: 'Berapakah hasil 156 ÷ 4?',
+            opsi: ['29', '31', '38', '39'],
             kunci: '39',
             jebakan: {
-              29: '15 ÷ 4 = 3 sisa 3. Jika memilih 2, sisanya 7 (≥ 4).',
-              31: 'Sisa 3 jangan dibuang; turunkan 6 menjadi 36.',
-              38: '36 ÷ 4 = 9 tepat, bukan 8.',
+              29: 'Pembagian 15 ÷ 4 menghasilkan 3 sisa 3; jika memilih 2, sisanya 7 (lebih besar dari 4).',
+              31: 'Sisa 3 jangan dibuang; turunkan angka 6 menjadi 36.',
+              38: 'Hasil 36 ÷ 4 adalah 9 tepat, bukan 8.',
             },
             langkah: [
               'Ambil 15 ÷ 4 = 3, sisa 3.',
-              'Turunkan 6 menjadi 36.',
-              '36 ÷ 4 = 9, jadi hasilnya <b>39</b>.',
+              'Turunkan angka 6 menjadi 36, lalu 36 ÷ 4 = 9. Hasil akhirnya <b>39</b>.',
+            ],
+          },
+          {
+            tanya: 'Berapakah hasil 27 × 14?',
+            opsi: ['358', '368', '378', '388'],
+            kunci: '378',
+            jebakan: {
+              358: 'Periksa kembali penjumlahan simpanan pada kolom puluhan.',
+              368: 'Hasil 108 + 270 adalah 378, bukan 368.',
+              388: 'Ada kelebihan 1 puluhan saat menjumlahkan hasil parsial.',
+            },
+            langkah: [
+              'Pecah 14 menjadi 10 + 4.',
+              'Hitung (27 × 10) + (27 × 4) = 270 + 108 = <b>378</b>.',
+            ],
+          },
+          {
+            tanya: 'Sebanyak 48 siswa akan berangkat berkemah dengan mobil berkapasitas 7 siswa per mobil. Berapakah jumlah mobil paling sedikit yang harus disiapkan?',
+            opsi: ['6 mobil', '7 mobil', '8 mobil', '9 mobil'],
+            kunci: '7 mobil',
+            jebakan: {
+              '6 mobil': 'Enam mobil hanya memuat 42 siswa; masih ada 6 siswa yang belum mendapat tempat.',
+              '8 mobil': 'Tujuh mobil sudah cukup untuk menampung hingga 49 siswa.',
+              '9 mobil': 'Jumlah ini melebihi kebutuhan paling sedikit.',
+            },
+            langkah: [
+              'Bagi 48 ÷ 7 = 6 sisa 6 siswa.',
+              'Sisa 6 siswa tetap memerlukan 1 mobil lagi, jadi dibutuhkan 6 + 1 = <b>7 mobil</b>.',
+            ],
+          },
+          {
+            tanya: 'Di koperasi sekolah tersedia 125 buku tulis. Hari ini terjual 48 buku, lalu datang kiriman 60 buku baru. Berapakah banyak buku tulis sekarang?',
+            opsi: ['113 buku', '127 buku', '137 buku', '147 buku'],
+            kunci: '137 buku',
+            jebakan: {
+              '113 buku': 'Sisa setelah terjual adalah 77 buku; tambahkan 60 buku kiriman baru.',
+              '127 buku': 'Periksa kembali penjumlahan puluhan: 77 + 60 = 137.',
+              '147 buku': 'Periksa kembali pengurangan 125 − 48 = 77, bukan 87.',
+            },
+            langkah: [
+              'Sisa buku setelah terjual: 125 − 48 = 77 buku.',
+              'Tambah kiriman baru: 77 + 60 = <b>137 buku</b>.',
             ],
           },
         ],
       },
       {
-        judul: 'Rasio, Data & Peluang',
+        judul: 'Rasio, Skala, Data & Peluang',
         ringkas: [
           'Rasio membandingkan dua besaran dengan satuan yang sama.',
-          'Rata-rata = jumlah seluruh nilai dibagi banyaknya data.',
-          'Pada perbandingan berbalik nilai, makin banyak pekerja berarti makin sedikit waktu yang dibutuhkan.',
+          'Rata-rata adalah jumlah seluruh nilai dibagi banyaknya data, sedangkan modus adalah nilai yang paling sering muncul.',
+          'Pada perbandingan berbalik nilai, makin banyak pekerja berarti makin sedikit waktu yang diperlukan.',
         ],
-        tips: 'Baca ulang apakah hubungan dua besaran searah (senilai) atau berlawanan (berbalik nilai).',
+        tips: 'Cermati lebih dahulu apakah hubungan dua besaran searah (senilai) atau berlawanan (berbalik nilai).',
         lab: 'pecahan',
         soal: [
           {
-            tanya: '6 tukang menyelesaikan pagar dalam 12 hari. Berapa hari jika dikerjakan 8 tukang?',
-            opsi: ['16', '9', '10', '14'],
-            kunci: '9',
+            tanya: 'Sebanyak 6 tukang menyelesaikan pagar dalam 12 hari. Jika pekerjaan yang sama dikerjakan 8 tukang dengan kecepatan sama, berapa hari pekerjaan itu selesai?',
+            opsi: ['9 hari', '10 hari', '14 hari', '16 hari'],
+            kunci: '9 hari',
             jebakan: {
-              16: 'Ini berbalik nilai, bukan senilai. Tukang bertambah berarti hari berkurang.',
-              10: 'Hari tidak sekadar berkurang 2; hitung total kerja 6 × 12 = 72 dulu.',
+              '10 hari': 'Waktu tidak sekadar berkurang 2 hari; hitung dahulu total kerja 6 × 12 = 72.',
+              '14 hari': 'Pekerja bertambah sehingga waktu seharusnya berkurang, bukan bertambah.',
+              '16 hari': 'Ini perbandingan berbalik nilai, bukan senilai.',
             },
-            langkah: ['Total kerja = 6 × 12 = 72 hari-orang.', 'Dibagi 8 tukang: 72 ÷ 8 = <b>9 hari</b>.'],
+            langkah: [
+              'Total kerja = 6 × 12 = 72 hari-orang.',
+              'Dibagi 8 tukang: 72 ÷ 8 = <b>9 hari</b>.',
+            ],
+          },
+          {
+            tanya: 'Perbandingan banyak kelereng biru dan merah milik Raka adalah 2 : 5. Jika jumlah kelereng biru ada 12 butir, berapakah banyak kelereng merah?',
+            opsi: ['15 butir', '24 butir', '30 butir', '42 butir'],
+            kunci: '30 butir',
+            jebakan: {
+              '15 butir': 'Satu bagian rasio bernilai 12 ÷ 2 = 6 butir, bukan 3 butir.',
+              '24 butir': 'Angka 24 adalah 4 bagian, sedangkan kelereng merah memiliki 5 bagian.',
+              '42 butir': 'Angka 42 adalah jumlah seluruh kelereng biru dan merah, bukan merah saja.',
+            },
+            langkah: [
+              'Nilai 1 bagian = 12 ÷ 2 = 6 butir.',
+              'Kelereng merah = 5 × 6 = <b>30 butir</b>.',
+            ],
+          },
+          {
+            tanya: 'Nilai ulangan IPA Rani adalah 7, 8, 9, 8, dan 8. Berapakah nilai rata-rata ulangan Rani?',
+            opsi: ['7,5', '8', '8,2', '8,5'],
+            kunci: '8',
+            jebakan: {
+              '7,5': 'Jumlah semua nilai adalah 40, lalu bagi dengan 5 ulangan.',
+              '8,2': 'Periksa kembali penjumlahan 7 + 8 + 9 + 8 + 8 = 40.',
+              '8,5': 'Jangan hanya merata-ratakan nilai tertinggi dan terendah.',
+            },
+            langkah: [
+              'Jumlah nilai = 7 + 8 + 9 + 8 + 8 = 40.',
+              'Rata-rata = 40 ÷ 5 = <b>8</b>.',
+            ],
+          },
+          {
+            tanya: 'Pada sebuah peta berskala 1 : 200.000, jarak Kota A ke Kota B adalah 4 cm. Berapakah jarak sebenarnya kedua kota tersebut?',
+            opsi: ['0,8 km', '8 km', '80 km', '800 km'],
+            kunci: '8 km',
+            jebakan: {
+              '0,8 km': 'Ingat bahwa 1 km = 100.000 cm, bukan 1.000.000 cm.',
+              '80 km': 'Pembagian 800.000 cm dengan 100.000 menghasilkan 8 km, bukan 80 km.',
+              '800 km': 'Satuan cm belum diubah menjadi kilometer.',
+            },
+            langkah: [
+              'Jarak sebenarnya = 4 × 200.000 cm = 800.000 cm.',
+              'Karena 1 km = 100.000 cm, maka 800.000 ÷ 100.000 = <b>8 km</b>.',
+            ],
+          },
+          {
+            tanya: 'Di dalam kantong terdapat 3 bola kuning, 4 bola hijau, dan 5 bola biru. Jika satu bola diambil secara acak, berapakah peluang terambilnya bola hijau?',
+            opsi: ['1/4', '1/3', '5/12', '1/2'],
+            kunci: '1/3',
+            jebakan: {
+              '1/4': 'Peluang 1/4 (3/12) adalah peluang bola kuning.',
+              '5/12': 'Peluang 5/12 adalah peluang bola biru.',
+              '1/2': 'Bola hijau berjumlah 4 dari total 12 bola, bukan setengahnya.',
+            },
+            langkah: [
+              'Jumlah semua bola = 3 + 4 + 5 = 12 bola.',
+              'Peluang bola hijau = 4/12 = <b>1/3</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'FPB, KPK & Pola Bilangan',
+        minKelas: 4,
+        maxKelas: 6,
+        ringkas: [
+          'KPK (Kelipatan Persekutuan Terkecil) dipakai untuk soal jadwal yang bertemu atau menyala bersamaan lagi.',
+          'FPB (Faktor Persekutuan Terbesar) dipakai untuk membagi beberapa jenis barang ke dalam paket sama banyak.',
+          'Pola bilangan dapat dikenali dengan mengamati selisih tetap atau hasil kali antar suku berurutan.',
+        ],
+        tips: 'Bertemu bersamaan lagi = cari KPK; membagi rata ke paket terbanyak = cari FPB.',
+        soal: [
+          {
+            tanya: 'Kelipatan persekutuan terkecil (KPK) dari 6 dan 8 adalah ....',
+            opsi: ['12', '16', '24', '48'],
+            kunci: '24',
+            jebakan: {
+              12: 'Bilangan 12 habis dibagi 6, tetapi tidak habis dibagi 8.',
+              16: 'Bilangan 16 habis dibagi 8, tetapi tidak habis dibagi 6.',
+              48: 'Bilangan 48 memang kelipatan bersama, tetapi bukan yang terkecil.',
+            },
+            langkah: [
+              'Kelipatan 6: 6, 12, 18, <b>24</b>, ....',
+              'Kelipatan 8: 8, 16, <b>24</b>, 32, .... Jadi KPK-nya adalah <b>24</b>.',
+            ],
+          },
+          {
+            tanya: 'Faktor persekutuan terbesar (FPB) dari 18 dan 24 adalah ....',
+            opsi: ['3', '6', '8', '12'],
+            kunci: '6',
+            jebakan: {
+              3: 'Angka 3 adalah faktor bersama, tetapi masih ada yang lebih besar.',
+              8: 'Angka 8 membagi 24, tetapi tidak membagi habis 18.',
+              12: 'Angka 12 membagi 24, tetapi tidak membagi habis 18.',
+            },
+            langkah: [
+              'Faktor 18: 1, 2, 3, <b>6</b>, 9, 18.',
+              'Faktor 24: 1, 2, 3, 4, <b>6</b>, 8, 12, 24. Faktor bersama terbesarnya adalah <b>6</b>.',
+            ],
+          },
+          {
+            tanya: 'Lampu taman A menyala setiap 4 menit, sedangkan lampu taman B menyala setiap 6 menit. Jika pukul 18.00 keduanya menyala bersamaan, pada pukul berapakah keduanya menyala bersamaan lagi?',
+            opsi: ['18.06', '18.10', '18.12', '18.24'],
+            kunci: '18.12',
+            jebakan: {
+              '18.06': 'Enam menit habis dibagi 6, tetapi belum habis dibagi 4.',
+              '18.10': 'Jangan menjumlahkan 4 + 6; gunakan KPK dari 4 dan 6.',
+              '18.24': 'Dua puluh empat memang kelipatan bersama, tetapi yang pertama adalah 12 menit.',
+            },
+            langkah: [
+              'Cari KPK dari 4 dan 6, yaitu 12 menit.',
+              'Tambahkan ke pukul 18.00: 18.00 + 12 menit = <b>18.12</b>.',
+            ],
+          },
+          {
+            tanya: 'Ibu menyiapkan 24 jeruk dan 36 apel untuk dibagikan ke dalam beberapa parsel dengan isi sama banyak. Berapakah jumlah parsel terbanyak yang dapat dibuat?',
+            opsi: ['6 parsel', '8 parsel', '12 parsel', '18 parsel'],
+            kunci: '12 parsel',
+            jebakan: {
+              '6 parsel': 'Enam memang bisa membagi keduanya, tetapi masih ada pembagi bersama yang lebih besar.',
+              '8 parsel': 'Jumlah 36 apel tidak habis dibagi 8.',
+              '18 parsel': 'Jumlah 24 jeruk tidak habis dibagi 18.',
+            },
+            langkah: [
+              'Cari FPB dari 24 dan 36.',
+              'Faktor persekutuan terbesarnya adalah <b>12 parsel</b> (masing-masing 2 jeruk dan 3 apel).',
+            ],
+          },
+          {
+            tanya: 'Perhatikan pola bilangan berikut: 3, 7, 11, 15, .... Bilangan ketujuh pada pola tersebut adalah ....',
+            opsi: ['19', '23', '27', '31'],
+            kunci: '27',
+            jebakan: {
+              19: 'Bilangan 19 adalah suku kelima, bukan suku ketujuh.',
+              23: 'Bilangan 23 adalah suku keenam.',
+              31: 'Bilangan 31 adalah suku kedelapan.',
+            },
+            langkah: [
+              'Selisih tiap langkah adalah +4.',
+              'Lanjutkan: suku ke-5 = 19, suku ke-6 = 23, suku ke-7 = <b>27</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Pengukuran Waktu, Panjang, Berat & Kecepatan',
+        minKelas: 2,
+        maxKelas: 6,
+        ringkas: [
+          'Satu jam = 60 menit; 1 meter = 100 sentimeter; 1 kilogram = 1.000 gram.',
+          'Durasi kegiatan dihitung dengan mengurangi waktu selesai oleh waktu mulai.',
+          'Kecepatan tetap dirumuskan sebagai jarak dibagi waktu tempuh.',
+        ],
+        tips: 'Samakan satuan panjang atau waktu terlebih dahulu sebelum menjumlahkan atau membagi.',
+        lab: 'jam',
+        soal: [
+          {
+            tanya: 'Pita milik Sari panjangnya 2 m lebih 35 cm. Berapakah panjang pita tersebut dalam sentimeter?',
+            opsi: ['55 cm', '205 cm', '235 cm', '2.035 cm'],
+            kunci: '235 cm',
+            jebakan: {
+              '55 cm': 'Ingat bahwa 1 m = 100 cm, bukan 10 cm.',
+              '205 cm': 'Tambahkan 35 cm ke 200 cm, bukan 5 cm.',
+              '2.035 cm': 'Angka 2 m sama dengan 200 cm, bukan 2.000 cm.',
+            },
+            langkah: [
+              'Ubah 2 m menjadi 200 cm.',
+              'Jumlahkan: 200 cm + 35 cm = <b>235 cm</b>.',
+            ],
+          },
+          {
+            tanya: 'Lomba menggambar dimulai pukul 08.15 dan selesai pukul 09.45. Berapa lama lomba tersebut berlangsung?',
+            opsi: ['1 jam 15 menit', '1 jam 30 menit', '1 jam 45 menit', '2 jam 30 menit'],
+            kunci: '1 jam 30 menit',
+            jebakan: {
+              '1 jam 15 menit': 'Selisih menit dari 15 ke 45 adalah 30 menit.',
+              '1 jam 45 menit': 'Kurangkan 45 menit dengan 15 menit.',
+              '2 jam 30 menit': 'Selisih jam dari 08 ke 09 adalah 1 jam.',
+            },
+            langkah: [
+              'Dari 08.15 ke 09.15 adalah 1 jam.',
+              'Dari 09.15 ke 09.45 adalah 30 menit, jadi totalnya <b>1 jam 30 menit</b>.',
+            ],
+          },
+          {
+            tanya: 'Ibu membeli 1,5 kg gula dan 500 g tepung. Berapakah berat seluruh belanjaan Ibu dalam gram?',
+            opsi: ['650 g', '1.550 g', '2.000 g', '2.500 g'],
+            kunci: '2.000 g',
+            jebakan: {
+              '650 g': 'Satuan kg harus dikali 1.000 untuk diubah menjadi gram.',
+              '1.550 g': 'Tepung seberat 500 g, bukan 50 g.',
+              '2.500 g': 'Periksa kembali 1.500 + 500 = 2.000.',
+            },
+            langkah: [
+              'Ubah 1,5 kg = 1.500 g.',
+              'Jumlahkan: 1.500 g + 500 g = <b>2.000 g</b>.',
+            ],
+          },
+          {
+            tanya: 'Sebuah bus melaju dengan kecepatan tetap 60 km/jam selama 2 jam 30 menit. Berapakah jarak yang ditempuh bus tersebut?',
+            opsi: ['120 km', '138 km', '150 km', '180 km'],
+            kunci: '150 km',
+            jebakan: {
+              '120 km': 'Jarak 120 km baru untuk 2 jam; tambahkan jarak selama 30 menit (setengah jam).',
+              '138 km': 'Ingat 30 menit adalah 0,5 jam, bukan 0,3 jam.',
+              '180 km': 'Jarak 180 km adalah untuk 3 jam penuh.',
+            },
+            langkah: [
+              'Ubah 2 jam 30 menit = 2,5 jam.',
+              'Jarak = 60 km/jam × 2,5 jam = <b>150 km</b>.',
+            ],
+          },
+          {
+            tanya: 'Dina bersepeda sejauh 12 km dalam waktu 40 menit. Jika kecepatannya tetap, berapa menit waktu yang diperlukan untuk menempuh 18 km?',
+            opsi: ['48 menit', '50 menit', '60 menit', '72 menit'],
+            kunci: '60 menit',
+            jebakan: {
+              '48 menit': 'Jarak bertambah 1,5 kali lipat (18 ÷ 12 = 1,5), bukan 1,2 kali.',
+              '50 menit': 'Jangan sekadar menambah selisih jarak ke menit.',
+              '72 menit': 'Hitung waktu per 6 km: 20 menit, lalu kalikan 3 untuk 18 km.',
+            },
+            langkah: [
+              'Untuk 12 km perlu 40 menit, artinya setiap 6 km perlu 20 menit.',
+              'Karena 18 km = 3 × 6 km, maka waktunya 3 × 20 = <b>60 menit</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Bangun Datar, Sudut, Keliling & Luas',
+        minKelas: 3,
+        maxKelas: 6,
+        ringkas: [
+          'Sudut siku-siku besarnya tepat 90°, sudut lancip kurang dari 90°, dan sudut tumpul antara 90° sampai 180°.',
+          'Keliling adalah jumlah panjang seluruh sisi terluar, sedangkan luas adalah ukuran daerah di dalamnya.',
+          'Luas segitiga = 1/2 × alas × tinggi.',
+        ],
+        tips: 'Jangan lupa membagi dua saat menghitung luas segitiga.',
+        soal: [
+          {
+            tanya: 'Sudut yang besarnya 125° termasuk jenis sudut ....',
+            opsi: ['lancip', 'siku-siku', 'tumpul', 'lurus'],
+            kunci: 'tumpul',
+            jebakan: {
+              lancip: 'Sudut lancip besarnya kurang dari 90°.',
+              'siku-siku': 'Sudut siku-siku besarnya tepat 90°.',
+              lurus: 'Sudut lurus besarnya tepat 180°.',
+            },
+            langkah: [
+              'Bandingkan 125° dengan 90° dan 180°.',
+              'Karena 90° < 125° < 180°, sudut tersebut adalah sudut <b>tumpul</b>.',
+            ],
+          },
+          {
+            tanya: 'Sebuah segitiga memiliki alas 10 cm dan tinggi 6 cm. Berapakah luas segitiga tersebut?',
+            opsi: ['16 cm²', '30 cm²', '32 cm²', '60 cm²'],
+            kunci: '30 cm²',
+            jebakan: {
+              '16 cm²': 'Luas tidak dihitung dengan menjumlahkan alas dan tinggi.',
+              '32 cm²': 'Gunakan rumus 1/2 × alas × tinggi.',
+              '60 cm²': 'Angka 60 adalah alas × tinggi; jangan lupa dibagi 2.',
+            },
+            langkah: [
+              'Gunakan rumus luas segitiga: 1/2 × alas × tinggi.',
+              'Hitung 1/2 × 10 × 6 = <b>30 cm²</b>.',
+            ],
+          },
+          {
+            tanya: 'Taman berbentuk persegi panjang memiliki panjang 12 m dan lebar 8 m. Jika di sekeliling taman akan dipasang pagar, berapakah panjang pagar yang dibutuhkan?',
+            opsi: ['20 m', '40 m', '48 m', '96 m'],
+            kunci: '40 m',
+            jebakan: {
+              '20 m': 'Panjang 20 m baru dua sisi (1 panjang + 1 lebar), belum keempat sisinya.',
+              '48 m': 'Periksa kembali 2 × (12 + 8).',
+              '96 m': 'Angka 96 m² adalah luas taman, sedangkan pagar mengikuti keliling.',
+            },
+            langkah: [
+              'Pagar dipasang mengelilingi tepi taman sehingga dicari kelilingnya.',
+              'Keliling = 2 × (12 + 8) = 2 × 20 = <b>40 m</b>.',
+            ],
+          },
+          {
+            tanya: 'Banyak sumbu simetri lipat pada sebuah persegi adalah ....',
+            opsi: ['1', '2', '4', '6'],
+            kunci: '4',
+            jebakan: {
+              1: 'Persegi bisa dilipat simetris lebih dari satu arah.',
+              2: 'Dua sumbu simetri dimiliki persegi panjang, sedangkan persegi memiliki tambahan 2 lipatan diagonal.',
+              6: 'Persegi hanya memiliki 2 lipatan tengah dan 2 lipatan diagonal.',
+            },
+            langkah: [
+              'Persegi dapat dilipat simetris secara tegak, mendatar, serta dua arah diagonal.',
+              'Total sumbu simetri lipatnya ada <b>4</b>.',
+            ],
+          },
+          {
+            tanya: 'Lantai ruang kelas berukuran 6 m × 4 m akan dipasangi ubin persegi berukuran sisi 50 cm. Berapakah banyak ubin yang dibutuhkan?',
+            opsi: ['48 ubin', '80 ubin', '96 ubin', '120 ubin'],
+            kunci: '96 ubin',
+            jebakan: {
+              '48 ubin': 'Satu meter persegi (100 cm × 100 cm) memuat 4 ubin 50 cm × 50 cm, bukan 2 ubin.',
+              '80 ubin': 'Hitung luas lantai 24 m² dikali 4 ubin per m².',
+              '120 ubin': 'Periksa kembali hasil perkalian 24 × 4.',
+            },
+            langkah: [
+              'Luas lantai = 600 cm × 400 cm = 240.000 cm².',
+              'Luas 1 ubin = 50 × 50 = 2.500 cm², sehingga banyak ubin = 240.000 ÷ 2.500 = <b>96 ubin</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Bangun Ruang & Volume',
+        minKelas: 5,
+        maxKelas: 9,
+        ringkas: [
+          'Kubus memiliki 6 sisi berbentuk persegi yang sama besar; volumenya s × s × s.',
+          'Balok memiliki panjang (p), lebar (l), dan tinggi (t); volumenya p × l × t.',
+          'Hubungan satuan isi yang penting: 1 liter = 1 dm³ = 1.000 cm³.',
+        ],
+        tips: 'Pastikan panjang, lebar, dan tinggi memakai satuan yang sama sebelum dikalikan.',
+        soal: [
+          {
+            tanya: 'Banyak rusuk yang dimiliki sebuah kubus adalah ....',
+            opsi: ['6', '8', '12', '16'],
+            kunci: '12',
+            jebakan: {
+              6: 'Angka 6 adalah banyak sisi kubus, bukan rusuknya.',
+              8: 'Angka 8 adalah banyak titik sudut kubus.',
+              16: 'Kubus memiliki 4 rusuk alas, 4 rusuk atas, dan 4 rusuk tegak.',
+            },
+            langkah: [
+              'Hitung 4 rusuk di bawah + 4 rusuk di atas + 4 rusuk tegak.',
+              'Total rusuk kubus adalah <b>12</b>.',
+            ],
+          },
+          {
+            tanya: 'Sebuah kubus memiliki panjang rusuk 5 cm. Berapakah volume kubus tersebut?',
+            opsi: ['25 cm³', '75 cm³', '125 cm³', '150 cm³'],
+            kunci: '125 cm³',
+            jebakan: {
+              '25 cm³': 'Angka 25 adalah luas satu sisi persegi (5 × 5).',
+              '75 cm³': 'Volume adalah 5 × 5 × 5, bukan 5 × 15.',
+              '150 cm³': 'Angka 150 cm² adalah luas permukaan kubus (6 × 25), bukan volumenya.',
+            },
+            langkah: [
+              'Gunakan rumus volume kubus: s × s × s.',
+              'Hitung 5 × 5 × 5 = <b>125 cm³</b>.',
+            ],
+          },
+          {
+            tanya: 'Sebuah kotak balok berukuran panjang 10 cm, lebar 6 cm, dan tinggi 4 cm. Berapakah volumenya?',
+            opsi: ['20 cm³', '60 cm³', '200 cm³', '240 cm³'],
+            kunci: '240 cm³',
+            jebakan: {
+              '20 cm³': 'Volume diperoleh dengan perkalian, bukan penjumlahan 10 + 6 + 4.',
+              '60 cm³': 'Angka 60 adalah luas alas balok (10 × 6), belum dikali tinggi.',
+              '200 cm³': 'Periksa kembali 60 × 4 = 240.',
+            },
+            langkah: [
+              'Volume balok = p × l × t.',
+              'Hitung 10 × 6 × 4 = <b>240 cm³</b>.',
+            ],
+          },
+          {
+            tanya: 'Akuarium balok berukuran panjang 50 cm, lebar 30 cm, dan tinggi 40 cm diisi air penuh. Berapa liter air di dalam akuarium tersebut?',
+            opsi: ['6 liter', '12 liter', '60 liter', '600 liter'],
+            kunci: '60 liter',
+            jebakan: {
+              '6 liter': 'Volume 60.000 cm³ dibagi 1.000 menghasilkan 60 liter, bukan 6 liter.',
+              '12 liter': 'Periksa kembali perkalian 50 × 30 × 40 = 60.000 cm³.',
+              '600 liter': 'Ingat 1 liter = 1.000 cm³, bukan 100 cm³.',
+            },
+            langkah: [
+              'Volume = 50 × 30 × 40 = 60.000 cm³.',
+              'Karena 1 liter = 1.000 cm³, maka 60.000 ÷ 1.000 = <b>60 liter</b>.',
+            ],
+          },
+          {
+            tanya: 'Sebuah bak mandi balok berluas alas 2.000 cm² berisi 50 liter air. Berapakah ketinggian permukaan air di dalam bak tersebut?',
+            opsi: ['15 cm', '20 cm', '25 cm', '40 cm'],
+            kunci: '25 cm',
+            jebakan: {
+              '15 cm': 'Ubah 50 liter menjadi 50.000 cm³, lalu bagi dengan 2.000 cm².',
+              '20 cm': 'Hasil 20 × 2.000 adalah 40.000 cm³ (40 liter).',
+              '40 cm': 'Hasil 40 × 2.000 adalah 80.000 cm³ (80 liter).',
+            },
+            langkah: [
+              'Ubah 50 liter = 50.000 cm³.',
+              'Tinggi air = Volume ÷ Luas alas = 50.000 ÷ 2.000 = <b>25 cm</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Bilangan Bulat & Operasi Aljabar',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Bilangan negatif semakin jauh di kiri nol, nilainya semakin kecil (misalnya −8 < −3).',
+          'Mengurangi bilangan negatif sama dengan menjumlahkan lawannya: a − (−b) = a + b.',
+          'Dalam aljabar, hanya suku sejenis (variabel dan pangkat sama) yang dapat dijumlahkan atau dikurangkan.',
+        ],
+        tips: 'Bayangkan garis bilangan atau termometer saat menghitung penjumlahan dan pengurangan bilangan negatif.',
+        soal: [
+          {
+            tanya: 'Suhu ruang pendingin mula-mula −4°C. Setelah listrik padam, suhunya naik 9°C. Berapakah suhu ruang pendingin sekarang?',
+            opsi: ['−13°C', '−5°C', '5°C', '13°C'],
+            kunci: '5°C',
+            jebakan: {
+              '−13°C': 'Suhu naik berarti bergerak ke kanan pada garis bilangan (+9), bukan dikurangi.',
+              '−5°C': 'Dari −4 naik 4 sudah mencapai 0°C, lalu naik 5 lagi menjadi +5°C.',
+              '13°C': 'Tanda negatif pada −4 tidak boleh diabaikan.',
+            },
+            langkah: [
+              'Hitung −4 + 9.',
+              'Hasilnya adalah <b>5°C</b>.',
+            ],
+          },
+          {
+            tanya: 'Hasil dari 12 − (−7) + (−5) adalah ....',
+            opsi: ['0', '10', '14', '24'],
+            kunci: '14',
+            jebakan: {
+              0: 'Ingat bahwa 12 − (−7) = 12 + 7 = 19, bukan 12 − 7.',
+              10: 'Periksa kembali 19 − 5 = 14.',
+              24: 'Bagian + (−5) berarti dikurangi 5, bukan ditambah 5.',
+            },
+            langkah: [
+              'Ubah tanda: 12 + 7 − 5.',
+              'Hitung berurutan: 19 − 5 = <b>14</b>.',
+            ],
+          },
+          {
+            tanya: 'Bentuk paling sederhana dari 4x + 3y − 2x + 5y adalah ....',
+            opsi: ['2x + 8y', '2x − 2y', '6x + 8y', '10xy'],
+            kunci: '2x + 8y',
+            jebakan: {
+              '2x − 2y': 'Tanda di depan 5y adalah positif, sehingga 3y + 5y = 8y.',
+              '6x + 8y': 'Perhatikan tanda minus di depan 2x: 4x − 2x = 2x.',
+              '10xy': 'Suku bervariabel x dan y tidak sejenis sehingga tidak dapat digabung.',
+            },
+            langkah: [
+              'Kelompokkan suku sejenis: (4x − 2x) + (3y + 5y).',
+              'Hasil penyederhanaannya adalah <b>2x + 8y</b>.',
+            ],
+          },
+          {
+            tanya: 'Jika nilai a = −3 dan b = 4, berapakah nilai dari 2a + 3b?',
+            opsi: ['−18', '−6', '6', '18'],
+            kunci: '6',
+            jebakan: {
+              '−18': 'Nilai 3b adalah positif 12, bukan negatif.',
+              '−6': 'Hitung −6 + 12 = +6, bukan −6.',
+              18: 'Nilai 2a = 2 × (−3) = −6, bukan +6.',
+            },
+            langkah: [
+              'Substitusi nilai: 2(−3) + 3(4) = −6 + 12.',
+              'Hasilnya adalah <b>6</b>.',
+            ],
+          },
+          {
+            tanya: 'Keliling sebuah persegi panjang adalah 38 cm. Jika panjangnya (x + 5) cm dan lebarnya x cm, berapakah nilai x?',
+            opsi: ['5', '7', '12', '14'],
+            kunci: '7',
+            jebakan: {
+              5: 'Jika x = 5, kelilingnya 2(10 + 5) = 30 cm.',
+              12: 'Jika x = 12, kelilingnya 2(17 + 12) = 58 cm.',
+              14: 'Ingat bahwa 2x + 5 = 19, sehingga 2x = 14 dan x = 7.',
+            },
+            langkah: [
+              'Keliling = 2(p + l) → 2(x + 5 + x) = 38 → 2x + 5 = 19.',
+              'Kurangi 5 di kedua ruas: 2x = 14, jadi x = <b>7</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'SPLDV, Fungsi Linear & Pythagoras',
+        minKelas: 8,
+        maxKelas: 9,
+        ringkas: [
+          'Pada fungsi linear f(x) = mx + c, nilai m adalah gradien (kemiringan garis) dan c adalah titik potong sumbu-y.',
+          'Sistem persamaan linear dua variabel (SPLDV) dapat diselesaikan dengan eliminasi atau substitusi.',
+          'Pada segitiga siku-siku berlaku a² + b² = c² dengan c sebagai sisi miring terpanjang.',
+        ],
+        tips: 'Pada soal cerita SPLDV, tuliskan terlebih dahulu pemisalan variabel x dan y secara jelas.',
+        soal: [
+          {
+            tanya: 'Diketahui fungsi f(x) = 3x − 4. Berapakah nilai f(5)?',
+            opsi: ['7', '11', '15', '19'],
+            kunci: '11',
+            jebakan: {
+              7: 'Kalikan 3 × 5 = 15 terlebih dahulu sebelum dikurangi 4.',
+              15: 'Jangan lupa mengurangkan dengan 4.',
+              19: 'Operasinya dikurangi 4, bukan ditambah 4.',
+            },
+            langkah: [
+              'Ganti x dengan 5: f(5) = 3(5) − 4.',
+              'Hitung 15 − 4 = <b>11</b>.',
+            ],
+          },
+          {
+            tanya: 'Gradien garis yang melalui titik A(1, 2) dan B(4, 11) adalah ....',
+            opsi: ['2', '3', '4', '9'],
+            kunci: '3',
+            jebakan: {
+              2: 'Hitung (11 − 2) ÷ (4 − 1) = 9 ÷ 3.',
+              4: 'Selisih x adalah 4 − 1 = 3.',
+              9: 'Angka 9 adalah selisih y saja, belum dibagi selisih x.',
+            },
+            langkah: [
+              'Gunakan rumus gradien m = (y₂ − y₁) / (x₂ − x₁).',
+              'Hitung m = (11 − 2) / (4 − 1) = 9 / 3 = <b>3</b>.',
+            ],
+          },
+          {
+            tanya: 'Harga 2 buku dan 1 pena adalah Rp11.000, sedangkan harga 1 buku dan 1 pena adalah Rp7.000. Berapakah harga 1 buku?',
+            opsi: ['Rp3.000', 'Rp4.000', 'Rp5.000', 'Rp6.000'],
+            kunci: 'Rp4.000',
+            jebakan: {
+              'Rp3.000': 'Rp3.000 adalah harga 1 pena, bukan 1 buku.',
+              'Rp5.000': 'Kurangkan kedua persamaan: (2b + p) − (b + p) = 11.000 − 7.000.',
+              'Rp6.000': 'Jika buku Rp6.000, maka pena Rp1.000 dan 2 buku + 1 pena menjadi Rp13.000.',
+            },
+            langkah: [
+              'Kurangkan persamaan pertama dengan kedua: (2b + p) − (b + p) = 11.000 − 7.000.',
+              'Diperoleh b = <b>Rp4.000</b>.',
+            ],
+          },
+          {
+            tanya: 'Sebuah tangga sepanjang 5 m disandarkan pada dinding tegak. Jika kaki tangga berjarak 3 m dari dinding, berapa meter tinggi ujung atas tangga dari tanah?',
+            opsi: ['2 m', '4 m', '6 m', '8 m'],
+            kunci: '4 m',
+            jebakan: {
+              '2 m': 'Gunakan kuadrat sisi pada Teorema Pythagoras, bukan langsung mengurangkan 5 − 3.',
+              '6 m': 'Tinggi sisi siku-siku tidak mungkin melebihi panjang tangga (sisi miring).',
+              '8 m': 'Tangga adalah sisi miring terpanjang (5 m).',
+            },
+            langkah: [
+              'Hitung t² = 5² − 3² = 25 − 9 = 16.',
+              'Akar kuadrat dari 16 adalah <b>4 m</b>.',
+            ],
+          },
+          {
+            tanya: 'Tarif ojek daring adalah biaya awal Rp5.000 ditambah Rp2.000 per kilometer. Jika total ongkos perjalanan Bima adalah Rp19.000, berapakah jarak yang ditempuhnya?',
+            opsi: ['5 km', '6 km', '7 km', '9 km'],
+            kunci: '7 km',
+            jebakan: {
+              '5 km': 'Untuk 5 km, ongkosnya 5.000 + 10.000 = Rp15.000.',
+              '6 km': 'Untuk 6 km, ongkosnya 5.000 + 12.000 = Rp17.000.',
+              '9 km': 'Kurangi dulu total ongkos dengan biaya awal Rp5.000 sebelum dibagi Rp2.000.',
+            },
+            langkah: [
+              'Model fungsi: 5.000 + 2.000x = 19.000.',
+              'Kurangi 5.000: 2.000x = 14.000, sehingga x = <b>7 km</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Persamaan Kuadrat, Kesebangunan & Statistika TKA',
+        minKelas: 9,
+        maxKelas: 9,
+        ringkas: [
+          'Persamaan kuadrat ax² + bx + c = 0 dapat diselesaikan dengan pemfaktoran atau rumus kuadrat.',
+          'Dua bangun sebangun memiliki sudut bersesuaian sama besar dan perbandingan sisi bersesuaian senilai.',
+          'Median membagi data terurut tepat di tengah; perubahan satu nilai ekstrem lebih kuat memengaruhi rata-rata daripada median.',
+        ],
+        tips: 'Pada soal kesebangunan bayangan, pastikan perbandingan tinggi dan panjang bayangan ditulis sejajar.',
+        soal: [
+          {
+            tanya: 'Salah satu akar persamaan kuadrat x² − 7x + 12 = 0 adalah ....',
+            opsi: ['−4', '−3', '2', '3'],
+            kunci: '3',
+            jebakan: {
+              '−4': 'Substitusi −4 menghasilkan 16 + 28 + 12 = 56 ≠ 0.',
+              '−3': 'Cari dua bilangan yang jumlahnya −7 dan hasil kalinya +12, yaitu −3 dan −4 sehingga faktornya (x − 3)(x − 4).',
+              2: 'Substitusi 2 menghasilkan 4 − 14 + 12 = 2 ≠ 0.',
+            },
+            langkah: [
+              'Faktorkan: (x − 3)(x − 4) = 0.',
+              'Akar-akarnya adalah x = <b>3</b> atau x = 4.',
+            ],
+          },
+          {
+            tanya: 'Pada saat yang sama, tongkat setinggi 1,5 m menghasilkan bayangan sepanjang 2 m, sedangkan sebuah tiang bendera menghasilkan bayangan 8 m. Berapakah tinggi tiang bendera tersebut?',
+            opsi: ['4 m', '5 m', '6 m', '10,5 m'],
+            kunci: '6 m',
+            jebakan: {
+              '4 m': 'Bayangan tiang 4 kali lipat bayangan tongkat (8 ÷ 2 = 4), kalikan 1,5 × 4.',
+              '5 m': 'Periksa kembali perkalian 1,5 × 4.',
+              '10,5 m': 'Gunakan perbandingan senilai, bukan penjumlahan selisih bayangan.',
+            },
+            langkah: [
+              'Perbandingan senilai: tinggi / 8 = 1,5 / 2.',
+              'Tinggi tiang = 1,5 × (8 ÷ 2) = 1,5 × 4 = <b>6 m</b>.',
+            ],
+          },
+          {
+            tanya: 'Nilai rata-rata ulangan 5 siswa adalah 80. Ketika nilai seorang siswa baru digabungkan, rata-ratanya menjadi 82. Berapakah nilai siswa baru tersebut?',
+            opsi: ['84', '88', '90', '92'],
+            kunci: '92',
+            jebakan: {
+              84: 'Rata-rata naik 2 poin untuk keenam siswa, jadi siswa baru harus membawa tambahan 6 × 2 = 12 poin di atas 80.',
+              88: 'Hitung jumlah baru 6 × 82 = 492 dikurangi jumlah lama 5 × 80 = 400.',
+              90: 'Periksa kembali 492 − 400 = 92.',
+            },
+            langkah: [
+              'Jumlah nilai 5 siswa = 5 × 80 = 400; jumlah nilai 6 siswa = 6 × 82 = 492.',
+              'Nilai siswa baru = 492 − 400 = <b>92</b>.',
+            ],
+          },
+          {
+            tanya: 'Sebuah foto berukuran 20 cm × 30 cm diperbesar sebangun sehingga lebarnya menjadi 30 cm. Berapakah panjang foto setelah diperbesar?',
+            opsi: ['40 cm', '42 cm', '45 cm', '50 cm'],
+            kunci: '45 cm',
+            jebakan: {
+              '40 cm': 'Foto tidak sekadar ditambah 10 cm pada kedua sisi; skalanya 30 ÷ 20 = 1,5 kali.',
+              '42 cm': 'Kalikan 30 cm dengan faktor skala 1,5.',
+              '50 cm': 'Hasil 30 × 1,5 adalah 45 cm.',
+            },
+            langkah: [
+              'Faktor perbesaran = 30 ÷ 20 = 1,5.',
+              'Panjang baru = 30 × 1,5 = <b>45 cm</b>.',
+            ],
+          },
+          {
+            tanya: 'Data skor 7 peserta lomba adalah 60, 65, 70, 72, 75, 78, dan 98. Ukuran pemusatan manakah yang paling tahan terhadap satu skor 98 yang jauh lebih tinggi?',
+            opsi: ['Jangkauan', 'Median', 'Modus', 'Rata-rata'],
+            kunci: 'Median',
+            jebakan: {
+              Jangkauan: 'Jangkauan langsung membesar drastis karena menghitung nilai maksimum dikurangi minimum.',
+              Modus: 'Data tersebut tidak memiliki nilai yang berulang sehingga tidak bermodus.',
+              'Rata-rata': 'Rata-rata ikut tertarik naik ketika ada satu nilai ekstrem sangat tinggi.',
+            },
+            langkah: [
+              'Median hanya bergantung pada urutan nilai tengah (72), bukan besar nilai ekstrem di ujung.',
+              'Jadi ukuran yang paling tahan terhadap nilai ekstrem adalah <b>Median</b>.',
+            ],
           },
         ],
       },
@@ -560,74 +1361,756 @@ const MAPEL_MODUL = {
     lab: 'gerhana',
     bab: [
       {
-        judul: 'Bumi, Bulan & Gerhana',
+        judul: 'Bumi, Bulan, Tata Surya & Gerhana',
         ringkas: [
+          'Rotasi Bumi pada porosnya menyebabkan pergantian siang dan malam serta gerak semu harian Matahari.',
           'Gerhana Matahari terjadi ketika Bulan berada tepat di antara Matahari dan Bumi.',
-          'Daerah bayangan inti yang sangat gelap disebut umbra (gerhana total).',
-          'Daerah bayangan kabur disebut penumbra (gerhana sebagian).',
+          'Daerah bayangan inti yang sangat gelap disebut umbra (gerhana total), sedangkan bayangan kabur disebut penumbra (gerhana sebagian).',
         ],
-        tips: 'Ingat urutan Matahari, Bulan, Bumi untuk Gerhana Matahari (M-B-B).',
+        tips: 'Ingat urutan Matahari–Bulan–Bumi (M-B-B) untuk Gerhana Matahari dan M-B-Bl untuk Gerhana Bulan.',
         lab: 'gerhana',
         soal: [
           {
-            tanya: 'Saat terjadi Gerhana Matahari, benda langit yang berada di tengah adalah?',
-            opsi: ['Matahari', 'Bulan', 'Bumi', 'Mars'],
+            tanya: 'Saat terjadi Gerhana Matahari, benda langit yang berada tepat di tengah adalah ....',
+            opsi: ['Bulan', 'Bumi', 'Mars', 'Matahari'],
             kunci: 'Bulan',
             jebakan: {
-              Bumi: 'Bumi di tengah terjadi pada Gerhana Bulan, bukan Gerhana Matahari.',
-              Matahari: 'Matahari selalu menjadi sumber cahaya di ujung.',
+              Bumi: 'Bumi berada di tengah ketika terjadi Gerhana Bulan, bukan Gerhana Matahari.',
+              Mars: 'Mars berada di luar orbit Bumi sehingga tidak dapat menghalangi cahaya Matahari ke Bumi.',
+              Matahari: 'Matahari selalu menjadi sumber cahaya di salah satu ujung.',
             },
             langkah: [
-              'Gerhana Matahari terjadi karena cahaya Matahari tertutup Bulan.',
-              'Jadi posisi <b>Bulan</b> berada di antara Matahari dan Bumi.',
+              'Gerhana Matahari terjadi karena cahaya Matahari menuju Bumi tertutup oleh Bulan.',
+              'Jadi benda langit di tengah adalah <b>Bulan</b>.',
+            ],
+          },
+          {
+            tanya: 'Peristiwa pergantian siang dan malam di permukaan Bumi disebabkan oleh ....',
+            opsi: [
+              'revolusi Bulan mengelilingi Bumi',
+              'revolusi Bumi mengelilingi Matahari',
+              'rotasi Bulan pada porosnya',
+              'rotasi Bumi pada porosnya',
+            ],
+            kunci: 'rotasi Bumi pada porosnya',
+            jebakan: {
+              'revolusi Bulan mengelilingi Bumi': 'Revolusi Bulan menyebabkan perubahan fase Bulan (sabit, purnama).',
+              'revolusi Bumi mengelilingi Matahari': 'Revolusi Bumi menyebabkan pergantian musim dan perbedaan lama siang–malam.',
+              'rotasi Bulan pada porosnya': 'Rotasi Bulan tidak mengatur siang dan malam di Bumi.',
+            },
+            langkah: [
+              'Bumi berputar pada porosnya sekali setiap ±24 jam.',
+              'Bagian yang menghadap Matahari mengalami siang, jadi penyebabnya adalah <b>rotasi Bumi pada porosnya</b>.',
+            ],
+          },
+          {
+            tanya: 'Pengamat di Bumi yang tepat berada di dalam daerah bayangan umbra Bulan akan menyaksikan ....',
+            opsi: [
+              'Gerhana Bulan Sebagian',
+              'Gerhana Bulan Total',
+              'Gerhana Matahari Sebagian',
+              'Gerhana Matahari Total',
+            ],
+            kunci: 'Gerhana Matahari Total',
+            jebakan: {
+              'Gerhana Bulan Sebagian': 'Gerhana Bulan terjadi ketika Bulan masuk bayangan Bumi.',
+              'Gerhana Bulan Total': 'Gerhana Bulan terjadi saat Bulan berada di bayangan inti Bumi.',
+              'Gerhana Matahari Sebagian': 'Gerhana Matahari Sebagian diamati dari daerah penumbra.',
+            },
+            langkah: [
+              'Umbra adalah bayangan inti yang menutup cahaya Matahari sepenuhnya.',
+              'Pengamat di daerah umbra Bulan menyaksikan <b>Gerhana Matahari Total</b>.',
+            ],
+          },
+          {
+            tanya: 'Planet terbesar di Tata Surya yang tersusun atas gas dan memiliki Bintik Merah Besar adalah ....',
+            opsi: ['Jupiter', 'Mars', 'Saturnus', 'Venus'],
+            kunci: 'Jupiter',
+            jebakan: {
+              Mars: 'Mars adalah planet berbatu yang lebih kecil daripada Bumi.',
+              Saturnus: 'Saturnus adalah planet terbesar kedua yang terkenal dengan cincin esnya.',
+              Venus: 'Venus adalah planet terpanas yang ukurannya hampir sama dengan Bumi.',
+            },
+            langkah: [
+              'Planet terbesar di Tata Surya adalah <b>Jupiter</b>.',
+            ],
+          },
+          {
+            tanya: 'Pada malam hari, Bulan tampak bercahaya terang di langit meskipun bukan bintang. Mengapa hal tersebut terjadi?',
+            opsi: [
+              'Bulan menghasilkan panas sendiri di intinya',
+              'Bulan memantulkan cahaya Matahari ke Bumi',
+              'Atmosfer Bulan membakar gas di sekitarnya',
+              'Cahaya lampu dari Bumi menyinari Bulan',
+            ],
+            kunci: 'Bulan memantulkan cahaya Matahari ke Bumi',
+            jebakan: {
+              'Bulan menghasilkan panas sendiri di intinya': 'Bulan tidak memancarkan cahaya sendiri seperti bintang.',
+              'Atmosfer Bulan membakar gas di sekitarnya': 'Bulan hampir tidak memiliki atmosfer.',
+              'Cahaya lampu dari Bumi menyinari Bulan': 'Cahaya lampu kota terlalu redup untuk menerangi Bulan.',
+            },
+            langkah: [
+              'Bulan merupakan satelit alami yang tidak memiliki sumber cahaya sendiri.',
+              'Permukaannya tampak terang karena <b>memantulkan cahaya Matahari ke Bumi</b>.',
             ],
           },
         ],
       },
       {
-        judul: 'Makanan Bergizi & Pencernaan',
+        judul: 'Makanan Bergizi, Pencernaan & Pernapasan',
         ringkas: [
-          'Makanan masuk melalui mulut, kerongkongan, lambung, usus halus, lalu usus besar.',
-          'Pencernaan mekanis dilakukan oleh gigi dan gerakan lambung.',
-          'Sari makanan diserap tubuh terutama di usus halus.',
+          'Urutan saluran pencernaan manusia: mulut → kerongkongan → lambung → usus halus → usus besar → anus.',
+          'Pencernaan mekanis dilakukan gigi dan otot lambung, sedangkan sari makanan diserap terutama di usus halus.',
+          'Saat bernapas, oksigen masuk melalui hidung, tenggorokan, trakea, bronkus, hingga alveolus di paru-paru.',
         ],
-        tips: 'Urutkan organ dari atas ke bawah sambil menyentuh tubuh agar mudah diingat.',
-        lab: 'gerhana',
+        tips: 'Bedakan kerongkongan (jalur makanan ke lambung) dengan tenggorokan/trakea (jalur udara ke paru-paru).',
         soal: [
           {
-            tanya: 'Penyerapan sari-sari makanan paling utama terjadi di?',
-            opsi: ['Lambung', 'Kerongkongan', 'Usus halus', 'Mulut'],
-            kunci: 'Usus halus',
+            tanya: 'Penyerapan sari-sari makanan ke dalam aliran darah paling utama terjadi di ....',
+            opsi: ['kerongkongan', 'lambung', 'mulut', 'usus halus'],
+            kunci: 'usus halus',
             jebakan: {
-              Lambung:
-                'Lambung menghancurkan makanan dengan enzim dan asam, penyerapan utama ada di usus halus.',
-              Kerongkongan: 'Kerongkongan hanya menyalurkan makanan dari mulut ke lambung.',
+              kerongkongan: 'Kerongkongan hanya menyalurkan makanan dari mulut menuju lambung.',
+              lambung: 'Lambung melumatkan makanan dengan asam lambung dan enzim, belum menyerap sari makanan utama.',
+              mulut: 'Mulut mengunyah dan memulai pemecahan karbohidrat dengan air liur.',
             },
             langkah: [
-              'Setelah dilumatkan di mulut dan lambung, bubur makanan masuk ke usus halus.',
-              'Dinding usus halus menyerap sari makanan ke dalam darah.',
+              'Setelah dicerna halus di lambung, bubur makanan masuk ke usus halus.',
+              'Dinding berjonjot pada <b>usus halus</b> menyerap sari makanan ke dalam darah.',
+            ],
+          },
+          {
+            tanya: 'Pertukaran gas oksigen dan karbon dioksida di dalam paru-paru berlangsung pada bagian ....',
+            opsi: ['alveolus', 'bronkus', 'rongga hidung', 'trakea'],
+            kunci: 'alveolus',
+            jebakan: {
+              bronkus: 'Bronkus adalah cabang saluran udara menuju paru-paru kiri dan kanan.',
+              'rongga hidung': 'Rongga hidung menyaring debu dan menghangatkan udara masuk.',
+              trakea: 'Trakea adalah batang tenggorokan penyalur udara.',
+            },
+            langkah: [
+              'Alveolus berbentuk kantong udara tipis yang dikelilingi pembuluh darah kapiler.',
+              'Pertukaran oksigen dan karbon dioksida berlangsung di <b>alveolus</b>.',
+            ],
+          },
+          {
+            tanya: 'Zat gizi utama yang berperan membangun dan memperbaiki sel tubuh yang rusak adalah ....',
+            opsi: ['air', 'karbohidrat', 'protein', 'vitamin'],
+            kunci: 'protein',
+            jebakan: {
+              air: 'Air membantu pelarutan dan pengaturan suhu tubuh.',
+              karbohidrat: 'Karbohidrat berperan sebagai sumber tenaga utama.',
+              vitamin: 'Vitamin membantu menjaga daya tahan tubuh dan kelancaran metabolisme.',
+            },
+            langkah: [
+              'Protein (seperti pada telur, ikan, tempe, dan tahu) berfungsi sebagai zat pembangun.',
+              'Jadi jawabannya adalah <b>protein</b>.',
+            ],
+          },
+          {
+            tanya: 'Budi sering makan mi instan tanpa sayur dan jarang minum air putih sehingga ia mengalami sembelit. Saran perubahan pola makan yang paling tepat untuk Budi adalah ....',
+            opsi: [
+              'menambah porsi makanan berserat dan air putih',
+              'mengganti air putih dengan minuman bersoda',
+              'mengurangi waktu tidur setiap malam',
+              'menghindari seluruh buah dan sayuran',
+            ],
+            kunci: 'menambah porsi makanan berserat dan air putih',
+            jebakan: {
+              'mengganti air putih dengan minuman bersoda': 'Minuman bersoda tinggi gula tidak membantu melancarkan buang air besar.',
+              'mengurangi waktu tidur setiap malam': 'Kurang tidur justru menurunkan kebugaran tubuh.',
+              'menghindari seluruh buah dan sayuran': 'Buah dan sayur justru kaya serat yang dibutuhkan usus besar.',
+            },
+            langkah: [
+              'Sembelit terjadi karena feses keras dan kurang gerak di usus besar.',
+              'Serat dari sayur/buah dan cukup air putih melunakkan feses, sehingga perlu <b>menambah porsi makanan berserat dan air putih</b>.',
+            ],
+          },
+          {
+            tanya: 'Mengapa rongga hidung memiliki rambut halus dan selaput lendir?',
+            opsi: [
+              'Mempercepat denyut jantung saat berlari',
+              'Menghasilkan oksigen baru dari dalam tubuh',
+              'Menyaring debu dan melembapkan udara yang masuk',
+              'Menyerap sari makanan sebelum masuk kerongkongan',
+            ],
+            kunci: 'Menyaring debu dan melembapkan udara yang masuk',
+            jebakan: {
+              'Mempercepat denyut jantung saat berlari': 'Denyut jantung diatur oleh sistem peredaran darah dan saraf.',
+              'Menghasilkan oksigen baru dari dalam tubuh': 'Oksigen berasal dari udara luar, bukan diproduksi hidung.',
+              'Menyerap sari makanan sebelum masuk kerongkongan': 'Hidung adalah organ pernapasan, bukan pencernaan.',
+            },
+            langkah: [
+              'Rambut hidung menyaring partikel debu, sedangkan selaput lendir melembapkan dan menghangatkan udara.',
+              'Fungsinya adalah <b>menyaring debu dan melembapkan udara yang masuk</b>.',
             ],
           },
         ],
       },
       {
-        judul: 'Gaya, Energi & Magnet',
+        judul: 'Gaya, Gerak, Energi & Magnet',
         ringkas: [
-          'Gaya adalah tarikan atau dorongan yang dapat mengubah gerak dan bentuk benda.',
-          'Gaya gesek memperlambat benda dan mencegah kaki tergelincir saat berjalan.',
-          'Kutub magnet senama tolak-menolak, sedangkan kutub tidak senama tarik-menarik.',
+          'Gaya adalah tarikan atau dorongan yang dapat mengubah kecepatan, arah gerak, dan bentuk benda.',
+          'Gaya gesek menahan gerak benda; permukaan kasar memperbesar gesekan, permukaan licin memperkecil gesekan.',
+          'Kutub magnet senama tolak-menolak, sedangkan kutub berbeda jenis tarik-menarik.',
         ],
-        tips: 'Ingat: U bertemu U menolak, U bertemu S menarik.',
-        lab: 'gerhana',
+        tips: 'Uji langsung pasangan kutub U–S dan benda magnetis di tab Coba lab.',
+        lab: 'magnet',
         soal: [
           {
             tanya: 'Apa yang terjadi jika kutub Utara magnet didekatkan ke kutub Utara magnet lain?',
-            opsi: ['Tarik-menarik', 'Tolak-menolak', 'Tidak bereaksi', 'Berputar cepat'],
+            opsi: ['Berputar cepat', 'Tarik-menarik', 'Tidak bereaksi', 'Tolak-menolak'],
             kunci: 'Tolak-menolak',
             jebakan: {
-              'Tarik-menarik': 'Kutub yang sama selalu saling menolak; yang menarik adalah kutub berbeda.',
+              'Berputar cepat': 'Kedua kutub yang sama langsung saling menjauh, bukan berputar cepat.',
+              'Tarik-menarik': 'Kutub yang saling menarik adalah kutub berbeda jenis (Utara dan Selatan).',
+              'Tidak bereaksi': 'Kedua magnet memiliki medan magnet sehingga pasti saling memengaruhi.',
             },
-            langkah: ['Utara dan Utara adalah kutub senama.', 'Kutub senama saling <b>tolak-menolak</b>.'],
+            langkah: [
+              'Utara dan Utara adalah dua kutub senama.',
+              'Kutub magnet senama saling <b>tolak-menolak</b>.',
+            ],
+          },
+          {
+            tanya: 'Di antara kelompok benda berikut, manakah yang seluruhnya dapat ditarik kuat oleh magnet?',
+            opsi: [
+              'Karet penghapus dan penggaris plastik',
+              'Kertas karton dan rautan kayu',
+              'Paku besi dan klip kertas baja',
+              'Sendok kayu dan botol kaca',
+            ],
+            kunci: 'Paku besi dan klip kertas baja',
+            jebakan: {
+              'Karet penghapus dan penggaris plastik': 'Karet dan plastik adalah bahan nonmagnetis.',
+              'Kertas karton dan rautan kayu': 'Kertas dan kayu tidak ditarik magnet.',
+              'Sendok kayu dan botol kaca': 'Kayu dan kaca termasuk bahan nonmagnetis.',
+            },
+            langkah: [
+              'Benda feromagnetis tersusun dari besi, baja, nikel, atau kobalt.',
+              'Jadi kelompok yang tepat adalah <b>paku besi dan klip kertas baja</b>.',
+            ],
+          },
+          {
+            tanya: 'Perubahan bentuk energi yang terjadi saat setrika listrik digunakan adalah ....',
+            opsi: [
+              'energi gerak menjadi energi listrik',
+              'energi kimia menjadi energi cahaya',
+              'energi listrik menjadi energi bunyi',
+              'energi listrik menjadi energi panas',
+            ],
+            kunci: 'energi listrik menjadi energi panas',
+            jebakan: {
+              'energi gerak menjadi energi listrik': 'Itu adalah prinsip kerja generator atau dinamo.',
+              'energi kimia menjadi energi cahaya': 'Contohnya adalah senter baterai atau lilin menyala.',
+              'energi listrik menjadi energi bunyi': 'Contohnya adalah bel listrik atau pengeras suara.',
+            },
+            langkah: [
+              'Setrika mendapat aliran listrik untuk memanaskan pelat logamnya.',
+              'Perubahannya adalah <b>energi listrik menjadi energi panas</b>.',
+            ],
+          },
+          {
+            tanya: 'Ban sepeda yang sudah halus sangat berbahaya saat hujan karena mudah tergelincir. Alur kasar pada ban sepeda baru dibuat bertujuan untuk ....',
+            opsi: [
+              'memperbesar gaya gesek dengan permukaan jalan',
+              'memperkecil gaya gravitasi di jalan basah',
+              'mengurangi berat sepeda saat dikayuh',
+              'menghilangkan seluruh gaya dorong pedal',
+            ],
+            kunci: 'memperbesar gaya gesek dengan permukaan jalan',
+            jebakan: {
+              'memperkecil gaya gravitasi di jalan basah': 'Alur ban tidak mengubah gaya gravitasi Bumi.',
+              'mengurangi berat sepeda saat dikayuh': 'Fungsi utama alur ban bukan mengurangi massa.',
+              'menghilangkan seluruh gaya dorong pedal': 'Sepeda tetap memerlukan dorongan kayuhan untuk maju.',
+            },
+            langkah: [
+              'Jalan basah bersifat licin (gesekan kecil).',
+              'Alur kasar pada ban berfungsi <b>memperbesar gaya gesek dengan permukaan jalan</b>.',
+            ],
+          },
+          {
+            tanya: 'Rantai sepeda yang berkarat terasa berat dikayuh, lalu kembali ringan setelah diberi oli pelumas. Prinsip gaya yang diterapkan adalah ....',
+            opsi: [
+              'memperbesar gaya gravitasi pada roda',
+              'memperkecil gaya gesek antarlogam',
+              'menambah gaya magnet pada rantai',
+              'mengubah gaya otot menjadi gaya pegas',
+            ],
+            kunci: 'memperkecil gaya gesek antarlogam',
+            jebakan: {
+              'memperbesar gaya gravitasi pada roda': 'Pelumas tidak memengaruhi gravitasi.',
+              'menambah gaya magnet pada rantai': 'Oli tidak membuat logam menjadi magnet.',
+              'mengubah gaya otot menjadi gaya pegas': 'Tidak ada pegas yang digerakkan oleh oli.',
+            },
+            langkah: [
+              'Oli pelumas melapisi permukaan logam sehingga gesekan berkurang.',
+              'Prinsipnya adalah <b>memperkecil gaya gesek antarlogam</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Bagian Tumbuhan, Fotosintesis & Perkembangbiakan',
+        ringkas: [
+          'Akar menyerap air dan mineral, batang menyalurkannya, dan daun memasak makanan melalui fotosintesis.',
+          'Fotosintesis memerlukan cahaya matahari, air, karbon dioksida, serta klorofil, lalu menghasilkan glukosa dan oksigen.',
+          'Penyerbukan adalah jatuhnya serbuk sari ke kepala putik sebagai awal perkembangbiakan generatif.',
+        ],
+        tips: 'Ingat bahan masuk fotosintesis (air + CO₂ + cahaya) dan hasilnya (makanan + oksigen).',
+        soal: [
+          {
+            tanya: 'Bagian tumbuhan yang berfungsi utama menyerap air dan mineral dari dalam tanah adalah ....',
+            opsi: ['akar', 'bunga', 'daun', 'kelopak'],
+            kunci: 'akar',
+            jebakan: {
+              bunga: 'Bunga berperan sebagai alat perkembangbiakan generatif.',
+              daun: 'Daun berperan utama dalam fotosintesis dan penguapan.',
+              kelopak: 'Kelopak melindungi bunga saat masih kuncup.',
+            },
+            langkah: [
+              'Rambut-rambut <b>akar</b> menembus tanah untuk menyerap air dan unsur hara.',
+            ],
+          },
+          {
+            tanya: 'Gas yang dilepaskan tumbuhan hijau ke udara sebagai hasil fotosintesis adalah ....',
+            opsi: ['karbon dioksida', 'metana', 'nitrogen', 'oksigen'],
+            kunci: 'oksigen',
+            jebakan: {
+              'karbon dioksida': 'Karbon dioksida justru gas yang diserap daun untuk fotosintesis.',
+              metana: 'Metana bukan hasil proses fotosintesis.',
+              nitrogen: 'Nitrogen tidak diproduksi melalui fotosintesis.',
+            },
+            langkah: [
+              'Fotosintesis mengubah air dan karbon dioksida menjadi glukosa serta gas <b>oksigen</b>.',
+            ],
+          },
+          {
+            tanya: 'Peristiwa jatuhnya serbuk sari ke kepala putik pada bunga disebut ....',
+            opsi: ['fotosintesis', 'metamorfosis', 'penguapan', 'penyerbukan'],
+            kunci: 'penyerbukan',
+            jebakan: {
+              fotosintesis: 'Fotosintesis adalah proses pembuatan makanan di daun.',
+              metamorfosis: 'Metamorfosis adalah perubahan bentuk tubuh pada hewan tertentu.',
+              penguapan: 'Penguapan adalah keluarnya uap air dari permukaan daun.',
+            },
+            langkah: [
+              'Serbuk sari dari benang sari berpindah ke kepala putik melalui proses <b>penyerbukan</b>.',
+            ],
+          },
+          {
+            tanya: 'Dua pot tanaman sejenis disiram sama banyak. Pot A diletakkan di halaman terang, sedangkan Pot B ditutup kotak kardus gelap selama seminggu. Kondisi yang paling mungkin terjadi pada Pot B adalah ....',
+            opsi: [
+              'daunnya menguning dan pertumbuhannya melemah',
+              'daunnya bertambah hijau pekat dan rimbun',
+              'bunganya mekar dua kali lebih cepat',
+              'akarnya berubah menjadi batang berkayu',
+            ],
+            kunci: 'daunnya menguning dan pertumbuhannya melemah',
+            jebakan: {
+              'daunnya bertambah hijau pekat dan rimbun': 'Tanpa cahaya matahari, tumbuhan tidak dapat berfotosintesis dan membentuk klorofil secara optimal.',
+              'bunganya mekar dua kali lebih cepat': 'Kekurangan energi cahaya justru menghambat pertumbuhan.',
+              'akarnya berubah menjadi batang berkayu': 'Ketiadaan cahaya tidak mengubah akar menjadi batang.',
+            },
+            langkah: [
+              'Tanaman membutuhkan cahaya matahari untuk fotosintesis dan menjaga zat hijau daun.',
+              'Di tempat gelap, <b>daunnya menguning dan pertumbuhannya melemah</b>.',
+            ],
+          },
+          {
+            tanya: 'Contoh tumbuhan yang berkembang biak secara vegetatif alami menggunakan tunas adalah ....',
+            opsi: ['jagung dan padi', 'kacang tanah dan kedelai', 'mangga dan rambutan', 'pisang dan bambu'],
+            kunci: 'pisang dan bambu',
+            jebakan: {
+              'jagung dan padi': 'Jagung dan padi berkembang biak secara generatif dengan biji.',
+              'kacang tanah dan kedelai': 'Keduanya berkembang biak dengan biji.',
+              'mangga dan rambutan': 'Keduanya secara alami berkembang biak dengan biji.',
+            },
+            langkah: [
+              'Tunas baru tumbuh langsung di dekat induk pada tanaman <b>pisang dan bambu</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Wujud Zat & Perubahannya',
+        ringkas: [
+          'Zat padat memiliki bentuk dan volume tetap; zat cair mengikuti wadah; gas mengisi seluruh ruang.',
+          'Menerima panas menyebabkan mencair (padat→cair), menguap (cair→gas), dan menyublim (padat→gas).',
+          'Melepaskan panas menyebabkan membeku (cair→padat), mengembun (gas→cair), dan mengkristal (gas→padat).',
+        ],
+        tips: 'Perhatikan arah panasnya: jika makin panas biasanya mencair atau menguap; jika makin dingin biasanya membeku atau mengembun.',
+        soal: [
+          {
+            tanya: 'Benda yang volumenya tetap, tetapi bentuknya selalu mengikuti bentuk wadahnya adalah zat ....',
+            opsi: ['cair', 'gas', 'padat', 'plasma'],
+            kunci: 'cair',
+            jebakan: {
+              gas: 'Gas memiliki bentuk dan volume yang berubah mengikuti seluruh ruang wadah.',
+              padat: 'Zat padat mempertahankan bentuk dan volumenya sendiri.',
+              plasma: 'Bukan merupakan wujud zat cair di dalam wadah sehari-hari.',
+            },
+            langkah: [
+              'Air yang dituang dari botol ke gelas berubah bentuk mengikuti gelas, tetapi volumenya tetap.',
+              'Sifat tersebut dimiliki zat <b>cair</b>.',
+            ],
+          },
+          {
+            tanya: 'Pada pagi hari sering tampak titik-titik air di permukaan daun meskipun malam sebelumnya tidak hujan. Peristiwa perubahan wujud yang terjadi adalah ....',
+            opsi: ['membeku', 'mencair', 'mengembun', 'menguap'],
+            kunci: 'mengembun',
+            jebakan: {
+              membeku: 'Membeku mengubah cair menjadi padat (es).',
+              mencair: 'Mencair mengubah padat menjadi cair.',
+              menguap: 'Menguap mengubah air menjadi gas/uap.',
+            },
+            langkah: [
+              'Uap air di udara mendingin pada malam hari lalu berubah menjadi titik-titik air.',
+              'Perubahan gas menjadi cair disebut <b>mengembun</b>.',
+            ],
+          },
+          {
+            tanya: 'Kapur barus yang diletakkan di lemari pakaian lama-kelamaan mengecil dan habis tanpa menjadi cairan. Perubahan wujud tersebut disebut ....',
+            opsi: ['membeku', 'mengembun', 'menguap', 'menyublim'],
+            kunci: 'menyublim',
+            jebakan: {
+              membeku: 'Membeku adalah perubahan dari cair ke padat.',
+              mengembun: 'Mengembun adalah perubahan dari gas ke cair.',
+              menguap: 'Menguap adalah perubahan dari cair ke gas.',
+            },
+            langkah: [
+              'Kapur barus berubah langsung dari zat padat menjadi gas beraroma.',
+              'Proses padat ke gas disebut <b>menyublim</b>.',
+            ],
+          },
+          {
+            tanya: 'Bagian luar gelas berisi es batu menjadi basah oleh butiran air. Penjelasan ilmiah yang paling tepat untuk kejadian tersebut adalah ....',
+            opsi: [
+              'air es merembes menembus dinding kaca gelas',
+              'es batu menyublim melalui lubang kecil kaca',
+              'uap air di udara sekitar gelas mendingin lalu mengembun',
+              'kaca gelas mencair sedikit karena suhu dingin',
+            ],
+            kunci: 'uap air di udara sekitar gelas mendingin lalu mengembun',
+            jebakan: {
+              'air es merembes menembus dinding kaca gelas': 'Kaca bersifat kedap air sehingga air tidak menembusnya.',
+              'es batu menyublim melalui lubang kecil kaca': 'Tidak ada lubang yang ditembus uap es.',
+              'kaca gelas mencair sedikit karena suhu dingin': 'Kaca hanya meleleh pada suhu sangat tinggi.',
+            },
+            langkah: [
+              'Dinding gelas yang dingin menurunkan suhu uap air di udara luar.',
+              'Akibatnya <b>uap air di udara sekitar gelas mendingin lalu mengembun</b>.',
+            ],
+          },
+          {
+            tanya: 'Agar pakaian basah lebih cepat kering tanpa mesin pengering, tindakan yang paling efektif adalah ....',
+            opsi: [
+              'melipat pakaian rapat lalu meletakkannya di tempat teduh',
+              'membentangkan pakaian di tempat terbuka yang hangat dan berangin',
+              'menutup pakaian dengan plastik rapat di dalam ruangan',
+              'menumpuk beberapa pakaian basah pada satu gantungan',
+            ],
+            kunci: 'membentangkan pakaian di tempat terbuka yang hangat dan berangin',
+            jebakan: {
+              'melipat pakaian rapat lalu meletakkannya di tempat teduh': 'Permukaan yang tertutup memperlambat penguapan.',
+              'menutup pakaian dengan plastik rapat di dalam ruangan': 'Uap air terperangkap sehingga penguapan terhambat.',
+              'menumpuk beberapa pakaian basah pada satu gantungan': 'Luas permukaan penguapan menjadi sempit.',
+            },
+            langkah: [
+              'Penguapan makin cepat jika permukaan diperluas, suhu hangat, dan ada aliran angin.',
+              'Cara terbaik adalah <b>membentangkan pakaian di tempat terbuka yang hangat dan berangin</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Ekosistem, Rantai Makanan & Pelestarian Alam',
+        ringkas: [
+          'Rantai makanan menunjukkan aliran energi dari produsen (tumbuhan) ke konsumen tingkat I, II, III, lalu pengurai.',
+          'Hubungan saling menguntungkan disebut simbiosis mutualisme (misalnya lebah dan bunga).',
+          'Hilangnya satu makhluk hidup dalam rantai makanan dapat mengganggu keseimbangan ekosistem.',
+        ],
+        tips: 'Tanyakan: siapa pemangsanya dan siapa mangsanya saat menganalisis dampak perubahan populasi.',
+        soal: [
+          {
+            tanya: 'Pada rantai makanan rumput → belalang → katak → ular, makhluk hidup yang berperan sebagai produsen adalah ....',
+            opsi: ['belalang', 'katak', 'rumput', 'ular'],
+            kunci: 'rumput',
+            jebakan: {
+              belalang: 'Belalang adalah konsumen tingkat I (pemakan tumbuhan).',
+              katak: 'Katak adalah konsumen tingkat II.',
+              ular: 'Ular adalah konsumen tingkat III.',
+            },
+            langkah: [
+              'Produsen adalah makhluk hidup yang membuat makanannya sendiri melalui fotosintesis.',
+              'Jadi produsennya adalah <b>rumput</b>.',
+            ],
+          },
+          {
+            tanya: 'Jamur dan bakteri yang menguraikan sisa daun serta bangkai menjadi zat hara tanah berperan sebagai ....',
+            opsi: ['konsumen tingkat I', 'konsumen tingkat II', 'pengurai', 'produsen'],
+            kunci: 'pengurai',
+            jebakan: {
+              'konsumen tingkat I': 'Konsumen tingkat I adalah herbivora pemakan tumbuhan.',
+              'konsumen tingkat II': 'Konsumen tingkat II memakan konsumen tingkat I.',
+              produsen: 'Produsen adalah tumbuhan hijau.',
+            },
+            langkah: [
+              'Organisme pemecah sisa makhluk hidup menjadi unsur hara disebut <b>pengurai</b> (dekomposer).',
+            ],
+          },
+          {
+            tanya: 'Hubungan antara lebah yang mendapat nektar dan bunga yang terbantu proses penyerbukannya disebut simbiosis ....',
+            opsi: ['komensalisme', 'kompetisi', 'mutualisme', 'parasitisme'],
+            kunci: 'mutualisme',
+            jebakan: {
+              komensalisme: 'Komensalisme menguntungkan satu pihak, sedangkan pihak lain tidak untung dan tidak rugi.',
+              kompetisi: 'Kompetisi adalah persaingan memperebutkan sumber daya yang sama.',
+              parasitisme: 'Parasitisme merugikan salah satu pihak.',
+            },
+            langkah: [
+              'Kedua makhluk hidup sama-sama memperoleh manfaat.',
+              'Hubungan saling menguntungkan disebut simbiosis <b>mutualisme</b>.',
+            ],
+          },
+          {
+            tanya: 'Di sawah terdapat rantai makanan: padi → tikus → ular → elang. Apabila populasi ular menurun drastis akibat perburuan liar, dampak yang paling mungkin terjadi dalam waktu dekat adalah ....',
+            opsi: [
+              'populasi elang bertambah pesat',
+              'populasi padi meningkat tajam',
+              'populasi tikus meningkat tajam',
+              'seluruh padi berubah menjadi pengurai',
+            ],
+            kunci: 'populasi tikus meningkat tajam',
+            jebakan: {
+              'populasi elang bertambah pesat': 'Elang kehilangan sumber makanannya sehingga jumlahnya cenderung turun.',
+              'populasi padi meningkat tajam': 'Tikus bertambah banyak sehingga tanaman padi justru lebih banyak dimakan.',
+              'seluruh padi berubah menjadi pengurai': 'Padi tetap produsen, bukan pengurai.',
+            },
+            langkah: [
+              'Ular adalah pemangsa tikus.',
+              'Jika ular berkurang drastis, pemangsa tikus sedikit sehingga <b>populasi tikus meningkat tajam</b>.',
+            ],
+          },
+          {
+            tanya: 'Hutan bakau (mangrove) di tepi pantai sangat penting dilestarikan karena berfungsi untuk ....',
+            opsi: [
+              'menahan abrasi ombak dan menjadi tempat hidup biota laut',
+              'mengubah air laut menjadi air tawar secara langsung',
+              'menghentikan seluruh angin laut sepanjang tahun',
+              'menghasilkan bahan bakar minyak bagi kapal nelayan',
+            ],
+            kunci: 'menahan abrasi ombak dan menjadi tempat hidup biota laut',
+            jebakan: {
+              'mengubah air laut menjadi air tawar secara langsung': 'Akar bakau menyaring garam bagi dirinya, bukan mengubah seluruh laut jadi tawar.',
+              'menghentikan seluruh angin laut sepanjang tahun': 'Bakau meredam angin kencang, bukan menghentikan semua angin.',
+              'menghasilkan bahan bakar minyak bagi kapal nelayan': 'Hutan bakau bukan penghasil bahan bakar minyak.',
+            },
+            langkah: [
+              'Akar bakau yang kuat menahan kikisan ombak (abrasi) sekaligus menjadi tempat berlindung ikan dan kepiting.',
+              'Fungsinya adalah <b>menahan abrasi ombak dan menjadi tempat hidup biota laut</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Cahaya, Bunyi & Listrik Sederhana',
+        ringkas: [
+          'Cahaya merambat lurus, menembus benda bening, dapat dipantulkan, dan dibiaskan.',
+          'Bunyi dihasilkan benda bergetar dan membutuhkan medium (padat, cair, atau gas) untuk merambat.',
+          'Pada rangkaian seri, jika satu lampu padam semua lampu padam; pada rangkaian paralel, lampu lain tetap menyala.',
+        ],
+        tips: 'Bandingkan langsung rangkaian seri dan paralel pada tab Coba lab.',
+        lab: 'listrik',
+        soal: [
+          {
+            tanya: 'Pensil yang dimasukkan sebagian ke dalam gelas berisi air jernih tampak seperti patah. Peristiwa ini membuktikan bahwa cahaya dapat ....',
+            opsi: ['dibiaskan', 'dipadatkan', 'diserap total', 'merambat melingkar'],
+            kunci: 'dibiaskan',
+            jebakan: {
+              dipadatkan: 'Cahaya bukan zat yang dapat dipadatkan.',
+              'diserap total': 'Jika diserap total, pensil tidak akan terlihat.',
+              'merambat melingkar': 'Cahaya merambat lurus dalam satu medium yang sama.',
+            },
+            langkah: [
+              'Cahaya berpindah antara dua medium berbeda kerapatan (udara dan air) sehingga arah rambatnya berbelok.',
+              'Peristiwa pembelokan cahaya ini disebut <b>dibiaskan</b>.',
+            ],
+          },
+          {
+            tanya: 'Mengapa para astronot di ruang angkasa hampa udara berkomunikasi menggunakan radio, bukan berbicara langsung?',
+            opsi: [
+              'Bunyi memerlukan medium untuk merambat',
+              'Cahaya Matahari menghapus suara manusia',
+              'Gravitasi membuat pita suara berhenti bergetar',
+              'Suhu dingin mengubah suara menjadi cahaya',
+            ],
+            kunci: 'Bunyi memerlukan medium untuk merambat',
+            jebakan: {
+              'Cahaya Matahari menghapus suara manusia': 'Cahaya tidak menghapus gelombang bunyi.',
+              'Gravitasi membuat pita suara berhenti bergetar': 'Pita suara tetap dapat bergetar di dalam helm berudara.',
+              'Suhu dingin mengubah suara menjadi cahaya': 'Gelombang bunyi tidak berubah menjadi cahaya karena suhu.',
+            },
+            langkah: [
+              'Ruang angkasa hampa udara sehingga tidak ada partikel perantara getaran.',
+              'Karena <b>bunyi memerlukan medium untuk merambat</b>, dipakai gelombang radio.',
+            ],
+          },
+          {
+            tanya: 'Dua lampu dipasang dalam rangkaian paralel ke sebuah baterai. Jika salah satu lampu dilepas dari dudukannya, keadaan lampu yang satunya adalah ....',
+            opsi: [
+              'langsung padam seketika',
+              'menyala redup lalu padam',
+              'tetap menyala karena punya jalur arus sendiri',
+              'berkedip bergantian tanpa baterai',
+            ],
+            kunci: 'tetap menyala karena punya jalur arus sendiri',
+            jebakan: {
+              'langsung padam seketika': 'Semua lampu ikut padam adalah ciri rangkaian seri, bukan paralel.',
+              'menyala redup lalu padam': 'Jalur cabang paralel yang lain tetap tertutup sehingga arus mengalir penuh.',
+              'berkedip bergantian tanpa baterai': 'Lampu tetap membutuhkan sumber energi baterai.',
+            },
+            langkah: [
+              'Rangkaian paralel memiliki cabang jalur arus terpisah bagi setiap lampu.',
+              'Jadi lampu lainnya <b>tetap menyala karena punya jalur arus sendiri</b>.',
+            ],
+          },
+          {
+            tanya: 'Kabel listrik di rumah dilapisi bahan plastik atau karet pada bagian luarnya dengan tujuan ....',
+            opsi: [
+              'menambah besar arus listrik di dalam tembaga',
+              'menghemat panjang kabel yang dipasang',
+              'melindungi pengguna dari sengatan listrik sebagai isolator',
+              'mengubah arus listrik menjadi panas lebih cepat',
+            ],
+            kunci: 'melindungi pengguna dari sengatan listrik sebagai isolator',
+            jebakan: {
+              'menambah besar arus listrik di dalam tembaga': 'Plastik dan karet tidak menghantarkan listrik.',
+              'menghemat panjang kabel yang dipasang': 'Pelapis tidak mengurangi panjang kabel.',
+              'mengubah arus listrik menjadi panas lebih cepat': 'Kabel justru harus aman dan tidak panas berlebih.',
+            },
+            langkah: [
+              'Plastik dan karet adalah isolator (penghambat arus listrik).',
+              'Tujuannya adalah <b>melindungi pengguna dari sengatan listrik sebagai isolator</b>.',
+            ],
+          },
+          {
+            tanya: 'Lampu-lampu di setiap ruangan rumah dipasang secara paralel, bukan seri. Alasan paling tepat dari pilihan instalasi tersebut adalah ....',
+            opsi: [
+              'setiap ruangan dapat dinyalakan atau dimatikan secara terpisah',
+              'semua ruangan selalu menyala bersama sepanjang hari',
+              'jumlah kabel yang dipakai jauh lebih sedikit',
+              'baterai tidak diperlukan lagi untuk lampu senter',
+            ],
+            kunci: 'setiap ruangan dapat dinyalakan atau dimatikan secara terpisah',
+            jebakan: {
+              'semua ruangan selalu menyala bersama sepanjang hari': 'Justru rangkaian seri yang memaksa semua lampu menyala atau mati bersamaan.',
+              'jumlah kabel yang dipakai jauh lebih sedikit': 'Rangkaian paralel umumnya memakai kabel lebih banyak daripada seri.',
+              'baterai tidak diperlukan lagi untuk lampu senter': 'Tidak berhubungan dengan instalasi listrik rumah.',
+            },
+            langkah: [
+              'Dengan rangkaian paralel dan sakelar tiap cabang, lampu kamar bisa dimatikan tanpa memadamkan lampu ruang tamu.',
+              'Jadi alasannya adalah <b>setiap ruangan dapat dinyalakan atau dimatikan secara terpisah</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Siklus Air, Cuaca & Keragaman Geografis Indonesia',
+        ringkas: [
+          'Siklus air meliputi penguapan (evaporasi), pembentukan awan (kondensasi), hujan (presipitasi), dan penyerapan ke tanah (infiltrasi).',
+          'Indonesia terletak di antara dua benua (Asia dan Australia) serta dua samudra (Hindia dan Pasifik).',
+          'Wilayah Indonesia bercorak maritim dan agraris sehingga kaya hasil laut sekaligus pertanian.',
+        ],
+        tips: 'Ingat urutan siklus air: naik jadi uap → berkumpul jadi awan → turun jadi hujan → meresap ke tanah.',
+        soal: [
+          {
+            tanya: 'Tahap perubahan uap air di atmosfer yang mendingin dan berkumpul membentuk awan pada siklus air disebut ....',
+            opsi: ['evaporasi', 'infiltrasi', 'kondensasi', 'presipitasi'],
+            kunci: 'kondensasi',
+            jebakan: {
+              evaporasi: 'Evaporasi adalah penguapan air dari laut, sungai, atau danau.',
+              infiltrasi: 'Infiltrasi adalah meresapnya air hujan ke dalam pori-pori tanah.',
+              presipitasi: 'Presipitasi adalah turunnya titik air hujan ke permukaan Bumi.',
+            },
+            langkah: [
+              'Uap air mendingin menjadi butiran air kecil penyusun awan.',
+              'Tahap pengembunan membentuk awan ini disebut <b>kondensasi</b>.',
+            ],
+          },
+          {
+            tanya: 'Hampir seluruh halaman permukiman kota ditutup beton tanpa ruang tanah terbuka. Dampak yang paling mungkin terjadi saat hujan deras adalah ....',
+            opsi: [
+              'cadangan air tanah meningkat drastis',
+              'infiltrasi terhambat sehingga mudah terjadi genangan banjir',
+              'penguapan air laut langsung berhenti',
+              'awan hujan tidak dapat terbentuk lagi',
+            ],
+            kunci: 'infiltrasi terhambat sehingga mudah terjadi genangan banjir',
+            jebakan: {
+              'cadangan air tanah meningkat drastis': 'Beton menutup pori tanah sehingga air sulit meresap ke dalam tanah.',
+              'penguapan air laut langsung berhenti': 'Beton di kota tidak menghentikan penguapan di laut.',
+              'awan hujan tidak dapat terbentuk lagi': 'Pembentukan awan tetap berlangsung di atmosfer.',
+            },
+            langkah: [
+              'Permukaan kedap air menghalangi proses infiltrasi (resapan).',
+              'Air mengalir di permukaan sehingga <b>infiltrasi terhambat dan mudah terjadi genangan banjir</b>.',
+            ],
+          },
+          {
+            tanya: 'Indonesia disebut negara maritim karena ....',
+            opsi: [
+              'seluruh wilayahnya berupa padang pasir luas',
+              'wilayah perairan lautnya sangat luas dengan ribuan pulau',
+              'tidak memiliki pegunungan atau dataran tinggi',
+              'hanya memiliki satu musim dingin sepanjang tahun',
+            ],
+            kunci: 'wilayah perairan lautnya sangat luas dengan ribuan pulau',
+            jebakan: {
+              'seluruh wilayahnya berupa padang pasir luas': 'Indonesia beriklim tropis dengan hutan dan laut luas.',
+              'tidak memiliki pegunungan atau dataran tinggi': 'Indonesia memiliki banyak gunung dan dataran tinggi.',
+              'hanya memiliki satu musim dingin sepanjang tahun': 'Indonesia memiliki dua musim, yaitu hujan dan kemarau.',
+            },
+            langkah: [
+              'Sebagian besar wilayah Indonesia adalah laut yang menghubungkan ribuan pulau.',
+              'Oleh karena itu, Indonesia disebut negara maritim karena <b>wilayah perairan lautnya sangat luas dengan ribuan pulau</b>.',
+            ],
+          },
+          {
+            tanya: 'Contoh sumber daya alam yang dapat diperbarui secara alami adalah ....',
+            opsi: [
+              'air, cahaya matahari, dan hutan',
+              'batu bara, minyak bumi, dan gas alam',
+              'emas, timah, dan nikel',
+              'minyak bumi, bauksit, dan besi',
+            ],
+            kunci: 'air, cahaya matahari, dan hutan',
+            jebakan: {
+              'batu bara, minyak bumi, dan gas alam': 'Bahan bakar fosil memerlukan jutaan tahun untuk terbentuk sehingga tidak dapat diperbarui.',
+              'emas, timah, dan nikel': 'Barang tambang logam jumlahnya terbatas dan tidak dapat diperbarui.',
+              'minyak bumi, bauksit, dan besi': 'Ketiganya termasuk sumber daya tambang tak terbarukan.',
+            },
+            langkah: [
+              'Air mengalami siklus, cahaya matahari terus tersedia, dan hutan dapat ditanam kembali.',
+              'Kelompok yang dapat diperbarui adalah <b>air, cahaya matahari, dan hutan</b>.',
+            ],
+          },
+          {
+            tanya: 'Secara geografis, wilayah Indonesia berada di antara dua samudra, yaitu ....',
+            opsi: [
+              'Samudra Arktik dan Samudra Atlantik',
+              'Samudra Atlantik dan Samudra Hindia',
+              'Samudra Hindia dan Samudra Pasifik',
+              'Samudra Pasifik dan Samudra Arktik',
+            ],
+            kunci: 'Samudra Hindia dan Samudra Pasifik',
+            jebakan: {
+              'Samudra Arktik dan Samudra Atlantik': 'Kedua samudra tersebut tidak mengapit Indonesia.',
+              'Samudra Atlantik dan Samudra Hindia': 'Samudra Atlantik berada di antara Amerika dan Eropa–Afrika.',
+              'Samudra Pasifik dan Samudra Arktik': 'Samudra Arktik terletak di sekitar Kutub Utara.',
+            },
+            langkah: [
+              'Indonesia diapit Benua Asia–Australia serta <b>Samudra Hindia dan Samudra Pasifik</b>.',
+            ],
           },
         ],
       },
@@ -638,57 +2121,595 @@ const MAPEL_MODUL = {
     lab: 'pecahan',
     bab: [
       {
-        judul: 'Ide Pokok & Gagasan Pendukung',
+        judul: 'Ide Pokok, Gagasan Pendukung & Simpulan Paragraf',
         ringkas: [
-          'Ide pokok adalah inti pembahasan utama dalam sebuah paragraf.',
-          'Kalimat utama sering terletak di awal (deduktif) atau akhir paragraf (induktif).',
-          'Kalimat lain berfungsi menjelaskan atau memberi contoh dari ide pokok.',
+          'Ide pokok adalah inti pembahasan utama yang menjiwai seluruh paragraf.',
+          'Paragraf deduktif menempatkan kalimat utama di awal, sedangkan paragraf induktif menempatkannya di akhir.',
+          'Simpulan merangkum inti seluruh informasi penting secara ringkas dan akurat.',
         ],
-        tips: 'Tanyakan: paragraf ini sebenarnya sedang membicarakan apa?',
-        lab: 'pecahan',
+        tips: 'Setelah membaca paragraf, tanyakan pada dirimu: paragraf ini sebenarnya membicarakan hal utama apa?',
         soal: [
           {
-            tanya: 'Paragraf yang kalimat utamanya berada di awal disebut paragraf?',
-            opsi: ['Induktif', 'Deduktif', 'Campuran', 'Naratif'],
-            kunci: 'Deduktif',
+            tanya: 'Paragraf yang kalimat utamanya terletak di awal paragraf disebut paragraf ....',
+            opsi: ['campuran', 'deduktif', 'induktif', 'naratif'],
+            kunci: 'deduktif',
             jebakan: {
-              Induktif: 'Induktif artinya kalimat utama berada di akhir paragraf (ingat: I = akhir).',
-              Campuran: 'Campuran menempatkan gagasan utama di awal dan dipertegas lagi di akhir.',
+              campuran: 'Paragraf campuran menempatkan kalimat utama di awal dan ditegaskan lagi di akhir.',
+              induktif: 'Paragraf induktif menempatkan kalimat utama di akhir paragraf.',
+              naratif: 'Naratif adalah jenis teks cerita, bukan letak kalimat utama.',
             },
             langkah: [
-              'Ingat rumus: D = Depan (Deduktif di awal).',
-              'Jadi jawabannya adalah <b>Deduktif</b>.',
+              'Ingat kunci mudah: D = Depan (Deduktif di awal paragraf).',
+              'Jadi jawabannya adalah <b>deduktif</b>.',
+            ],
+          },
+          {
+            tanya: 'Bacalah paragraf berikut! "Kebun sekolah kami sangat bermanfaat. Siswa belajar menanam bayam dan kangkung di sana. Hasil panennya diolah menjadi sayur bergizi saat kegiatan makan bersama." Ide pokok paragraf tersebut adalah ....',
+            opsi: [
+              'cara memasak sayur kangkung',
+              'jadwal kegiatan makan bersama',
+              'manfaat kebun sekolah bagi siswa',
+              'teknik menyiram tanaman bayam',
+            ],
+            kunci: 'manfaat kebun sekolah bagi siswa',
+            jebakan: {
+              'cara memasak sayur kangkung': 'Paragraf tidak menjelaskan langkah memasak.',
+              'jadwal kegiatan makan bersama': 'Tidak ada informasi jadwal dalam paragraf.',
+              'teknik menyiram tanaman bayam': 'Penyiraman tidak dibahas dalam teks.',
+            },
+            langkah: [
+              'Kalimat pertama menjadi inti yang dijelaskan oleh kalimat kedua dan ketiga.',
+              'Ide pokoknya adalah <b>manfaat kebun sekolah bagi siswa</b>.',
+            ],
+          },
+          {
+            tanya: 'Bacalah paragraf berikut! "Sampah plastik menyumbat selokan. Air hujan meluap ke jalan raya dan halaman rumah warga. Oleh karena itu, kebiasaan membuang sampah sembarangan harus segera dihentikan." Letak kalimat utama paragraf tersebut berada di ....',
+            opsi: [
+              'akhir paragraf (induktif)',
+              'awal dan akhir paragraf (campuran)',
+              'awal paragraf (deduktif)',
+              'tengah paragraf',
+            ],
+            kunci: 'akhir paragraf (induktif)',
+            jebakan: {
+              'awal dan akhir paragraf (campuran)': 'Kalimat pertama hanya menyebutkan salah satu penyebab, bukan simpulan umum.',
+              'awal paragraf (deduktif)': 'Dua kalimat pertama berisi akibat khusus yang mengarah ke simpulan akhir.',
+              'tengah paragraf': 'Kalimat tengah masih berupa gagasan penjelas.',
+            },
+            langkah: [
+              'Frasa "Oleh karena itu" pada kalimat terakhir menandai simpulan umum paragraf.',
+              'Kalimat utamanya berada di <b>akhir paragraf (induktif)</b>.',
+            ],
+          },
+          {
+            tanya: 'Perhatikan bacaan berikut! "Rina membawa botol minum sendiri ke sekolah. Ia juga memakai kotak bekal yang bisa dicuci ulang dan menolak kantong plastik sekali pakai." Simpulan yang paling tepat tentang Rina adalah ....',
+            opsi: [
+              'Rina berusaha mengurangi sampah plastik sekali pakai',
+              'Rina lupa membawa uang saku ke kantin',
+              'Rina tidak menyukai makanan yang dijual di sekolah',
+              'Rina menjual botol minum kepada teman-temannya',
+            ],
+            kunci: 'Rina berusaha mengurangi sampah plastik sekali pakai',
+            jebakan: {
+              'Rina lupa membawa uang saku ke kantin': 'Teks tidak menyebutkan hal tentang uang saku.',
+              'Rina tidak menyukai makanan yang dijual di sekolah': 'Tidak ada keterangan bahwa Rina tidak menyukai makanan kantin.',
+              'Rina menjual botol minum kepada teman-temannya': 'Rina membawa botol untuk dipakai sendiri.',
+            },
+            langkah: [
+              'Ketiga kebiasaan Rina sama-sama bertujuan mencegah timbulnya sampah sekali pakai.',
+              'Simpulannya: <b>Rina berusaha mengurangi sampah plastik sekali pakai</b>.',
+            ],
+          },
+          {
+            tanya: 'Fungsi utama gagasan pendukung di dalam sebuah paragraf adalah ....',
+            opsi: [
+              'mengganti topik bacaan menjadi cerita baru',
+              'menjelaskan atau memberi contoh bagi ide pokok',
+              'menghilangkan kalimat utama agar lebih pendek',
+              'menulis daftar pustaka di setiap kalimat',
+            ],
+            kunci: 'menjelaskan atau memberi contoh bagi ide pokok',
+            jebakan: {
+              'mengganti topik bacaan menjadi cerita baru': 'Gagasan pendukung harus tetap padu dengan ide pokok.',
+              'menghilangkan kalimat utama agar lebih pendek': 'Kalimat utama justru diperkuat, bukan dihilangkan.',
+              'menulis daftar pustaka di setiap kalimat': 'Daftar pustaka diletakkan di akhir karya tulis, bukan tiap paragraf.',
+            },
+            langkah: [
+              'Gagasan pendukung merinci, menguraikan, atau mencontohkan inti paragraf.',
+              'Fungsinya adalah <b>menjelaskan atau memberi contoh bagi ide pokok</b>.',
             ],
           },
         ],
       },
       {
-        judul: 'Kalimat Efektif & EYD V',
+        judul: 'Kalimat Efektif, Kata Baku & EYD Edisi V',
         ringkas: [
-          'Kalimat efektif singkat, jelas, tidak bertele-tele, dan memiliki subjek serta predikat.',
-          'Huruf kapital dipakai di awal kalimat, nama orang, nama kota, dan hari.',
-          'Gunakan tanda baca titik, koma, atau tanda tanya sesuai maksud kalimat.',
+          'Kalimat efektif singkat, jelas, tidak boros kata, dan memiliki struktur subjek–predikat yang utuh.',
+          'Kata depan "di", "ke", dan "dari" yang menunjukkan tempat ditulis terpisah, sedangkan awalan "di-" ditulis serangkai.',
+          'Huruf kapital dipakai di awal kalimat, nama orang, nama geografi, hari, dan kata ganti Tuhan.',
         ],
-        tips: 'Bacakan kalimat dengan suara pelan; jika terasa boros kata, rapikan.',
-        lab: 'pecahan',
+        tips: 'Uji kata "di": jika bisa diganti menjadi "me-" (ditulis → menulis), tulis serangkai; jika menunjuk tempat (di sekolah), tulis terpisah.',
         soal: [
           {
             tanya: 'Manakah penulisan kalimat yang paling efektif?',
             opsi: [
-              'Para siswa-siswa berbaris rapi.',
               'Para siswa berbaris rapi.',
-              'Siswa semuanya pada berbaris.',
-              'Semua para siswa berbaris.',
+              'Para siswa-siswa berbaris rapi.',
+              'Semua para siswa berbaris rapi.',
+              'Siswa semuanya pada berbaris rapi.',
             ],
             kunci: 'Para siswa berbaris rapi.',
             jebakan: {
-              'Para siswa-siswa berbaris rapi.':
-                'Kata "para" sudah berarti jamak, jadi jangan diulang dengan "siswa-siswa".',
-              'Semua para siswa berbaris.': '"Semua" dan "para" bermakna sama sehingga berlebihan.',
+              'Para siswa-siswa berbaris rapi.': 'Kata "para" sudah bermakna jamak sehingga tidak perlu diulang dengan "siswa-siswa".',
+              'Semua para siswa berbaris rapi.': 'Kata "semua" dan "para" sama-sama menyatakan jamak sehingga boros kata.',
+              'Siswa semuanya pada berbaris rapi.': 'Kata "pada" dan "semuanya" membuat kalimat tidak baku dan bertele-tele.',
             },
             langkah: [
-              'Hindari bentuk jamak ganda.',
-              'Kalimat paling jelas adalah <b>Para siswa berbaris rapi.</b>',
+              'Hindari bentuk penanda jamak ganda.',
+              'Kalimat paling tepat adalah <b>Para siswa berbaris rapi.</b>',
+            ],
+          },
+          {
+            tanya: 'Manakah penulisan kata depan dan imbuhan "di" yang tepat sesuai EYD Edisi V?',
+            opsi: [
+              'Buku cerita itu diletakkan di atas meja.',
+              'Buku cerita itu diletakkan diatas meja.',
+              'Buku cerita itu di letakkan di atas meja.',
+              'Buku cerita itu di letakkan diatas meja.',
+            ],
+            kunci: 'Buku cerita itu diletakkan di atas meja.',
+            jebakan: {
+              'Buku cerita itu diletakkan diatas meja.': 'Kata "di atas" menyatakan tempat sehingga harus ditulis terpisah.',
+              'Buku cerita itu di letakkan di atas meja.': 'Kata "diletakkan" adalah kata kerja pasif berawalan di- sehingga harus serangkai.',
+              'Buku cerita itu di letakkan diatas meja.': 'Kedua bentuk penulisan "di" pada kalimat ini tertukar.',
+            },
+            langkah: [
+              '"diletakkan" (bisa diubah menjadi "meletakkan") ditulis serangkai; "di atas" (tempat) ditulis terpisah.',
+              'Kalimat yang benar adalah <b>Buku cerita itu diletakkan di atas meja.</b>',
+            ],
+          },
+          {
+            tanya: 'Kelompok kata yang seluruhnya merupakan kata baku sesuai KBBI adalah ....',
+            opsi: [
+              'aktifitas, analisa, resiko',
+              'aktivitas, analisis, risiko',
+              'aktivitas, analisa, risiko',
+              'aktifitas, analisis, resiko',
+            ],
+            kunci: 'aktivitas, analisis, risiko',
+            jebakan: {
+              'aktifitas, analisa, resiko': 'Ketiganya merupakan bentuk tidak baku.',
+              'aktivitas, analisa, risiko': 'Bentuk baku dari "analisa" adalah "analisis".',
+              'aktifitas, analisis, resiko': 'Bentuk bakunya adalah "aktivitas" dan "risiko".',
+            },
+            langkah: [
+              'Menurut KBBI, bentuk baku yang benar adalah <b>aktivitas, analisis, risiko</b>.',
+            ],
+          },
+          {
+            tanya: 'Penulisan huruf kapital dan tanda baca yang tepat sesuai EYD Edisi V adalah ....',
+            opsi: [
+              'Pada hari senin, Dito berkunjung ke sungai Brantas.',
+              'Pada hari Senin, Dito berkunjung ke Sungai Brantas.',
+              'Pada Hari Senin, dito berkunjung ke Sungai Brantas.',
+              'Pada hari Senin Dito berkunjung ke sungai brantas.',
+            ],
+            kunci: 'Pada hari Senin, Dito berkunjung ke Sungai Brantas.',
+            jebakan: {
+              'Pada hari senin, Dito berkunjung ke sungai Brantas.': 'Nama hari (Senin) dan nama geografi lengkap (Sungai Brantas) harus kapital.',
+              'Pada Hari Senin, dito berkunjung ke Sungai Brantas.': 'Kata "hari" tidak kapital dan nama orang "Dito" wajib kapital.',
+              'Pada hari Senin Dito berkunjung ke sungai brantas.': 'Kurang tanda koma setelah keterangan awal dan "Sungai Brantas" belum kapital.',
+            },
+            langkah: [
+              'Kata "hari" ditulis kecil, sedangkan "Senin", "Dito", dan "Sungai Brantas" diawali huruf kapital.',
+              'Penulisan yang benar adalah <b>Pada hari Senin, Dito berkunjung ke Sungai Brantas.</b>',
+            ],
+          },
+          {
+            tanya: 'Perhatikan kalimat berikut: "Kami membeli apel, jeruk, dan mangga di pasar." Tanda koma sebelum kata "dan" pada kalimat tersebut digunakan untuk ....',
+            opsi: [
+              'memisahkan unsur perincian terakhir sebelum kata penghubung',
+              'mengakhiri kalimat tanya tidak langsung',
+              'menggantikan kata kerja yang hilang',
+              'memulai kalimat langsung dari seorang tokoh',
+            ],
+            kunci: 'memisahkan unsur perincian terakhir sebelum kata penghubung',
+            jebakan: {
+              'mengakhiri kalimat tanya tidak langsung': 'Kalimat tersebut adalah kalimat berita, bukan pertanyaan.',
+              'menggantikan kata kerja yang hilang': 'Kata kerjanya ("membeli") sudah ada secara lengkap.',
+              'memulai kalimat langsung dari seorang tokoh': 'Kalimat tersebut bukan kutipan langsung.',
+            },
+            langkah: [
+              'Dalam EYD Edisi V, perincian tiga unsur atau lebih memakai tanda koma sebelum kata "dan".',
+              'Fungsinya adalah <b>memisahkan unsur perincian terakhir sebelum kata penghubung</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Kosakata, Sinonim, Antonim & Imbuhan',
+        ringkas: [
+          'Sinonim adalah kata yang memiliki makna sama atau mirip, sedangkan antonim adalah kata yang berlawanan makna.',
+          'Makna kata sebaiknya dipahami sesuai konteks kalimatnya.',
+          'Imbuhan (awalan dan akhiran) mengubah jenis atau makna kata dasar, misalnya "ajar" menjadi "belajar" atau "pengajar".',
+        ],
+        tips: 'Coba ganti kata dalam kalimat dengan sinonimnya; jika maksud kalimat tetap sama, pilihanmu tepat.',
+        soal: [
+          {
+            tanya: 'Bacalah kalimat berikut! "Petugas memeriksa kabel listrik dengan saksama sebelum sakelar dinyalakan." Sinonim kata "saksama" pada kalimat tersebut adalah ....',
+            opsi: ['ceroboh', 'singkat', 'teliti', 'tergesa'],
+            kunci: 'teliti',
+            jebakan: {
+              ceroboh: 'Ceroboh adalah lawan kata (antonim) dari saksama.',
+              singkat: 'Singkat merujuk pada waktu atau ukuran, bukan ketelitian.',
+              tergesa: 'Tergesa berarti terburu-buru, berlawanan dengan saksama.',
+            },
+            langkah: [
+              'Dalam KBBI, saksama berarti teliti dan cermat.',
+              'Sinonim yang tepat adalah <b>teliti</b>.',
+            ],
+          },
+          {
+            tanya: 'Antonim kata "hemat" pada kalimat "Keluarga kami selalu hidup hemat" adalah ....',
+            opsi: ['boros', 'cermat', 'cukup', 'sederhana'],
+            kunci: 'boros',
+            jebakan: {
+              cermat: 'Cermat bermakna sejalan dengan hemat.',
+              cukup: 'Cukup bukan lawan kata dari hemat.',
+              sederhana: 'Sederhana bermakna dekat dengan hemat.',
+            },
+            langkah: [
+              'Lawan kata dari hemat (berhati-hati memakai uang/sumber daya) adalah <b>boros</b>.',
+            ],
+          },
+          {
+            tanya: 'Kata dasar "sapu" jika mendapat awalan "meN-" berubah menjadi ....',
+            opsi: ['menapu', 'mensapu', 'menyapu', 'mesapu'],
+            kunci: 'menyapu',
+            jebakan: {
+              menapu: 'Huruf s luluh menjadi ny, bukan n.',
+              mensapu: 'Huruf s pada kata dasar bersuku kata dua luluh ketika bertemu meN-.',
+              mesapu: 'Bentuk ini tidak sesuai kaidah peluluhan K-T-S-P.',
+            },
+            langkah: [
+              'Kata dasar berawalan s (kaidah K-T-S-P) luluh menjadi "meny-" saat diberi awalan meN-.',
+              'Jadi meN- + sapu = <b>menyapu</b>.',
+            ],
+          },
+          {
+            tanya: 'Makna imbuhan "ber-" pada kalimat "Adik bersepeda ke taman setiap sore" adalah ....',
+            opsi: [
+              'memiliki bagian tubuh',
+              'mengeluarkan hasil',
+              'menggunakan atau mengendarai',
+              'menyatakan jumlah kelompok',
+            ],
+            kunci: 'menggunakan atau mengendarai',
+            jebakan: {
+              'memiliki bagian tubuh': 'Contohnya "berkumis" atau "bersayap".',
+              'mengeluarkan hasil': 'Contohnya "bertelur" atau "berbuah".',
+              'menyatakan jumlah kelompok': 'Contohnya "bertiga" atau "berdua".',
+            },
+            langkah: [
+              'Bersepeda berarti mengendarai sepeda.',
+              'Makna imbuhannya adalah <b>menggunakan atau mengendarai</b>.',
+            ],
+          },
+          {
+            tanya: 'Bacalah kalimat berikut! "Hujan deras membuat sungai di desa itu meluap." Makna kata "meluap" yang paling tepat sesuai konteks adalah ....',
+            opsi: [
+              'berubah menjadi uap karena panas matahari',
+              'melimpah keluar melewati tepi sungai',
+              'mengering hingga tampak dasar batunya',
+              'membeku menjadi lapisan es tebal',
+            ],
+            kunci: 'melimpah keluar melewati tepi sungai',
+            jebakan: {
+              'berubah menjadi uap karena panas matahari': 'Itu makna kata "menguap", bukan "meluap".',
+              'mengering hingga tampak dasar batunya': 'Hujan deras menambah air, bukan mengeringkan.',
+              'membeku menjadi lapisan es tebal': 'Air sungai yang meluap tidak membeku.',
+            },
+            langkah: [
+              'Air sungai bertambah banyak akibat hujan deras hingga meluber keluar tanggul.',
+              'Artinya adalah <b>melimpah keluar melewati tepi sungai</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Teks Prosedur, Petunjuk & Formulir',
+        ringkas: [
+          'Teks prosedur memandu pembaca melakukan sesuatu melalui langkah-langkah yang urut dan logis.',
+          'Kalimat dalam teks prosedur menggunakan kata kerja perintah (kalimat imperatif) dan keterangan cara yang jelas.',
+          'Saat mengisi formulir, data diri harus ditulis sesuai fakta yang benar, rapi, dan lengkap.',
+        ],
+        tips: 'Uji urutan teks prosedur dengan membayangkan dirimu mempraktikkannya langkah demi langkah.',
+        soal: [
+          {
+            tanya: 'Tujuan utama penulisan teks prosedur adalah ....',
+            opsi: [
+              'memandu langkah melakukan atau membuat sesuatu secara urut',
+              'menceritakan kisah dongeng masa lampau',
+              'menggambarkan keindahan alam pegunungan',
+              'memengaruhi pembaca agar membeli barang mahal',
+            ],
+            kunci: 'memandu langkah melakukan atau membuat sesuatu secara urut',
+            jebakan: {
+              'menceritakan kisah dongeng masa lampau': 'Itu tujuan teks narasi atau dongeng.',
+              'menggambarkan keindahan alam pegunungan': 'Itu tujuan teks deskripsi.',
+              'memengaruhi pembaca agar membeli barang mahal': 'Itu tujuan teks iklan atau persuasi.',
+            },
+            langkah: [
+              'Teks prosedur berisi tahapan kerja agar pembaca berhasil melakukan suatu kegiatan.',
+              'Tujuannya adalah <b>memandu langkah melakukan atau membuat sesuatu secara urut</b>.',
+            ],
+          },
+          {
+            tanya: 'Perhatikan langkah acak mencuci tangan berikut: (1) Bilas dengan air mengalir hingga bersih. (2) Basahi kedua tangan dengan air. (3) Gosok seluruh bagian tangan dengan sabun selama 20 detik. (4) Keringkan tangan dengan handuk bersih. Urutan yang tepat adalah ....',
+            opsi: [
+              '(2) – (1) – (3) – (4)',
+              '(2) – (3) – (1) – (4)',
+              '(3) – (2) – (1) – (4)',
+              '(3) – (1) – (2) – (4)',
+            ],
+            kunci: '(2) – (3) – (1) – (4)',
+            jebakan: {
+              '(2) – (1) – (3) – (4)': 'Sabun harus dibilas setelah digosokkan, bukan sebelumnya.',
+              '(3) – (2) – (1) – (4)': 'Tangan dibasahi lebih dahulu sebelum diberi sabun.',
+              '(3) – (1) – (2) – (4)': 'Membasahi tangan dilakukan di awal, bukan setelah membilas.',
+            },
+            langkah: [
+              'Urutan logis: basahi (2) → beri sabun dan gosok (3) → bilas (1) → keringkan (4).',
+              'Jawabannya adalah <b>(2) – (3) – (1) – (4)</b>.',
+            ],
+          },
+          {
+            tanya: 'Manakah kalimat perintah (imperatif) yang paling santun dan jelas untuk teks petunjuk?',
+            opsi: [
+              'Aduk adonan perlahan hingga tercampur rata.',
+              'Adonan sedang diaduk oleh ibu di dapur.',
+              'Apakah kamu suka mengaduk adonan kue?',
+              'Mengaduk adonan kue terasa sangat menyenangkan.',
+            ],
+            kunci: 'Aduk adonan perlahan hingga tercampur rata.',
+            jebakan: {
+              'Adonan sedang diaduk oleh ibu di dapur.': 'Itu kalimat berita pasif, bukan kalimat perintah.',
+              'Apakah kamu suka mengaduk adonan kue?': 'Itu kalimat tanya.',
+              'Mengaduk adonan kue terasa sangat menyenangkan.': 'Itu kalimat pernyataan pendapat.',
+            },
+            langkah: [
+              'Kalimat perintah memakai kata kerja dasar/berpartikel -lah di awal (Aduk ...).',
+              'Pilihan yang tepat adalah <b>Aduk adonan perlahan hingga tercampur rata.</b>',
+            ],
+          },
+          {
+            tanya: 'Pada label botol obat sirup tertulis: "Anak usia 6–12 tahun: 3 kali sehari 1 sendok takar sesudah makan." Cara penggunaan yang tepat untuk anak usia 9 tahun adalah ....',
+            opsi: [
+              'minum 1 sendok takar pada pagi, siang, dan malam sesudah makan',
+              'minum 3 sendok takar sekaligus sebelum tidur',
+              'minum 1 sendok takar setiap jam saat perut kosong',
+              'minum 3 botol sirup dalam satu hari',
+            ],
+            kunci: 'minum 1 sendok takar pada pagi, siang, dan malam sesudah makan',
+            jebakan: {
+              'minum 3 sendok takar sekaligus sebelum tidur': 'Aturan 3 kali sehari 1 sendok berarti dibagi menjadi 3 waktu, bukan sekaligus.',
+              'minum 1 sendok takar setiap jam saat perut kosong': 'Obat harus diminum 3 kali sehari sesudah makan, bukan setiap jam.',
+              'minum 3 botol sirup dalam satu hari': 'Takarannya adalah sendok takar, bukan botol.',
+            },
+            langkah: [
+              'Anak 9 tahun masuk rentang 6–12 tahun dengan aturan 3 × 1 sendok takar sesudah makan.',
+              'Jadi caranya adalah <b>minum 1 sendok takar pada pagi, siang, dan malam sesudah makan</b>.',
+            ],
+          },
+          {
+            tanya: 'Saat mengisi kolom "Tempat, Tanggal Lahir" pada formulir pendaftaran perpustakaan, penulisan yang benar adalah ....',
+            opsi: [
+              'Surabaya, 14 Mei 2015',
+              '14 Mei 2015, Surabaya',
+              'Jalan Melati Nomor 8',
+              'Kelas V SDN Harapan',
+            ],
+            kunci: 'Surabaya, 14 Mei 2015',
+            jebakan: {
+              '14 Mei 2015, Surabaya': 'Urutannya harus tempat terlebih dahulu, baru tanggal lahir.',
+              'Jalan Melati Nomor 8': 'Itu untuk kolom alamat rumah.',
+              'Kelas V SDN Harapan': 'Itu untuk kolom kelas atau asal sekolah.',
+            },
+            langkah: [
+              'Ikuti urutan kolom: nama kota lahir diikuti koma lalu tanggal, bulan, dan tahun.',
+              'Penulisan yang tepat adalah <b>Surabaya, 14 Mei 2015</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Unsur Cerita, Puisi & Majas',
+        ringkas: [
+          'Unsur intrinsik cerita meliputi tokoh, watak, latar (tempat, waktu, suasana), alur, dan amanat.',
+          'Amanat adalah pesan moral baik yang dapat dipetik pembaca dari sebuah cerita.',
+          'Majas menghidupkan bahasa: simile (membandingkan dengan "seperti/bagaikan"), personifikasi (benda mati seolah hidup), dan hiperbola (melebih-lebihkan).',
+        ],
+        tips: 'Untuk mengenali watak tokoh, amati ucapan dan tindakannya di dalam cerita.',
+        soal: [
+          {
+            tanya: 'Bacalah kutipan cerita berikut! "Meskipun sandalnya putus, Bimo tetap mengantar nenek menyeberang jalan yang ramai sebelum pulang ke rumah." Watak tokoh Bimo dalam kutipan tersebut adalah ....',
+            opsi: ['ceroboh', 'peduli', 'pemalu', 'sombong'],
+            kunci: 'peduli',
+            jebakan: {
+              ceroboh: 'Tindakan Bimo justru menunjukkan perhatian terhadap keselamatan orang lain.',
+              pemalu: 'Tidak ada petunjuk bahwa Bimo bersikap malu-malu.',
+              sombong: 'Bimo tidak membanggakan diri dalam kutipan tersebut.',
+            },
+            langkah: [
+              'Bimo mendahulukan membantu nenek menyeberang meski mengalami kendala.',
+              'Watak yang tampak adalah <b>peduli</b>.',
+            ],
+          },
+          {
+            tanya: 'Pesan moral yang ingin disampaikan pengarang kepada pembaca melalui sebuah cerita disebut ....',
+            opsi: ['alur', 'amanat', 'latar', 'tokoh'],
+            kunci: 'amanat',
+            jebakan: {
+              alur: 'Alur adalah rangkaian jalannya peristiwa dalam cerita.',
+              latar: 'Latar menunjukkan tempat, waktu, dan suasana cerita.',
+              tokoh: 'Tokoh adalah pelaku dalam cerita.',
+            },
+            langkah: [
+              'Nilai pelajaran atau pesan baik dalam cerita disebut <b>amanat</b>.',
+            ],
+          },
+          {
+            tanya: 'Kalimat "Angin sore berbisik lembut di antara dedaunan kelapa" menggunakan majas ....',
+            opsi: ['hiperbola', 'ironi', 'personifikasi', 'simile'],
+            kunci: 'personifikasi',
+            jebakan: {
+              hiperbola: 'Hiperbola melebih-lebihkan suatu keadaan secara ekstrem.',
+              ironi: 'Ironi menyatakan sindiran dengan makna berkebalikan.',
+              simile: 'Simile memakai kata pembanding seperti "bagai" atau "laksana".',
+            },
+            langkah: [
+              'Angin (benda tak hidup) digambarkan melakukan tindakan manusia ("berbisik").',
+              'Majas tersebut adalah <b>personifikasi</b>.',
+            ],
+          },
+          {
+            tanya: 'Bacalah kutipan fabel berikut! "Kancil lupa menutup keran air di pinggir kebun. Keesokan harinya, ladang wortel tergenang dan semua hewan kesulitan mendapat air minum." Amanat yang paling tepat dari kutipan tersebut adalah ....',
+            opsi: [
+              'kelalaian kecil dapat merugikan banyak pihak',
+              'wortel selalu tumbuh subur di tanah tergenang',
+              'hewan hutan sebaiknya tidak menanam sayuran',
+              'keran air tidak perlu dipasang di dekat kebun',
+            ],
+            kunci: 'kelalaian kecil dapat merugikan banyak pihak',
+            jebakan: {
+              'wortel selalu tumbuh subur di tanah tergenang': 'Genangan justru menjadi masalah dalam cerita.',
+              'hewan hutan sebaiknya tidak menanam sayuran': 'Cerita tidak melarang berkebun.',
+              'keran air tidak perlu dipasang di dekat kebun': 'Masalahnya adalah kelalaian menutup keran, bukan keberadaan keran.',
+            },
+            langkah: [
+              'Lupa menutup keran menyebabkan kebun tergenang dan warga hutan kekurangan air minum.',
+              'Amanatnya adalah <b>kelalaian kecil dapat merugikan banyak pihak</b>.',
+            ],
+          },
+          {
+            tanya: 'Kalimat "Suara sorak penonton di stadion menggelegar membelah langit" menggunakan majas ....',
+            opsi: ['hiperbola', 'litotes', 'metafora', 'simile'],
+            kunci: 'hiperbola',
+            jebakan: {
+              litotes: 'Litotes justru merendahkan keadaan dari kenyataan sebenarnya.',
+              metafora: 'Metafora membandingkan dua hal secara langsung tanpa melebih-lebihkan secara ekstrem.',
+              simile: 'Simile menggunakan kata pembanding seperti "bagaikan" atau "seperti".',
+            },
+            langkah: [
+              'Ungkapan "membelah langit" melebih-lebihkan kerasnya suara penonton.',
+              'Majas tersebut adalah <b>hiperbola</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Fakta, Opini, Infografis & Literasi Kritis',
+        minKelas: 5,
+        ringkas: [
+          'Fakta adalah pernyataan yang benar-benar terjadi dan dapat dibuktikan lewat data atau pengamatan.',
+          'Opini adalah pendapat, penilaian pribadi, atau dugaan yang bisa berbeda antarorang.',
+          'Saat membaca infografis atau berita digital, periksa data angka, satuan, dan kejelasan sumbernya sebelum dibagikan.',
+        ],
+        tips: 'Kata seperti "paling enak", "seharusnya", dan "menurut saya" biasanya menandai opini.',
+        soal: [
+          {
+            tanya: 'Manakah di antara kalimat berikut yang merupakan pernyataan fakta?',
+            opsi: [
+              'Gunung Semeru memiliki ketinggian sekitar 3.676 meter di atas permukaan laut.',
+              'Pemandangan Gunung Semeru adalah yang paling indah di dunia.',
+              'Mendaki gunung terasa jauh lebih seru daripada berenang di pantai.',
+              'Semua pelajar seharusnya mencoba mendaki gunung minimal sekali.',
+            ],
+            kunci: 'Gunung Semeru memiliki ketinggian sekitar 3.676 meter di atas permukaan laut.',
+            jebakan: {
+              'Pemandangan Gunung Semeru adalah yang paling indah di dunia.': 'Penilaian "paling indah" adalah pendapat pribadi (opini).',
+              'Mendaki gunung terasa jauh lebih seru daripada berenang di pantai.': 'Rasa seru bersifat subjektif (opini).',
+              'Semua pelajar seharusnya mencoba mendaki gunung minimal sekali.': 'Kata "seharusnya" menunjukkan saran atau opini.',
+            },
+            langkah: [
+              'Ketinggian gunung dapat diverifikasi melalui pengukuran objektif.',
+              'Jadi fakta terdapat pada kalimat <b>Gunung Semeru memiliki ketinggian sekitar 3.676 meter di atas permukaan laut.</b>',
+            ],
+          },
+          {
+            tanya: 'Perhatikan data kunjungan perpustakaan sekolah: Senin 32 siswa, Selasa 45 siswa, Rabu 38 siswa, Kamis 50 siswa, dan Jumat 35 siswa. Pernyataan yang sesuai dengan data tersebut adalah ....',
+            opsi: [
+              'Kunjungan tertinggi terjadi pada hari Kamis sebanyak 50 siswa.',
+              'Kunjungan hari Senin lebih banyak daripada hari Rabu.',
+              'Jumlah pengunjung pada hari Selasa dan Jumat sama banyak.',
+              'Total pengunjung selama lima hari kurang dari 150 siswa.',
+            ],
+            kunci: 'Kunjungan tertinggi terjadi pada hari Kamis sebanyak 50 siswa.',
+            jebakan: {
+              'Kunjungan hari Senin lebih banyak daripada hari Rabu.': 'Hari Senin 32 siswa, lebih sedikit daripada Rabu (38 siswa).',
+              'Jumlah pengunjung pada hari Selasa dan Jumat sama banyak.': 'Selasa 45 siswa, sedangkan Jumat 35 siswa.',
+              'Total pengunjung selama lima hari kurang dari 150 siswa.': 'Totalnya 32 + 45 + 38 + 50 + 35 = 200 siswa.',
+            },
+            langkah: [
+              'Bandingkan seluruh angka: 32, 45, 38, 50, dan 35.',
+              'Angka tertinggi adalah 50 pada hari Kamis, sehingga pernyataan pertama tepat.',
+            ],
+          },
+          {
+            tanya: 'Sebuah poster lomba menulis memuat informasi: "Batas pengiriman naskah: 20 Mei. Tema: Lingkungan Hijau. Peserta: Siswa SD dan SMP. Panjang teks: 300–500 kata." Jika Nisa menulis 210 kata dan mengirimkannya pada 18 Mei, hal yang perlu diperbaiki Nisa adalah ....',
+            opsi: [
+              'menambah isi tulisan hingga mencapai minimal 300 kata',
+              'mengubah tanggal pengiriman menjadi sesudah 20 Mei',
+              'mengganti tema menjadi kisah luar angkasa',
+              'mempersingkat tulisan menjadi 100 kata saja',
+            ],
+            kunci: 'menambah isi tulisan hingga mencapai minimal 300 kata',
+            jebakan: {
+              'mengubah tanggal pengiriman menjadi sesudah 20 Mei': 'Pengiriman 18 Mei sudah tepat sebelum batas akhir.',
+              'mengganti tema menjadi kisah luar angkasa': 'Tema lomba sudah ditetapkan, yaitu Lingkungan Hijau.',
+              'mempersingkat tulisan menjadi 100 kata saja': 'Jumlah 210 kata justru masih kurang dari batas minimal 300 kata.',
+            },
+            langkah: [
+              'Syarat panjang teks adalah 300–500 kata, sedangkan Nisa baru menulis 210 kata.',
+              'Nisa perlu <b>menambah isi tulisan hingga mencapai minimal 300 kata</b>.',
+            ],
+          },
+          {
+            tanya: 'Kamu menerima pesan berantai yang mengabarkan sekolah libur besok, tetapi tidak mencantumkan pengirim resmi maupun surat edaran. Langkah literasi kritis yang paling tepat adalah ....',
+            opsi: [
+              'memeriksa kebenarannya kepada guru atau pengumuman resmi sekolah',
+              'langsung meneruskannya ke semua grup kelas agar cepat tersebar',
+              'menambahkan tulisan sendiri agar pesan tampak lebih meyakinkan',
+              'memutuskan tidak berangkat sekolah tanpa bertanya',
+            ],
+            kunci: 'memeriksa kebenarannya kepada guru atau pengumuman resmi sekolah',
+            jebakan: {
+              'langsung meneruskannya ke semua grup kelas agar cepat tersebar': 'Menyebarkan kabar tanpa verifikasi berisiko menyebarkan hoaks.',
+              'menambahkan tulisan sendiri agar pesan tampak lebih meyakinkan': 'Mengubah informasi yang belum pasti justru menyesatkan orang lain.',
+              'memutuskan tidak berangkat sekolah tanpa bertanya': 'Keputusan penting harus didasarkan pada sumber resmi.',
+            },
+            langkah: [
+              'Informasi tanpa sumber jelas wajib diverifikasi terlebih dahulu.',
+              'Langkah terbaik adalah <b>memeriksa kebenarannya kepada guru atau pengumuman resmi sekolah</b>.',
+            ],
+          },
+          {
+            tanya: 'Perhatikan dua kalimat berikut! (1) "Baterai bekas mengandung logam berat yang dapat mencemari tanah." (2) "Sebaiknya tiap RT menyediakan kotak khusus pengumpulan baterai bekas." Hubungan kedua kalimat tersebut adalah ....',
+            opsi: [
+              'kalimat (1) berupa fakta dan kalimat (2) berupa saran opini',
+              'kalimat (1) berupa opini dan kalimat (2) berupa data statistik',
+              'keduanya merupakan kalimat tanya',
+              'keduanya bertentangan makna',
+            ],
+            kunci: 'kalimat (1) berupa fakta dan kalimat (2) berupa saran opini',
+            jebakan: {
+              'kalimat (1) berupa opini dan kalimat (2) berupa data statistik': 'Kalimat (1) dapat dibuktikan secara ilmiah, sedangkan kalimat (2) memakai kata "sebaiknya".',
+              'keduanya merupakan kalimat tanya': 'Keduanya adalah kalimat pernyataan.',
+              'keduanya bertentangan makna': 'Kalimat (2) justru memberi solusi atas masalah di kalimat (1).',
+            },
+            langkah: [
+              'Kandungan logam berat pada baterai adalah fakta ilmiah; kata "sebaiknya" menandai saran/opini.',
+              'Jadi <b>kalimat (1) berupa fakta dan kalimat (2) berupa saran opini</b>.',
             ],
           },
         ],
@@ -697,17 +2718,16 @@ const MAPEL_MODUL = {
   },
   'bahasa-inggris': {
     nama: 'Bahasa Inggris',
-    lab: 'pecahan',
+    lab: 'jam',
     bab: [
       {
         judul: 'Daily Activities & Present Simple',
         ringkas: [
-          'Use Present Simple for habits and daily routines (e.g., I wake up at 6 a.m.).',
-          'Add -s or -es to the verb when the subject is he, she, or it.',
-          'Example: She reads a book every evening.',
+          'Use Present Simple for daily habits and routines (e.g., I wake up at 6 a.m.).',
+          'Add -s or -es to the verb when the subject is he, she, or it (e.g., She reads a book).',
+          'Use "Do" with I/you/we/they and "Does" with he/she/it in questions.',
         ],
-        tips: 'He/She/It loves the letter S!',
-        lab: 'pecahan',
+        tips: 'Remember: He, She, and It love the ending -s or -es on positive verbs!',
         soal: [
           {
             tanya: 'Complete the sentence: "Rani ____ to school every morning."',
@@ -715,35 +2735,442 @@ const MAPEL_MODUL = {
             kunci: 'goes',
             jebakan: {
               go: 'Rani is singular (she), so add -es to "go".',
-              went: '"every morning" shows a habit, not past tense.',
+              going: 'Present Simple does not use -ing without "is/am/are".',
+              went: '"Every morning" shows a daily habit, not past tense.',
             },
             langkah: [
-              'Subject Rani = she (orang ketiga tunggal).',
-              'Time marker "every morning" = Present Simple.',
-              'So the answer is <b>goes</b>.',
+              'Subject Rani = she (third-person singular).',
+              'Time marker "every morning" uses Present Simple, so the answer is <b>goes</b>.',
+            ],
+          },
+          {
+            tanya: 'Complete the sentence: "My brothers ____ football on Sunday."',
+            opsi: ['play', 'played', 'playing', 'plays'],
+            kunci: 'play',
+            jebakan: {
+              played: '"On Sunday" describes a routine, not a finished past action.',
+              playing: 'Use base verb for Present Simple routines.',
+              plays: '"My brothers" is plural (they), so do not add -s.',
+            },
+            langkah: [
+              '"My brothers" means more than one person (they).',
+              'With "they", use the base verb <b>play</b>.',
+            ],
+          },
+          {
+            tanya: 'Choose the correct question: "____ Dimas drink milk every morning?"',
+            opsi: ['Are', 'Do', 'Does', 'Is'],
+            kunci: 'Does',
+            jebakan: {
+              Are: 'Use "Do/Does" before an action verb like "drink".',
+              Do: 'Dimas is singular (he), so use "Does", not "Do".',
+              Is: 'Do not pair "Is" with the base verb "drink".',
+            },
+            langkah: [
+              'The verb is "drink" and the subject is Dimas (he).',
+              'Therefore the question starts with <b>Does</b>.',
+            ],
+          },
+          {
+            tanya: 'Read the routine: "Nadia wakes up at 05:30, takes a bath, eats breakfast, and rides her bicycle at 06:30." What does Nadia do right after taking a bath?',
+            opsi: [
+              'She eats breakfast.',
+              'She goes to sleep.',
+              'She rides her bicycle.',
+              'She wakes up.',
+            ],
+            kunci: 'She eats breakfast.',
+            jebakan: {
+              'She goes to sleep.': 'Sleeping is not mentioned in her morning routine.',
+              'She rides her bicycle.': 'She rides her bicycle after eating breakfast.',
+              'She wakes up.': 'Waking up happens before taking a bath.',
+            },
+            langkah: [
+              'Follow the order: wake up → take a bath → eat breakfast → ride bicycle.',
+              'Right after taking a bath, <b>She eats breakfast.</b>',
+            ],
+          },
+          {
+            tanya: 'Which sentence is grammatically correct?',
+            opsi: [
+              'He does not like spicy food.',
+              'He do not likes spicy food.',
+              'He does not likes spicy food.',
+              'He not like spicy food.',
+            ],
+            kunci: 'He does not like spicy food.',
+            jebakan: {
+              'He do not likes spicy food.': 'Subject "He" needs "does", and the main verb returns to base form.',
+              'He does not likes spicy food.': 'After "does not", use the base verb "like" without -s.',
+              'He not like spicy food.': 'A negative Present Simple sentence requires "does not".',
+            },
+            langkah: [
+              'Pattern for he/she/it negative: subject + does not + base verb.',
+              'The correct sentence is <b>He does not like spicy food.</b>',
             ],
           },
         ],
       },
       {
-        judul: 'Numbers, Time & Food',
+        judul: 'Numbers, Time, Days & Food',
         ringkas: [
-          '"Half past seven" means 07:30.',
-          '"Quarter past" means :15, and "quarter to" means :45.',
-          'Use "some" in positive sentences for countable and uncountable food items.',
+          '"Half past seven" means 07:30; "quarter past" means :15; "quarter to" means :45.',
+          'Use "some" in positive sentences and "any" in negative or question sentences for food.',
+          'Use "How many" for countable items (apples, books) and "How much" for uncountable items (water, sugar).',
         ],
-        tips: 'Practice saying the clock time right after waking up.',
-        lab: 'pecahan',
+        tips: 'Explore analog clocks and English time expressions in the Coba lab tab!',
+        lab: 'jam',
         soal: [
           {
             tanya: 'What time is "half past eight"?',
-            opsi: ['08:15', '08:30', '07:30', '08:45'],
+            opsi: ['07:30', '08:15', '08:30', '08:45'],
             kunci: '08:30',
             jebakan: {
               '07:30': 'Half past eight means 30 minutes after 8, not after 7.',
               '08:15': '08:15 is quarter past eight.',
+              '08:45': '08:45 is quarter to nine.',
             },
-            langkah: ['Half = 30 minutes.', 'Past eight = lewat pukul 8.', 'So it is <b>08:30</b>.'],
+            langkah: [
+              'Half = 30 minutes; past eight = after 8 o’clock.',
+              'So it is <b>08:30</b>.',
+            ],
+          },
+          {
+            tanya: 'What time is "a quarter to ten"?',
+            opsi: ['09:15', '09:45', '10:15', '10:45'],
+            kunci: '09:45',
+            jebakan: {
+              '09:15': '09:15 is a quarter past nine.',
+              '10:15': '10:15 is a quarter past ten.',
+              '10:45': '10:45 is a quarter to eleven.',
+            },
+            langkah: [
+              '"A quarter to ten" means 15 minutes before 10:00.',
+              '10:00 minus 15 minutes is <b>09:45</b>.',
+            ],
+          },
+          {
+            tanya: 'If today is Wednesday, what day will it be the day after tomorrow?',
+            opsi: ['Friday', 'Monday', 'Thursday', 'Tuesday'],
+            kunci: 'Friday',
+            jebakan: {
+              Monday: 'Monday is two days before Wednesday.',
+              Thursday: 'Thursday is tomorrow, not the day after tomorrow.',
+              Tuesday: 'Tuesday was yesterday.',
+            },
+            langkah: [
+              'Today = Wednesday, tomorrow = Thursday, the day after tomorrow = <b>Friday</b>.',
+            ],
+          },
+          {
+            tanya: 'Complete the question: "____ apples are in the basket?"',
+            opsi: ['How long', 'How many', 'How much', 'How old'],
+            kunci: 'How many',
+            jebakan: {
+              'How long': '"How long" asks about duration or length.',
+              'How much': 'Use "How much" for uncountable nouns like milk or rice.',
+              'How old': '"How old" asks about age.',
+            },
+            langkah: [
+              '"Apples" is a plural countable noun.',
+              'Therefore use <b>How many</b>.',
+            ],
+          },
+          {
+            tanya: 'Menu board: "Fried Rice Rp15.000, Orange Juice Rp7.000, Milk Rp6.000." Sinta orders one Fried Rice and two glasses of Milk. How much does she pay?',
+            opsi: ['Rp21.000', 'Rp22.000', 'Rp27.000', 'Rp29.000'],
+            kunci: 'Rp27.000',
+            jebakan: {
+              'Rp21.000': 'That only counts one glass of Milk instead of two.',
+              'Rp22.000': 'That is the price of Fried Rice plus Orange Juice.',
+              'Rp29.000': 'Two glasses of Milk cost Rp12.000, not Rp14.000.',
+            },
+            langkah: [
+              'One Fried Rice (Rp15.000) + two glasses of Milk (2 × Rp6.000 = Rp12.000).',
+              'Total = <b>Rp27.000</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'My Classroom, Animals & Prepositions',
+        ringkas: [
+          'Prepositions of place tell where an object is: in (di dalam), on (di atas permukaan), under (di bawah), beside (di samping), behind (di belakang).',
+          'Use "There is" for one singular object and "There are" for two or more plural objects.',
+          'Animals live in different habitats: fish in water, birds in trees, and camels in deserts.',
+        ],
+        tips: 'Point to things around your desk and make one short sentence with in, on, or under.',
+        soal: [
+          {
+            tanya: 'The book is resting on top of the table. Which sentence matches this position?',
+            opsi: [
+              'The book is behind the table.',
+              'The book is in the table.',
+              'The book is on the table.',
+              'The book is under the table.',
+            ],
+            kunci: 'The book is on the table.',
+            jebakan: {
+              'The book is behind the table.': '"Behind" means di belakang.',
+              'The book is in the table.': '"In" means inside an enclosed space.',
+              'The book is under the table.': '"Under" means below the table.',
+            },
+            langkah: [
+              'Touching the top surface of an object uses the preposition "on".',
+              'The right sentence is <b>The book is on the table.</b>',
+            ],
+          },
+          {
+            tanya: 'Complete the sentence: "____ three erasers in my pencil case."',
+            opsi: ['There am', 'There are', 'There is', 'There was'],
+            kunci: 'There are',
+            jebakan: {
+              'There am': '"Am" is only used with "I".',
+              'There is': '"Three erasers" is plural, so do not use "There is".',
+              'There was': '"Was" is singular past tense.',
+            },
+            langkah: [
+              '"Three erasers" is plural.',
+              'Use <b>There are</b> for plural nouns.',
+            ],
+          },
+          {
+            tanya: 'Which animal has a very long neck and eats leaves from tall trees?',
+            opsi: ['Elephant', 'Giraffe', 'Penguin', 'Rabbit'],
+            kunci: 'Giraffe',
+            jebakan: {
+              Elephant: 'An elephant has a long trunk, not a long neck.',
+              Penguin: 'A penguin is a swimming bird living in cold regions.',
+              Rabbit: 'A rabbit is small with long ears.',
+            },
+            langkah: [
+              'The animal famous for its very long neck is a <b>Giraffe</b>.',
+            ],
+          },
+          {
+            tanya: 'In the classroom, we use a ____ to write on the whiteboard.',
+            opsi: ['board marker', 'broom', 'calendar', 'pillow'],
+            kunci: 'board marker',
+            jebakan: {
+              broom: 'A broom is used to sweep the floor.',
+              calendar: 'A calendar shows dates and months.',
+              pillow: 'A pillow is used for sleeping, not writing.',
+            },
+            langkah: [
+              'The writing tool for a whiteboard is a <b>board marker</b>.',
+            ],
+          },
+          {
+            tanya: 'Clue: "The cat is sleeping under the chair, and the bag is beside the door." Where is the cat?',
+            opsi: [
+              'Below the chair',
+              'Inside the bag',
+              'Near the door',
+              'On top of the chair',
+            ],
+            kunci: 'Below the chair',
+            jebakan: {
+              'Inside the bag': 'The bag is beside the door, and the cat is not inside it.',
+              'Near the door': 'That describes the bag, not the cat.',
+              'On top of the chair': '"Under" means below, not on top.',
+            },
+            langkah: [
+              '"Under the chair" has the same meaning as <b>Below the chair</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Yesterday’s Story & Future Plans',
+        minKelas: 5,
+        ringkas: [
+          'Use Past Simple for finished actions in the past (yesterday, last week, two days ago).',
+          'Regular verbs add -ed (played, visited), while irregular verbs change form (go → went, eat → ate, see → saw).',
+          'Use "will" or "be going to" + base verb to talk about future plans.',
+        ],
+        tips: 'Check the time marker first: "yesterday" → Past Simple; "tomorrow" → Future.',
+        soal: [
+          {
+            tanya: 'Complete the sentence: "Last Sunday, my family ____ to the museum."',
+            opsi: ['go', 'goes', 'going', 'went'],
+            kunci: 'went',
+            jebakan: {
+              go: '"Last Sunday" indicates past time, so use the past verb.',
+              goes: '"Goes" is Present Simple.',
+              going: 'Past Simple does not use -ing alone.',
+            },
+            langkah: [
+              '"Last Sunday" requires Past Simple; the past form of "go" is <b>went</b>.',
+            ],
+          },
+          {
+            tanya: 'Complete the sentence: "Did Edo ____ his homework last night?"',
+            opsi: ['finish', 'finished', 'finishes', 'finishing'],
+            kunci: 'finish',
+            jebakan: {
+              finished: 'After "Did", the main verb returns to its base form.',
+              finishes: 'Do not add -es after "Did".',
+              finishing: 'Use the base verb after "Did".',
+            },
+            langkah: [
+              'Past Simple questions follow: Did + subject + base verb.',
+              'So the answer is <b>finish</b>.',
+            ],
+          },
+          {
+            tanya: 'Complete the sentence: "Tomorrow, we ____ plant ten trees in the school yard."',
+            opsi: ['did', 'was', 'were', 'will'],
+            kunci: 'will',
+            jebakan: {
+              did: '"Did" is used for past actions.',
+              was: '"Was" is singular past tense.',
+              were: '"Were" is plural past tense.',
+            },
+            langkah: [
+              '"Tomorrow" refers to future time; use <b>will</b> + base verb "plant".',
+            ],
+          },
+          {
+            tanya: 'Read the note: "Yesterday it rained heavily, so Maya stayed at home and painted a rainbow." Why did Maya stay at home?',
+            opsi: [
+              'Because it rained heavily',
+              'Because she went to the zoo',
+              'Because tomorrow is a holiday',
+              'Because she lost her paintbrush',
+            ],
+            kunci: 'Because it rained heavily',
+            jebakan: {
+              'Because she went to the zoo': 'The note does not mention a zoo.',
+              'Because tomorrow is a holiday': 'No holiday is mentioned.',
+              'Because she lost her paintbrush': 'She actually painted a rainbow at home.',
+            },
+            langkah: [
+              'The conjunction "so" shows cause and effect: heavy rain caused her to stay home.',
+              'Answer: <b>Because it rained heavily</b>.',
+            ],
+          },
+          {
+            tanya: 'Which pair of present and past verbs is completely correct?',
+            opsi: [
+              'eat – eated',
+              'run – runned',
+              'see – saw',
+              'write – writed',
+            ],
+            kunci: 'see – saw',
+            jebakan: {
+              'eat – eated': '"Eat" is irregular; its past form is "ate".',
+              'run – runned': '"Run" is irregular; its past form is "ran".',
+              'write – writed': '"Write" is irregular; its past form is "wrote".',
+            },
+            langkah: [
+              'The only correct irregular past pair is <b>see – saw</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Reading Short Notices, Directions & Dialogues',
+        minKelas: 4,
+        ringkas: [
+          'Short notices give quick rules or schedules (e.g., "Keep Quiet", "Open 08:00–16:00").',
+          'Direction phrases help guide someone: go straight, turn left, turn right, across from, next to.',
+          'Read every line of a dialogue carefully to understand who speaks and what they agree on.',
+        ],
+        tips: 'Look for key action words in notices and maps before picking an answer.',
+        soal: [
+          {
+            tanya: 'You see a sign in the school library: "PLEASE KEEP QUIET." What should students do?',
+            opsi: [
+              'Play loud music near the shelves',
+              'Run around the reading tables',
+              'Speak softly or read silently',
+              'Take books home without permission',
+            ],
+            kunci: 'Speak softly or read silently',
+            jebakan: {
+              'Play loud music near the shelves': 'Loud music disturbs readers.',
+              'Run around the reading tables': 'Running creates noise and danger.',
+              'Take books home without permission': 'The notice is about keeping silent, not borrowing rules.',
+            },
+            langkah: [
+              '"Keep quiet" means do not make noise.',
+              'Students should <b>speak softly or read silently</b>.',
+            ],
+          },
+          {
+            tanya: 'A zoo gate sign reads: "Open Tuesday to Sunday, 08:00–16:00. Closed on Monday." When can visitors enter the zoo?',
+            opsi: [
+              'Monday at 10:00',
+              'Saturday at 11:00',
+              'Sunday at 18:00',
+              'Wednesday at 07:00',
+            ],
+            kunci: 'Saturday at 11:00',
+            jebakan: {
+              'Monday at 10:00': 'The zoo is closed on Monday.',
+              'Sunday at 18:00': '18:00 is after closing time (16:00).',
+              'Wednesday at 07:00': '07:00 is before opening time (08:00).',
+            },
+            langkah: [
+              'Saturday is between Tuesday and Sunday, and 11:00 is between 08:00 and 16:00.',
+              'Visitors can enter on <b>Saturday at 11:00</b>.',
+            ],
+          },
+          {
+            tanya: 'Map instruction: "Walk straight along Star Street, then turn right at the corner. The bakery is next to the post office." Where is the bakery?',
+            opsi: [
+              'Beside the post office',
+              'Far behind the school',
+              'Inside the post office',
+              'On the left before the street',
+            ],
+            kunci: 'Beside the post office',
+            jebakan: {
+              'Far behind the school': 'No school is mentioned in the clue.',
+              'Inside the post office': '"Next to" means beside, not inside.',
+              'On the left before the street': 'The instruction says turn right at the corner.',
+            },
+            langkah: [
+              '"Next to" means right beside.',
+              'So the bakery is <b>beside the post office</b>.',
+            ],
+          },
+          {
+            tanya: 'Dialogue: Andi: "Could you lend me your ruler?" Bella: "Sure, here you are." Andi: "Thank you!" What does Bella do?',
+            opsi: [
+              'She buys a new ruler.',
+              'She lends Andi her ruler.',
+              'She refuses Andi’s request.',
+              'She searches for her eraser.',
+            ],
+            kunci: 'She lends Andi her ruler.',
+            jebakan: {
+              'She buys a new ruler.': 'No buying happens in the dialogue.',
+              'She refuses Andi’s request.': '"Sure, here you are" means she agrees and hands it over.',
+              'She searches for her eraser.': 'They are talking about a ruler, not an eraser.',
+            },
+            langkah: [
+              'Bella says "Sure, here you are", which means <b>she lends Andi her ruler</b>.',
+            ],
+          },
+          {
+            tanya: 'Park notice: "DO NOT FEED THE FISH." What does this notice mean?',
+            opsi: [
+              'Visitors must not give food to the fish.',
+              'Visitors should bring bread for the fish.',
+              'Visitors may swim inside the fish pond.',
+              'Visitors are invited to catch the fish.',
+            ],
+            kunci: 'Visitors must not give food to the fish.',
+            jebakan: {
+              'Visitors should bring bread for the fish.': '"Do not" means prohibition, not permission.',
+              'Visitors may swim inside the fish pond.': 'The sign is about feeding, not swimming.',
+              'Visitors are invited to catch the fish.': 'Catching fish is not allowed by this sign.',
+            },
+            langkah: [
+              '"Do not feed" is a prohibition meaning <b>visitors must not give food to the fish</b>.',
+            ],
           },
         ],
       },
@@ -754,58 +3181,386 @@ const MAPEL_MODUL = {
     lab: 'blok',
     bab: [
       {
-        judul: 'Nilai Pancasila Sehari-hari',
+        judul: 'Nilai & Lambang Pancasila Sehari-hari',
         ringkas: [
-          'Sila ke-1: menghormati perbedaan ibadah.',
-          'Sila ke-2: bersikap adil dan peduli kepada sesama.',
-          'Sila ke-3: menjaga persatuan dan kerja sama.',
-          'Sila ke-4: musyawarah untuk mufakat.',
-          'Sila ke-5: bersikap adil bagi seluruh masyarakat.',
+          'Sila 1 (Bintang): beriman dan menghormati kebebasan beribadah.',
+          'Sila 2 (Rantai): bersikap adil, santun, dan peduli kepada sesama manusia.',
+          'Sila 3 (Pohon Beringin): menjaga persatuan dan bangga pada Indonesia.',
+          'Sila 4 (Kepala Banteng): mengutamakan musyawarah untuk mufakat.',
+          'Sila 5 (Padi dan Kapas): bersikap adil dan menghargai hak semua orang.',
         ],
-        tips: 'Kaitkan tiap sila dengan satu tindakan nyata yang pernah dilakukan di sekolah.',
-        lab: 'blok',
+        tips: 'Hubungkan setiap sila dengan satu perbuatan nyata yang bisa kamu lakukan hari ini di sekolah.',
         soal: [
           {
-            tanya: 'Memilih ketua kelas bersama-sama lewat diskusi mencerminkan sila ke?',
-            opsi: ['Kedua', 'Ketiga', 'Keempat', 'Kelima'],
-            kunci: 'Keempat',
+            tanya: 'Memilih ketua kelas bersama-sama melalui diskusi mencerminkan pengamalan sila ke-....',
+            opsi: ['kedua', 'ketiga', 'keempat', 'kelima'],
+            kunci: 'keempat',
             jebakan: {
-              Ketiga:
-                'Ketiga fokus pada persatuan dan cinta tanah air, sedangkan diskusi mufakat adalah sila keempat.',
+              kedua: 'Sila kedua berfokus pada nilai kemanusiaan dan empati.',
+              ketiga: 'Sila ketiga berfokus pada persatuan dan cinta tanah air.',
+              kelima: 'Sila kelima berfokus pada keadilan sosial bagi seluruh rakyat.',
             },
             langkah: [
-              'Diskusi dan mengambil keputusan bersama adalah musyawarah.',
-              'Musyawarah merupakan inti dari sila <b>Keempat</b>.',
+              'Berdiskusi untuk mencapai keputusan bersama disebut musyawarah.',
+              'Musyawarah merupakan inti sila <b>keempat</b>.',
+            ],
+          },
+          {
+            tanya: 'Lambang sila kedua Pancasila pada perisai Garuda Pancasila adalah ....',
+            opsi: ['bintang emas', 'kepala banteng', 'pohon beringin', 'rantai emas'],
+            kunci: 'rantai emas',
+            jebakan: {
+              'bintang emas': 'Bintang emas melambangkan sila pertama.',
+              'kepala banteng': 'Kepala banteng melambangkan sila keempat.',
+              'pohon beringin': 'Pohon beringin melambangkan sila ketiga.',
+            },
+            langkah: [
+              'Mata rantai persegi dan lingkaran melambangkan hubungan manusia yang saling membantu.',
+              'Lambang sila kedua adalah <b>rantai emas</b>.',
+            ],
+          },
+          {
+            tanya: 'Ketika temanmu yang berbeda agama sedang beribadah, sikap yang mencerminkan sila pertama Pancasila adalah ....',
+            opsi: [
+              'menjaga ketenangan dan menghormati waktu ibadahnya',
+              'mengajaknya bermain saat ia sedang berdoa',
+              'membuat kegaduhan di dekat tempat ibadah',
+              'memintanya mengikuti cara ibadah kita saja',
+            ],
+            kunci: 'menjaga ketenangan dan menghormati waktu ibadahnya',
+            jebakan: {
+              'mengajaknya bermain saat ia sedang berdoa': 'Tunggu hingga teman selesai beribadah terlebih dahulu.',
+              'membuat kegaduhan di dekat tempat ibadah': 'Kegaduhan mengganggu kekhusyukan ibadah orang lain.',
+              'memintanya mengikuti cara ibadah kita saja': 'Setiap warga berhak menjalankan ibadah sesuai keyakinannya.',
+            },
+            langkah: [
+              'Sila pertama mengajarkan toleransi antarumat beragama.',
+              'Sikap terbaik adalah <b>menjaga ketenangan dan menghormati waktu ibadahnya</b>.',
+            ],
+          },
+          {
+            tanya: 'Di kelas terjadi bencana banjir di rumah salah satu teman. Seluruh siswa menyisihkan sebagian uang saku secara sukarela untuk membantu. Sikap ini paling erat mencerminkan sila ....',
+            opsi: ['keempat', 'kedua', 'kelima', 'pertama'],
+            kunci: 'kedua',
+            jebakan: {
+              keempat: 'Sila keempat menonjolkan musyawarah mufakat.',
+              kelima: 'Meskipun ada unsur kepedulian sosial, aksi menolong sesama yang terkena musibah adalah inti kemanusiaan pada sila kedua.',
+              pertama: 'Sila pertama menonjolkan ketuhanan dan ibadah.',
+            },
+            langkah: [
+              'Kepedulian dan solidaritas membantu sesama yang tertimpa musibah adalah nilai Kemanusiaan yang Adil dan Beradab.',
+              'Hal itu mencerminkan sila <b>kedua</b>.',
+            ],
+          },
+          {
+            tanya: 'Pengurus kelas membagi tugas piket secara merata tanpa membedakan teman dekat atau bukan. Tindakan tersebut mencerminkan sila ....',
+            opsi: ['kelima', 'ketiga', 'kedua', 'pertama'],
+            kunci: 'kelima',
+            jebakan: {
+              ketiga: 'Sila ketiga menekankan persatuan dalam keberagaman.',
+              kedua: 'Pembagian beban dan hak yang adil tanpa pilih kasih adalah ciri khusus sila kelima.',
+              pertama: 'Sila pertama berfokus pada ketuhanan.',
+            },
+            langkah: [
+              'Berlaku adil dalam membagi hak dan kewajiban di kelompok adalah nilai Keadilan Sosial.',
+              'Sikap tersebut mencerminkan sila <b>kelima</b>.',
             ],
           },
         ],
       },
       {
-        judul: 'Hak, Kewajiban & Aturan',
+        judul: 'Hak, Kewajiban & Norma di Masyarakat',
         ringkas: [
-          'Kewajiban adalah sesuatu yang harus dilaksanakan dengan tanggung jawab.',
-          'Hak adalah sesuatu yang layak kita terima.',
-          'Aturan di rumah dan sekolah dibuat agar semua orang merasa aman dan nyaman.',
+          'Kewajiban adalah hal yang harus dilaksanakan dengan penuh tanggung jawab, sedangkan hak adalah hal yang layak diterima.',
+          'Hak dan kewajiban berjalan seimbang: laksanakan kewajiban sambil tetap menghormati hak orang lain.',
+          'Norma (agama, kesusilaan, kesopanan, dan hukum) menjaga ketertiban hidup bermasyarakat.',
         ],
-        tips: 'Coba sebutkan satu hakmu dan satu tanggung jawabmu di kelas.',
-        lab: 'blok',
+        tips: 'Sebelum menuntut hakmu, periksa apakah kewajibanmu sudah dijalankan dengan baik.',
         soal: [
           {
-            tanya: 'Contoh kewajiban siswa di sekolah adalah?',
+            tanya: 'Di antara pernyataan berikut, manakah yang merupakan kewajiban siswa di sekolah?',
             opsi: [
-              'Mendapat nilai rapor',
+              'Mendapat penjelasan materi dari guru',
+              'Mendapat rapor hasil belajar',
               'Mengikuti pelajaran dengan tertib',
-              'Menggunakan perpustakaan',
-              'Mendapat penjelasan guru',
+              'Menggunakan ruang perpustakaan',
             ],
             kunci: 'Mengikuti pelajaran dengan tertib',
             jebakan: {
-              'Mendapat nilai rapor':
-                'Nilai rapor adalah hak yang diterima siswa setelah belajar dan mengerjakan tugas.',
+              'Mendapat penjelasan materi dari guru': 'Mendapat pembelajaran adalah hak siswa.',
+              'Mendapat rapor hasil belajar': 'Menerima nilai rapor adalah hak setelah menyelesaikan tugas belajar.',
+              'Menggunakan ruang perpustakaan': 'Memanfaatkan fasilitas sekolah adalah hak siswa.',
             },
             langkah: [
-              'Kewajiban berarti hal yang wajib dilakukan siswa.',
-              '<b>Mengikuti pelajaran dengan tertib</b> adalah kewajiban.',
+              'Kewajiban adalah tanggung jawab yang harus dilaksanakan siswa.',
+              'Jadi jawabannya adalah <b>Mengikuti pelajaran dengan tertib</b>.',
+            ],
+          },
+          {
+            tanya: 'Pengendara sepeda motor wajib memakai helm dan berhenti saat lampu lalu lintas berwarna merah. Aturan tersebut termasuk norma ....',
+            opsi: ['agama', 'hukum', 'kesopanan', 'kesusilaan'],
+            kunci: 'hukum',
+            jebakan: {
+              agama: 'Norma agama bersumber dari ajaran kitab suci.',
+              kesopanan: 'Norma kesopanan mengatur tata krama pergaulan sehari-hari.',
+              kesusilaan: 'Norma kesusilaan bersumber dari hati nurani manusia.',
+            },
+            langkah: [
+              'Peraturan lalu lintas ditetapkan secara resmi oleh negara dan memiliki sanksi tegas.',
+              'Aturan ini termasuk norma <b>hukum</b>.',
+            ],
+          },
+          {
+            tanya: 'Seseorang merasa bersalah dan segera mengembalikan dompet yang ditemukannya di jalan kepada pemiliknya. Perbuatan tersebut didorong oleh norma ....',
+            opsi: ['hukum', 'kesopanan', 'kesusilaan', 'mode'],
+            kunci: 'kesusilaan',
+            jebakan: {
+              hukum: 'Dorongan kejujuran yang muncul dari rasa bersalah dalam diri adalah hati nurani.',
+              kesopanan: 'Norma kesopanan terkait tata krama seperti cara berbicara atau berpakaian.',
+              mode: 'Mode bukan termasuk empat norma masyarakat.',
+            },
+            langkah: [
+              'Norma yang bersumber dari suara hati nurani tentang baik dan buruk adalah norma <b>kesusilaan</b>.',
+            ],
+          },
+          {
+            tanya: 'Dika ingin bermain musik dengan suara sangat keras pada pukul 22.00 di rumah yang berdempetan dengan tetangga. Pertimbangan paling bijak terkait hak dan kewajiban adalah ....',
+            opsi: [
+              'mengecilkan volume atau memakai penyuara telinga agar tidak mengganggu hak istirahat tetangga',
+              'tetap memutar keras karena itu dilakukan di dalam kamarnya sendiri',
+              'meminta semua tetangga pindah jika merasa terganggu',
+              'membuka semua jendela agar suara terdengar sampai ujung jalan',
+            ],
+            kunci: 'mengecilkan volume atau memakai penyuara telinga agar tidak mengganggu hak istirahat tetangga',
+            jebakan: {
+              'tetap memutar keras karena itu dilakukan di dalam kamarnya sendiri': 'Hak pribadi dibatasi oleh hak ketenangan orang lain.',
+              'meminta semua tetangga pindah jika merasa terganggu': 'Tindakan tersebut tidak adil dan melanggar kerukunan warga.',
+              'membuka semua jendela agar suara terdengar sampai ujung jalan': 'Justru memperbesar gangguan pada jam istirahat.',
+            },
+            langkah: [
+              'Hak menikmati musik harus dijalankan tanpa melanggar hak tetangga untuk beristirahat.',
+              'Pilihan terbaik: <b>mengecilkan volume atau memakai penyuara telinga agar tidak mengganggu hak istirahat tetangga</b>.',
+            ],
+          },
+          {
+            tanya: 'Mengucapkan "permisi" saat berjalan melewati orang yang lebih tua merupakan penerapan norma ....',
+            opsi: ['agama', 'hukum', 'kesopanan', 'lalu lintas'],
+            kunci: 'kesopanan',
+            jebakan: {
+              agama: 'Norma agama mengatur ibadah dan perintah Tuhan.',
+              hukum: 'Tidak ada sanksi pidana untuk kata permisi.',
+              'lalu lintas': 'Bukan merupakan kategori empat norma dasar.',
+            },
+            langkah: [
+              'Tata krama berbicara dan bersikap santun di pergaulan merupakan norma <b>kesopanan</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Bhinneka Tunggal Ika & Keragaman Nusantara',
+        ringkas: [
+          'Semboyan Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu jua.',
+          'Indonesia kaya akan rumah adat (Rumah Gadang, Tongkonan, Honai, Joglo, Betang), bahasa daerah, tarian, dan kuliner.',
+          'Keragaman budaya adalah kekayaan bangsa yang harus saling dihormati dan dilestarikan.',
+        ],
+        tips: 'Kunjungi dunia Nusantara dengan kostum Penjelajah Nusantara untuk mengenal 5 rumah adat Indonesia.',
+        soal: [
+          {
+            tanya: 'Arti semboyan negara "Bhinneka Tunggal Ika" adalah ....',
+            opsi: [
+              'berbeda-beda tetapi tetap satu jua',
+              'bersatu hanya dengan teman sedaerah',
+              'memiliki satu bahasa daerah saja',
+              'seragam dalam seluruh adat istiadat',
+            ],
+            kunci: 'berbeda-beda tetapi tetap satu jua',
+            jebakan: {
+              'bersatu hanya dengan teman sedaerah': 'Persatuan Indonesia mencakup seluruh suku dan daerah.',
+              'memiliki satu bahasa daerah saja': 'Indonesia memiliki ratusan bahasa daerah dengan bahasa persatuan bahasa Indonesia.',
+              'seragam dalam seluruh adat istiadat': 'Semboyan ini justru menghargai keberagaman adat.',
+            },
+            langkah: [
+              'Bhinneka Tunggal Ika bermakna <b>berbeda-beda tetapi tetap satu jua</b>.',
+            ],
+          },
+          {
+            tanya: 'Pasangan rumah adat dan daerah asalnya yang tepat adalah ....',
+            opsi: [
+              'Honai – Jawa Tengah',
+              'Joglo – Pegunungan Papua',
+              'Rumah Gadang – Sumatera Barat',
+              'Tongkonan – Kalimantan Tengah',
+            ],
+            kunci: 'Rumah Gadang – Sumatera Barat',
+            jebakan: {
+              'Honai – Jawa Tengah': 'Honai berasal dari Pegunungan Papua.',
+              'Joglo – Pegunungan Papua': 'Joglo berasal dari Jawa.',
+              'Tongkonan – Kalimantan Tengah': 'Tongkonan berasal dari Toraja, Sulawesi Selatan.',
+            },
+            langkah: [
+              'Rumah adat beratap gonjong dari Sumatera Barat adalah <b>Rumah Gadang</b>.',
+            ],
+          },
+          {
+            tanya: 'Di sekolahmu ada siswa pindahan yang logat bicaranya berbeda dengan kebanyakan teman sekelas. Sikap yang paling tepat adalah ....',
+            opsi: [
+              'menghargai logatnya dan berteman dengan ramah',
+              'menirukan logatnya untuk bahan tertawaan',
+              'memintanya diam sepanjang jam istirahat',
+              'menghindari kerja kelompok bersamanya',
+            ],
+            kunci: 'menghargai logatnya dan berteman dengan ramah',
+            jebakan: {
+              'menirukan logatnya untuk bahan tertawaan': 'Mengejek logat termasuk perundungan yang memecah persatuan.',
+              'memintanya diam sepanjang jam istirahat': 'Setiap siswa berhak berbicara dan diterima di kelas.',
+              'menghindari kerja kelompok bersamanya': 'Perbedaan daerah tidak boleh menghalangi kerja sama.',
+            },
+            langkah: [
+              'Keragaman logat adalah kekayaan budaya Nusantara.',
+              'Sikap yang tepat adalah <b>menghargai logatnya dan berteman dengan ramah</b>.',
+            ],
+          },
+          {
+            tanya: 'Bahasa yang berperan sebagai alat pemersatu ketika masyarakat dari berbagai suku di Indonesia saling berkomunikasi adalah ....',
+            opsi: [
+              'bahasa asing',
+              'bahasa daerah masing-masing saja',
+              'bahasa Indonesia',
+              'bahasa isyarat rahasia',
+            ],
+            kunci: 'bahasa Indonesia',
+            jebakan: {
+              'bahasa asing': 'Bahasa asing dipakai untuk pergaulan internasional, bukan bahasa persatuan nasional.',
+              'bahasa daerah masing-masing saja': 'Bahasa daerah dilestarikan, tetapi antarsuku memerlukan bahasa bersama.',
+              'bahasa isyarat rahasia': 'Komunikasi antardaerah membutuhkan bahasa resmi yang dipahami semua warga.',
+            },
+            langkah: [
+              'Sesuai Sumpah Pemuda 1928, bahasa persatuan bangsa adalah <b>bahasa Indonesia</b>.',
+            ],
+          },
+          {
+            tanya: 'Sekolah mengadakan pekan budaya Nusantara. Contoh tindakan nyata pelajar untuk melestarikan budaya daerah adalah ....',
+            opsi: [
+              'mempelajari lagu atau tarian daerah dengan rasa bangga',
+              'menganggap budaya daerah lain lebih rendah',
+              'menolak tampil jika bukan budaya modern',
+              'melupakan bahasa ibu di lingkungan keluarga',
+            ],
+            kunci: 'mempelajari lagu atau tarian daerah dengan rasa bangga',
+            jebakan: {
+              'menganggap budaya daerah lain lebih rendah': 'Semua budaya daerah memiliki nilai luhur yang setara.',
+              'menolak tampil jika bukan budaya modern': 'Budaya daerah perlu terus dikenalkan kepada generasi muda.',
+              'melupakan bahasa ibu di lingkungan keluarga': 'Bahasa daerah tetap perlu dijaga bersama bahasa Indonesia.',
+            },
+            langkah: [
+              'Pelestarian dimulai dari mengenal dan mempraktikkannya dengan bangga.',
+              'Tindakan nyatanya adalah <b>mempelajari lagu atau tarian daerah dengan rasa bangga</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Musyawarah, Gotong Royong & Peduli Lingkungan',
+        ringkas: [
+          'Musyawarah bertujuan mencari mufakat dengan menghargai semua pendapat peserta.',
+          'Jika hasil musyawarah berbeda dengan usulan kita, kita tetap menerima dan melaksanakannya dengan lapang dada.',
+          'Gotong royong meringankan pekerjaan berat sekaligus mempererat kebersamaan warga.',
+        ],
+        tips: 'Saat berdiskusi kelompok, dengarkan gagasan teman sampai selesai sebelum memberi tanggapan.',
+        soal: [
+          {
+            tanya: 'Dalam musyawarah menentukan tujuan karya wisata, usulan kelas memilih kebun raya, sedangkan kamu mengusulkan pantai. Sikap yang paling bijak adalah ....',
+            opsi: [
+              'menerima keputusan bersama dan ikut menyukseskan kegiatan',
+              'membujuk teman lain agar membatalkan kesepakatan',
+              'meninggalkan ruang diskusi sambil marah',
+              'menyalahkan ketua kelas atas hasil musyawarah',
+            ],
+            kunci: 'menerima keputusan bersama dan ikut menyukseskan kegiatan',
+            jebakan: {
+              'membujuk teman lain agar membatalkan kesepakatan': 'Kesepakatan musyawarah harus dihormati bersama.',
+              'meninggalkan ruang diskusi sambil marah': 'Sikap emosional merusak suasana kebersamaan.',
+              'menyalahkan ketua kelas atas hasil musyawarah': 'Keputusan musyawarah adalah keputusan seluruh peserta.',
+            },
+            langkah: [
+              'Prinsip musyawarah adalah lapang dada terhadap hasil mufakat.',
+              'Sikap yang bijak adalah <b>menerima keputusan bersama dan ikut menyukseskan kegiatan</b>.',
+            ],
+          },
+          {
+            tanya: 'Manfaat utama gotong royong saat membersihkan taman sekolah bersama seluruh kelas adalah ....',
+            opsi: [
+              'pekerjaan cepat selesai dan rasa kebersamaan makin erat',
+              'hanya beberapa siswa yang kelelahan bekerja',
+              'taman menjadi sepi dari kegiatan siswa',
+              'setiap siswa bisa menghindari tanggung jawabnya',
+            ],
+            kunci: 'pekerjaan cepat selesai dan rasa kebersamaan makin erat',
+            jebakan: {
+              'hanya beberapa siswa yang kelelahan bekerja': 'Gotong royong justru membagi beban secara merata.',
+              'taman menjadi sepi dari kegiatan siswa': 'Taman yang bersih justru nyaman digunakan bersama.',
+              'setiap siswa bisa menghindari tanggung jawabnya': 'Gotong royong melatih tanggung jawab bersama.',
+            },
+            langkah: [
+              'Bekerja bersama membuat tugas berat menjadi ringan sekaligus menumbuhkan persaudaraan.',
+              'Manfaatnya adalah <b>pekerjaan cepat selesai dan rasa kebersamaan makin erat</b>.',
+            ],
+          },
+          {
+            tanya: 'Jika dalam musyawarah belum tercapai kata sepakat setelah diskusi panjang, cara penyelesaian demokratis yang dapat ditempuh adalah ....',
+            opsi: [
+              'pemungutan suara terbanyak (voting) secara jujur',
+              'menyerahkan keputusan hanya kepada peserta terkuat',
+              'menghentikan musyawarah tanpa mencari solusi',
+              'membiarkan semua peserta bertengkar sendiri',
+            ],
+            kunci: 'pemungutan suara terbanyak (voting) secara jujur',
+            jebakan: {
+              'menyerahkan keputusan hanya kepada peserta terkuat': 'Keputusan demokratis tidak ditentukan oleh kekuatan fisik atau paksaan.',
+              'menghentikan musyawarah tanpa mencari solusi': 'Masalah bersama tetap memerlukan keputusan.',
+              'membiarkan semua peserta bertengkar sendiri': 'Pertengkaran merusak persatuan.',
+            },
+            langkah: [
+              'Jika mufakat belum tercapai, mekanisme demokratis berikutnya adalah <b>pemungutan suara terbanyak (voting) secara jujur</b>.',
+            ],
+          },
+          {
+            tanya: 'Kamu melihat keran air di tempat cuci tangan sekolah masih mengalir deras padahal tidak ada yang memakainya. Tindakan tanggung jawab yang tepat adalah ....',
+            opsi: [
+              'segera menutup keran air hingga rapat',
+              'membiarkannya karena bukan kamu yang membuka',
+              'memotretnya saja lalu pergi bermain',
+              'menunggu petugas kebersihan datang sore nanti',
+            ],
+            kunci: 'segera menutup keran air hingga rapat',
+            jebakan: {
+              'membiarkannya karena bukan kamu yang membuka': 'Menjaga fasilitas umum dan menghemat air adalah tanggung jawab bersama.',
+              'memotretnya saja lalu pergi bermain': 'Air bersih akan terus terbuang sia-sia.',
+              'menunggu petugas kebersihan datang sore nanti': 'Tindakan sederhana bisa langsung dilakukan saat itu juga.',
+            },
+            langkah: [
+              'Kepedulian lingkungan dimulai dari tindakan langsung menghemat sumber daya.',
+              'Langkah terbaik adalah <b>segera menutup keran air hingga rapat</b>.',
+            ],
+          },
+          {
+            tanya: 'Salah satu etika penting saat menyampaikan pendapat dalam diskusi kelompok adalah ....',
+            opsi: [
+              'mengangkat tangan dan berbicara dengan bahasa sopan serta alasan jelas',
+              'memotong pembicaraan teman ketika tidak setuju',
+              'meninggikan suara agar pendapat lain tidak terdengar',
+              'meremehkan ide teman yang berbeda pendapat',
+            ],
+            kunci: 'mengangkat tangan dan berbicara dengan bahasa sopan serta alasan jelas',
+            jebakan: {
+              'memotong pembicaraan teman ketika tidak setuju': 'Dengarkan teman sampai selesai sebelum menanggapi.',
+              'meninggikan suara agar pendapat lain tidak terdengar': 'Kualitas gagasan ditentukan oleh alasan, bukan kerasnya suara.',
+              'meremehkan ide teman yang berbeda pendapat': 'Setiap peserta berhak dihormati gagasannya.',
+            },
+            langkah: [
+              'Diskusi yang sehat mengutamakan kesantunan, giliran bicara, dan argumen yang masuk akal.',
+              'Etika yang tepat adalah <b>mengangkat tangan dan berbicara dengan bahasa sopan serta alasan jelas</b>.',
             ],
           },
         ],
@@ -820,12 +3575,12 @@ const slugMapel = (nama) =>
     .replace(/\s*\(.*\)/, '')
     .replace(/\s+/g, '-');
 
-// Daftar lab interaktif nyata yang bisa dijalankan langsung
+// Daftar 6 lab interaktif nyata (100% offline SVG/HTML)
 const LAB_LIST = [
   {
     id: 'gerhana',
     judul: 'Lab Gerhana Matahari',
-    mapel: 'IPAS · Kelas 6',
+    mapel: 'IPAS · Kelas 5–6',
     ket: 'Geser posisi Bulan untuk melihat gerhana sebagian dan gerhana total.',
   },
   {
@@ -840,9 +3595,27 @@ const LAB_LIST = [
     mapel: 'Matematika · Kelas 1–4',
     ket: 'Susun balok ratusan, puluhan, dan satuan untuk membentuk bilangan target.',
   },
+  {
+    id: 'jam',
+    judul: 'Lab Jam & Waktu',
+    mapel: 'Matematika & Bahasa Inggris · Kelas 2–5',
+    ket: 'Putar jarum jam analog untuk membaca waktu digital dan frasa bahasa Inggrisnya.',
+  },
+  {
+    id: 'listrik',
+    judul: 'Lab Rangkaian Listrik',
+    mapel: 'IPAS · Kelas 5–6',
+    ket: 'Bandingkan rangkaian seri dan paralel dengan sakelar serta lepas-pasang lampu.',
+  },
+  {
+    id: 'magnet',
+    judul: 'Lab Kutub Magnet',
+    mapel: 'IPAS · Kelas 4–6',
+    ket: 'Balik kutub magnet U/S dan uji benda magnetis maupun nonmagnetis.',
+  },
 ];
 
-// 6 FAQ spesifik Bintang Kelas (akses terbuka penuh)
+// FAQ spesifik Bintang Kelas (akses terbuka penuh)
 const FAQ = [
   {
     t: 'Apakah ganti kostum menghapus progres?',
@@ -878,7 +3651,7 @@ const FAQ = [
   },
   {
     t: 'Apa saja lab interaktif yang sudah bisa dipakai langsung?',
-    j: 'Tersedia tiga simulasi langsung: Lab Gerhana Matahari, Lab Visualisasi Pecahan (desimal dan persen), serta Lab Blok Nilai Tempat (ratusan, puluhan, dan satuan).',
+    j: 'Tersedia enam simulasi langsung: Lab Gerhana Matahari, Lab Visualisasi Pecahan, Lab Blok Nilai Tempat, Lab Jam & Waktu, Lab Rangkaian Listrik, serta Lab Kutub Magnet.',
   },
   {
     t: 'Bisa dipakai lewat HP atau tablet?',
@@ -891,14 +3664,17 @@ const FAQ = [
 const rays = `<svg class="rays decor" aria-hidden="true" viewBox="0 0 45 49" fill="none"><path d="M5 19L11 4M19 26L35 13M23 39L41 37" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>`;
 
 // js/lab.js
-// Simulasi interaktif dari Bintang Kelas.
+// Simulasi interaktif 100% offline dari Bintang Kelas (6 lab SVG/HTML).
+
 
 function mountBlokLab(container, target = 235) {
+  if (!container) return;
   const edits = [];
   let blok = { r: 0, p: 0, s: 0 };
   const paint = () => {
     const total = blok.r * 100 + blok.p * 10 + blok.s;
     const pas = total === target;
+    container.classList.toggle('labSolved', pas);
     container.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
         <b style="font:700 18px var(--f-d)">Susun balok hingga ${target}</b>
@@ -949,10 +3725,10 @@ function mountBlokLab(container, target = 235) {
 }
 
 function mountGerhanaLab(container) {
+  if (!container) return;
   container.innerHTML = `
-    
     <h3>Gerhana Matahari</h3>
-    <svg viewBox="0 0 360 150" style="background:#1c1850;border-radius:16px" role="img" aria-label="Simulasi gerhana matahari">
+    <svg viewBox="0 0 360 150" style="width:100%;max-width:100%;background:#1c1850;border-radius:16px" role="img" aria-label="Simulasi gerhana matahari">
       <circle cx="180" cy="75" r="56" fill="#ffd21f" opacity=".25"/>
       <circle cx="180" cy="75" r="42" fill="#ffe6a3"/>
       <circle class="moonC" cx="120" cy="75" r="44" fill="#1c1850" stroke="#91d7df" stroke-width="2"/>
@@ -967,6 +3743,7 @@ function mountGerhanaLab(container) {
     const x = Number(r.value);
     $('.moonC', container).setAttribute('cx', String(x));
     const d = Math.abs(x - 180);
+    $('svg', container)?.classList.toggle('isTotal', d <= 2);
     $('.moonTxt', container).textContent =
       d <= 2
         ? 'Gerhana Matahari Total: Matahari tertutup penuh, korona tampak.'
@@ -979,8 +3756,8 @@ function mountGerhanaLab(container) {
 }
 
 function mountPecahanLab(container) {
+  if (!container) return;
   container.innerHTML = `
-    
     <h3>Pecahan visual</h3>
     <div class="fracBar" style="display:flex;gap:4px;height:52px"></div>
     <label style="font-size:14px;font-weight:700;display:grid;gap:6px">Pembilang: <span class="numV">3</span>
@@ -1017,11 +3794,270 @@ function mountPecahanLab(container) {
   paint();
 }
 
+const EN_HOURS = [
+  'twelve',
+  'one',
+  'two',
+  'three',
+  'four',
+  'five',
+  'six',
+  'seven',
+  'eight',
+  'nine',
+  'ten',
+  'eleven',
+  'twelve',
+];
+
+function englishTime(h, m) {
+  const hr = EN_HOURS[h % 12] || 'twelve';
+  const next = EN_HOURS[(h % 12) + 1] || 'one';
+  if (m === 0) return `${hr} o’clock`;
+  if (m === 15) return `a quarter past ${hr}`;
+  if (m === 30) return `half past ${hr}`;
+  if (m === 45) return `a quarter to ${next}`;
+  if (m < 30) return `${m} past ${hr}`;
+  return `${60 - m} to ${next}`;
+}
+
+function mountJamLab(container) {
+  if (!container) return;
+  let hour = 8,
+    min = 30;
+  const ticks = Array.from({ length: 12 }, (_, i) => {
+    const ang = ((i + 1) * 30 - 90) * (Math.PI / 180);
+    const tx = (100 + 70 * Math.cos(ang)).toFixed(1);
+    const ty = (105 + 70 * Math.sin(ang)).toFixed(1);
+    return `<text x="${tx}" y="${ty}" text-anchor="middle" font-size="14" font-weight="800" fill="#231c5c">${i + 1}</text>`;
+  }).join('');
+
+  container.innerHTML = `
+    <h3>Lab Jam &amp; Waktu</h3>
+    <div style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">
+      <svg viewBox="0 0 200 200" style="width:154px;max-width:100%;height:auto;flex-shrink:0" role="img" aria-label="Simulasi jam analog">
+        <circle cx="100" cy="100" r="90" fill="#fffdf6" stroke="#5c47c2" stroke-width="8"/>
+        ${ticks}
+        <line class="minH" x1="100" y1="100" x2="100" y2="34" stroke="#2459a8" stroke-width="5" stroke-linecap="round"/>
+        <line class="hrH" x1="100" y1="100" x2="100" y2="54" stroke="#e63743" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="6" fill="#231c5c"/>
+      </svg>
+      <div style="text-align:center;min-width:120px">
+        <strong class="jamDig" aria-live="polite" style="display:block;font:800 30px var(--f-num);color:#2459a8">08:30</strong>
+        <span class="jamId" style="display:block;font-size:13.5px;font-weight:700;color:var(--ink)"></span>
+        <span class="jamEn" style="display:block;font-size:13.5px;font-weight:800;color:#17734b;margin-top:3px"></span>
+      </div>
+    </div>
+    <label style="font-size:14px;font-weight:700;display:grid;gap:4px">Jam: <span class="jamHV">8</span>
+      <input type="range" class="jamHR" min="1" max="12" value="8">
+    </label>
+    <label style="font-size:14px;font-weight:700;display:grid;gap:4px">Menit: <span class="jamMV">30</span>
+      <input type="range" class="jamMR" min="0" max="55" step="5" value="30">
+    </label>
+    <div class="blok-ctrl">
+      <button type="button" style="min-height:44px;padding:6px 11px" data-min="0">:00 Tepat</button>
+      <button type="button" style="min-height:44px;padding:6px 11px" data-min="15">:15 Quarter past</button>
+      <button type="button" style="min-height:44px;padding:6px 11px" data-min="30">:30 Half past</button>
+      <button type="button" style="min-height:44px;padding:6px 11px" data-min="45">:45 Quarter to</button>
+    </div>
+  `;
+
+  const hrR = $('.jamHR', container),
+    minR = $('.jamMR', container);
+  const paint = () => {
+    hour = Number(hrR.value);
+    min = Number(minR.value);
+    const mAng = (min * 6 - 90) * (Math.PI / 180);
+    const hAng = (((hour % 12) + min / 60) * 30 - 90) * (Math.PI / 180);
+    $('.minH', container).setAttribute('x2', (100 + 62 * Math.cos(mAng)).toFixed(1));
+    $('.minH', container).setAttribute('y2', (100 + 62 * Math.sin(mAng)).toFixed(1));
+    $('.hrH', container).setAttribute('x2', (100 + 42 * Math.cos(hAng)).toFixed(1));
+    $('.hrH', container).setAttribute('y2', (100 + 42 * Math.sin(hAng)).toFixed(1));
+    $('.jamHV', container).textContent = String(hour);
+    $('.jamMV', container).textContent = String(min).padStart(2, '0');
+    $('.jamDig', container).textContent = `${String(hour).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+    $('.jamId', container).textContent =
+      min === 0 ? `Pukul ${hour} tepat` : `Pukul ${hour} lebih ${min} menit`;
+    $('.jamEn', container).textContent = `English: ${englishTime(hour, min)}`;
+  };
+  hrR.oninput = paint;
+  minR.oninput = paint;
+  $$('[data-min]', container).forEach((b) => {
+    b.onclick = () => {
+      minR.value = b.dataset.min;
+      beep();
+      paint();
+    };
+  });
+  paint();
+}
+
+function mountListrikLab(container) {
+  if (!container) return;
+  let mode = 'seri',
+    sw = true,
+    l1 = true;
+
+  const paint = () => {
+    const on1 = sw && l1;
+    const on2 = mode === 'seri' ? sw && l1 : sw;
+    const wire = (active) => (active ? '#ffca2c' : '#6f7ba8');
+    const bulb = (x, y, lit, installed, label) => `
+      <g>
+        ${lit ? `<circle cx="${x}" cy="${y}" r="24" fill="#ffe169" opacity=".32"/>` : ''}
+        <circle cx="${x}" cy="${y}" r="15" fill="${installed ? (lit ? '#fff29c' : '#2d3258') : '#1c1850'}" stroke="${installed ? (lit ? '#ffba08' : '#8d99c7') : '#ff6b7a'}" stroke-width="2.5" ${installed ? '' : 'stroke-dasharray="4 3"'}/>
+        <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10" font-weight="800" fill="${installed ? (lit ? '#5c3c00' : '#cdd5f3') : '#ff8f9b'}">${installed ? label : 'LEPAS'}</text>
+      </g>`;
+
+    const svgBody =
+      mode === 'seri'
+        ? `
+          <rect x="28" y="42" width="264" height="86" rx="14" fill="none" stroke="${wire(on1)}" stroke-width="4"/>
+          ${bulb(120, 42, on1, l1, 'L1')}
+          ${bulb(212, 42, on2, true, 'L2')}
+        `
+        : `
+          <rect x="28" y="34" width="264" height="96" rx="14" fill="none" stroke="${wire(on2)}" stroke-width="4"/>
+          <line x1="92" y1="34" x2="92" y2="82" stroke="${wire(on1)}" stroke-width="4"/>
+          <line x1="92" y1="82" x2="228" y2="82" stroke="${wire(on1)}" stroke-width="4"/>
+          <line x1="228" y1="34" x2="228" y2="82" stroke="${wire(on1)}" stroke-width="4"/>
+          ${bulb(160, 82, on1, l1, 'L1')}
+          ${bulb(160, 34, on2, true, 'L2')}
+        `;
+
+    container.innerHTML = `
+      <h3>Lab Rangkaian Listrik</h3>
+      <svg viewBox="0 0 320 155" style="width:100%;max-width:100%;background:#1c1850;border-radius:16px" role="img" aria-label="Simulasi rangkaian listrik seri dan paralel">
+        ${svgBody}
+        <rect x="14" y="68" width="28" height="36" rx="6" fill="#2d7dd2" stroke="#9be7ff" stroke-width="2"/>
+        <text x="28" y="90" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">3V</text>
+        <rect x="132" y="118" width="56" height="22" rx="11" fill="${sw ? '#17734b' : '#b8324b'}"/>
+        <text x="160" y="133" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">${sw ? 'ON' : 'OFF'}</text>
+      </svg>
+      <div class="blok-ctrl">
+        <button type="button" style="min-height:44px;padding:6px 12px" data-cmode="seri" aria-pressed="${mode === 'seri'}">Seri</button>
+        <button type="button" style="min-height:44px;padding:6px 12px" data-cmode="paralel" aria-pressed="${mode === 'paralel'}">Paralel</button>
+        <button type="button" style="min-height:44px;padding:6px 12px" data-sw="1">Sakelar: ${sw ? 'ON' : 'OFF'}</button>
+        <button type="button" style="min-height:44px;padding:6px 12px" data-l1="1">Lampu 1: ${l1 ? 'Terpasang' : 'Dilepas'}</button>
+      </div>
+      <p class="elecTxt" aria-live="polite" style="font-size:14px;font-weight:700;color:var(--ink)">${
+        !sw
+          ? 'Sakelar terbuka (OFF): arus listrik terputus sehingga semua lampu padam.'
+          : mode === 'seri'
+            ? l1
+              ? 'Rangkaian Seri: arus mengalir dalam satu jalur sehingga L1 dan L2 menyala bersama.'
+              : 'Rangkaian Seri: L1 dilepas membuat satu-satunya jalur putus, sehingga L2 ikut padam!'
+            : l1
+              ? 'Rangkaian Paralel: tiap lampu punya cabang sendiri sehingga L1 dan L2 menyala terang.'
+              : 'Rangkaian Paralel: meski L1 dilepas, L2 tetap menyala karena cabang arusnya tetap tertutup!'
+      }</p>
+    `;
+    $$('[data-cmode]', container).forEach((b) => {
+      b.onclick = () => {
+        mode = b.dataset.cmode;
+        beep();
+        paint();
+      };
+    });
+    $('[data-sw]', container).onclick = () => {
+      sw = !sw;
+      beep();
+      paint();
+    };
+    $('[data-l1]', container).onclick = () => {
+      l1 = !l1;
+      beep();
+      paint();
+    };
+  };
+  paint();
+}
+
+const MAG_ITEMS = [
+  { id: 'paku', name: 'Paku Besi', pulls: true, note: 'Besi adalah bahan feromagnetis sehingga ditarik kuat oleh magnet.' },
+  { id: 'klip', name: 'Klip Baja', pulls: true, note: 'Baja mengandung besi sehingga mudah menempel pada magnet.' },
+  { id: 'kayu', name: 'Penggaris Kayu', pulls: false, note: 'Kayu adalah bahan nonmagnetis sehingga tidak ditarik magnet.' },
+  { id: 'plastik', name: 'Tutup Plastik', pulls: false, note: 'Plastik bersifat nonmagnetis sehingga tidak bereaksi terhadap magnet.' },
+];
+
+function mountMagnetLab(container) {
+  if (!container) return;
+  let leftFlip = false,
+    rightFlip = false,
+    itemId = 'paku';
+
+  const paint = () => {
+    const lLeft = leftFlip ? 'S' : 'U';
+    const lRight = leftFlip ? 'U' : 'S';
+    const rLeft = rightFlip ? 'U' : 'S';
+    const rRight = rightFlip ? 'S' : 'U';
+    const attract = lRight !== rLeft;
+    const shift = attract ? 16 : -14;
+    const item = MAG_ITEMS.find((x) => x.id === itemId) || MAG_ITEMS[0];
+    const poleColor = (p) => (p === 'U' ? '#e63743' : '#2473de');
+
+    container.innerHTML = `
+      <h3>Lab Kutub &amp; Sifat Magnet</h3>
+      <svg viewBox="0 0 320 112" style="width:100%;max-width:100%;background:#1c1850;border-radius:16px" role="img" aria-label="Simulasi interaksi dua kutub magnet">
+        <g transform="translate(${24 + shift},34)">
+          <rect x="0" y="0" width="52" height="42" rx="6" fill="${poleColor(lLeft)}"/>
+          <rect x="52" y="0" width="52" height="42" rx="6" fill="${poleColor(lRight)}"/>
+          <text x="26" y="27" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${lLeft}</text>
+          <text x="78" y="27" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${lRight}</text>
+        </g>
+        <g transform="translate(${192 - shift},34)">
+          <rect x="0" y="0" width="52" height="42" rx="6" fill="${poleColor(rLeft)}"/>
+          <rect x="52" y="0" width="52" height="42" rx="6" fill="${poleColor(rRight)}"/>
+          <text x="26" y="27" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${rLeft}</text>
+          <text x="78" y="27" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${rRight}</text>
+        </g>
+        <text x="160" y="98" text-anchor="middle" font-size="12" font-weight="800" fill="${attract ? '#7ef4b8' : '#ffd166'}">${
+          attract ? `${lRight} ↔ ${rLeft} · TARIK-MENARIK` : `${lRight} ← → ${rLeft} · TOLAK-MENOLAK`
+        }</text>
+      </svg>
+      <div class="blok-ctrl">
+        <button type="button" style="min-height:44px;padding:6px 12px" data-flip="L">Balik Magnet Kiri</button>
+        <button type="button" style="min-height:44px;padding:6px 12px" data-flip="R">Balik Magnet Kanan</button>
+      </div>
+      <p class="magTxt" aria-live="polite" style="font-size:14px;font-weight:700;color:var(--ink)">${
+        attract
+          ? `Kutub ${lRight} bertemu kutub ${rLeft} (tak senama): kedua magnet saling tarik-menarik.`
+          : `Kutub ${lRight} bertemu kutub ${rLeft} (senama): kedua magnet saling tolak-menolak.`
+      }</p>
+      <div style="border-top:1px dashed #c8d6ea;padding-top:10px;margin-top:4px">
+        <small style="display:block;font-weight:800;margin-bottom:6px;color:var(--ink-muted)">Uji benda terhadap magnet:</small>
+        <div class="blok-ctrl">
+          ${MAG_ITEMS.map((x) => `<button type="button" style="min-height:44px;padding:6px 10px" data-magitem="${x.id}" aria-pressed="${x.id === item.id}">${x.name}</button>`).join('')}
+        </div>
+        <small class="magItemTxt" style="display:block;margin-top:6px;font-weight:700;color:${item.pulls ? '#17734b' : '#9c4221'}">${
+          item.pulls ? 'Menempel kuat! ' : 'Tidak tertarik. '
+        }${item.note}</small>
+      </div>
+    `;
+    $$('[data-flip]', container).forEach((b) => {
+      b.onclick = () => {
+        if (b.dataset.flip === 'L') leftFlip = !leftFlip;
+        else rightFlip = !rightFlip;
+        beep();
+        paint();
+      };
+    });
+    $$('[data-magitem]', container).forEach((b) => {
+      b.onclick = () => {
+        itemId = b.dataset.magitem;
+        beep();
+        paint();
+      };
+    });
+  };
+  paint();
+}
+
 // js/materi.js
 
 
 
-// Data pertanyaan memakai kontrak opsi, kunci dan langkah milik aplikasi awal.
+// Data pertanyaan memakai kontrak opsi, kunci, dan langkah milik aplikasi awal.
 function soal(tanya, opsi, kunci, hint, answer, art = '', choiceArt = null) {
   return {
     tanya,
@@ -1047,6 +4083,22 @@ const shapes = {
   Segitiga: '<path d="M30 3L59 56H1Z"/>',
 };
 const shape = (name) => `<svg width="60" viewBox="0 0 60 60" fill="#7053d8">${shapes[name]}</svg>`;
+const miniShape = (name) => `<svg width="34" viewBox="0 0 60 60" fill="#7053d8">${shapes[name]}</svg>`;
+const sizeBall = (r, color) =>
+  `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="${color}"/></svg>`;
+const barArt = (w, color) =>
+  `<svg width="110" height="28" viewBox="0 0 110 28" aria-hidden="true"><rect x="4" y="6" width="${w}" height="16" rx="8" fill="${color}"/></svg>`;
+const clockMini = (hour) => {
+  const rad = ((hour % 12) * 30 - 90) * (Math.PI / 180);
+  const hx = (32 + 13 * Math.cos(rad)).toFixed(1);
+  const hy = (32 + 13 * Math.sin(rad)).toFixed(1);
+  return `<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Jam pukul ${hour}"><circle cx="32" cy="32" r="28" fill="#fffaf0" stroke="#4f3fb8" stroke-width="4"/><line x1="32" y1="32" x2="32" y2="11" stroke="#2459a8" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="32" x2="${hx}" y2="${hy}" stroke="#e63743" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="3.5" fill="#1c1850"/></svg>`;
+};
+const subtractArt = (total, cut) =>
+  rowArt(
+    `<span>${img('bintang').repeat(total - cut)}</span><span style="opacity:.32;text-decoration:line-through">${img('bintang').repeat(cut)}</span>`,
+  );
+
 function count(n, opts) {
   return soal(
     'Ada berapa apel?',
@@ -1066,6 +4118,16 @@ const pattern = (a, b) =>
     `Setelah ${b.toLowerCase()} muncul ${a.toLowerCase()} lagi.`,
     rowArt([a, b, a, b].map(colorDot).join('') + '?'),
     colorDot,
+  );
+const shapePattern = (a, b, c) =>
+  soal(
+    'Bentuk apa yang berikutnya?',
+    [a, b, c],
+    a,
+    'Amati urutan dua bentuk pertama, lalu ulangi polanya.',
+    `Setelah ${b.toLowerCase()} muncul ${a.toLowerCase()} lagi.`,
+    rowArt([a, b, a, b].map(miniShape).join('') + '?'),
+    miniShape,
   );
 const more = (a, b) =>
   soal(
@@ -1094,8 +4156,10 @@ const words = [
   ['BO', 'LA', 'bola'],
   ['SA', 'PI', 'sapi'],
 ];
+
 const preschool = {
   tunas: [
+    // Indeks 0..2 dipertahankan kontrak opsinya untuk pengujian otomatis qa.cjs
     [count(2, [1, 2, 3]), count(4, [2, 3, 4]), count(5, [5, 4, 3])],
     ['Biru', 'Merah', 'Kuning'].map((c) =>
       soal(
@@ -1127,6 +4191,81 @@ const preschool = {
         shape,
       ),
     ),
+    // Indeks 3: Besar–Kecil & Panjang–Pendek
+    [
+      soal(
+        'Bola mana yang lebih besar?',
+        ['Kiri', 'Kanan'],
+        'Kiri',
+        'Bandingkan ukuran lingkaran di kiri dan di kanan.',
+        'Bola di sebelah kiri berukuran lebih besar.',
+        rowArt(`<span>${sizeBall(26, '#e63743')}</span><span>${sizeBall(13, '#2473de')}</span>`),
+      ),
+      soal(
+        'Pita mana yang lebih panjang?',
+        ['Atas', 'Bawah'],
+        'Bawah',
+        'Lihat ujung kanan kedua pita.',
+        'Pita di bagian bawah memanjang lebih jauh ke kanan.',
+        rowArt(`<div style="display:grid;gap:6px">${barArt(46, '#ffcd16')}${barArt(98, '#129865')}</div>`),
+      ),
+      soal(
+        'Bola mana yang lebih kecil?',
+        ['Kiri', 'Kanan'],
+        'Kanan',
+        'Cari bola yang ukurannya paling mungil.',
+        'Bola di sebelah kanan lebih kecil daripada bola kiri.',
+        rowArt(`<span>${sizeBall(24, '#7053d8')}</span><span>${sizeBall(12, '#ff8f32')}</span>`),
+      ),
+    ],
+    // Indeks 4: Bagian Tubuh & Fungsinya
+    [
+      soal(
+        'Bagian tubuh untuk melihat warna pelangi adalah ....',
+        ['Kaki', 'Mata', 'Telinga'],
+        'Mata',
+        'Kita menatap gambar dengan mata.',
+        'Mata membantu kita melihat bentuk dan warna.',
+      ),
+      soal(
+        'Bagian tubuh untuk mendengar suara musik adalah ....',
+        ['Hidung', 'Mata', 'Telinga'],
+        'Telinga',
+        'Bunyi masuk melalui kedua sisi kepala kita.',
+        'Telinga membantu kita mendengar suara.',
+      ),
+      soal(
+        'Bagian tubuh untuk memegang pensil dan melambai adalah ....',
+        ['Hidung', 'Tangan', 'Telinga'],
+        'Tangan',
+        'Kita menulis dan mengambil benda dengan jari-jari tangan.',
+        'Tangan dipakai untuk memegang dan merapikan benda.',
+      ),
+    ],
+    // Indeks 5: Suara & Tempat Hidup Hewan
+    [
+      soal(
+        'Hewan apakah yang berbunyi "meong"?',
+        ['Bebek', 'Kucing', 'Sapi'],
+        'Kucing',
+        'Hewan ini berbulu lembut dan suka bermain bola benang.',
+        'Kucing berbunyi meong.',
+      ),
+      soal(
+        'Di manakah ikan hidup dan berenang?',
+        ['Di air', 'Di awan', 'Di atas pohon'],
+        'Di air',
+        'Ikan bernapas memakai insang di dalam air.',
+        'Ikan hidup di air seperti sungai, kolam, dan laut.',
+      ),
+      soal(
+        'Hewan apakah yang memiliki sayap untuk terbang di udara?',
+        ['Burung', 'Ikan', 'Kura-kura'],
+        'Burung',
+        'Hewan ini sering bertengger di dahan pohon.',
+        'Burung terbang di udara dengan sayapnya.',
+      ),
+    ],
   ],
   daun: [
     [
@@ -1147,7 +4286,7 @@ const preschool = {
     [10, 7, 3].map((n) =>
       soal(
         'Lanjutkan hitungan mundur.',
-        n === 10 ? [8, 9, 7] : n === 7 ? [4, 5, 6] : [2, 3, 1],
+        n === 10 ? [7, 8, 9] : n === 7 ? [4, 5, 6] : [1, 2, 3],
         n - 2,
         'Saat mundur, kurangi satu setiap langkah.',
         `${n}, ${n - 1}, lalu ${n - 2}.`,
@@ -1155,12 +4294,48 @@ const preschool = {
       ),
     ),
     [pattern('Biru', 'Merah'), pattern('Kuning', 'Biru'), pattern('Merah', 'Kuning')],
+    // Indeks 3: Hitung Benda 6–10
+    [
+      count(6, [5, 6, 7]),
+      count(8, [7, 8, 9]),
+      count(9, [8, 9, 10]),
+    ],
+    // Indeks 4: Pola Bentuk Sederhana
+    [
+      shapePattern('Lingkaran', 'Persegi', 'Segitiga'),
+      shapePattern('Segitiga', 'Lingkaran', 'Persegi'),
+      shapePattern('Persegi', 'Segitiga', 'Lingkaran'),
+    ],
+    // Indeks 5: Kebiasaan Baik Harian
+    [
+      soal(
+        'Sebelum makan siang, sebaiknya kita ....',
+        ['mencuci tangan dengan sabun', 'langsung tidur di lantai', 'melempar sendok ke meja'],
+        'mencuci tangan dengan sabun',
+        'Tangan yang bersih melindungi perut dari kuman.',
+        'Mencuci tangan pakai sabun menjaga tubuh tetap sehat.',
+      ),
+      soal(
+        'Setelah selesai bermain balok, apa yang sebaiknya dilakukan?',
+        ['Membiarkan berserakan', 'Merapikan kembali ke kotak', 'Menyembunyikan di bawah meja'],
+        'Merapikan kembali ke kotak',
+        'Mainan yang rapi mudah ditemukan lagi besok.',
+        'Merapikan mainan melatih sikap mandiri dan rapi.',
+      ),
+      soal(
+        'Banyak teman ingin bermain perosotan. Cara yang tertib adalah ....',
+        ['mengantre sesuai urutan', 'mendorong teman di depan', 'menyerobot dari samping'],
+        'mengantre sesuai urutan',
+        'Semua anak akan mendapat giliran jika tertib.',
+        'Mengantre membuat bermain bersama menjadi aman dan menyenangkan.',
+      ),
+    ],
   ],
   bunga: [
     words.map(([a, b, w]) =>
       soal(
         `Lengkapi kata “${w}”.`,
-        ['LA', 'PI', 'KU'],
+        ['KU', 'LA', 'PI'],
         b,
         'Ucapkan kata itu perlahan dalam dua suku kata.',
         `${a} dan ${b} menjadi ${w.toUpperCase()}.`,
@@ -1169,235 +4344,388 @@ const preschool = {
     ),
     [add(2, 1), add(3, 2), add(4, 4)],
     [more(1, 3), more(4, 2), more(3, 4)],
+    // Indeks 3: Pengurangan Sederhana 1–10
+    [
+      soal(
+        'Ada 5 bintang, lalu 2 bintang dicoret. Berapa bintang yang tersisa?',
+        ['2', '3', '4'],
+        '3',
+        'Hitung bintang yang masih terang di sebelah kiri.',
+        '5 − 2 = 3 bintang.',
+        subtractArt(5, 2),
+      ),
+      soal(
+        'Ada 7 bintang, lalu 3 bintang dicoret. Berapa bintang yang tersisa?',
+        ['3', '4', '5'],
+        '4',
+        'Kurangi 7 dengan 3 langkah mundur.',
+        '7 − 3 = 4 bintang.',
+        subtractArt(7, 3),
+      ),
+      soal(
+        'Ada 9 bintang, lalu 4 bintang dicoret. Berapa bintang yang tersisa?',
+        ['4', '5', '6'],
+        '5',
+        'Hitung sisa bintang setelah 4 diambil.',
+        '9 − 4 = 5 bintang.',
+        subtractArt(9, 4),
+      ),
+    ],
+    // Indeks 4: Mengenal Jam & Waktu
+    [
+      soal(
+        'Jarum pendek menunjuk angka 3 dan jarum panjang di 12. Pukul berapakah ini?',
+        ['Pukul 2', 'Pukul 3', 'Pukul 6'],
+        'Pukul 3',
+        'Lihat angka yang ditunjuk jarum merah pendek.',
+        'Jarum pendek di 3 dan jarum panjang di 12 menunjukkan pukul 3 tepat.',
+        rowArt(clockMini(3)),
+      ),
+      soal(
+        'Jarum pendek menunjuk angka 7 dan jarum panjang di 12. Pukul berapakah ini?',
+        ['Pukul 5', 'Pukul 7', 'Pukul 9'],
+        'Pukul 7',
+        'Amati arah jarum merah pendek pada jam.',
+        'Jam tersebut menunjukkan pukul 7 tepat.',
+        rowArt(clockMini(7)),
+      ),
+      soal(
+        'Saat Matahari terbit dan kita bersiap berangkat ke sekolah, waktu itu disebut ....',
+        ['malam hari', 'pagi hari', 'tengah malam'],
+        'pagi hari',
+        'Matahari baru muncul di timur pada awal hari.',
+        'Kita berangkat sekolah pada pagi hari.',
+      ),
+    ],
+    // Indeks 5: Membaca Kata Bermakna
+    [
+      soal(
+        'Gabungkan suku kata "MA" dan "TA". Kata apakah yang terbentuk?',
+        ['MATA', 'PATA', 'TAMA'],
+        'MATA',
+        'Baca suku kata pertama (MA), lalu sambungkan dengan TA.',
+        'MA + TA membentuk kata MATA.',
+        rowArt('MA + TA'),
+      ),
+      soal(
+        'Kata manakah yang menunjukkan nama buah?',
+        ['Apel', 'Kursi', 'Sepatu'],
+        'Apel',
+        'Cari benda yang bisa dimakan dan tumbuh di pohon.',
+        'Apel adalah nama buah yang sehat.',
+      ),
+      soal(
+        'Bacalah kalimat pendek ini: "Siti minum susu." Apa yang diminum Siti?',
+        ['Bola', 'Buku', 'Susu'],
+        'Susu',
+        'Perhatikan kata tepat setelah kata "minum".',
+        'Siti meminum susu.',
+      ),
+    ],
   ],
 };
 
-// Satu topik utama per kelas. Bab bersama tetap dapat dibuka lewat alamat lama.
+// Satu topik utama per kelas (masing-masing 4 soal berjenjang L1–L3 sesuai standar @guru).
+// Kontrak: tetap 4 soal agar earn() dengan salah 1 soal menghasilkan 2 bintang (galaxy.cjs).
 const topics = [
   [
     'Berhitung sampai 10',
-    'Angka menunjukkan banyaknya benda. Hitung satu kali untuk setiap benda.',
-    'Mulai dari kiri agar tidak ada benda yang terlewat.',
+    'Angka menunjukkan banyaknya benda. Hitung satu kali untuk setiap benda secara urut.',
+    'Mulai menghitung dari kiri agar tidak ada benda yang terlewat.',
     [
-      count(3, [3, 5, 2]),
+      count(3, [2, 3, 5]),
       add(2, 2),
       soal(
-        'Ada 6 apel. Dua dimakan. Berapa yang tersisa?',
-        [2, 4, 8],
-        4,
-        'Kurangi jumlah awal dengan yang dimakan.',
+        'Ada 6 apel di piring. Sebanyak 2 apel dimakan. Berapa apel yang tersisa?',
+        ['3', '4', '8'],
+        '4',
+        'Kurangi jumlah awal dengan apel yang dimakan.',
         '6 − 2 = 4 apel.',
-        rowArt(apples(6)),
+      ),
+      soal(
+        'Koko memetik 4 jeruk pagi ini dan 5 jeruk sore ini. Berapa jumlah seluruh jeruk Koko?',
+        ['8', '9', '10'],
+        '9',
+        'Gabungkan jeruk pagi dan sore.',
+        '4 + 5 = 9 jeruk.',
       ),
     ],
   ],
   [
     'Puluhan dan satuan',
     'Sepuluh satuan dapat dikelompokkan menjadi satu puluhan.',
-    'Pada bilangan dua angka, angka di kiri menunjukkan puluhan.',
+    'Pada bilangan dua angka, angka di kiri menunjukkan puluhan dan angka di kanan menunjukkan satuan.',
     [
       soal(
-        'Berapa puluhan dalam 42?',
-        [2, 4, 42],
-        4,
+        'Berapa banyak puluhan dalam bilangan 42?',
+        ['2', '4', '40'],
+        '4',
         'Pisahkan 42 menjadi 40 dan 2.',
         '40 sama dengan 4 puluhan.',
       ),
-      soal('3 puluhan dan 5 satuan menjadi …', [8, 53, 35], 35, 'Tiga puluhan berarti 30.', '30 + 5 = 35.'),
       soal(
-        '27 + 10 = …',
-        [37, 28, 17],
-        37,
-        'Tambah satu puluhan.',
-        '2 puluhan menjadi 3 puluhan. Satuannya tetap 7.',
+        'Hasil dari 27 + 10 adalah ....',
+        ['17', '37', '47'],
+        '37',
+        'Tambahkan satu puluhan pada angka 2.',
+        '2 puluhan menjadi 3 puluhan, satuannya tetap 7 sehingga menjadi 37.',
+      ),
+      soal(
+        'Bilangan yang terdiri atas 5 puluhan dan 6 satuan adalah ....',
+        ['56', '65', '506'],
+        '56',
+        'Tulis puluhan di kiri dan satuan di kanan.',
+        '50 + 6 = 56.',
+      ),
+      soal(
+        'Di kelas ada 34 buku cerita. Guru menambah 12 buku lagi. Berapa jumlah buku cerita sekarang?',
+        ['44', '46', '56'],
+        '46',
+        'Jumlahkan satuan dengan satuan (4 + 2), lalu puluhan dengan puluhan (3 + 1).',
+        '34 + 12 = 46 buku.',
       ),
     ],
   ],
   [
     'Perkalian sebagai penjumlahan',
-    'Perkalian mewakili beberapa kelompok dengan isi sama.',
-    'Gambar tiap kelompok untuk mengecek jumlahnya.',
+    'Perkalian mewakili beberapa kelompok dengan jumlah isi yang sama.',
+    'Bayangkan atau gambar setiap kelompok untuk mengecek totalnya.',
     [
       soal(
-        '3 kotak masing-masing berisi 4 pensil. Ada berapa pensil?',
-        [7, 12, 16],
-        12,
-        'Ada tiga kelompok berisi empat.',
-        '4 + 4 + 4 = 12.',
+        'Tiga kotak masing-masing berisi 4 pensil. Berapakah jumlah seluruh pensil?',
+        ['7', '12', '16'],
+        '12',
+        'Ada tiga kelompok berisi empat pensil.',
+        '4 + 4 + 4 = 3 × 4 = 12 pensil.',
       ),
       soal(
-        '6 + 6 + 6 + 6 sama dengan …',
-        ['4 × 6', '6 + 4', '3 × 6'],
+        'Bentuk perkalian yang tepat untuk 6 + 6 + 6 + 6 adalah ....',
+        ['4 × 6', '6 + 4', '6 × 6'],
         '4 × 6',
-        'Hitung banyaknya angka 6.',
-        'Ada 4 kelompok berisi 6, jumlahnya 24.',
+        'Hitung berapa kali angka 6 dijumlahkan.',
+        'Ada 4 kelompok berisi 6, sehingga ditulis 4 × 6.',
       ),
-      soal('7 × 8 = …', [54, 63, 56], 56, 'Pecah 7 menjadi 5 dan 2.', '40 + 16 = 56.'),
+      soal(
+        'Sebuah rak memiliki 4 tingkat. Setiap tingkat memuat 8 buku. Berapakah total buku di rak tersebut?',
+        ['24', '28', '32'],
+        '32',
+        'Kalikan banyak tingkat dengan isi tiap tingkat.',
+        '4 × 8 = 32 buku.',
+      ),
     ],
   ],
   [
     'Keliling dan luas',
-    'Keliling mengukur panjang tepi. Luas mengukur bagian dalam bangun.',
-    'Keliling memakai satuan panjang. Luas memakai satuan persegi.',
+    'Keliling mengukur panjang tepi terluar bangun, sedangkan luas mengukur daerah di dalamnya.',
+    'Keliling memakai satuan panjang (cm), sedangkan luas memakai satuan persegi (cm²).',
     [
       soal(
-        'Keliling persegi dengan sisi 6 cm adalah …',
-        ['24 cm', '36 cm', '12 cm'],
+        'Keliling persegi dengan panjang sisi 6 cm adalah ....',
+        ['12 cm', '24 cm', '36 cm'],
         '24 cm',
-        'Persegi memiliki empat sisi sama panjang.',
-        '4 × 6 = 24 cm.',
+        'Persegi memiliki empat sisi yang sama panjang.',
+        'Keliling = 4 × 6 = 24 cm.',
       ),
       soal(
-        'Persegi panjang 8 cm × 3 cm memiliki luas …',
+        'Persegi panjang berukuran 8 cm × 3 cm memiliki luas ....',
         ['11 cm²', '22 cm²', '24 cm²'],
         '24 cm²',
         'Kalikan panjang dengan lebar.',
-        '8 × 3 = 24 cm².',
+        'Luas = 8 × 3 = 24 cm².',
       ),
       soal(
-        'Luas persegi 49 cm². Panjang sisinya …',
-        ['6 cm', '7 cm', '8 cm'],
+        'Luas sebuah persegi adalah 49 cm². Panjang sisi persegi tersebut adalah ....',
+        ['7 cm', '12 cm', '14 cm'],
         '7 cm',
-        'Cari bilangan yang jika dikali dirinya menjadi 49.',
-        '7 × 7 = 49.',
+        'Cari bilangan yang jika dikalikan dirinya sendiri menghasilkan 49.',
+        '7 × 7 = 49, jadi panjang sisinya 7 cm.',
+      ),
+      soal(
+        'Lapangan kecil berbentuk persegi panjang berukuran 9 m × 5 m. Berapa meter panjang garis keliling lapangan itu?',
+        ['14 m', '28 m', '45 m'],
+        '28 m',
+        'Jumlahkan keempat sisi: 2 × (panjang + lebar).',
+        '2 × (9 + 5) = 2 × 14 = 28 m.',
       ),
     ],
   ],
   [
     'Pecahan senilai',
-    'Pecahan berbeda dapat menyatakan bagian yang sama besar.',
-    'Kalikan atau bagi pembilang dan penyebut dengan bilangan yang sama selain nol.',
+    'Pecahan berbeda dapat menyatakan bagian yang sama besar dari satu keseluruhan.',
+    'Kalikan atau bagi pembilang dan penyebut dengan bilangan sama selain nol.',
     [
       soal(
-        'Pecahan yang senilai dengan 1/2 adalah …',
-        ['1/4', '2/4', '3/4'],
+        'Pecahan yang senilai dengan 1/2 adalah ....',
+        ['1/4', '2/4', '2/3'],
         '2/4',
-        'Kalikan kedua bilangan dengan dua.',
-        '1 × 2 = 2 dan 2 × 2 = 4.',
+        'Kalikan pembilang dan penyebut dengan 2.',
+        '1 × 2 = 2 dan 2 × 2 = 4, sehingga senilai dengan 2/4.',
       ),
       soal(
-        'Bentuk paling sederhana dari 6/8 adalah …',
-        ['3/4', '2/4', '6/4'],
+        'Bentuk paling sederhana dari 6/8 adalah ....',
+        ['2/4', '3/4', '3/8'],
         '3/4',
-        'Bagi 6 dan 8 dengan dua.',
-        '6 ÷ 2 = 3 dan 8 ÷ 2 = 4.',
+        'Bagi pembilang dan penyebut dengan FPB-nya, yaitu 2.',
+        '6 ÷ 2 = 3 dan 8 ÷ 2 = 4, hasilnya 3/4.',
       ),
       soal(
-        '3/5 sama dengan berapa persen?',
-        ['30%', '50%', '60%'],
+        'Pecahan 3/5 sama dengan berapa persen?',
+        ['35%', '50%', '60%'],
         '60%',
-        'Ubah penyebutnya menjadi 100.',
+        'Ubah penyebut 5 menjadi 100 dengan mengalikan 20.',
         '3/5 = 60/100 = 60%.',
+      ),
+      soal(
+        'Rani memakan 2/6 potong piza dan Edo memakan 1/3 potong piza berukuran sama. Pernyataan yang benar adalah ....',
+        ['Bagian Edo lebih banyak', 'Bagian Rani lebih banyak', 'Keduanya memakan bagian sama besar'],
+        'Keduanya memakan bagian sama besar',
+        'Sederhanakan pecahan 2/6 dengan membagi 2.',
+        '2/6 = 1/3, sehingga keduanya memakan bagian sama besar.',
       ),
     ],
   ],
   [
     'Rata-rata dan median',
-    'Rata-rata adalah jumlah nilai dibagi banyak data. Median berada di tengah data yang sudah diurutkan.',
-    'Periksa apakah yang dicari nilai rata-rata atau nilai tengah.',
+    'Rata-rata adalah jumlah nilai dibagi banyak data. Median adalah nilai tengah dari data yang sudah diurutkan.',
+    'Selalu urutkan data dari terkecil ke terbesar sebelum menentukan median.',
     [
-      soal('Rata-rata 6, 8, dan 10 adalah …', [8, 9, 24], 8, 'Jumlahkan ketiga nilai.', '24 ÷ 3 = 8.'),
       soal(
-        'Median dari 7, 3, 10, 5, 4 adalah …',
-        [7, 5, 4],
-        5,
-        'Urutkan dari yang terkecil.',
-        '3, 4, 5, 7, 10. Nilai tengahnya 5.',
+        'Rata-rata dari bilangan 6, 8, dan 10 adalah ....',
+        ['7', '8', '9'],
+        '8',
+        'Jumlahkan ketiganya lalu bagi dengan 3.',
+        '(6 + 8 + 10) ÷ 3 = 24 ÷ 3 = 8.',
       ),
       soal(
-        'Rata-rata 4 nilai adalah 9. Berapa jumlahnya?',
-        [13, 45, 36],
-        36,
-        'Balikkan operasi pembagian.',
+        'Median dari data 7, 3, 10, 5, dan 4 adalah ....',
+        ['5', '7', '10'],
+        '5',
+        'Urutkan dahulu dari yang terkecil ke terbesar.',
+        'Urutan: 3, 4, 5, 7, 10. Nilai tengahnya adalah 5.',
+      ),
+      soal(
+        'Rata-rata dari 4 nilai ulangan adalah 9. Berapakah jumlah keempat nilai tersebut?',
+        ['13', '27', '36'],
+        '36',
+        'Balikkan operasi pembagian rata-rata menjadi perkalian.',
         'Jumlah nilai = 4 × 9 = 36.',
+      ),
+      soal(
+        'Data tinggi kecambah (cm) dalam 4 hari adalah 4, 6, 8, dan 10. Berapakah median data tersebut?',
+        ['6', '7', '8'],
+        '7',
+        'Karena banyak data genap (4), ambil rata-rata dua nilai tengah.',
+        'Nilai tengahnya 6 dan 8, sehingga median = (6 + 8) ÷ 2 = 7.',
       ),
     ],
   ],
   [
     'Persamaan linear satu variabel',
-    'Persamaan tetap setara jika kedua ruas mendapat operasi yang sama.',
-    'Untuk mencari x, lakukan operasi kebalikan di kedua ruas.',
+    'Persamaan tetap setara apabila kedua ruas dikenai operasi hitung yang sama.',
+    'Untuk mencari nilai x, lakukan operasi kebalikan secara seimbang di kedua ruas.',
     [
       soal(
-        'Jika 2x + 3 = 15, berapa x?',
-        [9, 6, 12],
-        6,
-        'Kurangi 3 pada kedua ruas.',
+        'Jika 2x + 3 = 15, berapakah nilai x?',
+        ['6', '9', '12'],
+        '6',
+        'Kurangi 3 pada kedua ruas terlebih dahulu.',
         '2x = 12, sehingga x = 6.',
       ),
       soal(
-        '5x − 7 = 18. Nilai x adalah …',
-        [5, 11, 25],
-        5,
-        'Tambah 7 pada kedua ruas.',
-        '5x = 25, jadi x = 5.',
+        'Diketahui 5x − 7 = 18. Nilai x yang memenuhi adalah ....',
+        ['2', '5', '11'],
+        '5',
+        'Tambahkan 7 pada kedua ruas.',
+        '5x = 25, sehingga x = 5.',
       ),
       soal(
-        'Tiga buku seharga sama dan satu pena Rp2.000 berharga Rp17.000. Berapa harga satu buku?',
-        ['Rp4.000', 'Rp6.000', 'Rp5.000'],
+        'Tiga buku berharga sama dan satu pena Rp2.000 dibeli seharga Rp17.000. Berapakah harga satu buku?',
+        ['Rp5.000', 'Rp6.000', 'Rp15.000'],
         'Rp5.000',
-        'Sisihkan harga pena.',
-        'Rp15.000 dibagi 3 sama dengan Rp5.000.',
+        'Kurangi total harga dengan harga pena terlebih dahulu.',
+        'Rp17.000 − Rp2.000 = Rp15.000, lalu dibagi 3 menjadi Rp5.000.',
+      ),
+      soal(
+        'Jika 3(x − 2) = 12, berapakah nilai x?',
+        ['4', '6', '8'],
+        '6',
+        'Bagi kedua ruas dengan 3 terlebih dahulu.',
+        'x − 2 = 4, sehingga x = 6.',
       ),
     ],
   ],
   [
     'Teorema Pythagoras',
     'Pada segitiga siku-siku, kuadrat sisi miring sama dengan jumlah kuadrat kedua sisi siku-sikunya.',
-    'Sisi miring berada di depan sudut siku-siku.',
+    'Sisi miring (hipotenusa) selalu merupakan sisi terpanjang di depan sudut 90°.',
     [
       soal(
-        'Sisi siku-siku panjangnya 3 dan 4 cm. Berapa cm sisi miringnya?',
-        [5, 7, 25],
-        5,
-        'Hitung 3² + 4².',
-        'Akar dari 9 + 16 adalah 5.',
+        'Sisi siku-siku sebuah segitiga panjangnya 3 cm dan 4 cm. Berapa cm panjang sisi miringnya?',
+        ['5 cm', '7 cm', '12 cm'],
+        '5 cm',
+        'Hitung akar kuadrat dari 3² + 4².',
+        '√(9 + 16) = √25 = 5 cm.',
       ),
       soal(
-        'Sisi miring 13 cm, satu sisi siku-siku 5 cm. Panjang sisi lainnya …',
-        ['8 cm', '12 cm', '14 cm'],
+        'Sisi miring segitiga siku-siku 13 cm dan salah satu sisi siku-sikunya 5 cm. Panjang sisi lainnya adalah ....',
+        ['8 cm', '12 cm', '18 cm'],
         '12 cm',
-        'Kurangkan kuadrat sisi yang diketahui dari kuadrat sisi miring.',
-        '169 − 25 = 144. Akarnya 12.',
+        'Kurangkan kuadrat sisi diketahui dari kuadrat sisi miring.',
+        '13² − 5² = 169 − 25 = 144, akarnya 12 cm.',
       ),
       soal(
-        'Manakah tiga panjang sisi segitiga siku-siku?',
-        ['4, 5, 6', '3, 4, 6', '6, 8, 10'],
+        'Manakah tiga panjang sisi yang membentuk segitiga siku-siku?',
+        ['4, 5, 6', '5, 6, 8', '6, 8, 10'],
         '6, 8, 10',
-        'Uji kuadrat sisi terpanjang.',
+        'Uji apakah jumlah kuadrat dua sisi pendek sama dengan kuadrat sisi terpanjang.',
         '6² + 8² = 36 + 64 = 100 = 10².',
+      ),
+      soal(
+        'Kapal berlayar 8 km ke timur, lalu berbelok 6 km ke utara. Berapa km jarak terpendek kapal dari titik awal?',
+        ['10 km', '12 km', '14 km'],
+        '10 km',
+        'Lintasan timur dan utara saling tegak lurus membentuk segitiga siku-siku.',
+        '√(8² + 6²) = √(64 + 36) = √100 = 10 km.',
       ),
     ],
   ],
   [
     'Persamaan kuadrat',
-    'Bentuk umum persamaan kuadrat adalah ax² + bx + c = 0, dengan a tidak nol.',
-    'Jika hasil kali dua faktor nol, setidaknya satu faktor bernilai nol.',
+    'Bentuk umum persamaan kuadrat adalah ax² + bx + c = 0 dengan a tidak sama dengan nol.',
+    'Jika hasil kali dua faktor sama dengan nol, sekurang-kurangnya satu faktor bernilai nol.',
     [
       soal(
-        'Akar-akar x² − 9 = 0 adalah …',
-        ['3 saja', '−3 dan 3', '−9 dan 9'],
+        'Akar-akar persamaan kuadrat x² − 9 = 0 adalah ....',
+        ['−9 dan 9', '−3 dan 3', '3 dan 9'],
         '−3 dan 3',
-        'Cari dua bilangan yang kuadratnya 9.',
-        '(x − 3)(x + 3) = 0.',
+        'Faktorkan selisih dua kuadrat: (x − 3)(x + 3) = 0.',
+        'Diperoleh x = −3 dan x = 3.',
       ),
       soal(
-        'Faktorisasi x² + 5x + 6 adalah …',
-        ['(x + 2)(x + 3)', '(x − 2)(x − 3)', '(x + 1)(x + 6)'],
+        'Faktorisasi yang tepat untuk x² + 5x + 6 adalah ....',
+        ['(x + 1)(x + 6)', '(x + 2)(x + 3)', '(x − 2)(x − 3)'],
         '(x + 2)(x + 3)',
         'Cari dua bilangan dengan jumlah 5 dan hasil kali 6.',
-        'Bilangan itu 2 dan 3.',
+        'Bilangan tersebut adalah 2 dan 3, sehingga (x + 2)(x + 3).',
       ),
       soal(
-        'Jika (x − 4)(x + 1) = 0, maka x = …',
-        ['−4 atau 1', '4 atau 1', '4 atau −1'],
+        'Jika (x − 4)(x + 1) = 0, maka nilai x yang memenuhi adalah ....',
+        ['−4 atau 1', '4 atau −1', '4 atau 1'],
         '4 atau −1',
         'Samakan setiap faktor dengan nol.',
-        'x − 4 = 0 atau x + 1 = 0.',
+        'x − 4 = 0 → x = 4, atau x + 1 = 0 → x = −1.',
+      ),
+      soal(
+        'Sebuah taman persegi panjang memiliki panjang (x + 2) m dan lebar x m dengan luas 15 m². Berapakah nilai x?',
+        ['2', '3', '5'],
+        '3',
+        'Bentuk persamaan x(x + 2) = 15 → x² + 2x − 15 = 0.',
+        '(x + 5)(x − 3) = 0; karena panjang positif maka x = 3.',
       ),
     ],
   ],
 ];
+
 const mainIndex = MAPEL_MODUL.matematika.bab.length;
 topics.forEach(([judul, isi, tips, items], i) =>
   MAPEL_MODUL.matematika.bab.push({
@@ -1405,7 +4733,7 @@ topics.forEach(([judul, isi, tips, items], i) =>
     ringkas:
       i === 0
         ? [isi, 'Misalnya, satu apel ditambah dua apel menjadi tiga apel.']
-        : [isi, 'Contoh soal. ' + items[0].tanya + ' ' + items[0].langkah.join(' ')],
+        : [isi, 'Contoh soal: ' + items[0].tanya + ' ' + items[0].langkah.join(' ')],
     tips,
     soal: items,
     kelas: i + 1,
@@ -1414,80 +4742,130 @@ topics.forEach(([judul, isi, tips, items], i) =>
 );
 const specific = (n) => MAPEL_MODUL.matematika.bab[mainIndex + n - 1];
 const labFor = (key, i, bab) => {
-  if (bab.kelas) return bab.lab;
+  if (bab?.lab) return bab.lab;
+  if (bab?.kelas) return bab.lab;
   if (key === 'matematika' && i < 2) return bab.lab;
   if (key === 'ipas' && i === 0) return 'gerhana';
   return null;
 };
 
-// Aktivitas pembuka yang lebih sederhana untuk pembaca awal.
+// Aktivitas pembuka Fase A (Kelas 1–2) yang diperkaya jadi 5 soal per mapel.
 const starter = {
   'bahasa-indonesia': [
-    'Bunyi awal dan kata',
-    'Gabungkan bunyi huruf menjadi suku kata. Gabungkan suku kata menjadi kata.',
+    'Bunyi Awal, Suku Kata & Kalimat Sederhana',
+    'Gabungkan bunyi huruf menjadi suku kata, lalu rangkai menjadi kata dan kalimat yang bermakna.',
     [
-      soal('Huruf awal “bola” adalah …', ['A', 'B', 'L'], 'B', 'Ucapkan bo-la.', 'Bunyi pertama adalah B.'),
+      soal('Huruf awal kata “bola” adalah ....', ['A', 'B', 'L'], 'B', 'Ucapkan bo-la dengan jelas.', 'Bunyi pertama adalah huruf B.'),
       soal(
-        'Gabungkan SA dan PI.',
-        ['SAPI', 'PISA', 'SAPA'],
+        'Gabungkan suku kata SA dan PI menjadi kata utuh.',
+        ['PISA', 'SAPA', 'SAPI'],
         'SAPI',
-        'Baca SA lebih dulu.',
+        'Baca suku kata SA terlebih dahulu.',
         'SA dan PI membentuk kata SAPI.',
       ),
       soal(
-        'Kata mana yang diawali huruf M?',
-        ['Bola', 'Apel', 'Mata'],
+        'Kata manakah yang diawali huruf M?',
+        ['Apel', 'Bola', 'Mata'],
         'Mata',
-        'Lihat huruf paling kiri.',
-        'Mata dimulai dengan M.',
+        'Amati huruf paling kiri tiap kata.',
+        'Kata Mata diawali huruf M.',
+      ),
+      soal(
+        'Saat meminta bantuan teman mengambilkan pensil, kata santun yang kita ucapkan adalah ....',
+        ['Halo', 'Maaf', 'Tolong'],
+        'Tolong',
+        'Gunakan kata ajaib untuk meminta bantuan dengan sopan.',
+        'Kita mengucapkan tolong ketika meminta bantuan.',
+      ),
+      soal(
+        'Bacalah kalimat berikut: "Beni menyiram bunga di taman." Di manakah Beni menyiram bunga?',
+        ['Di dapur', 'Di kelas', 'Di taman'],
+        'Di taman',
+        'Cari keterangan tempat pada akhir kalimat.',
+        'Beni menyiram bunga di taman.',
       ),
     ],
   ],
   'bahasa-inggris': [
-    'Warna dan angka',
-    'Red berarti merah, blue berarti biru. One, two, three berarti satu, dua, tiga.',
+    'Greetings, Colors, Numbers & Family',
+    'Good morning berarti selamat pagi. Red berarti merah, blue berarti biru. Mother berarti ibu dan father berarti ayah.',
     [
       soal(
-        'Apa arti “blue”?',
-        ['Biru', 'Merah', 'Hijau'],
+        'Apa arti kata “blue”?',
+        ['Biru', 'Hijau', 'Merah'],
         'Biru',
-        'Bayangkan langit cerah.',
+        'Bayangkan warna langit cerah di siang hari.',
         'Blue berarti biru.',
       ),
       soal(
-        'Apa bahasa Inggris untuk dua?',
+        'Apa bahasa Inggris untuk angka dua?',
         ['One', 'Three', 'Two'],
         'Two',
-        'Hitung one, two, three.',
+        'Hitung berurutan: one, two, three.',
         'Two berarti dua.',
       ),
       soal(
         'Apa warna apel ini dalam bahasa Inggris?',
-        ['Blue', 'Red', 'Green'],
+        ['Blue', 'Green', 'Red'],
         'Red',
-        'Apel ini merah.',
+        'Amati warna buah apel pada gambar.',
         'Red berarti merah.',
         rowArt(apples(1)),
+      ),
+      soal(
+        'Sapaan "Good morning" diucapkan pada waktu ....',
+        ['malam hari', 'pagi hari', 'sore hari'],
+        'pagi hari',
+        'Morning berarti pagi.',
+        'Good morning berarti selamat pagi.',
+      ),
+      soal(
+        'Apa arti kata “mother” dalam bahasa Indonesia?',
+        ['Ayah', 'Ibu', 'Kakak'],
+        'Ibu',
+        'Mother adalah orang tua perempuan.',
+        'Mother berarti ibu.',
       ),
     ],
   ],
   'pendidikan-pancasila': [
-    'Berteman di sekolah',
-    'Kita bisa membantu teman dan menghargai perbedaan. Beri setiap orang kesempatan berbicara.',
+    'Berteman, Aturan & Sikap Santun',
+    'Kita saling menolong, mendengarkan teman, mematuhi aturan bermain, dan memakai kata santun setiap hari.',
     [
       soal(
-        'Teman terjatuh. Apa yang bisa kamu lakukan?',
-        ['Menertawakan', 'Menolong', 'Mengejek'],
+        'Temanmu terjatuh saat berlari di halaman. Apa tindakan yang baik?',
+        ['Mengejek', 'Menertawakan', 'Menolong'],
         'Menolong',
-        'Bayangkan jika kamu jatuh.',
-        'Tawarkan bantuan dan panggil guru bila perlu.',
+        'Bayangkan jika kamu yang terjatuh.',
+        'Tawarkan bantuan dan panggil guru bila diperlukan.',
       ),
       soal(
-        'Saat teman bercerita, aku …',
-        ['Mendengarkan', 'Memotong', 'Berteriak'],
-        'Mendengarkan',
-        'Beri teman waktu untuk bicara.',
+        'Saat teman sedang bercerita di depan kelas, sikap kita adalah ....',
+        ['berteriak', 'memotong', 'mendengarkan'],
+        'mendengarkan',
+        'Beri teman kesempatan berbicara sampai selesai.',
         'Mendengarkan adalah cara menghargai teman.',
+      ),
+      soal(
+        'Kamu tidak sengaja menjatuhkan kotak pensil teman. Kata yang segera kamu ucapkan adalah ....',
+        ['Maaf', 'Permisi', 'Selamat'],
+        'Maaf',
+        'Ucapkan kata santun saat berbuat salah tanpa sengaja.',
+        'Mengucapkan maaf dan membantu merapikannya menjaga kerukunan.',
+      ),
+      soal(
+        'Agar rumah tetap nyaman ditinggali bersama keluarga, sepatu sepulang sekolah sebaiknya ....',
+        ['dilempar di ruang tamu', 'disimpan di rak sepatu', 'ditinggal di halaman'],
+        'disimpan di rak sepatu',
+        'Ikuti aturan kerapian di rumah.',
+        'Menyimpan sepatu di rak menjaga rumah tetap rapi.',
+      ),
+      soal(
+        'Setelah diberi hadiah buku oleh paman, kita mengucapkan ....',
+        ['Maaf', 'Terima kasih', 'Tolong'],
+        'Terima kasih',
+        'Tunjukkan rasa syukur saat menerima kebaikan.',
+        'Mengucapkan terima kasih menunjukkan sikap santun.',
       ),
     ],
   ],
@@ -1495,66 +4873,169 @@ const starter = {
 Object.entries(starter).forEach(([key, [judul, isi, items]]) =>
   MAPEL_MODUL[key].bab.push({ judul, ringkas: [isi], tips: items[0].hint, soal: items, pemula: true }),
 );
+
 const practiceExamples = {
   'matematika-2': [
-    'Ubah 63 menjadi puluhan dan satuan agar 8 satuan bisa diambil.',
+    'Ubah 63 menjadi puluhan dan satuan agar 8 satuan bisa dikurangkan.',
     '5 puluhan + 13 satuan',
     '6 puluhan + 13 satuan',
-    'Satu puluhan ditukar dengan 10 satuan. Nilainya tetap 63.',
+    'Satu puluhan ditukar dengan 10 satuan sehingga nilainya tetap 63.',
   ],
   'matematika-3': [
-    'Jika pekerja bertambah dengan kecepatan yang sama, waktu untuk pekerjaan yang sama akan …',
+    'Jika banyak pekerja bertambah dengan kecepatan sama, waktu pengerjaan akan ....',
     'Berkurang',
     'Bertambah',
-    'Beban kerja dibagi ke lebih banyak orang.',
+    'Beban pekerjaan dibagi kepada lebih banyak pekerja (berbalik nilai).',
+  ],
+  'matematika-4': [
+    'Dua lonceng berbunyi setiap 4 menit dan 6 menit. Untuk mencari kapan berbunyi bersamaan lagi, kita mencari ....',
+    'KPK dari 4 dan 6',
+    'FPB dari 4 dan 6',
+    'Kejadian bertemu bersamaan lagi selalu memakai KPK.',
+  ],
+  'matematika-6': [
+    'Pagar akan dipasang mengelilingi tepi taman persegi panjang. Ukuran yang dicari adalah ....',
+    'Keliling taman',
+    'Luas taman',
+    'Pagar mengikuti panjang garis tepi (keliling), bukan daerah bagian dalam.',
+  ],
+  'matematika-7': [
+    'Satu liter air setara dengan berapa sentimeter kubik (cm³)?',
+    '1.000 cm³',
+    '100 cm³',
+    'Satu liter = 1 dm³ = 1.000 cm³.',
+  ],
+  'matematika-8': [
+    'Manakah bilangan yang nilainya lebih besar pada garis bilangan: −3 atau −8?',
+    '−3',
+    '−8',
+    'Semakin ke kanan pada garis bilangan, nilainya semakin besar.',
+  ],
+  'matematika-9': [
+    'Pada segitiga siku-siku dengan sisi 3 cm, 4 cm, dan 5 cm, sisi miringnya adalah ....',
+    '5 cm',
+    '3 cm',
+    'Sisi miring (hipotenusa) selalu merupakan sisi terpanjang.',
+  ],
+  'matematika-10': [
+    'Jika satu nilai ulangan jauh lebih tinggi dari lainnya, ukuran yang paling stabil adalah ....',
+    'Median',
+    'Rata-rata',
+    'Median hanya melihat nilai tengah urutan data sehingga tahan terhadap nilai ekstrem.',
   ],
   'ipas-1': [
-    'Makanan sudah dikunyah di mulut. Ke mana selanjutnya?',
+    'Setelah makanan dikunyah di mulut, saluran berikutnya menuju lambung adalah ....',
     'Kerongkongan',
     'Usus halus',
-    'Dari kerongkongan makanan menuju lambung, lalu usus halus dan usus besar.',
+    'Urutan saluran pencernaan: mulut → kerongkongan → lambung → usus halus → usus besar.',
   ],
-  'ipas-2': [
-    'Dekatkan kutub utara dengan selatan. Apa yang terjadi?',
-    'Saling menarik',
-    'Saling menolak',
-    'Kutub yang berbeda saling menarik.',
+  'ipas-3': [
+    'Gas apakah yang dihasilkan tumbuhan hijau saat berfotosintesis di siang hari?',
+    'Oksigen',
+    'Karbon dioksida',
+    'Tumbuhan menyerap karbon dioksida dan melepaskan oksigen.',
+  ],
+  'ipas-4': [
+    'Titik-titik air di bagian luar gelas berisi es batu terjadi karena peristiwa ....',
+    'Mengembun',
+    'Mencair',
+    'Uap air di udara sekitar gelas mendingin lalu berubah menjadi butiran air.',
+  ],
+  'ipas-5': [
+    'Pada rantai makanan padi → tikus → ular, jika ular berkurang maka populasi tikus akan ....',
+    'Meningkat',
+    'Langsung punah',
+    'Pemangsa tikus berkurang sehingga tikus berkembang biak lebih banyak.',
+  ],
+  'ipas-7': [
+    'Tahap terbentuknya awan dari uap air yang mendingin disebut ....',
+    'Kondensasi',
+    'Evaporasi',
+    'Evaporasi adalah penguapan, sedangkan kondensasi adalah pengembunan membentuk awan.',
   ],
   'bahasa-indonesia-0': [
-    '“Kucingku suka bermain. Ia mengejar bola dan melompat.” Pilih gagasan utama.',
+    '“Kucingku suka bermain. Ia mengejar bola dan melompat.” Pilih ide pokok paragraf tersebut.',
     'Kucingku suka bermain.',
     'Kucingku mengejar bola.',
-    'Mengejar bola dan melompat adalah contoh bermain.',
+    'Mengejar bola dan melompat adalah gagasan pendukung yang menjelaskan kalimat utama.',
   ],
   'bahasa-indonesia-1': [
-    'Pilih penulisan nama kota yang tepat.',
-    'Rani ke Semarang.',
-    'Rani ke semarang.',
-    'Nama kota dimulai dengan huruf kapital.',
+    'Pilih penulisan nama kota dan kata depan yang tepat sesuai EYD Edisi V.',
+    'Rani pergi ke Semarang.',
+    'Rani pergi kesemarang.',
+    'Kata depan "ke" ditulis terpisah dan nama kota diawali huruf kapital.',
+  ],
+  'bahasa-indonesia-2': [
+    'Kata dasar "sapu" bila diberi awalan meN- menjadi ....',
+    'menyapu',
+    'mensapu',
+    'Huruf s luluh menjadi meny- sesuai kaidah peluluhan K-T-S-P.',
+  ],
+  'bahasa-indonesia-3': [
+    'Manakah yang termasuk kalimat perintah pada teks prosedur?',
+    'Aduk adonan hingga rata.',
+    'Ibu sedang mengaduk adonan.',
+    'Kalimat perintah memakai kata kerja dasar/imperatif di awal.',
+  ],
+  'bahasa-indonesia-4': [
+    'Kalimat "Angin sore berbisik di dedaunan" memakai majas ....',
+    'Personifikasi',
+    'Hiperbola',
+    'Benda tak hidup (angin) diberi sifat manusia (berbisik).',
+  ],
+  'bahasa-indonesia-5': [
+    'Manakah pernyataan yang tergolong fakta?',
+    'Air mendidih pada suhu 100°C di tekanan normal.',
+    'Minuman hangat adalah minuman paling nikmat.',
+    'Fakta dapat dibuktikan melalui pengukuran, sedangkan "paling nikmat" adalah opini.',
   ],
   'bahasa-inggris-0': [
-    'He … a book every day.',
+    'Choose the right verb: "He ____ a book every day."',
     'reads',
     'read',
-    'Untuk he, kata kerja read mendapat akhiran s.',
+    'With he/she/it in Present Simple, add -s to the verb.',
   ],
-  'bahasa-inggris-1': [
-    'Pilih jam yang cocok dengan “quarter past six”.',
-    '06:15',
-    '06:45',
-    'Quarter past berarti lewat 15 menit.',
+  'bahasa-inggris-2': [
+    'Choose the right starter for plural objects: "____ two cats on the sofa."',
+    'There are',
+    'There is',
+    'Use "There are" for two or more objects.',
+  ],
+  'bahasa-inggris-3': [
+    'Choose the right past verb: "Yesterday, Koko ____ to the park."',
+    'went',
+    'go',
+    '"Yesterday" shows Past Simple; the past form of go is went.',
+  ],
+  'bahasa-inggris-4': [
+    'A sign says "DO NOT LITTER." What should you do with your wrapper?',
+    'Put it in the trash bin',
+    'Drop it on the grass',
+    '"Do not litter" means keep the place clean and throw trash into the bin.',
   ],
   'pendidikan-pancasila-0': [
-    'Dua teman berbeda pendapat. Apa yang kamu lakukan?',
-    'Mengajak berdiskusi',
-    'Memaksakan pendapat',
-    'Musyawarah memberi kesempatan semua orang untuk didengar.',
+    'Dua teman berbeda pendapat saat diskusi kelompok. Sikap yang tepat adalah ....',
+    'Mengajak bermusyawarah',
+    'Memaksakan pendapat sendiri',
+    'Musyawarah memberi kesempatan semua pihak didengar untuk mencapai mufakat.',
   ],
   'pendidikan-pancasila-1': [
-    'Boleh meminjam buku perpustakaan merupakan …',
-    'Hak',
-    'Kewajiban',
-    'Mengembalikan buku sesuai waktunya adalah kewajiban.',
+    'Boleh meminjam buku perpustakaan merupakan ....',
+    'Hak siswa',
+    'Kewajiban siswa',
+    'Meminjam adalah hak, sedangkan mengembalikan tepat waktu adalah kewajiban.',
+  ],
+  'pendidikan-pancasila-2': [
+    'Semboyan Bhinneka Tunggal Ika mengajarkan kita untuk ....',
+    'Menghargai perbedaan budaya sebagai satu bangsa',
+    'Memilih teman yang satu daerah saja',
+    'Keberagaman suku, bahasa, dan adat adalah kekayaan persatuan Indonesia.',
+  ],
+  'pendidikan-pancasila-3': [
+    'Usulanmu tidak terpilih dalam musyawarah kelas. Sikap terbaik adalah ....',
+    'Tetap melaksanakan keputusan bersama',
+    'Menolak ikut kegiatan kelas',
+    'Hasil musyawarah mufakat dilaksanakan dengan tanggung jawab bersama.',
   ],
 };
 
@@ -1648,6 +5129,8 @@ function applyLook() {
     node.textContent = balance;
     node.closest('a')?.setAttribute('aria-label', 'Saldo ' + balance + ' bintang. Buka kostum');
   });
+  if (typeof bgmSetLook === 'function' && !location.hash.startsWith('#/kostum') && !location.hash.startsWith('#/pratinjau'))
+    bgmSetLook(active.id);
 }
 function selectLook(id, confirmSpend = false) {
   const state = wallet();
@@ -1668,11 +5151,1647 @@ function rewardSummary(delta) {
   return `<div class="rewardLine">${delta > 0 ? token('+' + delta) + ' bintang baru' : 'Saldo bintang'} <span>${delta > 0 ? '· Saldo ' : ''}${balance}</span><a href="#/kostum">Koleksi Koko</a></div>`;
 }
 
+// js/bgm.js
+
+
+
+// ============================================================================
+// Mesin Soundscape & Musik Dunia Koko (BGS + BGM Adaptif 100% Offline)
+// - 6 Dunia unik: Orbit, Laut, Rimba, Es, Nusantara, Surya
+// - Lapisan 1 (BGS): Atmosfer lingkungan stereo terus-menerus + kejadian alam
+//   organik acak (gelembung & paus, kicau burung, suling & angklung, bintang
+//   jatuh, kristal aurora, harpa & burung api) agar terasa hidup di dalam game.
+// - Lapisan 2 (BGM): Komposisi 4 bagian (A Tema -> B Petualangan -> C Jeda
+//   Keajaiban -> D Puncak Ceria = 16 bar / 256 langkah) + variasi generatif
+//   halus & stereo delay hangat agar tidak monoton berulang-ulang.
+// - Lapisan 3 (Reaktif): Adaptif konteks halaman (explore / focusPlay / closet)
+//   + stinger musikal sesuai tangga nada kostum saat tap Koko, ganti kostum,
+//   jawaban benar/keliru, dan misi selesai.
+// ============================================================================
+
+const bgmHz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+const bgmPick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const bgmRand = (min, max) => min + Math.random() * (max - min);
+
+const BGM_WORLDS = {
+  orbit: {
+    name: 'Galaksi Ungu · Ruang Angkasa',
+    shortName: 'Galaksi Ungu',
+    bpm: 112,
+    swing: 0.025,
+    scale: [60, 62, 64, 67, 69, 72, 74, 76, 79, 81, 84], // C Major Pentatonic
+    leadVoice: 'spaceRhodes',
+    counterVoice: 'stardust',
+    bassVoice: 'warmBass',
+    padType: 'sine',
+    percMode: 'orbit',
+    ambFreq: 310,
+    ambQ: 1.4,
+    ambGain: 0.14,
+    ambLfoHz: 0.11,
+    ambLfoDepth: 140,
+    droneMidi: [48, 55],
+    droneGain: 0.036,
+    delayL: 0.27,
+    delayR: 0.4,
+    delaySend: 0.34,
+    eventMin: 2.8,
+    eventMax: 5.4,
+    leadVol: 0.11,
+    counterVol: 0.06,
+    bassVol: 0.115,
+    padVol: 0.038,
+    sections: {
+      // A: Tema Melayang Angkasa (4 bar, 64 langkah)
+      A: {
+        chords: [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 67]],
+        bass: [48, 45, 41, 43],
+        lead: [
+          72, 0, 0, 76, 79, 0, 76, 0, 84, 0, 81, 0, 79, 0, 0, 0,
+          76, 0, 0, 72, 74, 0, 76, 0, 79, 0, 76, 74, 72, 0, 0, 0,
+          69, 0, 72, 0, 76, 0, 79, 0, 81, 0, 79, 76, 74, 0, 0, 0,
+          74, 0, 79, 0, 83, 0, 79, 0, 76, 0, 74, 0, 72, 0, 0, 0,
+        ],
+        counter: [
+          0, 0, 79, 0, 0, 0, 84, 0, 0, 79, 0, 0, 0, 76, 0, 0,
+          0, 0, 76, 0, 0, 0, 81, 0, 0, 76, 0, 0, 0, 72, 0, 0,
+          0, 0, 77, 0, 0, 0, 81, 0, 0, 77, 0, 0, 0, 72, 0, 0,
+          0, 0, 79, 0, 0, 0, 83, 0, 0, 79, 0, 74, 0, 0, 0, 0,
+        ],
+        energy: 0.78,
+      },
+      // B: Menjelajah Planet Baru
+      B: {
+        chords: [[53, 57, 60, 64], [55, 59, 62, 67], [52, 55, 59, 64], [57, 60, 64, 67]],
+        bass: [41, 43, 40, 45],
+        lead: [
+          81, 0, 79, 0, 76, 0, 72, 76, 79, 0, 81, 0, 84, 0, 0, 0,
+          83, 0, 81, 0, 79, 0, 74, 79, 83, 0, 79, 0, 76, 0, 0, 0,
+          79, 0, 76, 0, 74, 0, 76, 79, 84, 0, 83, 0, 79, 0, 0, 0,
+          81, 0, 79, 76, 74, 0, 76, 0, 72, 0, 0, 0, 76, 0, 79, 0,
+        ],
+        counter: [
+          0, 72, 0, 77, 0, 81, 0, 77, 0, 72, 0, 77, 0, 81, 0, 84,
+          0, 74, 0, 79, 0, 83, 0, 79, 0, 74, 0, 79, 0, 83, 0, 79,
+          0, 71, 0, 76, 0, 79, 0, 76, 0, 71, 0, 76, 0, 79, 0, 83,
+          0, 72, 0, 76, 0, 81, 0, 76, 0, 72, 0, 76, 0, 81, 0, 76,
+        ],
+        energy: 1.0,
+      },
+      // C: Jeda Keajaiban Nebula (drum rehat, suasana angkasa menonjol)
+      C: {
+        chords: [[53, 57, 60, 67], [60, 64, 67, 74], [50, 53, 57, 64], [55, 59, 62, 69]],
+        bass: [41, 48, 38, 43],
+        lead: [
+          84, 0, 0, 0, 81, 0, 0, 0, 79, 0, 0, 76, 74, 0, 0, 0,
+          76, 0, 0, 0, 79, 0, 0, 0, 84, 0, 0, 0, 0, 0, 0, 0,
+          81, 0, 0, 0, 79, 0, 76, 0, 74, 0, 0, 72, 74, 0, 0, 0,
+          79, 0, 0, 0, 83, 0, 0, 0, 86, 0, 0, 84, 79, 0, 0, 0,
+        ],
+        counter: [
+          0, 0, 0, 88, 0, 0, 0, 84, 0, 0, 0, 81, 0, 0, 0, 0,
+          0, 0, 0, 86, 0, 0, 0, 84, 0, 0, 0, 79, 0, 0, 0, 0,
+          0, 0, 0, 84, 0, 0, 0, 81, 0, 0, 0, 77, 0, 0, 0, 0,
+          0, 0, 0, 83, 0, 0, 0, 86, 0, 0, 0, 91, 0, 0, 0, 0,
+        ],
+        energy: 0.25,
+      },
+      // D: Terbang Bersama Roket Koko (klimaks ceria kembali ke A)
+      D: {
+        chords: [[60, 64, 67, 72], [55, 59, 62, 67], [57, 60, 64, 69], [53, 57, 60, 67]],
+        bass: [48, 43, 45, 41],
+        lead: [
+          84, 0, 81, 0, 79, 0, 76, 79, 84, 0, 86, 0, 84, 0, 79, 0,
+          83, 0, 79, 0, 76, 0, 74, 76, 79, 0, 83, 0, 79, 0, 0, 0,
+          81, 0, 79, 0, 76, 0, 72, 76, 79, 0, 81, 0, 84, 0, 81, 0,
+          79, 0, 76, 0, 74, 0, 72, 74, 76, 0, 79, 0, 72, 0, 0, 0,
+        ],
+        counter: [
+          0, 76, 0, 79, 0, 84, 0, 79, 0, 76, 0, 79, 0, 84, 0, 88,
+          0, 74, 0, 79, 0, 83, 0, 79, 0, 74, 0, 79, 0, 83, 0, 79,
+          0, 72, 0, 76, 0, 81, 0, 76, 0, 72, 0, 76, 0, 81, 0, 84,
+          0, 72, 0, 77, 0, 81, 0, 79, 0, 74, 0, 79, 0, 83, 0, 79,
+        ],
+        energy: 0.95,
+      },
+    },
+  },
+
+  laut: {
+    name: 'Samudra Bintang · Bawah Laut',
+    shortName: 'Samudra Bintang',
+    bpm: 102,
+    swing: 0.06,
+    scale: [53, 55, 57, 60, 62, 65, 67, 69, 72, 74, 77], // F Major Pentatonic
+    leadVoice: 'marimba',
+    counterVoice: 'aquaHarp',
+    bassVoice: 'deepWave',
+    padType: 'sine',
+    percMode: 'laut',
+    ambFreq: 250,
+    ambQ: 1.9,
+    ambGain: 0.24,
+    ambLfoHz: 0.14,
+    ambLfoDepth: 175,
+    droneMidi: [41, 48],
+    droneGain: 0.034,
+    delayL: 0.31,
+    delayR: 0.46,
+    delaySend: 0.38,
+    eventMin: 2.3,
+    eventMax: 4.6,
+    leadVol: 0.125,
+    counterVol: 0.068,
+    bassVol: 0.12,
+    padVol: 0.038,
+    sections: {
+      A: {
+        chords: [[53, 57, 60, 64], [55, 60, 64, 67], [50, 53, 57, 60], [58, 62, 65, 69]],
+        bass: [41, 48, 38, 46],
+        lead: [
+          69, 0, 0, 72, 77, 0, 74, 0, 72, 0, 69, 0, 72, 0, 0, 0,
+          72, 0, 0, 76, 79, 0, 76, 0, 74, 0, 72, 0, 67, 0, 0, 0,
+          69, 0, 74, 0, 77, 0, 81, 0, 79, 0, 77, 74, 72, 0, 0, 0,
+          70, 0, 74, 0, 77, 0, 74, 0, 72, 0, 76, 0, 77, 0, 0, 0,
+        ],
+        counter: [
+          0, 0, 77, 0, 0, 81, 0, 0, 0, 77, 0, 0, 81, 0, 84, 0,
+          0, 0, 76, 0, 0, 79, 0, 0, 0, 76, 0, 0, 79, 0, 84, 0,
+          0, 0, 74, 0, 0, 77, 0, 0, 0, 81, 0, 0, 77, 0, 74, 0,
+          0, 0, 74, 0, 0, 77, 0, 0, 0, 79, 0, 0, 84, 0, 0, 0,
+        ],
+        energy: 0.72,
+      },
+      B: {
+        chords: [[58, 62, 65, 69], [53, 57, 60, 64], [55, 58, 62, 65], [55, 60, 64, 67]],
+        bass: [46, 41, 43, 48],
+        lead: [
+          77, 0, 74, 0, 70, 0, 74, 77, 81, 0, 77, 0, 74, 0, 0, 0,
+          81, 0, 77, 0, 72, 0, 74, 77, 79, 0, 77, 0, 72, 0, 0, 0,
+          74, 0, 77, 0, 79, 0, 81, 0, 82, 0, 81, 79, 77, 0, 74, 0,
+          76, 0, 79, 0, 84, 0, 81, 79, 76, 0, 74, 0, 72, 0, 0, 0,
+        ],
+        counter: [
+          0, 74, 0, 77, 0, 81, 0, 77, 0, 74, 0, 77, 0, 82, 0, 81,
+          0, 72, 0, 77, 0, 81, 0, 77, 0, 72, 0, 77, 0, 81, 0, 77,
+          0, 70, 0, 74, 0, 79, 0, 74, 0, 70, 0, 74, 0, 79, 0, 82,
+          0, 72, 0, 76, 0, 79, 0, 84, 0, 79, 0, 76, 0, 79, 0, 72,
+        ],
+        energy: 0.95,
+      },
+      C: {
+        // Jeda arus laut tenang: paus & gelembung terdengar jelas!
+        chords: [[50, 53, 57, 64], [58, 62, 65, 69], [53, 57, 60, 67], [55, 60, 64, 69]],
+        bass: [38, 46, 41, 48],
+        lead: [
+          81, 0, 0, 0, 77, 0, 0, 0, 74, 0, 0, 72, 69, 0, 0, 0,
+          74, 0, 0, 0, 77, 0, 0, 0, 81, 0, 0, 0, 0, 0, 0, 0,
+          79, 0, 0, 0, 77, 0, 74, 0, 72, 0, 0, 69, 72, 0, 0, 0,
+          76, 0, 0, 0, 79, 0, 0, 0, 84, 0, 0, 81, 79, 0, 0, 0,
+        ],
+        counter: [
+          0, 0, 0, 81, 0, 0, 0, 77, 0, 0, 0, 74, 0, 0, 0, 0,
+          0, 0, 0, 82, 0, 0, 0, 77, 0, 0, 0, 74, 0, 0, 0, 0,
+          0, 0, 0, 81, 0, 0, 0, 77, 0, 0, 0, 72, 0, 0, 0, 0,
+          0, 0, 0, 84, 0, 0, 0, 79, 0, 0, 0, 76, 0, 0, 0, 0,
+        ],
+        energy: 0.22,
+      },
+      D: {
+        chords: [[53, 57, 60, 65], [58, 62, 65, 70], [50, 53, 57, 62], [55, 60, 64, 67]],
+        bass: [41, 46, 38, 48],
+        lead: [
+          77, 0, 81, 0, 84, 0, 81, 77, 79, 0, 77, 0, 74, 0, 72, 0,
+          74, 0, 77, 0, 82, 0, 81, 77, 74, 0, 77, 0, 79, 0, 0, 0,
+          81, 0, 77, 0, 74, 0, 72, 74, 77, 0, 81, 0, 77, 0, 74, 0,
+          76, 0, 74, 0, 72, 0, 74, 76, 77, 0, 81, 0, 77, 0, 0, 0,
+        ],
+        counter: [
+          0, 77, 0, 81, 0, 84, 0, 81, 0, 77, 0, 72, 0, 77, 0, 81,
+          0, 74, 0, 77, 0, 82, 0, 77, 0, 74, 0, 77, 0, 81, 0, 77,
+          0, 74, 0, 77, 0, 81, 0, 77, 0, 74, 0, 77, 0, 81, 0, 74,
+          0, 76, 0, 79, 0, 84, 0, 79, 0, 76, 0, 79, 0, 77, 0, 0,
+        ],
+        energy: 0.92,
+      },
+    },
+  },
+
+  rimba: {
+    name: 'Hutan Kunang-kunang · Rimba',
+    shortName: 'Hutan Rimba',
+    bpm: 108,
+    swing: 0.045,
+    scale: [55, 57, 59, 62, 64, 67, 69, 71, 74, 76, 79], // G Major Pentatonic
+    leadVoice: 'kalimba',
+    counterVoice: 'woodFlute',
+    bassVoice: 'warmBass',
+    padType: 'triangle',
+    percMode: 'rimba',
+    ambFreq: 840,
+    ambQ: 1.5,
+    ambGain: 0.15,
+    ambLfoHz: 0.16,
+    ambLfoDepth: 340,
+    droneMidi: [43, 50],
+    droneGain: 0.028,
+    delayL: 0.25,
+    delayR: 0.37,
+    delaySend: 0.3,
+    eventMin: 2.1,
+    eventMax: 4.4,
+    leadVol: 0.13,
+    counterVol: 0.065,
+    bassVol: 0.115,
+    padVol: 0.03,
+    sections: {
+      A: {
+        chords: [[55, 59, 62, 66], [54, 57, 62, 66], [52, 55, 59, 62], [55, 60, 64, 67]],
+        bass: [43, 50, 40, 48],
+        lead: [
+          71, 0, 74, 0, 79, 0, 76, 74, 71, 0, 67, 0, 71, 0, 74, 0,
+          74, 0, 78, 0, 81, 0, 78, 74, 76, 0, 74, 0, 71, 0, 0, 0,
+          76, 0, 79, 0, 83, 0, 79, 0, 76, 0, 74, 71, 74, 0, 0, 0,
+          72, 0, 76, 0, 79, 0, 76, 0, 74, 0, 78, 0, 79, 0, 0, 0,
+        ],
+        counter: [
+          79, 0, 0, 0, 0, 0, 83, 0, 79, 0, 0, 0, 74, 0, 0, 0,
+          78, 0, 0, 0, 0, 0, 81, 0, 78, 0, 0, 0, 74, 0, 0, 0,
+          79, 0, 0, 0, 0, 0, 83, 0, 79, 0, 0, 0, 76, 0, 0, 0,
+          79, 0, 0, 0, 76, 0, 0, 0, 81, 0, 0, 0, 78, 0, 0, 0,
+        ],
+        energy: 0.78,
+      },
+      B: {
+        chords: [[55, 60, 64, 67], [55, 59, 62, 67], [57, 60, 64, 67], [54, 57, 62, 66]],
+        bass: [48, 43, 45, 50],
+        lead: [
+          79, 0, 76, 0, 72, 0, 76, 79, 83, 0, 79, 0, 76, 0, 0, 0,
+          83, 0, 79, 0, 74, 0, 76, 79, 81, 0, 79, 0, 74, 0, 0, 0,
+          76, 0, 79, 0, 81, 0, 84, 0, 83, 0, 81, 79, 76, 0, 74, 0,
+          78, 0, 81, 0, 86, 0, 83, 81, 78, 0, 74, 0, 76, 0, 0, 0,
+        ],
+        counter: [
+          0, 0, 84, 0, 0, 0, 79, 0, 0, 0, 83, 0, 0, 0, 79, 0,
+          0, 0, 83, 0, 0, 0, 79, 0, 0, 0, 81, 0, 0, 0, 74, 0,
+          0, 0, 84, 0, 0, 0, 81, 0, 0, 0, 79, 0, 0, 0, 76, 0,
+          0, 0, 86, 0, 0, 0, 81, 0, 0, 0, 78, 0, 0, 0, 74, 0,
+        ],
+        energy: 1.0,
+      },
+      C: {
+        // Jeda hutan berkilau kunang-kunang (seruling kayu bernyanyi lembut)
+        chords: [[52, 55, 59, 66], [55, 60, 64, 71], [55, 59, 62, 69], [54, 57, 62, 67]],
+        bass: [40, 48, 43, 50],
+        lead: [
+          79, 0, 0, 0, 76, 0, 0, 0, 74, 0, 0, 71, 74, 0, 0, 0,
+          76, 0, 0, 0, 79, 0, 0, 0, 83, 0, 0, 0, 0, 0, 0, 0,
+          81, 0, 0, 0, 79, 0, 74, 0, 71, 0, 0, 74, 76, 0, 0, 0,
+          78, 0, 0, 0, 81, 0, 0, 0, 83, 0, 0, 81, 78, 0, 0, 0,
+        ],
+        counter: [
+          0, 0, 0, 83, 0, 0, 0, 79, 0, 0, 0, 76, 0, 0, 0, 0,
+          0, 0, 0, 84, 0, 0, 0, 79, 0, 0, 0, 76, 0, 0, 0, 0,
+          0, 0, 0, 83, 0, 0, 0, 79, 0, 0, 0, 74, 0, 0, 0, 0,
+          0, 0, 0, 86, 0, 0, 0, 81, 0, 0, 0, 78, 0, 0, 0, 0,
+        ],
+        energy: 0.25,
+      },
+      D: {
+        chords: [[55, 59, 62, 67], [52, 55, 59, 64], [55, 60, 64, 67], [54, 57, 62, 66]],
+        bass: [43, 40, 48, 50],
+        lead: [
+          83, 0, 79, 0, 76, 0, 74, 76, 79, 0, 83, 0, 86, 0, 83, 0,
+          79, 0, 76, 0, 74, 0, 71, 74, 76, 0, 79, 0, 76, 0, 0, 0,
+          79, 0, 76, 0, 72, 0, 76, 79, 84, 0, 83, 0, 79, 0, 76, 0,
+          78, 0, 76, 0, 74, 0, 76, 78, 79, 0, 83, 0, 79, 0, 0, 0,
+        ],
+        counter: [
+          0, 74, 0, 79, 0, 83, 0, 79, 0, 74, 0, 79, 0, 83, 0, 86,
+          0, 71, 0, 76, 0, 79, 0, 76, 0, 71, 0, 76, 0, 79, 0, 76,
+          0, 72, 0, 76, 0, 79, 0, 84, 0, 79, 0, 76, 0, 79, 0, 76,
+          0, 74, 0, 78, 0, 81, 0, 78, 0, 74, 0, 78, 0, 79, 0, 0,
+        ],
+        energy: 0.94,
+      },
+    },
+  },
+
+  es: {
+    name: 'Aurora Salju · Negeri Es',
+    shortName: 'Aurora Salju',
+    bpm: 106,
+    swing: 0.02,
+    scale: [62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86], // D Major Pentatonic
+    leadVoice: 'celesta',
+    counterVoice: 'stardust',
+    bassVoice: 'warmBass',
+    padType: 'sine',
+    percMode: 'es',
+    ambFreq: 1100,
+    ambQ: 1.7,
+    ambGain: 0.14,
+    ambLfoHz: 0.09,
+    ambLfoDepth: 420,
+    droneMidi: [50, 57],
+    droneGain: 0.036,
+    delayL: 0.3,
+    delayR: 0.44,
+    delaySend: 0.4,
+    eventMin: 2.4,
+    eventMax: 5.0,
+    leadVol: 0.112,
+    counterVol: 0.062,
+    bassVol: 0.105,
+    padVol: 0.042,
+    sections: {
+      A: {
+        chords: [[62, 66, 69, 73], [61, 64, 69, 73], [59, 62, 66, 69], [59, 62, 67, 71]],
+        bass: [50, 45, 47, 43],
+        lead: [
+          74, 0, 78, 0, 81, 0, 86, 0, 85, 0, 81, 0, 78, 0, 0, 0,
+          76, 0, 81, 0, 85, 0, 81, 0, 78, 0, 76, 0, 74, 0, 0, 0,
+          78, 0, 81, 0, 83, 0, 86, 0, 85, 0, 83, 81, 78, 0, 0, 0,
+          79, 0, 78, 0, 76, 0, 78, 79, 81, 0, 85, 0, 86, 0, 0, 0,
+        ],
+        counter: [
+          0, 0, 86, 0, 0, 81, 0, 0, 0, 86, 0, 0, 81, 0, 78, 0,
+          0, 0, 85, 0, 0, 81, 0, 0, 0, 85, 0, 0, 81, 0, 76, 0,
+          0, 0, 83, 0, 0, 78, 0, 0, 0, 83, 0, 0, 78, 0, 74, 0,
+          0, 0, 83, 0, 0, 79, 0, 0, 0, 85, 0, 0, 88, 0, 0, 0,
+        ],
+        energy: 0.72,
+      },
+      B: {
+        chords: [[59, 62, 67, 71], [62, 66, 69, 74], [61, 64, 69, 73], [59, 62, 66, 71]],
+        bass: [43, 50, 45, 47],
+        lead: [
+          83, 0, 81, 0, 79, 0, 78, 79, 83, 0, 86, 0, 83, 0, 0, 0,
+          86, 0, 85, 0, 81, 0, 78, 81, 86, 0, 81, 0, 78, 0, 0, 0,
+          85, 0, 81, 0, 76, 0, 81, 85, 88, 0, 85, 0, 81, 0, 0, 0,
+          83, 0, 81, 78, 76, 0, 78, 0, 74, 0, 0, 0, 78, 0, 81, 0,
+        ],
+        counter: [
+          0, 79, 0, 83, 0, 86, 0, 83, 0, 79, 0, 83, 0, 86, 0, 91,
+          0, 78, 0, 81, 0, 86, 0, 81, 0, 78, 0, 81, 0, 86, 0, 81,
+          0, 76, 0, 81, 0, 85, 0, 81, 0, 76, 0, 81, 0, 85, 0, 88,
+          0, 78, 0, 83, 0, 86, 0, 83, 0, 78, 0, 83, 0, 86, 0, 83,
+        ],
+        energy: 0.94,
+      },
+      C: {
+        // Jeda salju & aurora berkilau tenang
+        chords: [[59, 62, 66, 73], [59, 62, 67, 74], [62, 66, 69, 76], [61, 64, 69, 76]],
+        bass: [47, 43, 50, 45],
+        lead: [
+          86, 0, 0, 0, 83, 0, 0, 0, 81, 0, 0, 78, 76, 0, 0, 0,
+          79, 0, 0, 0, 83, 0, 0, 0, 86, 0, 0, 0, 0, 0, 0, 0,
+          85, 0, 0, 0, 81, 0, 78, 0, 76, 0, 0, 74, 78, 0, 0, 0,
+          81, 0, 0, 0, 85, 0, 0, 0, 88, 0, 0, 86, 81, 0, 0, 0,
+        ],
+        counter: [
+          0, 0, 0, 90, 0, 0, 0, 86, 0, 0, 0, 83, 0, 0, 0, 0,
+          0, 0, 0, 91, 0, 0, 0, 86, 0, 0, 0, 83, 0, 0, 0, 0,
+          0, 0, 0, 88, 0, 0, 0, 86, 0, 0, 0, 81, 0, 0, 0, 0,
+          0, 0, 0, 88, 0, 0, 0, 85, 0, 0, 0, 81, 0, 0, 0, 0,
+        ],
+        energy: 0.2,
+      },
+      D: {
+        chords: [[62, 66, 69, 74], [59, 62, 67, 71], [61, 64, 69, 73], [62, 66, 69, 74]],
+        bass: [50, 43, 45, 50],
+        lead: [
+          86, 0, 85, 0, 81, 0, 78, 81, 86, 0, 88, 0, 86, 0, 81, 0,
+          83, 0, 81, 0, 79, 0, 78, 79, 83, 0, 86, 0, 83, 0, 0, 0,
+          85, 0, 81, 0, 78, 0, 76, 78, 81, 0, 85, 0, 88, 0, 85, 0,
+          86, 0, 81, 0, 78, 0, 76, 78, 81, 0, 85, 0, 86, 0, 0, 0,
+        ],
+        counter: [
+          0, 78, 0, 81, 0, 86, 0, 81, 0, 78, 0, 81, 0, 86, 0, 90,
+          0, 79, 0, 83, 0, 86, 0, 83, 0, 79, 0, 83, 0, 86, 0, 83,
+          0, 76, 0, 81, 0, 85, 0, 81, 0, 76, 0, 81, 0, 85, 0, 88,
+          0, 78, 0, 81, 0, 86, 0, 81, 0, 78, 0, 81, 0, 86, 0, 0,
+        ],
+        energy: 0.9,
+      },
+    },
+  },
+
+  nusantara: {
+    name: 'Pesona Nusantara · Gamelan & Suling',
+    shortName: 'Pesona Nusantara',
+    bpm: 110,
+    swing: 0.02,
+    scale: [60, 62, 64, 67, 69, 72, 74, 76, 79, 81, 84], // Slendro ceria (C D E G A)
+    leadVoice: 'gamelan',
+    counterVoice: 'bonang',
+    bassVoice: 'gong',
+    padType: 'sine',
+    percMode: 'nusantara',
+    ambFreq: 560,
+    ambQ: 1.5,
+    ambGain: 0.13,
+    ambLfoHz: 0.13,
+    ambLfoDepth: 220,
+    droneMidi: [48, 55],
+    droneGain: 0.03,
+    delayL: 0.26,
+    delayR: 0.39,
+    delaySend: 0.32,
+    eventMin: 2.3,
+    eventMax: 4.8,
+    leadVol: 0.115,
+    counterVol: 0.064,
+    bassVol: 0.14,
+    padVol: 0.026,
+    sections: {
+      A: {
+        // Balungan Slendro ceria menyambut penjelajah Nusantara
+        chords: [[60, 64, 67], [62, 67, 69], [60, 64, 69], [62, 67, 72]],
+        bass: [48, 50, 45, 48],
+        lead: [
+          72, 0, 74, 0, 76, 0, 79, 0, 81, 0, 79, 0, 76, 0, 74, 0,
+          76, 0, 79, 0, 81, 0, 84, 0, 81, 0, 79, 0, 74, 0, 0, 0,
+          79, 0, 81, 0, 84, 0, 81, 79, 76, 0, 74, 0, 72, 0, 74, 0,
+          76, 0, 79, 0, 76, 0, 74, 0, 72, 0, 74, 0, 72, 0, 0, 0,
+        ],
+        counter: [
+          0, 79, 0, 84, 0, 79, 0, 84, 0, 81, 0, 84, 0, 79, 0, 76,
+          0, 79, 0, 81, 0, 84, 0, 81, 0, 79, 0, 76, 0, 79, 0, 74,
+          0, 81, 0, 84, 0, 81, 0, 79, 0, 76, 0, 79, 0, 74, 0, 76,
+          0, 79, 0, 84, 0, 79, 0, 76, 0, 74, 0, 76, 0, 79, 0, 72,
+        ],
+        energy: 0.8,
+      },
+      B: {
+        // Kotekan riang keliling pulau Nusantara
+        chords: [[64, 67, 72], [62, 67, 69], [60, 67, 69], [62, 67, 72]],
+        bass: [52, 50, 45, 48],
+        lead: [
+          84, 0, 81, 0, 79, 0, 81, 84, 81, 0, 79, 0, 76, 0, 79, 0,
+          81, 0, 79, 0, 76, 0, 74, 76, 79, 0, 81, 0, 79, 0, 0, 0,
+          76, 0, 79, 0, 84, 0, 81, 0, 79, 0, 76, 74, 72, 0, 76, 0,
+          79, 0, 81, 0, 84, 0, 81, 79, 76, 0, 74, 0, 72, 0, 0, 0,
+        ],
+        counter: [
+          0, 84, 0, 86, 0, 84, 0, 81, 0, 84, 0, 81, 0, 79, 0, 81,
+          0, 81, 0, 84, 0, 81, 0, 79, 0, 81, 0, 79, 0, 76, 0, 79,
+          0, 79, 0, 84, 0, 81, 0, 84, 0, 79, 0, 76, 0, 74, 0, 79,
+          0, 81, 0, 84, 0, 86, 0, 84, 0, 81, 0, 79, 0, 76, 0, 74,
+        ],
+        energy: 1.0,
+      },
+      C: {
+        // Jeda Suling Bambu syahdu di desa adat (kendang melambat, gong berdenyut lembut)
+        chords: [[60, 67, 69], [62, 67, 72], [60, 64, 69], [62, 67, 74]],
+        bass: [45, 50, 48, 50],
+        lead: [
+          81, 0, 0, 0, 79, 0, 76, 0, 74, 0, 0, 72, 74, 0, 0, 0,
+          76, 0, 0, 0, 79, 0, 81, 0, 84, 0, 0, 0, 0, 0, 0, 0,
+          81, 0, 0, 79, 76, 0, 0, 74, 72, 0, 0, 74, 76, 0, 0, 0,
+          79, 0, 0, 0, 81, 0, 0, 79, 74, 0, 0, 76, 72, 0, 0, 0,
+        ],
+        counter: [
+          0, 0, 0, 84, 0, 0, 0, 81, 0, 0, 0, 79, 0, 0, 0, 0,
+          0, 0, 0, 86, 0, 0, 0, 84, 0, 0, 0, 79, 0, 0, 0, 0,
+          0, 0, 0, 84, 0, 0, 0, 79, 0, 0, 0, 76, 0, 0, 0, 0,
+          0, 0, 0, 81, 0, 0, 0, 79, 0, 0, 0, 84, 0, 0, 0, 0,
+        ],
+        energy: 0.28,
+        useFluteLead: true,
+      },
+      D: {
+        // Pesta Panen Nusantara (semua gamelan + kendang kembali riang)
+        chords: [[60, 64, 67], [62, 67, 72], [60, 64, 69], [62, 67, 72]],
+        bass: [48, 50, 45, 48],
+        lead: [
+          79, 0, 84, 0, 81, 0, 79, 76, 79, 0, 81, 0, 84, 0, 81, 0,
+          86, 0, 84, 0, 81, 0, 79, 81, 79, 0, 76, 0, 74, 0, 0, 0,
+          76, 0, 79, 0, 81, 0, 84, 0, 81, 0, 79, 76, 74, 0, 76, 0,
+          79, 0, 76, 0, 74, 0, 72, 74, 76, 0, 79, 0, 72, 0, 0, 0,
+        ],
+        counter: [
+          0, 84, 0, 79, 0, 84, 0, 81, 0, 84, 0, 86, 0, 84, 0, 81,
+          0, 81, 0, 86, 0, 84, 0, 81, 0, 79, 0, 81, 0, 79, 0, 76,
+          0, 79, 0, 81, 0, 84, 0, 81, 0, 79, 0, 76, 0, 79, 0, 74,
+          0, 76, 0, 79, 0, 84, 0, 79, 0, 76, 0, 74, 0, 72, 0, 0,
+        ],
+        energy: 0.96,
+      },
+    },
+  },
+
+  surya: {
+    name: 'Istana Senja · Pangeran Surya',
+    shortName: 'Istana Senja',
+    bpm: 118,
+    swing: 0.02,
+    scale: [57, 59, 61, 64, 66, 69, 71, 73, 76, 78, 81], // A Major Pentatonic / Royal
+    leadVoice: 'royalHorn',
+    counterVoice: 'sunHarp',
+    bassVoice: 'warmBass',
+    padType: 'triangle',
+    percMode: 'surya',
+    ambFreq: 420,
+    ambQ: 1.4,
+    ambGain: 0.15,
+    ambLfoHz: 0.12,
+    ambLfoDepth: 190,
+    droneMidi: [45, 52],
+    droneGain: 0.036,
+    delayL: 0.25,
+    delayR: 0.38,
+    delaySend: 0.35,
+    eventMin: 2.4,
+    eventMax: 4.9,
+    leadVol: 0.108,
+    counterVol: 0.064,
+    bassVol: 0.12,
+    padVol: 0.038,
+    sections: {
+      A: {
+        chords: [[57, 61, 64, 69], [56, 59, 64, 68], [54, 57, 61, 66], [57, 62, 66, 69]],
+        bass: [45, 40, 42, 50],
+        lead: [
+          69, 0, 73, 0, 76, 0, 81, 0, 80, 0, 76, 73, 76, 0, 0, 0,
+          76, 0, 80, 0, 83, 0, 80, 76, 78, 0, 76, 0, 73, 0, 0, 0,
+          73, 0, 76, 0, 78, 0, 81, 0, 80, 0, 78, 76, 73, 0, 0, 0,
+          74, 0, 76, 0, 78, 0, 80, 78, 81, 0, 80, 0, 81, 0, 0, 0,
+        ],
+        counter: [
+          0, 76, 0, 81, 0, 85, 0, 81, 0, 76, 0, 81, 0, 85, 0, 81,
+          0, 76, 0, 80, 0, 83, 0, 80, 0, 76, 0, 80, 0, 83, 0, 80,
+          0, 73, 0, 78, 0, 81, 0, 78, 0, 73, 0, 78, 0, 81, 0, 78,
+          0, 74, 0, 78, 0, 81, 0, 78, 0, 76, 0, 80, 0, 83, 0, 80,
+        ],
+        energy: 0.82,
+      },
+      B: {
+        chords: [[57, 62, 66, 69], [56, 59, 64, 68], [54, 57, 61, 64], [57, 61, 64, 69]],
+        bass: [50, 40, 42, 45],
+        lead: [
+          81, 0, 78, 0, 74, 0, 78, 81, 86, 0, 85, 0, 81, 0, 0, 0,
+          83, 0, 80, 0, 76, 0, 80, 83, 88, 0, 83, 0, 80, 0, 0, 0,
+          85, 0, 81, 0, 78, 0, 76, 78, 81, 0, 85, 0, 81, 0, 0, 0,
+          83, 0, 81, 0, 80, 0, 76, 80, 81, 0, 0, 0, 85, 0, 81, 0,
+        ],
+        counter: [
+          0, 74, 0, 78, 0, 81, 0, 86, 0, 81, 0, 78, 0, 81, 0, 86,
+          0, 76, 0, 80, 0, 83, 0, 88, 0, 83, 0, 80, 0, 83, 0, 88,
+          0, 73, 0, 78, 0, 81, 0, 85, 0, 81, 0, 78, 0, 81, 0, 85,
+          0, 76, 0, 81, 0, 85, 0, 81, 0, 76, 0, 81, 0, 85, 0, 81,
+        ],
+        energy: 1.0,
+      },
+      C: {
+        // Jeda senja keemasan di balkon istana (harpa & burung api berbisik)
+        chords: [[54, 57, 61, 68], [57, 62, 66, 73], [57, 61, 64, 71], [56, 59, 64, 71]],
+        bass: [42, 50, 45, 40],
+        lead: [
+          85, 0, 0, 0, 81, 0, 0, 0, 78, 0, 0, 76, 73, 0, 0, 0,
+          78, 0, 0, 0, 81, 0, 0, 0, 86, 0, 0, 0, 0, 0, 0, 0,
+          85, 0, 0, 0, 81, 0, 76, 0, 73, 0, 0, 76, 81, 0, 0, 0,
+          80, 0, 0, 0, 83, 0, 0, 0, 88, 0, 0, 85, 83, 0, 0, 0,
+        ],
+        counter: [
+          0, 0, 0, 88, 0, 0, 0, 85, 0, 0, 0, 81, 0, 0, 0, 0,
+          0, 0, 0, 90, 0, 0, 0, 86, 0, 0, 0, 81, 0, 0, 0, 0,
+          0, 0, 0, 88, 0, 0, 0, 85, 0, 0, 0, 81, 0, 0, 0, 0,
+          0, 0, 0, 92, 0, 0, 0, 88, 0, 0, 0, 83, 0, 0, 0, 0,
+        ],
+        energy: 0.24,
+      },
+      D: {
+        chords: [[57, 61, 64, 69], [57, 62, 66, 69], [56, 59, 64, 68], [57, 61, 64, 69]],
+        bass: [45, 50, 40, 45],
+        lead: [
+          81, 0, 85, 0, 88, 0, 85, 81, 83, 0, 81, 0, 78, 0, 76, 0,
+          78, 0, 81, 0, 86, 0, 85, 81, 83, 0, 81, 0, 78, 0, 0, 0,
+          80, 0, 83, 0, 88, 0, 85, 83, 80, 0, 78, 0, 76, 0, 80, 0,
+          81, 0, 83, 0, 85, 0, 83, 80, 81, 0, 85, 0, 81, 0, 0, 0,
+        ],
+        counter: [
+          0, 81, 0, 85, 0, 88, 0, 85, 0, 81, 0, 76, 0, 81, 0, 85,
+          0, 78, 0, 81, 0, 86, 0, 81, 0, 78, 0, 81, 0, 86, 0, 81,
+          0, 76, 0, 80, 0, 83, 0, 88, 0, 83, 0, 80, 0, 83, 0, 80,
+          0, 76, 0, 81, 0, 85, 0, 88, 0, 85, 0, 81, 0, 81, 0, 0,
+        ],
+        energy: 0.98,
+      },
+    },
+  },
+};
+
+const BGM_ORDER = ['A', 'B', 'C', 'D'];
+
+const bgm = {
+  ctx: null,
+  master: null,
+  musBus: null,
+  ambBus: null,
+  spaceSend: null,
+  contextFilter: null,
+  noiseBuf: null,
+  pinkBuf: null,
+  ambNodes: null,
+  timer: 0,
+  eventTimer: 0,
+  swapTimer: 0,
+  duckTimer: 0,
+  step: 0,
+  cycle: 0,
+  nextTime: 0,
+  look: 'orbit',
+  context: 'explore', // 'explore' | 'focusPlay' | 'closet'
+  playing: false,
+  unlocked: false,
+  ducked: false,
+  pausedByHost: false,
+};
+
+function bgmEnabled() {
+  const s = settings();
+  if (s.focus) return false;
+  return s.music !== false;
+}
+
+function bgmBusTargets() {
+  if (bgm.context === 'focusPlay') return { master: 0.5, mus: 0.56, amb: 0.95 };
+  if (bgm.context === 'closet') return { master: 0.72, mus: 0.92, amb: 1.15 };
+  return { master: 0.68, mus: 0.86, amb: 1.05 };
+}
+
+function bgmTargetVol() {
+  if (bgm.ducked) return 0.14;
+  return bgmBusTargets().master;
+}
+
+function bgmContextCutoff() {
+  return bgm.context === 'focusPlay' ? 3200 : bgm.context === 'closet' ? 7400 : 6600;
+}
+
+function applyBusBalance(tc = 0.28) {
+  if (!bgm.ctx || !bgm.musBus || !bgm.ambBus) return;
+  const t = bgm.ctx.currentTime;
+  const mix = bgmBusTargets();
+  bgm.musBus.gain.setTargetAtTime(mix.mus, t, tc);
+  bgm.ambBus.gain.setTargetAtTime(mix.amb, t, tc);
+}
+
+function ensureBgmAudio() {
+  if (bgm.ctx) return bgm.ctx;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  const c = new AC();
+
+  const master = c.createGain();
+  master.gain.value = 0.0001;
+
+  const contextFilter = c.createBiquadFilter();
+  contextFilter.type = 'lowpass';
+  contextFilter.frequency.value = bgmContextCutoff();
+  contextFilter.Q.value = 0.55;
+
+  const comp = c.createDynamicsCompressor();
+  comp.threshold.value = -16;
+  comp.knee.value = 20;
+  comp.ratio.value = 3.5;
+  comp.attack.value = 0.006;
+  comp.release.value = 0.15;
+
+  const initMix = bgmBusTargets();
+  const musBus = c.createGain();
+  musBus.gain.value = initMix.mus;
+
+  const ambBus = c.createGain();
+  ambBus.gain.value = initMix.amb;
+
+  // Warm Stereo Space Delay / Reverb Send (membuat suara terasa luas seperti game konsol)
+  const spaceSend = c.createGain();
+  spaceSend.gain.value = 0.34;
+  const delayL = c.createDelay(1.0);
+  const delayR = c.createDelay(1.0);
+  delayL.delayTime.value = 0.28;
+  delayR.delayTime.value = 0.41;
+  const fbL = c.createGain();
+  const fbR = c.createGain();
+  fbL.gain.value = 0.27;
+  fbR.gain.value = 0.27;
+  const spaceLP = c.createBiquadFilter();
+  spaceLP.type = 'lowpass';
+  spaceLP.frequency.value = 2400;
+  const panL = c.createStereoPanner ? c.createStereoPanner() : null;
+  const panR = c.createStereoPanner ? c.createStereoPanner() : null;
+  if (panL && panR) {
+    panL.pan.value = -0.58;
+    panR.pan.value = 0.58;
+    spaceSend.connect(delayL);
+    spaceSend.connect(delayR);
+    delayL.connect(spaceLP);
+    delayR.connect(spaceLP);
+    delayL.connect(fbR);
+    fbR.connect(delayR);
+    delayR.connect(fbL);
+    fbL.connect(delayL);
+    delayL.connect(panL);
+    delayR.connect(panR);
+    panL.connect(contextFilter);
+    panR.connect(contextFilter);
+  } else {
+    spaceSend.connect(delayL);
+    delayL.connect(fbL);
+    fbL.connect(spaceLP);
+    spaceLP.connect(delayL);
+    delayL.connect(contextFilter);
+  }
+
+  musBus.connect(contextFilter);
+  musBus.connect(spaceSend);
+  ambBus.connect(master);
+  contextFilter.connect(master);
+  master.connect(comp);
+  comp.connect(c.destination);
+
+  // Buffer derau singkat (shaker / perc)
+  const sLen = Math.floor(c.sampleRate * 0.14);
+  const sBuf = c.createBuffer(1, sLen, c.sampleRate);
+  const sData = sBuf.getChannelData(0);
+  for (let i = 0; i < sLen; i++) sData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sLen * 0.32));
+
+  // Buffer pink noise 3 detik mulus untuk atmosfer laut/angin/hutan/aurora
+  const pLen = Math.floor(c.sampleRate * 3.0);
+  const pBuf = c.createBuffer(1, pLen, c.sampleRate);
+  const pData = pBuf.getChannelData(0);
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+  for (let i = 0; i < pLen; i++) {
+    const w = Math.random() * 2 - 1;
+    b0 = 0.99886 * b0 + w * 0.0555179;
+    b1 = 0.99332 * b1 + w * 0.0750759;
+    b2 = 0.969 * b2 + w * 0.153852;
+    b3 = 0.8665 * b3 + w * 0.3104856;
+    b4 = 0.55 * b4 + w * 0.5329522;
+    b5 = -0.7616 * b5 - w * 0.016898;
+    const s = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.28;
+    pData[i] = Math.max(-0.95, Math.min(0.95, s));
+    b6 = w * 0.115926;
+  }
+
+  bgm.ctx = c;
+  bgm.master = master;
+  bgm.musBus = musBus;
+  bgm.ambBus = ambBus;
+  bgm.spaceSend = spaceSend;
+  bgm.contextFilter = contextFilter;
+  bgm.noiseBuf = sBuf;
+  bgm.pinkBuf = pBuf;
+  bgm.delayNodes = { delayL, delayR };
+  return c;
+}
+
+function connectPanned(node, panVal, dest) {
+  if (bgm.ctx?.createStereoPanner) {
+    const p = bgm.ctx.createStereoPanner();
+    p.pan.value = Math.max(-0.85, Math.min(0.85, panVal || 0));
+    node.connect(p);
+    p.connect(dest);
+    return p;
+  }
+  node.connect(dest);
+  return null;
+}
+
+// ============================================================================
+// LAPISAN 1 (BGS): Atmosfer Dunia Hidup & Kejadian Alam Organik per Kostum
+// ============================================================================
+function stopWorldAmbience() {
+  if (!bgm.ambNodes) return;
+  const { nodes, gain } = bgm.ambNodes;
+  const c = bgm.ctx;
+  if (c && gain) {
+    try {
+      const t = c.currentTime;
+      gain.gain.cancelScheduledValues(t);
+      gain.gain.setValueAtTime(Math.max(0.0001, gain.gain.value), t);
+      gain.gain.linearRampToValueAtTime(0.0001, t + 0.18);
+    } catch {}
+  }
+  window.setTimeout(() => {
+    for (const n of nodes) {
+      try {
+        n.stop?.();
+        n.disconnect?.();
+      } catch {}
+    }
+  }, 220);
+  bgm.ambNodes = null;
+}
+
+function startWorldAmbience(lookId) {
+  stopWorldAmbience();
+  const c = bgm.ctx;
+  if (!c || !bgm.ambBus || c.state !== 'running') return;
+  const w = BGM_WORLDS[lookId] || BGM_WORLDS.orbit;
+  const t = c.currentTime;
+  const nodes = [];
+
+  const envGain = c.createGain();
+  envGain.gain.setValueAtTime(0.0001, t);
+  envGain.gain.linearRampToValueAtTime(1, t + 0.7);
+  envGain.connect(bgm.ambBus);
+  nodes.push(envGain);
+
+  // 1. Lapisan angin/ombak/nebula berkelanjutan dengan modulasi LFO lambat
+  const noise = c.createBufferSource();
+  noise.buffer = bgm.pinkBuf;
+  noise.loop = true;
+  const bp = c.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.setValueAtTime(w.ambFreq, t);
+  bp.Q.value = w.ambQ;
+  const lfo = c.createOscillator();
+  const lfoGain = c.createGain();
+  lfo.type = 'sine';
+  lfo.frequency.value = w.ambLfoHz;
+  lfoGain.gain.value = w.ambLfoDepth;
+  lfo.connect(lfoGain);
+  lfoGain.connect(bp.frequency);
+  const nGain = c.createGain();
+  nGain.gain.value = w.ambGain;
+  noise.connect(bp);
+  bp.connect(nGain);
+  nGain.connect(envGain);
+  noise.start(t);
+  lfo.start(t);
+  nodes.push(noise, bp, lfo, lfoGain, nGain);
+
+  // 2. Drone harmonik lembut (bernapas pelan agar ruang terasa hangat & dalam)
+  const dGain = c.createGain();
+  dGain.gain.value = w.droneGain;
+  const dLfo = c.createOscillator();
+  const dLfoG = c.createGain();
+  dLfo.frequency.value = 0.08;
+  dLfoG.gain.value = w.droneGain * 0.35;
+  dLfo.connect(dLfoG);
+  dLfoG.connect(dGain.gain);
+  dGain.connect(envGain);
+  dLfo.start(t);
+  nodes.push(dGain, dLfo, dLfoG);
+
+  w.droneMidi.forEach((m, idx) => {
+    const o = c.createOscillator();
+    o.type = 'sine';
+    o.frequency.value = bgmHz(m) + (idx === 1 ? 0.6 : -0.4);
+    connectPanned(o, idx === 0 ? -0.35 : 0.35, dGain);
+    o.start(t);
+    nodes.push(o);
+  });
+
+  // Update stereo delay times sesuai tema dunia
+  if (bgm.delayNodes) {
+    bgm.delayNodes.delayL.delayTime.setTargetAtTime(w.delayL, t, 0.2);
+    bgm.delayNodes.delayR.delayTime.setTargetAtTime(w.delayR, t, 0.2);
+    bgm.spaceSend.gain.setTargetAtTime(w.delaySend, t, 0.2);
+  }
+
+  bgm.ambNodes = { nodes, gain: envGain, look: lookId };
+}
+
+function triggerWorldEvent(lookId) {
+  const c = bgm.ctx;
+  if (!c || !bgm.ambBus || c.state !== 'running' || !bgm.playing) return;
+  const t = c.currentTime + 0.02;
+  const pan = bgmRand(-0.72, 0.72);
+  const w = BGM_WORLDS[lookId] || BGM_WORLDS.orbit;
+
+  if (lookId === 'orbit') {
+    const kind = Math.floor(Math.random() * 3);
+    if (kind === 0) {
+      // Bintang jatuh melintas stereo + kilau stardust
+      const src = c.createBufferSource();
+      src.buffer = bgm.pinkBuf;
+      const bp = c.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.value = 4.5;
+      bp.frequency.setValueAtTime(2400, t);
+      bp.frequency.exponentialRampToValueAtTime(420, t + 0.75);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.22, t + 0.12);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
+      src.connect(bp);
+      bp.connect(g);
+      connectPanned(g, pan, bgm.ambBus);
+      src.start(t);
+      src.stop(t + 0.82);
+      [96, 91, 88, 84].forEach((m, i) => playVoice('stardust', m, t + 0.06 + i * 0.065, 0.22, 0.068, pan));
+    } else if (kind === 1) {
+      // Radar lembut pesawat ruang angkasa Koko
+      [84, 91].forEach((m, i) => {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine';
+        o.frequency.value = bgmHz(m);
+        g.gain.setValueAtTime(0.0001, t + i * 0.18);
+        g.gain.linearRampToValueAtTime(0.064, t + i * 0.18 + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.18 + 0.36);
+        o.connect(g);
+        connectPanned(g, pan, bgm.musBus);
+        o.start(t + i * 0.18);
+        o.stop(t + i * 0.18 + 0.4);
+      });
+    } else {
+      // Kilau rasi bintang
+      [79, 84, 88, 91].forEach((m, i) => playVoice('stardust', m, t + i * 0.08, 0.25, 0.062, pan));
+    }
+    return;
+  }
+
+  if (lookId === 'laut') {
+    const kind = Math.floor(Math.random() * 3);
+    if (kind === 0 || kind === 1) {
+      // Gelembung bawah laut naik beruntun!
+      const count = 4 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < count; i++) {
+        const bt = t + i * bgmRand(0.065, 0.11);
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine';
+        const base = bgmRand(340, 680) + i * 55;
+        o.frequency.setValueAtTime(base, bt);
+        o.frequency.exponentialRampToValueAtTime(base * 1.85, bt + 0.075);
+        g.gain.setValueAtTime(0.0001, bt);
+        g.gain.linearRampToValueAtTime(0.088, bt + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, bt + 0.085);
+        o.connect(g);
+        connectPanned(g, pan + (i % 2 ? 0.15 : -0.15), bgm.ambBus);
+        o.start(bt);
+        o.stop(bt + 0.095);
+      }
+    } else {
+      // Nyanyian paus ramah di kejauhan
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(196, t);
+      o.frequency.exponentialRampToValueAtTime(262, t + 0.7);
+      o.frequency.exponentialRampToValueAtTime(174, t + 1.65);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.095, t + 0.35);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.75);
+      o.connect(g);
+      connectPanned(g, pan, bgm.ambBus);
+      o.start(t);
+      o.stop(t + 1.8);
+    }
+    return;
+  }
+
+  if (lookId === 'rimba') {
+    const kind = Math.floor(Math.random() * 3);
+    if (kind === 0 || kind === 1) {
+      // Kicau burung hutan tropis ceria (multi-nada cepat)
+      const chirps = kind === 0 ? [[1950, 2750, 2100], [2150, 3050, 2400]] : [[2300, 1750, 2600], [2400, 3100, 2500], [2100, 2700, 2200]];
+      chirps.forEach(([f1, f2, f3], idx) => {
+        const ct = t + idx * 0.16;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f1, ct);
+        o.frequency.exponentialRampToValueAtTime(f2, ct + 0.055);
+        o.frequency.exponentialRampToValueAtTime(f3, ct + 0.12);
+        g.gain.setValueAtTime(0.0001, ct);
+        g.gain.linearRampToValueAtTime(0.078, ct + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, ct + 0.13);
+        o.connect(g);
+        connectPanned(g, pan, bgm.ambBus);
+        o.start(ct);
+        o.stop(ct + 0.14);
+      });
+    } else {
+      // Kelap-kelip kunang-kunang (kalimba tinggi lembut)
+      [79, 83, 86, 91].forEach((m, i) => playVoice('kalimba', m, t + i * 0.075, 0.2, 0.072, pan));
+    }
+    return;
+  }
+
+  if (lookId === 'es') {
+    const kind = Math.floor(Math.random() * 3);
+    if (kind === 0 || kind === 1) {
+      // Gemerincing kristal salju & es
+      const notes = bgmPick([[86, 90, 93, 98], [93, 90, 86, 81], [86, 93, 97, 98]]);
+      notes.forEach((m, i) => playVoice('celesta', m, t + i * 0.07, 0.34, 0.068, pan * (i % 2 ? 1 : -0.6)));
+    } else {
+      // Kilau pita aurora di langit
+      [74, 78, 81, 86].forEach((m, i) => {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine';
+        o.frequency.value = bgmHz(m);
+        g.gain.setValueAtTime(0.0001, t + i * 0.08);
+        g.gain.linearRampToValueAtTime(0.042, t + 0.45 + i * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
+        o.connect(g);
+        connectPanned(g, (i - 1.5) * 0.35, bgm.ambBus);
+        o.start(t + i * 0.08);
+        o.stop(t + 1.55);
+      });
+    }
+    return;
+  }
+
+  if (lookId === 'nusantara') {
+    const kind = Math.floor(Math.random() * 3);
+    if (kind === 0) {
+      // Cengkok Suling Bambu Sunda/Jawa organik!
+      const phrase = bgmPick([[79, 81, 84, 81, 79], [76, 79, 81, 79, 74], [84, 81, 79, 76, 74]]);
+      let pt = t;
+      phrase.forEach((m, i) => {
+        const len = i === phrase.length - 1 ? 0.55 : 0.16;
+        playVoice('suling', m, pt, len, 0.095, pan);
+        pt += len * 0.88;
+      });
+    } else if (kind === 1) {
+      // Kocokan Angklung Bambu ceria (tremolo cepat 6 ketukan)
+      const root = bgmPick([72, 74, 76, 79]);
+      for (let i = 0; i < 6; i++) {
+        playVoice('kalimba', root, t + i * 0.048, 0.09, 0.078, pan);
+        playVoice('kalimba', root + 12, t + i * 0.048 + 0.012, 0.08, 0.042, pan);
+      }
+    } else {
+      // Gaung Gong Ageng & kicau suling
+      playVoice('gong', 36, t, 1.4, 0.14, 0);
+      playVoice('suling', 84, t + 0.25, 0.45, 0.078, pan);
+    }
+    return;
+  }
+
+  if (lookId === 'surya') {
+    const kind = Math.floor(Math.random() * 3);
+    if (kind === 0) {
+      // Glissando Harpa Istana Emas menyapu stereo
+      [69, 73, 76, 81, 85, 88, 93].forEach((m, i) =>
+        playVoice('sunHarp', m, t + i * 0.052, 0.42, 0.075, -0.6 + i * 0.2),
+      );
+    } else if (kind === 1) {
+      // Kepakan & seruan merdu Burung Api (Phoenix)
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(880, t);
+      o.frequency.exponentialRampToValueAtTime(1480, t + 0.18);
+      o.frequency.exponentialRampToValueAtTime(1320, t + 0.45);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.074, t + 0.06);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+      o.connect(g);
+      connectPanned(g, pan, bgm.ambBus);
+      o.start(t);
+      o.stop(t + 0.58);
+      [81, 85, 88].forEach((m, i) => playVoice('stardust', m, t + 0.1 + i * 0.06, 0.28, 0.055, pan));
+    } else {
+      // Lonceng angin istana senja
+      [81, 88, 93].forEach((m, i) => playVoice('celesta', m, t + i * 0.12, 0.45, 0.065, pan));
+    }
+  }
+}
+
+function scheduleNextWorldEvent() {
+  clearTimeout(bgm.eventTimer);
+  if (!bgm.playing) return;
+  const w = BGM_WORLDS[bgm.look] || BGM_WORLDS.orbit;
+  const waitMs = bgmRand(w.eventMin, w.eventMax) * 1000;
+  bgm.eventTimer = window.setTimeout(() => {
+    if (!bgm.playing) return;
+    triggerWorldEvent(bgm.look);
+    scheduleNextWorldEvent();
+  }, waitMs);
+}
+
+// ============================================================================
+// LAPISAN 2 (BGM): Sintesis Instrumen Hangat & Penjadwal 16-Bar Berevolusi
+// ============================================================================
+function playVoice(voice, midi, t, dur, vol, pan = 0) {
+  if (!midi || !bgm.ctx || !bgm.musBus) return;
+  const c = bgm.ctx,
+    freq = bgmHz(midi),
+    dest = bgm.musBus;
+
+  if (voice === 'gamelan' || voice === 'bonang') {
+    const detune = voice === 'bonang' ? 4.0 : 2.7;
+    const o1 = c.createOscillator(), o2 = c.createOscillator(), o3 = c.createOscillator();
+    const g = c.createGain(), g3 = c.createGain();
+    o1.type = 'sine';
+    o2.type = 'triangle';
+    o3.type = 'sine';
+    o1.frequency.setValueAtTime(freq, t);
+    o2.frequency.setValueAtTime(freq + detune, t);
+    o3.frequency.setValueAtTime(freq * 2.756, t);
+    const tail = Math.max(0.28, dur * 2.1);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + tail);
+    g3.gain.setValueAtTime(0.0001, t);
+    g3.gain.linearRampToValueAtTime(vol * 0.22, t + 0.003);
+    g3.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+    o1.connect(g);
+    o2.connect(g);
+    o3.connect(g3);
+    connectPanned(g, pan, dest);
+    connectPanned(g3, pan, dest);
+    o1.start(t); o2.start(t); o3.start(t);
+    o1.stop(t + tail + 0.04); o2.stop(t + tail + 0.04); o3.stop(t + 0.15);
+    return;
+  }
+
+  if (voice === 'gong') {
+    const o1 = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain();
+    o1.type = 'sine'; o2.type = 'triangle';
+    o1.frequency.setValueAtTime(freq, t);
+    o2.frequency.setValueAtTime(freq * 1.498, t);
+    const tail = Math.max(0.95, dur * 2.4);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.018);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + tail);
+    o1.connect(g); o2.connect(g);
+    connectPanned(g, pan, dest);
+    o1.start(t); o2.start(t);
+    o1.stop(t + tail + 0.05); o2.stop(t + tail + 0.05);
+    return;
+  }
+
+  if (voice === 'suling' || voice === 'woodFlute') {
+    const o = c.createOscillator(), vib = c.createOscillator(), vibG = c.createGain(), g = c.createGain();
+    o.type = voice === 'suling' ? 'sine' : 'triangle';
+    o.frequency.setValueAtTime(freq * (voice === 'suling' ? 0.97 : 0.99), t);
+    o.frequency.exponentialRampToValueAtTime(freq, t + 0.045);
+    vib.frequency.value = voice === 'suling' ? 5.6 : 4.8;
+    vibG.gain.value = freq * (voice === 'suling' ? 0.012 : 0.006);
+    vib.connect(vibG);
+    vibG.connect(o.frequency);
+    const tail = Math.max(0.32, dur * 1.65);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.045);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + tail);
+    o.connect(g);
+    connectPanned(g, pan, dest);
+    o.start(t); vib.start(t);
+    o.stop(t + tail + 0.04); vib.stop(t + tail + 0.04);
+    return;
+  }
+
+  if (voice === 'marimba' || voice === 'kalimba') {
+    const o1 = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain();
+    o1.type = 'sine'; o2.type = 'triangle';
+    o1.frequency.setValueAtTime(freq, t);
+    o2.frequency.setValueAtTime(freq * (voice === 'marimba' ? 4 : 3), t);
+    const tail = Math.max(0.24, dur * 1.6);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + tail);
+    g2.gain.setValueAtTime(0.0001, t);
+    g2.gain.linearRampToValueAtTime(vol * 0.24, t + 0.003);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+    o1.connect(g); o2.connect(g2);
+    connectPanned(g, pan, dest);
+    connectPanned(g2, pan, dest);
+    o1.start(t); o2.start(t);
+    o1.stop(t + tail + 0.04); o2.stop(t + 0.07);
+    return;
+  }
+
+  if (voice === 'celesta' || voice === 'stardust' || voice === 'aquaHarp' || voice === 'sunHarp') {
+    const o1 = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain();
+    o1.type = voice === 'sunHarp' ? 'triangle' : 'sine';
+    o2.type = 'sine';
+    o1.frequency.setValueAtTime(freq, t);
+    o2.frequency.setValueAtTime(freq * 2, t);
+    g2.gain.value = voice === 'celesta' ? 0.28 : 0.2;
+    const tail = Math.max(0.32, dur * 2.2);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.007);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + tail);
+    o1.connect(g); o2.connect(g2); g2.connect(g);
+    connectPanned(g, pan, dest);
+    o1.start(t); o2.start(t);
+    o1.stop(t + tail + 0.04); o2.stop(t + tail + 0.04);
+    return;
+  }
+
+  if (voice === 'spaceRhodes' || voice === 'royalHorn') {
+    const o1 = c.createOscillator(), o2 = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(), g2 = c.createGain();
+    o1.type = 'triangle';
+    o2.type = voice === 'royalHorn' ? 'sawtooth' : 'sine';
+    o1.frequency.setValueAtTime(freq, t);
+    o2.frequency.setValueAtTime(freq * (voice === 'royalHorn' ? 1.004 : 2), t);
+    g2.gain.value = voice === 'royalHorn' ? 0.25 : 0.22;
+    f.type = 'lowpass';
+    f.frequency.setValueAtTime(voice === 'royalHorn' ? 2100 : 3000, t);
+    f.frequency.exponentialRampToValueAtTime(950, t + Math.max(0.24, dur * 1.4));
+    const tail = Math.max(0.28, dur * 1.65);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + (voice === 'royalHorn' ? 0.025 : 0.01));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + tail);
+    o1.connect(f); o2.connect(g2); g2.connect(f); f.connect(g);
+    connectPanned(g, pan, dest);
+    o1.start(t); o2.start(t);
+    o1.stop(t + tail + 0.04); o2.stop(t + tail + 0.04);
+    return;
+  }
+
+  // warmBass / deepWave
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = voice === 'deepWave' ? 'sine' : 'triangle';
+  o.frequency.setValueAtTime(freq, t);
+  const tail = Math.max(0.22, dur * 1.5);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.014);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + tail);
+  o.connect(g);
+  connectPanned(g, pan, dest);
+  o.start(t);
+  o.stop(t + tail + 0.04);
+}
+
+function playPad(chord, type, t, barDur, vol) {
+  if (!chord || !bgm.ctx || !bgm.musBus) return;
+  const c = bgm.ctx;
+  chord.forEach((m, i) => {
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(bgmHz(m), t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.22);
+    g.gain.setValueAtTime(vol * 0.82, t + Math.max(0.3, barDur - 0.26));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + barDur + 0.04);
+    o.connect(g);
+    connectPanned(g, (i - (chord.length - 1) / 2) * 0.28, bgm.musBus);
+    o.start(t);
+    o.stop(t + barDur + 0.08);
+  });
+}
+
+function playPerc(mode, stepInBar, t, energy) {
+  if (!bgm.ctx || !bgm.musBus || energy < 0.35) return;
+  const c = bgm.ctx;
+  const scale = energy * (bgm.context === 'focusPlay' ? 0.55 : 1);
+  const hit = (f1, f2, amp, len, pan = 0) => {
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(f1, t);
+    o.frequency.exponentialRampToValueAtTime(f2, t + len);
+    g.gain.setValueAtTime(amp * scale, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len + 0.02);
+    o.connect(g);
+    connectPanned(g, pan, bgm.musBus);
+    o.start(t);
+    o.stop(t + len + 0.03);
+  };
+  const shaker = (hp, amp, len, pan = 0) => {
+    if (!bgm.noiseBuf) return;
+    const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = bgm.noiseBuf;
+    f.type = 'highpass';
+    f.frequency.value = hp;
+    g.gain.setValueAtTime(amp * scale, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    src.connect(f); f.connect(g);
+    connectPanned(g, pan, bgm.musBus);
+    src.start(t);
+    src.stop(t + len + 0.01);
+  };
+
+  if (mode === 'orbit' || mode === 'surya') {
+    if (stepInBar === 0 || stepInBar === 8 || (mode === 'surya' && stepInBar === 10))
+      hit(126, 46, 0.12, 0.09);
+    if (stepInBar === 4 || stepInBar === 12) shaker(2800, 0.048, 0.065, 0.15);
+    if (stepInBar % 4 === 2) shaker(6600, 0.025, 0.032, -0.2);
+  } else if (mode === 'laut') {
+    if (stepInBar === 0 || stepInBar === 6 || stepInBar === 10) hit(148, 66, 0.09, 0.08);
+    if (stepInBar === 4 || stepInBar === 12) hit(290, 200, 0.045, 0.045, 0.25);
+    if (stepInBar % 4 === 2) shaker(5600, 0.02, 0.04, -0.25);
+  } else if (mode === 'rimba') {
+    if (stepInBar === 0 || stepInBar === 8) hit(120, 56, 0.09, 0.075);
+    if (stepInBar === 4 || stepInBar === 12 || stepInBar === 14) hit(640, 500, 0.048, 0.032, 0.3);
+    if (stepInBar % 4 === 2) shaker(5800, 0.02, 0.035, -0.3);
+  } else if (mode === 'es') {
+    if (stepInBar === 0 || stepInBar === 8) hit(112, 52, 0.07, 0.08);
+    if (stepInBar % 4 === 2) shaker(7400, 0.025, 0.055, (stepInBar % 8 === 2 ? -0.3 : 0.3));
+  } else if (mode === 'nusantara') {
+    // Pola Kendang: dung (rendah) + tak (tajam)
+    if (stepInBar === 0 || stepInBar === 6 || stepInBar === 8) hit(162, 74, 0.115, 0.095, -0.1);
+    if (stepInBar === 3 || stepInBar === 4 || stepInBar === 11 || stepInBar === 12 || stepInBar === 14)
+      hit(510, 320, 0.055, 0.036, 0.25);
+  }
+}
+
+function scheduleBgmStep() {
+  if (!bgm.playing || !bgm.ctx || bgm.ctx.state !== 'running') return;
+  const w = BGM_WORLDS[bgm.look] || BGM_WORLDS.orbit;
+  const stepDur = 60 / w.bpm / 4;
+  const barDur = stepDur * 16;
+
+  while (bgm.nextTime < bgm.ctx.currentTime + 0.16) {
+    const totalStep = bgm.step % 256;
+    const secIdx = Math.floor(totalStep / 64);
+    const secKey = BGM_ORDER[secIdx];
+    const sec = w.sections[secKey];
+    const inSec = totalStep % 64;
+    const bar = Math.floor(inSec / 16);
+    const stepInBar = inSec % 16;
+    const swingOff = stepInBar % 2 === 1 ? stepDur * (w.swing || 0) : 0;
+    const t = bgm.nextTime + swingOff;
+    const human = bgmRand(0.9, 1.07);
+    const focusSoft = bgm.context === 'focusPlay' ? 0.72 : 1;
+
+    // 1. Pad akor hangat tiap awal bar
+    if (stepInBar === 0) {
+      playPad(sec.chords[bar], w.padType, t, barDur, w.padVol * human);
+    }
+
+    // 2. Melodi utama (+ variasi oktav halus atau ornamen pada putaran berikutnya agar tidak terasa monoton)
+    const leadNote = sec.lead[inSec];
+    if (leadNote) {
+      const leadVoice = sec.useFluteLead ? 'suling' : w.leadVoice;
+      const shift = bgm.cycle % 2 === 1 && secKey === 'D' && stepInBar % 8 === 0 && leadNote < 82 ? 12 : 0;
+      playVoice(leadVoice, leadNote + shift, t, stepDur * (secKey === 'C' ? 2.6 : 1.9), w.leadVol * human * focusSoft, -0.14);
+    }
+
+    // 3. Melodi balasan / arpeggio di sisi stereo berlawanan
+    const counterNote = sec.counter[inSec];
+    if (counterNote && (secKey !== 'C' || stepInBar % 4 === 3)) {
+      playVoice(w.counterVoice, counterNote, t, stepDur * 1.4, w.counterVol * human, 0.26);
+    }
+
+    // 4. Bass / Gong dinamis mengikuti energi bagian (A/B/C/D)
+    const root = sec.bass[bar];
+    if (w.bassVoice === 'gong') {
+      if (stepInBar === 0 || (sec.energy > 0.5 && stepInBar === 8))
+        playVoice('gong', stepInBar === 0 ? root : root + 7, t, stepDur * 4, w.bassVol * (stepInBar === 0 ? 1 : 0.72), 0);
+    } else if (sec.energy < 0.35) {
+      if (stepInBar === 0) playVoice(w.bassVoice, root, t, stepDur * 6, w.bassVol * 0.75, 0);
+    } else if (stepInBar === 0 || stepInBar === 6 || stepInBar === 8 || (sec.energy > 0.9 && stepInBar === 14)) {
+      const bNote = stepInBar === 6 || stepInBar === 14 ? root + 7 : root;
+      playVoice(w.bassVoice, bNote, t, stepDur * 1.8, w.bassVol * human * focusSoft, 0);
+    }
+
+    // 5. Perkusi organik
+    playPerc(w.percMode, stepInBar, t, sec.energy);
+
+    bgm.nextTime += stepDur;
+    bgm.step = (bgm.step + 1) % 256;
+    if (bgm.step === 0) bgm.cycle++;
+  }
+}
+
+// ============================================================================
+// LAPISAN 3: Stinger Interaktif sesuai Tangga Nada & Instrumen Kostum Aktif
+// ============================================================================
+function bgmStinger(kind = 'koko', lookOverride) {
+  const s = settings();
+  if (!s.sound && s.music === false) return;
+  const c = ensureBgmAudio();
+  if (!c) return;
+  if (c.state === 'suspended') {
+    c.resume().catch(() => {});
+  }
+  if (c.state !== 'running') return;
+  const id = BGM_WORLDS[lookOverride] ? lookOverride : bgm.look;
+  const w = BGM_WORLDS[id] || BGM_WORLDS.orbit;
+  const t = c.currentTime + 0.015;
+  const sc = w.scale;
+
+  // Pastikan master sedikit terbuka bila efek suara aktif walau BGM mati
+  if (!bgm.playing && bgm.master && s.sound) {
+    fadeMaster(0.58, 0.03);
+    window.setTimeout(() => {
+      if (!bgm.playing) fadeMaster(0.0001, 0.45);
+    }, 850);
+  }
+
+  if (kind === 'koko') {
+    const notes = [sc[5], sc[7], sc[9]];
+    notes.forEach((m, i) => playVoice(w.leadVoice, m, t + i * 0.065, 0.22, 0.14, (i - 1) * 0.25));
+  } else if (kind === 'win') {
+    [sc[5], sc[7], sc[8], sc[10]].forEach((m, i) =>
+      playVoice(w.leadVoice, m, t + i * 0.055, 0.26, 0.14, (i - 1.5) * 0.2),
+    );
+  } else if (kind === 'nudge') {
+    playVoice('marimba', sc[4], t, 0.14, 0.11, -0.1);
+    playVoice('marimba', sc[3], t + 0.09, 0.18, 0.1, 0.1);
+  } else if (kind === 'fanfare') {
+    [sc[5], sc[7], sc[8], sc[10]].forEach((m, i) =>
+      playVoice(w.leadVoice, m, t + i * 0.085, i === 3 ? 0.65 : 0.2, 0.16, (i - 1.5) * 0.22),
+    );
+    playVoice(w.counterVoice, sc[10] + 12, t + 0.28, 0.55, 0.08, 0);
+  } else if (kind === 'switch' || kind === 'equip') {
+    // Signature World Entrance Flourish unik untuk masing-masing kostum!
+    const boost = kind === 'equip' ? 1.15 : 0.9;
+    [sc[5], sc[6], sc[7], sc[9], sc[10]].forEach((m, i) =>
+      playVoice(w.leadVoice, m, t + i * 0.055, 0.28, 0.12 * boost, -0.5 + i * 0.25),
+    );
+    if (id === 'nusantara') playVoice('gong', 48, t, 1.1, 0.15 * boost, 0);
+    else if (id === 'laut') triggerWorldEvent('laut');
+    else if (id === 'rimba') triggerWorldEvent('rimba');
+    else if (id === 'es') triggerWorldEvent('es');
+    else if (id === 'surya') playVoice('sunHarp', sc[10] + 12, t + 0.22, 0.5, 0.08 * boost, 0.3);
+    else if (id === 'orbit') playVoice('stardust', sc[10] + 12, t + 0.2, 0.45, 0.075 * boost, -0.3);
+  }
+}
+
+function fadeMaster(target, sec = 0.22) {
+  if (!bgm.ctx || !bgm.master) return;
+  const t = bgm.ctx.currentTime;
+  bgm.master.gain.cancelScheduledValues(t);
+  bgm.master.gain.setValueAtTime(Math.max(0.0001, bgm.master.gain.value), t);
+  bgm.master.gain.linearRampToValueAtTime(Math.max(0.0001, target), t + sec);
+}
+
+function startBgmLoop() {
+  if (!bgmEnabled() || bgm.pausedByHost || document.hidden) return;
+  const c = ensureBgmAudio();
+  if (!c) return;
+  if (c.state === 'suspended') {
+    c.resume().then(() => {
+      if (bgmEnabled() && !bgm.pausedByHost && !document.hidden) beginScheduler();
+    }).catch(() => {});
+    return;
+  }
+  beginScheduler();
+}
+
+function beginScheduler() {
+  if (!bgm.ctx || bgm.ctx.state !== 'running') return;
+  if (!bgm.playing) {
+    bgm.playing = true;
+    bgm.nextTime = bgm.ctx.currentTime + 0.05;
+    bgm.timer = window.setInterval(scheduleBgmStep, 35);
+    startWorldAmbience(bgm.look);
+    scheduleBgmStep();
+    scheduleNextWorldEvent();
+  }
+  applyBusBalance(0.08);
+  fadeMaster(bgmTargetVol(), 0.32);
+  updateMusicBtn();
+}
+
+function stopBgmLoop(immediate = false) {
+  clearTimeout(bgm.swapTimer);
+  clearTimeout(bgm.eventTimer);
+  if (bgm.timer) {
+    clearInterval(bgm.timer);
+    bgm.timer = 0;
+  }
+  bgm.playing = false;
+  stopWorldAmbience();
+  if (bgm.ctx && bgm.master) {
+    fadeMaster(0.0001, immediate ? 0.04 : 0.18);
+    if (immediate && bgm.ctx.state === 'running') {
+      bgm.ctx.suspend().catch(() => {});
+    }
+  }
+  updateMusicBtn();
+}
+
+function updateMusicBtn() {
+  const btn = document.getElementById('music');
+  if (!btn) return;
+  const on = bgmEnabled();
+  btn.classList.toggle('musicOn', on && bgm.playing);
+  btn.setAttribute('aria-pressed', String(on));
+  const title = on ? 'Matikan musik & suara dunia (' + bgmTrackName(bgm.look) + ')' : 'Nyalakan musik & suara dunia';
+  btn.title = title;
+  btn.setAttribute('aria-label', title);
+}
+
+function bgmTrackName(id = bgm.look) {
+  return (BGM_WORLDS[id] || BGM_WORLDS.orbit).name;
+}
+
+function bgmSetContext(ctxMode = 'explore') {
+  const next = ['explore', 'focusPlay', 'closet'].includes(ctxMode) ? ctxMode : 'explore';
+  if (bgm.context === next) return;
+  bgm.context = next;
+  if (bgm.ctx && bgm.contextFilter) {
+    bgm.contextFilter.frequency.setTargetAtTime(bgmContextCutoff(), bgm.ctx.currentTime, 0.25);
+  }
+  applyBusBalance(0.28);
+  if (bgm.playing) fadeMaster(bgmTargetVol(), 0.3);
+}
+
+function bgmSetLook(lookId, withFlourish = false) {
+  const next = BGM_WORLDS[lookId] ? lookId : 'orbit';
+  if (bgm.look === next) return;
+  clearTimeout(bgm.swapTimer);
+  if (!bgm.playing || !bgm.ctx) {
+    bgm.look = next;
+    bgm.step = 0;
+    bgm.cycle = 0;
+    updateMusicBtn();
+    return;
+  }
+  fadeMaster(0.0001, 0.18);
+  bgm.swapTimer = window.setTimeout(() => {
+    bgm.look = next;
+    bgm.step = 0;
+    bgm.cycle = 0;
+    startWorldAmbience(next);
+    scheduleNextWorldEvent();
+    updateMusicBtn();
+    if (bgm.ctx && bgm.playing) {
+      bgm.nextTime = bgm.ctx.currentTime + 0.04;
+      fadeMaster(bgmTargetVol(), 0.32);
+      if (withFlourish) bgmStinger('switch', next);
+    }
+  }, 190);
+}
+
+function bgmSync() {
+  const activeId = wallet().active.id;
+  const h = location.hash || '';
+  const inCloset = h.startsWith('#/kostum') || h.startsWith('#/pratinjau');
+  const inFocusPlay = /^#\/(bab|main|misi|jelajah|kuis|coba-soal|ujian|latih|urutan|lab)\b/.test(h);
+  bgmSetContext(inCloset ? 'closet' : inFocusPlay ? 'focusPlay' : 'explore');
+  if (!inCloset) bgmSetLook(activeId, false);
+  if (!bgmEnabled() || bgm.pausedByHost || document.hidden) {
+    stopBgmLoop(false);
+  } else if (bgm.unlocked) {
+    startBgmLoop();
+  } else {
+    updateMusicBtn();
+  }
+}
+
+function bgmDuck(active, autoReleaseMs = 0) {
+  clearTimeout(bgm.duckTimer);
+  bgm.ducked = !!active;
+  if (bgm.playing && bgm.ctx) fadeMaster(bgmTargetVol(), active ? 0.12 : 0.35);
+  if (active && autoReleaseMs > 0) {
+    bgm.duckTimer = window.setTimeout(() => bgmDuck(false), autoReleaseMs);
+  }
+}
+
+function bgmToggle() {
+  const s = settings();
+  const next = s.music === false;
+  s.music = next;
+  write('bk_options_v2', s);
+  bgm.unlocked = true;
+  if (next) {
+    bgm.pausedByHost = false;
+    const inPreview = location.hash.startsWith('#/kostum') || location.hash.startsWith('#/pratinjau');
+    if (!inPreview) bgmSetLook(wallet().active.id, false);
+    startBgmLoop();
+  } else {
+    stopBgmLoop(false);
+  }
+  return next;
+}
+
+function bgmInit() {
+  bgm.look = wallet().active.id;
+  const unlock = () => {
+    bgm.unlocked = true;
+    if (bgmEnabled() && !bgm.pausedByHost && !document.hidden) startBgmLoop();
+  };
+  for (const ev of ['pointerdown', 'keydown', 'click']) {
+    window.addEventListener(ev, unlock, { passive: true });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopBgmLoop(true);
+    else if (bgm.unlocked && bgmEnabled() && !bgm.pausedByHost) startBgmLoop();
+  });
+  window.addEventListener('pagehide', () => stopBgmLoop(true));
+  window.KokoBgm = {
+    pause: () => {
+      bgm.pausedByHost = true;
+      stopBgmLoop(true);
+    },
+    resume: () => {
+      bgm.pausedByHost = false;
+      if (bgm.unlocked && bgmEnabled() && !document.hidden) startBgmLoop();
+    },
+    setLook: bgmSetLook,
+    setContext: bgmSetContext,
+    stinger: bgmStinger,
+    triggerEvent: () => triggerWorldEvent(bgm.look),
+    duck: bgmDuck,
+    state: () => ({
+      enabled: bgmEnabled(),
+      playing: bgm.playing,
+      unlocked: bgm.unlocked,
+      look: bgm.look,
+      context: bgm.context,
+      section: BGM_ORDER[Math.floor((bgm.step % 256) / 64)],
+      cycle: bgm.cycle,
+      ambienceActive: !!bgm.ambNodes,
+      mix: bgmBusTargets(),
+      trackName: bgmTrackName(bgm.look),
+      bpm: (BGM_WORLDS[bgm.look] || BGM_WORLDS.orbit).bpm,
+      ducked: bgm.ducked,
+      ctxState: bgm.ctx?.state || 'uninitialized',
+    }),
+  };
+}
+
 // js/expeditions.js
 
 
 
-// Tiap planet mempunyai dua misi tanya jawab dan satu misi memasangkan.
+// Tiap planet mempunyai dua misi tanya jawab (4 soal berjenjang) dan satu misi memasangkan.
 // Urutan kolom pada sumber: pertanyaan, kunci, pengecoh, pengecoh, pembahasan.
 const planets = [
   {
@@ -1746,13 +6865,15 @@ const sets = [
         'Apa arti hello?|Halo|Tidur|Makan|Kita menyapa teman dengan hello.',
         'Apa arti bye?|Dah|Air|Susu|Bye diucapkan ketika berpisah.',
         'Apa arti thank you?|Terima kasih|Tidur|Duduk|Saat dibantu kita mengucapkan thank you.',
+        'Apa arti good morning?|Selamat pagi|Selamat tidur|Sampai nanti|Morning berarti pagi hari.',
       ),
       pair('Warna kesukaan', 'Red|Merah', 'Blue|Biru', 'Yellow|Kuning'),
       q(
         'Teman kecil',
-        'Cat artinya apa?|Kucing|Ikan|Sapi|Kucing berbunyi meong. Dalam bahasa Inggris disebut cat.',
-        'Dog artinya apa?|Anjing|Ayam|Kelinci|Dog adalah hewan yang menggonggong.',
-        'Fish artinya apa?|Ikan|Ular|Burung|Fish adalah ikan yang hidup di air.',
+        'Apa arti kata cat?|Kucing|Ikan|Sapi|Kucing berbunyi meong. Dalam bahasa Inggris disebut cat.',
+        'Apa arti kata dog?|Anjing|Ayam|Kelinci|Dog adalah hewan yang menggonggong.',
+        'Apa arti kata fish?|Ikan|Ular|Burung|Fish adalah ikan yang hidup di air.',
+        'Apa arti kata bird?|Burung|Gajah|Katak|Bird adalah burung yang memiliki sayap.',
       ),
     ],
     sains: [
@@ -1760,24 +6881,27 @@ const sets = [
       pair('Suara hewan', 'Kucing|Meong', 'Bebek|Kwek', 'Sapi|Moo'),
       q(
         'Tubuhku hebat',
-        'Kita melihat dengan apa?|Mata|Kaki|Telinga|Mata membantu kita melihat warna.',
-        'Kita mendengar dengan apa?|Telinga|Kaki|Hidung|Telinga membantu kita mendengar bunyi.',
-        'Kita mencium bunga dengan apa?|Hidung|Mata|Kaki|Hidung mengenali aroma.',
+        'Kita melihat warna dengan apa?|Mata|Kaki|Telinga|Mata membantu kita melihat warna dan bentuk.',
+        'Kita mendengar bunyi dengan apa?|Telinga|Kaki|Hidung|Telinga membantu kita mendengar bunyi.',
+        'Kita mencium harum bunga dengan apa?|Hidung|Mata|Kaki|Hidung mengenali aroma.',
+        'Kita melangkah dan berlari dengan apa?|Kaki|Telinga|Rambut|Kaki membantu kita berjalan dan berlari.',
       ),
     ],
     harmoni: [
       q(
         'Teman baru',
-        'Teman datang. Apa katamu?|Halo|Pergi|Diam|Kita bisa menyapa dengan ramah.',
-        'Mau pinjam mainan. Apa yang kamu lakukan?|Minta izin|Merebut|Menyembunyikan|Tanyakan dulu apakah boleh meminjam.',
-        'Teman membantumu. Apa katamu?|Terima kasih|Pergi|Diam|Kita berterima kasih saat dibantu.',
+        'Teman baru datang. Apa katamu?|Halo|Pergi|Diam|Kita menyapa teman baru dengan ramah.',
+        'Ingin meminjam mainan teman. Apa yang kamu lakukan?|Minta izin|Merebut|Menyembunyikan|Tanyakan dulu apakah boleh meminjam.',
+        'Teman membantumu merapikan buku. Apa katamu?|Terima kasih|Pergi|Diam|Kita berterima kasih saat dibantu.',
+        'Kamu tidak sengaja menyenggol teman. Apa katamu?|Maaf|Diam saja|Tertawa|Mengucapkan maaf menjaga kerukunan.',
       ),
       pair('Kata baik', 'Minta bantuan|Tolong', 'Selesai dibantu|Terima kasih', 'Berbuat salah|Maaf'),
       q(
         'Bermain bersama',
-        'Satu ayunan untuk dua anak. Bagaimana caranya?|Bergiliran|Berebut|Mendorong|Bergiliran membuat semua bisa bermain.',
-        'Mainan selesai dipakai. Lalu apa?|Rapikan|Lempar|Tinggalkan|Kembalikan mainan ke tempatnya.',
-        'Teman bersedih. Apa yang kamu lakukan?|Menemani|Mengejek|Mengganggu|Tanyakan apakah ia ingin ditemani.',
+        'Satu ayunan untuk dua anak. Bagaimana caranya?|Bergiliran|Berebut|Mendorong|Bergiliran membuat semua anak bisa bermain.',
+        'Mainan selesai dipakai. Apa yang sebaiknya dilakukan?|Rapikan|Lempar|Tinggalkan|Kembalikan mainan ke tempat semula.',
+        'Teman tampak bersedih. Apa yang bisa kamu lakukan?|Menemani|Mengejek|Mengganggu|Tanyakan dengan ramah apakah ia ingin ditemani.',
+        'Sebelum makan bersama, sebaiknya kita ....|Cuci tangan|Lari-larian|Berteriak|Mencuci tangan menjaga kebersihan dan kesehatan.',
       ),
     ],
   },
@@ -1786,47 +6910,53 @@ const sets = [
       pair('Kode penjumlahan', '3 + 4|7', '8 + 2|10', '6 + 3|9'),
       q(
         'Bekal perjalanan',
-        'Ada 10 biskuit. Koko makan 3. Berapa sisanya?|7|13|6|Ambil 3 dari 10, tersisa 7.',
-        'Dua kantong berisi 5 apel masing-masing. Berapa semuanya?|10|7|12|Gabungkan isi kedua kantong, 5 + 5 = 10.',
-        '12 jeruk dibagi rata ke 3 teman. Tiap teman dapat berapa?|4|3|9|Empat jeruk untuk masing-masing teman karena 4 + 4 + 4 = 12.',
+        'Ada 10 biskuit di kotak. Koko memakan 3 biskuit. Berapa sisanya?|7|6|13|Ambil 3 dari 10, tersisa 7 biskuit.',
+        'Dua kantong masing-masing berisi 5 apel. Berapa jumlah semuanya?|10|7|12|Gabungkan isi kedua kantong: 5 + 5 = 10.',
+        'Sebanyak 12 jeruk dibagi rata kepada 3 teman. Berapa jeruk yang diterima tiap teman?|4|3|9|Empat jeruk untuk setiap teman karena 4 + 4 + 4 = 12.',
+        'Koko berjalan 6 langkah maju lalu 2 langkah lagi. Berapa jumlah langkah Koko?|8|4|12|Tambahkan langkah pertama dan kedua: 6 + 2 = 8.',
       ),
     ],
     kata: [
       q(
         'Sandi huruf awal',
-        'Mana yang dimulai dengan huruf R?|Roket|Komet|Bulan|Roket dimulai dengan bunyi r.',
-        'Lengkapi kata bin…ng.|ta|tu|ku|Bin dan tang membentuk bintang.',
-        'Mana yang terdiri atas dua suku kata?|Buku|Sepatu|Matahari|Buku dibaca bu-ku.',
+        'Kata manakah yang diawali huruf R?|Roket|Komet|Bulan|Roket diawali bunyi dan huruf R.',
+        'Lengkapi kata bin...ng agar bermakna benda langit.|ta|tu|ku|Bin dan tang membentuk kata bintang.',
+        'Kata manakah yang terdiri atas dua suku kata?|Buku|Sepatu|Matahari|Buku dipenggal menjadi bu-ku.',
+        'Kata manakah yang menunjukkan nama tempat?|Sekolah|Menulis|Merah|Sekolah adalah kata benda penunjuk tempat.',
       ),
       pair('Lawan kata', 'Besar|Kecil', 'Cepat|Lambat', 'Panjang|Pendek'),
       q(
         'Pesan dari Koko',
-        'Mana penulisan nama yang benar?|Rani|rani|rAni|Nama orang diawali huruf kapital.',
-        'Kalimat mana yang bertanya?|Siapa namamu?|Ayo masuk!|Ini tas.|Kalimat tanya memakai tanda tanya.',
-        'Koko membaca buku. Apa yang dibaca?|Buku|Pensil|Meja|Kata setelah membaca memberi tahu benda yang dibaca.',
+        'Manakah penulisan nama orang yang benar?|Rani|rani|rAni|Nama orang selalu diawali huruf kapital.',
+        'Manakah yang termasuk kalimat tanya?|Siapa namamu?|Ayo masuk!|Ini tas baru.|Kalimat tanya diakhiri tanda tanya.',
+        'Koko membaca buku cerita. Benda apakah yang dibaca Koko?|Buku cerita|Pensil warna|Meja kayu|Kata setelah membaca memberi tahu objek yang dibaca.',
+        'Tanda baca untuk mengakhiri kalimat berita "Ibu menanam melati" adalah ....|Titik (.)|Tanda tanya (?)|Koma (,)|Kalimat berita diakhiri tanda titik.',
       ),
     ],
     explorer: [
       q(
         'Hello, explorer!',
-        'Good morning diucapkan saat ...|Pagi|Malam|Sore|Morning berarti pagi.',
-        'Apa arti my name is Koko?|Namaku Koko|Rumahku Koko|Guruku Koko|Name berarti nama.',
-        'See you berarti ...|Sampai jumpa|Selamat tidur|Maaf|See you digunakan saat berpisah.',
+        'Good morning diucapkan pada waktu ....|Pagi|Sore|Malam|Morning berarti pagi.',
+        'Apa arti "My name is Koko"?|Namaku Koko|Rumahku Koko|Guruku Koko|Name berarti nama.',
+        'Ungkapan "See you" berarti ....|Sampai jumpa|Selamat tidur|Maaf|See you digunakan saat berpisah.',
+        'Jika teman berkata "Thank you", balasan yang santun adalah ....|You are welcome|Good night|Stand up|You are welcome berarti sama-sama.',
       ),
       pair('Isi tas sekolah', 'Book|Buku', 'Pencil|Pensil', 'Ruler|Penggaris'),
       q(
         'Counting stars',
-        'One, two, ...|Three|Five|Eight|Three berarti tiga.',
-        'How many fingers are on one hand, including the thumb?|Five|Four|Two|Lima jari termasuk ibu jari. Five berarti lima.',
-        'Seven berarti ...|Tujuh|Enam|Sembilan|Urutannya six, seven, eight.',
+        'Lanjutkan urutan angka: one, two, ....|Three|Five|Eight|Urutannya one, two, three.',
+        'How many fingers are on one hand, including the thumb?|Five|Four|Two|Satu tangan memiliki lima jari (five).',
+        'Kata "seven" berarti angka ....|Tujuh|Enam|Sembilan|Urutan angka: six (6), seven (7), eight (8).',
+        'Ada 3 apel merah dan 4 apel hijau. Berapa jumlah semuanya dalam bahasa Inggris?|Seven|Six|Eight|3 + 4 = 7, dalam bahasa Inggris disebut seven.',
       ),
     ],
     sains: [
       q(
         'Kebun mini',
-        'Bagian tumbuhan yang menyerap air dari tanah adalah ...|Akar|Bunga|Buah|Air masuk terutama melalui akar.',
-        'Bagian yang biasanya berwarna hijau adalah ...|Daun|Akar|Biji|Daun hijau mengandung klorofil.',
-        'Apa sumber cahaya alami bagi tanaman?|Matahari|Tanah|Air|Tumbuhan menggunakan cahaya matahari untuk membuat makanan.',
+        'Bagian tumbuhan yang menyerap air dari tanah adalah ....|Akar|Bunga|Buah|Air dan mineral diserap terutama melalui akar.',
+        'Bagian tumbuhan yang umumnya berwarna hijau karena klorofil adalah ....|Daun|Akar|Biji|Daun hijau mengandung klorofil untuk fotosintesis.',
+        'Apa sumber cahaya alami bagi tanaman di halaman?|Matahari|Tanah|Air|Tumbuhan memakai cahaya Matahari untuk membuat makanan.',
+        'Mengapa tanaman di pot perlu disiram secara teratur?|Mendapat air untuk tumbuh|Agar pot berubah warna|Supaya tidak tertiup angin|Air membantu mengangkut zat hara dan fotosintesis.',
       ),
       pair(
         'Tempat hidup hewan',
@@ -1836,17 +6966,19 @@ const sets = [
       ),
       q(
         'Siang dan malam',
-        'Benda yang menghasilkan cahaya sendiri adalah ...|Matahari|Bulan|Bumi|Matahari merupakan bintang.',
-        'Benda langit yang mengelilingi Bumi adalah ...|Bulan|Mars|Venus|Bulan adalah satelit alami Bumi.',
-        'Apa yang menyebabkan siang dan malam?|Bumi berputar|Awan bergerak|Bulan berputar|Sisi Bumi yang menghadap Matahari mengalami siang.',
+        'Benda langit yang memancarkan cahaya sendiri adalah ....|Matahari|Bulan|Bumi|Matahari adalah bintang yang memancarkan cahayanya sendiri.',
+        'Satelit alami yang mengelilingi Bumi adalah ....|Bulan|Mars|Venus|Bulan mengorbit mengelilingi Bumi.',
+        'Apa yang menyebabkan pergantian siang dan malam?|Bumi berputar pada porosnya|Awan bergerak cepat|Bulan berhenti berputar|Sisi Bumi yang menghadap Matahari mengalami siang.',
+        'Ke arah manakah Matahari tampak terbit setiap pagi?|Timur|Barat|Utara|Karena Bumi berotasi dari barat ke timur, Matahari terbit di timur.',
       ),
     ],
     harmoni: [
       q(
         'Sahabat sekelas',
-        'Ada teman baru. Apa tindakan yang ramah?|Ajak berkenalan|Abaikan|Ejek|Menyapa membuat teman merasa diterima.',
-        'Saat teman berbicara, sebaiknya ...|Mendengarkan|Memotong|Berteriak|Setiap orang berhak didengar.',
-        'Teman berbeda hobi. Sikapmu ...|Menghargai|Memaksa|Menertawakan|Setiap orang boleh menyukai kegiatan berbeda.',
+        'Ada siswa baru di kelasmu. Tindakan yang ramah adalah ....|Mengajak berkenalan|Mengabaikan|Mengejek|Menyapa membuat teman baru merasa diterima.',
+        'Saat teman sedang berbicara, sikap yang sopan adalah ....|Mendengarkan|Memotong|Berteriak|Setiap orang berhak didengar sampai selesai.',
+        'Temanmu menyukai hobi yang berbeda darimu. Sikapmu adalah ....|Menghargai|Memaksa|Menertawakan|Setiap orang bebas memiliki kegemaran yang berbeda.',
+        'Kamu melihat teman kesulitan membawa tumpukan buku. Tindakanmu adalah ....|Menawarkan bantuan|Pura-pura tidak melihat|Menertawakan|Saling menolong mempererat persahabatan.',
       ),
       pair(
         'Pilih ungkapan',
@@ -1856,9 +6988,10 @@ const sets = [
       ),
       q(
         'Tanggung jawab tim',
-        'Siapa yang menjaga kebersihan kelas?|Semua warga kelas|Ketua saja|Guru saja|Kelas dipakai bersama dan dirawat bersama.',
-        'Menunggu giliran disebut ...|Mengantre|Berebut|Menyerobot|Antrean memberi kesempatan sesuai urutan.',
-        'Buku pinjaman sudah selesai dibaca. Apa berikutnya?|Kembalikan|Coret|Simpan selamanya|Buku pinjaman perlu dikembalikan tepat waktu.',
+        'Siapa yang bertanggung jawab menjaga kebersihan kelas?|Semua warga kelas|Ketua kelas saja|Guru saja|Kelas dipakai bersama dan dirawat bersama.',
+        'Menunggu giliran secara tertib disebut ....|Mengantre|Berebut|Menyerobot|Mengantre memberi kesempatan adil sesuai urutan.',
+        'Buku pinjaman perpustakaan sudah selesai dibaca. Langkah berikutnya adalah ....|Mengembalikan tepat waktu|Mencoret halaman|Menyimpan selamanya|Buku pinjaman harus dikembalikan agar teman lain dapat membacanya.',
+        'Saat bekerja kelompok, tugas sebaiknya ....|Dibagi secara adil|Dikerjakan satu anak saja|Ditunda sampai lupa|Pembagian tugas adil membuat semua anggota ikut belajar.',
       ),
     ],
   },
@@ -1867,47 +7000,53 @@ const sets = [
       pair('Pecahan dan persen', '1/2|50%', '1/4|25%', '3/4|75%'),
       q(
         'Waktu peluncuran',
-        'Roket terbang 2 jam. Berapa menit?|120|60|200|Satu jam 60 menit. Kalikan dengan dua.',
-        'Pesawat berangkat 07.15 dan tiba 08.00. Berapa menit perjalanannya?|45|55|75|Dari menit ke-15 sampai menit ke-60 ada 45 menit.',
-        'Tiga perjalanan masing-masing 30 menit. Berapa lama semuanya?|1 jam 30 menit|3 jam|60 menit|3 × 30 = 90 menit.',
+        'Roket terbang selama 2 jam. Berapa menit lama penerbangan itu?|120 menit|60 menit|200 menit|Satu jam sama dengan 60 menit, jadi 2 × 60 = 120 menit.',
+        'Pesawat berangkat pukul 07.15 dan tiba pukul 08.00. Berapa menit perjalanannya?|45 menit|55 menit|75 menit|Dari menit ke-15 sampai menit ke-60 ada 45 menit.',
+        'Tiga misi masing-masing berlangsung 30 menit. Berapa lama seluruhnya?|1 jam 30 menit|1 jam|3 jam|3 × 30 = 90 menit = 1 jam 30 menit.',
+        'Lampu mercusuar A berkedip tiap 3 detik dan B tiap 4 detik. Jika berkedip bersama sekarang, berapa detik lagi keduanya berkedip bersama?|12 detik|7 detik|24 detik|KPK dari 3 dan 4 adalah 12 detik.',
       ),
     ],
     kata: [
       q(
         'Membaca petunjuk',
-        '“Roket Koko meluncur cepat. Dalam sesaat, roket itu hilang di balik awan.” Apa gagasan utamanya?|Roket melaju cepat|Awan berubah warna|Koko berlari|Kalimat kedua menjelaskan kecepatan roket.',
-        'Sinonim cermat adalah ...|Teliti|Lalai|Ragu|Keduanya berarti berhati-hati dan saksama.',
-        'Mana kalimat efektif?|Murid membaca buku.|Para murid-murid membaca buku.|Semua para murid membaca buku.|Hindari penanda jamak yang berulang.',
+        '“Roket Koko meluncur cepat. Dalam sesaat, roket itu hilang di balik awan.” Ide pokok paragraf tersebut adalah ....|Roket melaju cepat|Awan berubah warna|Koko berlari di taman|Kalimat kedua menjelaskan betapa cepatnya roket meluncur.',
+        'Sinonim kata "cermat" adalah ....|Teliti|Lalai|Ragu|Cermat dan teliti sama-sama berarti berhati-hati dan saksama.',
+        'Manakah kalimat yang paling efektif?|Murid membaca buku.|Para murid-murid membaca buku.|Semua para murid membaca buku.|Hindari pengulangan penanda jamak.',
+        'Kalimat "Pohon kelapa melambai tertiup angin pantai" menggunakan majas ....|Personifikasi|Hiperbola|Simile|Pohon diberi perilaku manusia ("melambai").',
       ),
       pair('Makna serupa', 'Luas|Lapang', 'Sulit|Sukar', 'Gembira|Senang'),
       q(
         'Catatan perjalanan',
-        'Mana penulisan kata depan yang benar?|di planet|diplanet|di-planet|Kata depan di ditulis terpisah dari nama tempat.',
-        'Manakah kata baku?|Aktivitas|Aktifitas|Aktipitas|Bentuk bakunya adalah aktivitas.',
-        'Apa tujuan teks petunjuk?|Menjelaskan cara|Menceritakan mimpi|Menilai tokoh|Petunjuk memuat langkah untuk melakukan sesuatu.',
+        'Manakah penulisan kata depan tempat yang benar sesuai EYD V?|di planet|diplanet|di-planet|Kata depan "di" ditulis terpisah dari nama tempat.',
+        'Manakah bentuk kata baku sesuai KBBI?|Aktivitas|Aktifitas|Aktipitas|Bentuk baku dalam KBBI adalah aktivitas.',
+        'Tujuan utama teks prosedur atau petunjuk adalah ....|Menjelaskan langkah melakukan sesuatu|Menceritakan mimpi semalam|Menilai watak tokoh|Teks petunjuk memandu urutan langkah kerja.',
+        'Manakah kalimat yang memuat fakta terukur?|Suhu air mendidih 100 derajat Celsius.|Air hangat adalah yang paling enak.|Semua orang harus suka teh hangat.|Suhu 100°C dapat dibuktikan dengan termometer.',
       ),
     ],
     explorer: [
       q(
         'Mission control',
-        'She ... a star every night.|draws|draw|drawing|She dalam present simple memakai draws.',
-        'We ... ready.|are|is|am|We berpasangan dengan are.',
-        'A rocket can ...|fly|flies|flew|Setelah can gunakan kata kerja dasar.',
+        'Complete: "She ____ a star every night."|draws|draw|drawing|Subject "she" in Present Simple takes -s (draws).',
+        'Complete: "We ____ ready for launch."|are|is|am|"We" pairs with "are".',
+        'Complete: "A rocket can ____ very high."|fly|flies|flew|After "can", use the base verb "fly".',
+        'Complete: "____ your brother like astronomy?"|Does|Do|Are|"Your brother" is singular (he), so use "Does".',
       ),
       pair('Arah penerbangan', 'Left|Kiri', 'Right|Kanan', 'Straight ahead|Lurus ke depan'),
       q(
         'Space diary',
-        'Yesterday Koko ... a book.|read|reads|reading|Bentuk lampau read tetap ditulis read.',
-        'Half past nine berarti ...|09.30|09.15|10.30|Half past berarti lewat 30 menit.',
-        'There ... two planets.|are|is|am|Two planets berbentuk jamak.',
+        'Complete: "Yesterday, Koko ____ an interesting book."|read|reads|reading|The past form of "read" is also spelled "read".',
+        'What time is "half past nine"?|09:30|09:15|10:30|Half past nine means 30 minutes after 9.',
+        'Complete: "There ____ two planets in the picture."|are|is|am|"Two planets" is plural, so use "are".',
+        'Notice: "KEEP THE LAB CLEAN." What does it tell students to do?|Throw trash in the bin|Leave food on the desk|Turn off the computer|Keep clean means maintain tidiness and throw trash properly.',
       ),
     ],
     sains: [
       q(
         'Cahaya dan bayangan',
-        'Saat gerhana Matahari, benda yang berada di tengah adalah ...|Bulan|Bumi|Mars|Bulan menutupi cahaya Matahari dari sudut pandang pengamat di Bumi.',
-        'Bayangan inti yang gelap disebut ...|Umbra|Penumbra|Orbit|Umbra adalah bagian bayangan yang tertutup penuh.',
-        'Mengapa Bulan tampak terang?|Memantulkan cahaya Matahari|Membuat cahaya sendiri|Selalu terbakar|Permukaan Bulan memantulkan sinar Matahari.',
+        'Saat Gerhana Matahari, benda langit yang berada di tengah adalah ....|Bulan|Bumi|Mars|Bulan menutupi cahaya Matahari menuju Bumi.',
+        'Bayangan inti yang sangat gelap saat gerhana disebut ....|Umbra|Penumbra|Orbit|Umbra adalah bagian bayangan yang tertutup cahaya penuh.',
+        'Mengapa Bulan tampak bercahaya terang pada malam hari?|Memantulkan cahaya Matahari|Menghasilkan cahaya sendiri|Selalu terbakar di angkasa|Permukaan Bulan memantulkan sinar Matahari ke Bumi.',
+        'Pensil di dalam gelas berisi air tampak bengkok karena cahaya dapat ....|Dibiaskan|Diserap habis|Dibekukan|Cahaya berbelok saat melintasi udara ke air (pembiasan).',
       ),
       pair(
         'Perubahan wujud',
@@ -1917,24 +7056,27 @@ const sets = [
       ),
       q(
         'Energi dan gaya',
-        'Kutub magnet sejenis akan ...|Tolak-menolak|Tarik-menarik|Melebur|Dua kutub utara atau dua kutub selatan saling menolak.',
-        'Energi pada baterai sebelum dipakai tersimpan sebagai energi ...|Kimia|Bunyi|Gerak|Reaksi kimia pada baterai menghasilkan energi listrik.',
-        'Mengapa sepatu beralas kasar membantu kita berjalan?|Memperbesar gesekan|Menghilangkan gravitasi|Mengurangi massa|Permukaan kasar membantu sepatu mencengkeram lantai.',
+        'Kutub magnet yang sejenis jika didekatkan akan ....|Tolak-menolak|Tarik-menarik|Melebur|Dua kutub utara atau dua kutub selatan saling menolak.',
+        'Energi pada baterai sebelum digunakan tersimpan sebagai energi ....|Kimia|Bunyi|Gerak|Reaksi kimia di dalam baterai menghasilkan energi listrik.',
+        'Mengapa sepatu beralas beralur kasar membantu kita tidak tergelincir?|Memperbesar gaya gesek|Menghilangkan gravitasi|Mengurangi massa tubuh|Permukaan kasar memperbesar gesekan dengan lantai.',
+        'Pada rangkaian listrik paralel, jika satu lampu dilepas maka lampu lainnya ....|Tetap menyala|Ikut padam|Meledak|Setiap cabang paralel memiliki jalur arus sendiri.',
       ),
     ],
     harmoni: [
       q(
         'Forum bersama',
-        'Apa tujuan musyawarah?|Mencapai mufakat|Menang sendiri|Membatasi pendapat|Musyawarah mencari keputusan bersama.',
-        'Sikap adil saat diskusi adalah ...|Memberi giliran|Hanya mendengar ketua|Memotong teman|Semua anggota berhak menyampaikan pendapat.',
-        'Saat keputusan telah disepakati, kita ...|Menjalankannya|Meninggalkan tim|Mengejek teman|Kesepakatan perlu dilaksanakan dengan tanggung jawab.',
+        'Tujuan utama musyawarah adalah ....|Mencapai mufakat|Menang sendiri|Membatasi pendapat|Musyawarah mencari keputusan bersama yang adil.',
+        'Sikap adil saat memimpin diskusi adalah ....|Memberi giliran bicara|Hanya mendengar teman dekat|Memotong pendapat teman|Semua anggota berhak menyampaikan gagasannya.',
+        'Saat keputusan musyawarah telah disepakati, kita wajib ....|Melaksanakannya dengan tanggung jawab|Meninggalkan tim|Mengejek usulan teman|Kesepakatan bersama dijalankan dengan lapang dada.',
+        'Semboyan Bhinneka Tunggal Ika mengajarkan kita untuk ....|Menghargai keragaman Nusantara|Menolak budaya daerah lain|Memilih teman sedaerah saja|Perbedaan budaya justru memperkaya persatuan bangsa.',
       ),
       pair('Lambang Pancasila', 'Sila pertama|Bintang', 'Sila kedua|Rantai', 'Sila ketiga|Pohon beringin'),
       q(
         'Misi gotong royong',
-        'Contoh hak siswa adalah ...|Mendapat penjelasan|Merawat meja|Menaati tata tertib|Siswa berhak mendapat pembelajaran.',
-        'Merawat alat bersama termasuk ...|Kewajiban|Hadiah|Hukuman|Pemakai bertanggung jawab menjaga alat.',
-        'Manfaat bekerja sama adalah ...|Pekerjaan lebih ringan|Teman tersisih|Saling menyalahkan|Pembagian tugas mengurangi beban setiap anggota.',
+        'Contoh hak siswa di sekolah adalah ....|Mendapat penjelasan materi|Merawat meja kelas|Menaati tata tertib|Siswa berhak memperoleh pembelajaran dari guru.',
+        'Merawat alat praktikum bersama termasuk ....|Kewajiban|Hadiah|Hukuman|Pengguna bertanggung jawab menjaga fasilitas bersama.',
+        'Manfaat bekerja sama saat kerja bakti adalah ....|Pekerjaan terasa lebih ringan|Teman menjadi tersisih|Muncul rasa saling menyalahkan|Pembagian tugas mengurangi beban tiap anggota.',
+        'Melihat keran air di sekolah masih mengalir tanpa dipakai, tindakanmu adalah ....|Segera menutup keran|Membiarkan mengalir|Pergi tanpa peduli|Menghemat air adalah wujud peduli lingkungan.',
       ),
     ],
   },
@@ -1943,17 +7085,19 @@ const sets = [
       pair('Aljabar kilat', '2x = 14|x = 7', '3x + 1 = 10|x = 3', '5x − 10 = 0|x = 2'),
       q(
         'Logika lintasan',
-        'Roket menempuh 240 km dalam 3 menit dengan kecepatan tetap. Berapa km per menit?|80|720|60|Kecepatan = 240 ÷ 3 = 80 km per menit.',
-        'Pada skala 1 banding 500, panjang 4 cm mewakili berapa meter?|20|200|2|4 × 500 = 2000 cm = 20 m.',
-        'Peluang mengambil bola biru dari 3 bola biru dan 5 bola merah adalah ...|3/8|3/5|5/8|Ada 3 kemungkinan biru dari total 8 bola.',
+        'Roket menempuh 240 km dalam 3 menit dengan kecepatan tetap. Berapa km per menit kecepatannya?|80|60|720|Kecepatan = 240 ÷ 3 = 80 km per menit.',
+        'Pada skala 1 : 500, panjang 4 cm pada gambar mewakili berapa meter sebenarnya?|20 m|2 m|200 m|4 × 500 = 2.000 cm = 20 m.',
+        'Peluang mengambil bola biru dari 3 bola biru dan 5 bola merah adalah ....|3/8|3/5|5/8|Ada 3 bola biru dari total 8 bola.',
+        'Rata-rata 4 nilai adalah 80. Jika masuk 1 nilai baru yaitu 90, berapa rata-rata kelima nilai itu?|82|84|85|Total baru = (4 × 80) + 90 = 410; rata-rata = 410 ÷ 5 = 82.',
       ),
     ],
     kata: [
       q(
         'Laporan observasi',
-        'Kalimat yang dapat diuji lewat pengukuran adalah ...|Suhu ruang 25 derajat Celsius.|Ruang itu sangat nyaman.|Warnanya paling indah.|Suhu dapat diukur dengan termometer.',
-        'Konjungsi yang menyatakan sebab adalah ...|karena|meskipun|kemudian|Karena memperkenalkan alasan.',
-        'Dalam teks ilmiah, fungsi data adalah ...|Mendukung argumen|Menggantikan judul|Memperpanjang kalimat|Data menjadi bukti yang dapat diperiksa.',
+        'Kalimat yang dapat diuji kebenarannya melalui pengukuran adalah ....|Suhu ruang 25 derajat Celsius.|Ruang itu terasa sangat nyaman.|Warnanya paling indah di sekolah.|Suhu dapat diukur secara objektif dengan termometer.',
+        'Konjungsi yang menyatakan hubungan sebab adalah ....|karena|meskipun|kemudian|Kata "karena" memperkenalkan alasan atau sebab.',
+        'Dalam laporan ilmiah, fungsi utama data hasil pengamatan adalah ....|Mendukung simpulan secara objektif|Menggantikan judul laporan|Memperpanjang paragraf|Data menjadi bukti yang dapat diperiksa ulang.',
+        'Manakah pasangan kata baku yang keduanya benar sesuai KBBI?|Analisis dan praktik|Analisa dan praktek|Analisis dan praktek|Bentuk baku KBBI adalah analisis dan praktik.',
       ),
       pair(
         'Bahasa ilmiah',
@@ -1963,47 +7107,53 @@ const sets = [
       ),
       q(
         'Sunting pesan',
-        'Kata baku yang tepat adalah ...|Risiko|Resiko|Riziko|Bentuk bakunya risiko.',
-        'Kalimat hemat kata adalah ...|Tim membahas rute.|Tim membahas tentang rute.|Tim membahas soal tentang rute.|Membahas langsung diikuti objek.',
-        'Manakah kalimat pasif?|Data diperiksa Koko.|Koko memeriksa data.|Koko sedang bekerja.|Pada bentuk pasif, subjek dikenai tindakan.',
+        'Bentuk kata baku yang tepat sesuai KBBI adalah ....|Risiko|Resiko|Riziko|Bentuk baku yang benar adalah risiko.',
+        'Manakah kalimat yang paling hemat dan efektif?|Tim membahas rute penerbangan.|Tim membahas tentang rute penerbangan.|Tim membahas soal tentang rute penerbangan.|Kata kerja "membahas" langsung diikuti objek tanpa "tentang".',
+        'Manakah yang merupakan kalimat pasif?|Data diperiksa oleh Koko.|Koko memeriksa data.|Koko sedang bekerja di lab.|Pada kalimat pasif, subjek dikenai tindakan (berawalan di-).',
+        'Manakah penulisan yang sesuai EYD Edisi V?|di antara kita|diantara kita|di-antara kita|Kata depan "di" yang menunjukkan posisi ditulis terpisah.',
       ),
     ],
     explorer: [
       q(
         'Captain’s log',
-        'If it rains, we ... stay inside.|will|would have|did|First conditional uses if plus present tense, then will.',
-        'Koko has lived here ... 2020.|since|for|during|Since menunjukkan titik awal waktu.',
-        'The stars ... bright last night.|were|was|are|Stars berbentuk jamak dan last night menunjukkan waktu lampau.',
+        'Complete: "If it rains tomorrow, we ____ stay inside."|will|did|would have|First conditional uses "if + present simple, will + base verb".',
+        'Complete: "Koko has lived in this station ____ 2020."|since|for|during|"Since" marks the starting point of time.',
+        'Complete: "The stars ____ very bright last night."|were|was|are|"Stars" is plural and "last night" is past tense.',
+        'Complete: "Neither too fast ____ too slow is safe for landing."|nor|or|and|"Neither" always pairs with "nor".',
       ),
       pair('Irregular verbs', 'Go|Went', 'Write|Wrote', 'See|Saw'),
       q(
         'Radio messages',
-        'The rocket ... by the crew yesterday.|was checked|checks|will check|Past passive memakai was atau were dan past participle.',
-        'She is interested ... science.|in|at|to|The expression is interested in.',
-        'Which word means reliable?|Trustworthy|Uncertain|Careless|Reliable describes someone you can trust.',
+        'Complete: "The rocket ____ by the crew yesterday."|was checked|checks|will check|Past passive uses "was/were + past participle".',
+        'Complete: "She is very interested ____ space science."|in|at|to|The correct collocation is "interested in".',
+        'Which word means the same as "reliable"?|Trustworthy|Uncertain|Careless|Reliable describes someone or something you can trust.',
+        'Message: "Launch delayed by 45 minutes from 09:30." What is the new launch time?|10:15|10:05|10:45|09:30 + 45 minutes = 10:15.',
       ),
     ],
     sains: [
       q(
         'Gaya dan energi',
-        'Sebuah benda bermassa 2 kg mengalami percepatan 3 m/s². Besar resultan gayanya ...|6 N|5 N|1,5 N|F = m × a = 2 × 3 = 6 N.',
-        'Alat untuk mengukur arus listrik adalah ...|Amperemeter|Voltmeter|Barometer|Arus dinyatakan dalam ampere.',
-        'Gelombang mana yang dapat merambat di ruang hampa?|Cahaya|Bunyi|Gelombang air|Gelombang elektromagnetik tidak membutuhkan medium.',
+        'Sebuah benda bermassa 2 kg mengalami percepatan 3 m/s². Besar resultan gayanya adalah ....|6 N|1,5 N|5 N|Gunakan Hukum II Newton: F = m × a = 2 × 3 = 6 N.',
+        'Alat untuk mengukur kuat arus listrik adalah ....|Amperemeter|Voltmeter|Barometer|Kuat arus listrik berunit ampere dan diukur dengan amperemeter.',
+        'Gelombang manakah yang dapat merambat di ruang hampa?|Cahaya|Bunyi|Gelombang air|Cahaya adalah gelombang elektromagnetik yang tidak memerlukan medium.',
+        'Jika kutub Utara magnet didekatkan ke kutub Selatan magnet lain, keduanya akan ....|Tarik-menarik|Tolak-menolak|Kehilangan sifat magnet|Kutub magnet tak senama saling tarik-menarik.',
       ),
       pair('Satuan SI', 'Energi|Joule', 'Daya|Watt', 'Frekuensi|Hertz'),
       q(
         'Jejak energi',
-        'Benda 2 kg bergerak 4 m/s. Energi kinetiknya ...|16 J|8 J|32 J|Setengah kali massa kali kuadrat kecepatan menghasilkan 16 J.',
-        'Rangkaian seri memiliki arus yang ...|Sama di tiap komponen|Terbagi rata|Selalu nol|Hanya ada satu jalur arus dalam rangkaian seri.',
-        'Perpindahan panas Matahari ke Bumi melalui ...|Radiasi|Konduksi|Konveksi|Radiasi dapat merambat di ruang hampa.',
+        'Benda bermassa 2 kg bergerak dengan kelajuan 4 m/s. Energi kinetiknya adalah ....|16 J|8 J|32 J|Ek = 1/2 × m × v² = 1/2 × 2 × 16 = 16 J.',
+        'Pada rangkaian listrik seri, kuat arus yang mengalir di tiap komponen adalah ....|Sama besar|Terbagi berbeda|Selalu nol|Rangkaian seri hanya memiliki satu jalur aliran arus.',
+        'Perpindahan kalor dari Matahari ke Bumi menembus ruang hampa terjadi secara ....|Radiasi|Konduksi|Konveksi|Radiasi tidak membutuhkan medium perantara.',
+        'Pada ekosistem sawah, penurunan drastis populasi ular dalam jangka pendek menyebabkan populasi tikus ....|Meningkat|Tetap sama|Menghilang seketika|Berkurangnya pemangsa membuat jumlah mangsa meningkat.',
       ),
     ],
     harmoni: [
       q(
         'Ruang diskusi',
-        'Sebuah usulan ditolak. Tindakan yang membangun adalah ...|Meminta alasan dan meninjau data|Menyerang pribadi|Keluar dari tim|Kritik terhadap gagasan dapat dipakai untuk memperbaiki usulan.',
-        'Mengapa notulen rapat penting?|Mencatat kesepakatan|Menentukan pemenang|Membatasi peserta|Catatan membantu anggota mengingat tanggung jawabnya.',
-        'Cara menanggapi pendapat berbeda adalah ...|Tanyakan dasarnya|Putus pembicaraan|Abaikan pembicara|Pertanyaan membantu kita memahami alasan orang lain.',
+        'Sebuah usulan ditolak dalam rapat. Tindakan yang membangun adalah ....|Meminta alasan dan meninjau data|Menyerang pribadi teman|Keluar dari tim|Kritik berbasis data membantu memperbaiki gagasan bersama.',
+        'Mengapa notulen rapat penting dibuat?|Mencatat kesepakatan dan tugas|Menentukan siapa pemenang|Membatasi jumlah peserta|Notulen membantu seluruh anggota mengingat keputusan bersama.',
+        'Cara santun menanggapi pendapat yang berbeda adalah ....|Menanyakan dasar alasannya|Memutus pembicaraan|Mengabaikan pembicara|Bertanya membantu kita memahami sudut pandang orang lain.',
+        'Apabila mufakat belum tercapai setelah diskusi panjang, langkah demokratis berikutnya adalah ....|Pemungutan suara secara adil|Memaksakan kehendak ketua|Membatalkan seluruh kegiatan|Voting jujur menjadi alternatif demokratis setelah musyawarah.',
       ),
       pair(
         'Kehidupan bersama',
@@ -2013,9 +7163,10 @@ const sets = [
       ),
       q(
         'Warga digital',
-        'Pesan belum jelas asalnya. Apa langkah awal?|Periksa sumber|Segera teruskan|Ubah judulnya|Cari sumber asli dan bandingkan informasi.',
-        'Sebelum memasang foto teman, kita perlu ...|Meminta izin|Memberi filter|Menambah musik|Izin menghormati pilihan teman.',
-        'Cara menghargai karya teman adalah ...|Mencantumkan pencipta dan meminta izin|Menghapus nama|Mengaku pembuat|Pengakuan dan izin menghormati pencipta.',
+        'Kamu menerima pesan berantai tanpa sumber jelas. Langkah awal paling bijak adalah ....|Memeriksa ke sumber resmi|Segera meneruskan ke grup|Mengubah judulnya|Verifikasi ke sumber tepercaya mencegah penyebaran hoaks.',
+        'Sebelum mengunggah foto teman di ruang publik digital, kita perlu ....|Meminta izin terlebih dahulu|Menambah filter warna|Menambah musik latar|Meminta izin menghormati hak privasi teman.',
+        'Cara menghargai karya digital atau tulisan milik teman adalah ....|Mencantumkan nama pembuat dan meminta izin|Menghapus nama pembuatnya|Mengakui sebagai karya sendiri|Mencantumkan kredit menghormati hak cipta.',
+        'Ketika terjadi perbedaan pendapat di kolom komentar daring, etika warga digital adalah ....|Menyampaikan tanggapan santun tanpa menghina|Memakai kata kasar agar menang|Menyebarkan data pribadi lawan bicara|Etika digital mengutamakan kesantunan dan penghormatan privasi.',
       ),
     ],
   },
@@ -2039,7 +7190,7 @@ function missions(planet, n) {
 
 
 
-// Ringkasan ditulis untuk anak. Rujukan dan batas ilustrasi dicatat di NUSANTARA.md.
+// Ringkasan ditulis untuk anak dan diselaraskan dengan EYD Edisi V. Rujukan dicatat di NUSANTARA.md.
 const houses = {
   angka: {
     name: 'Rumah Gadang',
@@ -2051,7 +7202,7 @@ const houses = {
     fact: 'Di halaman Rumah Gadang, kita bisa menemukan rangkiang, bangunan kecil untuk menyimpan padi. Coba bayangkan berapa banyak padi yang bisa disimpan di sana.',
     clue: 'Cari rumah dengan deretan ujung atap runcing seperti tanduk.',
     check:
-      'Ujung atap Rumah Gadang yang runcing disebut ...|Gonjong|Tangga|Pintu|Gonjong adalah bagian atap yang melengkung dan meruncing.',
+      'Ujung atap Rumah Gadang yang runcing disebut ....|Gonjong|Tangga|Pintu|Gonjong adalah bagian atap yang melengkung dan meruncing.',
   },
   kata: {
     name: 'Tongkonan',
@@ -2060,10 +7211,10 @@ const houses = {
     people: 'Toraja',
     story:
       'Lihat kedua ujung atap Tongkonan yang menjulang. Lengkungnya mirip perahu. Di bawahnya, tiang-tiang kayu menopang lantai rumah.',
-    fact: 'Dinding Tongkonan dapat dihiasi ukiran merah, kuning dan hitam. Coba ceritakan satu bagian rumah ini kepada teman tanpa menyebut namanya.',
+    fact: 'Dinding Tongkonan dapat dihiasi ukiran merah, kuning, dan hitam. Coba ceritakan satu bagian rumah ini kepada teman tanpa menyebut namanya.',
     clue: 'Pilih rumah panggung dengan satu atap besar melengkung seperti perahu.',
     check:
-      'Lengkung atap Tongkonan mirip ...|Perahu|Bola|Meja|Perhatikan dua ujung atap yang terangkat seperti haluan dan buritan perahu.',
+      'Lengkung atap Tongkonan mirip ....|Perahu|Bola|Meja|Perhatikan dua ujung atap yang terangkat seperti haluan dan buritan perahu.',
   },
   explorer: {
     name: 'Honai',
@@ -2103,7 +7254,7 @@ const houses = {
   },
 };
 
-// Misi pertama mengenalkan gambar, wilayah dan ciri khas. Materi ini sama di setiap jenjang.
+// Misi pertama mengenalkan gambar, wilayah, dan ciri khas. Materi ini sama di setiap jenjang.
 function recognizeHouse(p) {
   const h = p.house,
     ids = Object.keys(houses),
@@ -2131,8 +7282,8 @@ const localLessons = {
       pair('Pasangkan jumlah', 'Satu|1', 'Dua|2', 'Tiga|3'),
       missionQuiz(
         'Hitung bersama Koko',
-        'Ada satu tamu. Datang satu lagi. Ada berapa tamu?|2|1|3|Satu ditambah satu menjadi dua.',
-        'Koko membawa tiga bunga ke Rumah Gadang. Satu diberikan ke teman. Sisa berapa?|2|3|1|Dari tiga bunga, ambil satu. Tersisa dua.',
+        'Ada satu tamu. Datang satu lagi. Ada berapa tamu sekarang?|2|1|3|Satu ditambah satu menjadi dua.',
+        'Koko membawa tiga bunga ke Rumah Gadang. Satu diberikan kepada teman. Sisa berapa?|2|1|3|Dari tiga bunga, ambil satu sehingga tersisa dua.',
         'Ada dua gambar Rumah Gadang dan satu gambar Joglo. Berapa gambar semuanya?|3|1|2|Dua ditambah satu menjadi tiga.',
       ),
     ],
@@ -2140,8 +7291,8 @@ const localLessons = {
       pair('Kode anak tangga', '2 + 1|3', '4 + 2|6', '5 − 1|4'),
       missionQuiz(
         'Pola gonjong',
-        'Koko menggambar dua Rumah Gadang. Setiap gambar punya empat gonjong. Berapa gonjong seluruhnya?|8|6|4|Jumlahkan empat dan empat.',
-        'Di halaman ada 9 ikat padi. Tiga dibawa ke rangkiang. Berapa yang masih di halaman?|6|12|5|Di halaman tersisa 9 − 3 = 6 ikat.',
+        'Koko menggambar dua Rumah Gadang. Setiap gambar punya empat gonjong. Berapa gonjong seluruhnya?|8|4|6|Jumlahkan empat dan empat sehingga menjadi delapan.',
+        'Di halaman ada 9 ikat padi. Tiga ikat dibawa ke rangkiang. Berapa yang masih di halaman?|6|5|12|Di halaman tersisa 9 − 3 = 6 ikat.',
         'Pola hiasan Koko adalah merah, kuning, merah, kuning. Apa warna berikutnya?|Merah|Kuning|Hijau|Pola dua warna dimulai lagi dari merah.',
       ),
     ],
@@ -2149,9 +7300,9 @@ const localLessons = {
       pair('Bagian dari hiasan', '1 dari 2|50%', '1 dari 4|25%', '3 dari 4|75%'),
       missionQuiz(
         'Denah Rumah Gadang',
-        'Koko menggambar lantai persegi panjang berukuran 12 cm dan 5 cm. Berapa luas gambar?|60 cm²|34 cm²|17 cm²|Luas persegi panjang adalah panjang kali lebar. Hasilnya 12 × 5 = 60 cm².',
-        'Berapa keliling gambar berukuran 12 cm dan 5 cm itu?|34 cm|60 cm|17 cm|Jumlahkan keempat sisi. 12 + 5 + 12 + 5 = 34 cm.',
-        'Dari 24 motif yang digambar, seperempatnya merah. Berapa motif merah?|6|4|8|Seperempat dari 24 adalah 24 dibagi 4, yaitu 6.',
+        'Koko menggambar lantai persegi panjang berukuran 12 cm dan 5 cm. Berapakah luas gambar itu?|60 cm²|17 cm²|34 cm²|Luas persegi panjang adalah panjang kali lebar: 12 × 5 = 60 cm².',
+        'Berapakah keliling gambar berukuran 12 cm dan 5 cm itu?|34 cm|17 cm|60 cm|Jumlahkan keempat sisinya: 12 + 5 + 12 + 5 = 34 cm.',
+        'Dari 24 motif yang digambar, seperempatnya berwarna merah. Berapa banyak motif merah?|6|4|8|Seperempat dari 24 adalah 24 ÷ 4 = 6.',
       ),
     ],
     [
@@ -2163,9 +7314,9 @@ const localLessons = {
       ),
       missionQuiz(
         'Arsitek cilik Minang',
-        'Panjang denah 9 cm dengan skala 1 banding 200. Berapa panjang sebenarnya?|18 m|1,8 m|180 m|9 × 200 = 1.800 cm. Setiap 100 cm sama dengan 1 m.',
-        'Model rumah memiliki panjang 8 cm dan lebar 5 cm. Jika kedua ukuran dilipatgandakan, luas menjadi ...|4 kali|2 kali|8 kali|Panjang dan lebar sama-sama dikali dua. Luas dikali 2 × 2.',
-        'Tiga gambar rumah memiliki 2, 4 dan 6 gonjong. Berapa rata-ratanya?|4|6|3|Jumlahnya 12. Bagi dengan banyaknya gambar, yaitu 3.',
+        'Panjang denah 9 cm dengan skala 1 : 200. Berapakah panjang sebenarnya?|18 m|1,8 m|180 m|9 × 200 = 1.800 cm. Setiap 100 cm sama dengan 1 m.',
+        'Model rumah memiliki panjang 8 cm dan lebar 5 cm. Jika kedua ukuran dilipatgandakan, luasnya menjadi ....|4 kali|2 kali|8 kali|Panjang dan lebar sama-sama dikali dua, sehingga luas dikali 2 × 2 = 4 kali.',
+        'Tiga gambar rumah memiliki 2, 4, dan 6 gonjong. Berapakah rata-ratanya?|4|3|6|Jumlahnya 12, dibagi 3 gambar menghasilkan 4.',
       ),
     ],
   ],
@@ -2174,17 +7325,17 @@ const localLessons = {
       pair('Huruf awal', 'Atap|A', 'Rumah|R', 'Tiang|T'),
       missionQuiz(
         'Bunyi di Tongkonan',
-        'Kata Toraja mulai dengan huruf apa?|T|J|R|Dengarkan bunyi pertama To-ra-ja.',
-        'Lengkapi a…ap agar menjadi atap.|t|b|m|Huruf t melengkapi a-t-a-p.',
-        'Mana yang berbunyi sama di akhir dengan kata kayu?|Layu|Meja|Padi|Kayu dan layu sama-sama berakhir dengan bunyi ayu.',
+        'Kata Toraja dimulai dengan huruf apa?|T|J|R|Dengarkan bunyi pertama To-ra-ja.',
+        'Lengkapi kata a...ap agar menjadi atap.|t|b|m|Huruf t melengkapi a-t-a-p.',
+        'Kata manakah yang berbunyi sama di akhir dengan kata kayu?|Layu|Meja|Padi|Kayu dan layu sama-sama berakhir dengan bunyi ayu.',
       ),
     ],
     [
       pair('Merangkai kata', 'To + raja|Toraja', 'Ru + mah|Rumah', 'U + kiran|Ukiran'),
       missionQuiz(
         'Cerita di bawah atap',
-        '“Nina melihat ukiran di dinding Tongkonan.” Siapa yang melihat ukiran?|Nina|Koko|Ibu|Nama orang yang melakukan kegiatan adalah Nina.',
-        'Kata yang menggambarkan bentuk atap Tongkonan adalah ...|Melengkung|Berlari|Bernyanyi|Melengkung menjelaskan bentuk atap.',
+        '“Nina melihat ukiran di dinding Tongkonan.” Siapakah yang melihat ukiran?|Nina|Koko|Ibu|Pelaku yang melakukan kegiatan dalam kalimat adalah Nina.',
+        'Kata yang menggambarkan bentuk atap Tongkonan adalah ....|Melengkung|Berlari|Bernyanyi|Melengkung menjelaskan bentuk atap.',
         'Pilih kalimat tanya yang tepat.|Di mana Tongkonan berada?|Apa warna ukiran.|Atap itu tinggi!|Kalimat tanya diakhiri tanda tanya.',
       ),
     ],
@@ -2192,9 +7343,9 @@ const localLessons = {
       pair('Ragam kata', 'Mengukir|Kata kerja', 'Tiang|Kata benda', 'Tinggi|Kata sifat'),
       missionQuiz(
         'Menulis deskripsi',
-        '“Atap Tongkonan bagaikan perahu.” Kata yang menunjukkan perbandingan adalah ...|Bagaikan|Atap|Tongkonan|Bagaikan menghubungkan dua hal yang dibandingkan.',
-        'Kalimat mana yang berisi pendapat?|Ukirannya paling indah.|Atapnya melengkung.|Rumah itu bertiang.|Paling indah merupakan penilaian pribadi.',
-        'Pilih penulisan yang tepat.|di Sulawesi Selatan|di sulawesi selatan|diSulawesi Selatan|Kata depan di ditulis terpisah. Nama wilayah diawali huruf kapital.',
+        '“Atap Tongkonan bagaikan perahu.” Kata yang menunjukkan perbandingan adalah ....|Bagaikan|Atap|Tongkonan|Bagaikan menghubungkan dua hal yang dibandingkan.',
+        'Kalimat manakah yang berisi pendapat (opini)?|Ukirannya paling indah.|Atapnya melengkung.|Rumah itu bertiang.|Frasa "paling indah" merupakan penilaian pribadi.',
+        'Pilih penulisan yang tepat sesuai EYD V.|di Sulawesi Selatan|di sulawesi selatan|diSulawesi Selatan|Kata depan "di" ditulis terpisah dan nama wilayah diawali huruf kapital.',
       ),
     ],
     [
@@ -2206,9 +7357,9 @@ const localLessons = {
       ),
       missionQuiz(
         'Catatan pengamat',
-        '“Atap Tongkonan melengkung seperti perahu.” Majas yang dipakai ialah ...|Perumpamaan|Personifikasi|Hiperbola|Kata seperti menunjukkan perbandingan secara langsung.',
-        'Manakah pernyataan paling objektif untuk laporan pengamatan?|Ada ukiran pada dinding.|Ukirannya sungguh memesona.|Atap ini yang terbaik.|Keberadaan ukiran dapat diperiksa lewat pengamatan.',
-        '“Tiang menyangga lantai. ... bagian bawahnya terbuka.” Penghubung yang menandai informasi tambahan adalah ...|Selain itu,|Namun,|Sebaliknya,|Kedua kalimat memberi informasi yang saling melengkapi.',
+        '“Atap Tongkonan melengkung seperti perahu.” Majas yang dipakai adalah ....|Perumpamaan|Personifikasi|Hiperbola|Kata "seperti" menandai perbandingan langsung (simile/perumpamaan).',
+        'Manakah pernyataan paling objektif untuk laporan pengamatan?|Ada ukiran pada dinding.|Ukirannya sungguh memesona.|Atap ini yang terbaik.|Keberadaan ukiran dapat diperiksa langsung lewat pengamatan.',
+        '“Tiang menyangga lantai. ... bagian bawahnya terbuka.” Penghubung penanda informasi tambahan adalah ....|Selain itu,|Namun,|Sebaliknya,|Kedua kalimat memberi informasi yang saling melengkapi.',
       ),
     ],
   ],
@@ -2217,9 +7368,9 @@ const localLessons = {
       pair('Kata pertamaku', 'House|Rumah', 'Roof|Atap', 'Door|Pintu'),
       missionQuiz(
         'Hello, Honai!',
-        'Apa arti house?|Rumah|Daun|Buku|House berarti rumah.',
+        'Apa arti kata "house"?|Rumah|Daun|Buku|House berarti rumah.',
         'Koko menunjuk pintu. Apa bahasa Inggrisnya?|Door|Sky|Star|Door berarti pintu.',
-        'Mana kata bahasa Inggris untuk bulat?|Round|Red|Big|Round berarti bulat. Bentuk Honai bulat.',
+        'Mana kata bahasa Inggris untuk bulat?|Round|Red|Big|Round berarti bulat, seperti bentuk Honai.',
       ),
     ],
     [
@@ -2227,7 +7378,7 @@ const localLessons = {
       missionQuiz(
         'My round house',
         '“The house is round.” Apa bentuk rumah itu?|Bulat|Persegi|Segitiga|Round berarti bulat.',
-        '“The door is small.” Kata small berarti ...|Kecil|Besar|Tinggi|Small dan big berlawanan arti.',
+        '“The door is small.” Kata "small" berarti ....|Kecil|Besar|Tinggi|Small dan big berlawanan arti.',
         'Apa bahasa Inggris untuk kayu?|Wood|Water|Wind|Wood berarti kayu, bahan dinding Honai.',
       ),
     ],
@@ -2235,9 +7386,9 @@ const localLessons = {
       pair('Kamus kecil Papua', 'Straw|Jerami', 'Wood|Kayu', 'Warm|Hangat'),
       missionQuiz(
         'Describe a Honai',
-        '“A Honai ... a round shape.” Pilih kata yang tepat.|has|have|having|A Honai adalah subjek tunggal sehingga memakai has.',
-        '“The roof is made of straw.” Apa bahan atap ini?|Jerami|Batu|Besi|Made of menyatakan bahan. Straw berarti jerami.',
-        'Mana kalimat tanya yang tepat?|Is the house warm?|Are the house warm?|Is warm the house?|Untuk pertanyaan ini, letakkan is sebelum the house dan warm setelahnya.',
+        '“A Honai ____ a round shape.” Pilih kata yang tepat.|has|have|having|A Honai adalah subjek tunggal sehingga memakai has.',
+        '“The roof is made of straw.” Apa bahan atap ini?|Jerami|Batu|Besi|Made of menyatakan bahan; straw berarti jerami.',
+        'Mana kalimat tanya yang tepat?|Is the house warm?|Are the house warm?|Is warm the house?|Letakkan "Is" sebelum subjek tunggal "the house" lalu "warm".',
       ),
     ],
     [
@@ -2249,9 +7400,9 @@ const localLessons = {
       ),
       missionQuiz(
         'A guide to Honai',
-        '“People build the walls with wood.” Choose the passive form.|The walls are built with wood.|The walls is built with wood.|The walls are build with wood.|Walls is plural. Use are and the past participle built.',
-        '“It is cold outside, ... the inside feels warm.” Choose a contrast.|but|because|so|But connects two contrasting ideas.',
-        '“The thick roof helps keep the house warm.” What is the purpose of the roof in this sentence?|To retain heat|To let rain in|To cool the room|To retain heat means to keep warmth inside.',
+        '“People build the walls with wood.” Choose the passive form.|The walls are built with wood.|The walls is built with wood.|The walls are build with wood.|"Walls" is plural, so use "are" and the past participle "built".',
+        '“It is cold outside, ____ the inside feels warm.” Choose a contrast.|but|because|so|"But" connects two contrasting ideas.',
+        '“The thick roof helps keep the house warm.” What is the purpose of the roof in this sentence?|To retain heat|To let rain in|To cool the room|"To retain heat" means to keep warmth inside.',
       ),
     ],
   ],
@@ -2260,18 +7411,18 @@ const localLessons = {
       pair('Di pendopo', 'Mata|Melihat', 'Telinga|Mendengar', 'Kulit|Meraba'),
       missionQuiz(
         'Teduh di Joglo',
-        'Bagian yang ada di atas kepala saat kita berteduh adalah ...|Atap|Lantai|Rumput|Atap berada di atas kita.',
-        'Kita berdiri di atas bagian apa di pendopo?|Lantai|Atap|Awan|Lantai ada di bawah kaki.',
-        'Apa yang bisa kita rasakan saat angin bertiup?|Hembusan udara|Warna merah|Cahaya biru|Kulit kita dapat merasakan gerakan udara.',
+        'Bagian yang ada di atas kepala saat kita berteduh adalah ....|Atap|Lantai|Rumput|Atap menaungi kita dari panas dan hujan.',
+        'Kita berdiri di atas bagian apa di pendopo?|Lantai|Atap|Awan|Lantai berada di bawah kaki.',
+        'Apa yang bisa kita rasakan pada kulit saat angin bertiup?|Embusan udara|Warna merah|Cahaya biru|Kulit kita merasakan embusan udara yang bergerak.',
       ),
     ],
     [
       pair('Bagian dan fungsi', 'Atap|Menaungi', 'Tiang|Menopang', 'Lantai|Tempat berpijak'),
       missionQuiz(
         'Mengamati pendopo',
-        'Apa yang membuat bagian bawah atap terasa teduh?|Sinar matahari terhalang|Lantai berbunyi|Tiang bertambah tinggi|Atap menghalangi cahaya langsung dari Matahari.',
+        'Apa yang membuat bagian bawah atap terasa teduh?|Sinar Matahari terhalang|Lantai berbunyi|Tiang bertambah tinggi|Atap menghalangi cahaya langsung dari Matahari.',
         'Kertas tipis di pendopo bergerak saat tertiup angin. Apa penyebabnya?|Udara bergerak|Warna kertas|Bentuk lantai|Aliran udara mendorong kertas.',
-        'Bahan mana yang cocok untuk model tiang kecil yang kokoh?|Stik kayu|Kapas lepas|Air|Stik kayu lebih kaku dan dapat menahan beban kecil.',
+        'Bahan manakah yang cocok untuk model tiang kecil yang kukuh?|Stik kayu|Kapas lepas|Air|Stik kayu lebih kaku dan dapat menahan beban kecil.',
       ),
     ],
     [
@@ -2283,18 +7434,18 @@ const localLessons = {
       ),
       missionQuiz(
         'Atap dan lingkungan',
-        'Bagian samping pendopo yang terbuka membantu ...|Udara mengalir|Menghentikan semua angin|Menghasilkan listrik|Udara dapat bergerak melewati bukaan.',
-        'Mengapa air hujan dapat mengalir dari bagian atas atap miring ke tepi?|Tarikan gravitasi|Tarikan magnet|Pantulan cahaya|Gravitasi menarik air ke tempat lebih rendah.',
-        'Untuk membandingkan suhu di tempat teduh dan di bawah matahari, gunakan ...|Termometer|Kompas|Penggaris|Termometer digunakan untuk mengukur suhu.',
+        'Bagian samping pendopo yang terbuka membantu ....|Udara mengalir|Menghentikan semua angin|Menghasilkan listrik|Udara segar dapat bergerak melewati sisi terbuka.',
+        'Mengapa air hujan dapat mengalir dari bagian atas atap miring ke tepi?|Tarikan gravitasi|Tarikan magnet|Pantulan cahaya|Gravitasi menarik air menuju tempat yang lebih rendah.',
+        'Untuk membandingkan suhu di tempat teduh dan di bawah Matahari, gunakan ....|Termometer|Kompas|Penggaris|Termometer digunakan untuk mengukur suhu.',
       ),
     ],
     [
       pair('Besaran dan satuan', 'Gaya|Newton', 'Tekanan|Pascal', 'Luas|Meter persegi'),
       missionQuiz(
         'Beban pada model Joglo',
-        'Empat tiang model memikul beban 80 N secara merata. Berapa gaya pada tiap tiang?|20 N|40 N|320 N|Bagi 80 N dengan empat penyangga.',
-        'Kaki satu tiang model mendapat gaya 20 N. Luas alas 0,01 m². Berapa tekanannya?|2.000 Pa|200 Pa|0,2 Pa|Tekanan sama dengan gaya dibagi luas. 20 dibagi 0,01 menghasilkan 2.000 Pa.',
-        'Jika gaya tetap dan luas alas menjadi dua kali semula, tekanannya ...|Menjadi setengah|Menjadi dua kali|Tetap|Tekanan berbanding terbalik dengan luas untuk gaya yang sama.',
+        'Empat tiang model memikul beban 80 N secara merata. Berapakah gaya pada tiap tiang?|20 N|40 N|320 N|Bagi 80 N secara merata ke empat tiang: 80 ÷ 4 = 20 N.',
+        'Kaki satu tiang model mendapat gaya 20 N dengan luas alas 0,01 m². Berapakah tekanannya?|2.000 Pa|0,2 Pa|200 Pa|Tekanan = gaya ÷ luas = 20 ÷ 0,01 = 2.000 Pa.',
+        'Jika gaya tetap dan luas alas menjadi dua kali semula, tekanannya ....|Menjadi setengah|Menjadi dua kali|Tetap|Tekanan berbanding terbalik dengan luas bidang tekan.',
       ),
     ],
   ],
@@ -2303,18 +7454,18 @@ const localLessons = {
       pair('Kata ramah', 'Dibantu|Terima kasih', 'Bersalah|Maaf', 'Minta bantuan|Tolong'),
       missionQuiz(
         'Bertamu ke Betang',
-        'Sebelum masuk ke rumah orang lain, kita ...|Minta izin|Berteriak|Berlari masuk|Meminta izin menunjukkan sikap sopan.',
-        'Teman ingin memakai mainan yang sama. Apa yang bisa kita lakukan?|Bergiliran|Berebut|Menyembunyikan|Bergiliran memberi kesempatan kepada semua.',
-        'Kita selesai bermain. Apa yang dilakukan bersama?|Merapikan mainan|Membuang mainan|Meninggalkan semua|Merapikan bersama membuat ruang nyaman.',
+        'Sebelum masuk ke rumah orang lain, sebaiknya kita ....|Meminta izin|Berteriak|Berlari masuk|Meminta izin menunjukkan sikap sopan.',
+        'Teman ingin memakai mainan yang sama. Apa yang bisa kita lakukan?|Bergiliran|Berebut|Menyembunyikan|Bergiliran memberi kesempatan adil kepada semua.',
+        'Kita selesai bermain bersama. Apa yang dilakukan berikutnya?|Merapikan mainan|Membuang mainan|Meninggalkan semua|Merapikan bersama membuat ruang tetap nyaman.',
       ),
     ],
     [
       pair('Hidup rukun', 'Berbeda ide|Berdiskusi', 'Lantai kotor|Menyapu', 'Teman bicara|Mendengarkan'),
       missionQuiz(
         'Berbagi ruang',
-        'Dua keluarga ingin memakai ruang bersama pada waktu yang sama. Apa langkah pertama?|Bicarakan jadwal|Kunci ruang itu|Usir keluarga lain|Bicarakan kebutuhan masing-masing sebelum memutuskan.',
-        'Bagaimana membuat pekerjaan membersihkan rumah lebih ringan?|Bekerja bersama|Menyuruh satu orang|Menambah sampah|Gotong royong membuat pekerjaan lebih ringan.',
-        'Teman membawa makanan yang belum kamu kenal. Apa sikapmu?|Bertanya dengan sopan|Mengejek namanya|Membuangnya|Rasa ingin tahu dapat disampaikan sambil menghormati teman.',
+        'Dua keluarga ingin memakai ruang bersama pada waktu yang sama. Apa langkah pertama?|Membicarakan jadwal|Mengunci ruang itu|Mengusir keluarga lain|Bicarakan kebutuhan masing-masing sebelum memutuskan.',
+        'Bagaimana cara membuat pekerjaan membersihkan rumah lebih ringan?|Bekerja bersama|Menyuruh satu orang|Menambah sampah|Gotong royong meringankan pekerjaan berat.',
+        'Teman membawa makanan daerah yang belum kamu kenal. Apa sikapmu?|Bertanya dengan sopan|Mengejek namanya|Membuangnya|Rasa ingin tahu dapat disampaikan sambil menghormati teman.',
       ),
     ],
     [
@@ -2326,9 +7477,9 @@ const localLessons = {
       ),
       missionQuiz(
         'Musyawarah di Betang',
-        'Sebelum membagi tugas di ruang bersama, sebaiknya ...|Dengarkan kebutuhan semua|Pilih teman sendiri|Tentukan sepihak|Masukan semua pihak membantu membuat kesepakatan adil.',
-        'Temanmu tidak dapat hadir saat jadwal bersih-bersih. Usulan yang adil adalah ...|Sepakati tukar giliran|Hapus namanya|Abaikan tugasnya|Tukar giliran tetap memberi tanggung jawab yang setara.',
-        'Kelompok memilih usul temanmu. Apa yang bisa kamu lakukan?|Membantu melaksanakannya|Merusak rencana|Mengejek teman|Menghormati kesepakatan menjaga kerukunan.',
+        'Sebelum membagi tugas di ruang bersama, sebaiknya ....|Mendengarkan kebutuhan semua|Memilih teman sendiri|Menentukan sepihak|Masukan semua pihak membantu membuat kesepakatan adil.',
+        'Temanmu berhalangan hadir saat jadwal bersih-bersih. Usulan yang adil adalah ....|Menyepakati tukar giliran|Menghapus namanya|Mengabaikan tugasnya|Tukar giliran tetap memberi tanggung jawab yang setara.',
+        'Kelompok memilih usulan temanmu. Apa yang sebaiknya kamu lakukan?|Membantu melaksanakannya|Merusak rencana|Mengejek teman|Menghormati kesepakatan menjaga kerukunan.',
       ),
     ],
     [
@@ -2340,9 +7491,9 @@ const localLessons = {
       ),
       missionQuiz(
         'Keputusan yang adil',
-        'Rapat selalu diadakan ketika sebagian warga bekerja. Perbaikan yang paling inklusif adalah ...|Cari waktu bersama dan tampung usulan tertulis|Tutup usulan mereka|Tetap gunakan waktu yang sama|Saluran masukan tambahan membantu warga yang tidak hadir tetap terwakili.',
-        'Dua pihak berbeda pendapat tentang jam tenang. Apa yang perlu dilakukan sebelum mencari jalan tengah?|Identifikasi kebutuhan setiap pihak|Pilih pendapat terkeras|Hentikan semua diskusi|Memahami kepentingan kedua pihak membantu menemukan kompromi.',
-        'Bagaimana menilai keberhasilan aturan ruang bersama?|Tinjau keluhan dan pengalaman penghuni|Hanya hitung jumlah aturan|Tanyakan kepada satu pengurus saja|Penilaian perlu melihat dampak aturan bagi penggunanya.',
+        'Rapat selalu diadakan saat sebagian warga bekerja. Perbaikan yang paling inklusif adalah ....|Mencari waktu bersama dan menampung usulan tertulis|Menutup usulan mereka|Tetap memakai waktu yang sama|Saluran masukan tambahan memastikan warga tetap terwakili.',
+        'Dua pihak berbeda pendapat tentang jam tenang. Apa yang perlu dilakukan sebelum mencari jalan tengah?|Mengidentifikasi kebutuhan setiap pihak|Memilih pendapat terkeras|Menghentikan semua diskusi|Memahami kepentingan kedua pihak membantu menemukan kompromi.',
+        'Bagaimana cara menilai keberhasilan aturan ruang bersama?|Meninjau keluhan dan pengalaman penghuni|Hanya menghitung jumlah aturan|Bertanya kepada satu pengurus saja|Evaluasi perlu melihat dampak nyata aturan bagi penghuninya.',
       ),
     ],
   ],
@@ -2537,7 +7688,13 @@ function classes(arg) {
      const key = slugMapel(name);
      const rows = MAPEL_MODUL[key].bab
        .map((b, j) => {
-         if (b.kelas || (b.pemula && n > 2)) return '';
+          if (
+            b.kelas ||
+            (b.pemula && n > 2) ||
+            (b.minKelas && n < b.minKelas) ||
+            (b.maxKelas && n > b.maxKelas)
+          )
+            return '';
          return listLink(`bab/${n}/${key}/${j}`, b.judul, history[`K${n}-${key}-${j}`]);
        })
        .filter(Boolean);
@@ -2632,7 +7789,8 @@ function training(el, items, meta, state, done) {
       state.first[i] ??= pick;
       state.chosen[i] = pick;
       const ok = pick === s.kunci;
-      beep(ok);
+      if (typeof bgmStinger === 'function') bgmStinger(ok ? 'win' : 'nudge');
+      else beep(ok);
       training(el, items, meta, state, done);
       if (swapped) $('#trade', el)?.click();
       if (ok) {
@@ -2685,6 +7843,7 @@ function resultBox(el, st, meta, restart) {
   $('#again', el).onclick = restart;
   focusEl($('h2', el));
   if (pct === 100) burst($('.result', el));
+  if (st.stars > 0 && typeof bgmStinger === 'function') bgmStinger('fanfare');
 }
 function standalone(items, meta, prev) {
   page(meta.title, '', '<div id="practice" class="sheet workspace"></div>', prev, 'narrow');
@@ -2754,7 +7913,13 @@ function lesson(n, key, i) {
   const item = grades.find((g) => g.kelas === n);
   const mod = Object.hasOwn(MAPEL_MODUL, key) && MAPEL_MODUL[key],
     bab = mod?.bab?.[i];
-  if (!item?.mapel.map(slugMapel).includes(key) || !bab || (bab.kelas && bab.kelas !== n))
+  if (
+    !item?.mapel.map(slugMapel).includes(key) ||
+    !bab ||
+    (bab.kelas && bab.kelas !== n) ||
+    (bab.minKelas && n < bab.minKelas) ||
+    (bab.maxKelas && n > bab.maxKelas)
+  )
     return missing();
   const lab = labFor(key, i, bab),
     meta = {
@@ -2793,6 +7958,9 @@ function lesson(n, key, i) {
       if (lab === 'gerhana') mountGerhanaLab(el);
       else if (lab === 'pecahan') mountPecahanLab(el);
       else if (lab === 'blok') mountBlokLab(el, n === 2 ? 35 : 235);
+      else if (lab === 'jam') mountJamLab(el);
+      else if (lab === 'listrik') mountListrikLab(el);
+      else if (lab === 'magnet') mountMagnetLab(el);
       else example(el, key + '-' + i, bab);
     } else if (tab === 'misi') {
       if (state.finished) state = session();
@@ -2816,18 +7984,43 @@ function lesson(n, key, i) {
 
 const examPacks = () => {
   const math = MAPEL_MODUL.matematika.bab,
+    ipas = MAPEL_MODUL.ipas.bab,
     bindo = MAPEL_MODUL['bahasa-indonesia'].bab;
   return [
-    [...specific(3).soal, ...math[0].soal],
-    [...specific(4).soal, ...specific(5).soal, ...math[2].soal],
+    // STS (8 soal): Matematika dasar + IPAS + Bahasa Indonesia kelas 3–4
     [
-      specific(6).soal[0],
-      math[3].soal[0],
-      specific(7).soal[2],
-      specific(8).soal[2],
-      specific(9).soal[0],
-      bindo[0].soal[0],
+      specific(3).soal[0],
+      specific(3).soal[2],
+      math[0].soal[0],
+      math[0].soal[3],
+      math[2].soal[0],
+      ipas[4].soal[1],
+      bindo[0].soal[1],
       bindo[1].soal[0],
+    ],
+    // SAS (9 soal): Campuran Matematika, IPAS, dan Bahasa Indonesia kelas 4–6
+    [
+      specific(4).soal[0],
+      specific(5).soal[2],
+      math[1].soal[4],
+      math[4].soal[2],
+      math[5].soal[3],
+      math[6].soal[4],
+      ipas[5].soal[3],
+      ipas[6].soal[2],
+      bindo[3].soal[1],
+    ],
+    // TKA (9 soal): Numerasi & Literasi Kritis HOTS kelas 6 SD dan kelas 9 SMP
+    [
+      specific(6).soal[2],
+      math[3].soal[0],
+      math[7].soal[3],
+      specific(7).soal[2],
+      specific(8).soal[3],
+      math[9].soal[4],
+      math[10].soal[2],
+      bindo[5].soal[1],
+      bindo[5].soal[2],
     ],
   ];
 };
@@ -2842,7 +8035,7 @@ function exam(code) {
     page(
       'Latihan ujian',
       'Contoh latihan mandiri dari materi yang tersedia. Soal ini bukan soal resmi sekolah.',
-      `<div class="columns">${UJIAN.map((u, i) => `<article class="sheet pack"><h2>${u.kode}</h2><b>${u.nama}</b><p>${['Matematika kelas 3', 'Matematika kelas 4–5', 'Matematika dan Bahasa Indonesia kelas 6–9'][i]} · ${packs[i].length} soal</p>${link('ujian/' + u.kode, 'Pilih paket')}</article>`).join('')}</div>`,
+      `<div class="columns">${UJIAN.map((u, i) => `<article class="sheet pack"><h2>${u.kode}</h2><b>${u.nama}</b><p>${['Matematika, IPAS & Bahasa Indonesia kelas 3–4', 'Campuran topik inti & HOTS kelas 4–6', 'Numerasi & literasi kritis kelas 6 SD–9 SMP'][i]} · ${packs[i].length} soal</p>${link('ujian/' + u.kode, 'Pilih paket')}</article>`).join('')}</div>`,
     );
     return;
   }
@@ -3046,6 +8239,7 @@ function mapHome(rest = '', previewId = '') {
     world = journey(skin.id),
     n = selectedGrade(),
     all = prog();
+  if (typeof bgmSetLook === 'function') bgmSetLook(skin.id);
   const task = nextTask(n, all, world);
   const count = missionCount(
     world.stops.flatMap((p) => missions(p, n)),
@@ -3124,15 +8318,16 @@ function mapHome(rest = '', previewId = '') {
   button.onclick = () => {
     speech.textContent = replies[step++ % replies.length];
     clearTimeout(timer);
-    button.classList.remove('greet');
+    button.classList.remove('greet', 'kokoTap');
     button.querySelector('.burst')?.remove();
     void button.offsetWidth;
-    button.classList.add('greet');
+    button.classList.add('greet', 'kokoTap');
     burst(button);
-    beep();
+    if (typeof bgmStinger === 'function') bgmStinger('koko');
+    else beep();
     timer = setTimeout(() => {
       speech.textContent = '';
-      button.classList.remove('greet');
+      button.classList.remove('greet', 'kokoTap');
     }, 2900);
   };
 }
@@ -3222,7 +8417,10 @@ function missionReport(m, st, meta) {
  </div>`;
   $('#again').onclick = () => missionView(m.planet.id, m.i, m.n, !!m.planet.house);
   focusEl($('.result h2'));
-  if (ok) burst($('.result'));
+  if (ok) {
+    burst($('.result'));
+    if (typeof bgmStinger === 'function') bgmStinger('fanfare');
+  }
 }
 
 function matching(el, m, meta) {
@@ -3264,14 +8462,16 @@ function matching(el, m, meta) {
         tried.add(pick);
         if (!hit) {
           missed.add(pick);
-          beep(false);
+          if (typeof bgmStinger === 'function') bgmStinger('nudge');
+          else beep(false);
           b.classList.add('incorrect');
           say.textContent = 'Belum cocok. Coba kartu kanan yang lain.';
           return;
         }
         done.add(pick);
         pulseKoko();
-        beep();
+        if (typeof bgmStinger === 'function') bgmStinger('win');
+        else beep();
         say.textContent = m.pairs[pick].join(' dan ') + ' cocok!';
         for (const target of [b, lhs[pick]]) {
           target.disabled = true;
@@ -3337,12 +8537,13 @@ function closet(requested) {
  </div></section>`;
   const panel = $('.previewSide'),
     dialog = $('#shopDialog');
-  function draw(celebrate = false) {
+  function draw(celebrate = false, react = '') {
     const { active, bought, balance, lifetime, spent } = wallet();
     const isActive = active.id === selected.id,
       owned = Object.hasOwn(bought, selected.id);
     const missing = selected.cost - balance;
     $('.closet').dataset.look = selected.id;
+    if (typeof bgmSetLook === 'function') bgmSetLook(selected.id, react === 'preview');
     $('#ownedText').textContent = Object.keys(bought).length + ' dari ' + looks.length + ' dimiliki';
     $('#costumes').innerHTML = looks
       .map((item) => {
@@ -3356,8 +8557,9 @@ function closet(requested) {
       .join('');
     $('#walletNote').innerHTML =
       `<span>Saldo ${token(balance)}</span><small>${lifetime} diperoleh · ${spent} dipakai</small>`;
-    panel.innerHTML = `<div class="lookDisplay ${celebrate ? 'equipping' : ''}">
-    ${img(worn(selected), 'model')}${img(buddy(selected), 'familiar')}
+    const animClass = celebrate ? 'equipping' : react === 'preview' ? 'switching' : '';
+    panel.innerHTML = `<div class="lookDisplay ${animClass}" role="button" tabindex="0" aria-label="Sapa Koko dengan kostum ${esc(selected.name)}">
+    <span class="kokoAura" aria-hidden="true"></span>${img(worn(selected), 'model')}${img(buddy(selected), 'familiar')}
     </div><h2>${selected.name}</h2>
     <p>${isActive ? 'Tema aktif' : 'Pratinjau'} · ${selected.world} · ${selected.pet}</p>
     <a class="mapPeek" href="#/pratinjau/${selected.id}">
@@ -3367,23 +8569,49 @@ function closet(requested) {
      </a><div class="buying">
     ${isActive ? link('', 'Kembali ke peta', journey().icon, 'sun') : owned ? `<button id="wear" class="btn sun">${ico('shirt')} Pakai kostum</button>` : missing > 0 ? `<strong>Kurang ${missing} bintang</strong>${link('', 'Cari bintang', journey().icon, 'sun')}` : `<button id="buy" class="btn sun">Tukar ${token(selected.cost)} bintang</button>`}
     </div>`;
+    const stage = $('.lookDisplay', panel);
+    if (stage) {
+      const tapStage = () => {
+        stage.classList.remove('equipping', 'switching', 'tapped');
+        stage.querySelector('.burst')?.remove();
+        void stage.offsetWidth;
+        stage.classList.add('tapped');
+        burst(stage);
+        if (typeof bgmStinger === 'function') bgmStinger('koko', selected.id);
+        else beep();
+      };
+      stage.onclick = tapStage;
+      stage.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          tapStage();
+        }
+      };
+    }
     $$('[data-item]').forEach(
       (btn) =>
         (btn.onclick = () => {
           const fromKey = btn.matches(':focus-visible');
-          selected = looks.find((l) => l.id === btn.dataset.item);
-          draw();
+          const next = looks.find((l) => l.id === btn.dataset.item);
+          const changed = next && next.id !== selected.id;
+          selected = next || selected;
+          draw(false, 'preview');
+          if (!changed && typeof bgmStinger === 'function') bgmStinger('switch', selected.id);
           if (fromKey) $('[data-item="' + selected.id + '"]').focus({ preventScroll: true });
-          if (matchMedia('(max-width: 800px)').matches && panel.getBoundingClientRect().top < 0)
+          const isStacked = matchMedia('(max-width: 679px)').matches;
+          if (isStacked && panel.getBoundingClientRect().top < 0)
             panel.scrollIntoView({ block: 'start' });
         }),
     );
     if ($('#wear')) $('#wear').onclick = () => equip(false);
     if ($('#buy')) $('#buy').onclick = () => confirmTrade();
     if (celebrate) {
-      burst($('.lookDisplay'));
-      beep();
+      burst(stage);
+      if (typeof bgmStinger === 'function') bgmStinger('equip', selected.id);
+      else beep();
       toast(selected.name + ' dipakai!');
+    } else if (react === 'preview') {
+      burst(stage);
     }
   }
   function equip(pay) {
@@ -3393,8 +8621,9 @@ function closet(requested) {
       draw();
       return;
     }
-    draw(before !== selected.id);
-    focusEl($('.buying a'));
+    draw(true, 'equip');
+    const backBtn = $('.buying a');
+    if (backBtn) backBtn.focus({ preventScroll: true });
   }
   function confirmTrade() {
     const { balance, bought } = wallet();
@@ -3611,7 +8840,8 @@ function orderGame() {
       logChoice(meta, null, stage, ok, attempt > 0);
       if (ok && attempt === 0) points++;
       attempt++;
-      beep(ok);
+      if (typeof bgmStinger === 'function') bgmStinger(ok ? 'win' : 'nudge');
+      else beep(ok);
       if (ok) pulseKoko();
       const note = slider
         ? 'Setiap langkah bertambah ' + step + '.'
@@ -3622,7 +8852,16 @@ function orderGame() {
         ok,
         ok ? (slider ? 'Angka yang hilang adalah ' + answer + '.' : 'Urutannya sudah tepat!') : note,
       );
-      if (!ok) return;
+      const bubbleFace = $('.coachBubble .kokoFace');
+      if (bubbleFace) {
+        bubbleFace.classList.remove('kokoCheer', 'answerNudge');
+        void bubbleFace.offsetWidth;
+        bubbleFace.classList.add(ok ? 'kokoCheer' : 'answerNudge');
+      }
+      if (!ok) {
+        $('#pathFeedback .feedback')?.classList.add('answerNudge');
+        return;
+      }
       done = true;
       buttons.forEach((b) => (b.disabled = true));
       if (slider) for (const b of [bar, $('#less'), $('#more')]) b.disabled = true;
@@ -3640,6 +8879,7 @@ function orderGame() {
         $('#newPath').onclick = orderGame;
         focusEl($('h2', el));
         burst($('.result', el));
+        if (result.stars > 0 && typeof bgmStinger === 'function') bgmStinger('fanfare');
       };
     };
   }
@@ -4582,6 +9822,7 @@ function mergeLearning(raw) {
     bk_profil_v1: { nama: who.nama, kelas: who.kelas },
     bk_options_v2: {
       sound: options.sound === true,
+      music: options.music !== false,
       vibrate: options.vibrate !== false,
       lite: !!options.lite,
       level: ['auto', 'easy', 'hard'].includes(options.level) ? options.level : 'auto',
@@ -4713,6 +9954,7 @@ function bindTransfer() {
 
 
 
+
 const nav = [
   ['', 'orbit', 'Galaksi'],
   ['kelas', 'book-open', 'Kelas'],
@@ -4774,6 +10016,7 @@ function openProfile() {
   $('#focusMode').checked = !!s.focus;
   $('#still').checked = !!s.still;
   $('#vibrate').checked = s.vibrate !== false;
+  $('#bgMusic').checked = s.music !== false;
   $('#liteMode').checked = !!s.lite;
   $('#difficulty').value = s.level || 'auto';
   $('#activeKid').innerHTML = img(worn()) + '<strong>' + esc(p.nama || 'Penjelajah') + '</strong>';
@@ -4790,6 +10033,13 @@ function toggleSound() {
   else stopVoice();
   toast(s.sound ? 'Efek suara aktif' : 'Efek suara mati');
 }
+function toggleMusic() {
+  const on = bgmToggle();
+  controls();
+  $('#music')?.focus({ preventScroll: true });
+  if (settings().focus && on) toast('Musik latar aktif (jeda saat Mode fokus)');
+  else toast(on ? 'Musik: ' + bgmTrackName() : 'Musik latar mati');
+}
 const iconButton = (id, icon, title) =>
   `<button class="round" id="${id}" aria-label="${title}" title="${title}">${ico(icon, 21)}</button>`;
 function controls() {
@@ -4798,10 +10048,16 @@ function controls() {
   $$('[data-nav=""]').forEach(
     (a) => (a.innerHTML = ico(routeWorld.icon, 20) + (routeWorld.id === 'orbit' ? 'Galaksi' : 'Peta')),
   );
-  const { sound } = settings(),
+  const { sound, music, focus } = settings(),
+    musicOn = music !== false && !focus,
     fs = document.fullscreenElement;
   $('#controls').innerHTML =
     `<a href="#/kostum" class="purse" title="Saldo bintang · Buka kostum" aria-label="Saldo ${wallet().balance} bintang, buka koleksi kostum">${img('bintang')}<span data-balance>${wallet().balance}</span></a>` +
+    iconButton(
+      'music',
+      musicOn ? 'music' : 'music-off',
+      musicOn ? 'Matikan musik latar (' + bgmTrackName() + ')' : 'Nyalakan musik latar',
+    ) +
     iconButton(
       'sound',
       sound ? 'volume-2' : 'volume-x',
@@ -4812,6 +10068,9 @@ function controls() {
       : '') +
     `<button id="profile" title="Profil dan mode fokus" aria-label="Profil dan mode fokus">${koko('mini', 34)}<span>${esc(profile().nama || 'Profil')}</span>${ico('chevron-down', 16)}</button>` +
     iconButton('hamburger', 'menu', 'Buka menu');
+  $('#music').onclick = toggleMusic;
+  $('#music').classList.toggle('musicOn', musicOn && !!window.KokoBgm?.state().playing);
+  $('#music').setAttribute('aria-pressed', String(musicOn));
   $('#sound').onclick = toggleSound;
   if ($('#full'))
     $('#full').onclick = async () => {
@@ -4853,6 +10112,7 @@ $('#profileForm').onsubmit = (e) => {
       level: $('#difficulty').value,
       lite: $('#liteMode').checked,
       vibrate: $('#vibrate').checked,
+      music: $('#bgMusic').checked,
       focus: $('#focusMode').checked,
       still: $('#still').checked,
     });
@@ -4931,6 +10191,9 @@ function gallery(sub) {
   mountGerhanaLab($('#lab-gerhana'));
   mountPecahanLab($('#lab-pecahan'));
   mountBlokLab($('#lab-blok'));
+  mountJamLab($('#lab-jam'));
+  mountListrikLab($('#lab-listrik'));
+  mountMagnetLab($('#lab-magnet'));
   if (LAB_LIST.some((l) => l.id === sub))
     requestAnimationFrame(() =>
       document.getElementById('lab-' + sub)?.scrollIntoView({ block: 'center' }),
@@ -4990,13 +10253,16 @@ function information(k) {
   page(
     title,
     desc,
-    `<div class="guideList">${k === 'bantuan' ? FAQ.map((f) => `<details class="guide"><summary>${f.t}${ico('chevron-down')}</summary><p>${f.j}</p></details>`).join('') : k === 'fitur' ? tips.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('') : ''}</div><div class="actions">${link('kelas', 'Pilih kelas')}${link('progres', 'Lihat progres', 'trophy', 'soft')}<a class="btn primary webOnly apkBtn" href="https://github.com/maulana-mash/Bintang-Kelas/releases/latest/download/Bintang-Kelas-Android-1.2.apk" rel="noopener">${ico('download', 19)}Unduh APK Android (v1.2)</a></div>`,
+    `<div class="guideList">${k === 'bantuan' ? FAQ.map((f) => `<details class="guide"><summary>${f.t}${ico('chevron-down')}</summary><p>${f.j}</p></details>`).join('') : k === 'fitur' ? tips.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('') : ''}</div><div class="actions">${link('kelas', 'Pilih kelas')}${link('progres', 'Lihat progres', 'trophy', 'soft')}<a class="btn primary webOnly apkBtn" href="https://github.com/maulana-mash/Bintang-Kelas/releases/latest/download/Bintang-Kelas-Android-1.3.apk" rel="noopener">${ico('download', 19)}Unduh APK Android (v1.3)</a></div>`,
   );
 }
 function router() {
   mobileDock();
   $('.tileGhost')?.remove();
   $('#kokoWelcome')?.remove();
+  const noticeEl = $('#notice');
+  if (noticeEl) noticeEl.textContent = '';
+  $$('.burst').forEach((b) => b.remove());
   stopExam();
   stopVoice();
   $$('dialog[open]').forEach((d) => d.close());
@@ -5030,10 +10296,12 @@ function router() {
   document.title = route
     ? ($('h1')?.textContent || 'Belajar') + ' • Bintang Kelas'
     : ($('#mapTitle')?.textContent || 'Petualangan Koko') + ' • Bintang Kelas';
+  bgmSync();
   window.scrollTo({ top: 0, behavior: 'instant' });
   app.focus({ preventScroll: true });
 }
 bindTransfer();
+bgmInit();
 window.addEventListener('bk-change', () => {
   applyLook();
   applySettings();

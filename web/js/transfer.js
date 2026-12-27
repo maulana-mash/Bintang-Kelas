@@ -94,6 +94,7 @@ function mergeLearning(raw) {
     bk_profil_v1: { nama: who.nama, kelas: who.kelas },
     bk_options_v2: {
       sound: options.sound === true,
+      music: options.music !== false,
       vibrate: options.vibrate !== false,
       lite: !!options.lite,
       level: ['auto', 'easy', 'hard'].includes(options.level) ? options.level : 'auto',

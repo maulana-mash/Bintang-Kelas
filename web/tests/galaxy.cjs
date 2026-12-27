@@ -338,6 +338,7 @@ const errs = [];
 
     await require('./backup.cjs')(p);
     await p.evaluate(() => {
+      localStorage.removeItem('bk_family_v2');
       localStorage.removeItem('bk_galaksi_v1');
       localStorage.setItem(
         'bk_progres_v1',

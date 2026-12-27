@@ -78,7 +78,13 @@ async function start() {
     stop: () => TextToSpeech.stop().catch(() => {}),
     print: () => tools.printPage().catch(() => warn('Pencetakan tidak tersedia pada perangkat ini.')),
   };
-  App.addListener('pause', () => window.KokoDevice.stop());
+  App.addListener('pause', () => {
+    window.KokoDevice.stop();
+    window.KokoBgm?.pause();
+  });
+  App.addListener('resume', () => {
+    window.KokoBgm?.resume();
+  });
   if (platform === 'android') {
     App.addListener('backButton', ({ canGoBack }) => {
       const greet = document.querySelector('#kokoWelcome');

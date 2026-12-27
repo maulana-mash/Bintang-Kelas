@@ -11,6 +11,7 @@ const modules = [
   'lab',
   'materi',
   'wallet',
+  'bgm',
   'expeditions',
   'nusantara',
   'worlds',

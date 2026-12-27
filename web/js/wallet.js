@@ -87,6 +87,8 @@ export function applyLook() {
     node.textContent = balance;
     node.closest('a')?.setAttribute('aria-label', 'Saldo ' + balance + ' bintang. Buka kostum');
   });
+  if (typeof bgmSetLook === 'function' && !location.hash.startsWith('#/kostum') && !location.hash.startsWith('#/pratinjau'))
+    bgmSetLook(active.id);
 }
 export function selectLook(id, confirmSpend = false) {
   const state = wallet();

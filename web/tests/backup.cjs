@@ -18,7 +18,12 @@ module.exports=async function roundTrip(page) {
     await copy.setInputFiles('#loadBackup',{name:'belajar.json',mimeType:'application/json',buffer});
     await copy.waitForFunction(()=>!document.querySelector('#profil').open || document.querySelector('#backupResult').textContent);
     assert.equal(await copy.textContent('#backupResult'),'');
-    const saved=await copy.evaluate(()=>[JSON.parse(localStorage.bk_progres_v1),JSON.parse(localStorage.bk_galaksi_v1),JSON.parse(localStorage.getItem('bk_last'))]);
+    const saved=await copy.evaluate(()=>{
+      const f=JSON.parse(localStorage.getItem('bk_family_v2')||'null');
+      const slot=f?.children?.find(c=>c.id===f.active)?.data;
+      if (slot) return [slot.bk_progres_v1,slot.bk_galaksi_v1,slot.bk_last??null];
+      return [JSON.parse(localStorage.bk_progres_v1),JSON.parse(localStorage.bk_galaksi_v1),JSON.parse(localStorage.getItem('bk_last'))];
+    });
     assert.deepEqual(saved,[data.scores,data.bag,data.last]);
     console.log('Transfer lengkap OK',Object.keys(data.scores).length,'nilai',Object.keys(data.bag.bought).length,'kostum');
   } finally { await copy.close(); await page.keyboard.press('Escape'); }

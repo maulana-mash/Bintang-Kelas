@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/maulana-mash/Bintang-Kelas/releases/latest"><img src="https://img.shields.io/badge/Rilis%20Terbaru-v1.2-18181b?style=for-the-badge&labelColor=333333" alt="Rilis Terbaru" /></a>
+  <a href="https://github.com/maulana-mash/Bintang-Kelas/releases/latest"><img src="https://img.shields.io/badge/Rilis%20Terbaru-v1.3-18181b?style=for-the-badge&labelColor=333333" alt="Rilis Terbaru" /></a>
   <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Web-18181b?style=for-the-badge&labelColor=333333" alt="Platform" />
   <img src="https://img.shields.io/badge/Capacitor-8.7-18181b?style=for-the-badge&labelColor=333333" alt="Capacitor 8" />
   <img src="https://img.shields.io/badge/Offline%20First-Tanpa%20Iklan-18181b?style=for-the-badge&labelColor=333333" alt="Offline First" />
@@ -50,7 +50,9 @@ Tangkapan layar diambil langsung dari perangkat fisik **Xiaomi 11T (Android 14 /
 - **Profil Keluarga & Area Orang Tua:** Satu perangkat mendukung banyak profil anak dengan progres, saldo bintang, kostum, dan tingkat latihan terpisah, dilengkapi proteksi PIN 4–6 angka untuk pengelolaan serta cadangan JSON.
 - **Profil Preset `Master Koko`:** Profil bawaan terpisah yang sudah membuka seluruh **6/6 kostum** dan **150 misi bintang penuh (`3★`)** di semua jenjang (PAUD/TK sampai SMP 9) tanpa menimpa progres profil anak utama.
 - **Pembelajaran Adaptif & Saran Koko:** Memantau jawaban pertama, topik yang masih keliru, dan menyesuaikan tingkat kesulitan otomatis (*Otomatis*, *Santai*, *Tantangan*).
-- **Lab Interaktif & Permainan Sentuh:** Mencakup *Jalur angka* (seret/ketuk kartu & geser roket), simulasi *Gerhana Matahari*, *Visualisasi Pecahan*, dan *Blok Nilai Tempat*.
+- **Bank Materi Luas Berstandar PPA 2025 & EYD V:** 46 bab (220 soal berjenjang L1?L3 dengan `jebakan` diagnostik yang difilter otomatis per fase), 18 aktivitas PAUD/TK (56 soal), 66 misi planet unik, 45 misi Rumah Adat Nusantara, serta 3 paket simulasi ujian (`STS`, `SAS`, dan `TKA`).
+- **Enam Lab Interaktif 100% Offline & Permainan Sentuh:** Mencakup *Jalur angka* (seret/ketuk kartu & geser roket), simulasi *Gerhana Matahari*, *Visualisasi Pecahan*, *Blok Nilai Tempat*, *Lab Jam & Waktu* (ID/EN), *Lab Rangkaian Listrik* (Seri vs Paralel), dan *Lab Kutub Magnet*.
+- **Musik & Suasana Dunia Dinamis:** Musik latar dan efek suasana alam offline yang otomatis menyesuaikan enam tema kostum Koko.
 - **Layar Penuh Nyaman di HP:** Mode *immersive fullscreen* Android dengan dukungan *display cutout* (`shortEdges`), bebas bar status putih, dan tata letak responsif anti-tumpuk untuk layar potret maupun lanskap.
 - **Privasi & Offline-First:** Tidak meminta akun daring, tidak memuat iklan, dan tidak memiliki izin akses internet pada paket Android (`id.bintangkelas.koko`).
 
@@ -58,18 +60,18 @@ Tangkapan layar diambil langsung dari perangkat fisik **Xiaomi 11T (Android 14 /
 
 ## Unduh dan Instalasi
 
-### Unduh APK Android (v1.2)
+### Unduh APK Android (v1.3)
 
-- **Tautan unduhan langsung:** [Unduh `Bintang-Kelas-Android-1.2.apk`](https://github.com/maulana-mash/Bintang-Kelas/releases/latest/download/Bintang-Kelas-Android-1.2.apk)
+- **Tautan unduhan langsung:** [Unduh `Bintang-Kelas-Android-1.3.apk`](https://github.com/maulana-mash/Bintang-Kelas/releases/latest/download/Bintang-Kelas-Android-1.3.apk)
 - **Halaman rilis:** [GitHub Releases](https://github.com/maulana-mash/Bintang-Kelas/releases/latest)
 - **Package ID:** `id.bintangkelas.koko`
-- **Versi:** `1.2` (`versionCode: 3`)
+- **Versi:** `1.3` (`versionCode: 4`)
 - **Minimal Android:** Android 7.0 (API 24) · **Target:** Android 16 (API 36)
 
-Untuk memperbarui dari versi 1.0/1.1 tanpa menghapus progres belajar, instal APK baru langsung di atas versi sebelumnya (atau gunakan ADB):
+Untuk memperbarui dari versi 1.0/1.1/1.2 tanpa menghapus progres belajar, instal APK baru langsung di atas versi sebelumnya (atau gunakan ADB):
 
 ```powershell
-adb install -r Bintang-Kelas-Android-1.2.apk
+adb install -r Bintang-Kelas-Android-1.3.apk
 ```
 
 ---
@@ -112,7 +114,7 @@ Repositori ini menyimpan source code lengkap (**web + Android + iOS**), sementar
 | **Build Command** | `npm run build` |
 | **Output Directory** | `www` |
 
-Versi web menyertakan tombol **Unduh APK Android (v1.2)** yang otomatis disembunyikan saat aplikasi dijalankan di dalam APK native (`.onPhone`).
+Versi web menyertakan tombol **Unduh APK Android (v1.3)** yang otomatis disembunyikan saat aplikasi dijalankan di dalam APK native (`.onPhone`).
 
 ---
 

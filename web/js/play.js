@@ -202,7 +202,8 @@ function orderGame() {
       logChoice(meta, null, stage, ok, attempt > 0);
       if (ok && attempt === 0) points++;
       attempt++;
-      beep(ok);
+      if (typeof bgmStinger === 'function') bgmStinger(ok ? 'win' : 'nudge');
+      else beep(ok);
       if (ok) pulseKoko();
       const note = slider
         ? 'Setiap langkah bertambah ' + step + '.'
@@ -213,7 +214,16 @@ function orderGame() {
         ok,
         ok ? (slider ? 'Angka yang hilang adalah ' + answer + '.' : 'Urutannya sudah tepat!') : note,
       );
-      if (!ok) return;
+      const bubbleFace = $('.coachBubble .kokoFace');
+      if (bubbleFace) {
+        bubbleFace.classList.remove('kokoCheer', 'answerNudge');
+        void bubbleFace.offsetWidth;
+        bubbleFace.classList.add(ok ? 'kokoCheer' : 'answerNudge');
+      }
+      if (!ok) {
+        $('#pathFeedback .feedback')?.classList.add('answerNudge');
+        return;
+      }
       done = true;
       buttons.forEach((b) => (b.disabled = true));
       if (slider) for (const b of [bar, $('#less'), $('#more')]) b.disabled = true;
@@ -231,6 +241,7 @@ function orderGame() {
         $('#newPath').onclick = orderGame;
         focusEl($('h2', el));
         burst($('.result', el));
+        if (result.stars > 0 && typeof bgmStinger === 'function') bgmStinger('fanfare');
       };
     };
   }

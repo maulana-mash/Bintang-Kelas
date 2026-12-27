@@ -2,6 +2,7 @@ import { bindTransfer } from './transfer.js';
 import { journey } from './worlds.js';
 import { mapHome, planetView, closet, missionView } from './galaxy.js';
 import { wallet, applyLook, buddy } from './wallet.js';
+import { bgmInit, bgmSync, bgmToggle, bgmTrackName } from './bgm.js';
 import { ico } from './icons.js';
 import {
   app,
@@ -28,7 +29,14 @@ import {
 } from './ui.js';
 import { rays } from './art.js';
 import { FAQ, LAB_LIST } from './data.js';
-import { mountBlokLab, mountPecahanLab, mountGerhanaLab } from './lab.js';
+import {
+  mountBlokLab,
+  mountPecahanLab,
+  mountGerhanaLab,
+  mountJamLab,
+  mountListrikLab,
+  mountMagnetLab,
+} from './lab.js';
 import { classes, lesson, quick, exam, progress, activity, stopExam } from './learn.js';
 
 const nav = [
@@ -92,6 +100,7 @@ function openProfile() {
   $('#focusMode').checked = !!s.focus;
   $('#still').checked = !!s.still;
   $('#vibrate').checked = s.vibrate !== false;
+  $('#bgMusic').checked = s.music !== false;
   $('#liteMode').checked = !!s.lite;
   $('#difficulty').value = s.level || 'auto';
   $('#activeKid').innerHTML = img(worn()) + '<strong>' + esc(p.nama || 'Penjelajah') + '</strong>';
@@ -108,6 +117,13 @@ function toggleSound() {
   else stopVoice();
   toast(s.sound ? 'Efek suara aktif' : 'Efek suara mati');
 }
+function toggleMusic() {
+  const on = bgmToggle();
+  controls();
+  $('#music')?.focus({ preventScroll: true });
+  if (settings().focus && on) toast('Musik latar aktif (jeda saat Mode fokus)');
+  else toast(on ? 'Musik: ' + bgmTrackName() : 'Musik latar mati');
+}
 const iconButton = (id, icon, title) =>
   `<button class="round" id="${id}" aria-label="${title}" title="${title}">${ico(icon, 21)}</button>`;
 function controls() {
@@ -116,10 +132,16 @@ function controls() {
   $$('[data-nav=""]').forEach(
     (a) => (a.innerHTML = ico(routeWorld.icon, 20) + (routeWorld.id === 'orbit' ? 'Galaksi' : 'Peta')),
   );
-  const { sound } = settings(),
+  const { sound, music, focus } = settings(),
+    musicOn = music !== false && !focus,
     fs = document.fullscreenElement;
   $('#controls').innerHTML =
     `<a href="#/kostum" class="purse" title="Saldo bintang · Buka kostum" aria-label="Saldo ${wallet().balance} bintang, buka koleksi kostum">${img('bintang')}<span data-balance>${wallet().balance}</span></a>` +
+    iconButton(
+      'music',
+      musicOn ? 'music' : 'music-off',
+      musicOn ? 'Matikan musik latar (' + bgmTrackName() + ')' : 'Nyalakan musik latar',
+    ) +
     iconButton(
       'sound',
       sound ? 'volume-2' : 'volume-x',
@@ -130,6 +152,9 @@ function controls() {
       : '') +
     `<button id="profile" title="Profil dan mode fokus" aria-label="Profil dan mode fokus">${koko('mini', 34)}<span>${esc(profile().nama || 'Profil')}</span>${ico('chevron-down', 16)}</button>` +
     iconButton('hamburger', 'menu', 'Buka menu');
+  $('#music').onclick = toggleMusic;
+  $('#music').classList.toggle('musicOn', musicOn && !!window.KokoBgm?.state().playing);
+  $('#music').setAttribute('aria-pressed', String(musicOn));
   $('#sound').onclick = toggleSound;
   if ($('#full'))
     $('#full').onclick = async () => {
@@ -171,6 +196,7 @@ $('#profileForm').onsubmit = (e) => {
       level: $('#difficulty').value,
       lite: $('#liteMode').checked,
       vibrate: $('#vibrate').checked,
+      music: $('#bgMusic').checked,
       focus: $('#focusMode').checked,
       still: $('#still').checked,
     });
@@ -249,6 +275,9 @@ function gallery(sub) {
   mountGerhanaLab($('#lab-gerhana'));
   mountPecahanLab($('#lab-pecahan'));
   mountBlokLab($('#lab-blok'));
+  mountJamLab($('#lab-jam'));
+  mountListrikLab($('#lab-listrik'));
+  mountMagnetLab($('#lab-magnet'));
   if (LAB_LIST.some((l) => l.id === sub))
     requestAnimationFrame(() =>
       document.getElementById('lab-' + sub)?.scrollIntoView({ block: 'center' }),
@@ -308,13 +337,16 @@ function information(k) {
   page(
     title,
     desc,
-    `<div class="guideList">${k === 'bantuan' ? FAQ.map((f) => `<details class="guide"><summary>${f.t}${ico('chevron-down')}</summary><p>${f.j}</p></details>`).join('') : k === 'fitur' ? tips.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('') : ''}</div><div class="actions">${link('kelas', 'Pilih kelas')}${link('progres', 'Lihat progres', 'trophy', 'soft')}<a class="btn primary webOnly apkBtn" href="https://github.com/maulana-mash/Bintang-Kelas/releases/latest/download/Bintang-Kelas-Android-1.2.apk" rel="noopener">${ico('download', 19)}Unduh APK Android (v1.2)</a></div>`,
+    `<div class="guideList">${k === 'bantuan' ? FAQ.map((f) => `<details class="guide"><summary>${f.t}${ico('chevron-down')}</summary><p>${f.j}</p></details>`).join('') : k === 'fitur' ? tips.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('') : ''}</div><div class="actions">${link('kelas', 'Pilih kelas')}${link('progres', 'Lihat progres', 'trophy', 'soft')}<a class="btn primary webOnly apkBtn" href="https://github.com/maulana-mash/Bintang-Kelas/releases/latest/download/Bintang-Kelas-Android-1.3.apk" rel="noopener">${ico('download', 19)}Unduh APK Android (v1.3)</a></div>`,
   );
 }
 function router() {
   mobileDock();
   $('.tileGhost')?.remove();
   $('#kokoWelcome')?.remove();
+  const noticeEl = $('#notice');
+  if (noticeEl) noticeEl.textContent = '';
+  $$('.burst').forEach((b) => b.remove());
   stopExam();
   stopVoice();
   $$('dialog[open]').forEach((d) => d.close());
@@ -348,10 +380,12 @@ function router() {
   document.title = route
     ? ($('h1')?.textContent || 'Belajar') + ' • Bintang Kelas'
     : ($('#mapTitle')?.textContent || 'Petualangan Koko') + ' • Bintang Kelas';
+  bgmSync();
   window.scrollTo({ top: 0, behavior: 'instant' });
   app.focus({ preventScroll: true });
 }
 bindTransfer();
+bgmInit();
 window.addEventListener('bk-change', () => {
   applyLook();
   applySettings();

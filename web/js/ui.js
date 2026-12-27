@@ -40,7 +40,7 @@ export function toast(msg) {
   const el = $('#notice');
   el.textContent = msg;
   clearTimeout(msgTimer);
-  msgTimer = setTimeout(() => (el.textContent = ''), 3200);
+  msgTimer = setTimeout(() => (el.textContent = ''), 2400);
 }
 
 const memory = new Map();
@@ -102,6 +102,7 @@ export function applySettings() {
   document.documentElement.classList.toggle('lite', !!lite);
   document.documentElement.classList.toggle('focus', !!focus);
   document.documentElement.classList.toggle('still', !!(focus || still || lite));
+  if (typeof bgmSync === 'function') bgmSync();
 }
 let ctx;
 export function beep(ok = true) {
@@ -123,6 +124,7 @@ export function beep(ok = true) {
   } catch {}
 }
 export function stopVoice() {
+  if (typeof bgmDuck === 'function') bgmDuck(false);
   if (window.KokoDevice) window.KokoDevice.stop();
   else window.speechSynthesis?.cancel();
 }
@@ -134,13 +136,21 @@ export function speak(str) {
     .replace(/(\d)\s*[x×]\s*(?=\d)/gi, '$1 kali ')
     .replaceAll('÷', ' dibagi ')
     .replaceAll('____', ' titik titik ');
-  if (window.KokoDevice) return window.KokoDevice.say(normal);
+  if (window.KokoDevice) {
+    if (typeof bgmDuck === 'function') bgmDuck(true, Math.min(12000, Math.max(2200, normal.length * 85)));
+    return window.KokoDevice.say(normal);
+  }
   if (!('speechSynthesis' in window)) return toast('Fitur suara tidak tersedia.');
   stopVoice();
   const utter = new SpeechSynthesisUtterance(normal);
   utter.lang = 'id-ID';
   utter.rate = 0.87;
+  if (typeof bgmDuck === 'function') bgmDuck(true, Math.min(15000, Math.max(2500, normal.length * 90)));
+  utter.onend = () => {
+    if (typeof bgmDuck === 'function') bgmDuck(false);
+  };
   utter.onerror = (e) => {
+    if (typeof bgmDuck === 'function') bgmDuck(false);
     if (!['canceled', 'interrupted'].includes(e.error))
       toast('Suara tidak tersedia. Coba suara bahasa Indonesia di perangkat lain.');
   };

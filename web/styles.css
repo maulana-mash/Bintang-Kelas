@@ -6179,8 +6179,9 @@ html .aimAt {
 }
 
 /* ======================================================================
-   v1.2: Fullscreen tanpa bar putih / cutout, anti-overlap lanskap,
-   hapus ruang putih bawah, dan tombol Unduh APK khusus versi web
+   v1.3: Fullscreen edge-to-edge tembus bawah kamera, Koko tetap besar
+   dengan peta diturunkan & anti-tabrak kiri/kanan, audit semua halaman,
+   serta animasi Koko & mikro-interaksi GPU 60fps ramah aksesibilitas
    ====================================================================== */
 .onPhone .webOnly,
 .onPhone .apkFooterLink {
@@ -6190,190 +6191,1476 @@ html .aimAt {
   gap: 8px;
 }
 
-/* Latar konsisten tanpa ruang putih berlebih di bawah pada layar gelap */
+/* 1. Fullscreen edge-to-edge sungguhan (latar 100% tembus ke bawah lubang kamera) */
 html.onPhone {
   background: var(--night);
   --safeTop: 0px;
   --safeBottom: 0px;
+}
+html.onPhone body {
+  margin-inline: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  padding-bottom: calc(var(--dockSize, 66px) + var(--safeBottom, 0px) + 8px);
+  background: var(--paper);
 }
 html.onPhone body.landing,
 html.onPhone body:has(.galaxyStage),
 body.landing {
   background: var(--space, #171442);
 }
-html.onPhone body.landing,
-html.onPhone body:has(.galaxyStage) {
-  padding-bottom: 0;
+/* Kontras tinggi tulisan di .homeBody saat latar halaman gelap (--space) pada Web & APK di semua 6 tema */
+html :is(body.landing, body:has(.galaxyStage)) .homeBody {
+  color: #edf2ff;
+}
+html :is(body.landing, body:has(.galaxyStage)) .homeBody h2 {
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(4, 8, 28, 0.45);
+}
+:root :is(body.landing, body:has(.galaxyStage)) .homeBody .more {
+  color: var(--gold, #ffdf58);
+}
+:root :is(body.landing, body:has(.galaxyStage)) .homeBody .more:hover {
+  color: #fff2a8;
+}
+html :is(body.landing, body:has(.galaxyStage)) .homeBody .guide {
+  border-block-color: rgba(255, 255, 255, 0.28);
+  color: #edf2ff;
+}
+html :is(body.landing, body:has(.galaxyStage)) .homeBody .guide summary {
+  color: #ffffff;
+}
+html :is(body.landing, body:has(.galaxyStage)) .homeBody .guide summary .ico {
+  color: var(--gold, #ffdf58);
+}
+html :is(body.landing, body:has(.galaxyStage)) .homeBody .guide p {
+  color: #e2e9ff;
+}
+html :is(body.landing, body:has(.galaxyStage)) .homeBody :is(.coachInvite, .level, .activities a, .resume) {
+  color: var(--ink);
+}
+html :is(body.landing, body:has(.galaxyStage)) .homeBody :focus-visible {
+  outline-color: var(--gold, #ffdf58);
 }
 html.onPhone body.landing footer,
 html.onPhone body:has(.galaxyStage) footer {
   display: none;
 }
-html.onPhone body {
-  margin-inline: 0;
-  padding-left: var(--safeLeft, 0px);
-  padding-right: var(--safeRight, 0px);
-  background: var(--paper);
-}
 html.onPhone #header {
   padding-top: 0;
   background: var(--night);
 }
-html.onPhone .top {
-  height: 56px;
+html.onPhone #header .top {
+  height: 54px;
+  width: 100%;
+  max-width: none;
+  padding-inline: max(12px, var(--safeLeft, 0px)) max(12px, var(--safeRight, 0px));
+  box-sizing: border-box;
+}
+/* Konten non-galaksi tetap aman dari kamera, latar halaman tetap full-bleed */
+html.onPhone main#app > .wrap,
+html.onPhone .homeBody,
+html.onPhone .planetView .wrap,
+html.onPhone .closet .wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  padding-inline: max(14px, var(--safeLeft, 0px)) max(14px, var(--safeRight, 0px));
+}
+html.onPhone .page.narrow {
+  max-width: 820px;
 }
 main#app {
-  min-height: calc(100svh - 56px - var(--dockSize, 0px));
+  min-height: calc(100svh - 54px - var(--dockSize, 0px));
 }
-.onPhone .planetView,
-.onPhone .closet {
-  min-height: calc(100svh - 56px - var(--dockSize, 0px));
-  padding-bottom: calc(var(--dockSize, 66px) + 18px);
+html.onPhone .planetView,
+html.onPhone .closet {
+  min-height: calc(100svh - 54px - var(--dockSize, 66px));
+  padding-bottom: 18px;
+}
+html.onPhone .galaxyStage {
+  width: 100%;
+  background-size: cover;
+  background-position: center;
 }
 html.onPhone .galaxyStage .mapWrap {
-  min-height: calc(100svh - 56px - var(--dockSize, 66px));
-  padding-bottom: calc(var(--dockSize, 66px) + 14px);
+  min-height: calc(100svh - 54px - var(--dockSize, 66px));
+  padding-bottom: 18px;
 }
 
-/* Mode lanskap HP pendek (mis. Xiaomi 11T 2400x1080): zero overlap antara .launch dan #dock */
+/* 2. Potret ponsel (<= 540px): Koko besar proporsional, peta lega kiri/kanan */
+@media screen and (max-width: 540px) {
+  html.onPhone .galaxyStage .mapWrap,
+  .galaxyStage:not(.trial) .mapWrap {
+    width: 100%;
+    max-width: 540px;
+    padding: 12px 10px 22px;
+    box-sizing: border-box;
+  }
+  html.onPhone .galaxyStage .universe,
+  .galaxyStage:not(.trial) .universe {
+    width: 100%;
+    max-width: 460px;
+    margin: 14px auto 10px;
+    box-sizing: border-box;
+  }
+  .galaxyStage .world {
+    width: 44%;
+  }
+  .galaxyStage .world-0,
+  .galaxyStage .world-2,
+  .galaxyStage .world-4 {
+    --left: 25%;
+  }
+  .galaxyStage .world-1,
+  .galaxyStage .world-3 {
+    --left: 75%;
+  }
+  .galaxyStage:not(.trial) .station {
+    right: 5%;
+    bottom: auto;
+    width: auto;
+    max-width: 128px;
+    margin-bottom: 6px;
+  }
+  .galaxyStage:not(.trial) .station img {
+    height: 54px;
+    width: 68px;
+  }
+  .galaxyStage:not(.trial) .station span {
+    padding: 6px 10px;
+    min-height: 32px;
+    font-size: 0.8rem;
+  }
+  .galaxyStage:not(.trial) .launch {
+    width: 100%;
+    max-width: 460px;
+    margin: 22px auto 4px;
+    min-height: 112px;
+    padding: 12px 14px 12px 132px;
+    border-radius: 24px;
+    gap: 6px;
+    box-sizing: border-box;
+  }
+  .galaxyStage:not(.trial) .launch #hiKoko {
+    width: 124px;
+    height: 128px;
+    left: 2px;
+    bottom: 0;
+  }
+  .galaxyStage:not(.trial) .launch #hiKoko > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .closet .lookDisplay {
+    height: clamp(220px, 29svh, 268px);
+    width: min(320px, 92%);
+  }
+  .closet .lookDisplay .model {
+    height: 100%;
+    max-height: 256px;
+    width: auto;
+    max-width: 94%;
+  }
+}
+
+/* 3. Mode lanskap HP (Xiaomi 11T 2400x1080 & 844x390):
+      Koko BESAR (114x118px), peta diturunkan & bersih kiri/kanan di SEMUA 6 tema */
 @media screen and (max-height: 560px) and (orientation: landscape) {
   html,
   html.onPhone {
-    --dockSize: 48px;
+    --dockSize: 44px;
   }
-  html.onPhone .top {
-    height: 46px;
+  html.onPhone #header .top,
+  .top.wrap {
+    height: 42px;
   }
   html.onPhone .brand {
-    font-size: 1.32rem;
+    font-size: 1.24rem;
   }
   html.onPhone .brand img {
-    width: 34px;
-    height: 33px;
+    width: 31px;
+    height: 30px;
+  }
+  html.onPhone #profile {
+    height: 36px;
+    font-size: 0.88rem;
+  }
+  html.onPhone .purse {
+    min-height: 34px;
+    padding: 4px 10px;
+    font-size: 0.86rem;
+  }
+  html.onPhone .controls .round {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
   }
   #dock {
-    padding: 3px max(8px, var(--safeRight, 0px)) 3px max(8px, var(--safeLeft, 0px));
+    padding: 3px max(8px, var(--safeRight, 0px)) calc(3px + var(--safeBottom, 0px))
+      max(8px, var(--safeLeft, 0px));
   }
   #dock a,
   #dock button {
-    min-height: 42px;
+    min-height: 38px;
     flex-direction: row;
     gap: 6px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     border-radius: 12px;
   }
+  #dock .ico {
+    width: 18px;
+    height: 18px;
+  }
+  html.onPhone body {
+    padding-bottom: calc(var(--dockSize, 44px) + var(--safeBottom, 0px) + 8px);
+  }
+  main#app {
+    min-height: calc(100svh - 42px - var(--dockSize, 44px));
+  }
+
+  /* Peta Galaksi & semua 6 tema (termasuk Nusantara) */
   html.onPhone .galaxyStage .mapWrap,
-  .galaxyStage .mapWrap {
-    min-height: calc(100svh - 46px - 48px);
-    height: calc(100svh - 46px - 48px);
-    padding: 6px max(12px, var(--safeRight, 0px)) 8px max(12px, var(--safeLeft, 0px));
-    justify-content: space-between;
-    gap: 4px;
+  .galaxyStage .mapWrap,
+  .galaxyStage:not(.trial) .mapWrap,
+  .galaxyStage:not(.trial):not([data-look='nusantara']) .mapWrap,
+  .galaxyStage[data-look='nusantara'] .mapWrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 34px auto auto;
+    align-items: start;
+    justify-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-height: calc(100svh - 42px - 44px);
+    height: auto;
+    padding: 6px max(16px, var(--safeRight, 0px)) 8px max(16px, var(--safeLeft, 0px));
+    margin: 0 auto;
+    gap: 2px;
+    box-sizing: border-box;
   }
-  html.onPhone .galaxyStage .mapTitle h1 {
-    font-size: clamp(1.22rem, 2.35vw, 1.65rem);
+  html.onPhone .galaxyStage .mapTitle,
+  .galaxyStage .mapTitle {
+    position: static;
+    grid-area: 1/1;
+    align-self: center;
+    width: 100%;
+    margin: 0;
+  }
+  html.onPhone .galaxyStage .mapTitle h1,
+  .galaxyStage .mapTitle h1 {
+    font-size: clamp(1.06rem, 2.15vw, 1.46rem);
     line-height: 1.08;
+    max-width: calc(100% - 248px);
+    margin: 0 auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  html.onPhone .galaxyStage .mapTitle p {
+  html.onPhone .galaxyStage .mapTitle p,
+  .galaxyStage .mapTitle p {
     display: none;
   }
-  html.onPhone .galaxyStage .mapHUD {
-    top: 6px;
-    inset-inline: 1.5%;
+  html.onPhone .galaxyStage .mapHUD,
+  .galaxyStage .mapHUD {
+    position: static;
+    grid-area: 1/1;
+    width: 100%;
+    inset-inline: auto;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
   html.onPhone .galaxyStage .mapHUD .mapGrade,
-  html.onPhone .galaxyStage .mapHUD .mapScore {
-    min-height: 34px;
+  html.onPhone .galaxyStage .mapHUD .mapScore,
+  html.onPhone .galaxyStage .mapHUD .back,
+  .galaxyStage .mapHUD .mapGrade,
+  .galaxyStage .mapHUD .mapScore,
+  .galaxyStage .mapHUD .back {
+    min-height: 32px;
     font-size: 0.78rem;
-    padding: 4px 10px;
+    padding: 3px 10px;
   }
-  html.onPhone .galaxyStage .universe {
-    margin: 0 auto;
-    height: clamp(120px, calc(100svh - 210px), 210px);
-    max-width: 90%;
-  }
-  html.onPhone .galaxyStage .world {
-    --size: clamp(54px, 14svh, 76px);
-  }
-  html.onPhone .galaxyStage .world b {
+  html.onPhone .galaxyStage .mapHUD .mapGrade select,
+  .galaxyStage .mapHUD .mapGrade select {
+    min-height: 30px;
     font-size: 0.78rem;
+    width: 84px;
+    padding-right: 16px;
   }
-  html.onPhone .galaxyStage .launch {
-    margin-top: 0;
-    padding: 7px 12px 7px 76px;
-    min-height: 52px;
-    max-width: 94%;
-    gap: 10px;
-    border-radius: 999px;
+
+  /* Peta diturunkan (margin-top) & diberi ruang napas kiri/kanan agar tidak menabrak Koko atau tepi */
+  html.onPhone .galaxyStage .mapWrap .universe,
+  .galaxyStage .mapWrap .universe,
+  .galaxyStage:not(.trial):not([data-look='nusantara']) .mapWrap .universe,
+  .galaxyStage[data-look='nusantara'] .mapWrap .universe {
+    grid-area: 2/1;
+    width: min(740px, 100%);
+    max-width: 740px;
+    height: 162px;
+    margin: 12px auto 6px;
+    padding-inline: 0;
+    box-sizing: border-box;
   }
-  html.onPhone .galaxyStage .launch #hiKoko {
-    width: 62px;
-    left: 6px;
-    bottom: -2px;
+  .galaxyStage[data-look='nusantara'] .mapWrap .universe {
+    height: 170px;
+    margin: 10px auto 4px;
   }
-  html.onPhone .galaxyStage .missionCopy div {
+  .galaxyStage .mapWrap .vertical {
+    display: none;
+  }
+  .galaxyStage .mapWrap .horizontal {
+    display: block;
+    height: 74%;
+    top: 4%;
+  }
+  html.onPhone .galaxyStage .mapWrap .world,
+  .galaxyStage .mapWrap .world,
+  .galaxyStage:not(.trial):not([data-look='nusantara']) .mapWrap .world,
+  .galaxyStage[data-look='nusantara'] .mapWrap .world {
+    --size: clamp(62px, 16.5svh, 76px);
+    width: 17.5%;
+    top: 23%;
+  }
+  .galaxyStage .mapWrap .universe .world.world-0 {
+    left: 11%;
+    top: 23%;
+  }
+  .galaxyStage .mapWrap .universe .world.world-1 {
+    left: 30.5%;
+    top: 47%;
+  }
+  .galaxyStage .mapWrap .universe .world.world-2 {
+    left: 50%;
+    top: 20%;
+  }
+  .galaxyStage .mapWrap .universe .world.world-3 {
+    left: 69.5%;
+    top: 47%;
+  }
+  .galaxyStage .mapWrap .universe .world.world-4 {
+    left: 89%;
+    top: 23%;
+  }
+  html.onPhone .galaxyStage .mapWrap .world b,
+  .galaxyStage .mapWrap .universe .world b {
+    font-size: clamp(0.76rem, 1.55vw, 0.92rem);
+    line-height: 1.08;
+    margin: 2px 0 2px;
+  }
+  .galaxyStage .mapWrap .universe .schoolTag {
     font-size: 0.7rem;
+    line-height: 1.05;
+    margin: 0 0 1px;
   }
-  html.onPhone .galaxyStage .missionCopy b {
-    font-size: 0.92rem;
+  .galaxyStage .mapWrap .miniStars svg {
+    width: 13px;
+    height: 13px;
   }
-  html.onPhone .galaxyStage .missionCopy small {
+
+  /* Bar Misi & Koko BESAR menonjol (114x118px) di bawah world-0 & kiri world-1 */
+  html.onPhone .galaxyStage .mapWrap .launch,
+  .galaxyStage .mapWrap .launch,
+  .galaxyStage:not(.trial) .mapWrap .launch,
+  .galaxyStage:not(.trial):not([data-look='nusantara']) .mapWrap .launch {
+    grid-area: 3/1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: min(740px, 98%);
+    max-width: 740px;
+    min-height: 58px;
+    margin: 12px auto 4px;
+    padding: 7px 14px 7px 130px;
+    gap: 12px;
+    border-radius: 999px;
+    box-sizing: border-box;
+  }
+  .galaxyStage[data-look='nusantara'] .mapWrap .launch {
+    margin: 8px auto 4px;
+  }
+  html.onPhone .galaxyStage .mapWrap .launch #hiKoko,
+  .galaxyStage .mapWrap .launch #hiKoko,
+  .galaxyStage:not(.trial):not([data-look='nusantara']) .mapWrap .launch #hiKoko {
+    width: 114px;
+    height: 118px;
+    left: 2px;
+    bottom: -2px;
+    top: auto;
+  }
+  .galaxyStage .mapWrap .launch #hiKoko img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .galaxyStage .mapWrap .launch .speech {
+    left: 112px;
+    top: auto;
+    bottom: calc(100% + 8px);
+    max-width: 280px;
+    font-size: 0.84rem;
+  }
+  .galaxyStage .mapWrap .launch .speech:before {
+    top: auto;
+    bottom: -6px;
+    left: 18px;
+  }
+  .galaxyStage .mapWrap .launch .missionCopy {
+    flex: 1;
+    min-width: 0;
+  }
+  .galaxyStage .mapWrap .launch .missionCopy > div {
+    display: flex;
+    font-size: 0.72rem;
+    line-height: 1.1;
+  }
+  .galaxyStage .mapWrap .launch .missionCopy b {
+    font-size: 0.96rem;
+    line-height: 1.15;
+    margin: 1px 0 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .galaxyStage .mapWrap .launch .missionCopy small {
     display: none;
   }
-  html.onPhone .galaxyStage .launchBtn {
-    min-height: 38px;
-    padding: 6px 16px;
-    font-size: 0.86rem;
+  .galaxyStage .mapWrap .launch .launchBtn {
+    min-height: 40px;
+    padding: 7px 18px;
+    font-size: 0.88rem;
   }
-  html.onPhone .galaxyStage .station {
+  html.onPhone .galaxyStage .station,
+  .galaxyStage .mapWrap .station {
     display: none;
   }
-  html.onPhone dialog {
-    max-height: calc(100svh - 20px);
-    padding: 14px 18px;
+
+  /* Halaman Kostum lanskap: Koko BESAR (~176px), sticky, muat 1 layar tanpa scroll jump */
+  html.onPhone .closet,
+  .closet {
+    min-height: calc(100svh - 42px - 44px);
+    padding: 4px 0 12px;
+  }
+  html.onPhone .closet .wrap > .row .return,
+  html.onPhone .closet .wrap > .row .dailyInfo,
+  .closet .wrap > .row .return,
+  .closet .wrap > .row .dailyInfo {
+    min-height: 30px;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+  }
+  html.onPhone .closet .closetLayout,
+  .closet .closetLayout {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.94fr) minmax(0, 1.06fr);
+    gap: 22px;
+    align-items: start;
+    margin: 4px auto 0;
+    max-width: 100%;
+  }
+  html.onPhone .closet .previewSide,
+  .closet .previewSide {
+    position: sticky;
+    top: 6px;
+    min-width: 0;
+    padding-inline: 6px;
+  }
+  html.onPhone .closet .lookDisplay,
+  .closet .lookDisplay {
+    height: clamp(160px, 42svh, 178px);
+    width: min(270px, 96%);
+    margin: 0 auto;
+  }
+  html.onPhone .closet .lookDisplay .model,
+  .closet .lookDisplay .model {
+    height: 100%;
+    max-height: 174px;
+    width: auto;
+    max-width: 92%;
+    object-fit: contain;
+  }
+  html.onPhone .closet .lookDisplay .familiar,
+  .closet .lookDisplay .familiar {
+    width: 23%;
+    right: 2%;
+    bottom: 4%;
+  }
+  html.onPhone .closet .previewSide h2,
+  .closet .previewSide h2 {
+    font-size: 1.16rem;
+    line-height: 1.12;
+    margin: 2px 0 1px;
+  }
+  html.onPhone .closet .previewSide p,
+  .closet .previewSide p {
+    font-size: 0.76rem;
+    line-height: 1.22;
+    margin: 0 0 5px;
+  }
+  html.onPhone .closet .previewSide .mapPeek,
+  .closet .previewSide .mapPeek {
+    margin: 0 auto 5px;
+    padding: 3px 8px;
+    min-height: 32px;
+  }
+  html.onPhone .closet .previewSide .mapPeek img,
+  .closet .previewSide .mapPeek img {
+    width: 22px;
+  }
+  html.onPhone .closet .previewSide .mapPeek b,
+  .closet .previewSide .mapPeek b {
+    font-size: 0.78rem;
+  }
+  html.onPhone .closet .previewSide .buying .btn,
+  html.onPhone .closet .previewSide .buying .sun,
+  .closet .previewSide .buying .btn,
+  .closet .previewSide .buying .sun {
+    min-height: 36px;
+    padding: 5px 14px;
+    font-size: 0.85rem;
+  }
+  html.onPhone .closet .closetList,
+  .closet .closetList {
+    padding: 12px 14px;
+    border-radius: 20px;
+    min-width: 0;
+  }
+  html.onPhone .closet .closetList h1,
+  .closet .closetList h1 {
+    font-size: 1.38rem;
+  }
+  html.onPhone .closet .closetList > p,
+  .closet .closetList > p {
+    margin: 4px 0 10px;
+    font-size: 0.85rem;
+  }
+  html.onPhone .closet .costume,
+  .closet .costume {
+    min-height: 58px;
+    padding: 5px 12px 5px 8px;
+    margin-top: 8px;
+    border-radius: 15px;
+    gap: 10px;
+  }
+  html.onPhone .closet .costume > img,
+  .closet .costume > img {
+    width: 48px;
+    height: 48px;
+  }
+  html.onPhone .closet .costume b,
+  .closet .costume b {
+    font-size: 0.96rem;
+  }
+  html.onPhone .closet .costume small,
+  .closet .costume small {
+    font-size: 0.78rem;
+  }
+
+  /* Halaman Planet & Dialog Profil / Keluarga lanskap */
+  html.onPhone .planetView,
+  .planetView {
+    min-height: calc(100svh - 42px - 44px);
+    padding: 10px 0 16px;
+  }
+  html.onPhone .planetView .planetSplit {
+    margin: 10px auto 14px;
+    gap: 20px;
+  }
+  html.onPhone dialog,
+  html.onPhone #profil,
+  html.onPhone #familyDialog {
+    max-height: calc(100svh - 16px);
+    max-width: min(640px, calc(100vw - var(--safeLeft, 0px) - var(--safeRight, 0px) - 24px));
+    padding: 12px 16px;
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
   html.onPhone #profileForm {
     gap: 8px;
   }
-  html.onPhone .closet {
-    padding: 8px 0 calc(var(--dockSize, 48px) + 12px);
+  html.onPhone .kidGrid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
   }
-  html.onPhone .closetLayout {
-    margin: 8px auto;
-    gap: 18px;
-    align-items: start;
+  html.onPhone .kidPick .kidSky {
+    height: 74px;
   }
-  html.onPhone .closet .previewSide img,
-  html.onPhone .closet .heroArt img {
-    max-height: 145px;
-    width: auto;
+  html.onPhone .familyHead {
+    margin-bottom: 8px;
   }
-  html.onPhone .closet .previewSide h1,
-  html.onPhone .closet h1 {
-    font-size: 1.5rem;
+  html.onPhone .familyLinks {
+    margin-top: 10px;
+  }
+
+  /* Halaman Sambutan #kokoWelcome lanskap */
+  #kokoWelcome {
+    gap: 4px;
+    padding: 10px max(24px, var(--safeRight, 0px)) 10px max(24px, var(--safeLeft, 0px));
+  }
+  #kokoWelcome .greetArt {
+    width: min(36vw, 44svh, 195px);
+  }
+  #kokoWelcome .greetArt img {
+    height: min(44svh, 195px);
+  }
+  #kokoWelcome strong {
+    font-size: clamp(1.5rem, 4.2vw, 2.3rem);
+  }
+  #kokoWelcome small {
     margin-top: 6px;
-  }
-  html.onPhone .closet .previewSide p {
-    font-size: 0.85rem;
-    margin-top: 2px;
-  }
-  html.onPhone .closetList {
-    padding: 14px 16px;
-    border-radius: 20px;
   }
 }
 
-/* Rapikan bawah layar non-galaksi di ponsel (hindari padding ganda dengan body) */
+/* 4. Rapikan bawah halaman non-galaksi (Kelas, Lab, Materi, Kuis) tanpa ruang putih berlebih */
 @media screen and (max-width: 1050px), screen and (pointer: coarse) {
   .onPhone .page {
-    padding-bottom: 18px;
+    padding-bottom: 12px;
   }
   .onPhone .page.narrow,
-  .onPhone .sheet.lab {
+  .onPhone .sheet.lab,
+  .onPhone .labs,
+  .onPhone .classSection:last-child,
+  .onPhone .homeBody {
     margin-bottom: 0;
   }
-  html.onPhone body:not(.landing) {
-    padding-bottom: calc(var(--dockSize, 48px) + 6px);
+  .onPhone .homeBody {
+    padding-bottom: 16px;
+  }
+}
+
+/* 5. Animasi Koko (Kostum, Peta, Tap) & Mikro-Interaksi GPU 60fps di Seluruh Halaman */
+.closet .lookDisplay {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+}
+.closet .lookDisplay:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 6px;
+  border-radius: 26px;
+}
+.lookDisplay .kokoAura {
+  position: absolute;
+  inset: 8% 12%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, color-mix(in srgb, var(--gold) 55%, transparent) 0%, color-mix(in srgb, var(--tintLight, #b8c7ff) 32%, transparent) 48%, transparent 72%);
+  transform: scale(0.6);
+  z-index: 0;
+}
+.lookDisplay .model,
+.lookDisplay .familiar {
+  position: relative;
+  z-index: 1;
+}
+.lookDisplay .familiar {
+  position: absolute;
+  z-index: 2;
+}
+
+/* Idle hidup Koko & teman pendamping */
+.lookDisplay .model {
+  animation: kokoIdle 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+.lookDisplay .familiar {
+  animation: buddyFloat 3.9s ease-in-out infinite;
+  will-change: transform;
+}
+.launch #hiKoko img {
+  animation: kokoIdle 3.6s ease-in-out infinite;
+  transform-origin: 50% 90%;
+  will-change: transform;
+}
+
+/* Reaksi pilih kostum (pratinjau), pakai/beli (equip), dan ketuk Koko (tap) */
+.lookDisplay.switching .model {
+  animation: kokoSwitch 0.52s cubic-bezier(0.22, 1.35, 0.36, 1) both, kokoIdle 3.4s 0.55s ease-in-out infinite;
+}
+.lookDisplay.switching .familiar {
+  animation: buddyHop 0.48s cubic-bezier(0.22, 1.35, 0.36, 1) both, buddyFloat 3.9s 0.52s ease-in-out infinite;
+}
+.lookDisplay.switching .kokoAura {
+  animation: auraPulse 0.56s ease-out both;
+}
+.lookDisplay.equipping .model {
+  animation: kokoSuitUp 0.68s cubic-bezier(0.22, 1.4, 0.36, 1) both, kokoIdle 3.4s 0.72s ease-in-out infinite;
+}
+.lookDisplay.equipping .familiar {
+  animation: buddyHop 0.62s 0.06s cubic-bezier(0.22, 1.4, 0.36, 1) both, buddyFloat 3.9s 0.72s ease-in-out infinite;
+}
+.lookDisplay.equipping .kokoAura {
+  animation: auraPulse 0.72s ease-out both;
+}
+.lookDisplay.tapped .model,
+.launch #hiKoko.kokoTap img {
+  animation: kokoTap 0.52s cubic-bezier(0.22, 1.35, 0.36, 1) both, kokoIdle 3.4s 0.55s ease-in-out infinite;
+}
+.lookDisplay.tapped .kokoAura {
+  animation: auraPulse 0.52s ease-out both;
+}
+
+/* Peta Galaksi: apung lembut node dunia berjeda, denyut halo, tombol taktil */
+.universe .world .planetArt img {
+  animation: worldFloat 4s ease-in-out infinite;
+  will-change: transform;
+}
+.universe .world-1 .planetArt img {
+  animation-delay: -0.8s;
+}
+.universe .world-2 .planetArt img {
+  animation-delay: -1.6s;
+}
+.universe .world-3 .planetArt img {
+  animation-delay: -2.4s;
+}
+.universe .world-4 .planetArt img {
+  animation-delay: -3.2s;
+}
+.universe .world .planetArt:before {
+  animation: haloBreath 4.2s ease-in-out infinite;
+}
+.launchBtn,
+.buying .btn,
+.costume,
+.missionRow,
+.level,
+.gradeLinks a,
+.orderTrack button,
+.pairs button,
+.answers button {
+  transition: transform 0.18s var(--ease), background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+}
+.launchBtn:active,
+.buying .btn:active,
+.costume:active,
+.missionRow:active,
+.gradeLinks a:active,
+.orderTrack button:active,
+.pairs button:active,
+.answers button:enabled:active {
+  transform: scale(0.965);
+}
+
+/* Kelas, Materi, Lab: masuk bertahap ringan (opacity + translateY, zero horizontal shift) */
+.classSection,
+.levels .level,
+.labs .sheet.lab,
+.itinerary .missionRow,
+.closetList .costume {
+  animation: cardEnter 0.28s var(--ease) both;
+}
+.classSection:nth-child(2),
+.levels .level:nth-child(2),
+.labs .sheet.lab:nth-child(2),
+.itinerary .missionRow:nth-child(2),
+.closetList .costume:nth-child(2) {
+  animation-delay: 40ms;
+}
+.classSection:nth-child(3),
+.levels .level:nth-child(3),
+.labs .sheet.lab:nth-child(3),
+.itinerary .missionRow:nth-child(3),
+.closetList .costume:nth-child(3) {
+  animation-delay: 80ms;
+}
+.closetList .costume:nth-child(4) {
+  animation-delay: 110ms;
+}
+.closetList .costume:nth-child(5) {
+  animation-delay: 140ms;
+}
+.closetList .costume:nth-child(6) {
+  animation-delay: 170ms;
+}
+
+/* Kuis, Materi, Permainan Sentuh: feedback gerak benar & ramah saat keliru */
+.meter .now {
+  transition: width 0.35s var(--ease);
+}
+.answers button.correct {
+  animation: answerPop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+.answers button.wrong,
+.pairs button.incorrect,
+.answerNudge {
+  animation: answerNudge 0.34s ease-in-out both;
+}
+.feedback.ok .kokoFace,
+.feedback.ok .avatar,
+.kokoCheer,
+.result .reportKoko,
+.result .kokoFace {
+  animation: kokoCheer 0.56s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+/* Lab interaktif: pop balok, pulse selesai, korona gerhana total, transisi pecahan */
+.blok-mini .blk {
+  animation: blkPop 0.24s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+.sheet.lab.labSolved {
+  animation: labSolvedPulse 0.52s ease-out;
+}
+.sheet.lab svg.isTotal circle:first-child {
+  animation: coronaPulse 1.8s ease-in-out infinite;
+  transform-origin: 180px 75px;
+}
+.fracBar > div {
+  transition: background-color 0.2s ease, transform 0.2s var(--ease);
+}
+
+/* Navigasi #dock: umpan balik sentuh & ikon aktif */
+#dock a,
+#dock button {
+  transition: transform 0.16s var(--ease), background-color 0.18s ease, color 0.18s ease;
+}
+#dock a:active,
+#dock button:active {
+  transform: scale(0.93);
+}
+#dock a[aria-current] .ico {
+  animation: dockPop 0.28s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+
+@keyframes kokoIdle {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.018);
+  }
+}
+@keyframes buddyFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+}
+@keyframes buddyHop {
+  0% {
+    transform: translateY(8px) scale(0.84) rotate(-8deg);
+    opacity: 0.7;
+  }
+  55% {
+    transform: translateY(-10px) scale(1.1) rotate(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes kokoSwitch {
+  0% {
+    transform: translateY(12px) scale(0.86) rotate(-6deg);
+    opacity: 0.65;
+  }
+  55% {
+    transform: translateY(-9px) scale(1.06) rotate(3deg);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(2px) scale(0.98) rotate(-1deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes kokoSuitUp {
+  0% {
+    transform: translateY(16px) scale(0.82) rotate(-10deg);
+    opacity: 0.65;
+  }
+  48% {
+    transform: translateY(-14px) scale(1.1) rotate(6deg);
+    opacity: 1;
+  }
+  76% {
+    transform: translateY(2px) scale(0.97) rotate(-2deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes kokoTap {
+  0% {
+    transform: scale(1, 1);
+  }
+  22% {
+    transform: scale(1.08, 0.91) translateY(3px);
+  }
+  52% {
+    transform: scale(0.95, 1.09) translateY(-12px) rotate(-4deg);
+  }
+  78% {
+    transform: scale(1.02, 0.98) rotate(3deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes auraPulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.02);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+@keyframes worldFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes haloBreath {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(1.06);
+  }
+}
+@keyframes cardEnter {
+  from {
+    opacity: 0.01;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes answerPop {
+  0% {
+    transform: scale(0.95);
+  }
+  55% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes answerNudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  65% {
+    transform: translateX(4px);
+  }
+}
+@keyframes kokoCheer {
+  0% {
+    transform: translateY(4px) scale(0.92);
+  }
+  45% {
+    transform: translateY(-7px) scale(1.08) rotate(-4deg);
+  }
+  75% {
+    transform: translateY(1px) scale(0.98) rotate(2deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes blkPop {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.2;
+  }
+  65% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes labSolvedPulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.015);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes coronaPulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.56;
+    transform: scale(1.08);
+  }
+}
+@keyframes dockPop {
+  0% {
+    transform: scale(0.82);
+  }
+  60% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Proteksi penuh aksesibilitas & mode ringan/fokus */
+.still .kokoAura,
+.lite .kokoAura {
+  display: none !important;
+}
+.still *,
+.still *::before,
+.still *::after,
+.lite *,
+.lite *::before,
+.lite *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kokoAura {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ======================================================================
+   v1.3 QA Polish: Toast non-blocking di atas, Kostum & PlanetView lanskap
+   tanpa terpotong #dock, modal Profil 2 kolom lanskap, Nusantara potret,
+   serta kontras teks node pada tema Surya
+   ====================================================================== */
+html.onPhone #notice,
+html #notice {
+  top: calc(56px + var(--safeTop, 0px) + 8px);
+  bottom: auto;
+  font-size: 0.88rem;
+  padding: 7px 14px;
+  pointer-events: none;
+}
+
+.galaxyStage[data-look='surya'] .world b,
+.galaxyStage[data-look='surya'] .schoolTag {
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.88);
+}
+
+@media screen and (max-width: 540px) {
+  .galaxyStage[data-look='nusantara'] .mapWrap {
+    padding-top: 8px;
+    padding-bottom: 10px;
+  }
+  .galaxyStage[data-look='nusantara'] .mapWrap .mapTitle h1 {
+    font-size: clamp(1.38rem, 6.4vw, 1.85rem);
+  }
+  .galaxyStage[data-look='nusantara'] .mapWrap .mapTitle p {
+    display: none;
+  }
+  .galaxyStage[data-look='nusantara'] .mapWrap .universe {
+    height: clamp(540px, 66svh, 600px);
+    margin-top: 6px;
+    margin-bottom: 10px;
+  }
+  .galaxyStage[data-look='nusantara'] .mapWrap .world {
+    --size: clamp(68px, 18vw, 84px);
+  }
+  .galaxyStage[data-look='nusantara'] .mapWrap .launch {
+    margin-top: 0;
+  }
+}
+
+@media screen and (max-height: 560px) and (orientation: landscape) {
+  html.onPhone #notice,
+  html #notice {
+    top: calc(42px + var(--safeTop, 0px) + 6px);
+    bottom: auto;
+    font-size: 0.82rem;
+    padding: 5px 12px;
+  }
+
+  /* Kostum lanskap: seluruh tombol CTA ("Pakai kostum" / "Kembali ke peta") di atas #dock */
+  html.onPhone .closet,
+  .closet {
+    padding: 2px 0 8px;
+  }
+  html.onPhone .closet .wrap > .row,
+  .closet .wrap > .row {
+    margin-bottom: 2px;
+  }
+  html.onPhone .closet .closetLayout,
+  .closet .closetLayout {
+    margin: 2px auto 0;
+    gap: 18px;
+    align-items: start;
+  }
+  html.onPhone .closet .previewSide,
+  .closet .previewSide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    top: 4px;
+  }
+  html.onPhone .closet .lookDisplay,
+  .closet .lookDisplay {
+    height: clamp(128px, 34svh, 148px);
+    width: min(250px, 92%);
+    margin: 0 auto 2px;
+  }
+  html.onPhone .closet .lookDisplay .model,
+  .closet .lookDisplay .model {
+    max-height: 146px;
+  }
+  html.onPhone .closet .previewSide h2,
+  .closet .previewSide h2 {
+    font-size: 1.08rem;
+    margin: 2px 0 0;
+  }
+  html.onPhone .closet .previewSide p,
+  .closet .previewSide p {
+    font-size: 0.74rem;
+    margin: 1px 0 4px;
+  }
+  html.onPhone .closet .previewSide .mapPeek,
+  .closet .previewSide .mapPeek {
+    margin: 0 auto 4px;
+    padding: 2px 8px;
+    min-height: 28px;
+  }
+  html.onPhone .closet .previewSide .buying,
+  .closet .previewSide .buying {
+    margin-top: 2px;
+    gap: 6px;
+  }
+  html.onPhone .closet .previewSide .buying .btn,
+  html.onPhone .closet .previewSide .buying .sun,
+  .closet .previewSide .buying .btn,
+  .closet .previewSide .buying .sun {
+    min-height: 34px;
+    padding: 4px 14px;
+    font-size: 0.82rem;
+  }
+
+  /* Node detail (.planetView) lanskap: judul "Igloo Explorer" & bintang misi muat penuh */
+  html.onPhone .planetView,
+  .planetView {
+    padding: 4px 0 10px;
+  }
+  html.onPhone .planetView .return,
+  .planetView .return {
+    min-height: 30px;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+  }
+  html.onPhone .planetView .planetSplit,
+  .planetView .planetSplit {
+    margin: 4px auto 8px;
+    gap: 16px;
+    align-items: start;
+  }
+  html.onPhone .planetView .planetFeature,
+  .planetView .planetFeature {
+    padding-top: 0;
+  }
+  html.onPhone .planetView .planetFeature img,
+  .planetView .planetFeature img {
+    max-height: clamp(104px, 30svh, 134px);
+    width: auto;
+    margin: 0 auto;
+  }
+  html.onPhone .planetView .planetFeature h1,
+  .planetView .planetFeature h1 {
+    font-size: clamp(1.24rem, 2.7vw, 1.62rem);
+    line-height: 1.08;
+    margin: 4px 0 2px;
+  }
+  html.onPhone .planetView .planetFeature p,
+  .planetView .planetFeature p {
+    font-size: 0.82rem;
+    line-height: 1.24;
+    margin: 0 0 4px;
+  }
+  html.onPhone .planetView .itinerary,
+  .planetView .itinerary {
+    padding: 12px 14px;
+    border-radius: 20px;
+  }
+  html.onPhone .planetView .itinerary h2,
+  .planetView .itinerary h2 {
+    font-size: 1.22rem;
+    margin-bottom: 6px;
+  }
+  html.onPhone .planetView .missionRow,
+  .planetView .missionRow {
+    min-height: 52px;
+    padding: 7px 12px;
+    margin-top: 6px;
+    border-radius: 14px;
+  }
+
+  /* Modal Profil belajar lanskap: grid 2 kolom agar seluruh field & "Simpan profil" muat */
+  html.onPhone #profil[open],
+  #profil[open] {
+    max-width: min(760px, calc(100vw - 24px));
+    max-height: calc(100svh - 10px);
+    padding: 8px 16px;
+  }
+  html.onPhone #profil #profileForm,
+  #profil #profileForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 14px;
+    align-items: center;
+  }
+  html.onPhone #profil #profileForm > .row h2,
+  #profil #profileForm > .row h2 {
+    font-size: 1.08rem;
+  }
+  html.onPhone #profil #profileForm > .row .round,
+  #profil #profileForm > .row .round {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+  }
+  html.onPhone #profil #profileForm > .row,
+  html.onPhone #profil #profileForm > .profileStrip,
+  html.onPhone #profil #profileForm > .menuDuo,
+  html.onPhone #profil #profileForm > button[type='submit'],
+  #profil #profileForm > .row,
+  #profil #profileForm > .profileStrip,
+  #profil #profileForm > .menuDuo,
+  #profil #profileForm > button[type='submit'] {
+    grid-column: 1 / -1;
+  }
+  html.onPhone #profil #profileForm > label:not(.switch),
+  #profil #profileForm > label:not(.switch) {
+    font-size: 0.74rem;
+    gap: 1px;
+  }
+  html.onPhone #profil #profileForm > label:not(.switch) input,
+  html.onPhone #profil #profileForm > label:not(.switch) select,
+  #profil #profileForm > label:not(.switch) input,
+  #profil #profileForm > label:not(.switch) select {
+    min-height: 30px;
+    padding: 2px 10px;
+    font-size: 0.82rem;
+  }
+  html.onPhone #profil #profileForm > label.switch,
+  #profil #profileForm > label.switch {
+    font-size: 0.74rem;
+    gap: 6px;
+    padding: 1px 0;
+  }
+  html.onPhone #profil #profileForm > label.switch small,
+  #profil #profileForm > label.switch small {
+    display: none;
+  }
+  html.onPhone #profil .profileStrip,
+  #profil .profileStrip {
+    padding: 3px 8px;
+  }
+  html.onPhone #profil .profileStrip .btn,
+  #profil .profileStrip .btn {
+    min-height: 30px;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+  }
+  html.onPhone #profil #activeKid img,
+  #profil #activeKid img {
+    width: 28px;
+    height: 32px;
+  }
+  html.onPhone #profil #activeKid,
+  #profil #activeKid {
+    font-size: 0.98rem;
+  }
+  html.onPhone #profil .menuDuo,
+  #profil .menuDuo {
+    margin-top: -2px;
+    padding-bottom: 2px;
+  }
+  html.onPhone #profil .menuDuo button,
+  #profil .menuDuo button {
+    min-height: 26px;
+    font-size: 0.78rem;
+  }
+  html.onPhone #profil #profileForm > button[type='submit'],
+  #profil #profileForm > button[type='submit'] {
+    min-height: 32px;
+    padding: 4px 14px;
+    font-size: 0.84rem;
+    margin-top: 2px;
+  }
+  html.onPhone #profil .copyPanel,
+  #profil .copyPanel {
+    margin-top: 4px;
+    padding-top: 4px;
+    font-size: 0.76rem;
+  }
+  html.onPhone #profil .copyPanel summary,
+  #profil .copyPanel summary {
+    min-height: 26px;
+    padding: 2px 0;
+  }
+}
+
+/* Kontrol musik latar adaptif kostum Koko (#music) */
+#music.musicOn {
+  color: var(--gold, #ffdf58);
+  border-color: color-mix(in srgb, var(--gold, #ffdf58) 55%, transparent);
+  background: color-mix(in srgb, var(--gold, #ffdf58) 14%, transparent);
+}
+#music.musicOn .ico {
+  animation: musicBob 1.35s ease-in-out infinite;
+}
+@keyframes musicBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+}
+@media (max-width: 480px) {
+  #header .top,
+  html.onPhone #header .top {
+    gap: 8px;
+    padding-inline: max(10px, var(--safeLeft, 0px)) max(10px, var(--safeRight, 0px));
+  }
+  .top .brand,
+  html.onPhone .top .brand {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 1.02rem;
+    gap: 5px;
+  }
+  .top .brand img,
+  html.onPhone .top .brand img {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+  .top .controls,
+  html.onPhone .top .controls {
+    flex-shrink: 0;
+    gap: 4px;
+  }
+  .top .purse,
+  html.onPhone .top .purse {
+    min-height: 34px;
+    height: 34px;
+    min-width: 48px;
+    padding: 0 7px;
+    gap: 3px;
+    font-size: 0.88rem;
+  }
+  .top .purse img,
+  html.onPhone .top .purse img {
+    width: 17px;
+    height: 17px;
+  }
+  .controls .round,
+  html.onPhone .controls .round {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+  }
+  .controls .round .ico {
+    width: 17px;
+    height: 17px;
+  }
+  .top #profile,
+  html.onPhone .top #profile {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+    padding: 2px;
+    justify-content: center;
+  }
+  .top #profile .lookAvatar {
+    --av: 28px;
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (max-width: 350px) {
+  .top .brand,
+  html.onPhone .top .brand {
+    font-size: 0.96rem;
+    gap: 4px;
+  }
+  .top .brand img,
+  html.onPhone .top .brand img {
+    width: 24px;
+    height: 24px;
+  }
+  .top .controls,
+  html.onPhone .top .controls {
+    gap: 3px;
+  }
+  .controls .round,
+  html.onPhone .controls .round {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+  .top .purse,
+  html.onPhone .top .purse {
+    min-width: 44px;
+    padding: 0 6px;
+    font-size: 0.84rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #music.musicOn .ico {
+    animation: none !important;
   }
 }
