@@ -1,0 +1,2 @@
+# Jaga byte asli semua aset agar hash SHA-256 di aset-awal.json identik di Windows & Linux (Vercel)
+web/assets/* -text
