@@ -6177,3 +6177,203 @@ html .aimAt {
     padding-right: 6px;
   }
 }
+
+/* ======================================================================
+   v1.2: Fullscreen tanpa bar putih / cutout, anti-overlap lanskap,
+   hapus ruang putih bawah, dan tombol Unduh APK khusus versi web
+   ====================================================================== */
+.onPhone .webOnly,
+.onPhone .apkFooterLink {
+  display: none !important;
+}
+.apkBtn {
+  gap: 8px;
+}
+
+/* Latar konsisten tanpa ruang putih berlebih di bawah pada layar gelap */
+html.onPhone {
+  background: var(--night);
+  --safeTop: 0px;
+  --safeBottom: 0px;
+}
+html.onPhone body.landing,
+html.onPhone body:has(.galaxyStage),
+body.landing {
+  background: var(--space, #171442);
+}
+html.onPhone body.landing,
+html.onPhone body:has(.galaxyStage) {
+  padding-bottom: 0;
+}
+html.onPhone body.landing footer,
+html.onPhone body:has(.galaxyStage) footer {
+  display: none;
+}
+html.onPhone body {
+  margin-inline: 0;
+  padding-left: var(--safeLeft, 0px);
+  padding-right: var(--safeRight, 0px);
+  background: var(--paper);
+}
+html.onPhone #header {
+  padding-top: 0;
+  background: var(--night);
+}
+html.onPhone .top {
+  height: 56px;
+}
+main#app {
+  min-height: calc(100svh - 56px - var(--dockSize, 0px));
+}
+.onPhone .planetView,
+.onPhone .closet {
+  min-height: calc(100svh - 56px - var(--dockSize, 0px));
+  padding-bottom: calc(var(--dockSize, 66px) + 18px);
+}
+html.onPhone .galaxyStage .mapWrap {
+  min-height: calc(100svh - 56px - var(--dockSize, 66px));
+  padding-bottom: calc(var(--dockSize, 66px) + 14px);
+}
+
+/* Mode lanskap HP pendek (mis. Xiaomi 11T 2400x1080): zero overlap antara .launch dan #dock */
+@media screen and (max-height: 560px) and (orientation: landscape) {
+  html,
+  html.onPhone {
+    --dockSize: 48px;
+  }
+  html.onPhone .top {
+    height: 46px;
+  }
+  html.onPhone .brand {
+    font-size: 1.32rem;
+  }
+  html.onPhone .brand img {
+    width: 34px;
+    height: 33px;
+  }
+  #dock {
+    padding: 3px max(8px, var(--safeRight, 0px)) 3px max(8px, var(--safeLeft, 0px));
+  }
+  #dock a,
+  #dock button {
+    min-height: 42px;
+    flex-direction: row;
+    gap: 6px;
+    font-size: 0.82rem;
+    border-radius: 12px;
+  }
+  html.onPhone .galaxyStage .mapWrap,
+  .galaxyStage .mapWrap {
+    min-height: calc(100svh - 46px - 48px);
+    height: calc(100svh - 46px - 48px);
+    padding: 6px max(12px, var(--safeRight, 0px)) 8px max(12px, var(--safeLeft, 0px));
+    justify-content: space-between;
+    gap: 4px;
+  }
+  html.onPhone .galaxyStage .mapTitle h1 {
+    font-size: clamp(1.22rem, 2.35vw, 1.65rem);
+    line-height: 1.08;
+  }
+  html.onPhone .galaxyStage .mapTitle p {
+    display: none;
+  }
+  html.onPhone .galaxyStage .mapHUD {
+    top: 6px;
+    inset-inline: 1.5%;
+  }
+  html.onPhone .galaxyStage .mapHUD .mapGrade,
+  html.onPhone .galaxyStage .mapHUD .mapScore {
+    min-height: 34px;
+    font-size: 0.78rem;
+    padding: 4px 10px;
+  }
+  html.onPhone .galaxyStage .universe {
+    margin: 0 auto;
+    height: clamp(120px, calc(100svh - 210px), 210px);
+    max-width: 90%;
+  }
+  html.onPhone .galaxyStage .world {
+    --size: clamp(54px, 14svh, 76px);
+  }
+  html.onPhone .galaxyStage .world b {
+    font-size: 0.78rem;
+  }
+  html.onPhone .galaxyStage .launch {
+    margin-top: 0;
+    padding: 7px 12px 7px 76px;
+    min-height: 52px;
+    max-width: 94%;
+    gap: 10px;
+    border-radius: 999px;
+  }
+  html.onPhone .galaxyStage .launch #hiKoko {
+    width: 62px;
+    left: 6px;
+    bottom: -2px;
+  }
+  html.onPhone .galaxyStage .missionCopy div {
+    font-size: 0.7rem;
+  }
+  html.onPhone .galaxyStage .missionCopy b {
+    font-size: 0.92rem;
+  }
+  html.onPhone .galaxyStage .missionCopy small {
+    display: none;
+  }
+  html.onPhone .galaxyStage .launchBtn {
+    min-height: 38px;
+    padding: 6px 16px;
+    font-size: 0.86rem;
+  }
+  html.onPhone .galaxyStage .station {
+    display: none;
+  }
+  html.onPhone dialog {
+    max-height: calc(100svh - 20px);
+    padding: 14px 18px;
+    overflow-y: auto;
+  }
+  html.onPhone #profileForm {
+    gap: 8px;
+  }
+  html.onPhone .closet {
+    padding: 8px 0 calc(var(--dockSize, 48px) + 12px);
+  }
+  html.onPhone .closetLayout {
+    margin: 8px auto;
+    gap: 18px;
+    align-items: start;
+  }
+  html.onPhone .closet .previewSide img,
+  html.onPhone .closet .heroArt img {
+    max-height: 145px;
+    width: auto;
+  }
+  html.onPhone .closet .previewSide h1,
+  html.onPhone .closet h1 {
+    font-size: 1.5rem;
+    margin-top: 6px;
+  }
+  html.onPhone .closet .previewSide p {
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+  html.onPhone .closetList {
+    padding: 14px 16px;
+    border-radius: 20px;
+  }
+}
+
+/* Rapikan bawah layar non-galaksi di ponsel (hindari padding ganda dengan body) */
+@media screen and (max-width: 1050px), screen and (pointer: coarse) {
+  .onPhone .page {
+    padding-bottom: 18px;
+  }
+  .onPhone .page.narrow,
+  .onPhone .sheet.lab {
+    margin-bottom: 0;
+  }
+  html.onPhone body:not(.landing) {
+    padding-bottom: calc(var(--dockSize, 48px) + 6px);
+  }
+}

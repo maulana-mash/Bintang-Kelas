@@ -1,5 +1,6 @@
 // Lucide. Lisensi ada di assets/lucide-LICENSE.txt
 const paths = {
+  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
   lock:'<rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>',
   bubble:'<circle cx="10" cy="14" r="8"/><circle cx="18" cy="5" r="3"/><path d="M6 14a4 4 0 0 1 4-4"/>',
   waves: '<path d="M2 6q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 18q2.5-3 5 0t5 0 5 0 5 0"/>',

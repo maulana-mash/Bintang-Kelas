@@ -1,0 +1,11 @@
+android/
+ios/
+*.apk
+*.aab
+*.ipa
+*.keystore
+*.jks
+docs/screenshots/
+.git/
+.env
+.env.*

@@ -19,6 +19,44 @@ function getFamily() {
   if (!familyData) familyData = rawRead(familyKey, null);
   return familyData;
 }
+function buildMasterSlot() {
+  const allProg = {}, best = {}, bought = { orbit: 0 };
+  for (const item of looks.slice(1)) bought[item.id] = item.cost;
+  for (let n = 0; n <= 9; n++) {
+    for (const p of planets) {
+      for (const m of missions(p, n)) {
+        const total = m.items?.length || m.pairs?.length || 3;
+        allProg[m.key] = { stars: 3, best: total, total, ts: Date.now() };
+        best[m.key] = 3;
+      }
+    }
+  }
+  // Semua 10 jenjang x 15 misi = bintang penuh; saldo tetap melimpah setelah semua 6 kostum terbuka
+  return {
+    id: 'master-koko',
+    data: {
+      bk_profil_v1: { nama: 'Master Koko', kelas: 3 },
+      bk_options_v2: { level: 'auto', vibrate: true, liteMode: false, focusMode: false, still: false },
+      bk_progres_v1: allProg,
+      bk_galaksi_v1: { best, bought, active: 'surya' },
+      bk_last: null,
+      bk_coach_v1: null,
+    },
+  };
+}
+function ensureMasterProfile() {
+  const f = getFamily();
+  if (f && f.children.some((c) => c.id === 'master-koko')) return;
+  const baseSlots = f ? f.children : [
+    { id: 'awal', data: Object.fromEntries(childKeys.map((k) => [k, rawRead(k, null)])) },
+  ];
+  const next = {
+    ...(f || {}),
+    active: f?.active || 'awal',
+    children: [...baseSlots, buildMasterSlot()],
+  };
+  saveFamily(next);
+}
 function familySlots() {
   return (
     getFamily()?.children || [
@@ -310,6 +348,8 @@ function bindFamily() {
     $('#profil').close();
     location.hash = '#/progres';
   };
-  if (familySlots().length > 1) showChildren(true);
+  ensureMasterProfile();
+  const realChildren = familySlots().filter((c) => c.id !== 'master-koko');
+  if (realChildren.length > 1) showChildren(true);
   else if (window.KokoDevice) welcomeKoko();
 }

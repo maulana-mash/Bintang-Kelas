@@ -4,6 +4,7 @@
 // js/icons.js
 // Lucide. Lisensi ada di assets/lucide-LICENSE.txt
 const paths = {
+  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
   lock:'<rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>',
   bubble:'<circle cx="10" cy="14" r="8"/><circle cx="18" cy="5" r="3"/><path d="M6 14a4 4 0 0 1 4-4"/>',
   waves: '<path d="M2 6q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 18q2.5-3 5 0t5 0 5 0 5 0"/>',
@@ -4149,6 +4150,44 @@ function getFamily() {
   if (!familyData) familyData = rawRead(familyKey, null);
   return familyData;
 }
+function buildMasterSlot() {
+  const allProg = {}, best = {}, bought = { orbit: 0 };
+  for (const item of looks.slice(1)) bought[item.id] = item.cost;
+  for (let n = 0; n <= 9; n++) {
+    for (const p of planets) {
+      for (const m of missions(p, n)) {
+        const total = m.items?.length || m.pairs?.length || 3;
+        allProg[m.key] = { stars: 3, best: total, total, ts: Date.now() };
+        best[m.key] = 3;
+      }
+    }
+  }
+  // Semua 10 jenjang x 15 misi = bintang penuh; saldo tetap melimpah setelah semua 6 kostum terbuka
+  return {
+    id: 'master-koko',
+    data: {
+      bk_profil_v1: { nama: 'Master Koko', kelas: 3 },
+      bk_options_v2: { level: 'auto', vibrate: true, liteMode: false, focusMode: false, still: false },
+      bk_progres_v1: allProg,
+      bk_galaksi_v1: { best, bought, active: 'surya' },
+      bk_last: null,
+      bk_coach_v1: null,
+    },
+  };
+}
+function ensureMasterProfile() {
+  const f = getFamily();
+  if (f && f.children.some((c) => c.id === 'master-koko')) return;
+  const baseSlots = f ? f.children : [
+    { id: 'awal', data: Object.fromEntries(childKeys.map((k) => [k, rawRead(k, null)])) },
+  ];
+  const next = {
+    ...(f || {}),
+    active: f?.active || 'awal',
+    children: [...baseSlots, buildMasterSlot()],
+  };
+  saveFamily(next);
+}
 function familySlots() {
   return (
     getFamily()?.children || [
@@ -4440,7 +4479,9 @@ function bindFamily() {
     $('#profil').close();
     location.hash = '#/progres';
   };
-  if (familySlots().length > 1) showChildren(true);
+  ensureMasterProfile();
+  const realChildren = familySlots().filter((c) => c.id !== 'master-koko');
+  if (realChildren.length > 1) showChildren(true);
   else if (window.KokoDevice) welcomeKoko();
 }
 
@@ -4949,7 +4990,7 @@ function information(k) {
   page(
     title,
     desc,
-    `<div class="guideList">${k === 'bantuan' ? FAQ.map((f) => `<details class="guide"><summary>${f.t}${ico('chevron-down')}</summary><p>${f.j}</p></details>`).join('') : k === 'fitur' ? tips.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('') : ''}</div><div class="actions">${link('kelas', 'Pilih kelas')}${link('progres', 'Lihat progres', 'trophy', 'soft')}</div>`,
+    `<div class="guideList">${k === 'bantuan' ? FAQ.map((f) => `<details class="guide"><summary>${f.t}${ico('chevron-down')}</summary><p>${f.j}</p></details>`).join('') : k === 'fitur' ? tips.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('') : ''}</div><div class="actions">${link('kelas', 'Pilih kelas')}${link('progres', 'Lihat progres', 'trophy', 'soft')}<a class="btn primary webOnly apkBtn" href="https://github.com/maulana-mash/Bintang-Kelas/releases/latest/download/Bintang-Kelas-Android-1.2.apk" rel="noopener">${ico('download', 19)}Unduh APK Android (v1.2)</a></div>`,
   );
 }
 function router() {
