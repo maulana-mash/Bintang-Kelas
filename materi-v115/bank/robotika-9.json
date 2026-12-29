@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-robotika-angka-9",
+    "soal": [
+      {
+        "tanya": "Di Pabrik Gerigi, diameter microchip robot hanya 0,000045 meter. Dalam notasi ilmiah, ukuran tersebut ditulis bagaimana?",
+        "opsi": [
+          "4,5 x 10^(-5) m",
+          "4,5 x 10^(-4) m",
+          "45 x 10^(-6) m"
+        ],
+        "kunci": "4,5 x 10^(-5) m",
+        "hint": "Geser koma desimal 5 langkah ke kanan agar diperoleh bilangan 4,5 (pangkat negatif lima).",
+        "langkah": [
+          "0,000045 ke geser 5 angka ke kanan menjadi 4,5.",
+          "Jadi notasi ilmiahnya adalah 4,5 x 10^(-5) m."
+        ]
+      },
+      {
+        "tanya": "Dua pelat segitiga pelindung Bip kongruen: segitiga ABC kongruen dengan PQR. Jika AB = 10 cm, BC = 12 cm, sudut B = 60 derajat, maka berapa panjang sisi QR yang bersesuaian dengan BC?",
+        "opsi": [
+          "10 cm",
+          "12 cm",
+          "6 cm"
+        ],
+        "kunci": "12 cm",
+        "hint": "Pada segitiga kongruen, sisi-sisi bersesuaian selalu sama panjang persis.",
+        "langkah": [
+          "Urutan huruf A-B-C berkorespondensi dengan P-Q-R, sehingga QR bersesuaian dengan BC.",
+          "Maka QR = BC = 12 cm."
+        ]
+      },
+      {
+        "tanya": "Lintasan lompatan drone uji memenuhi fungsi kuadrat h(t) = -5t^2 + 20t (h dalam meter, t dalam detik). Kapan drone mencapai ketinggian maksimum?",
+        "opsi": [
+          "t = 1 detik",
+          "t = 4 detik",
+          "t = 2 detik"
+        ],
+        "kunci": "t = 2 detik",
+        "hint": "Gunakan rumus sumbu simetri t = -b / (2a) dengan a = -5 dan b = 20.",
+        "langkah": [
+          "t = -20 : (2 x (-5)) = -20 : (-10) = 2 detik.",
+          "Ketinggian maksimumnya adalah h(2) = -20 + 40 = 20 meter."
+        ]
+      },
+      {
+        "tanya": "Titik lengan robot R(4, 1) dirotasikan 90 derajat searah jarum jam (-90 derajat) terhadap pusat O(0, 0). Di mana koordinat bayangan R'?",
+        "opsi": [
+          "(1, -4)",
+          "(-1, 4)",
+          "(-4, -1)"
+        ],
+        "kunci": "(1, -4)",
+        "hint": "Rotasi -90 derajat (searah jarum jam) pusat O(0, 0) mengubah (x, y) menjadi (y, -x).",
+        "langkah": [
+          "x' = y = 1 dan y' = -x = -4.",
+          "Bayangan lengan robot di R'(1, -4)."
+        ]
+      },
+      {
+        "tanya": "Kapasitor silinder berbentuk tabung kecil berjari-jari 1 cm dan tinggi 5 cm (pi = 3,14). Berapa cm3 volume tabung kapasitor tersebut?",
+        "opsi": [
+          "31,4 cm3",
+          "15,7 cm3",
+          "10,5 cm3"
+        ],
+        "kunci": "15,7 cm3",
+        "hint": "Volume tabung = pi x r^2 x t = 3,14 x 1 x 1 x 5.",
+        "langkah": [
+          "Luas alas = 3,14 x 1 = 3,14 cm2.",
+          "Volume = 3,14 x 5 = 15,7 cm3."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-kata-9",
+    "soal": [
+      {
+        "tanya": "Di Radio Kresek dibahas teks diskusi tentang otomatisasi robot di pabrik: di satu sisi meningkatkan presisi dan keselamatan kerja, di sisi lain menuntut pelatihan keterampilan baru bagi pekerja. Simpulan paling bijak adalah apa?",
+        "opsi": [
+          "Pekerja tidak perlu diberi pelatihan apa pun",
+          "Semua mesin pabrik harus dimatikan selamanya",
+          "Otomatisasi perlu diiringi pendidikan dan pelatihan keterampilan agar pekerja beradaptasi"
+        ],
+        "kunci": "Otomatisasi perlu diiringi pendidikan dan pelatihan keterampilan agar pekerja beradaptasi",
+        "hint": "Jalan tengah diskusi menggabungkan kemajuan teknologi dengan perlindungan dan pengembangan SDM.",
+        "langkah": [
+          "Reskilling dan upskilling membantu manusia berkolaborasi dengan teknologi robotika.",
+          "Simpulan ini adil, realistis, dan berorientasi masa depan."
+        ]
+      },
+      {
+        "tanya": "Dalam laporan percobaan rangkaian seri-paralel di Inti Kilat, Koko menyertakan diagram skematik rangkaian dan tabel arus-tegangan. Mengapa bukti visual dan angka wajib konsisten dengan isi simpulan?",
+        "opsi": [
+          "Karena simpulan ilmiah harus ditarik langsung dari data pengamatan agar sahih dan dapat diuji ulang",
+          "Agar laporan terlihat rumit",
+          "Karena data boleh berbeda dengan kesimpulan"
+        ],
+        "kunci": "Karena simpulan ilmiah harus ditarik langsung dari data pengamatan agar sahih dan dapat diuji ulang",
+        "hint": "Keselarasan data dan simpulan adalah syarat mutlak kejujuran teks laporan percobaan.",
+        "langkah": [
+          "Jika data menunjukkan arus seri lebih kecil daripada paralel, simpulan wajib menyatakan fakta tersebut.",
+          "Konsistensi melatih penalaran ilmiah siswa kelas 9."
+        ]
+      },
+      {
+        "tanya": "Bacalah paragraf kohesif ini: 'Sensor suhu pada Bip gagal membaca data akibat kabel kendor. Akibatnya, kipas pendingin tidak menyala otomatis.' Kata rujukan penanda hubungan sebab-akibat antar-kalimatnya adalah apa?",
+        "opsi": [
+          "Sebaliknya,",
+          "Akibatnya,",
+          "Walaupun demikian,"
+        ],
+        "kunci": "Akibatnya,",
+        "hint": "Konjungsi antarkalimat di awal kalimat kedua yang langsung menunjukkan dampak dari kalimat pertama.",
+        "langkah": [
+          "'Akibatnya,' diikuti koma menghubungkan sebab (kabel kendor) dengan efeknya (kipas mati).",
+          "Membangun kohesi dan koherensi logis dalam laporan teknis."
+        ]
+      },
+      {
+        "tanya": "Dalam merancang infografik prosedur keselamatan pengisian daya baterai litium, mengapa ikon visual peringatan (seperti tanda api dicoret dan tetesan air dicoret) sangat membantu pembaca?",
+        "opsi": [
+          "Sekadar mengisi ruang kosong kertas",
+          "Menggantikan seluruh kebutuhan aturan keselamatan",
+          "Mempercepat pemahaman risiko bahaya secara visual bahkan dalam sekilas pandang"
+        ],
+        "kunci": "Mempercepat pemahaman risiko bahaya secara visual bahkan dalam sekilas pandang",
+        "hint": "Otak manusia memproses simbol bahaya universal jauh lebih cepat daripada paragraf panjang.",
+        "langkah": [
+          "Infografik memadukan bahasa visual universal dan teks ringkas padat.",
+          "Efektif untuk panduan perangkat elektronik sehari-hari."
+        ]
+      },
+      {
+        "tanya": "Pada teks cerita inspiratif tentang siswa SMP yang merakit kursi roda kendali suara untuk neneknya dengan biaya hemat, nilai luhur yang ditonjolkan penulis adalah apa?",
+        "opsi": [
+          "Inovasi teknologi yang lahir dari empati dan kasih sayang keluarga",
+          "Pameran kecanggihan alat termahal",
+          "Keinginan mengalahkan semua orang dengan curang"
+        ],
+        "kunci": "Inovasi teknologi yang lahir dari empati dan kasih sayang keluarga",
+        "hint": "Cerita inspiratif menyatukan kecerdasan karya dengan ketulusan niat menolong sesama.",
+        "langkah": [
+          "Empati adalah pendorong terbaik inovasi yang bermanfaat nyata bagi manusia.",
+          "Pesan moralnya menginspirasi pembaca berkarya untuk kebaikan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-explorer-9",
+    "soal": [
+      {
+        "tanya": "Read this report text: 'Drones (UAVs) are remotely piloted aircraft. Today they are widely used for mapping disaster zones and delivering medical supplies.' What beneficial use is mentioned?",
+        "opsi": [
+          "Blocking airport runways",
+          "Mapping disaster zones and delivering medical supplies",
+          "Increasing noise in libraries"
+        ],
+        "kunci": "Mapping disaster zones and delivering medical supplies",
+        "hint": "Baca kalimat kedua pada report text tersebut.",
+        "langkah": [
+          "Unmanned = tak berawak, disaster zones = wilayah bencana, medical supplies = pasokan medis.",
+          "Drone sangat membantu misi kemanusiaan di lokasi sulit dijangkau."
+        ]
+      },
+      {
+        "tanya": "Complete the Present Perfect sentence: 'Our robotics team ... designed three eco-friendly prototypes since Grade 7.'",
+        "opsi": [
+          "did",
+          "have",
+          "has"
+        ],
+        "kunci": "has",
+        "hint": "Subjek tunggal ('Our robotics team') + 'since Grade 7' memakai 'has + Verb 3'.",
+        "langkah": [
+          "Has designed = telah merancang (dari kelas 7 hingga sekarang kelas 9).",
+          "Menunjukkan konsistensi berkarya."
+        ]
+      },
+      {
+        "tanya": "Complete the Second Conditional sentence: 'If Bip could speak five languages, it ... help tourists at every Indonesian airport.'",
+        "opsi": [
+          "would",
+          "will",
+          "was"
+        ],
+        "kunci": "would",
+        "hint": "Pengandaian imajinatif memakai 'could' (bentuk lampau can) di klausa If, berpasangan dengan 'would + V1'.",
+        "langkah": [
+          "Conditional Type 2 menggambarkan kemampuan imajinatif robot penolong.",
+          "'Would help' artinya akan membantu."
+        ]
+      },
+      {
+        "tanya": "Change to passive voice for a tech manual: 'A microcontroller processes sensor data in milliseconds.' ke 'Sensor data ... in milliseconds by a microcontroller.'",
+        "opsi": [
+          "are processing",
+          "is processed",
+          "processed"
+        ],
+        "kunci": "is processed",
+        "hint": "Kata 'data' dalam teks teknis tunggal (atau tak terhitung) dipasangkan dengan 'is + Verb 3'.",
+        "langkah": [
+          "Process ke processed (V3).",
+          "'Is processed' berarti diproses."
+        ]
+      },
+      {
+        "tanya": "Read the troubleshooting log: 'Before the technician replaced the fuse, the main motor had already stopped safely.' Which event happened FIRST?",
+        "opsi": [
+          "The workshop closed for holiday",
+          "The technician replaced the fuse",
+          "The main motor stopped safely"
+        ],
+        "kunci": "The main motor stopped safely",
+        "hint": "Klausa Past Perfect ('had already stopped') terjadi lebih awal daripada Simple Past ('replaced').",
+        "langkah": [
+          "Fuse = sekering pengaman; motor berhenti aman lebih dulu sebelum teknisi mengganti sekering.",
+          "Past Perfect memperjelas kronologi perbaikan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-sains-9",
+    "soal": [
+      {
+        "tanya": "Di Inti Kilat, dua buah resistor 4 ohm dan 8 ohm dirangkai seri lalu dihubungkan ke baterai 24 volt. Berapa ampere kuat arus yang mengalir pada rangkaian seri tersebut?",
+        "opsi": [
+          "2 A",
+          "3 A",
+          "6 A"
+        ],
+        "kunci": "2 A",
+        "hint": "Hambatan seri total Rs = 4 + 8 = 12 ohm, lalu pakai Hukum Ohm I = V : Rs = 24 : 12.",
+        "langkah": [
+          "Rs = 4 + 8 = 12 ohm.",
+          "I = 24 V : 12 ohm = 2 ampere."
+        ]
+      },
+      {
+        "tanya": "Koko melilitkan kabel berarus listrik pada inti besi lunak dan memeriksa arah kutub magnetnya memakai kaidah tangan kanan (genggaman jari searah arus). Ibu jari menunjuk ke kutub magnet apa?",
+        "opsi": [
+          "Kutub Selatan (S)",
+          "Kutub Utara (N)",
+          "Bagian tengah netral"
+        ],
+        "kunci": "Kutub Utara (N)",
+        "hint": "Pada elektromagnet solenoida, genggaman empat jari mengikuti arah arus listrik dan ibu jari selalu menunjuk satu kutub utama.",
+        "langkah": [
+          "Kaidah tangan kanan menentukan kutub Utara (ibu jari) dan Selatan elektromagnet.",
+          "Jika arah arus dibalik, posisi kutub Utara dan Selatan ikut bertukar."
+        ]
+      },
+      {
+        "tanya": "Sebuah charger pengisi daya Bip memiliki transformator step-down ideal dengan daya primer 20 Watt dan arus sekunder 2 ampere. Berapa volt tegangan keluaran (Vs) charger tersebut?",
+        "opsi": [
+          "5 V",
+          "40 V",
+          "10 V"
+        ],
+        "kunci": "10 V",
+        "hint": "Pada trafo ideal daya primer sama dengan daya sekunder (Ps = Pp = 20 W); gunakan Vs = Ps : Is.",
+        "langkah": [
+          "Ps = Vs x Is, maka 20 = Vs x 2.",
+          "Vs = 20 : 2 = 10 volt."
+        ]
+      },
+      {
+        "tanya": "Penggaris plastik yang digosokkan pada rambut kering menjadi bermuatan listrik negatif sehingga mampu menarik potongan kertas kecil. Perpindahan partikel subatomik apa yang menyebabkan penggaris bermuatan negatif?",
+        "opsi": [
+          "Elektron berpindah dari rambut kering ke penggaris plastik",
+          "Proton berpindah dari penggaris ke rambut",
+          "Neutron berubah menjadi magnet"
+        ],
+        "kunci": "Elektron berpindah dari rambut kering ke penggaris plastik",
+        "hint": "Dalam listrik statis, hanya partikel bermuatan negatif di kulit atom yang mudah berpindah saat digosok.",
+        "langkah": [
+          "Plastik menerima tambahan elektron sehingga bermuatan negatif, sedangkan rambut kekurangan elektron (positif).",
+          "Proton berada di inti atom dan tidak berpindah melalui gesekan biasa."
+        ]
+      },
+      {
+        "tanya": "Sebuah robot penyedot debu berdaya 60 Watt beroperasi 2 jam setiap hari selama 30 hari. Berapa kWh energi listrik yang dikonsumsinya dalam sebulan?",
+        "opsi": [
+          "36 kWh",
+          "3,6 kWh",
+          "1,8 kWh"
+        ],
+        "kunci": "3,6 kWh",
+        "hint": "Total Wh = 60 W x 2 jam x 30 hari = 3.600 Wh, lalu bagi 1.000 menjadi kWh.",
+        "langkah": [
+          "W = 60 x 2 x 30 = 3.600 Wh.",
+          "3.600 : 1.000 = 3,6 kWh."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-harmoni-9",
+    "soal": [
+      {
+        "tanya": "Di Bengkel Rukun, tim kelas 9 membuat aplikasi pelaporan fasilitas umum rusak (jalan berlubang, lampu mati) agar cepat diperbaiki pemerintah kota. Layanan digital ini mendukung hak warga negara dalam apa?",
+        "opsi": [
+          "Menyebar informasi pribadi warga",
+          "Menghapus peran pemerintah daerah",
+          "Partisipasi publik dan pelayanan pemerintahan yang transparan serta responsif"
+        ],
+        "kunci": "Partisipasi publik dan pelayanan pemerintahan yang transparan serta responsif",
+        "hint": "Teknologi e-government memperkuat hubungan konstruktif antara warga dan pemerintah.",
+        "langkah": [
+          "Keterbukaan laporan publik mempercepat perbaikan fasilitas bersama secara adil.",
+          "Pelajar dapat berkontribusi nyata melalui inovasi teknologi sosial."
+        ]
+      },
+      {
+        "tanya": "Kemerdekaan berpendapat di ruang digital dijamin Pasal 28E UUD NRI 1945, namun penyebaran fitnah, peretasan, dan pelanggaran privasi dilarang hukum. Apa prinsip etika digital yang selaras dengan Pancasila?",
+        "opsi": [
+          "Cakap bermedia, santun berbahasa, jujur berdasar fakta, dan menghormati privasi orang lain",
+          "Bebas menyebar rumor asalkan memakai akun anonim",
+          "Menyerang orang berbeda pendapat dengan kata kasar"
+        ],
+        "kunci": "Cakap bermedia, santun berbahasa, jujur berdasar fakta, dan menghormati privasi orang lain",
+        "hint": "Kebebasan di dunia maya memiliki tanggung jawab hukum dan moral yang sama dengan dunia nyata.",
+        "langkah": [
+          "Ruang digital beradab melindungi kesehatan mental dan persatuan masyarakat.",
+          "Jejak digital yang positif juga mencerminkan karakter pelajar Pancasila."
+        ]
+      },
+      {
+        "tanya": "Penguasaan sains, pemrograman, dan rekayasa oleh anak bangsa untuk menciptakan teknologi dalam negeri (seperti satelit, pesawat, dan kendaraan listrik nasional) merupakan bagian penting dari bela negara di bidang apa?",
+        "opsi": [
+          "Persaingan antarprovinsi",
+          "Kemandirian ilmu pengetahuan, teknologi, dan ekonomi bangsa",
+          "Pengabaian budaya Nusantara"
+        ],
+        "kunci": "Kemandirian ilmu pengetahuan, teknologi, dan ekonomi bangsa",
+        "hint": "Bangsa yang menguasai teknologi mampu berdiri berdaulat dan bersaing terhormat di dunia.",
+        "langkah": [
+          "Kemandirian IPTEK mewujudkan cita-cita bangsa yang berdaulat, adil, dan makmur.",
+          "Dimulai dari ketekunan belajar matematika, IPA, dan informatika di sekolah."
+        ]
+      },
+      {
+        "tanya": "Dalam kerja sama keamanan siber dan inovasi pendidikan antarnegara ASEAN, Indonesia aktif berbagi praktik baik literasi digital. Apa manfaat utama kolaborasi internasional ini?",
+        "opsi": [
+          "Menimbulkan ketegangan antarnegara tetangga",
+          "Membatasi akses pelajar terhadap ilmu pengetahuan",
+          "Melindungi warga kawasan dari kejahatan siber lintas batas dan mempercepat kemajuan pendidikan"
+        ],
+        "kunci": "Melindungi warga kawasan dari kejahatan siber lintas batas dan mempercepat kemajuan pendidikan",
+        "hint": "Kejahatan digital bersifat lintas negara sehingga penanganannya memerlukan kerja sama regional dan global.",
+        "langkah": [
+          "Sinergi ASEAN menciptakan ekosistem digital Asia Tenggara yang aman dan inklusif.",
+          "Sesuai amanat ketertiban dunia dalam Pembukaan UUD 1945."
+        ]
+      },
+      {
+        "tanya": "Ketika proyek robotika kelas 9 mengalami kegagalan uji dua hari sebelum pameran, tim tetap tenang bermusyawarah membagi jadwal perbaikan secara adil. Sikap ini menunjukkan pengamalan nyata sila keberapa?",
+        "opsi": [
+          "Sila ketiga (persatuan), keempat (musyawarah), dan kelima (keadilan pembagian beban)",
+          "Sikap menyerah dan saling menyalahkan",
+          "Sikap memaksakan kerja hanya pada satu orang"
+        ],
+        "kunci": "Sila ketiga (persatuan), keempat (musyawarah), dan kelima (keadilan pembagian beban)",
+        "hint": "Ketangguhan kelompok dalam krisis lahir dari kekompakan, dialog tenang, dan pembagian kerja adil.",
+        "langkah": [
+          "Nilai Pancasila terbukti praktis menyelesaikan masalah nyata sehari-hari.",
+          "Tim yang solid mampu bangkit memperbaiki karya tepat waktu."
+        ]
+      }
+    ]
+  }
+]

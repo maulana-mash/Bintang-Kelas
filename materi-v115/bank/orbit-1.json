@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-orbit-angka-1",
+    "soal": [
+      {
+        "tanya": "Di lemari roket ada 14 bungkus roti ruang angkasa. Bilangan 14 terdiri atas berapa puluhan dan satuan?",
+        "opsi": [
+          "1 puluhan dan 4 satuan",
+          "4 puluhan dan 1 satuan",
+          "1 puluhan dan 0 satuan"
+        ],
+        "kunci": "1 puluhan dan 4 satuan",
+        "hint": "Angka di depan menunjukkan puluhan dan angka di belakang menunjukkan satuan.",
+        "langkah": [
+          "14 = 10 + 4.",
+          "Artinya 1 puluhan dan 4 satuan."
+        ]
+      },
+      {
+        "tanya": "Koko menyiapkan 9 botol air minum lalu Piko menambahkan 6 botol lagi. Berapa botol air seluruhnya?",
+        "opsi": [
+          "14 botol",
+          "15 botol",
+          "16 botol"
+        ],
+        "kunci": "15 botol",
+        "hint": "Buat 9 menjadi 10 dulu dengan mengambil 1 dari 6, lalu tambahkan sisanya.",
+        "langkah": [
+          "9 + 1 = 10, sisa 5 dari angka 6.",
+          "10 + 5 = 15 botol air."
+        ]
+      },
+      {
+        "tanya": "Tangki bahan bakar kecil berisi 18 liter lalu dipakai 7 liter untuk terbang ke stasiun bulan. Berapa liter sisanya?",
+        "opsi": [
+          "10 liter",
+          "12 liter",
+          "11 liter"
+        ],
+        "kunci": "11 liter",
+        "hint": "Kurangkan angka satuannya saja: 8 dikurangi 7, lalu gabung dengan 10.",
+        "langkah": [
+          "8 - 7 = 1 pada satuan.",
+          "10 + 1 = 11 liter."
+        ]
+      },
+      {
+        "tanya": "Nomor pos jalur terbang Koko berpola loncat 2: 4, 6, 8, 10, lalu nomor berapa berikutnya?",
+        "opsi": [
+          "12",
+          "11",
+          "14"
+        ],
+        "kunci": "12",
+        "hint": "Tambahkan 2 pada bilangan terakhir.",
+        "langkah": [
+          "Setiap pos bertambah 2: 4, 6, 8, 10.",
+          "10 + 2 = 12."
+        ]
+      },
+      {
+        "tanya": "Di ruang kendali ada 7 tombol merah, 5 tombol biru, dan 4 tombol kuning. Berapa jumlah semua tombol itu?",
+        "opsi": [
+          "15 tombol",
+          "16 tombol",
+          "17 tombol"
+        ],
+        "kunci": "16 tombol",
+        "hint": "Jumlahkan 7 + 5 dahulu menjadi 12, lalu tambahkan 4.",
+        "langkah": [
+          "7 + 5 = 12.",
+          "12 + 4 = 16 tombol."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-kata-1",
+    "soal": [
+      {
+        "tanya": "Koko membaca petunjuk di papan perpustakaan: 'Buka kotak biru.' Tanda baca apakah yang ada di akhir kalimat itu?",
+        "opsi": [
+          "Tanda tanya (?)",
+          "Tanda koma (,)",
+          "Tanda titik (.)"
+        ],
+        "kunci": "Tanda titik (.)",
+        "hint": "Lihat tanda kecil bulat di ujung kanan kalimat.",
+        "langkah": [
+          "Kalimat itu diakhiri oleh tanda titik (.).",
+          "Tanda titik menandai akhir sebuah kalimat."
+        ]
+      },
+      {
+        "tanya": "Susun tiga kata ini menjadi kalimat pendek yang benar: 'buku - Koko - membaca'.",
+        "opsi": [
+          "Koko membaca buku.",
+          "Buku membaca Koko.",
+          "Membaca Koko buku."
+        ],
+        "kunci": "Koko membaca buku.",
+        "hint": "Letakkan nama pelaku di awal kalimat.",
+        "langkah": [
+          "Pelakunya adalah Koko, kegiatannya membaca, bendanya buku.",
+          "Kalimat yang tepat adalah 'Koko membaca buku.'."
+        ]
+      },
+      {
+        "tanya": "Bacalah pesan singkat ini: 'Piko menaruh peta bintang di atas meja.' Di mana Piko menaruh peta?",
+        "opsi": [
+          "Di bawah kursi",
+          "Di atas meja",
+          "Di luar roket"
+        ],
+        "kunci": "Di atas meja",
+        "hint": "Baca kembali kata setelah 'di' pada kalimat tersebut.",
+        "langkah": [
+          "Kalimat menjelaskan tempat peta diletakkan.",
+          "Peta ditaruh di atas meja."
+        ]
+      },
+      {
+        "tanya": "Di perpustakaan planet ada buku tebal dan buku tipis. Kata apa yang merupakan lawan kata dari 'tebal'?",
+        "opsi": [
+          "Berat",
+          "Panjang",
+          "Tipis"
+        ],
+        "kunci": "Tipis",
+        "hint": "Bandingkan buku cerita 200 halaman dengan buku 5 halaman.",
+        "langkah": [
+          "Lawan kata tebal adalah tipis.",
+          "Panjang lawannya pendek, berat lawannya ringan."
+        ]
+      },
+      {
+        "tanya": "Lengkapi pesan perpustakaan: 'Koko menyalakan senter ... kamar gelap.' Kata yang paling cocok adalah apa?",
+        "opsi": [
+          "karena",
+          "dan",
+          "atau"
+        ],
+        "kunci": "karena",
+        "hint": "Kamar gelap adalah alasan mengapa Koko menyalakan senter.",
+        "langkah": [
+          "Kata 'karena' digunakan untuk menyatakan sebab atau alasan.",
+          "Koko menyalakan senter karena kamar gelap."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-explorer-1",
+    "soal": [
+      {
+        "tanya": "Koko menyapa teman galaksi baru: 'Hi! I am Koko.' Apa arti kalimat 'I am Koko'?",
+        "opsi": [
+          "Kamu adalah Koko",
+          "Saya adalah Koko",
+          "Itu rumah Koko"
+        ],
+        "kunci": "Saya adalah Koko",
+        "hint": "'I' berarti saya.",
+        "langkah": [
+          "I am berarti saya adalah.",
+          "Kalimat ini dipakai untuk memperkenalkan nama diri."
+        ]
+      },
+      {
+        "tanya": "Teman planet menunjuk tujuh bintang terang. Apa bahasa Inggris untuk angka 7?",
+        "opsi": [
+          "Nine",
+          "Six",
+          "Seven"
+        ],
+        "kunci": "Seven",
+        "hint": "Hitung dari lima: five (5), six (6), ... (7).",
+        "langkah": [
+          "Seven berarti tujuh.",
+          "Six adalah enam dan nine adalah sembilan."
+        ]
+      },
+      {
+        "tanya": "Koko menunjukkan sebuah buku peta dan berkata: 'This is a book.' Benda apa yang ditunjukkan Koko?",
+        "opsi": [
+          "Sebuah buku",
+          "Sebuah bola",
+          "Sebuah tas"
+        ],
+        "kunci": "Sebuah buku",
+        "hint": "Ingat arti kata 'book'.",
+        "langkah": [
+          "This is a book artinya ini adalah sebuah buku.",
+          "Frasa 'This is' dipakai menunjuk benda yang dekat."
+        ]
+      },
+      {
+        "tanya": "Teman baru bertanya, 'How are you?' Jika Koko merasa baik, kata singkat yang tepat adalah apa?",
+        "opsi": [
+          "It is red.",
+          "I am fine.",
+          "Open the box."
+        ],
+        "kunci": "I am fine.",
+        "hint": "Fine berarti baik-baik saja.",
+        "langkah": [
+          "'How are you?' menanyakan kabar.",
+          "Jawabannya 'I am fine.' yang berarti saya baik-baik saja."
+        ]
+      },
+      {
+        "tanya": "Complete the greeting card from Planet Explorer: 'Good ... , friend!' saat bertemu di malam hari.",
+        "opsi": [
+          "apple",
+          "morning",
+          "evening"
+        ],
+        "kunci": "evening",
+        "hint": "Morning untuk pagi, sedangkan untuk sore atau malam saat bertemu dipakai kata ini.",
+        "langkah": [
+          "Good evening artinya selamat sore atau selamat malam saat baru bertemu.",
+          "Apple bukan kata sapaan waktu."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-sains-1",
+    "soal": [
+      {
+        "tanya": "Koko mengamati langit cerah pagi hari dan melihat awan putih serta matahari. Cuaca seperti itu disebut cuaca apa?",
+        "opsi": [
+          "Cerah",
+          "Hujan deras",
+          "Badai petir"
+        ],
+        "kunci": "Cerah",
+        "hint": "Langit terang, matahari bersinar, dan tidak turun hujan.",
+        "langkah": [
+          "Cuaca cerah ditandai sinar matahari terang dan langit biru berawan tipis.",
+          "Cuaca cerah cocok untuk menjemur dan bermain di luar."
+        ]
+      },
+      {
+        "tanya": "Di laboratorium ada bola karet, sendok kayu, dan kaca jendela. Benda mana yang bentuknya bisa berubah jika ditekan kuat lalu kembali lagi?",
+        "opsi": [
+          "Sendok kayu",
+          "Bola karet",
+          "Kaca jendela"
+        ],
+        "kunci": "Bola karet",
+        "hint": "Bahan karet bersifat lentur dan memantul.",
+        "langkah": [
+          "Karet bersifat elastis sehingga lentur saat ditekan.",
+          "Kayu dan kaca bersifat kaku serta keras."
+        ]
+      },
+      {
+        "tanya": "Koko menguji rasa air putih dan air jeruk manis dengan indra pengecap. Bagian tubuh manakah yang merupakan indra pengecap?",
+        "opsi": [
+          "Mata",
+          "Kulit",
+          "Lidah"
+        ],
+        "kunci": "Lidah",
+        "hint": "Bagian di dalam mulut yang bisa merasakan manis, asin, asam, dan pahit.",
+        "langkah": [
+          "Lidah berfungsi sebagai indra pengecap rasa.",
+          "Kulit adalah indra peraba dan mata indra penglihatan."
+        ]
+      },
+      {
+        "tanya": "Mengapa saat malam hari tanpa lampu, kamar Koko terlihat gelap?",
+        "opsi": [
+          "Karena tidak ada cahaya yang menerangi ruangan",
+          "Karena meja kamar berubah jadi hitam",
+          "Karena pintu kamar terlalu tinggi"
+        ],
+        "kunci": "Karena tidak ada cahaya yang menerangi ruangan",
+        "hint": "Mata kita hanya bisa melihat benda dengan jelas bila ada cahaya.",
+        "langkah": [
+          "Cahaya membuat benda dapat terlihat oleh mata kita.",
+          "Ketika lampu mati dan matahari tidak ada, ruangan menjadi gelap."
+        ]
+      },
+      {
+        "tanya": "Koko membandingkan air di gelas dan balok kayu di meja. Saat gelas dimiringkan, air mengalir tumpah sedangkan balok kayu tetap bentuknya. Mengapa?",
+        "opsi": [
+          "Kayu terbuat dari air",
+          "Air adalah benda cair yang mengalir, balok kayu adalah benda padat",
+          "Air adalah benda padat yang keras"
+        ],
+        "kunci": "Air adalah benda cair yang mengalir, balok kayu adalah benda padat",
+        "hint": "Bedakan sifat benda cair dengan benda padat.",
+        "langkah": [
+          "Benda cair dapat mengalir dan mengikuti bentuk wadahnya.",
+          "Benda padat seperti kayu memiliki bentuk tetap."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-harmoni-1",
+    "soal": [
+      {
+        "tanya": "Tim roket Koko menyepakati aturan: 'Tutup kembali kotak alat setelah dipakai.' Mengapa semua anggota harus mematuhi aturan itu?",
+        "opsi": [
+          "Agar kotak jadi berat",
+          "Agar alat tidak boleh dipakai lagi",
+          "Agar alat tetap rapi dan tidak hilang"
+        ],
+        "kunci": "Agar alat tetap rapi dan tidak hilang",
+        "hint": "Aturan dibuat untuk kebaikan semua anggota tim.",
+        "langkah": [
+          "Menyimpan alat di tempatnya membuat siapa pun mudah menemukannya nanti.",
+          "Mematuhi aturan bersama mencerminkan kedisiplinan."
+        ]
+      },
+      {
+        "tanya": "Ada 2 pekerjaan di kelas roket: menghapus papan tulis dan menyapu lantai. Jika dikerjakan berdua, pembagian yang adil adalah apa?",
+        "opsi": [
+          "Satu anak menghapus papan dan satu anak menyapu lantai",
+          "Satu anak mengerjakan dua-duanya sendiri",
+          "Keduanya bermain lalu membiarkan kelas kotor"
+        ],
+        "kunci": "Satu anak menghapus papan dan satu anak menyapu lantai",
+        "hint": "Setiap orang mendapat bagian tugas yang seimbang.",
+        "langkah": [
+          "Membagi satu tugas untuk tiap anak terasa adil dan cepat selesai.",
+          "Kerja sama menjaga kelas bersih dan nyaman."
+        ]
+      },
+      {
+        "tanya": "Saat berdiskusi memilih lagu kelas, dua teman memilih lagu yang berbeda. Sikap baik yang ditunjukkan Koko adalah apa?",
+        "opsi": [
+          "Memaksa teman memilih lagunya sambil marah",
+          "Berbicara sopan untuk mencari jalan tengah bersama",
+          "Menutup mulut teman agar tidak bicara"
+        ],
+        "kunci": "Berbicara sopan untuk mencari jalan tengah bersama",
+        "hint": "Perbedaan pilihan diselesaikan dengan diskusi yang ramah.",
+        "langkah": [
+          "Berdiskusi dengan sopan menghargai pendapat semua teman.",
+          "Bisa juga menyepakati lagu pertama hari ini dan lagu kedua besok."
+        ]
+      },
+      {
+        "tanya": "Teman Koko menjatuhkan kotak pensilnya hingga isinya berserakan di lantai. Apa yang sebaiknya dilakukan Koko?",
+        "opsi": [
+          "Menyembunyikan penghapusnya",
+          "Melompati pensil sambil tertawa",
+          "Ikut membantu memungut pensilnya"
+        ],
+        "kunci": "Ikut membantu memungut pensilnya",
+        "hint": "Tolong-menolong membuat beban teman terasa lebih ringan.",
+        "langkah": [
+          "Membantu teman yang kesulitan adalah perilaku peduli.",
+          "Persahabatan menjadi semakin rukun."
+        ]
+      },
+      {
+        "tanya": "Simbol bintang emas pada perisai Garuda Pancasila mengingatkan kita untuk rajin beribadah dan bersyukur kepada Tuhan. Itu lambang sila keberapa?",
+        "opsi": [
+          "Sila pertama",
+          "Sila ketiga",
+          "Sila kelima"
+        ],
+        "kunci": "Sila pertama",
+        "hint": "Ketuhanan Yang Maha Esa adalah bunyi sila paling awal.",
+        "langkah": [
+          "Bintang adalah lambang sila pertama Pancasila: Ketuhanan Yang Maha Esa.",
+          "Kita mengamalkannya dengan berdoa sebelum belajar dan saling menghormati."
+        ]
+      }
+    ]
+  }
+]

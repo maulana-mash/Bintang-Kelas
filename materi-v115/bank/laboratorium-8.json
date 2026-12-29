@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-laboratorium-angka-8",
+    "soal": [
+      {
+        "tanya": "Di Neraca Ajaib, berat 2 tabung A dan 1 tabung B adalah 140 gram, sedangkan berat 1 tabung A dan 3 tabung B adalah 170 gram. Berapa gram berat 1 tabung B?",
+        "opsi": [
+          "40 gram",
+          "50 gram",
+          "35 gram"
+        ],
+        "kunci": "40 gram",
+        "hint": "Kalikan persamaan kedua dengan 2 (2A + 6B = 340), lalu kurangkan dengan 2A + B = 140 sehingga 5B = 200.",
+        "langkah": [
+          "(2A + 6B) - (2A + B) = 340 - 140 = 200.",
+          "5B = 200, maka B = 40 gram (dan A = 50 gram)."
+        ]
+      },
+      {
+        "tanya": "Dalam percobaan pertumbuhan bakteri lab, mula-mula ada 5 sel dan jumlahnya selalu menjadi 2 kali lipat setiap jam (pola geometri). Berapa jumlah sel setelah 5 jam (suku ke-6)?",
+        "opsi": [
+          "80 sel",
+          "160 sel",
+          "320 sel"
+        ],
+        "kunci": "160 sel",
+        "hint": "Hitung 5 x 2^5 = 5 x 32.",
+        "langkah": [
+          "Jam 0: 5, jam 1: 10, jam 2: 20, jam 3: 40, jam 4: 80, jam 5: 160.",
+          "Total setelah 5 jam adalah 160 sel."
+        ]
+      },
+      {
+        "tanya": "Grafik hubungan suhu (y) terhadap waktu pemanasan (x) di Lab Es Lumer berbentuk garis lurus melalui (0, 10) dan (4, 30). Persamaan garis fungsi linier tersebut adalah apa?",
+        "opsi": [
+          "y = 10x + 5",
+          "y = 4x + 10",
+          "y = 5x + 10"
+        ],
+        "kunci": "y = 5x + 10",
+        "hint": "Cari gradien m = (30 - 10) : (4 - 0) = 5, dan perpotongan sumbu y adalah c = 10.",
+        "langkah": [
+          "m = 20 : 4 = 5 dan c = 10.",
+          "Persamaan garis: y = 5x + 10."
+        ]
+      },
+      {
+        "tanya": "Wadah kaca prisma beralas belah ketupat dengan diagonal 12 cm dan 16 cm memiliki tinggi 10 cm. Berapa cm3 volume wadah prisma tersebut?",
+        "opsi": [
+          "960 cm3",
+          "1.920 cm3",
+          "480 cm3"
+        ],
+        "kunci": "960 cm3",
+        "hint": "Luas alas belah ketupat = 1/2 x 12 x 16 = 96 cm2, lalu kalikan tinggi 10 cm.",
+        "langkah": [
+          "Luas alas = 1/2 x 12 x 16 = 96 cm2.",
+          "Volume = 96 x 10 = 960 cm3."
+        ]
+      },
+      {
+        "tanya": "Data waktu reaksi (dalam detik) dari 8 percobaan terurut: 12, 14, 15, 16, 18, 20, 22, 26. Berapa detik jangkauan interkuartil (Q3 - Q1) data tersebut?",
+        "opsi": [
+          "14 detik",
+          "6,5 detik",
+          "5 detik"
+        ],
+        "kunci": "6,5 detik",
+        "hint": "Q1 = (14 + 15) : 2 = 14,5 dan Q3 = (20 + 22) : 2 = 21; hitung 21 - 14,5.",
+        "langkah": [
+          "Paruh kiri (12, 14, 15, 16) ke Q1 = 14,5; paruh kanan (18, 20, 22, 26) ke Q3 = 21.",
+          "Jangkauan interkuartil = 21 - 14,5 = 6,5 detik."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-kata-8",
+    "soal": [
+      {
+        "tanya": "Di Mesin Catat, Koko menyunting artikel ilmiah populer tentang sel: 'Inti sel (nukleus) bertindak layaknya otak komputer yang mengatur seluruh aktivitas sel.' Kata 'layaknya' menandai cara penjelas apa?",
+        "opsi": [
+          "Opini penolakan",
+          "Kalimat perintah prosedur",
+          "Analogi untuk mempermudah pembaca memahami fungsi inti sel"
+        ],
+        "kunci": "Analogi untuk mempermudah pembaca memahami fungsi inti sel",
+        "hint": "Menyamakan fungsi nukleus yang mikroskopis dengan otak komputer yang akrab dikenal remaja.",
+        "langkah": [
+          "Analogi sangat efektif dalam penulisan artikel ilmiah populer.",
+          "Membantu pembaca menangkap peran inti sel dalam sekali baca."
+        ]
+      },
+      {
+        "tanya": "Di papan dinding Studio Warna terpasang slogan: 'Amati dengan Teliti, Catat dengan Jujur, Simpulkan dengan Bijak!' Slogan ini menanamkan sikap apa bagi siswa di laboratorium?",
+        "opsi": [
+          "Etika ilmiah yang teliti, jujur terhadap data, dan hati-hati mengambil kesimpulan",
+          "Kecepatan selesai tanpa melihat hasil",
+          "Kebebasan menebak angka percobaan"
+        ],
+        "kunci": "Etika ilmiah yang teliti, jujur terhadap data, dan hati-hati mengambil kesimpulan",
+        "hint": "Perhatikan tiga kata kunci sikap pada slogan tersebut: teliti, jujur, dan bijak.",
+        "langkah": [
+          "Slogan singkat dengan struktur sejajar sangat efektif mengingatkan budaya kerja ilmiah.",
+          "Tiga sikap ini adalah pilar peneliti yang baik."
+        ]
+      },
+      {
+        "tanya": "Dalam teks ulasan ensiklopedia sains remaja, pengulas menuliskan: 'Foto mikroskop berwarna tajam sangat membantu pemahaman, namun glosarium di bagian belakang belum memuat semua istilah asing.' Bagian teks ulasan apakah ini?",
+        "opsi": [
+          "Sinopsis alur cerita",
+          "Evaluasi kelebihan dan kekurangan buku",
+          "Salam pembuka pidato"
+        ],
+        "kunci": "Evaluasi kelebihan dan kekurangan buku",
+        "hint": "Menyebut sisi kuat (foto mikroskop) dan kekurangan spesifik (glosarium) secara adil.",
+        "langkah": [
+          "Evaluasi objektif berbasis bukti fisik buku membantu pembaca dan penerbit.",
+          "Bahasa disampaikan santun tanpa menjatuhkan."
+        ]
+      },
+      {
+        "tanya": "Pada pidato pembukaan Pekan Sains SMP, Koko menyampaikan data bahwa 70% inovasi ramah lingkungan bermula dari pengamatan masalah sederhana di sekitar rumah. Tujuan menyisipkan fakta tersebut adalah apa?",
+        "opsi": [
+          "Mengganti susunan acara",
+          "Membuat siswa takut meneliti",
+          "Meyakinkan logika pendengar bahwa siapa pun dapat memulai penelitian dari hal sederhana"
+        ],
+        "kunci": "Meyakinkan logika pendengar bahwa siapa pun dapat memulai penelitian dari hal sederhana",
+        "hint": "Pendekatan logika meruntuhkan anggapan bahwa penelitian sains harus selalu mahal dan rumit.",
+        "langkah": [
+          "Argumen logis membangkitkan rasa percaya diri siswa untuk ikut berkarya.",
+          "Cocok untuk pidato persuasif bertema sains."
+        ]
+      },
+      {
+        "tanya": "Bacalah kalimat laporan hasil observasi di Lab Es Lumer: 'Pada suhu ruang 27°C, es batu seberat 50 gram mencair seluruhnya dalam waktu 14 menit.' Mengapa kalimat ini memenuhi kaidah LHO?",
+        "opsi": [
+          "Menyampaikan data terukur (suhu, massa, waktu) secara objektif dan lugas",
+          "Menggunakan banyak kiasan puisi",
+          "Memuat keluhan pribadi pengamat"
+        ],
+        "kunci": "Menyampaikan data terukur (suhu, massa, waktu) secara objektif dan lugas",
+        "hint": "Seluruh variabel pengamatan dicatat persis memakai satuan baku.",
+        "langkah": [
+          "Ketepatan angka dan bahasa objektif menjadikan laporan observasi ilmiah dapat diuji ulang.",
+          "Tidak mencampurkan opini subjektif ke dalam data."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-explorer-8",
+    "soal": [
+      {
+        "tanya": "Read Koko's science recount in the Star Dome: 'Last Friday, we looked at onion skin cells under the microscope. After adding a drop of iodine, the cell walls and nuclei appeared much clearer.' Why did they add iodine?",
+        "opsi": [
+          "To melt the glass slide",
+          "To make the cell walls and nuclei appear much clearer",
+          "To change the onion into salt"
+        ],
+        "kunci": "To make the cell walls and nuclei appear much clearer",
+        "hint": "Iodine adalah larutan pewarna (lugol) agar bagian sel transparan terlihat jelas di mikroskop.",
+        "langkah": [
+          "Sel epidermis bawang merah bening sehingga pewarnaan memperjelas batas dinding sel dan inti sel.",
+          "Kalimat recount memakai Simple Past ('looked', 'appeared')."
+        ]
+      },
+      {
+        "tanya": "Titik asks, 'What do you think of keeping a shared lab logbook for all groups?' Choose a polite opinion agreeing with a reason.",
+        "opsi": [
+          "The microscope has two lenses.",
+          "No, I painted the wall blue yesterday.",
+          "I agree; a shared logbook helps every group compare data transparently."
+        ],
+        "kunci": "I agree; a shared logbook helps every group compare data transparently.",
+        "hint": "'Transparently' berarti secara terbuka sehingga semua kelompok bisa saling belajar.",
+        "langkah": [
+          "Shared logbook = buku catatan lab bersama.",
+          "Pendapat didukung alasan ilmiah yang jelas."
+        ]
+      },
+      {
+        "tanya": "Read the Color Studio memo: 'Hi Team, please wash all glass beakers before leaving and label the leftover dye bottles with today's date. - Lab Teacher.' What should the team write on the dye bottles?",
+        "opsi": [
+          "Today's date (tanggal hari ini)",
+          "Their home addresses",
+          "Favorite movie titles"
+        ],
+        "kunci": "Today's date (tanggal hari ini)",
+        "hint": "Baca instruksi terakhir pada memo guru laboratorium ('label ... with today's date').",
+        "langkah": [
+          "Memberi tanggal pada botol larutan memudahkan pengecekan kesegaran bahan untuk praktikum berikutnya.",
+          "Memo menyampaikan arahan singkat yang langsung ditindaklanjuti."
+        ]
+      },
+      {
+        "tanya": "Complete the comparative science observation: 'Light travels far ... than sound, which is why we see lightning before hearing thunder.'",
+        "opsi": [
+          "fastest",
+          "faster",
+          "more fast"
+        ],
+        "kunci": "faster",
+        "hint": "Bentuk perbandingan dua hal ('than sound') dari kata sifat pendek 'fast'.",
+        "langkah": [
+          "Fast ke faster than ke the fastest.",
+          "Kecepatan cahaya (~300.000 km/s) jauh melampaui bunyi (~340 m/s)."
+        ]
+      },
+      {
+        "tanya": "Complete the lab obligation rule: 'Students ... tie back long hair and keep sleeves neat when working near a spirit burner.'",
+        "opsi": [
+          "was",
+          "might not",
+          "must"
+        ],
+        "kunci": "must",
+        "hint": "Kewajiban mutlak keselamatan kerja di dekat api pembakar spiritus.",
+        "langkah": [
+          "'Must tie back' berarti wajib mengikat rambut ke belakang agar tidak tersambar api.",
+          "Aturan K3 laboratorium wajib dipatuhi tanpa pengecualian."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-sains-8",
+    "soal": [
+      {
+        "tanya": "Di Kubah Bintang, Koko mengamati preparat sel bawang merah dan sel pipi di bawah mikroskop dengan lensa objektif 40x dan lensa okuler 10x. Berapa kali perbesaran total mikroskop tersebut?",
+        "opsi": [
+          "400 kali",
+          "50 kali",
+          "4 kali"
+        ],
+        "kunci": "400 kali",
+        "hint": "Perbesaran total mikroskop = perbesaran lensa objektif dikali perbesaran lensa okuler (40 x 10).",
+        "langkah": [
+          "M total = M objektif x M okuler = 40 x 10.",
+          "Hasilnya adalah 400 kali."
+        ]
+      },
+      {
+        "tanya": "Di Studio Warna, Koko memisahkan campuran air dan alkohol (keduanya cair dan bercampur merata, titik didih alkohol 78°C, air 100°C). Metode pemisahan campuran yang paling tepat adalah apa?",
+        "opsi": [
+          "Penyaringan dengan kertas saring",
+          "Distilasi bertingkat (penyulingan berdasar perbedaan titik didih)",
+          "Pemisahan memakai magnet"
+        ],
+        "kunci": "Distilasi bertingkat (penyulingan berdasar perbedaan titik didih)",
+        "hint": "Zat bertitik didih lebih rendah (alkohol 78°C) akan menguap lebih dulu lalu diembunkan terpisah.",
+        "langkah": [
+          "Distilasi memanfaatkan perbedaan titik didih zat cair dalam larutan homogen.",
+          "Filtrasi tidak bisa memisahkan dua cairan yang larut sempurna."
+        ]
+      },
+      {
+        "tanya": "Di Neraca Ajaib, tuas seimbang saat beban 120 N dipasang pada lengan beban 20 cm dan gaya kuasa dipasang pada lengan kuasa 60 cm. Berapa Newton besar gaya kuasa yang menyeimbangkannya?",
+        "opsi": [
+          "60 N",
+          "360 N",
+          "40 N"
+        ],
+        "kunci": "40 N",
+        "hint": "Gunakan persamaan keseimbangan tuas W x lb = F x lk: 120 x 20 = F x 60.",
+        "langkah": [
+          "120 x 20 = 2.400.",
+          "F = 2.400 : 60 = 40 N (KM = 3)."
+        ]
+      },
+      {
+        "tanya": "Dalam uji bahan makanan di laboratorium, larutan Lugol (iodin) yang diteteskan pada nasi atau kentang berubah warna menjadi biru kehitaman. Perubahan warna ini membuktikan bahan makanan mengandung apa?",
+        "opsi": [
+          "Amilum (karbohidrat/zat tepung)",
+          "Lemak murni",
+          "Vitamin D"
+        ],
+        "kunci": "Amilum (karbohidrat/zat tepung)",
+        "hint": "Uji amilum memakai Lugol (biru tua), uji glukosa memakai Benedict (merah bata), uji protein memakai Biuret (ungu).",
+        "langkah": [
+          "Perubahan warna biru kehitaman dengan Lugol adalah indikator positif kandungan amilum.",
+          "Uji zat makanan membantu kita menyusun pola makan bergizi seimbang."
+        ]
+      },
+      {
+        "tanya": "Sebuah pegas di meja uji bergetar sebanyak 40 getaran penuh dalam waktu 8 detik. Berapa Hertz frekuensi (f) getaran pegas tersebut?",
+        "opsi": [
+          "0,2 Hz",
+          "5 Hz",
+          "32 Hz"
+        ],
+        "kunci": "5 Hz",
+        "hint": "Frekuensi adalah jumlah getaran per detik: f = n : t = 40 : 8.",
+        "langkah": [
+          "f = 40 : 8 = 5 Hz.",
+          "Artinya pegas melakukan 5 getaran lengkap setiap 1 detik."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-harmoni-8",
+    "soal": [
+      {
+        "tanya": "Di Studio Warna, seluruh kelompok menyepakati pedoman pembandingan hasil eksperimen secara tertulis sebelum bekerja. Dalam kehidupan bernegara, aturan tertulis yang menjadi pedoman tertinggi penyelenggaraan negara adalah apa?",
+        "opsi": [
+          "Poster lomba kelas",
+          "Catatan pribadi harian",
+          "UUD NRI Tahun 1945"
+        ],
+        "kunci": "UUD NRI Tahun 1945",
+        "hint": "Hukum dasar tertulis (konstitusi) yang mengatur sistem ketatanegaraan dan hak warga negara Indonesia.",
+        "langkah": [
+          "Semua lembaga negara dan warga negara tunduk pada konstitusi UUD NRI 1945.",
+          "Konstitusi menjamin kepastian aturan dan perlindungan HAM."
+        ]
+      },
+      {
+        "tanya": "Pancasila sebagai dasar negara tidak hanya dihafalkan, tetapi diterapkan dalam etika penelitian ilmiah sekolah. Wujud nyata pengamalan sila kedua saat bekerja sama di laboratorium adalah apa?",
+        "opsi": [
+          "Menghormati martabat teman, jujur mengakui kontribusi anggota, dan menjaga keselamatan bersama",
+          "Mengakui hasil kerja teman sebagai karya pribadi",
+          "Mengejek kelompok yang datanya meleset"
+        ],
+        "kunci": "Menghormati martabat teman, jujur mengakui kontribusi anggota, dan menjaga keselamatan bersama",
+        "hint": "Kemanusiaan yang Adil dan Beradab tercermin pada kejujuran, empati, dan penghargaan atas kerja keras orang lain.",
+        "langkah": [
+          "Etika ilmiah yang beradab menjaga keharmonisan sekaligus kualitas hasil percobaan.",
+          "Setiap siswa belajar bertanggung jawab secara moral."
+        ]
+      },
+      {
+        "tanya": "Semangat Kebangkitan Nasional 1908 mengajarkan kaum muda Indonesia bangkit lewat ilmu pengetahuan dan organisasi modern. Bagaimana cara pelajar kelas 8 menghidupkan semangat tersebut di laboratorium sekolah?",
+        "opsi": [
+          "Mengabaikan praktikum dan hanya menyalin hasil teman",
+          "Tekun meneliti, aktif di KIR (Karya Ilmiah Remaja), dan menciptakan solusi kreatif bagi lingkungan",
+          "Menolak belajar ilmu alam"
+        ],
+        "kunci": "Tekun meneliti, aktif di KIR (Karya Ilmiah Remaja), dan menciptakan solusi kreatif bagi lingkungan",
+        "hint": "Penguasaan sains dan inovasi generasi muda membawa Indonesia berdaya saing global.",
+        "langkah": [
+          "KIR melatih berpikir kritis, kolaboratif, dan berorientasi solusi.",
+          "Semangat kebangkitan masa kini adalah kebangkitan ilmu pengetahuan dan karakter."
+        ]
+      },
+      {
+        "tanya": "Ketika peraturan keselamatan laboratorium dibuat bersama antara guru dan perwakilan siswa, mengapa siswa cenderung lebih disiplin menaatinya dibanding aturan sepihak yang tidak dijelaskan alasannya?",
+        "opsi": [
+          "Karena tidak ada guru di ruangan",
+          "Karena aturan boleh dilanggar kapan saja",
+          "Karena siswa memahami tujuan keselamatan di balik aturan dan merasa ikut bertanggung jawab"
+        ],
+        "kunci": "Karena siswa memahami tujuan keselamatan di balik aturan dan merasa ikut bertanggung jawab",
+        "hint": "Partisipasi dan keterbukaan menumbuhkan kesadaran hukum dari dalam diri.",
+        "langkah": [
+          "Prinsip yang sama berlaku dalam negara demokratis: partisipasi publik meningkatkan kepatuhan sukarela terhadap hukum.",
+          "Aturan dijalankan dengan sadar, bukan paksaan."
+        ]
+      },
+      {
+        "tanya": "Ilmuwan dari berbagai daerah di Indonesia berkolaborasi meneliti tanaman obat asli Nusantara untuk kesehatan masyarakat. Kerja sama lintas daerah ini memperkuat nilai apa?",
+        "opsi": [
+          "Persatuan Indonesia, pelestarian kearifan lokal, dan kemandirian bangsa",
+          "Persaingan menutup ilmu pengetahuan",
+          "Ketergantungan penuh pada produk luar"
+        ],
+        "kunci": "Persatuan Indonesia, pelestarian kearifan lokal, dan kemandirian bangsa",
+        "hint": "Menggabungkan sains modern dengan kekayaan hayati Nusantara memberi manfaat besar bagi rakyat.",
+        "langkah": [
+          "Kemandirian obat dan teknologi nasional mencerminkan komitmen kebangsaan sejati.",
+          "Hasil penelitian bermanfaat luas untuk kemakmuran bersama."
+        ]
+      }
+    ]
+  }
+]

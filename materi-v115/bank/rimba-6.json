@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-rimba-angka-6",
+    "soal": [
+      {
+        "tanya": "Taman bundar di bawah pohon ungu memiliki jari-jari 7 meter. Dengan pi = 22/7, berapa meter persegi luas taman bundar tersebut?",
+        "opsi": [
+          "308 m2",
+          "44 m2",
+          "154 m2"
+        ],
+        "kunci": "154 m2",
+        "hint": "Gunakan rumus luas lingkaran = pi x r x r.",
+        "langkah": [
+          "L = (22/7) x 7 x 7.",
+          "22 x 7 = 154 m2."
+        ]
+      },
+      {
+        "tanya": "Suhu puncak bukit rimba saat malam hari -2°C, sedangkan suhu di dasar lembah 19°C. Berapa °C selisih suhu antara dasar lembah dan puncak bukit?",
+        "opsi": [
+          "21°C",
+          "17°C",
+          "-17°C"
+        ],
+        "kunci": "21°C",
+        "hint": "Selisih = suhu lebih tinggi dikurangi suhu lebih rendah: 19 - (-2).",
+        "langkah": [
+          "19 - (-2) = 19 + 2.",
+          "Hasilnya adalah 21°C."
+        ]
+      },
+      {
+        "tanya": "Sebuah tiang rumah pohon berbentuk tabung berdiameter 10 dm dan tinggi 4 dm. Dengan pi = 3,14, berapa liter volume tiang kayu padat tersebut?",
+        "opsi": [
+          "1.256 liter",
+          "314 liter",
+          "157 liter"
+        ],
+        "kunci": "314 liter",
+        "hint": "Cari jari-jari r = 10 : 2 = 5 dm, lalu hitung pi x r x r x t.",
+        "langkah": [
+          "Luas alas = 3,14 x 5 x 5 = 3,14 x 25 = 78,5 dm2.",
+          "Volume = 78,5 x 4 = 314 dm3 = 314 liter."
+        ]
+      },
+      {
+        "tanya": "Jumlah biji yang dikumpulkan Koko selama 6 hari berturut-turut adalah 14, 18, 12, 20, 16, dan 22. Berapa median (nilai tengah) data tersebut?",
+        "opsi": [
+          "18",
+          "16",
+          "17"
+        ],
+        "kunci": "17",
+        "hint": "Urutkan keenam angka dari kecil ke besar, lalu cari rata-rata dua angka tengah (ke-3 dan ke-4).",
+        "langkah": [
+          "Urutan naik: 12, 14, 16, 18, 20, 22.",
+          "Dua angka tengah adalah 16 dan 18, sehingga median = (16 + 18) : 2 = 17."
+        ]
+      },
+      {
+        "tanya": "Sebanyak 25% dari 120 bibit pohon adalah mahoni, 1/3 bagian adalah jati, dan sisanya trembesi. Berapa banyak bibit trembesi?",
+        "opsi": [
+          "50 bibit",
+          "70 bibit",
+          "40 bibit"
+        ],
+        "kunci": "50 bibit",
+        "hint": "Hitung mahoni (1/4 x 120 = 30) dan jati (1/3 x 120 = 40), lalu kurangkan dari 120.",
+        "langkah": [
+          "Mahoni = 30 bibit dan jati = 40 bibit; gabungan = 70 bibit.",
+          "Trembesi = 120 - 70 = 50 bibit."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-kata-6",
+    "soal": [
+      {
+        "tanya": "Bacalah: 'Rafflesia arnoldii di Bengkulu berdiameter hingga 1 meter tanpa daun sejati, dan beraroma khas penarik lalat penyerbuk.' Jenis teks kutipan ini adalah apa?",
+        "opsi": [
+          "Cerita fiksi tentang bunga yang bisa berbicara",
+          "Teks laporan hasil pengamatan yang menyajikan ciri khusus Rafflesia secara faktual",
+          "Iklan penjualan bunga plastik"
+        ],
+        "kunci": "Teks laporan hasil pengamatan yang menyajikan ciri khusus Rafflesia secara faktual",
+        "hint": "Seluruh kalimat menyajikan informasi objektif tentang flora langka Indonesia.",
+        "langkah": [
+          "Data ukuran, ciri morfologi, dan mekanisme penyerbukan bersifat ilmiah dan faktual.",
+          "Rafflesia arnoldii adalah Puspa Langka Indonesia."
+        ]
+      },
+      {
+        "tanya": "Dalam menyusun pidato Hari Menanam Pohon di sekolah, urutan struktur teks pidato yang benar adalah apa?",
+        "opsi": [
+          "Isi saja tanpa salam maupun kesimpulan",
+          "Penutup, daftar harga bibit, lalu pembukaan",
+          "Pembukaan (salam & pendahuluan), isi pidato, dan penutup (simpulan, ajakan, salam)"
+        ],
+        "kunci": "Pembukaan (salam & pendahuluan), isi pidato, dan penutup (simpulan, ajakan, salam)",
+        "hint": "Setiap pidato runtut dimulai dengan menyapa hadirin, menyampaikan pesan utama, lalu menutup santun.",
+        "langkah": [
+          "Struktur tiga bagian (pembukaan, isi, penutup) membuat pidato mudah diikuti pendengar.",
+          "Ajakan kuat di bagian penutup meninggalkan kesan mendalam."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut yang memakai kata baku sesuai KBBI untuk laporan perpustakaan rimba?",
+        "opsi": [
+          "Kami mencatat ekosistem hutan secara objektif.",
+          "Kami mencatat ekosistim hutan secara obyektif.",
+          "Kami mencatat ekosistem hutan secara obyektip."
+        ],
+        "kunci": "Kami mencatat ekosistem hutan secara objektif.",
+        "hint": "Bentuk baku adalah 'ekosistem' (memakai e) dan 'objektif' (memakai j dan f).",
+        "langkah": [
+          "Baku KBBI: ekosistem dan objektif.",
+          "Obyektif dan ekosistim merupakan bentuk tidak baku."
+        ]
+      },
+      {
+        "tanya": "Perhatikan kalimat: 'Selain menghasilkan oksigen, hutan lindung juga berfungsi mencegah banjir di hilir.' Kata penghubung 'Selain ... juga ...' menunjukkan hubungan makna apa?",
+        "opsi": [
+          "Pertentangan mutlak",
+          "Penambahan informasi (aditif)",
+          "Pemilihan salah satu"
+        ],
+        "kunci": "Penambahan informasi (aditif)",
+        "hint": "Menambahkan fungsi kedua (mencegah banjir) di samping fungsi pertama (menghasilkan oksigen).",
+        "langkah": [
+          "Konjungsi korelatif 'selain ..., ... juga ...' menyatukan dua gagasan yang saling melengkapi.",
+          "Membuat kalimat ringkas dan informatif."
+        ]
+      },
+      {
+        "tanya": "Ketika mengisi daftar riwayat hidup (CV sederhana) untuk lomba duta lingkungan tingkat SD, informasi apakah yang paling relevan dicantumkan pada bagian prestasi?",
+        "opsi": [
+          "Warna cat tembok ruang tamu",
+          "Daftar makanan kesukaan sehari-hari",
+          "Pengalaman juara lomba kebersihan, anggota pramuka, atau proyek kebun sekolah"
+        ],
+        "kunci": "Pengalaman juara lomba kebersihan, anggota pramuka, atau proyek kebun sekolah",
+        "hint": "Daftar riwayat hidup menonjolkan data diri, pendidikan, keahlian, dan prestasi yang relevan.",
+        "langkah": [
+          "Mencantumkan prestasi dan kegiatan relevan membantu panitia mengenal kompetensi peserta.",
+          "Semua data harus ditulis jujur."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-explorer-6",
+    "soal": [
+      {
+        "tanya": "Read Koko's rainforest recount: 'When we were flying above the canopy, we spotted a flock of hornbills.' What happened while they were flying?",
+        "opsi": [
+          "They spotted a flock of hornbills (melihat sekawanan burung rangkong)",
+          "They planted coconut trees",
+          "They built a snow house"
+        ],
+        "kunci": "They spotted a flock of hornbills (melihat sekawanan burung rangkong)",
+        "hint": "'Spotted' berarti melihat/menemukan, dan 'hornbills' adalah burung rangkong (enggang).",
+        "langkah": [
+          "Canopy = tajuk/pucuk pepohonan hutan, flock = kawanan burung.",
+          "Kalimat menggabungkan Past Continuous dan Simple Past."
+        ]
+      },
+      {
+        "tanya": "Choose the right quantifier for uncountable nouns: 'How ... rainfall does a tropical rainforest receive each year?'",
+        "opsi": [
+          "many",
+          "much",
+          "few"
+        ],
+        "kunci": "much",
+        "hint": "'Rainfall' (curah hujan) adalah kata benda tak terhitung (uncountable).",
+        "langkah": [
+          "'How much' digunakan untuk menanyakan jumlah benda tak terhitung.",
+          "'How many' hanya untuk benda yang dapat dihitung satu per satu."
+        ]
+      },
+      {
+        "tanya": "Read the forest sanctuary sign: 'Wild animals are protected by law here. Feeding them is strictly prohibited.' What does 'prohibited' mean?",
+        "opsi": [
+          "Diwajibkan",
+          "Diizinkan",
+          "Dilarang"
+        ],
+        "kunci": "Dilarang",
+        "hint": "Kata resmi bahasa Inggris yang semakna dengan 'forbidden' atau 'not allowed'.",
+        "langkah": [
+          "'Strictly prohibited' berarti dilarang keras.",
+          "Memberi makan satwa liar mengubah perilaku alami dan bisa membuat mereka sakit."
+        ]
+      },
+      {
+        "tanya": "Complete the environmental pledge: 'We ... protect our forest so rare plants will not disappear.'",
+        "opsi": [
+          "must",
+          "did",
+          "was"
+        ],
+        "kunci": "must",
+        "hint": "Modal kewajiban kuat yang diikuti kata kerja dasar 'protect'.",
+        "langkah": [
+          "'We must protect' artinya kita wajib melindungi.",
+          "Disappear berarti punah atau menghilang."
+        ]
+      },
+      {
+        "tanya": "Tuni asks Koko, 'Why did the villagers build a tree nursery last month?' Choose the most logical answer.",
+        "opsi": [
+          "Because they want to cut all trees tomorrow.",
+          "Because they wanted to grow thousands of seedlings for reforestation.",
+          "Because trees do not need soil."
+        ],
+        "kunci": "Because they wanted to grow thousands of seedlings for reforestation.",
+        "hint": "'Tree nursery' adalah tempat pembibitan pohon dan 'reforestation' adalah reboisasi (penghijauan kembali).",
+        "langkah": [
+          "Pembibitan dibuat untuk menumbuhkan ribuan bibit (seedlings) guna penanaman kembali hutan.",
+          "Kata kerja 'wanted' juga konsisten dalam Simple Past Tense."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-sains-6",
+    "soal": [
+      {
+        "tanya": "Di bawah pohon ungu, Koko melihat tanaman paku (pakis) dan jamur berkembang biak tanpa bunga maupun biji, melainkan memakai butiran halus di balik daunnya. Alat perkembangbiakan vegetatif alami itu disebut apa?",
+        "opsi": [
+          "Umbi lapis",
+          "Tunas batang",
+          "Spora"
+        ],
+        "kunci": "Spora",
+        "hint": "Terdapat di dalam kotak spora (sporangium) berwarna cokelat di sisi bawah daun pakis.",
+        "langkah": [
+          "Tumbuhan paku, lumut, dan jamur berkembang biak dengan spora yang mudah terbawa angin.",
+          "Jika jatuh di tempat lembap, spora tumbuh menjadi individu baru."
+        ]
+      },
+      {
+        "tanya": "Koko mengamati tanaman kantong semar di hutan gambut yang memiliki daun berbentuk piala berisi cairan enzim untuk mencerna serangga. Mengapa kantong semar beradaptasi menangkap serangga?",
+        "opsi": [
+          "Untuk memenuhi kebutuhan zat nitrogen karena tanah rawa gambut miskin unsur nitrogen",
+          "Karena kantong semar tidak memiliki klorofil sama sekali",
+          "Agar serangga tidak merusak awan"
+        ],
+        "kunci": "Untuk memenuhi kebutuhan zat nitrogen karena tanah rawa gambut miskin unsur nitrogen",
+        "hint": "Tumbuhan insektivora tetap berfotosintesis, tetapi memerlukan tambahan unsur nitrogen dari tubuh serangga.",
+        "langkah": [
+          "Tanah rawa gambut miskin unsur hara nitrogen.",
+          "Kantong semar memikat serangga dengan nektar lalu mencernanya untuk memperoleh nitrogen."
+        ]
+      },
+      {
+        "tanya": "Pada pohon jati di musim kemarau panjang, seluruh daunnya digugurkan (meranggas). Apa tujuan adaptasi tumbuhan jati menggugurkan daunnya?",
+        "opsi": [
+          "Menambah berat cabang saat angin kencang",
+          "Mengurangi penguapan air berlebih agar pohon tidak mati kekeringan",
+          "Menghentikan pertumbuhan akar selamanya"
+        ],
+        "kunci": "Mengurangi penguapan air berlebih agar pohon tidak mati kekeringan",
+        "hint": "Penguapan air tumbuhan (transpirasi) berlangsung terutama melalui stomata di daun.",
+        "langkah": [
+          "Dengan menggugurkan daun, kehilangan air saat kemarau berkurang drastis.",
+          "Saat musim hujan kembali tiba, tunas daun baru tumbuh subur lagi."
+        ]
+      },
+      {
+        "tanya": "Untuk mempercepat panen buah mangga unggul yang sifatnya sama persis dengan pohon induknya, petani hutan melakukan perkembangbiakan vegetatif buatan dengan mengupas kulit cabang lalu membungkusnya tanah lembap hingga berakar. Cara ini disebut apa?",
+        "opsi": [
+          "Menyemai biji",
+          "Menyerbuki",
+          "Mencangkok"
+        ],
+        "kunci": "Mencangkok",
+        "hint": "Hanya berhasil pada tumbuhan berkambium (dikotil) seperti mangga, jambu, dan rambutan.",
+        "langkah": [
+          "Mencangkok menghasilkan tanaman baru yang cepat berbuah dan sifatnya identik dengan induk.",
+          "Kekurangannya perakaran serabut sehingga kurang sekokoh pohon dari biji."
+        ]
+      },
+      {
+        "tanya": "Pada sistem rangka manusia, saat Koko memanjat jalan setapak rimba, tulang betis dan paha digerakkan oleh otot rangka yang menempel pada tulang. Sifat kerja otot bisep dan trisep di lengan yang saling berlawanan disebut apa?",
+        "opsi": [
+          "Antagonis",
+          "Sinergis",
+          "Otomatis tak sadar"
+        ],
+        "kunci": "Antagonis",
+        "hint": "Saat lengan ditekuk, bisep berkontraksi sedangkan trisep relaksasi; kebalikannya saat diluruskan.",
+        "langkah": [
+          "Otot antagonis bekerja berlawanan (satu berkontraksi, pasangannya relaksasi) untuk menekuk dan meluruskan sendi.",
+          "Otot disebut alat gerak aktif, sedangkan tulang alat gerak pasif."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-harmoni-6",
+    "soal": [
+      {
+        "tanya": "Pelestarian satwa langka seperti badak jawa di Taman Nasional Ujung Kulon (habitat asli) disebut pelestarian in situ, sedangkan di kebun binatang disebut ex situ. Bagaimana warga ikut mendukung keduanya?",
+        "opsi": [
+          "Membeli burung langka hasil tangkapan hutan liar",
+          "Tidak memelihara satwa dilindungi, menolak produk satwa langka, dan mendukung konservasi",
+          "Membuka jalan beton menembus kawasan suaka margasatwa"
+        ],
+        "kunci": "Tidak memelihara satwa dilindungi, menolak produk satwa langka, dan mendukung konservasi",
+        "hint": "Permintaan pasar terhadap satwa liar memicu perburuan; menolaknya menyelamatkan hutan.",
+        "langkah": [
+          "Partisipasi masyarakat dan penegakan hukum bersama menyelamatkan spesies hampir punah.",
+          "Menjaga ciptaan Tuhan mencerminkan sila pertama dan kedua Pancasila."
+        ]
+      },
+      {
+        "tanya": "Indonesia memiliki banyak hutan adat yang dikelola masyarakat adat secara turun-temurun. Pengakuan negara terhadap hak masyarakat adat menjaga hutan menunjukkan penerapan prinsip apa?",
+        "opsi": [
+          "Larangan bekerja sama dengan warga lokal",
+          "Penghapusan seluruh adat istiadat daerah",
+          "Keadilan sosial dan penghormatan terhadap keberagaman kearifan lokal"
+        ],
+        "kunci": "Keadilan sosial dan penghormatan terhadap keberagaman kearifan lokal",
+        "hint": "Pasal 18B ayat (2) UUD 1945 mengakui dan menghormati kesatuan masyarakat hukum adat.",
+        "langkah": [
+          "Masyarakat adat terbukti menjaga hutan tetap lestari sekaligus memenuhi kebutuhan hidup berkelanjutan.",
+          "Sinergi negara dan masyarakat adat memperkuat NKRI."
+        ]
+      },
+      {
+        "tanya": "Negara-negara ASEAN juga menjalin kerja sama menanggulangi polusi kabut asap lintas batas akibat kebakaran hutan. Apa manfaat kerja sama internasional tersebut?",
+        "opsi": [
+          "Menjaga kesehatan udara seluruh warga kawasan dan mempererat persahabatan antarnegara",
+          "Menyebabkan perselisihan antarnegara tetangga",
+          "Menghalangi bantuan pemadaman kebakaran"
+        ],
+        "kunci": "Menjaga kesehatan udara seluruh warga kawasan dan mempererat persahabatan antarnegara",
+        "hint": "Asap tidak mengenal batas negara sehingga pencegahan bersama sangat efektif.",
+        "langkah": [
+          "Kerja sama ASEAN mencakup pertukaran teknologi pemantauan titik api dan pencegahan kebakaran lahan.",
+          "Ini mencerminkan semangat bertetangga baik di Asia Tenggara."
+        ]
+      },
+      {
+        "tanya": "Di sekolah, kelompok Koko mengusulkan lomba kelas minim sampah plastik (zero waste) agar sampah harian berkurang drastis. Agar semua kelas mendukung, langkah musyawarah terbaik adalah apa?",
+        "opsi": [
+          "Memaksa kelas lain tanpa penjelasan dan langsung memberi denda",
+          "Mengajak perwakilan seluruh kelas berdiskusi menyepakati aturan dan dukungan wadah isi ulang air",
+          "Menjalankan aturan hanya satu hari lalu dilupakan"
+        ],
+        "kunci": "Mengajak perwakilan seluruh kelas berdiskusi menyepakati aturan dan dukungan wadah isi ulang air",
+        "hint": "Perubahan kebiasaan berhasil bila melibatkan perwakilan semua pihak dan menyediakan fasilitas pendukung.",
+        "langkah": [
+          "Musyawarah menumbuhkan rasa memiliki bersama terhadap program lingkungan sekolah.",
+          "Fasilitas air isi ulang memudahkan siswa menerapkan kebiasaan baik."
+        ]
+      },
+      {
+        "tanya": "Menjaga kelestarian hutan sebagai bagian wilayah kedaulatan Indonesia merupakan salah satu bentuk bela negara nonmiliter bagi pelajar. Apa artinya?",
+        "opsi": [
+          "Pelajar tidak punya peran apa pun bagi negara",
+          "Bela negara hanya tugas tentara saja",
+          "Membela negara juga lewat merawat alam, belajar tekun, dan menjaga persatuan bangsa"
+        ],
+        "kunci": "Membela negara juga lewat merawat alam, belajar tekun, dan menjaga persatuan bangsa",
+        "hint": "Pasal 27 ayat (3) UUD 1945 menyatakan setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.",
+        "langkah": [
+          "Setiap profesi dan usia dapat membela negara sesuai perannya masing-masing.",
+          "Merawat alam menjaga sumber kehidupan bangsa jangka panjang."
+        ]
+      }
+    ]
+  }
+]

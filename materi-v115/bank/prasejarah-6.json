@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-prasejarah-angka-6",
+    "soal": [
+      {
+        "tanya": "Di Sarang Bintik yang berbentuk lingkaran berdiameter 14 dm, Koko memasang pagar pelindung di sekeliling sarang. Dengan pi = 22/7, berapa dm panjang pagar tersebut?",
+        "opsi": [
+          "44 dm",
+          "154 dm",
+          "88 dm"
+        ],
+        "kunci": "44 dm",
+        "hint": "Keliling lingkaran = pi x diameter.",
+        "langkah": [
+          "K = (22/7) x 14.",
+          "22 x 2 = 44 dm."
+        ]
+      },
+      {
+        "tanya": "Tumpukan tanah liat cetakan jejak kaki berbentuk kerucut dengan jari-jari alas 7 cm dan tinggi 9 cm. Dengan pi = 22/7, berapa cm3 volumenya?",
+        "opsi": [
+          "1.386 cm3",
+          "462 cm3",
+          "154 cm3"
+        ],
+        "kunci": "462 cm3",
+        "hint": "Volume kerucut = 1/3 x (22/7) x 7 x 7 x 9.",
+        "langkah": [
+          "Luas alas = (22/7) x 7 x 7 = 154 cm2.",
+          "Volume = 1/3 x 154 x 9 = 154 x 3 = 462 cm3."
+        ]
+      },
+      {
+        "tanya": "Sebuah gua purba berada pada ketinggian -12 meter di bawah permukaan tanah, lalu peneliti turun lagi sejauh 18 meter. Pada posisi berapa meter peneliti sekarang?",
+        "opsi": [
+          "30 meter",
+          "-6 meter",
+          "-30 meter"
+        ],
+        "kunci": "-30 meter",
+        "hint": "Turun lagi berarti berkurang (bertambah negatif): -12 - 18.",
+        "langkah": [
+          "-12 - 18 = -(12 + 18).",
+          "Hasilnya adalah -30 meter."
+        ]
+      },
+      {
+        "tanya": "Hasil pengukuran diameter 7 telur fosil (dalam cm) adalah 16, 18, 15, 20, 18, 17, dan 18. Berapa modus dan median data tersebut?",
+        "opsi": [
+          "Modus 18 dan median 18",
+          "Modus 16 dan median 17",
+          "Modus 18 dan median 17"
+        ],
+        "kunci": "Modus 18 dan median 18",
+        "hint": "Urutkan ketujuh angka dari kecil ke besar untuk mencari angka ke-4, dan hitung angka tersering.",
+        "langkah": [
+          "Urutan naik: 15, 16, 17, 18, 18, 18, 20.",
+          "Angka terbanyak adalah 18 (3 kali) dan data ke-4 di tengah juga 18."
+        ]
+      },
+      {
+        "tanya": "Hitung hasil operasi campuran: 2,4 : 0,6 + 1/2 x 10.",
+        "opsi": [
+          "14",
+          "9",
+          "7"
+        ],
+        "kunci": "9",
+        "hint": "Kerjakan pembagian (2,4 : 0,6 = 4) dan perkalian (1/2 x 10 = 5) dulu, lalu jumlahkan.",
+        "langkah": [
+          "2,4 : 0,6 = 24 : 6 = 4.",
+          "1/2 x 10 = 5, sehingga 4 + 5 = 9."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-kata-6",
+    "soal": [
+      {
+        "tanya": "Bacalah: 'Museum Geologi Bandung menyimpan koleksi replika tulang T-Rex, fosil gajah purba Stegodon, dan batuan mineral Nusantara.' Informasi utama kalimat laporan pengamatan tersebut adalah apa?",
+        "opsi": [
+          "Cara membuat patung dari lilin",
+          "Jadwal tiket kereta menuju Bandung",
+          "Keragaman koleksi fosil dan batuan geologi di Museum Geologi Bandung"
+        ],
+        "kunci": "Keragaman koleksi fosil dan batuan geologi di Museum Geologi Bandung",
+        "hint": "Perhatikan objek-objek yang disebutkan berada di Museum Geologi Bandung.",
+        "langkah": [
+          "Kalimat memaparkan jenis koleksi edukatif yang dapat dipelajari di museum tersebut.",
+          "Ini merupakan pernyataan faktual khas teks laporan pengamatan."
+        ]
+      },
+      {
+        "tanya": "Pada catatan penggalian Gua Gema, pilihan kalimat manakah yang memakai ejaan kata baku untuk istilah arkeologi?",
+        "opsi": [
+          "Arkeolog meneliti artefak prasejarah dengan metode ilmiah.",
+          "Arkeolog meneliti artifak prasejarah dengan metoda ilmiah.",
+          "Arkiolog meneliti artefak prasejarah dengan metoda ilmiah."
+        ],
+        "kunci": "Arkeolog meneliti artefak prasejarah dengan metode ilmiah.",
+        "hint": "Bentuk baku KBBI adalah 'arkeolog', 'artefak' (memakai e), dan 'metode' (memakai e).",
+        "langkah": [
+          "Artifak dan metoda adalah bentuk tidak baku.",
+          "Opsi pertama sudah tepat seluruhnya."
+        ]
+      },
+      {
+        "tanya": "Pada pidato peresmian pameran fosil sekolah, Koko mengakhiri isi pidato dengan rangkuman: 'Singkatnya, mempelajari jejak masa lalu membantu kita menjaga kelestarian alam hari ini.' Bagian ini berfungsi sebagai apa?",
+        "opsi": [
+          "Sapaan penghormatan awal",
+          "Simpulan pesan inti pidato",
+          "Daftar pustaka buku"
+        ],
+        "kunci": "Simpulan pesan inti pidato",
+        "hint": "Perhatikan penanda 'Singkatnya...' yang merangkum keseluruhan gagasan pidato.",
+        "langkah": [
+          "Simpulan di bagian penutup membantu pendengar mengingat pesan utama pidato.",
+          "Diikuti ucapan terima kasih dan salam penutup."
+        ]
+      },
+      {
+        "tanya": "Perbaiki kalimat tidak efektif ini: 'Fosil tulang purba itu sangat unik sekali bentuknya.' Bentuk kalimat efektifnya adalah apa?",
+        "opsi": [
+          "Fosil tulang purba itu bentuknya sangat unik sekali.",
+          "Sangat unik sekali fosil tulang purba itu bentuknya.",
+          "Bentuk fosil tulang purba itu sangat unik."
+        ],
+        "kunci": "Bentuk fosil tulang purba itu sangat unik.",
+        "hint": "Hilangkan pengulangan makna 'sangat ... sekali' dan tata subjek-predikatnya rapi.",
+        "langkah": [
+          "Menghapus 'sekali' menghilangkan pemborosan kata.",
+          "Kalimat menjadi ringkas, baku, dan enak dibaca."
+        ]
+      },
+      {
+        "tanya": "Saat mengunjungi Gua Gema dan menuliskan laporan pengamatan, bagian 'Waktu Pengamatan' dan 'Lokasi Pengamatan' sebaiknya diletakkan di bagian mana?",
+        "opsi": [
+          "Di bagian awal (identitas laporan) sebelum uraian hasil pengamatan",
+          "Disembunyikan di balik halaman terakhir",
+          "Tidak perlu dicantumkan sama sekali"
+        ],
+        "kunci": "Di bagian awal (identitas laporan) sebelum uraian hasil pengamatan",
+        "hint": "Identitas laporan memberi konteks kapan dan di mana data dikumpulkan.",
+        "langkah": [
+          "Format baku laporan pengamatan memuat judul, objek, lokasi, waktu, pengamat, hasil, dan kesimpulan.",
+          "Struktur rapi memudahkan pembaca memverifikasi data."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-explorer-6",
+    "soal": [
+      {
+        "tanya": "Read Koko's adventure note: 'While Dino was calling from across the waterfall, Koko wrote down the signal on his map.' Which action was a short completed action?",
+        "opsi": [
+          "Dino was calling continuously",
+          "Koko wrote down the signal",
+          "The waterfall is falling tomorrow"
+        ],
+        "kunci": "Koko wrote down the signal",
+        "hint": "Aksi singkat yang tuntas di masa lampau memakai Simple Past (Verb 2: 'wrote').",
+        "langkah": [
+          "'Was calling' adalah Past Continuous (berlangsung), sedangkan 'wrote down' adalah Simple Past.",
+          "Wrote adalah Verb 2 dari write."
+        ]
+      },
+      {
+        "tanya": "Complete the museum fact in passive voice: 'Many ancient fossils are ... in sedimentary rock layers.'",
+        "opsi": [
+          "finding",
+          "find",
+          "found"
+        ],
+        "kunci": "found",
+        "hint": "Kalimat pasif 'are + Verb 3'; bentuk ketiga dari kata kerja 'find' adalah apa?",
+        "langkah": [
+          "Find (V1) ke found (V2) ke found (V3).",
+          "'Are found' artinya ditemukan."
+        ]
+      },
+      {
+        "tanya": "Choose the right quantifier: 'Are there ... dinosaur footprints left near the clay riverbank?'",
+        "opsi": [
+          "any",
+          "much",
+          "a little"
+        ],
+        "kunci": "any",
+        "hint": "Pada kalimat tanya dengan benda dapat dihitung jamak ('footprints'), pakai quantifier ini.",
+        "langkah": [
+          "'Any' lazim digunakan dalam kalimat tanya dan negatif.",
+          "'Much' dan 'a little' hanya untuk benda tak terhitung."
+        ]
+      },
+      {
+        "tanya": "Read the museum rules: 'Flash photography is not allowed in the fossil gallery to protect delicate specimens.' Why is flash photography banned?",
+        "opsi": [
+          "Because cameras are too heavy",
+          "To protect delicate fossil specimens (melindungi spesimen fosil yang rapuh)",
+          "Because the gallery has no roof"
+        ],
+        "kunci": "To protect delicate fossil specimens (melindungi spesimen fosil yang rapuh)",
+        "hint": "Lihat alasan setelah kata 'to protect'.",
+        "langkah": [
+          "Delicate = rapuh/halus, specimens = contoh koleksi.",
+          "Aturan museum melindungi keutuhan koleksi sejarah alam."
+        ]
+      },
+      {
+        "tanya": "Dino asks, 'May I bring my notebook inside the Fossil Museum?' Choose the polite English permission reply.",
+        "opsi": [
+          "Yes, many water please.",
+          "No, you were yesterday.",
+          "Yes, you may. Please keep your pen capped near the glass."
+        ],
+        "kunci": "Yes, you may. Please keep your pen capped near the glass.",
+        "hint": "Pertanyaan izin 'May I...?' dijawab sopan dengan 'Yes, you may.' diikuti pesan ramah.",
+        "langkah": [
+          "'Yes, you may' memberi izin secara sopan dan baku.",
+          "Menutup pena di dekat kaca menjaga kebersihan etalase."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-sains-6",
+    "soal": [
+      {
+        "tanya": "Di Tapak Raksasa, Koko mempelajari bagaimana fosil hewan purba membantu ilmuwan mengetahui cara adaptasi hewan masa kini. Contoh hewan modern yang bertelur (ovipar) seperti dinosaurus adalah apa?",
+        "opsi": [
+          "Komodo, penyu, dan burung cenderawasih",
+          "Kelelawar, lumba-lumba, dan paus",
+          "Harimau, gajah, dan orangutan"
+        ],
+        "kunci": "Komodo, penyu, dan burung cenderawasih",
+        "hint": "Komodo adalah reptil purba khas Indonesia; pilih kelompok yang seluruhnya bertelur.",
+        "langkah": [
+          "Reptil (komodo, penyu) dan unggas (burung) berkembang biak dengan bertelur (ovipar).",
+          "Mamalia seperti kelelawar, paus, dan harimau melahirkan (vivipar)."
+        ]
+      },
+      {
+        "tanya": "Hewan pemakan tumbuhan seperti dinosaurus herbivora dan sapi masa kini memiliki susunan gigi geraham yang lebar dan datar. Bentuk adaptasi gigi sesuai jenis makanannya ini termasuk adaptasi apa?",
+        "opsi": [
+          "Adaptasi tingkah laku",
+          "Adaptasi morfologi (bentuk struktur tubuh)",
+          "Hibernasi musiman"
+        ],
+        "kunci": "Adaptasi morfologi (bentuk struktur tubuh)",
+        "hint": "Morfologi berkaitan dengan bentuk fisik organ luar/struktur tubuh makhluk hidup.",
+        "langkah": [
+          "Gigi geraham lebar memudahkan menggiling daun dan rumput berserat.",
+          "Sebaliknya karnivora beradaptasi dengan gigi taring runcing untuk mengoyak daging."
+        ]
+      },
+      {
+        "tanya": "Pada kerangka tubuh manusia dan hewan bertulang belakang (vertebrata), selain memberi bentuk tubuh dan alat gerak pasif, apa fungsi penting tulang tengkorak dan tulang rusuk?",
+        "opsi": [
+          "Menyerap sinar matahari seperti daun",
+          "Menghasilkan cairan asam lambung",
+          "Melindungi organ dalam yang vital seperti otak, jantung, dan paru-paru"
+        ],
+        "kunci": "Melindungi organ dalam yang vital seperti otak, jantung, dan paru-paru",
+        "hint": "Tulang keras membentuk pelindung kokoh di sekitar organ paling rentan di kepala dan dada.",
+        "langkah": [
+          "Tengkorak melindungi otak, sedangkan tulang rusuk dan tulang dada melindungi jantung serta paru-paru.",
+          "Menjaga asupan kalsium dan postur duduk lurus menyehatkan rangka."
+        ]
+      },
+      {
+        "tanya": "Salah satu teori ilmiah paling kuat mengenai punahnya dinosaurus non-unggas 66 juta tahun lalu adalah tumbukan asteroid raksasa di Bumi. Mengapa debu tumbukan tebal di atmosfer memicu kepunahan massal?",
+        "opsi": [
+          "Debu menghalangi matahari sehingga suhu turun, tumbuhan mati, dan rantai makanan runtuh",
+          "Debu membuat tumbuhan tumbuh sepuluh kali lebih cepat",
+          "Asteroid mengubah seluruh lautan menjadi gula"
+        ],
+        "kunci": "Debu menghalangi matahari sehingga suhu turun, tumbuhan mati, dan rantai makanan runtuh",
+        "hint": "Tanpa cahaya matahari, produsen (tumbuhan) gagal berfotosintesis sehingga herbivora dan karnivora kehabisan makanan.",
+        "langkah": [
+          "Keterkaitan erat antara iklim, produsen, dan konsumen menunjukkan betapa rapuhnya keseimbangan ekosistem.",
+          "Ini menjadi pelajaran penting agar manusia menjaga kestabilan iklim Bumi."
+        ]
+      },
+      {
+        "tanya": "Dalam sistem saraf manusia, ketika kaki Koko tanpa sengaja menyentuh batu panas di dekat mata air panas, kaki refleks segera terangkat. Pusat pengendali utama sistem saraf manusia adalah organ apa?",
+        "opsi": [
+          "Usus besar dan hati",
+          "Otak dan sumsum tulang belakang",
+          "Daun telinga saja"
+        ],
+        "kunci": "Otak dan sumsum tulang belakang",
+        "hint": "Gerak refleks cepat dikoordinasikan oleh sumsum tulang belakang, sementara gerak sadar oleh otak.",
+        "langkah": [
+          "Sistem saraf pusat terdiri dari otak dan sumsum tulang belakang.",
+          "Keduanya menerima rangsangan dari indra dan mengirim perintah gerak ke otot."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-harmoni-6",
+    "soal": [
+      {
+        "tanya": "Taman Nasional Komodo di Nusa Tenggara Timur dan Situs Sangiran di Jawa Tengah ditetapkan UNESCO sebagai Warisan Dunia. Apa tanggung jawab kita sebagai warga negara Indonesia?",
+        "opsi": [
+          "Menjual benda purbakala ke pasar gelap",
+          "Membiarkan kawasan cagar alam rusak demi keuntungan sesaat",
+          "Bangga, mempelajari nilainya, menjaga kelestarian, serta mematuhi aturan konservasi saat berkunjung"
+        ],
+        "kunci": "Bangga, mempelajari nilainya, menjaga kelestarian, serta mematuhi aturan konservasi saat berkunjung",
+        "hint": "Pengakuan dunia membawa kebanggaan sekaligus tanggung jawab pelestarian.",
+        "langkah": [
+          "Melindungi warisan dunia mencerminkan cinta tanah air (sila ketiga) dan tanggung jawab global.",
+          "Keutuhan situs bermanfaat bagi penelitian dan wisata edukatif."
+        ]
+      },
+      {
+        "tanya": "Di Telaga Tanduk, dua kawanan besar berbagi air tanpa kekerasan. Dalam menyelesaikan sengketa antarnegara maupun antarwarga, Indonesia selalu mengutamakan cara apa?",
+        "opsi": [
+          "Dialog damai, musyawarah, dan hukum yang adil tanpa kekerasan",
+          "Kekerasan fisik siapa kuat dia menang",
+          "Memutus seluruh komunikasi"
+        ],
+        "kunci": "Dialog damai, musyawarah, dan hukum yang adil tanpa kekerasan",
+        "hint": "Sejalan dengan sila kedua, sila keempat, dan prinsip perdamaian ASEAN.",
+        "langkah": [
+          "Penyelesaian damai menghormati martabat manusia dan menjaga stabilitas jangka panjang.",
+          "Di sekolah pun perselisihan diselesaikan melalui dialog santun."
+        ]
+      },
+      {
+        "tanya": "Saat kerja kelompok membuat maket diorama prasejarah, setiap anggota dipercaya memegang peran berbeda: riset, pemodelan tanah liat, dan presentasi. Jika satu peran tertinggal, apa tindakan solidaritas tim?",
+        "opsi": [
+          "Menghapus nama teman tersebut secara sepihak",
+          "Saling membantu menuntaskan bagian yang tertinggal tanpa saling menyalahkan",
+          "Membiarkan maket tidak selesai agar teman itu dimarahi"
+        ],
+        "kunci": "Saling membantu menuntaskan bagian yang tertinggal tanpa saling menyalahkan",
+        "hint": "Kebersamaan tim diuji justru saat ada anggota yang mengalami kesulitan.",
+        "langkah": [
+          "Gotong royong memperbaiki kendala lebih cepat dan menjaga persahabatan.",
+          "Semua anggota belajar makna tanggung jawab kolektif."
+        ]
+      },
+      {
+        "tanya": "Mengapa menjaga kesetaraan hak memperoleh air bersih antara masyarakat kota dan masyarakat pedesaan penting untuk keutuhan NKRI?",
+        "opsi": [
+          "Karena air bersih hanya boleh dijual mahal",
+          "Karena warga desa tidak memerlukan air bersih",
+          "Pemerataan air bersih mewujudkan keadilan sosial sehingga seluruh warga merasa diperhatikan"
+        ],
+        "kunci": "Pemerataan air bersih mewujudkan keadilan sosial sehingga seluruh warga merasa diperhatikan",
+        "hint": "Keadilan sosial sila kelima memperkokoh rasa persatuan nasional sila ketiga.",
+        "langkah": [
+          "Pemerataan akses air bersih, pendidikan, dan kesehatan meningkatkan kesejahteraan rakyat.",
+          "Rasa keadilan mencegah kesenjangan sosial antarwilayah."
+        ]
+      },
+      {
+        "tanya": "Setiap siswa berhak menyampaikan pertanyaan kritis di kelas saat belajar sejarah dan sains, namun juga wajib menjaga sopan santun. Manakah sikap yang menyeimbangkan hak dan kewajiban tersebut?",
+        "opsi": [
+          "Mengangkat tangan, berbicara sopan saat dipersilakan, dan mendengarkan penjelasan guru atau teman",
+          "Menyela pembicaraan guru dengan nada tinggi",
+          "Diam saja dan menertawakan teman yang bertanya"
+        ],
+        "kunci": "Mengangkat tangan, berbicara sopan saat dipersilakan, dan mendengarkan penjelasan guru atau teman",
+        "hint": "Kebebasan bertanya selalu berjalan selaras dengan etika menghormati orang lain.",
+        "langkah": [
+          "Tata krama diskusi menciptakan ruang belajar yang aman dan aktif bagi semua siswa.",
+          "Semua anak pun berani berpikir kritis."
+        ]
+      }
+    ]
+  }
+]

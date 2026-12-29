@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-bajak-angka-2",
+    "soal": [
+      {
+        "tanya": "Kapten Koko membuka Peti Ombak yang berisi 15 koin. Koin itu dibagikan sama banyak kepada 3 awak kapal. Berapa koin yang diterima tiap awak?",
+        "opsi": [
+          "4 koin",
+          "6 koin",
+          "5 koin"
+        ],
+        "kunci": "5 koin",
+        "hint": "Hitung pengurangan berulang atau perkalian 3 yang hasilnya 15.",
+        "langkah": [
+          "15 : 3 = 5.",
+          "Cek kembali: 5 + 5 + 5 = 15 koin."
+        ]
+      },
+      {
+        "tanya": "Di dek kapal ada 4 peti kecil. Setiap peti menyimpan 8 keping kompas mainan. Berapa keping kompas seluruhnya?",
+        "opsi": [
+          "32 keping",
+          "28 keping",
+          "36 keping"
+        ],
+        "kunci": "32 keping",
+        "hint": "Hitung 4 x 8 dengan menjumlahkan 8 sebanyak empat kali.",
+        "langkah": [
+          "8 + 8 = 16, lalu 16 + 16 = 32.",
+          "Total ada 32 keping kompas."
+        ]
+      },
+      {
+        "tanya": "Sebuah tali tambat kapal panjangnya 65 meter lalu dipotong 28 meter untuk mengikat perahu sekoci. Berapa meter sisa tali tambat itu?",
+        "opsi": [
+          "47 meter",
+          "37 meter",
+          "33 meter"
+        ],
+        "kunci": "37 meter",
+        "hint": "Pinjam 1 puluhan dari 6 agar satuan menjadi 15 dikurangi 8.",
+        "langkah": [
+          "Satuan: 15 - 8 = 7.",
+          "Puluhan: 5 - 2 = 3, sehingga sisanya 37 meter."
+        ]
+      },
+      {
+        "tanya": "Di peti harta terdapat 25 koin emas dan 47 koin perak. Berapa jumlah seluruh koin di peti itu?",
+        "opsi": [
+          "62 koin",
+          "74 koin",
+          "72 koin"
+        ],
+        "kunci": "72 koin",
+        "hint": "Jumlahkan satuan 5 + 7 = 12 lalu simpan 1 ke puluhan.",
+        "langkah": [
+          "Satuan: 5 + 7 = 12 (tulis 2 simpan 1).",
+          "Puluhan: 2 + 4 + 1 = 7, hasilnya 72 koin."
+        ]
+      },
+      {
+        "tanya": "Sebanyak 20 bungkus biskuit pelaut dibagi sama rata kepada 5 anak buah kapal. Jika satu anak buah sudah makan 2 bungkus, berapa sisa biskuit miliknya?",
+        "opsi": [
+          "2 bungkus",
+          "3 bungkus",
+          "1 bungkus"
+        ],
+        "kunci": "2 bungkus",
+        "hint": "Cari jatah tiap orang dulu (20 : 5), lalu kurangi 2.",
+        "langkah": [
+          "Jatah setiap orang: 20 : 5 = 4 bungkus.",
+          "Setelah dimakan 2 bungkus, sisanya 4 - 2 = 2 bungkus."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-kata-2",
+    "soal": [
+      {
+        "tanya": "Di Pos Botol, Koko menemukan gulungan pesan: 'Periksa tali layar sebelum kapal berangkat!' Kalimat tersebut berisi apa?",
+        "opsi": [
+          "Pertanyaan tentang warna layar",
+          "Perintah keselamatan sebelum berlayar",
+          "Cerita tentang ikan paus"
+        ],
+        "kunci": "Perintah keselamatan sebelum berlayar",
+        "hint": "Perhatikan kata kerja 'Periksa' di awal kalimat dan tanda seru di akhir.",
+        "langkah": [
+          "Kalimat perintah meminta awak mengecek tali layar demi keamanan.",
+          "Tanda seru (!) menegaskan pentingnya arahan tersebut."
+        ]
+      },
+      {
+        "tanya": "Bacalah pesan botol ini: 'Pantai teluk barat bersih sekali. Banyak burung camar terbang rendah mencari ikan kecil.' Apa yang sedang dilakukan burung camar menurut pesan?",
+        "opsi": [
+          "Menarik layar kapal",
+          "Tidur di dalam botol kaca",
+          "Terbang rendah mencari ikan kecil"
+        ],
+        "kunci": "Terbang rendah mencari ikan kecil",
+        "hint": "Baca ulang kalimat kedua pada pesan tersebut.",
+        "langkah": [
+          "Kalimat kedua jelas menyebutkan kegiatan burung camar di teluk barat.",
+          "Burung camar mencari ikan kecil di permukaan laut."
+        ]
+      },
+      {
+        "tanya": "Pada catatan kapal tertulis: 'Angin darat bertiup pada malam hari.' Kata manakah yang merupakan keterangan waktu?",
+        "opsi": [
+          "Pada malam hari",
+          "Angin darat",
+          "Bertiup"
+        ],
+        "kunci": "Pada malam hari",
+        "hint": "Keterangan waktu menjawab pertanyaan 'kapan'.",
+        "langkah": [
+          "'Pada malam hari' menerangkan kapan angin darat bertiup.",
+          "Angin darat adalah subjek dan bertiup adalah predikat."
+        ]
+      },
+      {
+        "tanya": "Saat badai reda, ombak tinggi berubah menjadi landai. Lawan kata dari 'reda' pada hujan atau badai adalah apa?",
+        "opsi": [
+          "Tenang",
+          "Lebat atau kencang",
+          "Berhenti"
+        ],
+        "kunci": "Lebat atau kencang",
+        "hint": "Reda berarti mulai berkurang atau mereda.",
+        "langkah": [
+          "Tenang dan berhenti memiliki makna dekat dengan reda.",
+          "Lawan kata reda adalah makin lebat atau kencang."
+        ]
+      },
+      {
+        "tanya": "Lengkapi pesan dalam botol agar menjadi kalimat utuh: 'Ara menggulung peta ... menyimpannya di dalam peti kayu.'",
+        "opsi": [
+          "siapa",
+          "mengapa",
+          "lalu"
+        ],
+        "kunci": "lalu",
+        "hint": "Kata penghubung yang menyatakan tindakan pertama diikuti tindakan kedua.",
+        "langkah": [
+          "Ara menggulung peta terlebih dahulu, kemudian menyimpannya.",
+          "Kata hubung urutan yang tepat adalah 'lalu'."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-explorer-2",
+    "soal": [
+      {
+        "tanya": "The keeper at Ruby Lighthouse flashes a signal: 'Go slow near the pier!' What does 'near' mean in Indonesian?",
+        "opsi": [
+          "Dekat",
+          "Jauh",
+          "Tinggi"
+        ],
+        "kunci": "Dekat",
+        "hint": "Lawan kata dari 'far' (jauh).",
+        "langkah": [
+          "Near berarti dekat dan pier berarti dermaga.",
+          "Kapal diminta melaju pelan saat dekat dermaga."
+        ]
+      },
+      {
+        "tanya": "Koko reads the signal board: 'There are twenty sailboats in the bay.' Berapa banyak perahu layar di teluk?",
+        "opsi": [
+          "12 perahu",
+          "20 perahu",
+          "2 perahu"
+        ],
+        "kunci": "20 perahu",
+        "hint": "Twelve = 12, sedangkan bilangan puluhannya adalah twenty.",
+        "langkah": [
+          "Twenty berarti dua puluh (20).",
+          "Sailboats berarti perahu layar."
+        ]
+      },
+      {
+        "tanya": "The lighthouse keeper says: 'Look to the south!' Arah mata angin apakah 'south'?",
+        "opsi": [
+          "Timur",
+          "Utara",
+          "Selatan"
+        ],
+        "kunci": "Selatan",
+        "hint": "Kebalikan dari 'north' (utara).",
+        "langkah": [
+          "North = utara, south = selatan, east = timur, west = barat.",
+          "Jadi south adalah arah selatan."
+        ]
+      },
+      {
+        "tanya": "Koko replies to the lighthouse keeper: 'We can see the bright light.' Kata ganti 'We' berarti siapa?",
+        "opsi": [
+          "Kami atau kita",
+          "Dia perempuan",
+          "Mereka saja"
+        ],
+        "kunci": "Kami atau kita",
+        "hint": "Koko berbicara mewakili dirinya bersama awak kapal.",
+        "langkah": [
+          "We berarti kami atau kita.",
+          "'We can see the bright light' artinya kami dapat melihat lampu terang itu."
+        ]
+      },
+      {
+        "tanya": "Complete the safety rule for sailors: 'Always wear your life ... on the boat.'",
+        "opsi": [
+          "pencil",
+          "jacket",
+          "apple"
+        ],
+        "kunci": "jacket",
+        "hint": "Kata bahasa Inggris untuk rompi pelampung penyelamat diawali kata 'life' lalu nama pakaian luar.",
+        "langkah": [
+          "Life jacket berarti jaket atau rompi pelampung.",
+          "Memakai pelampung menjaga keselamatan selama berlayar."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-sains-2",
+    "soal": [
+      {
+        "tanya": "Di Layar Ungu, Koko membuat perahu mainan dari botol plastik tertutup rapat lalu menaruhnya di bak air. Mengapa botol tertutup itu mengapung tinggi?",
+        "opsi": [
+          "Karena air bak berubah menjadi padat",
+          "Karena plastik lebih berat dari besi",
+          "Karena bagian dalamnya penuh udara yang ringan"
+        ],
+        "kunci": "Karena bagian dalamnya penuh udara yang ringan",
+        "hint": "Udara jauh lebih ringan daripada air sehingga mendorong botol naik.",
+        "langkah": [
+          "Rongga udara di dalam botol tertutup memberikan daya apung besar.",
+          "Jika botol diisi penuh pasir atau batu, ia akan tenggelam."
+        ]
+      },
+      {
+        "tanya": "Saat malam hari di pantai, angin bertiup dari darat menuju ke laut membantu perahu nelayan berangkat melaut. Angin itu disebut angin apa?",
+        "opsi": [
+          "Angin darat",
+          "Angin gunung",
+          "Angin salju"
+        ],
+        "kunci": "Angin darat",
+        "hint": "Nama angin selalu diambil dari arah asalnya bertiup.",
+        "langkah": [
+          "Angin yang bertiup dari darat ke laut disebut angin darat.",
+          "Nelayan tradisional memanfaatkannya untuk mulai berlayar mencari ikan."
+        ]
+      },
+      {
+        "tanya": "Sebaliknya pada siang hari, angin bertiup dari laut menuju darat membantu perahu nelayan pulang ke pantai. Angin apakah itu?",
+        "opsi": [
+          "Angin utara",
+          "Angin laut",
+          "Angin gua"
+        ],
+        "kunci": "Angin laut",
+        "hint": "Karena asalnya bertiup dari laut menuju daratan.",
+        "langkah": [
+          "Angin yang berasal dari laut menuju darat disebut angin laut.",
+          "Angin ini membantu perahu layar pulang merapat ke pantai."
+        ]
+      },
+      {
+        "tanya": "Koko meletakkan kompas saku di meja kapal. Jarum kompas selalu menunjuk arah utara dan selatan karena pengaruh apa?",
+        "opsi": [
+          "Warna air laut yang biru",
+          "Tiupan angin dari layar",
+          "Sifat kemagnetan Bumi"
+        ],
+        "kunci": "Sifat kemagnetan Bumi",
+        "hint": "Di dalam kompas terdapat jarum magnet kecil yang peka terhadap magnet Bumi.",
+        "langkah": [
+          "Bumi bertindak seperti magnet raksasa dengan kutub utara dan selatan.",
+          "Jarum magnet kompas selalu sejajar mengikuti arah utara-selatan Bumi."
+        ]
+      },
+      {
+        "tanya": "Saat menambatkan perahu kayu ke tiang dermaga, awak kapal menarik tali kuat-kuat. Gerakan menarik tali itu menggunakan gaya apa?",
+        "opsi": [
+          "Gaya tarik (otot)",
+          "Gaya cahaya",
+          "Gaya panas"
+        ],
+        "kunci": "Gaya tarik (otot)",
+        "hint": "Tenaga tangan kita yang menarik benda mendekat ke arah kita.",
+        "langkah": [
+          "Menarik tali memakai tenaga otot menghasilkan gaya tarik.",
+          "Gaya tarik membuat perahu mendekat dan terikat aman di dermaga."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-harmoni-2",
+    "soal": [
+      {
+        "tanya": "Di Dermaga Kembar, dua perahu menunggu giliran bersandar. Pengatur dermaga memberi tanda agar perahu yang datang lebih awal masuk terlebih dahulu. Sikap itu mencerminkan nilai apa?",
+        "opsi": [
+          "Pilih kasih",
+          "Keadilan dan ketertiban",
+          "Sikap tergesa-gesa"
+        ],
+        "kunci": "Keadilan dan ketertiban",
+        "hint": "Yang datang lebih dulu dilayani lebih dulu sesuai antrean.",
+        "langkah": [
+          "Aturan antrean berlaku sama bagi semua perahu tanpa pilih kasih.",
+          "Ketertiban mencegah tabrakan di dermaga."
+        ]
+      },
+      {
+        "tanya": "Dalam perjalanan naik perahu bersama rombongan sekolah, ada teman yang merasa pusing karena ombak. Apa tindakan peduli yang dapat kita lakukan?",
+        "opsi": [
+          "Menggoyang-goyangkan perahu lebih kencang",
+          "Menertawakan wajahnya yang pucat",
+          "Memberitahu guru atau orang dewasa dan menemaninya duduk tenang"
+        ],
+        "kunci": "Memberitahu guru atau orang dewasa dan menemaninya duduk tenang",
+        "hint": "Teman yang tidak enak badan membutuhkan perhatian dan bantuan segera.",
+        "langkah": [
+          "Melapor kepada orang dewasa memastikan teman segera ditolong.",
+          "Menemani dengan tenang membuat teman merasa aman."
+        ]
+      },
+      {
+        "tanya": "Awak kapal Koko berasal dari berbagai pulau di Indonesia dengan bahasa daerah yang berbeda. Bahasa pemersatu yang mereka pakai agar semua saling paham adalah bahasa apa?",
+        "opsi": [
+          "Bahasa Indonesia",
+          "Bahasa isyarat rahasia saja",
+          "Tidak perlu saling berbicara"
+        ],
+        "kunci": "Bahasa Indonesia",
+        "hint": "Bahasa persatuan yang diikrarkan dalam Sumpah Pemuda.",
+        "langkah": [
+          "Bahasa Indonesia mempersatukan warga dari seluruh pulau di Nusantara.",
+          "Bahasa daerah tetap kita lestarikan sebagai kekayaan budaya."
+        ]
+      },
+      {
+        "tanya": "Saat membagi tugas membersihkan geladak kapal mainan di kelas, setiap anggota sepakat bekerja selama 5 menit bersama. Mengapa menepati kesepakatan waktu itu penting?",
+        "opsi": [
+          "Karena agar mainan tidak dirapikan",
+          "Karena melatih kedisiplinan dan menghargai waktu teman-teman lain",
+          "Karena jam dinding sedang mati"
+        ],
+        "kunci": "Karena melatih kedisiplinan dan menghargai waktu teman-teman lain",
+        "hint": "Disiplin waktu membuat jadwal kegiatan berjalan lancar.",
+        "langkah": [
+          "Menepati kesepakatan menunjukkan tanggung jawab anggota kelompok.",
+          "Semua pun selesai tepat waktu tanpa ada yang terbebani."
+        ]
+      },
+      {
+        "tanya": "Kapten Koko menemukan kotak bekal milik penumpang lain tertinggal di kursi dermaga. Mengapa kotak itu tidak boleh dibuka atau dimakan isinya?",
+        "opsi": [
+          "Karena bekalnya terlalu sedikit",
+          "Karena kotaknya berwarna merah",
+          "Karena bukan milik kita sehingga wajib dijaga dan diserahkan ke petugas"
+        ],
+        "kunci": "Karena bukan milik kita sehingga wajib dijaga dan diserahkan ke petugas",
+        "hint": "Menghormati hak milik orang lain adalah kunci kejujuran.",
+        "langkah": [
+          "Barang milik orang lain harus dijaga utuh dan dikembalikan lewat petugas resmi.",
+          "Kejujuran menumbuhkan rasa aman di tempat umum."
+        ]
+      }
+    ]
+  }
+]

@@ -1,6 +1,8 @@
 import { read, write, prog, img } from './ui.js';
+import { NEW_WORLDS } from './koko_data.js';
 
 // Rekor bintang tetap terpisah dari pembelian. Setiap kunci latihan menyumbang 0–3.
+// 6 dunia awal + 7 dunia baru (v1.5-v1.6) = 13 dunia Koko.
 export const looks = [
   {
     id: 'orbit',
@@ -50,7 +52,22 @@ export const looks = [
     cost: 12,
     color: '#431934',
   },
+  ...NEW_WORLDS.map((w) => ({
+    id: w.id,
+    name: w.costume,
+    world: w.wilayah,
+    pet: w.buddy,
+    cost: w.cost,
+    color: w.dark,
+    isNew: true,
+    release: w.release,
+  })),
 ];
+const newCosts19 = {orbit:0,laut:8,rimba:10,es:12,nusantara:14,surya:16,prasejarah:16,pertanian:16,bajak:18,robotika:18,kerajaan:20,transportasi:20,laboratorium:22};
+for(const look of looks){
+  look.oldCost=look.cost;
+  look.cost=newCosts19[look.id];
+}
 const storeKey = 'bk_galaksi_v1';
 const validStar = (n) => (Number.isFinite(n) ? Math.max(0, Math.min(3, Math.trunc(n))) : 0);
 export function wallet() {
@@ -75,7 +92,8 @@ export function wallet() {
   if (changed) write(storeKey, { best, bought, active: active.id });
   return { best, bought, active, lifetime, spent, balance: Math.max(0, lifetime - spent) };
 }
-export const worn = (item = wallet().active) => (item.id === 'orbit' ? 'koko' : 'koko-' + item.id);
+export const worn = (item = wallet().active) =>
+  item.id === 'orbit' ? 'koko' : 'koko-' + item.id;
 export const buddy = (item = wallet().active) => (item.id === 'orbit' ? 'roket' : 'teman-' + item.id);
 export const token = (amount, cls = '') =>
   `<span class="token ${cls}">${img('bintang')}<span>${amount}</span></span>`;

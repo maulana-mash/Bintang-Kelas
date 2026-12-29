@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-pertanian-angka-5",
+    "soal": [
+      {
+        "tanya": "Di Kincir Emas, satu karung besar tepung beratnya 12,5 kg akan dikemas ke kantong kecil masing-masing 0,5 kg. Berapa kantong kecil yang diperoleh Koko?",
+        "opsi": [
+          "20 kantong",
+          "25 kantong",
+          "30 kantong"
+        ],
+        "kunci": "25 kantong",
+        "hint": "Kalikan kedua bilangan dengan 10 agar mudah dibagi: 125 : 5.",
+        "langkah": [
+          "12,5 : 0,5 = 125 : 5.",
+          "Hasilnya adalah 25 kantong kecil."
+        ]
+      },
+      {
+        "tanya": "Saluran irigasi kebun mengalirkan air dengan debit 24 liter/menit selama 15 menit ke kolam penampung. Berapa liter air yang tertampung?",
+        "opsi": [
+          "300 liter",
+          "340 liter",
+          "360 liter"
+        ],
+        "kunci": "360 liter",
+        "hint": "Volume = debit x waktu: hitung 24 x 10 lalu tambah 24 x 5.",
+        "langkah": [
+          "24 x 10 = 240 dan 24 x 5 = 120.",
+          "240 + 120 = 360 liter."
+        ]
+      },
+      {
+        "tanya": "Pada denah kebun apel berskala 1 : 200, lebar petak pembibitan 5 cm dan panjangnya 8 cm. Berapa meter panjang sebenarnya petak pembibitan itu?",
+        "opsi": [
+          "16 meter",
+          "10 meter",
+          "160 meter"
+        ],
+        "kunci": "16 meter",
+        "hint": "Kalikan panjang denah (8 cm) dengan 200, lalu bagi 100 untuk mengubah cm ke meter.",
+        "langkah": [
+          "Panjang sebenarnya = 8 x 200 = 1.600 cm.",
+          "1.600 cm : 100 = 16 meter."
+        ]
+      },
+      {
+        "tanya": "Dari 80 pohon apel di kebun Koko, sebanyak 35% sudah berbuah lebat. Berapa banyak pohon apel yang sudah berbuah lebat?",
+        "opsi": [
+          "32 pohon",
+          "28 pohon",
+          "24 pohon"
+        ],
+        "kunci": "28 pohon",
+        "hint": "Hitung 35/100 x 80 dengan menyederhanakan nolnya dulu: (35 x 8) : 10.",
+        "langkah": [
+          "35 x 8 = 280.",
+          "280 : 10 = 28 pohon apel."
+        ]
+      },
+      {
+        "tanya": "Bak penampung pupuk cair berbentuk kubus memiliki panjang rusuk 7 dm. Berapa liter (dm3) kapasitas penuh bak tersebut?",
+        "opsi": [
+          "294 liter",
+          "49 liter",
+          "343 liter"
+        ],
+        "kunci": "343 liter",
+        "hint": "Volume kubus = 7 x 7 x 7 (ingat 1 dm3 = 1 liter).",
+        "langkah": [
+          "7 x 7 = 49.",
+          "49 x 7 = 343 dm3 = 343 liter."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-kata-5",
+    "soal": [
+      {
+        "tanya": "Dalam kisah Pohon Pendongeng tertulis: 'Hasil panen tahun ini adalah buah keringat para petani desa.' Ungkapan 'buah keringat' berarti hasil kerja keras dan termasuk majas apa?",
+        "opsi": [
+          "Metafora",
+          "Personifikasi",
+          "Litotes"
+        ],
+        "kunci": "Metafora",
+        "hint": "Memakai ungkapan kiasan langsung tanpa kata pembanding 'seperti'.",
+        "langkah": [
+          "Metafora mengiaskan hasil kerja keras sebagai 'buah keringat'.",
+          "Gaya bahasa ini menghargai perjuangan para petani."
+        ]
+      },
+      {
+        "tanya": "Perhatikan kalimat ini: 'Petani memanen gandum pagi ini, atau mereka menunggu sampai matahari tinggi jika embun masih basah.' Kata hubung 'atau' pada kalimat majemuk setara menyatakan apa?",
+        "opsi": [
+          "Perlawanan",
+          "Pilihan",
+          "Sebab"
+        ],
+        "kunci": "Pilihan",
+        "hint": "Menawarkan dua kemungkinan tindakan yang dipilih salah satu.",
+        "langkah": [
+          "Konjungsi 'atau' menandai kalimat majemuk setara pemilihan.",
+          "Dua opsi tindakan disejajarkan secara jelas."
+        ]
+      },
+      {
+        "tanya": "Pada teks prosedur membuat kompos tertulis: 'Campurkan daun kering dan sisa sayur di dalam tong komposter.' Apa makna akhiran '-kan' pada kata kerja 'campurkan'?",
+        "opsi": [
+          "Menyatakan sifat sangat kecil",
+          "Menyatakan benda sudah rusak",
+          "Menyatakan perintah melakukan tindakan terhadap suatu benda"
+        ],
+        "kunci": "Menyatakan perintah melakukan tindakan terhadap suatu benda",
+        "hint": "Sering dipakai dalam teks petunjuk kerja seperti masukkan, tambahkan, adukkan.",
+        "langkah": [
+          "Akhiran '-kan' pada kalimat perintah mengarahkan pembaca melakukan aksi pada objek (daun kering dan sisa sayur).",
+          "Bahasa teks prosedur menjadi jelas dan lugas."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Indonesia dikenal sebagai negara agraris karena banyak penduduknya bertani dan berkebun. Tanah vulkanik subur serta iklim tropis mendukung padi, jagung, kopi, dan rempah.' Gagasan pokoknya adalah apa?",
+        "opsi": [
+          "Alasan Indonesia dikenal sebagai negara agraris yang subur",
+          "Daftar harga mesin pabrik di kota besar",
+          "Cara merawat kapal selam di dermaga"
+        ],
+        "kunci": "Alasan Indonesia dikenal sebagai negara agraris yang subur",
+        "hint": "Perhatikan istilah kunci di kalimat pertama lalu faktor pendukungnya di kalimat kedua.",
+        "langkah": [
+          "Kalimat pertama memperkenalkan sebutan negara agraris, kalimat kedua menjelaskan faktor pendukungnya.",
+          "Gagasan pokok merangkum inti seluruh paragraf."
+        ]
+      },
+      {
+        "tanya": "Manakah penulisan singkatan gelar atau satuan berat berikut yang tepat sesuai EYD V?",
+        "opsi": [
+          "25 kg. beras dan 500 g. gula",
+          "25 kg beras dan 500 g gula",
+          "25 KG beras dan 500 GR gula"
+        ],
+        "kunci": "25 kg beras dan 500 g gula",
+        "hint": "Lambang satuan ukuran baku (kg, g, cm, m) ditulis huruf kecil tanpa tanda titik di belakangnya.",
+        "langkah": [
+          "Dalam EYD V dan standar SI, satuan massa ditulis kg dan g tanpa titik.",
+          "Opsi pertama sudah baku."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-explorer-5",
+    "soal": [
+      {
+        "tanya": "Read Koko's market diary: 'Yesterday morning, the first customer bought three baskets of sweet apples.' What is the Verb 1 of 'bought'?",
+        "opsi": [
+          "Build",
+          "Bring",
+          "Buy"
+        ],
+        "kunci": "Buy",
+        "hint": "Kata kerja bahasa Inggris yang berarti membeli.",
+        "langkah": [
+          "Buy (V1) ke bought (V2).",
+          "Customer bought = pembeli telah membeli."
+        ]
+      },
+      {
+        "tanya": "At Rainbow Market, Koko compares three fruits: 'The durian has the strongest smell in the market.' What does 'the strongest' mean?",
+        "opsi": [
+          "Yang paling kuat atau menyengat",
+          "Yang paling lemah",
+          "Lebih manis sedikit"
+        ],
+        "kunci": "Yang paling kuat atau menyengat",
+        "hint": "Bentuk superlative dari kata sifat 'strong' (kuat).",
+        "langkah": [
+          "Strong ke stronger ke the strongest.",
+          "Aroma buah durian memang paling kuat dibanding buah lain di pasar."
+        ]
+      },
+      {
+        "tanya": "Complete the farmer's plan for next harvest: 'Next month, Pipi and Koko ... share fresh oranges with the whole neighborhood.'",
+        "opsi": [
+          "did",
+          "will",
+          "was"
+        ],
+        "kunci": "will",
+        "hint": "'Next month' menandakan waktu mendatang (Simple Future Tense).",
+        "langkah": [
+          "Will share berarti akan berbagi.",
+          "Cocok untuk rencana bulan depan."
+        ]
+      },
+      {
+        "tanya": "Read the market price board: 'Fresh Spinach: Rp3.000/bunch. Sweet Corn: Rp4.000/piece. Special today: Buy 2 bunches of spinach and get Rp1.000 off!' How much do 2 bunches of spinach cost today?",
+        "opsi": [
+          "Rp4.000",
+          "Rp6.000",
+          "Rp5.000"
+        ],
+        "kunci": "Rp5.000",
+        "hint": "Harga normal 2 ikat Rp6.000 dikurangi potongan Rp1.000 ('Rp1.000 off').",
+        "langkah": [
+          "2 x Rp3.000 = Rp6.000.",
+          "Diskon Rp1.000: Rp6.000 - Rp1.000 = Rp5.000."
+        ]
+      },
+      {
+        "tanya": "A buyer asks, 'Could you tell me where the dairy stall is?' Koko replies, 'Walk straight and turn left next to the bakery.' Where is the dairy stall?",
+        "opsi": [
+          "Di sebelah kiri di dekat toko roti setelah jalan lurus",
+          "Di belakang pasar di seberang sungai",
+          "Di dalam gudang kincir"
+        ],
+        "kunci": "Di sebelah kiri di dekat toko roti setelah jalan lurus",
+        "hint": "'Turn left' = belok kiri, 'next to the bakery' = di sebelah toko roti.",
+        "langkah": [
+          "Dairy stall adalah kios susu dan olahan susu.",
+          "Petunjuk arah Koko jelas dan mudah diikuti pembeli."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-sains-5",
+    "soal": [
+      {
+        "tanya": "Di sawah pertanian terdapat rantai makanan: padi ke tikus ke ular sawah ke burung elang. Jika ular sawah banyak diburu hingga berkurang drastis, apa yang terjadi pada populasi tikus dan hasil panen padi?",
+        "opsi": [
+          "Populasi tikus ikut punah dan padi melonjak",
+          "Populasi tikus melonjak sehingga hasil panen padi menurun rusak",
+          "Burung elang berubah memakan padi"
+        ],
+        "kunci": "Populasi tikus melonjak sehingga hasil panen padi menurun rusak",
+        "hint": "Ular sawah adalah pemangsa alami yang mengendalikan jumlah tikus.",
+        "langkah": [
+          "Ketika pemangsa (ular) berkurang, mangsanya (tikus) berkembang biak sangat cepat.",
+          "Ledakan hama tikus merugikan petani karena merusak tanaman padi."
+        ]
+      },
+      {
+        "tanya": "Di Rumah Embun, udara hangat di dalam rumah kaca membantu bibit tanaman tumbuh optimal dan mengurangi penguapan berlebih. Mengapa titik air embun tampak menempel di sisi dalam kaca saat malam dingin?",
+        "opsi": [
+          "Karena kaca rumah bibit berubah menjadi es cair",
+          "Karena hujan masuk menembus kaca utuh",
+          "Karena uap air hasil transpirasi daun dan tanah mengembun saat menyentuh kaca yang dingin"
+        ],
+        "kunci": "Karena uap air hasil transpirasi daun dan tanah mengembun saat menyentuh kaca yang dingin",
+        "hint": "Tumbuhan mengeluarkan uap air lewat stomata daun (transpirasi) yang lalu mengalami kondensasi.",
+        "langkah": [
+          "Uap air di udara dalam rumah bibit mendingin ketika kontak dengan kaca malam.",
+          "Terbentuklah titik-titik embun (kondensasi)."
+        ]
+      },
+      {
+        "tanya": "Nasi dari padi dan kentang dari ladang kaya karbohidrat, sedangkan tahu-tempe dari kedelai kaya protein. Dalam pencernaan manusia, di organ manakah sari-sari makanan tersebut diserap ke pembuluh darah?",
+        "opsi": [
+          "Usus halus",
+          "Kerongkongan",
+          "Rongga hidung"
+        ],
+        "kunci": "Usus halus",
+        "hint": "Dinding dalamnya memiliki jonjot-jonjot halus (vili) khusus penyerap zat gizi.",
+        "langkah": [
+          "Usus halus menyelesaikan pencernaan kimiawi sekaligus menyerap sari makanan ke dalam darah.",
+          "Usus besar bertugas menyerap air dan membentuk sisa makanan."
+        ]
+      },
+      {
+        "tanya": "Petani sayur memanen wortel (produksi), lalu sopir truk mengangkutnya ke Pasar Pelangi (distribusi), dan ibu Koko memasaknya jadi sup untuk keluarga. Ibu Koko berperan dalam kegiatan ekonomi apa?",
+        "opsi": [
+          "Distribusi",
+          "Konsumsi",
+          "Ekspor bahan tambang"
+        ],
+        "kunci": "Konsumsi",
+        "hint": "Kegiatan memakai atau memanfaatkan nilai guna suatu barang untuk memenuhi kebutuhan hidup.",
+        "langkah": [
+          "Mengolah dan memakan hasil pertanian untuk kebutuhan keluarga termasuk kegiatan konsumsi.",
+          "Pelakunya disebut konsumen."
+        ]
+      },
+      {
+        "tanya": "Di daerah pegunungan yang miring, petani membuat sawah bertingkat-tingkat (terasering/sengkedan). Apa manfaat sains dari sistem terasering tersebut?",
+        "opsi": [
+          "Mengurangi luas lahan tanam di pegunungan",
+          "Mempercepat air mengalir langsung ke laut tanpa meresap",
+          "Memperlambat aliran air hujan agar tanah subur tidak tergerus erosi dan mencegah longsor"
+        ],
+        "kunci": "Memperlambat aliran air hujan agar tanah subur tidak tergerus erosi dan mencegah longsor",
+        "hint": "Undakan datar menahan air hujan agar sempat meresap ke tanah (infiltrasi).",
+        "langkah": [
+          "Terasering mengurangi kecepatan aliran permukaan di lereng curam.",
+          "Lapisan humus subur tetap terjaga dan risiko longsor berkurang drastis."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-harmoni-5",
+    "soal": [
+      {
+        "tanya": "Petani, pedagang pasar, dan pembeli saling membutuhkan dalam kehidupan sehari-hari. Sikap menghargai keragaman jenis usaha ekonomi masyarakat diwujudkan dengan cara apa?",
+        "opsi": [
+          "Saling menghormati profesi masing-masing, bertransaksi jujur, dan tidak merendahkan usaha kecil",
+          "Hanya menghargai pekerja kantoran dan meremehkan petani",
+          "Menawar hasil petani secara tidak wajar hingga mereka merugi"
+        ],
+        "kunci": "Saling menghormati profesi masing-masing, bertransaksi jujur, dan tidak merendahkan usaha kecil",
+        "hint": "Seluruh pelaku usaha ekonomi berkontribusi menggerakkan kesejahteraan bangsa.",
+        "langkah": [
+          "Menghargai kerja keras petani dan pedagang adalah pengamalan sila kedua dan kelima Pancasila.",
+          "Transaksi jujur menciptakan rasa adil bagi penjual maupun pembeli."
+        ]
+      },
+      {
+        "tanya": "Di Titian Bebek, warga bergotong royong memperbaiki jembatan kayu kebun yang rusak agar hasil panen mudah diangkut. Mengapa gotong royong menghemat biaya dan memperkuat persatuan desa?",
+        "opsi": [
+          "Karena pekerjaan ditunda menunggu orang dari kota lain",
+          "Warga menyumbang tenaga dan bahan bersama sehingga jembatan cepat jadi dan warga makin akrab",
+          "Karena hanya satu keluarga yang boleh lewat jembatan"
+        ],
+        "kunci": "Warga menyumbang tenaga dan bahan bersama sehingga jembatan cepat jadi dan warga makin akrab",
+        "hint": "Kebersamaan membuat fasilitas umum cepat pulih untuk manfaat bersama.",
+        "langkah": [
+          "Gotong royong adalah modal sosial kuat masyarakat Indonesia.",
+          "Hasil kerja bersama dijaga pula bersama-sama."
+        ]
+      },
+      {
+        "tanya": "Sebagian makanan sehat di dunia terbuang sia-sia di piring, padahal masih banyak orang kekurangan pangan. Apa kebiasaan sehari-hari yang mencerminkan kepedulian sosial dan syukur?",
+        "opsi": [
+          "Memilih-milih sayur sehat lalu menyingkirkannya",
+          "Mengambil porsi sangat banyak lalu membuang separuhnya",
+          "Mengambil makanan secukupnya, menghabiskannya, dan berbagi rezeki kepada yang membutuhkan"
+        ],
+        "kunci": "Mengambil makanan secukupnya, menghabiskannya, dan berbagi rezeki kepada yang membutuhkan",
+        "hint": "Tidak mubazir adalah wujud syukur kepada Tuhan (sila pertama) dan keadilan sosial (sila kelima).",
+        "langkah": [
+          "Mengurangi sisa makanan menghargai jerih payah petani serta menjaga lingkungan.",
+          "Berbagi kepada sesama mempererat nilai kemanusiaan."
+        ]
+      },
+      {
+        "tanya": "Kelompok tani desa bermusyawarah memilih jenis bibit unggul tahan hama untuk ditanam serentak musim ini. Mengapa penanaman serentak hasil musyawarah lebih menguntungkan semua petani?",
+        "opsi": [
+          "Pengairan lebih teratur dan siklus hama lebih mudah dikendalikan bersama",
+          "Petani tidak perlu menyiram sawah lagi",
+          "Harga bibit menjadi tidak terhitung"
+        ],
+        "kunci": "Pengairan lebih teratur dan siklus hama lebih mudah dikendalikan bersama",
+        "hint": "Kerja sama antarpetani mengatasi masalah irigasi dan hama secara serempak.",
+        "langkah": [
+          "Kesepakatan musyawarah memberi manfaat ekonomi dan sosial bagi seluruh petani desa.",
+          "Persatuan menjaga ketahanan pangan bersama."
+        ]
+      },
+      {
+        "tanya": "Indonesia memiliki kekayaan pangan lokal beragam selain beras, seperti jagung, sagu, ubi, dan singkong. Bagaimana sikap positif kita terhadap keberagaman pangan lokal Nusantara?",
+        "opsi": [
+          "Menganggap hanya satu jenis makanan pokok yang layak dimakan",
+          "Menghargai dan ikut menikmati pangan lokal daerah sehingga ketahanan pangan bangsa kuat",
+          "Mengejek makanan khas sagu atau jagung dari daerah lain"
+        ],
+        "kunci": "Menghargai dan ikut menikmati pangan lokal daerah sehingga ketahanan pangan bangsa kuat",
+        "hint": "Beragam pangan lokal bergizi tinggi dan mendukung petani di berbagai provinsi.",
+        "langkah": [
+          "Mencintai pangan lokal adalah bagian dari rasa bangga pada kekayaan Nusantara.",
+          "Hal ini juga mengurangi ketergantungan pada satu komoditas saja."
+        ]
+      }
+    ]
+  }
+]

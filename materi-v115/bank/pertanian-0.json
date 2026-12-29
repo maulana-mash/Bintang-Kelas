@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-pertanian-angka-0",
+    "soal": [
+      {
+        "tanya": "Di Kincir Emas ada 3 karung tepung di kiri dan 3 karung di kanan. Berapa karung semuanya?",
+        "opsi": [
+          "5 karung",
+          "6 karung",
+          "7 karung"
+        ],
+        "kunci": "6 karung",
+        "hint": "Angkat 3 jari kiri dan 3 jari kanan lalu hitung semua.",
+        "langkah": [
+          "3 ditambah 3 sama dengan 6.",
+          "Ada 6 karung tepung seluruhnya."
+        ]
+      },
+      {
+        "tanya": "Pipi memetik 5 wortel lalu memberi 1 wortel kepada kelinci. Berapa wortel Pipi sekarang?",
+        "opsi": [
+          "6 wortel",
+          "3 wortel",
+          "4 wortel"
+        ],
+        "kunci": "4 wortel",
+        "hint": "Hitung mundur 1 dari angka 5.",
+        "langkah": [
+          "5 dikurangi 1 sama dengan 4.",
+          "Wortel Pipi tersisa 4."
+        ]
+      },
+      {
+        "tanya": "Di meja ada 1 semangka besar dan 1 stroberi mungil. Buah mana yang terasa lebih berat saat diangkat?",
+        "opsi": [
+          "Semangka",
+          "Stroberi",
+          "Sama berat"
+        ],
+        "kunci": "Semangka",
+        "hint": "Bandingkan ukuran buah besar dan buah mungil.",
+        "langkah": [
+          "Semangka jauh lebih besar dan berat daripada stroberi.",
+          "Stroberi ringan dipegang dua jari."
+        ]
+      },
+      {
+        "tanya": "Koko menata buah panen berpola: apel, pisang, apel, pisang. Buah selanjutnya adalah apa?",
+        "opsi": [
+          "Jeruk",
+          "Apel",
+          "Pepaya"
+        ],
+        "kunci": "Apel",
+        "hint": "Lihat dua buah yang selalu bergantian satu demi satu.",
+        "langkah": [
+          "Polanya apel lalu pisang berulang.",
+          "Sesudah pisang, buah berikutnya adalah apel."
+        ]
+      },
+      {
+        "tanya": "Di keranjang ada 4 jagung kuning dan 4 jagung manis lagi baru dipetik. Berapa jagung semuanya?",
+        "opsi": [
+          "7 jagung",
+          "9 jagung",
+          "8 jagung"
+        ],
+        "kunci": "8 jagung",
+        "hint": "Hitung 4 jari kiri ditambah 4 jari kanan.",
+        "langkah": [
+          "4 ditambah 4 sama dengan 8.",
+          "Jadi ada 8 tongkol jagung semuanya."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-kata-0",
+    "soal": [
+      {
+        "tanya": "Pohon Pendongeng bertanya: buah warna merah yang bulat dan manis ini diawali huruf A. Buah apakah itu?",
+        "opsi": [
+          "Apel",
+          "Pisang",
+          "Jeruk"
+        ],
+        "kunci": "Apel",
+        "hint": "Namanya a-pel dan tumbuh di pohon kebun Koko.",
+        "langkah": [
+          "Apel diawali huruf A dan kulitnya sering berwarna merah.",
+          "Pisang diawali P dan jeruk diawali J."
+        ]
+      },
+      {
+        "tanya": "Lengkapi kalimat cerita kebun ini: 'Petani menanam ... di kebun.' Kata mana yang cocok?",
+        "opsi": [
+          "kursi",
+          "sayur",
+          "sepeda"
+        ],
+        "kunci": "sayur",
+        "hint": "Benda hidup yang bisa tumbuh di tanah kebun.",
+        "langkah": [
+          "Di kebun petani menanam sayur dan buah.",
+          "Kursi dan sepeda bukan tanaman."
+        ]
+      },
+      {
+        "tanya": "Dengarkan suara bebek di tepi kebun: 'Kwek, kwek, kwek!' Hewan apakah yang berbunyi begitu?",
+        "opsi": [
+          "Kucing",
+          "Kambing",
+          "Bebek"
+        ],
+        "kunci": "Bebek",
+        "hint": "Hewan yang suka berbaris berjalan di Titian Bebek.",
+        "langkah": [
+          "Bebek berbunyi kwek-kwek.",
+          "Kucing berbunyi meong dan kambing berbunyi mbek."
+        ]
+      },
+      {
+        "tanya": "Buah cabai terasa pedas, sedangkan buah pisang matang terasa apa?",
+        "opsi": [
+          "Manis",
+          "Asin",
+          "Pahit"
+        ],
+        "kunci": "Manis",
+        "hint": "Rasa lezat buah matang yang disukai anak-anak.",
+        "langkah": [
+          "Pisang matang memiliki rasa manis.",
+          "Cabai rasanya pedas."
+        ]
+      },
+      {
+        "tanya": "Berapa tepukan suku kata pada kata 'ja-gung'?",
+        "opsi": [
+          "1 tepukan",
+          "2 tepukan",
+          "3 tepukan"
+        ],
+        "kunci": "2 tepukan",
+        "hint": "Tepuk pelan sambil menyebut ja lalu gung.",
+        "langkah": [
+          "Ja-gung terdiri atas 2 bunyi suku kata.",
+          "Jadi ada 2 tepukan tangan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-explorer-0",
+    "soal": [
+      {
+        "tanya": "Pembeli pertama di Pasar Pelangi menunjuk buah apel dan berkata 'Apple!'. Buah apakah itu?",
+        "opsi": [
+          "Anggur",
+          "Mangga",
+          "Apel"
+        ],
+        "kunci": "Apel",
+        "hint": "Bunyinya sangat mirip dengan namanya dalam bahasa Indonesia.",
+        "langkah": [
+          "Apple dalam bahasa Inggris berarti apel.",
+          "Apel adalah buah sehat kaya vitamin."
+        ]
+      },
+      {
+        "tanya": "Pembeli menunjuk tomat warna merah dan berkata 'Red'. Warna apa 'Red'?",
+        "opsi": [
+          "Merah",
+          "Biru",
+          "Ungu"
+        ],
+        "kunci": "Merah",
+        "hint": "Warnanya sama dengan buah stroberi dan tomat matang.",
+        "langkah": [
+          "Red berarti merah.",
+          "Blue berarti biru dan purple berarti ungu."
+        ]
+      },
+      {
+        "tanya": "Di keranjang ada pisang kuning. Dalam bahasa Inggris, pisang disebut apa?",
+        "opsi": [
+          "Carrot",
+          "Banana",
+          "Milk"
+        ],
+        "kunci": "Banana",
+        "hint": "Namanya ba-na-na, buah panjang berkulit kuning.",
+        "langkah": [
+          "Banana berarti pisang.",
+          "Carrot berarti wortel dan milk berarti susu."
+        ]
+      },
+      {
+        "tanya": "Setelah Koko memberi kantong buah, pembeli berkata 'Thank you!'. Apa artinya?",
+        "opsi": [
+          "Permisi",
+          "Selamat tidur",
+          "Terima kasih"
+        ],
+        "kunci": "Terima kasih",
+        "hint": "Ucapan sopan saat menerima sesuatu dari orang lain.",
+        "langkah": [
+          "Thank you berarti terima kasih.",
+          "Koko bisa membalasnya dengan senyum ramah."
+        ]
+      },
+      {
+        "tanya": "Koko menunjukkan segelas susu segar di pasar dan berkata 'Milk'. Apa arti 'Milk'?",
+        "opsi": [
+          "Susu",
+          "Roti",
+          "Nasi"
+        ],
+        "kunci": "Susu",
+        "hint": "Minuman putih bergizi yang baik untuk tulang anak.",
+        "langkah": [
+          "Milk dalam bahasa Inggris berarti susu.",
+          "Bread berarti roti dan rice berarti nasi."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-sains-0",
+    "soal": [
+      {
+        "tanya": "Di pagi hari, Koko melihat titik-titik air kecil menempel di kaca Rumah Embun dan di ujung daun. Titik air pagi itu disebut apa?",
+        "opsi": [
+          "Asap",
+          "Embun",
+          "Debu"
+        ],
+        "kunci": "Embun",
+        "hint": "Namanya sama dengan nama tempat ini: Rumah ...",
+        "langkah": [
+          "Embun adalah titik air yang terbentuk saat udara pagi masih sejuk.",
+          "Embun sering tampak berkilau di daun dan kaca."
+        ]
+      },
+      {
+        "tanya": "Sebelum buah apel dimakan, apa yang harus kita lakukan pada kulit buahnya?",
+        "opsi": [
+          "Menggosoknya ke sepatu",
+          "Menaburinya dengan tanah",
+          "Mencuci bersih dengan air mengalir"
+        ],
+        "kunci": "Mencuci bersih dengan air mengalir",
+        "hint": "Agar debu di kulit buah hilang dan perut tetap sehat.",
+        "langkah": [
+          "Mencuci buah dengan air bersih membuang kotoran di kulitnya.",
+          "Buah bersih aman dan segar dimakan."
+        ]
+      },
+      {
+        "tanya": "Biji jagung yang ditanam di tanah basah dan terkena matahari lama-lama akan tumbuh menjadi apa?",
+        "opsi": [
+          "Tanaman jagung",
+          "Batu besar",
+          "Mobil mainan"
+        ],
+        "kunci": "Tanaman jagung",
+        "hint": "Biji adalah calon tumbuhan baru.",
+        "langkah": [
+          "Biji yang dirawat dengan air dan sinar matahari akan bertunas.",
+          "Tunas tumbuh menjadi tanaman jagung."
+        ]
+      },
+      {
+        "tanya": "Bagian tanaman wortel yang berwarna oranye dan biasa dimasak ibu menjadi sup tumbuh di mana?",
+        "opsi": [
+          "Di ujung awan",
+          "Di dalam tanah",
+          "Di atas genteng"
+        ],
+        "kunci": "Di dalam tanah",
+        "hint": "Petani mencabut wortel dari tanah saat panen.",
+        "langkah": [
+          "Wortel adalah umbi akar yang tumbuh di dalam tanah.",
+          "Daun hijaunya tumbuh di atas permukaan tanah."
+        ]
+      },
+      {
+        "tanya": "Hewan kecil manakah yang membantu petani karena menyukai nektar bunga dan menghasilkan madu?",
+        "opsi": [
+          "Ular laut",
+          "Ikan hiu",
+          "Lebah"
+        ],
+        "kunci": "Lebah",
+        "hint": "Serangga bergaris kuning hitam yang berdengung di taman bunga.",
+        "langkah": [
+          "Lebah hinggap di bunga sambil membantu penyerbukan dan menghasilkan madu.",
+          "Kita tetap perlu menjaga jarak aman agar lebah tidak terganggu."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-harmoni-0",
+    "soal": [
+      {
+        "tanya": "Rombongan anak bebek sedang menyeberang pelan di Titian Bebek. Apa yang sebaiknya dilakukan Koko?",
+        "opsi": [
+          "Berhenti sebentar memberi jalan",
+          "Berlari menabrak anak bebek",
+          "Melempar ranting ke bebek"
+        ],
+        "kunci": "Berhenti sebentar memberi jalan",
+        "hint": "Sabar menunggu beberapa detik membuat anak bebek aman.",
+        "langkah": [
+          "Memberi jalan menunjukkan kasih sayang pada hewan.",
+          "Semua anak bebek pun sampai ke seberang dengan selamat."
+        ]
+      },
+      {
+        "tanya": "Saat makan siang hasil panen kebun, ibu sudah menyiapkan sayur bayam dan nasi. Bagaimana sikap bersyukur kita?",
+        "opsi": [
+          "Membuang nasi ke lantai",
+          "Mengambil makanan secukupnya dan menghabiskannya",
+          "Memilih lalu menyisakan banyak makanan"
+        ],
+        "kunci": "Mengambil makanan secukupnya dan menghabiskannya",
+        "hint": "Petani bekerja keras menanam padi dan sayur untuk kita.",
+        "langkah": [
+          "Menghabiskan makanan yang diambil menghargai kerja keras petani.",
+          "Tidak membuang makanan adalah tanda bersyukur."
+        ]
+      },
+      {
+        "tanya": "Di Pasar Pelangi ada antrean pembeli di depan kios buah. Di mana Koko seharusnya berdiri?",
+        "opsi": [
+          "Mendorong orang di depan",
+          "Menyelip langsung ke paling depan",
+          "Berbaris rapi di belakang antrean"
+        ],
+        "kunci": "Berbaris rapi di belakang antrean",
+        "hint": "Yang datang lebih dulu dilayani lebih dulu.",
+        "langkah": [
+          "Mengantre rapi adalah sikap tertib dan adil.",
+          "Semua pembeli pun dilayani dengan tenang."
+        ]
+      },
+      {
+        "tanya": "Tetangga sebelah rumah sedang panen mangga lalu memberi Koko sekantong mangga. Apa balasan sopan Koko?",
+        "opsi": [
+          "Mengucapkan terima kasih dengan senyum",
+          "Menutup pintu tanpa bicara",
+          "Bilang buahnya jelek"
+        ],
+        "kunci": "Mengucapkan terima kasih dengan senyum",
+        "hint": "Hargai kebaikan tetangga dengan ucapan ramah.",
+        "langkah": [
+          "Terima kasih membuat tetangga merasa senang berbagi.",
+          "Hubungan bertetangga pun semakin akrab."
+        ]
+      },
+      {
+        "tanya": "Setelah ikut membantu memetik tomat di kebun bersama keluarga, keranjang perlu dibawa ke dapur. Bagaimana sikap anak yang membantu?",
+        "opsi": [
+          "Menumpahkan tomat di halaman",
+          "Ikut membawa keranjang kecil yang ringan ke dapur",
+          "Menginjak tanaman tomat"
+        ],
+        "kunci": "Ikut membawa keranjang kecil yang ringan ke dapur",
+        "hint": "Pilih tugas ringan yang sesuai dengan tenaga anak.",
+        "langkah": [
+          "Membantu orang tua sesuai kemampuan melatih kemandirian.",
+          "Kerja sama keluarga membuat pekerjaan terasa gembira."
+        ]
+      }
+    ]
+  }
+]

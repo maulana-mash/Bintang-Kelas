@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-nusantara-angka-1",
+    "soal": [
+      {
+        "tanya": "Di desa ada dua Rumah Gadang. Rumah pertama punya 6 gonjong dan rumah kedua punya 4 gonjong. Berapa jumlah gonjong kedua rumah itu?",
+        "opsi": [
+          "9 gonjong",
+          "10 gonjong",
+          "12 gonjong"
+        ],
+        "kunci": "10 gonjong",
+        "hint": "Jumlahkan 6 ditambah 4.",
+        "langkah": [
+          "6 + 4 = 10.",
+          "Jumlah gonjong kedua Rumah Gadang adalah 10."
+        ]
+      },
+      {
+        "tanya": "Di teras Rumah Gadang terdapat 13 bantal hias merah. Sebanyak 4 bantal dipindahkan ke ruang tamu. Berapa bantal yang masih di teras?",
+        "opsi": [
+          "10 bantal",
+          "8 bantal",
+          "9 bantal"
+        ],
+        "kunci": "9 bantal",
+        "hint": "Hitung mundur 4 langkah dari 13: 12, 11, 10, ...",
+        "langkah": [
+          "13 - 4 = 9.",
+          "Masih ada 9 bantal hias di teras."
+        ]
+      },
+      {
+        "tanya": "Rumah Gadang A mempunyai 4 gonjong, Rumah B punya 8 gonjong, dan Rumah C punya 6 gonjong. Urutan dari yang paling sedikit gonjongnya adalah yang mana?",
+        "opsi": [
+          "4, 6, 8",
+          "8, 6, 4",
+          "6, 4, 8"
+        ],
+        "kunci": "4, 6, 8",
+        "hint": "Mulai dari bilangan terkecil (4) menuju terbesar (8).",
+        "langkah": [
+          "4 paling kecil, lalu 6, dan 8 paling besar.",
+          "Urutan yang benar adalah 4, 6, 8."
+        ]
+      },
+      {
+        "tanya": "Di depan Rumah Gadang berderet 2 lumbung padi (rangkiang) di kiri dan 2 di kanan, lalu ditambah 1 di samping. Berapa semuanya?",
+        "opsi": [
+          "4 lumbung",
+          "5 lumbung",
+          "6 lumbung"
+        ],
+        "kunci": "5 lumbung",
+        "hint": "Jumlahkan 2 + 2 + 1.",
+        "langkah": [
+          "2 + 2 = 4, lalu 4 + 1 = 5.",
+          "Ada 5 lumbung padi seluruhnya."
+        ]
+      },
+      {
+        "tanya": "Sebuah piring hias bundar di dinding rumah adat berjumlah 15 buah. Jika 10 piring dipasang di dinding kiri, berapa sisanya untuk dinding kanan?",
+        "opsi": [
+          "4 piring",
+          "6 piring",
+          "5 piring"
+        ],
+        "kunci": "5 piring",
+        "hint": "Kurangkan 15 dengan 10.",
+        "langkah": [
+          "15 - 10 = 5.",
+          "Dinding kanan menerima 5 piring hias."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-kata-1",
+    "soal": [
+      {
+        "tanya": "Bacalah kalimat ini: 'Atap Tongkonan melengkung mirip perahu.' Bentuk atap Tongkonan mirip apa menurut kalimat?",
+        "opsi": [
+          "Perahu",
+          "Pesawat",
+          "Kereta"
+        ],
+        "kunci": "Perahu",
+        "hint": "Lihat kata terakhir di kalimat tersebut.",
+        "langkah": [
+          "Kalimat jelas menyebut lengkung atap Tongkonan mirip perahu.",
+          "Tongkonan adalah rumah adat khas Toraja."
+        ]
+      },
+      {
+        "tanya": "Susun tiga kata berikut menjadi kalimat benar: 'kuat - tiang - berdiri'.",
+        "opsi": [
+          "Kuat tiang berdiri.",
+          "Tiang berdiri kuat.",
+          "Berdiri kuat tiang."
+        ],
+        "kunci": "Tiang berdiri kuat.",
+        "hint": "Letakkan nama benda ('Tiang') di depan diikuti kata kerja ('berdiri').",
+        "langkah": [
+          "Subjeknya Tiang, predikatnya berdiri, keterangannya kuat.",
+          "Kalimat yang tepat adalah 'Tiang berdiri kuat.'."
+        ]
+      },
+      {
+        "tanya": "Pemenggalan suku kata yang benar untuk kata 'perahu' adalah yang mana?",
+        "opsi": [
+          "pe-rah-u",
+          "per-a-hu",
+          "pe-ra-hu"
+        ],
+        "kunci": "pe-ra-hu",
+        "hint": "Ucapkan perlahan menjadi tiga bagian bunyi.",
+        "langkah": [
+          "Kata perahu terdiri atas 3 suku kata: pe, ra, dan hu.",
+          "Pemenggalan bakunya adalah pe-ra-hu."
+        ]
+      },
+      {
+        "tanya": "Tiang kayu Tongkonan sangat kuat menopang lantai. Apa lawan kata dari 'kuat'?",
+        "opsi": [
+          "Lemah atau rapuh",
+          "Tinggi",
+          "Panjang"
+        ],
+        "kunci": "Lemah atau rapuh",
+        "hint": "Kebalikan dari kokoh dan bertenaga.",
+        "langkah": [
+          "Lawan kata kuat adalah lemah atau rapuh.",
+          "Rumah adat membutuhkan kayu kuat agar awet."
+        ]
+      },
+      {
+        "tanya": "Lengkapi kalimat tentang Tongkonan: 'Lantai rumah berada di atas ... kayu.' Kata benda apa yang tepat?",
+        "opsi": [
+          "awan",
+          "tiang",
+          "ombak"
+        ],
+        "kunci": "tiang",
+        "hint": "Bagian kayu tegak yang menopang lantai rumah dari bawah.",
+        "langkah": [
+          "Di bawah lantai Tongkonan terdapat tiang-tiang kayu.",
+          "Kalimat utuhnya: 'Lantai rumah berada di atas tiang kayu.'."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-explorer-1",
+    "soal": [
+      {
+        "tanya": "Honai memiliki atap jerami tebal. Dalam bahasa Inggris, atap disebut 'roof'. Apa arti 'thick roof'?",
+        "opsi": [
+          "Lantai biru",
+          "Pintu kecil",
+          "Atap tebal"
+        ],
+        "kunci": "Atap tebal",
+        "hint": "'Thick' berarti tebal dan 'roof' berarti atap.",
+        "langkah": [
+          "Thick = tebal, roof = atap.",
+          "Atap tebal menjaga ruangan Honai tetap hangat."
+        ]
+      },
+      {
+        "tanya": "Dinding Honai terbuat dari kayu. Kata bahasa Inggris untuk kayu adalah apa?",
+        "opsi": [
+          "Wood",
+          "Water",
+          "Wind"
+        ],
+        "kunci": "Wood",
+        "hint": "Water adalah air dan wind adalah angin.",
+        "langkah": [
+          "Wood berarti kayu.",
+          "Wooden wall artinya dinding kayu."
+        ]
+      },
+      {
+        "tanya": "Di luar Honai udara pegunungan dingin, tetapi di dalam hangat. Lengkapi kalimat: 'Outside is cold, inside is ... .'",
+        "opsi": [
+          "blue",
+          "warm",
+          "sad"
+        ],
+        "kunci": "warm",
+        "hint": "Pilih kata bahasa Inggris yang berarti hangat.",
+        "langkah": [
+          "Cold (dingin) berpasangan dengan warm (hangat).",
+          "Di dalam Honai terasa hangat."
+        ]
+      },
+      {
+        "tanya": "Koko menunjuk pintu kecil Honai dan berkata: 'This is the door.' Bagian rumah apakah 'door'?",
+        "opsi": [
+          "Jendela",
+          "Atap",
+          "Pintu"
+        ],
+        "kunci": "Pintu",
+        "hint": "Tempat kita masuk dan keluar rumah.",
+        "langkah": [
+          "Door berarti pintu.",
+          "Window berarti jendela dan roof berarti atap."
+        ]
+      },
+      {
+        "tanya": "Ada sepuluh anak menari bersama di halaman rumah adat. Apa bahasa Inggris untuk angka 10?",
+        "opsi": [
+          "Ten",
+          "Two",
+          "Six"
+        ],
+        "kunci": "Ten",
+        "hint": "Jumlah seluruh jari kedua tangan kita.",
+        "langkah": [
+          "Ten berarti sepuluh.",
+          "Two adalah dua dan six adalah enam."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-sains-1",
+    "soal": [
+      {
+        "tanya": "Pada rumah adat Joglo, empat tiang utama di tengah disebut saka guru. Apa tugas utama keempat tiang itu?",
+        "opsi": [
+          "Menampung air hujan",
+          "Menyangga atap bagian tengah yang tinggi",
+          "Menyimpan baju"
+        ],
+        "kunci": "Menyangga atap bagian tengah yang tinggi",
+        "hint": "Tiang berdiri tegak untuk menahan bagian rumah yang ada di atasnya.",
+        "langkah": [
+          "Empat tiang saka guru menopang beban atap tengah Joglo.",
+          "Dengan 4 tiang kokoh, bangunan berdiri stabil."
+        ]
+      },
+      {
+        "tanya": "Jika kita menaruh meja mainan hanya dengan 1 kaki di pinggir, meja mudah roboh. Mengapa 4 kaki di keempat sudut membuat meja dan Joglo kokoh?",
+        "opsi": [
+          "Karena kaki meja terbuat dari kapas",
+          "Karena meja jadi lebih ringan",
+          "Karena berat bagian atas terbagi seimbang di empat sisi"
+        ],
+        "kunci": "Karena berat bagian atas terbagi seimbang di empat sisi",
+        "hint": "Keseimbangan terjaga bila penopang berada di sisi-sisi yang merata.",
+        "langkah": [
+          "Empat penopang di sudut persegi menjaga keseimbangan beban.",
+          "Prinsip sederhana ini juga dipakai pada tiang saka guru Joglo."
+        ]
+      },
+      {
+        "tanya": "Mengapa genteng atap rumah Joglo dipasang miring turun ke samping?",
+        "opsi": [
+          "Agar air hujan segera mengalir turun tidak menggenang",
+          "Agar burung tidak bisa terbang",
+          "Agar matahari tidak terbit"
+        ],
+        "kunci": "Agar air hujan segera mengalir turun tidak menggenang",
+        "hint": "Air selalu mengalir turun mengikuti permukaan yang miring.",
+        "langkah": [
+          "Permukaan miring mengalirkan air hujan cepat ke saluran air.",
+          "Atap tidak terbebani genangan air dan tidak mudah bocor."
+        ]
+      },
+      {
+        "tanya": "Di antara genteng tanah liat dan kertas tisu, bahan mana yang cocok menjadi atap rumah pelindung hujan?",
+        "opsi": [
+          "Kertas tisu karena mudah sobek basah",
+          "Genteng tanah liat karena kuat dan tidak tembus air",
+          "Kapas karena menyerap semua air"
+        ],
+        "kunci": "Genteng tanah liat karena kuat dan tidak tembus air",
+        "hint": "Atap rumah harus kuat menahan hujan dan panas matahari.",
+        "langkah": [
+          "Genteng tanah liat bakar tahan air dan panas matahari.",
+          "Kertas tisu dan kapas cepat rusak saat terkena air."
+        ]
+      },
+      {
+        "tanya": "Pada siang hari terik, teras Joglo yang beratap lebar memberi tempat teduh. Apa yang dihalangi oleh atap lebar itu?",
+        "opsi": [
+          "Aroma bunga taman",
+          "Suara burung berkicau",
+          "Sinar panas matahari langsung"
+        ],
+        "kunci": "Sinar panas matahari langsung",
+        "hint": "Atap membuat bayangan teduh di bawahnya.",
+        "langkah": [
+          "Atap menghalangi cahaya dan panas matahari langsung mengenai orang di bawahnya.",
+          "Ruang teras pun terasa lebih sejuk."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-harmoni-1",
+    "soal": [
+      {
+        "tanya": "Rumah Betang dihuni beberapa keluarga bersama. Jika salah satu keluarga sedang kerepotan mengangkat barang, sikap tetangga yang baik adalah apa?",
+        "opsi": [
+          "Menawarkan bantuan dengan tulus",
+          "Menutup jendela agar tidak melihat",
+          "Menertawakan barangnya yang berat"
+        ],
+        "kunci": "Menawarkan bantuan dengan tulus",
+        "hint": "Hidup bertetangga akan rukun jika saling menolong.",
+        "langkah": [
+          "Saling membantu tetangga memperkuat kerukunan dan persatuan.",
+          "Pekerjaan berat pun terasa ringan."
+        ]
+      },
+      {
+        "tanya": "Anak-anak di Rumah Betang berasal dari keluarga berbeda. Bagaimana cara bermain bersama agar tidak bertengkar?",
+        "opsi": [
+          "Selalu ingin menang sendiri",
+          "Saling menghargai, jujur, dan mematuhi aturan main bersama",
+          "Mengejek teman yang kalah"
+        ],
+        "kunci": "Saling menghargai, jujur, dan mematuhi aturan main bersama",
+        "hint": "Permainan seru bila semua bersikap jujur dan rukun.",
+        "langkah": [
+          "Sikap jujur dan saling menghargai membuat semua anak nyaman bermain.",
+          "Menang atau kalah tetap bersahabat."
+        ]
+      },
+      {
+        "tanya": "Di kelas Koko ada teman dari Sumatera, Jawa, Kalimantan, Sulawesi, dan Papua. Semua saling menyayangi. Sikap ini sesuai semboyan bangsa Indonesia yang berbunyi apa?",
+        "opsi": [
+          "Sama semua tanpa beda",
+          "Maju sendiri-sendiri",
+          "Bhinneka Tunggal Ika"
+        ],
+        "kunci": "Bhinneka Tunggal Ika",
+        "hint": "Semboyan yang artinya berbeda-beda tetapi tetap satu jua.",
+        "langkah": [
+          "Bhinneka Tunggal Ika tertulis pada pita di kaki Garuda Pancasila.",
+          "Artinya meski berbeda suku dan budaya, kita tetap satu bangsa Indonesia."
+        ]
+      },
+      {
+        "tanya": "Ketika tetangga di sebelah sedang beristirahat siang di Rumah Betang, apa yang sebaiknya anak lakukan?",
+        "opsi": [
+          "Tidak berteriak keras di depan pintu kamar tetangga",
+          "Memukul-mukul panci dengan keras",
+          "Berlari menggedor dinding"
+        ],
+        "kunci": "Tidak berteriak keras di depan pintu kamar tetangga",
+        "hint": "Menjaga ketenangan menghormati orang lain yang sedang beristirahat.",
+        "langkah": [
+          "Tenggang rasa berarti peduli pada kenyamanan orang di sekitar kita.",
+          "Tetangga pun merasa dihormati."
+        ]
+      },
+      {
+        "tanya": "Sila ketiga Pancasila berbunyi Persatuan Indonesia. Contoh sikap persatuan anak kelas 1 di sekolah adalah apa?",
+        "opsi": [
+          "Hanya mau bermain dengan satu anak saja",
+          "Berteman rukun dengan semua teman tanpa memilih-milih suku",
+          "Bertengkar berebut kursi kelas"
+        ],
+        "kunci": "Berteman rukun dengan semua teman tanpa memilih-milih suku",
+        "hint": "Persatuan dimulai dari kerukunan sehari-hari bersama teman sekelas.",
+        "langkah": [
+          "Berteman tanpa membeda-bedakan wujud nyata Persatuan Indonesia.",
+          "Kelas pun menjadi tempat belajar yang hangat."
+        ]
+      }
+    ]
+  }
+]

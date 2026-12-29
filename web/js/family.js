@@ -13,6 +13,10 @@ const childKeys = [
   'bk_galaksi_v1',
   'bk_last',
   'bk_coach_v1',
+  'bk_daily_v1',
+  'bk_relics_v1',
+  'bk_finals_v1',
+  'bk_house_v1',
 ];
 let familyData;
 function getFamily() {
@@ -20,42 +24,52 @@ function getFamily() {
   return familyData;
 }
 function buildMasterSlot() {
-  const allProg = {}, best = {}, bought = { orbit: 0 };
+  const allProg = {}, best = {}, bought = { orbit: 0 }, allRelics = {};
   for (const item of looks.slice(1)) bought[item.id] = item.cost;
   for (let n = 0; n <= 9; n++) {
     for (const p of planets) {
       for (const m of missions(p, n)) {
         const total = m.items?.length || m.pairs?.length || 3;
-        allProg[m.key] = { stars: 3, best: total, total, ts: Date.now() };
+        allProg[m.key] = { stars: 3, benar: total, total, ts: Date.now() };
         best[m.key] = 3;
       }
     }
   }
-  // Semua 10 jenjang x 15 misi = bintang penuh; saldo tetap melimpah setelah semua 6 kostum terbuka
+  for (const w of NEW_WORLDS) {
+    for (const s of w.stops) {
+      const k = 'N-' + w.id + '-' + s.id;
+      allProg[k] = { stars: 3, benar: 1, total: 1, ts: Date.now(), title: w.name + ' · ' + s.judul, href: 'ekspedisi/' + w.id + '/' + w.stops.indexOf(s) };
+      best[k] = 3;
+      allRelics[s.latihan] = { world: w.id, temuan: s.temuan, ts: Date.now() };
+    }
+  }
+  // Semua 13 kostum, seluruh misi, dan 35 benda temuan terbuka
   return {
     id: 'master-koko',
     data: {
       bk_profil_v1: { nama: 'Master Koko', kelas: 3 },
-      bk_options_v2: { level: 'auto', vibrate: true, liteMode: false, focusMode: false, still: false },
+      bk_options_v2: { level: 'auto', sound: true, music: true, voice: true, vibrate: true, lite: false, focus: false, still: false },
       bk_progres_v1: allProg,
       bk_galaksi_v1: { best, bought, active: 'surya' },
       bk_last: null,
       bk_coach_v1: null,
+      bk_daily_v1: null,
+      bk_relics_v1: allRelics,
     },
   };
 }
-function ensureMasterProfile() {
+function activateMasterProfile() {
   const f = getFamily();
-  if (f && f.children.some((c) => c.id === 'master-koko')) return;
   const baseSlots = f ? f.children : [
     { id: 'awal', data: Object.fromEntries(childKeys.map((k) => [k, rawRead(k, null)])) },
   ];
+  const exists = baseSlots.some((c) => c.id === 'master-koko');
   const next = {
     ...(f || {}),
-    active: f?.active || 'awal',
-    children: [...baseSlots, buildMasterSlot()],
+    active: 'master-koko',
+    children: exists ? baseSlots : [...baseSlots, buildMasterSlot()],
   };
-  saveFamily(next);
+  if (saveFamily(next)) switchChild('master-koko', true);
 }
 function familySlots() {
   return (
@@ -113,6 +127,7 @@ function familyPanel(title, markup, wide = false, boot = false) {
 function showChildren(boot = false) {
   stopVoice();
   const slots = familySlots();
+  const hasMaster = slots.some((s) => s.id === 'master-koko');
   familyPanel(
     'Siapa yang belajar?',
     `<div class="kidGrid">${slots
@@ -126,11 +141,13 @@ function showChildren(boot = false) {
       })
       .join('')}</div>
   <div class="familyLinks"><button class="btn soft" id="newChild">${ico('plus')}Tambah profil</button>
+  ${hasMaster ? '' : `<button class="textBtn" id="unlockMaster">${ico('sparkles', 18)}Mode Master Koko</button>`}
   <button class="textBtn" id="familyManager">${ico('lock', 19)}Area Orang Tua</button></div>`,
     true,
     boot,
   );
-  $$('[data-switch]').forEach((b) => (b.onclick = () => switchChild(b.dataset.switch)));
+  $$('[data-switch]').forEach((b) => (b.onclick = () => b.dataset.switch==='master-koko' ? parentGate(()=>switchChild('master-koko'),boot) : switchChild(b.dataset.switch)));
+  if ($('#unlockMaster')) $('#unlockMaster').onclick = () => parentGate(activateMasterProfile,boot);
   $('#newChild').onclick = () => parentGate(() => editChild(), boot);
   $('#familyManager').onclick = () => parentGate(managerPanel, boot);
 }
@@ -244,11 +261,16 @@ function managerPanel() {
       return `<button data-manage="${s.id}">${img(worn(slotLook(s)))}<span><b>${esc(childName(s, i))}</b><small>${label(s.data.bk_profil_v1?.kelas ?? 3)} · ${rec.length} hasil · ${rec.reduce((n, r) => n + r.stars, 0)} bintang rapor</small><small>${esc(coachSummary(s.data))}</small></span>${ico('pencil-line', 19)}</button>`;
     })
     .join('')}</div>
-  <div class="familyLinks"><button id="addChild" class="btn primary">${ico('plus')}Tambah profil</button><button id="changePin" class="textBtn">${ico('lock', 18)}Ganti PIN</button></div>
+  <div class="familyLinks"><button id="addChild" class="btn primary">${ico('plus')}Tambah profil</button><button id="openDashReport" class="btn soft">${ico('file-text', 18)}Dashboard &amp; Rapor PDF A4</button><button id="changePin" class="textBtn">${ico('lock', 18)}Ganti PIN</button></div>
   <p class="managerNote">Untuk mencadangkan atau memulihkan satu profil, pilih anak lalu buka Profil. Tutup menu ini untuk mengunci kembali.</p>`,
     true,
   );
   $('#addChild').onclick = () => editChild();
+  if ($('#openDashReport'))
+    $('#openDashReport').onclick = () => {
+      closeFamily();
+      openParentDashboard();
+    };
   $('#changePin').onclick = () => parentGate(managerPanel, false, true);
   $$('[data-manage]').forEach((b) => (b.onclick = () => editChild(b.dataset.manage)));
 }
@@ -336,20 +358,15 @@ function bindFamily() {
       closeFamily();
   });
   $('#chooseChild').onclick = () => {
-    $('#profil').close();
     showChildren();
   };
   $('#openParent').onclick = () => {
-    $('#profil').close();
     parentGate(managerPanel);
   };
   $('#difficulty').innerHTML = levelOptions();
   $('#kidHome').onclick = () => {
-    $('#profil').close();
     location.hash = '#/progres';
   };
-  ensureMasterProfile();
-  const realChildren = familySlots().filter((c) => c.id !== 'master-koko');
-  if (realChildren.length > 1) showChildren(true);
+  if (familySlots().length > 1) showChildren(true);
   else if (window.KokoDevice) welcomeKoko();
 }

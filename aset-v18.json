@@ -1,0 +1,452 @@
+{
+  "assets/bajak-angka.webp": {
+    "sha256": "4bcf5d2eac8bb99f81f6993f4a6a9a46934ce1fb45f77b1add9db1dcb6762f0f",
+    "bytes": 46720,
+    "kind": "visual"
+  },
+  "assets/bajak-explorer.webp": {
+    "sha256": "85563a20f8a1d0e3cb8c997977c295d2bc5930b3200dc507a0ecae9411c7d593",
+    "bytes": 45262,
+    "kind": "visual"
+  },
+  "assets/bajak-harmoni.webp": {
+    "sha256": "0de5832a7fd96d4f22ae5dc12ded70ae2f1b724e42474af0bdad66f6cb505887",
+    "bytes": 54118,
+    "kind": "visual"
+  },
+  "assets/bajak-kata.webp": {
+    "sha256": "7f4e96134d9ebf61a6a968b2ebcf985e7e0b930895231ce7742c6ca966f8de90",
+    "bytes": 46102,
+    "kind": "visual"
+  },
+  "assets/bajak-sains.webp": {
+    "sha256": "1307e5c90dd2db579f808acb0fd1b96dd7e3c3f36c4d7fac79fa8eb70b6b8bed",
+    "bytes": 50738,
+    "kind": "visual"
+  },
+  "assets/kerajaan-angka.webp": {
+    "sha256": "6237b40c9109211cbdeabcaa42d024a7dd329c134e107ce7eceafc725ebc42bb",
+    "bytes": 40468,
+    "kind": "visual"
+  },
+  "assets/kerajaan-explorer.webp": {
+    "sha256": "2c61148878757f05f1497132f8e682d447fa07a6290f1088863688495ade4fec",
+    "bytes": 58604,
+    "kind": "visual"
+  },
+  "assets/kerajaan-harmoni.webp": {
+    "sha256": "0e571681718815b04614b323b507373f748843eb7d734a734579ae4ad3d50baa",
+    "bytes": 47966,
+    "kind": "visual"
+  },
+  "assets/kerajaan-kata.webp": {
+    "sha256": "4c6a8c22b0445980bb89d1a87957563cb41b21d17fb4f204269a4bc85450e85e",
+    "bytes": 50096,
+    "kind": "visual"
+  },
+  "assets/kerajaan-sains.webp": {
+    "sha256": "793e81db7452b2dc894e0e1ae63fd2c9c7a05667954b8aad278d1e45043c7ccb",
+    "bytes": 55522,
+    "kind": "visual"
+  },
+  "assets/koko-bajak.webp": {
+    "sha256": "807a5a13c778d3a90c43f283b6678b0124f43937ab15ae71efca2c733f82d444",
+    "bytes": 42314,
+    "kind": "visual"
+  },
+  "assets/koko-batik.webp": {
+    "sha256": "7b0ddea2494749f4e61254e4aeb1bc26742d055155e4340860a609aba32be221",
+    "bytes": 46264,
+    "kind": "visual"
+  },
+  "assets/koko-kerajaan.webp": {
+    "sha256": "221b26d3bf60004fdc06a1bf4e4b78c150d245851957c127d9305365861a47f4",
+    "bytes": 44112,
+    "kind": "visual"
+  },
+  "assets/koko-laboratorium.webp": {
+    "sha256": "050ff57143c2fad2a4bd979e1d4f323da6e4911a0870db514fa27e721fce6358",
+    "bytes": 38578,
+    "kind": "visual"
+  },
+  "assets/koko-pertanian.webp": {
+    "sha256": "de0ae2669de6e2e7198da935e6cfe25809d3b9664ca6694f0e9bcba88929be54",
+    "bytes": 44020,
+    "kind": "visual"
+  },
+  "assets/koko-prasejarah.webp": {
+    "sha256": "7b4de804848e3910b8931bda32fd375aa5d31a865a8b76b1af2c86136f3e3ecf",
+    "bytes": 40746,
+    "kind": "visual"
+  },
+  "assets/koko-robotika.webp": {
+    "sha256": "f39633d71582d1399203a469e779849452a10da59d755d450c1d0c52e85b3837",
+    "bytes": 43360,
+    "kind": "visual"
+  },
+  "assets/koko-transportasi.webp": {
+    "sha256": "b5823ceb1e44baa439d2ce9bc3d3a76c2469501cfb4e98f78ed38fcff8cdf2eb",
+    "bytes": 39500,
+    "kind": "visual"
+  },
+  "assets/laboratorium-angka.webp": {
+    "sha256": "86e3265a8c573382c9b0da72ae500853dbbfbec590ca9cf2fadc872b83467afa",
+    "bytes": 61270,
+    "kind": "visual"
+  },
+  "assets/laboratorium-explorer.webp": {
+    "sha256": "b6271a7213fdeb3371d92dc91f3e4d7c29b1fbda7fb5acc725e223efcc8e93a8",
+    "bytes": 52408,
+    "kind": "visual"
+  },
+  "assets/laboratorium-harmoni.webp": {
+    "sha256": "7aa398a437701ac904daa429e9f345f100b2220044854abbcffc1a654e3ac49a",
+    "bytes": 55548,
+    "kind": "visual"
+  },
+  "assets/laboratorium-kata.webp": {
+    "sha256": "919d8f0370362650b7745bb90a920619cb88cbb1bb01f7530f6303cf7cea384d",
+    "bytes": 41640,
+    "kind": "visual"
+  },
+  "assets/laboratorium-sains.webp": {
+    "sha256": "f018e3d03efcd1339ec734c5d3164f46ca9e7fccc1837eb463b217aab3d84253",
+    "bytes": 51470,
+    "kind": "visual"
+  },
+  "assets/langit-bajak.webp": {
+    "sha256": "665f78d4b8a993084766df867dd078c445b311e06217daf220109af84ca59616",
+    "bytes": 75734,
+    "kind": "visual"
+  },
+  "assets/langit-batik.webp": {
+    "sha256": "4c053411806eaef584ef7167c2bcd69be5284dc56e1cefc29080f173c3ae86e6",
+    "bytes": 72442,
+    "kind": "visual"
+  },
+  "assets/langit-kerajaan.webp": {
+    "sha256": "308000fb2c30cc301a2117c925305b226be847daa84e448f1f96e76265b40b1a",
+    "bytes": 73560,
+    "kind": "visual"
+  },
+  "assets/langit-laboratorium.webp": {
+    "sha256": "252531bf67d3a790e24ce19697a9195505e307fee2ffbab0dccb2a36b3715335",
+    "bytes": 42418,
+    "kind": "visual"
+  },
+  "assets/langit-pertanian.webp": {
+    "sha256": "ca6640d8885deec428f36629aba55ab5281c2bf5668742a639c93206f85df9fd",
+    "bytes": 78300,
+    "kind": "visual"
+  },
+  "assets/langit-prasejarah.webp": {
+    "sha256": "728da0cc5b57c535ca3134a154cccd79a9232dc4d1764d0e22b2eb644698dc3e",
+    "bytes": 67266,
+    "kind": "visual"
+  },
+  "assets/langit-robotika.webp": {
+    "sha256": "c2390846695d33c296a217a5e4cf061862bea6ebe7a559725b9b3a97cfb97e63",
+    "bytes": 38498,
+    "kind": "visual"
+  },
+  "assets/langit-transportasi.webp": {
+    "sha256": "6c54b7f17e87bc40068e104c6fe9609efa17cf56942c2a4f82fff15f4b35f7cd",
+    "bytes": 73178,
+    "kind": "visual"
+  },
+  "assets/lencana-harian.webp": {
+    "sha256": "c84db4b0b1d99850b2a5ca25842797ecd6c7cfff6138cf01c7bb9126d393d694",
+    "bytes": 31190,
+    "kind": "visual"
+  },
+  "assets/pertanian-angka.webp": {
+    "sha256": "67d048684c9075c03a3cee7fffcfca4df219fc4b9f0ac575339419f78e908415",
+    "bytes": 51292,
+    "kind": "visual"
+  },
+  "assets/pertanian-explorer.webp": {
+    "sha256": "7a69f2a0b9216b637a15713d15c61bba0a4c5eb32497960170b51e0dfc6310d2",
+    "bytes": 52166,
+    "kind": "visual"
+  },
+  "assets/pertanian-harmoni.webp": {
+    "sha256": "8ece7006a570d78c0c52179d95a05258aeed2ddd0d8f0a43f1416ecf34729f34",
+    "bytes": 49500,
+    "kind": "visual"
+  },
+  "assets/pertanian-kata.webp": {
+    "sha256": "d7a88cd7082333130776fcb9756af9844df108993d806ad2170b398cdc84c623",
+    "bytes": 52006,
+    "kind": "visual"
+  },
+  "assets/pertanian-sains.webp": {
+    "sha256": "0af566b4342e1c8e72f58bee3fb675a384fd2afd85ecc768faed73f46d457ba6",
+    "bytes": 49892,
+    "kind": "visual"
+  },
+  "assets/prasejarah-angka.webp": {
+    "sha256": "a966be67f4a0dd37a8aff2f10aa1b7dab8bac395585e1093bccfd58a2aba5656",
+    "bytes": 40920,
+    "kind": "visual"
+  },
+  "assets/prasejarah-explorer.webp": {
+    "sha256": "5f13eddcb4f7905fec492813fe1e62de746fa5c2c22fde90b11c93d81559f6e1",
+    "bytes": 53836,
+    "kind": "visual"
+  },
+  "assets/prasejarah-harmoni.webp": {
+    "sha256": "4ef3ad20f18363c52e2555493a24124a4e3c8f2b08def02826c60c1a28e318f2",
+    "bytes": 47374,
+    "kind": "visual"
+  },
+  "assets/prasejarah-kata.webp": {
+    "sha256": "cea86ec238f0ef5ce890317cfa8104b95a8b2c3b6221ef43d5e4d97bda00f6e7",
+    "bytes": 43882,
+    "kind": "visual"
+  },
+  "assets/prasejarah-sains.webp": {
+    "sha256": "fddf03c2f83f6b82a2f08b23e94b0665128d9fc4d98fd24b686c6a02e7addf29",
+    "bytes": 43138,
+    "kind": "visual"
+  },
+  "assets/robotika-angka.webp": {
+    "sha256": "2da8b0f9e41479786f939c45a70cf08e1832348311f14e3402c653fa8c9eb245",
+    "bytes": 45828,
+    "kind": "visual"
+  },
+  "assets/robotika-explorer.webp": {
+    "sha256": "1d6bf0a5d7424014ae3c597cdca9850b1b84c81acc2066d0e8a8d8fa955a86fa",
+    "bytes": 58724,
+    "kind": "visual"
+  },
+  "assets/robotika-harmoni.webp": {
+    "sha256": "021695674dcd7347441f0f218471ec7f41ae93cab100f23553457ef709c08c28",
+    "bytes": 52852,
+    "kind": "visual"
+  },
+  "assets/robotika-kata.webp": {
+    "sha256": "9b20afa17fa236f698da922a3bf3c3c078c3b9ca4e555b469132a779602aaf84",
+    "bytes": 35946,
+    "kind": "visual"
+  },
+  "assets/robotika-sains.webp": {
+    "sha256": "fbfb685668e0bdafcbc029d68e86bd16efad1544f75af14df575f4a15d2cef99",
+    "bytes": 45160,
+    "kind": "visual"
+  },
+  "assets/teman-bajak.webp": {
+    "sha256": "c0546ef8ffa7cd080d5555bae85e6dbe5ad5c896b624cde66863109c35778146",
+    "bytes": 47134,
+    "kind": "visual"
+  },
+  "assets/teman-kerajaan.webp": {
+    "sha256": "ccf178e1614d8918f68dfc550d1b453d57416f4fed06ea5c78777ba65175e87a",
+    "bytes": 50060,
+    "kind": "visual"
+  },
+  "assets/teman-laboratorium.webp": {
+    "sha256": "7d260f39e98ec9040baf1b43a23a24e71c4c2625ae7803974ef5d68f3d69bd71",
+    "bytes": 44154,
+    "kind": "visual"
+  },
+  "assets/teman-pertanian.webp": {
+    "sha256": "6f44202f6d3bd0d5a696fb9388cf9d4a3779c871975d8c21f3e3034a56469452",
+    "bytes": 45732,
+    "kind": "visual"
+  },
+  "assets/teman-prasejarah.webp": {
+    "sha256": "40670800690b21bd5610891a6c2daf138f6d8cd7f9030b59958b5200f4e45fa7",
+    "bytes": 42258,
+    "kind": "visual"
+  },
+  "assets/teman-robotika.webp": {
+    "sha256": "6a6a4d2a0bd147cc94db9b472dcce186d1c2cc03b5f32d858745fcf169d5d91d",
+    "bytes": 32142,
+    "kind": "visual"
+  },
+  "assets/teman-transportasi.webp": {
+    "sha256": "c47015f468b080cf6eedbe2b5a62d9b0c2b13282b1c8e33b8ace9d1add5b42a4",
+    "bytes": 49898,
+    "kind": "visual"
+  },
+  "assets/transportasi-angka.webp": {
+    "sha256": "c3e28e600428db7ed3c03f12a36b81fdfda46bd658803e7383fae16003a79c30",
+    "bytes": 60048,
+    "kind": "visual"
+  },
+  "assets/transportasi-explorer.webp": {
+    "sha256": "6843b445c10a4fcabba8f21aaa84347e03faa279723eefe9925d710f837cb824",
+    "bytes": 53480,
+    "kind": "visual"
+  },
+  "assets/transportasi-harmoni.webp": {
+    "sha256": "d73e5aecb55c9d2417643640cc17a9f742d2a2fdc5278f349cc11ef3b407c49b",
+    "bytes": 46636,
+    "kind": "visual"
+  },
+  "assets/transportasi-kata.webp": {
+    "sha256": "d89ceeb84632670b668e66d9077081a6ec5f66f50a578d4f0948d8139dab056f",
+    "bytes": 50554,
+    "kind": "visual"
+  },
+  "assets/transportasi-sains.webp": {
+    "sha256": "d0c1d0aff208ecd049a600827cc8e07d9d0dac9b247673f68d77e9c619bff660",
+    "bytes": 56442,
+    "kind": "visual"
+  },
+  "assets/koko-bajak.mp3": {
+    "sha256": "ad155f1ffb3b4eadd3de2e8c20eff2c96e43b23b0e87eea9bee46aed54624ccc",
+    "bytes": 761564,
+    "kind": "audio"
+  },
+  "assets/koko-es.mp3": {
+    "sha256": "5f61cb5c0bc85896229701e64fd7908841cb23c477e5865079df52852291a161",
+    "bytes": 859052,
+    "kind": "audio"
+  },
+  "assets/koko-kerajaan.mp3": {
+    "sha256": "2731f47768e4b256ae385a2db17eb830ccc2dd0569ea95a66126b2673e31a00d",
+    "bytes": 764108,
+    "kind": "audio"
+  },
+  "assets/koko-laboratorium.mp3": {
+    "sha256": "2e07b63fecfa542f79793707c97efc22e9a9622bf8fe7f78b995fb075781d1c8",
+    "bytes": 833660,
+    "kind": "audio"
+  },
+  "assets/koko-laut.mp3": {
+    "sha256": "6e0274b586bc0597993498afdd84903d7fc14c0e8d817addda67b50598fe33a7",
+    "bytes": 938444,
+    "kind": "audio"
+  },
+  "assets/koko-nusantara-bintang.mp3": {
+    "sha256": "9e033e7877f1b772f3ae551c62473c27503e050fb24ac1ed97f07eb6b6319798",
+    "bytes": 143348,
+    "kind": "audio"
+  },
+  "assets/koko-nusantara-intro.mp3": {
+    "sha256": "191524438be94fc5fdf810499c7030eb6815f09528acf8286d28006daf599c46",
+    "bytes": 460556,
+    "kind": "audio"
+  },
+  "assets/koko-nusantara-jeda.mp3": {
+    "sha256": "f4df60f9626ef0f04709e86520b96dab177c1a287449c6010f34031e5b2d2a55",
+    "bytes": 241844,
+    "kind": "audio"
+  },
+  "assets/koko-nusantara-misi.mp3": {
+    "sha256": "84611d1b87f8c0f2a20630c768bf73ccc36920c477c2c8a2626f73ab4da78694",
+    "bytes": 2039900,
+    "kind": "audio"
+  },
+  "assets/koko-nusantara-perayaan.mp3": {
+    "sha256": "ed080f052986d7f9d74233fb1773b1d509985f27e7fe4cc4476902eacf6f12fe",
+    "bytes": 1123412,
+    "kind": "audio"
+  },
+  "assets/koko-nusantara-peta.mp3": {
+    "sha256": "0a0ccfed9e588a936c42c8a361fb15c507af48ab6a30b2909d22d9cf144ef75b",
+    "bytes": 1381532,
+    "kind": "audio"
+  },
+  "assets/koko-orbit.mp3": {
+    "sha256": "529cd2c6bcee309f7033d3fc87634a755eb1fe86139a6e79a1a478bad8ec1555",
+    "bytes": 700388,
+    "kind": "audio"
+  },
+  "assets/koko-pertanian.mp3": {
+    "sha256": "1284a224d71f34b8df334eef3ab0fa5a45831a96d934b8ae98ecf81c22b060d1",
+    "bytes": 640028,
+    "kind": "audio"
+  },
+  "assets/koko-prasejarah.mp3": {
+    "sha256": "ed9f338d24d03af1c8b3877f40ced32ef0120f6232b0cb68ee3e0031bf222d49",
+    "bytes": 700988,
+    "kind": "audio"
+  },
+  "assets/koko-rimba.mp3": {
+    "sha256": "fd52b740b45aa8f546a41a1a8c0f96ac469d93d261ff1d4ee6e1d1add133f6d6",
+    "bytes": 739244,
+    "kind": "audio"
+  },
+  "assets/koko-robotika.mp3": {
+    "sha256": "8037e993e5756282e75593f61f16eadafe7b0b1ea71835c57eb4a9048f418cdd",
+    "bytes": 669980,
+    "kind": "audio"
+  },
+  "assets/koko-surya.mp3": {
+    "sha256": "5719ef078430581d197895eea39cb28913c3efbad55821e16790401facb3f2d0",
+    "bytes": 746060,
+    "kind": "audio"
+  },
+  "assets/koko-transportasi.mp3": {
+    "sha256": "ec9e041d5ab08140647464db44407011402de534927daac8aecd7a2e9edc0c53",
+    "bytes": 712460,
+    "kind": "audio"
+  },
+  "assets/efek-1.mp3": {
+    "sha256": "d4f799a86b0a6a53535e02309eaeea8bd7eb0c7b002ddbc6ddbfd9fbaad26aa6",
+    "bytes": 4796,
+    "kind": "voice"
+  },
+  "assets/efek-2.mp3": {
+    "sha256": "2945ebf430cb58ff2e3ca72eda2912de9cd0f6a353b35701b12f3a241515a9a1",
+    "bytes": 6476,
+    "kind": "voice"
+  },
+  "assets/efek-3.mp3": {
+    "sha256": "997536fc9372121e58dbd3feeabcf7b7440eb20027e1617c9eecb398e540c89e",
+    "bytes": 6572,
+    "kind": "voice"
+  },
+  "assets/suara-bintang.mp3": {
+    "sha256": "2ff4a5bd85d2b7bb852d3d72e1bebd6932362cf54cd6270b9afe105e96295c21",
+    "bytes": 64826,
+    "kind": "voice"
+  },
+  "assets/suara-coba.mp3": {
+    "sha256": "15015dc9587c9bfee662fe0668541722cadf5f9a0d67f44d9bc8b71c8c802adf",
+    "bytes": 64826,
+    "kind": "voice"
+  },
+  "assets/suara-dadah.mp3": {
+    "sha256": "17985aed3641791649b06e025b5b0531df3444afcbddd85982df834d4cb59c95",
+    "bytes": 29300,
+    "kind": "voice"
+  },
+  "assets/suara-hitung.mp3": {
+    "sha256": "80e9dbded9a1db02c7951b0539d00a394e74f281ad6411f0f3d745bbcc78ab11",
+    "bytes": 64826,
+    "kind": "voice"
+  },
+  "assets/suara-irama.mp3": {
+    "sha256": "6569a1b16cde73c6a0e07e7ae3462fe001e2a5a13b0d3d7419134072fcdae739",
+    "bytes": 64826,
+    "kind": "voice"
+  },
+  "assets/suara-kostum.mp3": {
+    "sha256": "6c87ba39301dac7f93cae90809cf48762fed9cc83460f036747428cd554d17d7",
+    "bytes": 64826,
+    "kind": "voice"
+  },
+  "assets/suara-salam.mp3": {
+    "sha256": "babc32d7d0f29b7b114179058c20bbd39eda8ee17f062ae13534e53b09cd222e",
+    "bytes": 66498,
+    "kind": "voice"
+  },
+  "assets/suara-tepat.mp3": {
+    "sha256": "7ea9f672e6b2e5eba54439e41f5b37da9fbd2054957b1f58aff253b3ed35ef5c",
+    "bytes": 64826,
+    "kind": "voice"
+  },
+  "assets/Hitung-bersama-Koko.mp4": {
+    "sha256": "9e9e8b03434cb6e597f2e954603198dd6722d76381f22df449bae91f1ef0206a",
+    "bytes": 9926847,
+    "kind": "video"
+  },
+  "assets/Hitung-bersama-Koko.vtt": {
+    "sha256": "33fb5fc8f719ea7586ded7232b127bcc0ec3c2e3c0c673416cb24829e11a0802",
+    "bytes": 756,
+    "kind": "video"
+  }
+}

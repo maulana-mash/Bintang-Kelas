@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-bajak-angka-8",
+    "soal": [
+      {
+        "tanya": "Sebuah menara mercusuar setinggi 24 m memancarkan berkas cahaya ke kapal yang berjarak mendatar 10 m dari dasar menara. Berapa meter jarak lurus ujung menara ke kapal?",
+        "opsi": [
+          "25 meter",
+          "34 meter",
+          "26 meter"
+        ],
+        "kunci": "26 meter",
+        "hint": "Gunakan Pythagoras: akar(24^2 + 10^2) = akar(576 + 100).",
+        "langkah": [
+          "c^2 = 576 + 100 = 676.",
+          "c = akar(676) = 26 meter."
+        ]
+      },
+      {
+        "tanya": "Jarak pusat dua roda katrol layar kapal adalah 25 cm dengan jari-jari 10 cm dan 5 cm. Berapa sentimeter panjang garis singgung persekutuan dalam kedua lingkaran roda itu?",
+        "opsi": [
+          "20 cm",
+          "15 cm",
+          "24 cm"
+        ],
+        "kunci": "20 cm",
+        "hint": "Garis singgung persekutuan dalam: d = akar(p^2 - (R + r)^2) dengan R + r = 15.",
+        "langkah": [
+          "d^2 = 25^2 - (10 + 5)^2 = 625 - 225 = 400.",
+          "d = akar(400) = 20 cm."
+        ]
+      },
+      {
+        "tanya": "Kapten Koko mencatat fungsi biaya berlayar C(x) = 50.000x + 200.000 (x = jumlah hari). Berapa rupiah biaya untuk pelayaran selama 6 hari?",
+        "opsi": [
+          "Rp300.000",
+          "Rp500.000",
+          "Rp450.000"
+        ],
+        "kunci": "Rp500.000",
+        "hint": "Substitusikan x = 6 ke persamaan fungsi C(6) = 50.000(6) + 200.000.",
+        "langkah": [
+          "50.000 x 6 = 300.000.",
+          "300.000 + 200.000 = Rp500.000."
+        ]
+      },
+      {
+        "tanya": "Pada peta Kartesius teluk, Dermaga A di titik (-3, -2) dan Dermaga B di (5, 4). Berapa satuan jarak lurus kedua dermaga tersebut?",
+        "opsi": [
+          "8 satuan",
+          "14 satuan",
+          "10 satuan"
+        ],
+        "kunci": "10 satuan",
+        "hint": "Selisih x = 5 - (-3) = 8 dan selisih y = 4 - (-2) = 6; hitung akar(8^2 + 6^2).",
+        "langkah": [
+          "dx = 8 dan dy = 6.",
+          "Jarak = akar(64 + 36) = akar(100) = 10 satuan."
+        ]
+      },
+      {
+        "tanya": "Dari 20 koin di Peti Ombak bernomor 1 sampai 20, diambil 1 koin secara acak. Berapa peluang terambil koin bernomor kelipatan 4?",
+        "opsi": [
+          "1/4",
+          "1/5",
+          "3/10"
+        ],
+        "kunci": "1/4",
+        "hint": "Kelipatan 4 dari 1 sampai 20 ada 5 bilangan ({4, 8, 12, 16, 20}); hitung 5/20.",
+        "langkah": [
+          "n(A) = 5 dan n(S) = 20.",
+          "P(A) = 5/20 = 1/4."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-kata-8",
+    "soal": [
+      {
+        "tanya": "Di Pos Botol ditemukan slogan keselamatan pelaut: 'Cuaca Terpantau, Pelampung Terpasang, Pelayaran Tenang!' Ciri kebahasaan yang menonjol pada slogan tersebut adalah apa?",
+        "opsi": [
+          "Kalimat berita pasif panjang",
+          "Kesejajaran bentuk kata (paralelisme) yang ringkas dan berirama",
+          "Penggunaan istilah hukum berbelit"
+        ],
+        "kunci": "Kesejajaran bentuk kata (paralelisme) yang ringkas dan berirama",
+        "hint": "Perhatikan pola sejajar: Cuaca Terpantau, Pelampung Terpasang, Pelayaran Tenang.",
+        "langkah": [
+          "Paralelisme membuat slogan terasa harmonis, padat, dan cepat diingat awak kapal.",
+          "Sangat efektif untuk kampanye keselamatan."
+        ]
+      },
+      {
+        "tanya": "Bacalah artikel ilmiah populer bahari: 'Mercusuar menggunakan lensa Fresnel berundak yang bekerja seperti ratusan kaca pembesar mini untuk memancarkan cahaya puluhan kilometer.' Kata 'seperti' menandai unsur apa?",
+        "opsi": [
+          "Sapaan surat pribadi",
+          "Opini ketidaksukaan penulis",
+          "Perbandingan/analogi untuk memudahkan pemahaman pembaca"
+        ],
+        "kunci": "Perbandingan/analogi untuk memudahkan pemahaman pembaca",
+        "hint": "Menjelaskan alat optik kompleks (lensa Fresnel) memakai benda akrab (kaca pembesar).",
+        "langkah": [
+          "Analogi merupakan ciri kuat artikel ilmiah populer.",
+          "Pembaca langsung membayangkan cara kerja pemusatan cahaya mercusuar."
+        ]
+      },
+      {
+        "tanya": "Pada puisi pelaut tertulis: 'Layar terkembang menantang cakrawala / Ombak adalah guru bagi jiwa yang tabah.' Kata 'guru' pada larik kedua mengandung makna apa?",
+        "opsi": [
+          "Makna konotatif (kias) bahwa ujian ombak melatih ketangguhan dan kebijaksanaan",
+          "Makna denotatif pengajar di ruang kelas",
+          "Nama jenis ikan di teluk"
+        ],
+        "kunci": "Makna konotatif (kias) bahwa ujian ombak melatih ketangguhan dan kebijaksanaan",
+        "hint": "Ombak bukan manusia pengajar, melainkan metafora dari tantangan hidup yang mendewasakan.",
+        "langkah": [
+          "Metafora dan makna konotatif memperdalam pesan inspiratif puisi.",
+          "Puisi ini mengajarkan ketabahan menghadapi tantangan."
+        ]
+      },
+      {
+        "tanya": "Dalam teks ulasan novel petualangan laut 'Layar Nusantara', pengulas memuji ketelitian riset sejarah kapal Pinisi, namun mencatat alur bagian tengah sedikit lambat. Manfaat membaca ulasan seimbang seperti ini adalah apa?",
+        "opsi": [
+          "Melarang orang membeli novel sejarah",
+          "Membantu pembaca mendapat gambaran utuh dan objektif sebelum memilih buku",
+          "Menghapus bagian tengah buku"
+        ],
+        "kunci": "Membantu pembaca mendapat gambaran utuh dan objektif sebelum memilih buku",
+        "hint": "Resensi bukan sekadar promosi atau celaan, melainkan penilaian objektif.",
+        "langkah": [
+          "Pembaca mengetahui kekuatan (riset sejarah) dan hal yang perlu diantisipasi (tempo cerita).",
+          "Penulis buku pun memperoleh masukan membangun."
+        ]
+      },
+      {
+        "tanya": "Pada pidato persuasif peringatan Hari Nusantara di sekolah, pembicara berkata: 'Nenek moyang kita telah membuktikan kejayaan maritim Indonesia. Kini giliran kita menjaga laut tetap bersih dan berdaulat!' Bagian pidato apakah ini?",
+        "opsi": [
+          "Identitas surat dinas",
+          "Daftar pustaka",
+          "Ajakan penguatan semangat pada isi/penutup pidato persuasif"
+        ],
+        "kunci": "Ajakan penguatan semangat pada isi/penutup pidato persuasif",
+        "hint": "Menghubungkan kebanggaan sejarah dengan seruan tindakan nyata bagi generasi sekarang.",
+        "langkah": [
+          "Ajakan yang bersemangat membangkitkan rasa cinta tanah air pendengar.",
+          "Bahasa yang tegas dan sopan memperkuat daya persuasi."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-explorer-8",
+    "soal": [
+      {
+        "tanya": "Read Captain Koko's recount: 'Yesterday we sailed past Ruby Lighthouse. While Ara was checking the compass, two playful dolphins leaped beside our purple boat.' What happened while Ara was checking the compass?",
+        "opsi": [
+          "Two playful dolphins leaped beside the boat",
+          "The lighthouse turned off",
+          "The sail tore apart"
+        ],
+        "kunci": "Two playful dolphins leaped beside the boat",
+        "hint": "Perhatikan klausa Simple Past ('leaped' = melompat) yang terjadi bersamaan.",
+        "langkah": [
+          "Playful dolphins = lumba-lumba yang ceria, leaped = melompat.",
+          "Recount text merekam momen berkesan selama pelayaran."
+        ]
+      },
+      {
+        "tanya": "A sailor asks, 'Do you think we should dock at Twin Pier before sunset?' Choose a clear agreement expressing a reason.",
+        "opsi": [
+          "I saw a red crab last week.",
+          "I completely agree, because docking in daylight is much safer.",
+          "The pier is made of wood."
+        ],
+        "kunci": "I completely agree, because docking in daylight is much safer.",
+        "hint": "Ungkapan setuju ('I completely agree') ditambah alasan keselamatan ('safer').",
+        "langkah": [
+          "Daylight = cahaya siang hari; bersandar sebelum gelap mengurangi risiko tabrakan.",
+          "Respons ini menjawab pertanyaan pendapat dengan tepat."
+        ]
+      },
+      {
+        "tanya": "Complete the maritime safety obligation: 'Every boat entering Twin Pier ... follow the harbor master's light signals.'",
+        "opsi": [
+          "was",
+          "might not",
+          "must"
+        ],
+        "kunci": "must",
+        "hint": "Kewajiban mutlak (obligation) untuk mematuhi sinyal petugas pelabuhan.",
+        "langkah": [
+          "'Must follow' artinya wajib mengikuti.",
+          "Harbor master adalah syahbandar atau kepala pelabuhan."
+        ]
+      },
+      {
+        "tanya": "Read the harbor announcement: 'Attention all ferry passengers! Due to high tide, boarding for Pier 2 is moved to Pier 3. Thank you for your cooperation.' Why is boarding moved to Pier 3?",
+        "opsi": [
+          "Because of high tide (karena air laut pasang tinggi)",
+          "Because the ferry is cancelled",
+          "Because Pier 3 is closed"
+        ],
+        "kunci": "Because of high tide (karena air laut pasang tinggi)",
+        "hint": "'Due to' berarti disebabkan oleh, dan 'high tide' berarti pasang tinggi.",
+        "langkah": [
+          "Pengumuman memberi tahu alasan, perubahan lokasi, dan ucapan terima kasih atas kerja sama.",
+          "Membaca pengumuman cermat mencegah salah dermaga."
+        ]
+      },
+      {
+        "tanya": "Complete the narrative folk tale about a brave sailor: 'After sailing through the storm with courage, the young captain finally ... the hidden cove safely.'",
+        "opsi": [
+          "reaches",
+          "reached",
+          "reaching"
+        ],
+        "kunci": "reached",
+        "hint": "Cerita rakyat naratif selalu memakai Simple Past Tense (Verb 2).",
+        "langkah": [
+          "Reach (mencapai) ke reached (V2).",
+          "Hidden cove berarti teluk tersembunyi."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-sains-8",
+    "soal": [
+      {
+        "tanya": "Di Layar Ungu, awak kapal memutar roda kemudi besar berdiameter 80 cm yang terhubung poros berdiameter 10 cm untuk membelokkan daun kemudi berat. Pesawat sederhana apakah yang diterapkan pada roda kemudi itu?",
+        "opsi": [
+          "Baji tajam",
+          "Bidang miring",
+          "Roda berporos (keuntungan mekanis = R roda : r poros = 8)"
+        ],
+        "kunci": "Roda berporos (keuntungan mekanis = R roda : r poros = 8)",
+        "hint": "Sama seperti setir mobil, gagang pintu bundar, dan gir sepeda: roda besar memutar poros kecil sehingga gaya jauh lebih ringan.",
+        "langkah": [
+          "KM roda berporos = jari-jari roda : jari-jari poros = 40 : 5 = 8.",
+          "Tenaga tangan kecil di lingkar luar roda menghasilkan momen putar besar di poros."
+        ]
+      },
+      {
+        "tanya": "Saat kapal Koko mengirim sinyal sonar ultrasonik ke dasar teluk (cepat rambat bunyi di air laut 1.500 m/s) dan pantulannya kembali setelah 0,4 detik, berapa meter kedalaman teluk tersebut?",
+        "opsi": [
+          "300 meter",
+          "600 meter",
+          "150 meter"
+        ],
+        "kunci": "300 meter",
+        "hint": "Gunakan rumus kedalaman s = (v x t) : 2 karena bunyi menempuh jarak bolak-balik.",
+        "langkah": [
+          "v x t = 1.500 x 0,4 = 600 m.",
+          "Kedalaman = 600 : 2 = 300 meter."
+        ]
+      },
+      {
+        "tanya": "Sebuah periskop kapal selam sederhana memakai dua cermin datar yang dipasang miring menghadap satu sama lain di ujung pipa. Berapa derajat sudut kemiringan pemasangan kedua cermin datar itu terhadap dinding pipa?",
+        "opsi": [
+          "90 derajat",
+          "45 derajat",
+          "15 derajat"
+        ],
+        "kunci": "45 derajat",
+        "hint": "Agar cahaya mendatar dipantulkan tepat tegak lurus (90 derajat) ke bawah lalu dipantulkan mendatar lagi ke mata.",
+        "langkah": [
+          "Sudut datang 45 derajat menghasilkan sudut pantul 45 derajat sehingga berkas berbelok 90 derajat.",
+          "Periskop memanfaatkan hukum pemantulan cahaya pada dua cermin datar."
+        ]
+      },
+      {
+        "tanya": "Para pelaut zaman dahulu sering menderita sariawan gusi berdarah (skorbut) saat berlayar berbulan-bulan tanpa makan buah dan sayur segar. Penyakit itu disebabkan kekurangan vitamin apa?",
+        "opsi": [
+          "Zat kapur",
+          "Vitamin K saja",
+          "Vitamin C"
+        ],
+        "kunci": "Vitamin C",
+        "hint": "Banyak terkandung dalam jeruk, jambu biji, tomat, dan sayuran segar untuk menjaga daya tahan tubuh dan jaringan gusi.",
+        "langkah": [
+          "Kekurangan vitamin C memicu penyakit skorbut (scurvy); karena itu pelaut membawa jeruk nipis dalam pelayaran panjang.",
+          "Gizi seimbang penting bagi kesehatan organ tubuh."
+        ]
+      },
+      {
+        "tanya": "Di antara bahan di kapal berikut: besi jangkar (Fe), garam laut (NaCl), dan air laut (air + garam + mineral). Pengelompokan unsur, senyawa, dan campuran yang tepat berturut-turut adalah apa?",
+        "opsi": [
+          "Besi (unsur), garam dapur NaCl (senyawa), dan air laut (campuran)",
+          "Air laut (unsur), besi (senyawa), garam (campuran)",
+          "Semuanya termasuk unsur tunggal"
+        ],
+        "kunci": "Besi (unsur), garam dapur NaCl (senyawa), dan air laut (campuran)",
+        "hint": "Fe hanya satu jenis atom; NaCl gabungan kimia natrium dan klorin; air laut berisi banyak zat terlarut.",
+        "langkah": [
+          "Unsur: Fe; Senyawa: NaCl; Campuran homogen: air laut.",
+          "Klasifikasi materi ini menjadi dasar ilmu kimia SMP."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-harmoni-8",
+    "soal": [
+      {
+        "tanya": "Dalam tata urutan peraturan perundang-undangan Indonesia, saat terjadi keadaan darurat genting yang memerlukan payung hukum segera sebelum UU disahkan DPR, Presiden berhak menetapkan apa?",
+        "opsi": [
+          "Peraturan Desa",
+          "Perppu (Peraturan Pemerintah Pengganti Undang-Undang)",
+          "Keputusan Kepala Pelabuhan"
+        ],
+        "kunci": "Perppu (Peraturan Pemerintah Pengganti Undang-Undang)",
+        "hint": "Diatur dalam Pasal 22 UUD NRI 1945 dan berkedudukan sejajar dengan Undang-Undang, namun harus mendapat persetujuan DPR pada sidang berikutnya.",
+        "langkah": [
+          "Perppu bersifat darurat dan tetap diawasi secara demokratis oleh DPR.",
+          "Jika ditolak DPR, Perppu wajib dicabut."
+        ]
+      },
+      {
+        "tanya": "Di Dermaga Kembar, para pelaut dari berbagai suku menjaga ketertiban bersama dan saling menghormati bendera Merah Putih di setiap kapal. Bendera negara, bahasa negara, lambang negara, dan lagu kebangsaan diatur dalam UUD 1945 sebagai apa?",
+        "opsi": [
+          "Aturan khusus satu provinsi",
+          "Hiasan sementara saat perlombaan",
+          "Identitas dan pemersatu kedaulatan bangsa Indonesia"
+        ],
+        "kunci": "Identitas dan pemersatu kedaulatan bangsa Indonesia",
+        "hint": "Tercantum pada Pasal 35, 36, 36A, dan 36B UUD NRI 1945 serta UU No. 24 Tahun 2009.",
+        "langkah": [
+          "Menghormati simbol negara adalah wujud cinta tanah air dan komitmen kebangsaan.",
+          "Semua warga negara wajib menjaga kehormatan simbol-simbol tersebut."
+        ]
+      },
+      {
+        "tanya": "Semangat kebangkitan nasional dan Sumpah Pemuda mendorong para pelaut dan pemuda Nusantara bersatu mempertahankan kemerdekaan laut Indonesia (seperti Pertempuran Laut Aru). Nilai kepahlawanan yang patut diteladani adalah apa?",
+        "opsi": [
+          "Keberanian, kesetiaan pada NKRI, disiplin, dan rela berkorban demi kedaulatan bangsa",
+          "Sikap menyerah sebelum berusaha",
+          "Mengutamakan keuntungan pribadi di atas negara"
+        ],
+        "kunci": "Keberanian, kesetiaan pada NKRI, disiplin, dan rela berkorban demi kedaulatan bangsa",
+        "hint": "Komodor Yos Sudarso gugur membela kedaulatan wilayah laut Indonesia di Laut Aru (1962).",
+        "langkah": [
+          "Mengenang jasa pahlawan menumbuhkan rasa syukur dan tanggung jawab menjaga kemerdekaan.",
+          "Pelajar meneruskannya melalui prestasi dan integritas."
+        ]
+      },
+      {
+        "tanya": "Pancasila sebagai 'jiwa bangsa' dan 'sumber motivasi persatuan' memandu warga pelabuhan menyelesaikan perselisihan secara kekeluargaan. Mengapa sikap menjunjung hukum dan musyawarah harus berjalan beriringan?",
+        "opsi": [
+          "Musyawarah membolehkan pelanggaran hukum",
+          "Musyawarah menjaga kerukunan sosial sementara hukum menjamin keadilan dan kepastian bersama",
+          "Hukum meniadakan hak berbicara warga"
+        ],
+        "kunci": "Musyawarah menjaga kerukunan sosial sementara hukum menjamin keadilan dan kepastian bersama",
+        "hint": "Keduanya saling menguatkan dalam negara hukum demokratis Indonesia.",
+        "langkah": [
+          "Dialog damai menyelesaikan persoalan ringan, sedangkan norma hukum menegakkan keadilan saat ada pelanggaran berat.",
+          "Ketertiban masyarakat pun terpelihara."
+        ]
+      },
+      {
+        "tanya": "Pelajar SMP di kota pelabuhan ikut membuat peta digital edukasi keselamatan pantai dan sejarah maritim lokal. Kegiatan ini menunjukkan peran pemuda dalam pelestarian budaya dan apa?",
+        "opsi": [
+          "Mengabaikan pelajaran sekolah",
+          "Menutup akses wisata daerah",
+          "Inovasi literasi kebangsaan yang bermanfaat bagi masyarakat luas"
+        ],
+        "kunci": "Inovasi literasi kebangsaan yang bermanfaat bagi masyarakat luas",
+        "hint": "Memadukan keterampilan teknologi dengan kecintaan pada sejarah dan keselamatan masyarakat.",
+        "langkah": [
+          "Karya kreatif pemuda menghidupkan semangat Sumpah Pemuda di abad ke-21.",
+          "Masyarakat pun mendapat informasi wisata yang aman dan edukatif."
+        ]
+      }
+    ]
+  }
+]

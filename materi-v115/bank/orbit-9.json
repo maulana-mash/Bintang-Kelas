@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-orbit-angka-9",
+    "soal": [
+      {
+        "tanya": "Jarak rata-rata Bumi ke Matahari sekitar 150.000.000 km. Dalam notasi ilmiah (bentuk baku) Planet Angka, jarak tersebut ditulis bagaimana?",
+        "opsi": [
+          "1,5 x 10^8 km",
+          "15 x 10^7 km",
+          "1,5 x 10^7 km"
+        ],
+        "kunci": "1,5 x 10^8 km",
+        "hint": "Notasi ilmiah berbentuk a x 10^n dengan a di antara 1 sampai kurang dari 10.",
+        "langkah": [
+          "Geser koma desimal 8 langkah ke kiri dari 150.000.000 menjadi 1,5.",
+          "Hasil bakunya adalah 1,5 x 10^8 km."
+        ]
+      },
+      {
+        "tanya": "Hitung nilai daya orbit berikut menggunakan sifat eksponen: (2^5 x 2^3) : 2^4.",
+        "opsi": [
+          "32",
+          "16",
+          "8"
+        ],
+        "kunci": "16",
+        "hint": "Pada bilangan pokok sama: perkalian menjumlahkan pangkat, pembagian mengurangkan pangkat.",
+        "langkah": [
+          "Pangkat akhir = 5 + 3 - 4 = 4.",
+          "2^4 = 16."
+        ]
+      },
+      {
+        "tanya": "Lintasan modul roket memenuhi persamaan kuadrat x^2 - 7x + 12 = 0. Himpunan akar-akar persamaan kuadrat tersebut adalah apa?",
+        "opsi": [
+          "{2, 6}",
+          "{-3, -4}",
+          "{3, 4}"
+        ],
+        "kunci": "{3, 4}",
+        "hint": "Faktorkan mencari dua bilangan yang hasil kalinya 12 dan jumlahnya -7: (x - 3)(x - 4) = 0.",
+        "langkah": [
+          "(x - 3)(x - 4) = 0.",
+          "Diperoleh x = 3 atau x = 4."
+        ]
+      },
+      {
+        "tanya": "Titik satelit P(3, -2) pada peta koordinat digeser (ditranslasikan) oleh T(4, 5). Di koordinat mana posisi bayangan P' sekarang?",
+        "opsi": [
+          "(7, 3)",
+          "(7, -7)",
+          "(-1, 3)"
+        ],
+        "kunci": "(7, 3)",
+        "hint": "Translasi menambahkan komponen x dengan 4 dan komponen y dengan 5.",
+        "langkah": [
+          "x' = 3 + 4 = 7 dan y' = -2 + 5 = 3.",
+          "Bayangan satelit berada di P'(7, 3)."
+        ]
+      },
+      {
+        "tanya": "Tangki bahan bakar berbentuk bola berjari-jari 7 dm (pi = 22/7). Berapa dm2 luas permukaan luar bola tangki tersebut?",
+        "opsi": [
+          "308 dm2",
+          "616 dm2",
+          "1.232 dm2"
+        ],
+        "kunci": "616 dm2",
+        "hint": "Luas permukaan bola = 4 x pi x r^2.",
+        "langkah": [
+          "L = 4 x (22/7) x 7 x 7.",
+          "4 x 154 = 616 dm2."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-kata-9",
+    "soal": [
+      {
+        "tanya": "Di perpustakaan planet terdapat teks diskusi tentang kolonisasi Mars: terdapat pendahuluan isu, argumen pro, argumen kontra, dan simpulan. Apa fungsi utama teks diskusi?",
+        "opsi": [
+          "Menceritakan dongeng binatang",
+          "Memaksakan satu pendapat tanpa mendengarkan sisi lain",
+          "Menyajikan minimal dua sudut pandang berbeda secara objektif sebelum memberi jalan tengah"
+        ],
+        "kunci": "Menyajikan minimal dua sudut pandang berbeda secara objektif sebelum memberi jalan tengah",
+        "hint": "Teks diskusi melatih pembaca melihat persoalan kompleks secara adil dan kritis.",
+        "langkah": [
+          "Struktur teks diskusi: isu, argumen mendukung (pro), argumen menentang (kontra), dan simpulan/saran.",
+          "Konjungsi pertentangan seperti 'di sisi lain' dan 'sebaliknya' lazim dipakai."
+        ]
+      },
+      {
+        "tanya": "Pada laporan percobaan fisika orbit tertulis: 'Hasil uji membuktikan bahwa massa benda tidak memengaruhi kecepatan jatuh di ruang hampa.' Unsur kebahasaan teks laporan percobaan yang tampak adalah apa?",
+        "opsi": [
+          "Kalimat kompleks faktual dengan istilah ilmiah objektif",
+          "Kalimat seru ajakan membeli barang",
+          "Ungkapan majas hiperbola"
+        ],
+        "kunci": "Kalimat kompleks faktual dengan istilah ilmiah objektif",
+        "hint": "Laporan percobaan menyampaikan hasil pengujian secara terukur dan logis.",
+        "langkah": [
+          "Teks laporan percobaan memuat tujuan, alat-bahan, langkah, hasil, dan simpulan berbasis bukti.",
+          "Istilah teknis seperti 'massa' dan 'ruang hampa' dipakai tepat."
+        ]
+      },
+      {
+        "tanya": "Bacalah paragraf ini: 'Satelit komunikasi membantu daerah terpencil mengakses internet. Oleh karena itu, pemerataan layanan pendidikan daring kian terbuka.' Konjungsi antarkalimat 'Oleh karena itu' menjaga apa?",
+        "opsi": [
+          "Rima akhir pantun",
+          "Kohesi dan koherensi (kepaduan hubungan akibat antar-kalimat)",
+          "Urutan alfabet kamus"
+        ],
+        "kunci": "Kohesi dan koherensi (kepaduan hubungan akibat antar-kalimat)",
+        "hint": "Kohesi adalah kepaduan bentuk bahasa dan koherensi adalah kepaduan makna antarkalimat dalam paragraf.",
+        "langkah": [
+          "'Oleh karena itu,' selalu berada di awal kalimat diikuti tanda koma dan menyambungkan akibat logis.",
+          "Membuat paragraf mengalir padu dan utuh."
+        ]
+      },
+      {
+        "tanya": "Dalam teks cerita inspiratif tentang perjuangan astronot cilik yang berkali-kali gagal simulasi sebelum akhirnya berhasil, bagian akhir yang memetik pelajaran hidup bagi pembaca disebut apa?",
+        "opsi": [
+          "Identitas surat",
+          "Abstrak data",
+          "Koda"
+        ],
+        "kunci": "Koda",
+        "hint": "Struktur cerita inspiratif: orientasi, perumitan peristiwa, komplikasi, resolusi, dan penutup bermakna ini.",
+        "langkah": [
+          "Koda merangkum hikmah atau pesan inspiratif yang menggugah empati serta semangat pembaca.",
+          "Ciri khas cerita inspiratif kelas 9."
+        ]
+      },
+      {
+        "tanya": "Bedakan fakta dan asumsi pada teks ruang angkasa: 'Wahana antariksa itu meluncur pukul 06.00 WIB, dan mungkin akan menemukan air cair bulan depan.' Bagian manakah yang berupa asumsi?",
+        "opsi": [
+          "Mungkin akan menemukan air cair bulan depan",
+          "Wahana antariksa itu meluncur",
+          "Pukul 06.00 WIB"
+        ],
+        "kunci": "Mungkin akan menemukan air cair bulan depan",
+        "hint": "Asumsi adalah dugaan atau perkiraan yang belum terbukti terjadi (ditandai kata 'mungkin').",
+        "langkah": [
+          "Waktu peluncuran 06.00 WIB adalah fakta terverifikasi.",
+          "Perkiraan temuan bulan depan adalah asumsi/hipotesis."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-explorer-9",
+    "soal": [
+      {
+        "tanya": "Read Koko's report text: 'Satellites are artificial objects placed into orbit around Earth. They are used for communication, weather forecasting, and navigation.' What is the purpose of a report text?",
+        "opsi": [
+          "To retell Koko's personal holiday diary",
+          "To present factual, general information about a class of objects or phenomena",
+          "To entertain readers with a fairy tale"
+        ],
+        "kunci": "To present factual, general information about a class of objects or phenomena",
+        "hint": "Struktur report text: General Classification diikuti Description dalam Simple Present dan Passive Voice.",
+        "langkah": [
+          "Report text mendeskripsikan sesuatu secara umum dan ilmiah (bukan satu objek pribadi).",
+          "Pola pasif 'are used' sering dipakai untuk menonjolkan objektivitas."
+        ]
+      },
+      {
+        "tanya": "Complete Koko's Present Perfect sentence about space exploration: 'Astronauts ... studied Earth's climate from orbit since 1972.'",
+        "opsi": [
+          "did",
+          "has",
+          "have"
+        ],
+        "kunci": "have",
+        "hint": "Subjek jamak ('Astronauts') + keterangan durasi 'since 1972' memakai Present Perfect (have + V3).",
+        "langkah": [
+          "Present Perfect menyatakan aktivitas yang dimulai di masa lalu dan masih berlanjut hingga sekarang.",
+          "Subjek jamak memakai 'have + studied'."
+        ]
+      },
+      {
+        "tanya": "A friend from another galaxy won a science fellowship. Choose the best expression of hope and congratulation.",
+        "opsi": [
+          "Congratulations on your fellowship! I hope your research brings great benefits to everyone.",
+          "You failed the exam yesterday.",
+          "Please pass me the salt."
+        ],
+        "kunci": "Congratulations on your fellowship! I hope your research brings great benefits to everyone.",
+        "hint": "Gabungkan ucapan selamat ('Congratulations') dengan harapan baik ('I hope...').",
+        "langkah": [
+          "Expressions of congratulation and hope/wish lazim dipelajari di kelas 9 SMP.",
+          "Bahasa ramah mempererat persahabatan lintas budaya."
+        ]
+      },
+      {
+        "tanya": "Complete the Second Conditional (unreal/imaginary situation) about space: 'If I had a private spaceship, I ... travel to Saturn's rings.'",
+        "opsi": [
+          "will",
+          "would",
+          "did"
+        ],
+        "kunci": "would",
+        "hint": "Pengandaian khayalan sekarang memakai pola: If + Simple Past ('had'), subjek + would + V1.",
+        "langkah": [
+          "Conditional Type 2 menggambarkan situasi imajinatif atau kecil kemungkinannya terjadi saat ini.",
+          "Pasangan 'If I had...' adalah 'I would travel...'."
+        ]
+      },
+      {
+        "tanya": "Read the space manual step: 'Ensure all solar panels are fully unfolded before activating the transmitter.' What must happen FIRST?",
+        "opsi": [
+          "The satellite must return to Earth",
+          "The transmitter must be turned off forever",
+          "The solar panels must be fully unfolded"
+        ],
+        "kunci": "The solar panels must be fully unfolded",
+        "hint": "Perhatikan kata penghubung waktu 'before activating' (sebelum mengaktifkan pemancar).",
+        "langkah": [
+          "Unfolded = terbuka penuh; panel surya harus terbuka dulu agar listrik cukup untuk pemancar.",
+          "Membaca urutan logis manual sangat penting di kelas 9."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-sains-9",
+    "soal": [
+      {
+        "tanya": "Di laboratorium Planet Sains, sebuah rangkaian uji memiliki hambatan 12 ohm yang dialiri arus listrik 2 ampere. Menurut Hukum Ohm (V = I x R), berapa volt tegangan sumbernya?",
+        "opsi": [
+          "24 volt",
+          "6 volt",
+          "14 volt"
+        ],
+        "kunci": "24 volt",
+        "hint": "Kalikan kuat arus (2 A) dengan hambatan (12 ohm).",
+        "langkah": [
+          "V = I x R = 2 A x 12 ohm.",
+          "Hasilnya adalah 24 volt."
+        ]
+      },
+      {
+        "tanya": "Tiga buah resistor masing-masing bernilai 6 ohm dipasang paralel pada panel satelit. Berapa ohm hambatan pengganti total (R paralel) ketiga resistor itu?",
+        "opsi": [
+          "18 ohm",
+          "2 ohm",
+          "3 ohm"
+        ],
+        "kunci": "2 ohm",
+        "hint": "1/Rp = 1/6 + 1/6 + 1/6 = 3/6, lalu balik pecahannya (6 : 3).",
+        "langkah": [
+          "1/Rp = 3/6 = 1/2.",
+          "Maka Rp = 2 ohm (hambatan paralel selalu lebih kecil dari tiap resistornya)."
+        ]
+      },
+      {
+        "tanya": "Sebuah kotak instrumen bermassa 20 kg (berat 200 N) memiliki luas alas 0,5 m2 diletakkan di lantai lab. Berapa Pascal (N/m2) tekanan yang diberikan kotak pada lantai?",
+        "opsi": [
+          "40 Pa",
+          "100 Pa",
+          "400 Pa"
+        ],
+        "kunci": "400 Pa",
+        "hint": "Gunakan rumus tekanan zat padat P = F : A (200 : 0,5).",
+        "langkah": [
+          "P = 200 N : 0,5 m2 = 200 x 2.",
+          "Hasilnya adalah 400 N/m2 (400 Pascal)."
+        ]
+      },
+      {
+        "tanya": "Dalam tubuh astronot, saat suhu kabin meningkat, otak memicu kelenjar keringat mengeluarkan keringat agar suhu tubuh tetap stabil sekitar 37°C. Mekanisme menjaga kestabilan kondisi internal tubuh ini disebut apa?",
+        "opsi": [
+          "Homeostasis",
+          "Metamorfosis",
+          "Fotosintesis"
+        ],
+        "kunci": "Homeostasis",
+        "hint": "Koordinasi sistem saraf dan hormon untuk menjaga suhu, kadar gula, serta cairan tubuh tetap seimbang.",
+        "langkah": [
+          "Homeostasis memastikan organ tubuh bekerja optimal meski lingkungan luar berubah.",
+          "Pengatur suhu tubuh terletak di bagian otak bernama hipotalamus."
+        ]
+      },
+      {
+        "tanya": "Dua muatan listrik statis sejenis (positif dan positif) didekatkan di ruang uji lab. Menurut Hukum Coulomb, gaya elektrostatis yang timbul dan pengaruh jika jaraknya diperdekat adalah apa?",
+        "opsi": [
+          "Saling tarik-menarik, dan gaya hilang saat dekat",
+          "Saling tolak-menolak, dan gaya makin besar saat jarak diperdekat",
+          "Tidak ada gaya apa pun"
+        ],
+        "kunci": "Saling tolak-menolak, dan gaya makin besar saat jarak diperdekat",
+        "hint": "Gaya Coulomb berbanding terbalik dengan kuadrat jarak (F = k q1 q2 / r^2).",
+        "langkah": [
+          "Muatan senama tolak-menolak; muatan tak senama tarik-menarik.",
+          "Semakin kecil jarak r, gaya Coulomb meningkat tajam."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-harmoni-9",
+    "soal": [
+      {
+        "tanya": "Pembukaan UUD NRI Tahun 1945 mengandung empat Pokok Pikiran yang sebenarnya merupakan pancaran langsung dari sila-sila Pancasila. Pokok Pikiran pertama tentang 'negara persatuan' merupakan penjabaran sila keberapa?",
+        "opsi": [
+          "Sila keempat",
+          "Sila pertama",
+          "Sila ketiga: Persatuan Indonesia"
+        ],
+        "kunci": "Sila ketiga: Persatuan Indonesia",
+        "hint": "Pokok Pikiran I = persatuan (sila 3), II = keadilan sosial (sila 5), III = kedaulatan rakyat (sila 4), IV = ketuhanan & kemanusiaan (sila 1 & 2).",
+        "langkah": [
+          "Keempat Pokok Pikiran Pembukaan UUD 1945 menghubungkan Pancasila langsung ke pasal-pasal UUD 1945.",
+          "Negara melindungi segenap bangsa dan seluruh tumpah darah Indonesia."
+        ]
+      },
+      {
+        "tanya": "Dalam sistem ketatanegaraan Indonesia setelah amandemen UUD 1945, lembaga negara yang menjalankan kekuasaan eksekutif (pemerintahan) sekaligus kepala negara adalah siapa?",
+        "opsi": [
+          "Presiden Republik Indonesia",
+          "Badan Pemeriksa Keuangan (BPK)",
+          "Mahkamah Konstitusi (MK)"
+        ],
+        "kunci": "Presiden Republik Indonesia",
+        "hint": "Indonesia menganut sistem pemerintahan presidensial di mana presiden dipilih langsung oleh rakyat.",
+        "langkah": [
+          "Pembagian kekuasaan: legislatif (MPR, DPR, DPD), eksekutif (Presiden), yudikatif (MA, MK, KY), dan eksaminatif (BPK).",
+          "Prinsip checks and balances mencegah kekuasaan absolut."
+        ]
+      },
+      {
+        "tanya": "Pasal 28E ayat (3) UUD NRI 1945 menjamin kemerdekaan berserikat, berkumpul, dan mengeluarkan pendapat. Bagaimana batas tanggung jawab moral dan hukum saat menyampaikan pendapat di ruang publik maupun digital?",
+        "opsi": [
+          "Bebas menghina dan menyebar data pribadi siapa saja",
+          "Disampaikan secara santun, berbasis fakta, menghormati hak orang lain, dan tidak menyebar fitnah",
+          "Boleh merusak fasilitas umum saat protes"
+        ],
+        "kunci": "Disampaikan secara santun, berbasis fakta, menghormati hak orang lain, dan tidak menyebar fitnah",
+        "hint": "Pasal 28J ayat (2) UUD 1945 mengingatkan bahwa kebebasan seseorang dibatasi oleh hak asasi orang lain dan hukum.",
+        "langkah": [
+          "Demokrasi Pancasila menjunjung kebebasan yang bertanggung jawab.",
+          "Kritik konstruktif membangun kemajuan tanpa merusak persatuan."
+        ]
+      },
+      {
+        "tanya": "Di Planet Harmoni, tim merancang kesepakatan yang menjunjung hak asasi setiap anggota. Dalam kehidupan bernegara, lembaga negara yang khusus memeriksa pengelolaan dan tanggung jawab keuangan negara adalah apa?",
+        "opsi": [
+          "DPD",
+          "Komisi Yudisial (KY)",
+          "BPK (Badan Pemeriksa Keuangan)"
+        ],
+        "kunci": "BPK (Badan Pemeriksa Keuangan)",
+        "hint": "Diatur dalam Pasal 23E UUD NRI 1945 sebagai lembaga bebas dan mandiri pemeriksa anggaran negara.",
+        "langkah": [
+          "BPK memastikan dana APBN dan APBD digunakan secara jujur, efisien, dan dapat dipertanggungjawabkan.",
+          "Transparansi anggaran mendukung terwujudnya keadilan sosial."
+        ]
+      },
+      {
+        "tanya": "Indonesia aktif berperan di Perserikatan Bangsa-Bangsa (PBB) melalui pengiriman Pasukan Garuda untuk misi perdamaian dunia. Peran ini melaksanakan amanat Pembukaan UUD 1945 alinea keberapa?",
+        "opsi": [
+          "Alinea keempat tentang ikut melaksanakan ketertiban dunia",
+          "Alinea kedua saja",
+          "Pasal penutup tambahan"
+        ],
+        "kunci": "Alinea keempat tentang ikut melaksanakan ketertiban dunia",
+        "hint": "Berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial.",
+        "langkah": [
+          "Misi perdamaian PBB oleh Kontingen Garuda mengharumkan nama Indonesia di kancah internasional.",
+          "Mencerminkan politik luar negeri bebas aktif."
+        ]
+      }
+    ]
+  }
+]

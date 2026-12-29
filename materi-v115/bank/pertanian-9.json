@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-pertanian-angka-9",
+    "soal": [
+      {
+        "tanya": "Di Kincir Emas, sebuah corong penggilingan berbentuk kerucut berdiameter 14 dm dan panjang garis pelukis 10 dm (pi = 22/7). Berapa dm2 luas selimut corong kerucut tersebut?",
+        "opsi": [
+          "440 dm2",
+          "220 dm2",
+          "154 dm2"
+        ],
+        "kunci": "220 dm2",
+        "hint": "Jari-jari r = 14 : 2 = 7 dm; luas selimut kerucut = pi x r x s.",
+        "langkah": [
+          "Luas selimut = (22/7) x 7 x 10.",
+          "22 x 10 = 220 dm2."
+        ]
+      },
+      {
+        "tanya": "Keuntungan harian kios Pasar Pelangi dimodelkan fungsi kuadrat U(x) = -x^2 + 10x + 20 (dalam ribu rupiah). Berapa ribu rupiah keuntungan maksimum yang dapat dicapai?",
+        "opsi": [
+          "50 (Rp50.000)",
+          "25 (Rp25.000)",
+          "45 (Rp45.000)"
+        ],
+        "kunci": "45 (Rp45.000)",
+        "hint": "Cari sumbu simetri x = -10 / (2 x (-1)) = 5, lalu hitung U(5) = -(5^2) + 10(5) + 20.",
+        "langkah": [
+          "x puncak = 5.",
+          "U(5) = -25 + 50 + 20 = 45 (Rp45.000)."
+        ]
+      },
+      {
+        "tanya": "Dua petak kebun berbentuk persegi panjang saling sebangun. Petak pertama berukuran 12 m x 8 m. Jika panjang petak kedua 18 m, berapa meter lebar petak kedua?",
+        "opsi": [
+          "12 meter",
+          "14 meter",
+          "10 meter"
+        ],
+        "kunci": "12 meter",
+        "hint": "Perbandingan sisi bersesuaian sama: lebar2 / 8 = 18 / 12 = 3 / 2.",
+        "langkah": [
+          "Skala = 18 : 12 = 1,5.",
+          "Lebar2 = 1,5 x 8 = 12 meter."
+        ]
+      },
+      {
+        "tanya": "Bentuk sederhana dari operasi bentuk akar kebutuhan pupuk 3 akar(12) + 2 akar(27) adalah apa?",
+        "opsi": [
+          "5 akar(39)",
+          "12 akar(3)",
+          "10 akar(3)"
+        ],
+        "kunci": "12 akar(3)",
+        "hint": "Ubah akar(12) = 2 akar(3) dan akar(27) = 3 akar(3), lalu kalikan koefisiennya dan jumlahkan.",
+        "langkah": [
+          "3(2 akar(3)) + 2(3 akar(3)) = 6 akar(3) + 6 akar(3).",
+          "Hasilnya adalah 12 akar(3)."
+        ]
+      },
+      {
+        "tanya": "Pada peta koordinat lahan, titik kincir P(3, 2) ditranslasikan oleh T(-5, 4) lalu hasilnya direfleksikan terhadap sumbu-X. Di mana koordinat akhir titik P''?",
+        "opsi": [
+          "(2, -6)",
+          "(-2, 6)",
+          "(-2, -6)"
+        ],
+        "kunci": "(-2, -6)",
+        "hint": "Lakukan translasi terlebih dahulu dengan menjumlahkan masing-masing komponen koordinat, lalu balik tanda ordinat y saat dicerminkan terhadap sumbu-X.",
+        "langkah": [
+          "P' = (-2, 6).",
+          "Refleksi sumbu-X mengubah (-2, 6) menjadi P''(-2, -6)."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-kata-9",
+    "soal": [
+      {
+        "tanya": "Pada teks diskusi mengenai pemakaian pestisida sintetis versus pertanian organik, penulis mencantumkan data hasil panen jangka pendek dan data kesehatan tanah jangka panjang. Apa tujuan penyajian data di kedua sisi?",
+        "opsi": [
+          "Menjaga objektivitas argumen pro maupun kontra agar simpulan tidak bias sepihak",
+          "Membuat pembaca bingung memilih fakta",
+          "Menyembunyikan dampak kesehatan"
+        ],
+        "kunci": "Menjaga objektivitas argumen pro maupun kontra agar simpulan tidak bias sepihak",
+        "hint": "Argumen berbasis data pada kedua belah pihak adalah standar teks diskusi berkualitas.",
+        "langkah": [
+          "Pembaca dapat menimbang efektivitas jangka pendek dan keberlanjutan jangka panjang secara jernih.",
+          "Simpulan dapat menyarankan pengendalian hama terpadu (PHT) ramah lingkungan."
+        ]
+      },
+      {
+        "tanya": "Di Rumah Embun, Koko menulis teks laporan percobaan fermentasi pupuk organik cair (POC) dari sisa buah. Pada bagian 'Langkah Kerja', bentuk kalimat apakah yang paling tepat digunakan?",
+        "opsi": [
+          "Kalimat puisi bersajak bebas",
+          "Kalimat imperatif berurutan atau kalimat aktif pasif prosedural yang lugas dengan takaran tepat",
+          "Kalimat percakapan santai tanpa takaran"
+        ],
+        "kunci": "Kalimat imperatif berurutan atau kalimat aktif pasif prosedural yang lugas dengan takaran tepat",
+        "hint": "Takaran bahan (ml/gram) dan lama fermentasi (hari) harus ditulis jelas agar percobaan berhasil.",
+        "langkah": [
+          "Ketepatan langkah dan ukuran menentukan keberhasilan fermentasi tanpa pembusukan berbau.",
+          "Ciri kebahasaan teks laporan percobaan bersifat operasional dan presisi."
+        ]
+      },
+      {
+        "tanya": "Bacalah paragraf ini: 'Petani milenial memanfaatkan aplikasi pemantau kelembapan tanah berbasis ponsel. Meskipun demikian, pendampingan penyuluh lapangan tetap dibutuhkan di desa.' Konjungsi antarkalimat 'Meskipun demikian,' menyatakan apa?",
+        "opsi": [
+          "Hubungan urutan angka",
+          "Hubungan sebab langsung",
+          "Hubungan pertentangan/konsesif antarkalimat"
+        ],
+        "kunci": "Hubungan pertentangan/konsesif antarkalimat",
+        "hint": "Menunjukkan kemajuan teknologi aplikasi tidak serta-merta menghapus peran penting penyuluh manusia.",
+        "langkah": [
+          "'Meskipun demikian,' selalu berada di awal kalimat dan diikuti tanda koma sesuai EYD V.",
+          "Memperkaya kohesi teks argumentatif kelas 9."
+        ]
+      },
+      {
+        "tanya": "Pada sebuah cerita inspiratif tentang kelompok pemuda desa yang mengolah limbah sekam padi menjadi briket energi bersih hingga menaikkan ekonomi warga, bagian ketika masalah penolakan awal berubah menjadi dukungan luas disebut apa?",
+        "opsi": [
+          "Resolusi",
+          "Orientasi",
+          "Identitas karya"
+        ],
+        "kunci": "Resolusi",
+        "hint": "Tahap penyelesaian masalah saat kerja keras tokoh membuahkan hasil positif.",
+        "langkah": [
+          "Resolusi meredakan konflik cerita inspiratif sebelum ditutup refleksi moral pada koda.",
+          "Menginspirasi pembaca melihat peluang di sekitar."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut yang merupakan asumsi (belum terbukti faktanya) dalam bacaan tentang Pasar Pelangi?",
+        "opsi": [
+          "Pasar Pelangi buka setiap hari mulai pukul 06.00 WIB.",
+          "Penjualan buah organik diperkirakan akan naik dua kali lipat jika cuaca bulan depan selalu cerah.",
+          "Kemarin Koko menjual 25 kg tomat kepada 18 pembeli."
+        ],
+        "kunci": "Penjualan buah organik diperkirakan akan naik dua kali lipat jika cuaca bulan depan selalu cerah.",
+        "hint": "Perhatikan penanda perkiraan masa depan 'diperkirakan akan' dan syarat 'jika'.",
+        "langkah": [
+          "Asumsi adalah dugaan yang mungkin terjadi berdasarkan kondisi tertentu, bukan fakta yang sudah berlangsung.",
+          "Dua opsi lain adalah fakta jadwal dan data transaksi kemarin."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-explorer-9",
+    "soal": [
+      {
+        "tanya": "Read this report text excerpt: 'Hydroponics is a method of growing plants in nutrient-rich water without soil. It uses up to 90% less water than conventional farming because the water is recirculated.' Why does hydroponics save water?",
+        "opsi": [
+          "Because it only grows dry stones",
+          "Because hydroponic plants never need water",
+          "Because the nutrient water is recirculated (digunakan berulang secara bersirkulasi)"
+        ],
+        "kunci": "Because the nutrient water is recirculated (digunakan berulang secara bersirkulasi)",
+        "hint": "Lihat alasan setelah kata 'because' pada kalimat kedua.",
+        "langkah": [
+          "Recirculated = dialirkan berulang kembali dalam sistem tertutup sehingga sedikit yang terbuang.",
+          "Report text memaparkan keunggulan metode pertanian modern secara objektif."
+        ]
+      },
+      {
+        "tanya": "Complete the procedure tip for organic composting: 'Turn the compost pile once a week so that oxygen ... reach the microbes inside.'",
+        "opsi": [
+          "can",
+          "was",
+          "had"
+        ],
+        "kunci": "can",
+        "hint": "Modal kemampuan dalam Present Tense setelah konjungsi tujuan 'so that' (agar).",
+        "langkah": [
+          "'So that oxygen can reach...' artinya agar oksigen dapat mencapai mikroba pengurai.",
+          "Oksigen mempercepat pengomposan tanpa bau busuk."
+        ]
+      },
+      {
+        "tanya": "Complete the Present Perfect sentence: 'Our school garden club ... harvested over 50 kilograms of organic spinach this semester.'",
+        "opsi": [
+          "have",
+          "has",
+          "did"
+        ],
+        "kunci": "has",
+        "hint": "Subjek tunggal ('Our school garden club' = satu klub) + V3 ('harvested') memakai 'has'.",
+        "langkah": [
+          "Present Perfect menyatakan pencapaian dalam rentang waktu yang belum berakhir ('this semester').",
+          "Subjek tunggal memakai 'has harvested'."
+        ]
+      },
+      {
+        "tanya": "Pipi says, 'I wish every school had a small vegetable garden.' Choose the best expression of agreement.",
+        "opsi": [
+          "Carrots grow underground yesterday.",
+          "No, I bought a blue shirt.",
+          "I couldn't agree more! Students learn science and healthy eating directly from it."
+        ],
+        "kunci": "I couldn't agree more! Students learn science and healthy eating directly from it.",
+        "hint": "'I couldn't agree more!' adalah idiom bahasa Inggris yang berarti sangat setuju sekali.",
+        "langkah": [
+          "Meski ada kata 'couldn't', maknanya persetujuan paling kuat (tidak mungkin lebih setuju lagi).",
+          "Ungkapan idiomatik ini memperkaya percakapan kelas 9."
+        ]
+      },
+      {
+        "tanya": "Rewrite into passive voice: 'Farmers ferment soybeans with Rhizopus mold to make tempeh.' ke 'Soybeans ... with Rhizopus mold to make tempeh.'",
+        "opsi": [
+          "are fermented",
+          "is fermented",
+          "fermenting"
+        ],
+        "kunci": "are fermented",
+        "hint": "Subjek jamak ('Soybeans') pada Simple Present Passive memakai 'are + Verb 3'.",
+        "langkah": [
+          "Ferment ke fermented (V3).",
+          "'Are fermented' berarti difermentasikan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-sains-9",
+    "soal": [
+      {
+        "tanya": "Di kebun percobaan, Koko menyilangkan kacang ercis biji bulat kuning (BBKK) dengan biji kisut hijau (bbkk) menurut Hukum Mendel II (persilangan dihibrid). Jika F1 (BbKk) disilangkan sesamanya, perbandingan fenotipe F2 adalah berapa?",
+        "opsi": [
+          "3 : 1",
+          "9 : 3 : 3 : 1",
+          "1 : 2 : 1"
+        ],
+        "kunci": "9 : 3 : 3 : 1",
+        "hint": "Dari 16 kotak papan Punnett persilangan dua sifat beda (dihibrid dominansi penuh): 9 bulat kuning, 3 bulat hijau, 3 kisut kuning, 1 kisut hijau.",
+        "langkah": [
+          "Hukum II Mendel (pengelompokan bebas alel) menghasilkan rasio klasik 9 : 3 : 3 : 1 pada F2 dihibrid.",
+          "Sifat unggul yang diinginkan petani dapat diseleksi dari hasil persilangan ini."
+        ]
+      },
+      {
+        "tanya": "Dalam bioteknologi modern pertanian, ilmuwan menyisipkan gen tahan hama tertentu dari bakteri ke dalam tanaman jagung menggunakan teknik DNA rekombinan. Tanaman hasil rekayasa genetika ini disebut apa?",
+        "opsi": [
+          "Tanaman cangkok tradisional",
+          "Tanaman hidroponik biasa",
+          "Tanaman transgenik (GMO)"
+        ],
+        "kunci": "Tanaman transgenik (GMO)",
+        "hint": "Trans = pindah, gen = materi genetik; melibatkan pemindahan gen antarspecies di laboratorium molekuler.",
+        "langkah": [
+          "Bioteknologi modern bekerja di tingkat DNA/gen untuk menghasilkan sifat unggul seperti tahan hama atau kekeringan.",
+          "Penerapannya tetap melalui uji keamanan pangan dan ekologi ketat."
+        ]
+      },
+      {
+        "tanya": "Petani Koko mengukur keasaman tanah kebun dan mendapati pH tanah 5,0 (terlalu asam bagi tanaman jagung yang menyukai pH 6,5-7,0). Untuk menetralkan tanah asam, petani menaburkan kapur pertanian (dolomit) yang bersifat apa?",
+        "opsi": [
+          "Bersifat basa (menetralkan kelebihan asam tanah)",
+          "Bersifat asam kuat",
+          "Bersifat logam berat"
+        ],
+        "kunci": "Bersifat basa (menetralkan kelebihan asam tanah)",
+        "hint": "Ingat reaksi netralisasi: asam dinetralkan oleh zat bersifat basa.",
+        "langkah": [
+          "Kapur pertanian (CaCO3/dolomit) menaikkan pH tanah asam menuju netral sehingga akar lebih mudah menyerap unsur hara.",
+          "Penerapan langsung konsep asam-basa kimia dalam pertanian."
+        ]
+      },
+      {
+        "tanya": "Pada perkecambahan biji kacang hijau di Rumah Embun, saat kotiledon (keping biji) terangkat naik ke atas permukaan tanah karena pemanjangan hipokotil, tipe perkecambahan ini disebut apa?",
+        "opsi": [
+          "Perkecambahan hipogeal",
+          "Perkecambahan epigeal",
+          "Reproduksi spora"
+        ],
+        "kunci": "Perkecambahan epigeal",
+        "hint": "Epi = di atas permukaan tanah (kacang hijau, kedelai); hipo = tetap di bawah tanah (jagung, kacang kapri).",
+        "langkah": [
+          "Epigeal mengangkat kotiledon ke atas tanah; hipogeal meninggalkan kotiledon tetap di dalam tanah.",
+          "Perkecambahan dimulai saat biji menyerap air (imbibisi) yang mengaktifkan enzim pertumbuhan."
+        ]
+      },
+      {
+        "tanya": "Pengolahan limbah kotoran ternak dan sisa organik kebun di dalam tangki kedap udara oleh bakteri metanogen menghasilkan gas metana (CH4) untuk memasak dan pembangkit listrik desa. Energi alternatif ini disebut apa?",
+        "opsi": [
+          "Gas nitrogen cair",
+          "Bensin fosil",
+          "Biogas"
+        ],
+        "kunci": "Biogas",
+        "hint": "Teknologi ramah lingkungan yang mengubah limbah peternakan menjadi bahan bakar gas bersih sekaligus pupuk organik sisa.",
+        "langkah": [
+          "Biogas mengurangi ketergantungan pada kayu bakar dan gas fosil serta mengurangi pencemaran limbah ternak.",
+          "Ampas keluaran digester biogas (slurry) sangat kaya hara untuk pupuk kebun."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-harmoni-9",
+    "soal": [
+      {
+        "tanya": "Kebijakan ketahanan pangan nasional dijalankan Presiden dibantu para menteri negara. Berdasarkan Pasal 17 UUD NRI 1945, menteri negara diangkat dan bertanggung jawab kepada siapa?",
+        "opsi": [
+          "Presiden Republik Indonesia",
+          "Ketua Mahkamah Konstitusi",
+          "Bupati setempat"
+        ],
+        "kunci": "Presiden Republik Indonesia",
+        "hint": "Sesuai ciri sistem presidensial yang diatur pada Pasal 17 UUD NRI 1945.",
+        "langkah": [
+          "Menteri adalah pembantu Presiden yang memimpin bidang urusan pemerintahan tertentu.",
+          "Diangkat dan diberhentikan oleh Presiden."
+        ]
+      },
+      {
+        "tanya": "Setiap petani dan warga desa berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan sebagaimana tercantum dalam Pasal 27 ayat (2) UUD NRI 1945. Kewajiban negara untuk mewujudkan hak ini di bidang pertanian adalah apa?",
+        "opsi": [
+          "Membiarkan tengkulak menindas petani tanpa aturan",
+          "Menyediakan infrastruktur irigasi, akses pupuk adil, penyuluhan, dan perlindungan harga panen petani",
+          "Menutup akses jalan desa menuju pasar"
+        ],
+        "kunci": "Menyediakan infrastruktur irigasi, akses pupuk adil, penyuluhan, dan perlindungan harga panen petani",
+        "hint": "Negara hadir memastikan sektor pangan menyejahterakan petani sekaligus menjangkau seluruh rakyat.",
+        "langkah": [
+          "Kesejahteraan petani adalah bagian vital dari keadilan sosial (Pokok Pikiran II Pembukaan UUD 1945).",
+          "Pelajar ikut menghargai dengan mendukung pangan lokal."
+        ]
+      },
+      {
+        "tanya": "Ketahanan pangan nasional merupakan salah satu pilar penting ketahanan dan bela negara nonmiliter. Mengapa kemandirian pangan membuat kedaulatan bangsa Indonesia lebih kuat di pergaulan internasional?",
+        "opsi": [
+          "Karena negara tidak perlu meneliti benih unggul",
+          "Karena melarang hubungan dagang dengan negara sahabat",
+          "Karena bangsa tidak mudah bergantung atau ditekan pihak luar saat terjadi krisis pangan dunia"
+        ],
+        "kunci": "Karena bangsa tidak mudah bergantung atau ditekan pihak luar saat terjadi krisis pangan dunia",
+        "hint": "Bangsa yang mampu memberi makan rakyatnya sendiri memiliki posisi tawar berdaulat dan stabil.",
+        "langkah": [
+          "Diversifikasi pangan lokal dan teknologi pertanian modern memperkuat ketahanan pangan NKRI.",
+          "Menjadi bukti nyata cita-cita bangsa yang merdeka, bersatu, berdaulat, adil, dan makmur."
+        ]
+      },
+      {
+        "tanya": "Ketika petani desa ingin mengusulkan perbaikan saluran irigasi rusak melalui forum musyawarah perencanaan pembangunan desa (Musrenbangdes), bentuk partisipasi publik ini mencerminkan pelaksanaan demokrasi apa?",
+        "opsi": [
+          "Demokrasi Pancasila yang partisipatif dan berpihak pada kebutuhan nyata masyarakat",
+          "Sistem otoriter satu arah",
+          "Pengabaian aspirasi warga desa"
+        ],
+        "kunci": "Demokrasi Pancasila yang partisipatif dan berpihak pada kebutuhan nyata masyarakat",
+        "hint": "Musrenbang memberi kesempatan warga menyampaikan usulan prioritas pembangunan dari tingkat desa hingga nasional.",
+        "langkah": [
+          "Musyawarah perencanaan membuat penggunaan anggaran desa tepat guna dan transparan.",
+          "Warga ikut mengawal pelaksanaannya bersama."
+        ]
+      },
+      {
+        "tanya": "Di Titian Bebek, warga lintas generasi (orang tua dan pemuda) bergotong royong merawat saluran air dan lingkungan desa. Bagaimana cara generasi muda kelas 9 menjaga semangat gotong royong tetap relevan di masa depan?",
+        "opsi": [
+          "Menyerahkan seluruh kerja sosial hanya kepada orang tua",
+          "Memadukan nilai solidaritas tatap muka dengan keterampilan organisasi dan teknologi modern",
+          "Menganggap gotong royong sudah ketinggalan zaman"
+        ],
+        "kunci": "Memadukan nilai solidaritas tatap muka dengan keterampilan organisasi dan teknologi modern",
+        "hint": "Teknologi membantu koordinasi, namun kepedulian nyata tetap hadir langsung di tengah masyarakat.",
+        "langkah": [
+          "Gotong royong adalah saripati Pancasila yang menjaga keutuhan sosial masyarakat Indonesia.",
+          "Pemuda menjadi penerus sekaligus pembaru semangat kebersamaan."
+        ]
+      }
+    ]
+  }
+]

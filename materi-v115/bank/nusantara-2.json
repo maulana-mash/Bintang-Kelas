@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-nusantara-angka-2",
+    "soal": [
+      {
+        "tanya": "Di perkampungan adat terdapat 4 Rumah Gadang. Masing-masing Rumah Gadang memiliki 6 gonjong pada atapnya. Berapa jumlah semua gonjong itu?",
+        "opsi": [
+          "20 gonjong",
+          "24 gonjong",
+          "28 gonjong"
+        ],
+        "kunci": "24 gonjong",
+        "hint": "Jumlahkan 6 secara berulang sebanyak 4 kali.",
+        "langkah": [
+          "4 x 6 = 6 + 6 + 6 + 6.",
+          "Hasilnya adalah 24 gonjong."
+        ]
+      },
+      {
+        "tanya": "Penjaga desa wisata menata 35 bendera merah putih dan 28 bendera hias warna-warni di halaman Rumah Gadang. Berapa jumlah semua bendera itu?",
+        "opsi": [
+          "53 bendera",
+          "65 bendera",
+          "63 bendera"
+        ],
+        "kunci": "63 bendera",
+        "hint": "Jumlahkan satuan 5 + 8 = 13 lalu simpan 1 ke puluhan.",
+        "langkah": [
+          "Satuan: 5 + 8 = 13 (tulis 3 simpan 1).",
+          "Puluhan: 3 + 2 + 1 = 6, jadi 63 bendera."
+        ]
+      },
+      {
+        "tanya": "Seorang pengrajin memiliki 20 helai kain songket yang akan disimpan sama banyak ke dalam 4 lemari kayu. Berapa helai kain di tiap lemari?",
+        "opsi": [
+          "5 helai",
+          "4 helai",
+          "6 helai"
+        ],
+        "kunci": "5 helai",
+        "hint": "Bagi 20 dengan 4 menggunakan fakta perkalian 4.",
+        "langkah": [
+          "20 : 4 = 5.",
+          "Setiap lemari menyimpan 5 helai kain songket."
+        ]
+      },
+      {
+        "tanya": "Panjang teras Rumah Gadang adalah 9 meter, sedangkan panjang lumbung padi di depannya adalah 3 meter. Berapa meter selisih panjang keduanya?",
+        "opsi": [
+          "12 meter",
+          "6 meter",
+          "5 meter"
+        ],
+        "kunci": "6 meter",
+        "hint": "Selisih dicari dengan mengurangkan ukuran lebih panjang dengan yang lebih pendek.",
+        "langkah": [
+          "9 - 3 = 6 meter.",
+          "Teras Rumah Gadang lebih panjang 6 meter daripada lumbung."
+        ]
+      },
+      {
+        "tanya": "Di pasar kerajinan dekat Rumah Gadang, harga 1 gantungan kunci miniatur gonjong adalah Rp2.000. Jika Koko membeli 3 buah, berapa uang yang harus dibayar?",
+        "opsi": [
+          "Rp5.000",
+          "Rp8.000",
+          "Rp6.000"
+        ],
+        "kunci": "Rp6.000",
+        "hint": "Jumlahkan Rp2.000 sebanyak tiga kali.",
+        "langkah": [
+          "Rp2.000 + Rp2.000 + Rp2.000 = Rp6.000.",
+          "Total pembayaran adalah Rp6.000."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-kata-2",
+    "soal": [
+      {
+        "tanya": "Bacalah teks singkat ini: 'Kedua ujung atap Tongkonan melengkung tinggi mirip perahu. Di bawah lantainya berdiri tiang-tiang kayu yang kuat.' Apa isi utama bacaan tersebut?",
+        "opsi": [
+          "Ciri bentuk atap dan tiang penyangga rumah adat Tongkonan",
+          "Cara memasak nasi goreng di dapur",
+          "Jadwal keberangkatan kapal laut"
+        ],
+        "kunci": "Ciri bentuk atap dan tiang penyangga rumah adat Tongkonan",
+        "hint": "Perhatikan benda dan bagian-bagian yang digambarkan dalam kedua kalimat.",
+        "langkah": [
+          "Kalimat pertama menggambarkan atap Tongkonan dan kalimat kedua menggambarkan tiangnya.",
+          "Jadi teks tersebut menjelaskan ciri bangunan Tongkonan."
+        ]
+      },
+      {
+        "tanya": "Pada kalimat 'Tiang kayu menopang lantai Tongkonan.', apa arti kata 'menopang'?",
+        "opsi": [
+          "Mendorong jatuh ke samping",
+          "Menyangga dari bawah agar tidak roboh",
+          "Menutupi dari atas"
+        ],
+        "kunci": "Menyangga dari bawah agar tidak roboh",
+        "hint": "Bayangkan tugas kaki meja atau tiang rumah di bawah lantai.",
+        "langkah": [
+          "Menopang berarti menyokong atau menyangga beban dari bawah.",
+          "Berkat tiang kayu, lantai Tongkonan berdiri kokoh di atas tanah."
+        ]
+      },
+      {
+        "tanya": "Susun kata berikut menjadi kalimat yang benar: 'Toraja - berasal - Tongkonan - dari'.",
+        "opsi": [
+          "Dari Toraja Tongkonan berasal.",
+          "Toraja berasal dari Tongkonan.",
+          "Tongkonan berasal dari Toraja."
+        ],
+        "kunci": "Tongkonan berasal dari Toraja.",
+        "hint": "Mulai dengan nama rumah adatnya lalu kata 'berasal dari'.",
+        "langkah": [
+          "Subjeknya adalah Tongkonan.",
+          "Kalimat bakunya 'Tongkonan berasal dari Toraja.'."
+        ]
+      },
+      {
+        "tanya": "Pilih kata tanya yang tepat untuk melengkapi kalimat: '... bentuk atap rumah adat Tongkonan?' jika jawabannya 'melengkung mirip perahu'.",
+        "opsi": [
+          "Bagaimana",
+          "Siapa",
+          "Kapan"
+        ],
+        "kunci": "Bagaimana",
+        "hint": "Kata tanya ini dipakai menanyakan rupa, bentuk, atau keadaan.",
+        "langkah": [
+          "'Bagaimana' dipakai untuk menanyakan keadaan atau gambaran bentuk sesuatu.",
+          "'Siapa' untuk orang dan 'kapan' untuk waktu."
+        ]
+      },
+      {
+        "tanya": "Lantai rumah Tongkonan berada tinggi di atas tanah. Kata yang berlawanan makna dengan 'di atas' adalah apa?",
+        "opsi": [
+          "Di samping",
+          "Di bawah",
+          "Di depan"
+        ],
+        "kunci": "Di bawah",
+        "hint": "Kebalikan arah vertikal dari atas.",
+        "langkah": [
+          "Lawan kata di atas adalah di bawah.",
+          "Tiang kayu berada di bawah lantai rumah."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-explorer-2",
+    "soal": [
+      {
+        "tanya": "Read this description: 'Honai has a round wooden wall and a thick grass roof.' What material is the roof made of?",
+        "opsi": [
+          "Iron (besi)",
+          "Glass (kaca)",
+          "Grass (jerami atau rumput kering)"
+        ],
+        "kunci": "Grass (jerami atau rumput kering)",
+        "hint": "Lihat kata sebelum 'roof' pada kalimat bahasa Inggris tersebut.",
+        "langkah": [
+          "'Thick grass roof' berarti atap jerami atau rumput kering yang tebal.",
+          "Bahan alami ini menjaga bagian dalam Honai tetap hangat."
+        ]
+      },
+      {
+        "tanya": "Honai stands in the cool mountains of Papua. What does 'mountain' mean in Indonesian?",
+        "opsi": [
+          "Gunung",
+          "Pantai",
+          "Sawah"
+        ],
+        "kunci": "Gunung",
+        "hint": "Dataran tinggi yang udaranya sejuk dan dingin.",
+        "langkah": [
+          "Mountain berarti gunung.",
+          "Udara di pegunungan Papua terasa dingin sehingga Honai dirancang hangat."
+        ]
+      },
+      {
+        "tanya": "Complete the sentence about Honai: 'People feel ... inside the Honai when the night is cold.'",
+        "opsi": [
+          "wet",
+          "warm",
+          "angry"
+        ],
+        "kunci": "warm",
+        "hint": "Rasa nyaman yang dicari ketika udara malam di luar dingin.",
+        "langkah": [
+          "Warm berarti hangat.",
+          "Bentuk melingkar dan atap tebal Honai menahan hawa dingin dari luar."
+        ]
+      },
+      {
+        "tanya": "There are 11 Honai houses in a peaceful valley. How do you write 11 in English?",
+        "opsi": [
+          "Twelve",
+          "Seven",
+          "Eleven"
+        ],
+        "kunci": "Eleven",
+        "hint": "Satu bilangan tepat sesudah ten (10).",
+        "langkah": [
+          "Ten = 10, eleven = 11, twelve = 12.",
+          "Jadi 11 rumah Honai adalah eleven Honai houses."
+        ]
+      },
+      {
+        "tanya": "A friend asks, 'Is the wall of Honai square or round?' Based on the facts, which answer is right?",
+        "opsi": [
+          "It is round.",
+          "It is square.",
+          "It has no wall."
+        ],
+        "kunci": "It is round.",
+        "hint": "Ingat bentuk dinding kayu Honai yang melingkar.",
+        "langkah": [
+          "Square berarti persegi dan round berarti melingkar/bulat.",
+          "Dinding Honai berbentuk melingkar (round)."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-sains-2",
+    "soal": [
+      {
+        "tanya": "Di bagian tengah rumah adat Joglo terdapat 4 tiang kayu utama yang disebut saka guru. Mengapa bahan tiang tersebut dipilih dari kayu yang keras dan padat?",
+        "opsi": [
+          "Agar tiang bisa ditekuk seperti karet",
+          "Agar kuat menyangga beban atap tinggi dalam waktu lama",
+          "Agar tiang mudah terbawa angin"
+        ],
+        "kunci": "Agar kuat menyangga beban atap tinggi dalam waktu lama",
+        "hint": "Benda keras dan kokoh mampu menahan beban berat tanpa patah.",
+        "langkah": [
+          "Sifat kayu jati yang padat dan keras cocok untuk menopang atap Joglo.",
+          "Bangunan pun berdiri awet dan aman."
+        ]
+      },
+      {
+        "tanya": "Atap Joglo di bagian tengah menjulang tinggi dibanding tepinya sehingga ruang di bawahnya sangat lega. Udara hangat cenderung naik ke bagian atas ruang tinggi, sehingga bagian bawah tempat orang duduk terasa apa?",
+        "opsi": [
+          "Penuh es salju",
+          "Semakin pengap dan panas",
+          "Lebih sejuk dan nyaman"
+        ],
+        "kunci": "Lebih sejuk dan nyaman",
+        "hint": "Ruangan beratap tinggi membantu pertukaran udara lebih lancar.",
+        "langkah": [
+          "Udara panas naik ke ruang atap yang tinggi, sementara angin segar mengalir di bagian bawah.",
+          "Desain tradisional Joglo sangat cocok dengan iklim tropis Indonesia."
+        ]
+      },
+      {
+        "tanya": "Genteng pada atap Joglo umumnya dibuat dari tanah liat yang dibakar hingga keras. Wujud bahan genteng tersebut adalah apa?",
+        "opsi": [
+          "Benda padat",
+          "Benda cair",
+          "Benda gas"
+        ],
+        "kunci": "Benda padat",
+        "hint": "Bentuknya tetap, keras, dan tidak mengalir.",
+        "langkah": [
+          "Genteng adalah benda padat yang tahan terhadap panas matahari dan hujan.",
+          "Bentuknya tetap melindungi bagian dalam rumah."
+        ]
+      },
+      {
+        "tanya": "Bandingkan posisi 4 tiang saka guru yang berdiri tegak lurus ke lantai dengan tongkat yang dipasang miring longgar. Mana yang lebih kokoh menahan beban dari atas?",
+        "opsi": [
+          "Tongkat yang miring dan longgar",
+          "Tiang yang berdiri tegak lurus dan tertanam rapi",
+          "Keduanya mudah jatuh sendiri"
+        ],
+        "kunci": "Tiang yang berdiri tegak lurus dan tertanam rapi",
+        "hint": "Tiang tegak menyalurkan berat langsung ke dasar lantai.",
+        "langkah": [
+          "Posisi tegak lurus menyalurkan gaya beban secara stabil ke pondasi.",
+          "Itulah sebabnya tiang rumah adat dipasang tegak lurus dan simetris."
+        ]
+      },
+      {
+        "tanya": "Pendopo Joglo tidak berdinding penuh di sekelilingnya sehingga cahaya matahari pagi mudah masuk. Apa manfaat cahaya matahari pagi bagi rumah?",
+        "opsi": [
+          "Kayu rumah berubah menjadi kaca",
+          "Lantai rumah menjadi basah",
+          "Ruangan terang alami tanpa lampu dan tidak lembap"
+        ],
+        "kunci": "Ruangan terang alami tanpa lampu dan tidak lembap",
+        "hint": "Rumah yang mendapat sinar matahari cukup terasa sehat dan hemat listrik.",
+        "langkah": [
+          "Cahaya matahari pagi menerangi ruangan secara alami dan mengurangi kelembapan.",
+          "Udara di pendopo pun terasa segar."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-harmoni-2",
+    "soal": [
+      {
+        "tanya": "Rumah Betang berdiri di atas tiang tinggi dan dihuni banyak keluarga bersama-sama. Bagaimana sikap terpuji antar-keluarga agar rumah panjang itu selalu damai?",
+        "opsi": [
+          "Saling menghormati, bekerja sama, dan menjaga kebersihan ruang bersama",
+          "Memasang pagar tinggi di tengah serambi agar tidak bertemu",
+          "Memutar suara keras saat tetangga tidur"
+        ],
+        "kunci": "Saling menghormati, bekerja sama, dan menjaga kebersihan ruang bersama",
+        "hint": "Kerukunan tumbuh dari sikap tenggang rasa dan gotong royong.",
+        "langkah": [
+          "Menghormati tetangga dan merawat fasilitas bersama menjaga keharmonisan.",
+          "Ini mencerminkan semangat Persatuan Indonesia."
+        ]
+      },
+      {
+        "tanya": "Saat ada keluarga di Rumah Betang mengadakan acara syukuran, keluarga lainnya datang membantu memasak dan menyiapkan tempat duduk. Nilai Pancasila apakah yang tampak jelas?",
+        "opsi": [
+          "Sikap mementingkan diri sendiri",
+          "Gotong royong dan kebersamaan",
+          "Keinginan saling menjatuhkan"
+        ],
+        "kunci": "Gotong royong dan kebersamaan",
+        "hint": "Saling membantu tanpa pamrih adalah budaya luhur Nusantara.",
+        "langkah": [
+          "Membantu tetangga yang punya acara meringankan pekerjaan.",
+          "Kebersamaan mempererat tali persaudaraan antarwarga."
+        ]
+      },
+      {
+        "tanya": "Di kelas 2 SD ada teman yang berbicara dengan logat bahasa daerah berbeda saat bercerita tentang rumah adatnya. Sikap menghargai keberagaman adalah apa?",
+        "opsi": [
+          "Menyuruhnya berhenti bercerita",
+          "Menirukan logatnya untuk bahan ejekan",
+          "Mendengarkan ceritanya dengan ramah dan menghormati bahasanya"
+        ],
+        "kunci": "Mendengarkan ceritanya dengan ramah dan menghormati bahasanya",
+        "hint": "Bahasa dan logat daerah adalah kekayaan budaya bangsa Indonesia.",
+        "langkah": [
+          "Tidak mengejek logat daerah menunjukkan sikap santun dan bersatu.",
+          "Kita justru bisa belajar kosakata baru dari daerah lain."
+        ]
+      },
+      {
+        "tanya": "Koko melihat teman dari daerah lain membawa kue tradisional yang bentuknya unik saat piknik kelas. Apa ucapan paling sopan jika ingin mengenalnya?",
+        "opsi": [
+          "Wah, kuenya unik sekali! Namanya kue apa dan dari daerah mana?",
+          "Kue apa itu, aneh sekali bentuknya!",
+          "Buang saja kue itu!"
+        ],
+        "kunci": "Wah, kuenya unik sekali! Namanya kue apa dan dari daerah mana?",
+        "hint": "Rasa ingin tahu yang ramah membuat teman bangga mengenalkan budayanya.",
+        "langkah": [
+          "Bertanya dengan ramah menunjukkan penghargaan terhadap keberagaman kuliner.",
+          "Persahabatan antarsuku pun makin erat."
+        ]
+      },
+      {
+        "tanya": "Rumah Gadang, Tongkonan, Honai, Joglo, dan Rumah Betang memiliki bentuk berbeda-beda sesuai daerahnya. Apa persamaan nilai dari semua rumah adat itu?",
+        "opsi": [
+          "Semuanya hanya boleh dilihat oleh satu suku saja",
+          "Semuanya merupakan kekayaan budaya bangsa Indonesia yang patut dijaga bersama",
+          "Semuanya tidak punya manfaat bagi warga"
+        ],
+        "kunci": "Semuanya merupakan kekayaan budaya bangsa Indonesia yang patut dijaga bersama",
+        "hint": "Keberagaman budaya Nusantara adalah kebanggaan kita bersama.",
+        "langkah": [
+          "Setiap rumah adat menyimpan kearifan lokal yang cerdas.",
+          "Melestarikan dan menghargainya menjaga persatuan Indonesia."
+        ]
+      }
+    ]
+  }
+]

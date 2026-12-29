@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-rimba-angka-2",
+    "soal": [
+      {
+        "tanya": "Koko menyimpan 6 kantong biji pohon. Setiap kantong berisi 5 biji. Berapa jumlah biji pohon seluruhnya?",
+        "opsi": [
+          "25 biji",
+          "35 biji",
+          "30 biji"
+        ],
+        "kunci": "30 biji",
+        "hint": "Hitung lompat 5 sebanyak 6 kali: 5, 10, 15, ...",
+        "langkah": [
+          "6 x 5 = 30.",
+          "Jadi ada 30 biji pohon seluruhnya."
+        ]
+      },
+      {
+        "tanya": "Tuni mengukur panjang daun pakis dengan penggaris. Pangkal daun di angka 0 cm dan ujungnya di angka 28 cm. Panjang daun kedua 17 cm. Berapa cm jumlah panjang kedua daun?",
+        "opsi": [
+          "45 cm",
+          "35 cm",
+          "43 cm"
+        ],
+        "kunci": "45 cm",
+        "hint": "Jumlahkan 28 + 17 dengan memperhatikan simpanan 8 + 7 = 15.",
+        "langkah": [
+          "Satuan: 8 + 7 = 15 (tulis 5 simpan 1).",
+          "Puluhan: 2 + 1 + 1 = 4, sehingga hasilnya 45 cm."
+        ]
+      },
+      {
+        "tanya": "Di lantai rimba ada 30 helai daun kering yang akan diikat menjadi 5 ikat sama banyak. Berapa helai daun pada tiap ikat?",
+        "opsi": [
+          "5 helai",
+          "6 helai",
+          "7 helai"
+        ],
+        "kunci": "6 helai",
+        "hint": "Cari bilangan yang jika dikalikan 5 hasilnya 30.",
+        "langkah": [
+          "30 : 5 = 6.",
+          "Setiap ikat berisi 6 helai daun kering."
+        ]
+      },
+      {
+        "tanya": "Pola jumlah biji pada pot rimba adalah: 4, 8, 12, 16, lalu berapa biji pada pot kelima?",
+        "opsi": [
+          "18",
+          "24",
+          "20"
+        ],
+        "kunci": "20",
+        "hint": "Setiap pot selalu bertambah 4 biji.",
+        "langkah": [
+          "Pola kelipatan 4: 4, 8, 12, 16.",
+          "16 + 4 = 20 biji."
+        ]
+      },
+      {
+        "tanya": "Koko membawa uang Rp5.000 untuk membeli 2 bungkus benih bunga seharga Rp2.000 per bungkus. Berapa uang kembalian Koko?",
+        "opsi": [
+          "Rp1.000",
+          "Rp2.000",
+          "Rp3.000"
+        ],
+        "kunci": "Rp1.000",
+        "hint": "Hitung harga 2 bungkus dulu (Rp2.000 + Rp2.000), lalu kurangkan dari Rp5.000.",
+        "langkah": [
+          "Harga 2 bungkus benih: Rp2.000 + Rp2.000 = Rp4.000.",
+          "Kembalian: Rp5.000 - Rp4.000 = Rp1.000."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-kata-2",
+    "soal": [
+      {
+        "tanya": "Bacalah dongeng pendek dari perpustakaan rimba: 'Semut merah rajin mengumpulkan biji sebelum musim hujan. Belalang yang malas akhirnya meminta maaf dan ikut membantu.' Sifat baik semut dalam fabel itu adalah apa?",
+        "opsi": [
+          "Sombong dan pelit",
+          "Rajin dan mau memaafkan",
+          "Pemarah dan ceroboh"
+        ],
+        "kunci": "Rajin dan mau memaafkan",
+        "hint": "Perhatikan sikap kerja keras semut dan kebersamaan di akhir cerita.",
+        "langkah": [
+          "Semut rajin mempersiapkan bekal sebelum hujan turun.",
+          "Saat belalang menyadari kesalahannya, mereka bekerja sama dengan rukun."
+        ]
+      },
+      {
+        "tanya": "Cerita binatang yang tokoh-tokohnya dapat berbicara dan berperilaku seperti manusia disebut apa?",
+        "opsi": [
+          "Pengumuman",
+          "Jadwal piket",
+          "Fabel"
+        ],
+        "kunci": "Fabel",
+        "hint": "Contohnya kisah Kancil dan Buaya atau Semut dan Belalang.",
+        "langkah": [
+          "Fabel adalah dongeng dengan tokoh hewan yang mengandung pesan moral.",
+          "Fabel banyak disukai anak untuk belajar budi pekerti."
+        ]
+      },
+      {
+        "tanya": "Pilih kata berimbuhan 'ber-' yang tepat untuk melengkapi kalimat: 'Burung-burung kecil ... gembira di dahan pohon ungu.'",
+        "opsi": [
+          "berkicau",
+          "berlari",
+          "berenang"
+        ],
+        "kunci": "berkicau",
+        "hint": "Suara merdu yang biasa dikeluarkan burung di atas pohon.",
+        "langkah": [
+          "Kata kerja yang tepat untuk suara burung di dahan adalah 'berkicau'.",
+          "Berenang untuk ikan dan berlari untuk hewan darat."
+        ]
+      },
+      {
+        "tanya": "Pada kalimat 'Tuni memetik mangga matang di kebun.', kata manakah yang berfungsi sebagai kata kerja (predikat)?",
+        "opsi": [
+          "Mangga",
+          "Memetik",
+          "Kebun"
+        ],
+        "kunci": "Memetik",
+        "hint": "Cari kata yang menyatakan tindakan atau perbuatan yang dilakukan Tuni.",
+        "langkah": [
+          "Tuni = subjek, memetik = predikat (kata kerja), mangga matang = objek.",
+          "Jadi kata kerjanya adalah 'memetik'."
+        ]
+      },
+      {
+        "tanya": "Di buku cerita tertulis: 'Ranting itu rapuh, ... Koko memilih dahan yang lebih kokoh.' Kata hubung sebab-akibat yang paling tepat adalah apa?",
+        "opsi": [
+          "tetapi",
+          "atau",
+          "sehingga"
+        ],
+        "kunci": "sehingga",
+        "hint": "Memilih dahan kokoh adalah akibat dari mengetahui ranting itu rapuh.",
+        "langkah": [
+          "Kata 'sehingga' menghubungkan sebab (ranting rapuh) dengan akibatnya (memilih dahan kokoh).",
+          "Kalimat menjadi logis dan padu."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-explorer-2",
+    "soal": [
+      {
+        "tanya": "While flying over the forest, Koko sees monkeys climbing tall trees. What does 'monkey' mean?",
+        "opsi": [
+          "Monyet",
+          "Gajah",
+          "Kelinci"
+        ],
+        "kunci": "Monyet",
+        "hint": "Hewan rimba yang pandai memanjat dahan pohon dan suka pisang.",
+        "langkah": [
+          "Monkey berarti monyet atau kera.",
+          "Elephant berarti gajah dan rabbit berarti kelinci."
+        ]
+      },
+      {
+        "tanya": "Koko looks at the compass map and says: 'The waterfall is next to the purple tree.' Apa arti 'next to'?",
+        "opsi": [
+          "Di dalam",
+          "Di sebelah",
+          "Di bawah"
+        ],
+        "kunci": "Di sebelah",
+        "hint": "Posisi berdampingan di kanan atau kiri suatu benda.",
+        "langkah": [
+          "Next to berarti di samping atau di sebelah.",
+          "Air terjun terletak di sebelah pohon ungu."
+        ]
+      },
+      {
+        "tanya": "Read Koko's flight note: 'She is Tuni. She has a small green bag.' Siapakah yang memiliki tas hijau kecil?",
+        "opsi": [
+          "Bip",
+          "Pinu",
+          "Tuni"
+        ],
+        "kunci": "Tuni",
+        "hint": "Perhatikan nama yang dirujuk oleh kata ganti 'She'.",
+        "langkah": [
+          "Kalimat pertama menyebut 'She is Tuni'.",
+          "Kalimat kedua menjelaskan Tuni memiliki tas hijau kecil."
+        ]
+      },
+      {
+        "tanya": "Koko sees 14 colorful butterflies over the flowers. What is 14 in English?",
+        "opsi": [
+          "Fourteen",
+          "Forty",
+          "Four"
+        ],
+        "kunci": "Fourteen",
+        "hint": "Angka 4 (four) ditambah akhiran belasan (-teen).",
+        "langkah": [
+          "Four = 4, fourteen = 14, forty = 40.",
+          "Jadi 14 kupu-kupu adalah fourteen butterflies."
+        ]
+      },
+      {
+        "tanya": "Complete Koko's safety message above the trees: 'Look! The eagle can ... very high.'",
+        "opsi": [
+          "swim",
+          "fly",
+          "read"
+        ],
+        "kunci": "fly",
+        "hint": "Pilih kata kerja bahasa Inggris yang berarti terbang.",
+        "langkah": [
+          "Eagle adalah burung elang yang bisa terbang tinggi.",
+          "Kata kerja terbang dalam bahasa Inggris adalah 'fly'."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-sains-2",
+    "soal": [
+      {
+        "tanya": "Di bawah pohon ungu, Koko melihat kupu-kupu bertelur di daun, lalu menetas menjadi ulat, menjadi kepompong, dan menjadi kupu-kupu dewasa. Urutan perubahan hidup hewan ini disebut apa?",
+        "opsi": [
+          "Perubahan cuaca",
+          "Arah mata angin",
+          "Daur hidup hewan"
+        ],
+        "kunci": "Daur hidup hewan",
+        "hint": "Tahapan pertumbuhan makhluk hidup dari lahir atau menetas hingga dewasa.",
+        "langkah": [
+          "Telur, ulat, kepompong, hingga kupu-kupu dewasa adalah daur hidup kupu-kupu.",
+          "Setiap hewan memiliki tahapan pertumbuhan yang teratur."
+        ]
+      },
+      {
+        "tanya": "Hewan rimba dikelompokkan menurut makanannya. Jika kelinci dan rusa hanya makan daun serta rumput, makanan hewan seperti harimau adalah apa?",
+        "opsi": [
+          "Daging hewan lain",
+          "Daun kering saja",
+          "Tanah liat"
+        ],
+        "kunci": "Daging hewan lain",
+        "hint": "Harimau memiliki gigi taring tajam sebagai pemangsa.",
+        "langkah": [
+          "Harimau termasuk hewan pemakan daging.",
+          "Kelinci dan rusa adalah hewan pemakan tumbuhan."
+        ]
+      },
+      {
+        "tanya": "Koko mengamati tanaman putri malu di tepi jalan setapak. Ketika daunnya disentuh pelan, daun segera mengatup. Hal ini membuktikan tumbuhan memiliki ciri makhluk hidup yaitu apa?",
+        "opsi": [
+          "Dapat berlari kencang",
+          "Peka terhadap rangsang",
+          "Tidak membutuhkan air"
+        ],
+        "kunci": "Peka terhadap rangsang",
+        "hint": "Tumbuhan merespons sentuhan jari yang datang dari luar.",
+        "langkah": [
+          "Mengatupnya daun putri malu saat disentuh menunjukkan kepekaan terhadap rangsang.",
+          "Beberapa menit kemudian daun akan terbuka kembali."
+        ]
+      },
+      {
+        "tanya": "Bagian tanaman mangga manakah yang berfungsi melindungi biji di dalamnya dan sering kita makan dagingnya?",
+        "opsi": [
+          "Kulit batang",
+          "Akar",
+          "Buah"
+        ],
+        "kunci": "Buah",
+        "hint": "Bagian ini tumbuh dari bunga dan rasanya manis saat matang.",
+        "langkah": [
+          "Buah melindungi biji sekaligus menyimpan cadangan makanan.",
+          "Jika bijinya ditanam, dapat tumbuh pohon mangga baru."
+        ]
+      },
+      {
+        "tanya": "Hutan yang bersih tanpa tumpukan sampah membuat udara segar dan bebas sarang nyamuk penyebab penyakit. Apa kebiasaan harian yang menjaga lingkungan sekitar rumah tetap sehat?",
+        "opsi": [
+          "Membersihkan halaman, menguras penampungan air, dan membuang sampah pada tempatnya",
+          "Membiarkan kaleng bekas terisi air hujan berminggu-minggu",
+          "Membakar plastik di depan jendela kamar"
+        ],
+        "kunci": "Membersihkan halaman, menguras penampungan air, dan membuang sampah pada tempatnya",
+        "hint": "Genangan air kotor di kaleng bekas mudah menjadi tempat berkembang biak nyamuk.",
+        "langkah": [
+          "Lingkungan bersih mencegah perkembangbiakan kuman dan nyamuk.",
+          "Udara bersih juga menjaga kesehatan pernapasan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-harmoni-2",
+    "soal": [
+      {
+        "tanya": "Koko dan teman-temannya menanam 10 bibit pohon di halaman sekolah secara bergotong royong. Mengapa gotong royong membuat pekerjaan menanam lebih menyenangkan?",
+        "opsi": [
+          "Karena hanya satu anak yang kotor tangannya",
+          "Karena semua saling membantu sehingga cepat selesai dan makin akrab",
+          "Karena bibitnya ditanam sendirian"
+        ],
+        "kunci": "Karena semua saling membantu sehingga cepat selesai dan makin akrab",
+        "hint": "Kerja bersama menumbuhkan kebersamaan dan meringankan beban.",
+        "langkah": [
+          "Gotong royong adalah ciri khas bangsa Indonesia.",
+          "Dengan kerja sama, halaman sekolah segera hijau dan teduh."
+        ]
+      },
+      {
+        "tanya": "Di taman rimba, anak-anak boleh menikmati udara sejuk dan bermain (hak), tetapi mereka juga punya kewajiban. Manakah yang merupakan kewajiban anak di taman?",
+        "opsi": [
+          "Mencoret-coret bangku taman",
+          "Memetik semua bunga di taman",
+          "Menjaga kebersihan dan tidak merusak tanaman"
+        ],
+        "kunci": "Menjaga kebersihan dan tidak merusak tanaman",
+        "hint": "Kewajiban adalah hal yang harus kita lakukan dengan penuh tanggung jawab.",
+        "langkah": [
+          "Hak menikmati taman harus seimbang dengan kewajiban merawatnya.",
+          "Dengan begitu taman tetap indah bagi semua pengunjung."
+        ]
+      },
+      {
+        "tanya": "Teman Koko di kelompok piket taman tidak sengaja memecahkan pot bunga kecil dari tanah liat. Apa sikap jujur yang harus dilakukannya?",
+        "opsi": [
+          "Melapor jujur kepada guru, meminta maaf, dan membantu membersihkan pecahan pot",
+          "Menyembunyikan pecahan pot di balik semak",
+          "Menuduh kelas sebelah yang memecahkannya"
+        ],
+        "kunci": "Melapor jujur kepada guru, meminta maaf, dan membantu membersihkan pecahan pot",
+        "hint": "Pecahan pot yang disembunyikan bisa melukai kaki teman lain.",
+        "langkah": [
+          "Kejujuran dan tanggung jawab mencegah bahaya bagi orang lain.",
+          "Guru akan menghargai keberanian mengakui kesalahan."
+        ]
+      },
+      {
+        "tanya": "Warga sekitar hutan memiliki pekerjaan berbeda-beda: ada penjaga hutan, petani kebun, dan pengrajin rotan. Bagaimana sikap kita terhadap keberagaman pekerjaan itu?",
+        "opsi": [
+          "Menganggap hanya satu pekerjaan yang penting",
+          "Menghargai semua pekerjaan karena masing-masing bermanfaat bagi masyarakat",
+          "Mengejek pekerjaan orang tua teman"
+        ],
+        "kunci": "Menghargai semua pekerjaan karena masing-masing bermanfaat bagi masyarakat",
+        "hint": "Setiap profesi yang baik saling melengkapi kebutuhan hidup bersama.",
+        "langkah": [
+          "Penjaga hutan melindungi alam, petani menyediakan pangan, pengrajin membuat barang berguna.",
+          "Semua pekerjaan halal patut dihormati."
+        ]
+      },
+      {
+        "tanya": "Saat berjalan di jalur wisata hutan bersama rombongan sekolah, ada papan petunjuk 'Tetaplah di Jalur Kayu'. Mengapa semua siswa wajib menaatinya?",
+        "opsi": [
+          "Agar tidak boleh melihat pohon",
+          "Agar siswa berjalan sangat lambat",
+          "Agar siswa tidak tersesat dan tumbuhan muda di luar jalur tidak terinjak"
+        ],
+        "kunci": "Agar siswa tidak tersesat dan tumbuhan muda di luar jalur tidak terinjak",
+        "hint": "Aturan tempat wisata melindungi pengunjung sekaligus alam sekitar.",
+        "langkah": [
+          "Jalur kayu menjaga keselamatan rombongan dan kelestarian bibit tanaman.",
+          "Disiplin mengikuti aturan adalah tanggung jawab setiap siswa."
+        ]
+      }
+    ]
+  }
+]

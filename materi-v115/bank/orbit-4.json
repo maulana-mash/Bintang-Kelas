@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-orbit-angka-4",
+    "soal": [
+      {
+        "tanya": "Papan navigasi Planet Angka menampilkan jarak tempuh roket 8.640 kilometer. Angka 6 pada bilangan tersebut memiliki nilai berapa?",
+        "opsi": [
+          "600",
+          "60",
+          "6.000"
+        ],
+        "kunci": "600",
+        "hint": "Tentukan nilai tempat angka ketiga dari kanan pada bilangan empat angka.",
+        "langkah": [
+          "Pada 8.640: 8 adalah ribuan, 6 adalah ratusan, 4 adalah puluhan, dan 0 satuan.",
+          "6 ratusan bernilai 600."
+        ]
+      },
+      {
+        "tanya": "Tangki bahan bakar roket terisi 3/6 bagian. Pecahan manakah yang senilai dengan 3/6?",
+        "opsi": [
+          "1/3",
+          "1/2",
+          "2/3"
+        ],
+        "kunci": "1/2",
+        "hint": "Bagi pembilang dan penyebut dengan bilangan pembagi yang sama, yaitu 3.",
+        "langkah": [
+          "3 : 3 = 1 dan 6 : 3 = 2.",
+          "Jadi 3/6 senilai dengan 1/2."
+        ]
+      },
+      {
+        "tanya": "Dua lampu mercusuar orbit berkedip teratur: lampu A tiap 4 detik dan lampu B tiap 6 detik. Jika sekarang berkedip bersamaan, berapa detik lagi keduanya berkedip bersamaan kembali?",
+        "opsi": [
+          "24 detik",
+          "10 detik",
+          "12 detik"
+        ],
+        "kunci": "12 detik",
+        "hint": "Cari kelipatan persekutuan terkecil (KPK) dari 4 dan 6.",
+        "langkah": [
+          "Kelipatan 4: 4, 8, 12, 16; kelipatan 6: 6, 12, 18.",
+          "KPK dari 4 dan 6 adalah 12 detik."
+        ]
+      },
+      {
+        "tanya": "Ruang kontrol stasiun ruang angkasa berbentuk persegi panjang dengan panjang 14 meter dan lebar 8 meter. Berapa meter persegi luas ruang kontrol tersebut?",
+        "opsi": [
+          "112 m2",
+          "44 m2",
+          "102 m2"
+        ],
+        "kunci": "112 m2",
+        "hint": "Luas persegi panjang dihitung dengan mengalikan panjang dan lebar.",
+        "langkah": [
+          "Luas = 14 x 8.",
+          "10 x 8 = 80 dan 4 x 8 = 32, jadi 80 + 32 = 112 m2."
+        ]
+      },
+      {
+        "tanya": "Koko menyiapkan 1.250 ml air untuk tim orbit, lalu menuangkan 0,45 liter ke botol Piko. Berapa mililiter air yang masih tersisa?",
+        "opsi": [
+          "850 ml",
+          "800 ml",
+          "750 ml"
+        ],
+        "kunci": "800 ml",
+        "hint": "Ubah 0,45 liter menjadi mililiter dulu dengan mengalikannya dengan 1.000.",
+        "langkah": [
+          "0,45 liter = 0,45 x 1.000 = 450 ml.",
+          "Sisa air: 1.250 - 450 = 800 ml."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-kata-4",
+    "soal": [
+      {
+        "tanya": "Di perpustakaan planet tertulis kalimat: 'Koko membaca buku peta galaksi.' Mengapa kalimat tersebut disebut kalimat transitif?",
+        "opsi": [
+          "Karena memakai tanda tanya",
+          "Karena tidak memiliki subjek",
+          "Karena predikatnya memerlukan objek (buku peta galaksi)"
+        ],
+        "kunci": "Karena predikatnya memerlukan objek (buku peta galaksi)",
+        "hint": "Bedakan kalimat yang punya objek (transitif) dengan kalimat tanpa objek (intransitif).",
+        "langkah": [
+          "Kalimat transitif selalu memiliki objek yang dikenai tindakan predikat.",
+          "Di sini 'buku peta galaksi' adalah objek dari kata kerja 'membaca'."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut di buku catatan Koko yang termasuk kalimat intransitif (tidak memerlukan objek)?",
+        "opsi": [
+          "Piko tersenyum di ruang kendali.",
+          "Koko membuka pintu kapsul.",
+          "Astronot membawa kotak bekal."
+        ],
+        "kunci": "Piko tersenyum di ruang kendali.",
+        "hint": "Pilih kalimat yang predikatnya tidak diikuti benda sasaran (objek), hanya keterangan tempat.",
+        "langkah": [
+          "'Tersenyum' tidak memerlukan objek; 'di ruang kendali' adalah keterangan tempat.",
+          "Dua pilihan lainnya memiliki objek (pintu kapsul, kotak bekal)."
+        ]
+      },
+      {
+        "tanya": "Pada kata dasar 'sapu' yang diberi awalan 'me-', huruf awal 's' luluh menjadi 'ny'. Maka bentuk baku kata berimbuhannya adalah apa?",
+        "opsi": [
+          "Mensapu",
+          "Menyapu",
+          "Mesapu"
+        ],
+        "kunci": "Menyapu",
+        "hint": "Ingat kaidah peluluhan huruf awal K-T-S-P saat bertemu awalan me-.",
+        "langkah": [
+          "Kata dasar berawalan k, t, s, p diikuti vokal akan luluh saat diberi awalan me-.",
+          "Me- + sapu berubah menjadi 'menyapu'."
+        ]
+      },
+      {
+        "tanya": "Bacalah paragraf ini: 'Perpustakaan orbit menyimpan ribuan peta digital bintang. Setiap peta membantu pilot menghindari hujan meteor. Selain itu, peta tersebut mencatat jalur hemat bahan bakar.' Apa ide pokok paragraf itu?",
+        "opsi": [
+          "Jenis makanan ringan para pilot",
+          "Cara memperbaiki mesin roket rusak",
+          "Manfaat ribuan peta digital bintang di perpustakaan orbit"
+        ],
+        "kunci": "Manfaat ribuan peta digital bintang di perpustakaan orbit",
+        "hint": "Gabungkan gagasan inti kalimat utama pertama dengan penjelasan manfaat di kalimat berikutnya.",
+        "langkah": [
+          "Kalimat pertama memperkenalkan peta digital bintang, dan kalimat dua-tiga menjelaskan fungsinya.",
+          "Jadi ide pokoknya adalah peran dan manfaat peta digital di perpustakaan orbit."
+        ]
+      },
+      {
+        "tanya": "Dalam buku puisi planet tertulis: 'Bintang-bintang malam menari riang menyambut roket Koko.' Gaya bahasa yang membuat benda mati bertingkah seperti manusia disebut majas apa?",
+        "opsi": [
+          "Personifikasi",
+          "Hiperbola",
+          "Repetisi"
+        ],
+        "kunci": "Personifikasi",
+        "hint": "Bintang bukan manusia, tetapi digambarkan bisa 'menari riang'.",
+        "langkah": [
+          "Majas personifikasi mengumpamakan benda mati seolah-olah memiliki sifat atau perbuatan manusia.",
+          "Contohnya bintang menari dan angin berbisik."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-explorer-4",
+    "soal": [
+      {
+        "tanya": "Koko looks at his alien friend on the screen and says: 'He is waving his hand right now.' What tense is used to show an action happening now?",
+        "opsi": [
+          "Simple Past Tense",
+          "Present Continuous Tense",
+          "Future Tense"
+        ],
+        "kunci": "Present Continuous Tense",
+        "hint": "Perhatikan pola 'is + verb-ing' dan keterangan waktu 'right now'.",
+        "langkah": [
+          "Pola am/is/are + V-ing dipakai untuk kegiatan yang sedang berlangsung sekarang.",
+          "Bentuk ini disebut Present Continuous Tense."
+        ]
+      },
+      {
+        "tanya": "Complete Koko's greeting message: 'My friend from Mars ... speaking politely to our crew.'",
+        "opsi": [
+          "am",
+          "are",
+          "is"
+        ],
+        "kunci": "is",
+        "hint": "Subjeknya tunggal ('My friend'), pilih kata kerja bantu yang tepat.",
+        "langkah": [
+          "Untuk subjek orang ketiga tunggal (he, she, my friend), dipakai 'is'.",
+          "Kalimat lengkapnya: My friend from Mars is speaking politely to our crew."
+        ]
+      },
+      {
+        "tanya": "Jupiter is much larger than Mars. Which comparative adjective means 'lebih dekat' in English?",
+        "opsi": [
+          "Closer",
+          "Colder",
+          "Shorter"
+        ],
+        "kunci": "Closer",
+        "hint": "Berasal dari kata sifat 'close' (dekat) ditambah akhiran -r.",
+        "langkah": [
+          "Close = dekat, closer = lebih dekat.",
+          "Colder = lebih dingin dan shorter = lebih pendek."
+        ]
+      },
+      {
+        "tanya": "Read the space schedule: 'The greeting call starts at half past seven.' Pukul berapakah panggilan sapaan itu dimulai?",
+        "opsi": [
+          "07.15",
+          "07.30",
+          "06.30"
+        ],
+        "kunci": "07.30",
+        "hint": "'Half past' berarti lewat setengah jam (30 menit) dari jam yang disebut.",
+        "langkah": [
+          "Half past seven artinya pukul 7 lewat 30 menit.",
+          "Dalam format angka ditulis 07.30."
+        ]
+      },
+      {
+        "tanya": "Choose the best response when a friend from another galaxy asks, 'May I visit your space station tomorrow?'",
+        "opsi": [
+          "Yes, I went yesterday.",
+          "No, it is a yellow pencil.",
+          "Sure, you are always welcome here!"
+        ],
+        "kunci": "Sure, you are always welcome here!",
+        "hint": "Pertanyaan 'May I...?' meminta izin, jadi balas dengan jawaban ramah yang memberi izin.",
+        "langkah": [
+          "'Sure, you are always welcome here!' artinya tentu, kamu selalu disambut di sini.",
+          "Dua pilihan lain tidak nyambung dengan pertanyaan izin."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-sains-4",
+    "soal": [
+      {
+        "tanya": "Di laboratorium Planet Sains, Koko memanaskan kapur barus dalam wadah tertutup lalu kapur barus berubah langsung dari padat menjadi gas harum. Perubahan wujud ini disebut apa?",
+        "opsi": [
+          "Menyublim",
+          "Mengembun",
+          "Membeku"
+        ],
+        "kunci": "Menyublim",
+        "hint": "Perubahan wujud langsung dari zat padat ke gas tanpa mencair dulu.",
+        "langkah": [
+          "Kapur barus (kamper) mengecil dan habis karena berubah langsung dari padat menjadi gas.",
+          "Peristiwa ini disebut menyublim."
+        ]
+      },
+      {
+        "tanya": "Ketika Koko melepaskan bola logam di ruang percobaan Bumi, bola selalu jatuh lurus ke bawah menuju lantai. Gaya alam apakah yang menarik semua benda menuju pusat Bumi?",
+        "opsi": [
+          "Gaya pegas",
+          "Gaya gravitasi",
+          "Gaya gesek"
+        ],
+        "kunci": "Gaya gravitasi",
+        "hint": "Gaya tarik Bumi yang membuat manusia dan benda tetap menapak di tanah.",
+        "langkah": [
+          "Gaya gravitasi Bumi menarik benda-benda bermassa ke arah pusat Bumi.",
+          "Tanpa gravitasi, benda akan melayang seperti di ruang angkasa."
+        ]
+      },
+      {
+        "tanya": "Pada percobaan laboratorium, Koko menyalakan kompor listrik kecil untuk memanaskan air. Transformasi energi yang terjadi pada kompor listrik adalah apa?",
+        "opsi": [
+          "Energi gerak menjadi energi kimia",
+          "Energi cahaya menjadi energi bunyi",
+          "Energi listrik menjadi energi panas"
+        ],
+        "kunci": "Energi listrik menjadi energi panas",
+        "hint": "Perhatikan sumber tenaganya (listrik) dan hasil yang dirasakan untuk memanaskan air.",
+        "langkah": [
+          "Kompor listrik, setrika, dan oven listrik mengubah energi listrik menjadi energi panas (kalor).",
+          "Panas tersebut menaikkan suhu air."
+        ]
+      },
+      {
+        "tanya": "Daun hijau pada tanaman percobaan Koko dapat melakukan fotosintesis berkat adanya zat hijau daun. Apa nama zat hijau daun tersebut?",
+        "opsi": [
+          "Klorofil",
+          "Stomata",
+          "Xilem"
+        ],
+        "kunci": "Klorofil",
+        "hint": "Pigmen hijau pada daun yang menyerap energi cahaya matahari.",
+        "langkah": [
+          "Klorofil adalah zat hijau daun yang berperan penting menangkap energi matahari saat fotosintesis.",
+          "Stomata adalah mulut daun tempat keluar-masuk gas."
+        ]
+      },
+      {
+        "tanya": "Koko menguji dugaan bahwa suhu air memengaruhi kecepatan larut garam. Variabel apa yang HARUS dibuat sama pada kedua gelas agar percobaan sah secara ilmiah?",
+        "opsi": [
+          "Suhu air di kedua gelas dibuat sama dingin",
+          "Jumlah air, takaran garam, dan cara mengaduknya",
+          "Jenis zat diganti batu pada gelas kedua"
+        ],
+        "kunci": "Jumlah air, takaran garam, dan cara mengaduknya",
+        "hint": "Dalam uji ilmiah, hanya satu faktor yang dibedakan (suhu air), sementara faktor lain tetap sama.",
+        "langkah": [
+          "Karena yang diuji adalah pengaruh suhu air, hanya suhu yang dibedakan (variabel bebas).",
+          "Volume air, takaran garam, dan adukan wajib disamakan sebagai variabel kontrol."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-harmoni-4",
+    "soal": [
+      {
+        "tanya": "Di Planet Harmoni, anggota tim memiliki hak menyampaikan pendapat saat rapat, tetapi juga memiliki kewajiban. Manakah kewajiban peserta musyawarah yang sesuai sila keempat Pancasila?",
+        "opsi": [
+          "Meninggalkan ruang rapat ketika usulnya ditolak",
+          "Memaksakan usul pribadi sampai semua setuju",
+          "Menghormati pendapat peserta lain dan menaati hasil mufakat"
+        ],
+        "kunci": "Menghormati pendapat peserta lain dan menaati hasil mufakat",
+        "hint": "Hak berpendapat harus selalu diimbangi rasa hormat terhadap suara bersama.",
+        "langkah": [
+          "Musyawarah berjalan demokratis apabila setiap peserta saling menghargai dan menjalankan mufakat.",
+          "Sikap memaksa kehendak bertentangan dengan nilai Pancasila."
+        ]
+      },
+      {
+        "tanya": "Menyapa guru dengan ramah dan tidak berbicara kasar kepada teman termasuk jenis norma apakah di masyarakat?",
+        "opsi": [
+          "Norma kesopanan",
+          "Norma hukum pidana",
+          "Norma lalu lintas"
+        ],
+        "kunci": "Norma kesopanan",
+        "hint": "Aturan pergaulan yang lahir dari kebiasaan baik dan tata krama masyarakat.",
+        "langkah": [
+          "Norma kesopanan mengatur tata krama, cara berbicara, dan sikap hormat dalam pergaulan sehari-hari.",
+          "Melanggarnya biasanya mendapat teguran atau rasa malu di masyarakat."
+        ]
+      },
+      {
+        "tanya": "Ketika memilih ketua tim ekspedisi kelas 4, dua calon sama-sama berkualitas. Bagaimana cara pemilihan yang paling adil dan demokratis?",
+        "opsi": [
+          "Memilih berdasarkan siapa yang memberi jajan paling banyak",
+          "Mendengarkan rencana kerja kedua calon lalu bermusyawarah atau memilih lewat suara terbanyak",
+          "Memilih diam-diam oleh dua orang saja"
+        ],
+        "kunci": "Mendengarkan rencana kerja kedua calon lalu bermusyawarah atau memilih lewat suara terbanyak",
+        "hint": "Pemilihan yang adil didasarkan pada kemampuan dan suara jujur seluruh anggota.",
+        "langkah": [
+          "Menilai gagasan calon dan memberi hak pilih setara mencegah kecurangan.",
+          "Hasil pemilihan demokratis diterima bersama."
+        ]
+      },
+      {
+        "tanya": "Koko dan teman-teman berbeda pendapat soal pembagian dana kas kelas untuk kegiatan sosial. Mengapa sikap transparan (terbuka) dalam mencatat kas sangat penting?",
+        "opsi": [
+          "Agar tidak ada siswa yang tahu jumlah kas",
+          "Agar bendahara bisa menyembunyikan sisa uang",
+          "Agar seluruh anggota percaya dan dana digunakan secara jujur serta adil"
+        ],
+        "kunci": "Agar seluruh anggota percaya dan dana digunakan secara jujur serta adil",
+        "hint": "Keterbukaan laporan mencegah kecurigaan dan menjaga kerukunan kelas.",
+        "langkah": [
+          "Pencatatan terbuka melatih amanah dan kejujuran dalam pengelolaan dana bersama.",
+          "Semua anggota pun tenang karena penggunaan dana jelas."
+        ]
+      },
+      {
+        "tanya": "Setiap siswa berhak memperoleh lingkungan kelas yang bersih dan tenang saat belajar. Apa kewajiban utama siswa agar hak tersebut terwujud setiap hari?",
+        "opsi": [
+          "Melaksanakan jadwal piket dengan disiplin dan menjaga ketertiban kelas",
+          "Menunggu petugas sekolah membersihkan semua sampah di meja sendiri",
+          "Menuntut kelas bersih sambil membuang kertas di lantai"
+        ],
+        "kunci": "Melaksanakan jadwal piket dengan disiplin dan menjaga ketertiban kelas",
+        "hint": "Pelaksanaan kewajiban lebih dulu menjamin terpenuhinya hak bersama.",
+        "langkah": [
+          "Hak dan kewajiban harus berjalan seimbang.",
+          "Disiplin piket dan tertib belajar menciptakan kelas yang nyaman bagi semua."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-laut-angka-7",
+    "soal": [
+      {
+        "tanya": "Di Karang Angka, harga beli sekotak mutiara budidaya Rp200.000 lalu dijual Rp240.000. Berapa persen keuntungan yang diperoleh?",
+        "opsi": [
+          "25%",
+          "20%",
+          "15%"
+        ],
+        "kunci": "20%",
+        "hint": "Cari besar untung (240.000 - 200.000 = 40.000), lalu bagi dengan harga beli dan kalikan 100%.",
+        "langkah": [
+          "Untung = Rp40.000.",
+          "Persentase untung = (40.000 : 200.000) x 100% = 20%."
+        ]
+      },
+      {
+        "tanya": "Persediaan tabung selam memenuhi pertidaksamaan 2x - 5 kurang dari atau sama dengan 11. Nilai x terbesar yang berupa bilangan bulat adalah berapa?",
+        "opsi": [
+          "7",
+          "6",
+          "8"
+        ],
+        "kunci": "8",
+        "hint": "Tambahkan 5 pada kedua ruas sehingga 2x tidak melebihi 16, lalu bagi 2.",
+        "langkah": [
+          "2x paling besar 11 + 5 = 16.",
+          "x paling besar 16 : 2 = 8."
+        ]
+      },
+      {
+        "tanya": "Sebuah peti sampel laut memiliki bruto 25 kg dan tara 4%. Berapa kilogram berat bersih (neto) isi peti tersebut?",
+        "opsi": [
+          "24 kg",
+          "21 kg",
+          "23,5 kg"
+        ],
+        "kunci": "24 kg",
+        "hint": "Hitung tara = 4% x 25 kg = 1 kg, lalu kurangkan dari bruto.",
+        "langkah": [
+          "Tara = (4/100) x 25 = 1 kg.",
+          "Neto = Bruto - Tara = 25 - 1 = 24 kg."
+        ]
+      },
+      {
+        "tanya": "Dua jalur arus sejajar dipotong jalur kapal selam membentuk pasangan sudut dalam berseberangan. Jika sudut pertama 68 derajat, berapa derajat sudut pasangannya?",
+        "opsi": [
+          "112 derajat",
+          "68 derajat",
+          "22 derajat"
+        ],
+        "kunci": "68 derajat",
+        "hint": "Pasangan sudut dalam berseberangan pada dua garis sejajar besarnya selalu sama.",
+        "langkah": [
+          "Sifat garis sejajar: sudut sehadap dan sudut dalam berseberangan sama besar.",
+          "Jadi besar sudut pasangannya adalah 68 derajat."
+        ]
+      },
+      {
+        "tanya": "Sebuah peta karang memiliki luas belah ketupat dengan panjang diagonal 16 cm dan 12 cm. Berapa cm2 luas area belah ketupat tersebut?",
+        "opsi": [
+          "56 cm2",
+          "192 cm2",
+          "96 cm2"
+        ],
+        "kunci": "96 cm2",
+        "hint": "Luas belah ketupat = 1/2 x d1 x d2.",
+        "langkah": [
+          "L = 1/2 x 16 x 12.",
+          "8 x 12 = 96 cm2."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-kata-7",
+    "soal": [
+      {
+        "tanya": "Bacalah pantun dari botol pesan karang: 'Pergi menyelam melihat karang, / Ikan berenang sangatlah lincah. / Jaga lautmu mulai sekarang, / Agar lestari membawa berkah.' Baris 1 dan 2 disebut apa?",
+        "opsi": [
+          "Sampiran",
+          "Isi pantun",
+          "Judul syair"
+        ],
+        "kunci": "Sampiran",
+        "hint": "Puisi rakyat empat baris bersajak a-b-a-b memiliki dua baris pengantar dan dua baris pesan utama.",
+        "langkah": [
+          "Pada pantun, baris 1-2 adalah sampiran, sedangkan baris 3-4 adalah isi/pesan.",
+          "Rimanya berpola a-b-a-b (-ang, -ah, -ang, -ah)."
+        ]
+      },
+      {
+        "tanya": "Berbeda dari pantun, puisi lama gurindam terdiri atas dua baris dalam satu bait bersajak a-a. Apa hubungan makna baris pertama dan baris kedua gurindam?",
+        "opsi": [
+          "Baris pertama sampiran tanpa hubungan dengan baris kedua",
+          "Baris pertama berisi syarat/sebab dan baris kedua berisi jawaban/akibat",
+          "Keduanya berisi teka-teki matematika"
+        ],
+        "kunci": "Baris pertama berisi syarat/sebab dan baris kedua berisi jawaban/akibat",
+        "hint": "Contoh: 'Jika hendak mengenal orang mulia, lihatlah kepada kelakuan dia.'",
+        "langkah": [
+          "Kedua baris gurindam sama-sama merupakan isi nasihat yang terhubung sebab-akibat.",
+          "Gurindam Dua Belas karya Raja Ali Haji sangat terkenal di Nusantara."
+        ]
+      },
+      {
+        "tanya": "Dalam teks laporan hasil observasi (LHO) tentang terumbu karang, paragraf pertama yang mendefinisikan objek secara umum disebut bagian apa?",
+        "opsi": [
+          "Lampiran penutup",
+          "Resolusi konflik",
+          "Definisi umum (pernyataan umum)"
+        ],
+        "kunci": "Definisi umum (pernyataan umum)",
+        "hint": "Struktur LHO terdiri dari definisi umum, deskripsi bagian, dan deskripsi manfaat/simpulan.",
+        "langkah": [
+          "Definisi umum biasa memakai kata kopula 'adalah', 'merupakan', atau 'ialah'.",
+          "Setelah itu barulah merinci bagian-bagian dan manfaat objek."
+        ]
+      },
+      {
+        "tanya": "Pada berita penyelamatan penyu tertulis: 'Petugas melepaskan 50 tukik di Pantai Selatan kemarin sore.' Unsur berita ADIKSIMBA apa saja yang hadir dalam kalimat itu?",
+        "opsi": [
+          "Siapa, apa, di mana, dan kapan",
+          "Mengapa dan bagaimana saja",
+          "Hanya lokasi tanpa pelaku"
+        ],
+        "kunci": "Siapa, apa, di mana, dan kapan",
+        "hint": "Petugas (siapa), melepaskan 50 tukik (apa), di Pantai Selatan (di mana), kemarin sore (kapan).",
+        "langkah": [
+          "ADIKSIMBA: Apa, Di mana, Kapan, Siapa, Mengapa, Bagaimana.",
+          "Keempat unsur tersebut muncul lengkap dalam satu kalimat teras berita."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat deskripsi yang paling efektif melibatkan indra penglihatan dan perabaan tentang pantai?",
+        "opsi": [
+          "Pantai itu adalah sebuah tempat yang ada di dekat laut.",
+          "Air laut berkilau biru jernih dan pasir putihnya terasa lembut hangat di telapak kaki.",
+          "Banyak orang pernah datang ke pantai pada hari Minggu."
+        ],
+        "kunci": "Air laut berkilau biru jernih dan pasir putihnya terasa lembut hangat di telapak kaki.",
+        "hint": "Cari kalimat yang memuat warna/kilau (penglihatan) dan tekstur/suhu (perabaan).",
+        "langkah": [
+          "'Berkilau biru jernih' melibatkan penglihatan; 'lembut hangat' melibatkan perabaan.",
+          "Pelukisan indrawi adalah kekuatan teks deskripsi."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-explorer-7",
+    "soal": [
+      {
+        "tanya": "Read Koko's procedural card for the yellow submarine: '1. Check the oxygen gauge. 2. Lock the hatch tightly. 3. Turn on the yellow spotlights.' What kind of text is this?",
+        "opsi": [
+          "Personal letter",
+          "Descriptive text",
+          "Procedure text"
+        ],
+        "kunci": "Procedure text",
+        "hint": "Teks yang berisi urutan langkah-langkah memakai kata kerja perintah (Check, Lock, Turn on).",
+        "langkah": [
+          "Procedure text memandu pembaca menyelesaikan suatu tugas secara berurutan.",
+          "Ciri bahasanya adalah imperative verbs (kata kerja perintah) dan penomoran."
+        ]
+      },
+      {
+        "tanya": "Complete the description of the marine lab: 'There ... a big sonar screen and two microscopes inside the submarine.'",
+        "opsi": [
+          "is",
+          "are",
+          "am"
+        ],
+        "kunci": "is",
+        "hint": "Kata benda pertama tepat setelah 'There' adalah bentuk tunggal ('a big sonar screen').",
+        "langkah": [
+          "Untuk daftar benda yang dimulai dengan benda tunggal ('a big sonar screen'), dipakai 'There is'.",
+          "'There are' dipakai jika benda pertamanya jamak."
+        ]
+      },
+      {
+        "tanya": "Read the diver's schedule: 'Monday 08.00: Reef Check. Wednesday 10.30: Water Test. Friday 14.00: Beach Cleanup.' When does the team test the water?",
+        "opsi": [
+          "On Monday at eight o'clock",
+          "On Wednesday at half past ten",
+          "On Friday afternoon"
+        ],
+        "kunci": "On Wednesday at half past ten",
+        "hint": "Cocokkan kegiatan 'Water Test' dengan hari dan jam pada jadwal.",
+        "langkah": [
+          "Water Test dijadwalkan Wednesday 10.30 (half past ten).",
+          "Membaca jadwal melatih pemahaman teks fungsional."
+        ]
+      },
+      {
+        "tanya": "Buih describes a sea turtle: 'It ... a hard green shell and strong flippers for swimming.' Choose the right verb.",
+        "opsi": [
+          "are",
+          "have",
+          "has"
+        ],
+        "kunci": "has",
+        "hint": "Untuk subjek tunggal 'It' pada Simple Present Tense, pilih bentuk kata kerja kepemilikan yang sesuai.",
+        "langkah": [
+          "He/She/It memakai 'has'; I/You/We/They memakai 'have'.",
+          "'It has a hard green shell' artinya ia memiliki tempurung hijau keras."
+        ]
+      },
+      {
+        "tanya": "Read the beach notice: 'FRAGILE CORAL AREA - DO NOT DROP ANCHOR HERE.' Who is the main target of this notice?",
+        "opsi": [
+          "Boat captains and sailors",
+          "Mountain climbers",
+          "Library visitors"
+        ],
+        "kunci": "Boat captains and sailors",
+        "hint": "'Drop anchor' berarti menjatuhkan jangkar kapal/perahu.",
+        "langkah": [
+          "Jangkar yang dijatuhkan sembarangan dapat mematahkan terumbu karang rapuh (fragile).",
+          "Peringatan ini ditujukan kepada nakhoda dan pelaut."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-sains-7",
+    "soal": [
+      {
+        "tanya": "Di laboratorium bawah laut, Koko memanaskan 2 kg air bersuhu awal 20°C hingga 50°C (kalor jenis air c = 4.200 J/kg°C). Berapa Joule kalor yang diperlukan?",
+        "opsi": [
+          "84.000 J",
+          "252.000 J",
+          "168.000 J"
+        ],
+        "kunci": "252.000 J",
+        "hint": "Gunakan Q = m x c x delta T, dengan kenaikan suhu 50 - 20 = 30°C.",
+        "langkah": [
+          "delta T = 50 - 20 = 30°C.",
+          "Q = 2 x 4.200 x 30 = 8.400 x 30 = 252.000 Joule."
+        ]
+      },
+      {
+        "tanya": "Dalam klasifikasi 5 kingdom makhluk hidup, fitoplankton bersel satu berklorofil seperti alga mikroskopis dikelompokkan ke dalam kingdom apa?",
+        "opsi": [
+          "Fungi",
+          "Animalia",
+          "Protista"
+        ],
+        "kunci": "Protista",
+        "hint": "Kingdom eukariotik sederhana (mirip tumbuhan/hewan/jamur) yang bukan bakteri (Monera).",
+        "langkah": [
+          "5 kingdom Whittaker: Monera, Protista, Fungi, Plantae, dan Animalia.",
+          "Alga mikroskopis dan protozoa masuk kingdom Protista."
+        ]
+      },
+      {
+        "tanya": "Pada ekosistem pantai terdapat komponen biotik (ikan, karang, bakau) dan komponen abiotik. Manakah yang termasuk komponen abiotik ekosistem laut?",
+        "opsi": [
+          "Kadar garam, suhu air, cahaya matahari, dan oksigen terlarut",
+          "Kepiting, penyu, dan rumput laut",
+          "Bakteri pengurai dan plankton"
+        ],
+        "kunci": "Kadar garam, suhu air, cahaya matahari, dan oksigen terlarut",
+        "hint": "Abiotik adalah seluruh faktor fisik dan kimia tak hidup yang memengaruhi makhluk hidup.",
+        "langkah": [
+          "Biotik mencakup semua organisme hidup; abiotik mencakup air, suhu, salinitas, cahaya, dan batuan.",
+          "Keduanya saling berinteraksi membentuk ekosistem."
+        ]
+      },
+      {
+        "tanya": "Air laut adalah campuran homogen yang mengandung garam terlarut, sedangkan pasir laut di air adalah campuran heterogen. Perubahan mencairnya es di laut kutub termasuk perubahan apa?",
+        "opsi": [
+          "Perubahan kimia permanen",
+          "Perubahan fisika karena tidak membentuk zat kimia baru",
+          "Reaksi pembakaran"
+        ],
+        "kunci": "Perubahan fisika karena tidak membentuk zat kimia baru",
+        "hint": "Baik es maupun air cair tetap memiliki rumus molekul zat yang sama (H2O).",
+        "langkah": [
+          "Perubahan wujud (mencair, menguap, membeku, mengembun) selalu merupakan perubahan fisika.",
+          "Perubahan kimia menghasilkan zat baru seperti perkaratan atau pembusukan."
+        ]
+      },
+      {
+        "tanya": "Kapal selam memiliki tangki pemberat (ballast) yang bisa diisi air laut atau udara bertekanan. Apa yang terjadi pada massa jenis rata-rata kapal selam saat tangki diisi penuh air laut?",
+        "opsi": [
+          "Massa jenis kapal berkurang drastis",
+          "Massa jenis kapal menjadi nol sehingga terbang",
+          "Massa jenis kapal bertambah melebihi massa jenis air laut sehingga kapal menyelam"
+        ],
+        "kunci": "Massa jenis kapal bertambah melebihi massa jenis air laut sehingga kapal menyelam",
+        "hint": "Benda tenggelam atau menyelam apabila massa jenisnya lebih besar daripada cairan di sekitarnya.",
+        "langkah": [
+          "Mengisi air menaikkan massa total tanpa mengubah volume luar sehingga massa jenis meningkat.",
+          "Untuk naik ke permukaan, air dipompa keluar diganti udara agar massa jenis mengecil."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-harmoni-7",
+    "soal": [
+      {
+        "tanya": "Indonesia adalah negara kesatuan berbentuk republik yang terdiri atas ribuan pulau dengan beragam suku dan budaya pesisir hingga pegunungan. Bentuk negara kesatuan ini ditegaskan dalam Pasal berapa UUD NRI 1945?",
+        "opsi": [
+          "Pasal 1 ayat (1)",
+          "Pasal 35",
+          "Pasal 36A"
+        ],
+        "kunci": "Pasal 1 ayat (1)",
+        "hint": "Bunyinya: Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik.",
+        "langkah": [
+          "Pasal 1 ayat (1) menetapkan bentuk negara Kesatuan (NKRI) dan bentuk pemerintahan Republik.",
+          "Keutuhan NKRI bersifat final dan dijaga bersama seluruh rakyat."
+        ]
+      },
+      {
+        "tanya": "Para penyelam Karang Harmoni berasal dari latar suku dan agama berbeda, namun kompak bekerja sama membersihkan terumbu karang. Sikap menghargai keberagaman SARA seperti ini mencerminkan semboyan apa?",
+        "opsi": [
+          "Tut Wuri Handayani",
+          "Bhinneka Tunggal Ika",
+          "Ing Ngarsa Sung Tulada"
+        ],
+        "kunci": "Bhinneka Tunggal Ika",
+        "hint": "Artinya berbeda-beda tetapi tetap satu jua.",
+        "langkah": [
+          "Bhinneka Tunggal Ika tercantum pada lambang negara Garuda Pancasila sesuai Pasal 36A UUD 1945.",
+          "Semboyan ini mempersatukan keberagaman suku, agama, ras, dan antargolongan."
+        ]
+      },
+      {
+        "tanya": "Sebuah daerah pesisir diberi kewenangan oleh pemerintah pusat untuk mengelola potensi wisata bahari dan kebersihan pantainya sendiri sesuai aturan nasional. Penerapan kewenangan ini dikenal sebagai apa?",
+        "opsi": [
+          "Penghapusan pemerintahan pusat",
+          "Pemisahan diri dari negara",
+          "Otonomi daerah dalam kerangka NKRI"
+        ],
+        "kunci": "Otonomi daerah dalam kerangka NKRI",
+        "hint": "Diatur dalam Pasal 18 UUD 1945 agar pembangunan daerah lebih cepat dan sesuai karakteristik lokal.",
+        "langkah": [
+          "Otonomi daerah memberi hak dan kewajiban daerah mengatur urusannya sendiri tetap di bawah naungan NKRI.",
+          "Urusan pertahanan, moneter, dan luar negeri tetap dipegang pemerintah pusat."
+        ]
+      },
+      {
+        "tanya": "Saat masyarakat pesisir mengikuti norma adat melarang penangkapan ikan di musim bertelur sekaligus mematuhi peraturan menteri kelautan, bagaimana kedudukan kedua aturan tersebut?",
+        "opsi": [
+          "Saling melengkapi dalam menjaga kelestarian laut dan ketertiban masyarakat",
+          "Saling meniadakan sehingga keduanya boleh dilanggar",
+          "Norma hukum tidak berlaku di daerah pantai"
+        ],
+        "kunci": "Saling melengkapi dalam menjaga kelestarian laut dan ketertiban masyarakat",
+        "hint": "Kearifan lokal yang positif sejalan dengan tujuan perlindungan lingkungan oleh negara.",
+        "langkah": [
+          "Sinergi norma adat dan norma hukum meningkatkan kepatuhan warga secara sukarela.",
+          "Hasilnya ekosistem terumbu karang tetap terjaga."
+        ]
+      },
+      {
+        "tanya": "Ketika muncul perbedaan pendapat antarkelompok nelayan di rapat desa mengenai batas lokasi tambat perahu, sikap antiprasangka yang menjaga persatuan adalah apa?",
+        "opsi": [
+          "Memicu perkelahian agar cepat selesai",
+          "Menghindari sikap merendahkan kelompok lain dan mencari solusi adil lewat musyawarah",
+          "Menyebarkan rumor negatif tentang kampung sebelah"
+        ],
+        "kunci": "Menghindari sikap merendahkan kelompok lain dan mencari solusi adil lewat musyawarah",
+        "hint": "Menghindari konflik sosial dimulai dari dialog terbuka tanpa prasangka.",
+        "langkah": [
+          "Konflik antargolongan dapat dicegah melalui komunikasi empatik dan aturan bersama yang adil.",
+          "Persatuan masyarakat pesisir adalah modal pembangunan daerah."
+        ]
+      }
+    ]
+  }
+]

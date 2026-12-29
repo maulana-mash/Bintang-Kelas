@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-orbit-angka-5",
+    "soal": [
+      {
+        "tanya": "Tangki bahan bakar roket Koko berisi 2/3 liter pada tabung A dan 1/4 liter pada tabung B. Berapa liter bahan bakar gabungan kedua tabung itu?",
+        "opsi": [
+          "11/12 liter",
+          "3/7 liter",
+          "9/12 liter"
+        ],
+        "kunci": "11/12 liter",
+        "hint": "Samakan penyebut pecahan menjadi 12 sebelum menjumlahkan pembilangnya.",
+        "langkah": [
+          "2/3 = 8/12 dan 1/4 = 3/12.",
+          "8/12 + 3/12 = 11/12 liter."
+        ]
+      },
+      {
+        "tanya": "Kotak kargo roket berbentuk balok berukuran panjang 12 dm, lebar 5 dm, dan tinggi 4 dm. Berapa dm3 volume kotak kargo tersebut?",
+        "opsi": [
+          "120 dm3",
+          "240 dm3",
+          "210 dm3"
+        ],
+        "kunci": "240 dm3",
+        "hint": "Volume balok diperoleh dengan mengalikan panjang, lebar, dan tingginya.",
+        "langkah": [
+          "V = 12 x 5 x 4.",
+          "60 x 4 = 240 dm3."
+        ]
+      },
+      {
+        "tanya": "Pesawat ulang-alik melaju 360 km dalam waktu 3 jam dengan kecepatan konstan. Berapa km/jam kecepatan pesawat tersebut?",
+        "opsi": [
+          "90 km/jam",
+          "108 km/jam",
+          "120 km/jam"
+        ],
+        "kunci": "120 km/jam",
+        "hint": "Gunakan rumus kecepatan sama dengan jarak dibagi waktu tempuh.",
+        "langkah": [
+          "v = 360 km : 3 jam.",
+          "Hasilnya adalah 120 km/jam."
+        ]
+      },
+      {
+        "tanya": "Stasiun orbit mencatat persediaan 250.480 gram oksigen cadangan. Angka 5 pada bilangan tersebut menempati nilai tempat apa?",
+        "opsi": [
+          "Puluh ribuan",
+          "Ratus ribuan",
+          "Ribuan"
+        ],
+        "kunci": "Puluh ribuan",
+        "hint": "Hitung posisi angka 5 mulai dari satuan di paling kanan.",
+        "langkah": [
+          "Urutan dari kanan: 0 satuan, 8 puluhan, 4 ratusan, 0 ribuan, 5 puluh ribuan.",
+          "Jadi angka 5 bernilai 50.000 (puluh ribuan)."
+        ]
+      },
+      {
+        "tanya": "Dari 40 paket ransum astronot, sebanyak 25% berupa makanan hangat. Berapa paket makanan hangat yang dibawa Koko?",
+        "opsi": [
+          "15 paket",
+          "10 paket",
+          "8 paket"
+        ],
+        "kunci": "10 paket",
+        "hint": "Ingat bahwa 25% setara dengan pecahan seperempat (1/4).",
+        "langkah": [
+          "25% = 25/100 = 1/4.",
+          "1/4 x 40 = 10 paket."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-kata-5",
+    "soal": [
+      {
+        "tanya": "Di perpustakaan planet tertulis kalimat: 'Koko adalah bintang lapangan saat latihan navigasi.' Majas perbandingan langsung tanpa kata 'seperti' itu disebut apa?",
+        "opsi": [
+          "Hiperbola",
+          "Personifikasi",
+          "Metafora"
+        ],
+        "kunci": "Metafora",
+        "hint": "Bintang lapangan mengiaskan seseorang yang sangat menonjol kemampuannya.",
+        "langkah": [
+          "Metafora membandingkan dua hal secara langsung tanpa kata penghubung pembanding.",
+          "Contoh lain: kutu buku, buah hati, dan tulang punggung."
+        ]
+      },
+      {
+        "tanya": "Kalimat di log planet berbunyi: 'Piko menyalakan pemancar radio, sedangkan Koko memeriksa layar radar.' Jenis kalimat majemuk setara apakah itu?",
+        "opsi": [
+          "Kalimat majemuk setara perlawanan",
+          "Kalimat majemuk setara pemilihan",
+          "Kalimat tunggal"
+        ],
+        "kunci": "Kalimat majemuk setara perlawanan",
+        "hint": "Perhatikan kata hubung 'sedangkan' yang membandingkan dua kegiatan berbeda.",
+        "langkah": [
+          "Konjungsi 'sedangkan' dan 'melainkan' menandai hubungan perlawanan atau pertentangan setara.",
+          "Kedua klausa berkedudukan setara."
+        ]
+      },
+      {
+        "tanya": "Pada buku panduan orbit terdapat akronim 'Rudal' yang berasal dari 'peluru kendali'. Apa perbedaan akronim dengan singkatan seperti 'SD'?",
+        "opsi": [
+          "Akronim hanya boleh ditulis huruf kapital semua",
+          "Akronim dilafalkan seperti satu kata utuh, sedangkan singkatan dieja per huruf",
+          "Singkatan selalu berasal dari bahasa asing"
+        ],
+        "kunci": "Akronim dilafalkan seperti satu kata utuh, sedangkan singkatan dieja per huruf",
+        "hint": "Coba ucapkan 'rudal' dibandingkan mengeja huruf 'S-D'.",
+        "langkah": [
+          "Akronim menggabungkan suku kata atau huruf hingga membentuk kata baru yang bisa dilafalkan.",
+          "Singkatan seperti SD, NKRI, dan KTP dieja huruf demi huruf."
+        ]
+      },
+      {
+        "tanya": "Kata sifat 'sabar' jika diberi imbuhan 'pe-' menjadi sebutan bagi orang yang memiliki sifat sabar. Bentuk baku katanya adalah apa?",
+        "opsi": [
+          "Pensabar",
+          "Pesabar",
+          "Penyabar"
+        ],
+        "kunci": "Penyabar",
+        "hint": "Huruf 's' di awal kata dasar luluh menjadi 'ny' saat bertemu awalan pe-.",
+        "langkah": [
+          "Pe- + sabar meluluhkan huruf s menjadi 'penyabar'.",
+          "Maknanya orang yang bersifat sabar."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Mesin roket bekerja dengan memancarkan gas panas ke bawah sehingga badan roket terdorong ke atas.' Teks yang menjelaskan proses terjadinya suatu fenomena itu termasuk teks apa?",
+        "opsi": [
+          "Teks eksplanasi",
+          "Teks fabel",
+          "Teks pantun"
+        ],
+        "kunci": "Teks eksplanasi",
+        "hint": "Teks faktual yang menjawab pertanyaan 'mengapa' dan 'bagaimana' suatu gejala terjadi.",
+        "langkah": [
+          "Teks eksplanasi memaparkan proses sebab-akibat fenomena alam, sains, atau sosial.",
+          "Isinya berdasarkan fakta ilmiah, bukan khayalan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-explorer-5",
+    "soal": [
+      {
+        "tanya": "Yesterday Koko visited the Planet Library and met a friendly visitor. Which past tense verb completes: 'We ... about stars last night'?",
+        "opsi": [
+          "talk",
+          "talked",
+          "talking"
+        ],
+        "kunci": "talked",
+        "hint": "Keterangan waktu 'last night' memerlukan kata kerja bentuk kedua (Verb 2).",
+        "langkah": [
+          "Simple Past Tense untuk kata kerja beraturan (regular verb) menambahkan -ed.",
+          "Talk berubah menjadi 'talked'."
+        ]
+      },
+      {
+        "tanya": "Koko looks at three rockets: Rocket A is fast, Rocket B is faster, and Rocket C is the fastest. What does 'the fastest' mean?",
+        "opsi": [
+          "Sama cepatnya",
+          "Lebih cepat sedikit",
+          "Yang paling cepat"
+        ],
+        "kunci": "Yang paling cepat",
+        "hint": "Bentuk superlative dengan 'the' dan akhiran '-est' menyatakan tingkat paling tinggi.",
+        "langkah": [
+          "Fast (cepat), faster (lebih cepat), the fastest (paling cepat).",
+          "Superlative membandingkan tiga hal atau lebih."
+        ]
+      },
+      {
+        "tanya": "The galactic friend plans a trip tomorrow: 'I ... visit Earth next week.' Which auxiliary shows a future plan?",
+        "opsi": [
+          "will",
+          "did",
+          "was"
+        ],
+        "kunci": "will",
+        "hint": "Keterangan waktu 'next week' menunjukkan rencana masa depan.",
+        "langkah": [
+          "'Will + V1' dipakai untuk menyatakan kegiatan yang akan dilakukan di masa depan.",
+          "Did dan was digunakan untuk masa lampau."
+        ]
+      },
+      {
+        "tanya": "Read Koko's space postcard: 'Dear Zora, I arrived safely on Mars yesterday. The red dust looks amazing!' When did Koko arrive on Mars?",
+        "opsi": [
+          "Next Monday",
+          "Yesterday (kemarin)",
+          "Every morning"
+        ],
+        "kunci": "Yesterday (kemarin)",
+        "hint": "Cari keterangan waktu lampau pada kalimat pertama kartu pos.",
+        "langkah": [
+          "Kalimat menyatakan 'arrived safely on Mars yesterday'.",
+          "Kata kerja 'arrived' juga menegaskan peristiwa lampau."
+        ]
+      },
+      {
+        "tanya": "An alien guest looks tired after a long flight. Which English advice using 'should' is most caring?",
+        "opsi": [
+          "You should throw away your map.",
+          "You should jump on the control panel.",
+          "You should take a rest and drink warm water."
+        ],
+        "kunci": "You should take a rest and drink warm water.",
+        "hint": "'Should' digunakan untuk memberi saran baik kepada orang yang kelelahan.",
+        "langkah": [
+          "'Take a rest' berarti beristirahat.",
+          "Saran ini ramah dan membantu tamu memulihkan tenaga."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-sains-5",
+    "soal": [
+      {
+        "tanya": "Di Planet Sains, Koko melihat cahaya dari bintang masuk ke mata lalu difokuskan ke bagian belakang bola mata tempat bayangan jatuh. Bagian mata penangkap bayangan itu disebut apa?",
+        "opsi": [
+          "Retina",
+          "Kelopak mata",
+          "Alis mata"
+        ],
+        "kunci": "Retina",
+        "hint": "Lapisan peka cahaya di bagian dalam belakang mata yang terhubung ke saraf optik.",
+        "langkah": [
+          "Lensa mata memfokuskan cahaya tepat pada retina.",
+          "Saraf mata lalu meneruskan sinyal ke otak agar kita melihat benda."
+        ]
+      },
+      {
+        "tanya": "Bagian mata yang mengatur besar kecilnya pupil sehingga jumlah cahaya yang masuk tidak menyilaukan disebut apa?",
+        "opsi": [
+          "Bulu mata",
+          "Iris",
+          "Kelenjar air mata"
+        ],
+        "kunci": "Iris",
+        "hint": "Bagian berwarna (cokelat, hitam, atau biru) yang mengelilingi lubang hitam pupil.",
+        "langkah": [
+          "Iris menyempitkan pupil saat cahaya terang dan melebarkannya saat tempat redup.",
+          "Mekanisme ini melindungi retina dari cahaya berlebih."
+        ]
+      },
+      {
+        "tanya": "Saat astronot bernapas di dalam kabin roket, udara masuk melalui hidung menuju tenggorokan (trakea), bronkus, hingga kantong udara kecil di paru-paru tempat pertukaran oksigen. Kantong kecil itu disebut apa?",
+        "opsi": [
+          "Lambung",
+          "Kerongkongan",
+          "Alveolus"
+        ],
+        "kunci": "Alveolus",
+        "hint": "Bentuknya mirip gugusan anggur mungil di ujung cabang paru-paru.",
+        "langkah": [
+          "Di alveolus terjadi pertukaran gas oksigen ke darah dan pelepasan karbon dioksida.",
+          "Kerongkongan dan lambung adalah organ pencernaan."
+        ]
+      },
+      {
+        "tanya": "Pada percobaan laboratorium, Koko menyorotkan cahaya putih senter melewati prisma kaca sehingga terurai menjadi warna merah hingga ungu. Peristiwa penguraian cahaya putih ini disebut apa?",
+        "opsi": [
+          "Dispersi cahaya",
+          "Pemantulan baur",
+          "Konduksi panas"
+        ],
+        "kunci": "Dispersi cahaya",
+        "hint": "Proses fisika yang sama dengan terbentuknya pelangi oleh titik air hujan.",
+        "langkah": [
+          "Cahaya putih terdiri dari spektrum tujuh warna pelangi.",
+          "Dispersi menguraikan cahaya putih saat melewati prisma atau tetesan hujan."
+        ]
+      },
+      {
+        "tanya": "Koko menguji kecepatan rambat bunyi di tiga medium: besi, air, dan udara. Di medium manakah bunyi merambat paling cepat?",
+        "opsi": [
+          "Gas (udara)",
+          "Benda padat (besi)",
+          "Ruang hampa"
+        ],
+        "kunci": "Benda padat (besi)",
+        "hint": "Semakin rapat susunan partikel suatu zat, semakin cepat getaran bunyi diteruskan.",
+        "langkah": [
+          "Partikel zat padat tersusun sangat rapat sehingga getaran cepat berpindah.",
+          "Urutan kecepatan rambat bunyi dari tercepat adalah padat, cair, lalu gas."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-harmoni-5",
+    "soal": [
+      {
+        "tanya": "Dalam sejarah perumusan Pancasila, badan penyelidik yang mengadakan sidang pertama pada 29 Mei hingga 1 Juni 1945 untuk merumuskan dasar negara adalah apa?",
+        "opsi": [
+          "Pramuka",
+          "Koperasi Desa",
+          "BPUPKI"
+        ],
+        "kunci": "BPUPKI",
+        "hint": "Singkatan dari Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia.",
+        "langkah": [
+          "Pada sidang pertama BPUPKI, Moh. Yamin, Soepomo, dan Soekarno menyampaikan gagasan dasar negara.",
+          "Tanggal 1 Juni 1945 diperingati sebagai Hari Lahir Pancasila."
+        ]
+      },
+      {
+        "tanya": "Setelah sidang BPUPKI, dibentuk Panitia Sembilan yang menghasilkan rumusan dasar negara tertanggal 22 Juni 1945. Dokumen bersejarah itu dikenal dengan nama apa?",
+        "opsi": [
+          "Piagam Jakarta",
+          "Sumpah Palapa",
+          "Perjanjian Linggarjati"
+        ],
+        "kunci": "Piagam Jakarta",
+        "hint": "Disebut juga Jakarta Charter, cikal bakal Pembukaan UUD 1945.",
+        "langkah": [
+          "Panitia Sembilan diketuai Ir. Soekarno merumuskan Piagam Jakarta melalui musyawarah.",
+          "Pada 18 Agustus 1945, PPKI mengesahkan rumusan final Pancasila demi persatuan bangsa."
+        ]
+      },
+      {
+        "tanya": "Para pendiri bangsa rela menyepakati perubahan rumusan sila pertama pada 18 Agustus 1945 demi menjaga persatuan seluruh wilayah Indonesia. Sikap teladan apakah yang mereka tunjukkan?",
+        "opsi": [
+          "Memaksakan kehendak kelompok sendiri",
+          "Lapang dada, toleransi, dan mengutamakan persatuan bangsa",
+          "Menunda kemerdekaan selama sepuluh tahun"
+        ],
+        "kunci": "Lapang dada, toleransi, dan mengutamakan persatuan bangsa",
+        "hint": "Kepentingan persatuan seluruh rakyat ditempatkan di atas kepentingan golongan.",
+        "langkah": [
+          "Kelapangan hati tokoh-tokoh bangsa melahirkan rumusan 'Ketuhanan Yang Maha Esa'.",
+          "Teladan ini menjadi dasar kerukunan umat beragama di Indonesia."
+        ]
+      },
+      {
+        "tanya": "Di Planet Harmoni, tim Koko meneladani semangat musyawarah para pendiri bangsa saat memilih proyek kelas. Jika voting terpaksa dilakukan setelah musyawarah buntu, bagaimana syarat agar tetap adil?",
+        "opsi": [
+          "Yang kalah boleh membatalkan kegiatan",
+          "Ketua boleh menghitung suaranya sepuluh kali lipat",
+          "Setiap anggota memiliki satu suara setara dan semua menerima hasilnya dengan ikhlas"
+        ],
+        "kunci": "Setiap anggota memiliki satu suara setara dan semua menerima hasilnya dengan ikhlas",
+        "hint": "Prinsip kesetaraan hak suara menjaga keadilan dalam pengambilan keputusan.",
+        "langkah": [
+          "Pemungutan suara yang jujur dan setara menjadi jalan keluar demokratis saat mufakat sulit dicapai.",
+          "Semua pihak wajib menghormati keputusan terbanyak."
+        ]
+      },
+      {
+        "tanya": "Sebagai siswa kelas 5, bagaimana cara mengamalkan semangat gotong royong dan persatuan dari sila ketiga Pancasila di lingkungan sekolah?",
+        "opsi": [
+          "Bekerja sama dalam piket, menghargai teman beda latar belakang, dan menjaga nama baik sekolah",
+          "Membentuk kelompok eksklusif yang menjauhi teman lain",
+          "Hanya membantu teman yang rumahnya berdekatan"
+        ],
+        "kunci": "Bekerja sama dalam piket, menghargai teman beda latar belakang, dan menjaga nama baik sekolah",
+        "hint": "Persatuan diwujudkan melalui kebersamaan tanpa membeda-bedakan.",
+        "langkah": [
+          "Sikap terbuka dan peduli memperkuat kerukunan seluruh warga sekolah.",
+          "Sekolah menjadi lingkungan belajar yang aman dan harmonis."
+        ]
+      }
+    ]
+  }
+]

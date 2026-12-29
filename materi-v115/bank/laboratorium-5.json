@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-laboratorium-angka-5",
+    "soal": [
+      {
+        "tanya": "Di Neraca Ajaib, piringan kiri berisi 3 beban sama berat dan 1 beban 0,4 kg. Piringan kanan berisi 1,9 kg dan neraca seimbang. Berapa kg berat 1 beban yang sama itu?",
+        "opsi": [
+          "0,5 kg",
+          "0,6 kg",
+          "0,4 kg"
+        ],
+        "kunci": "0,5 kg",
+        "hint": "Kurangkan 1,9 - 0,4 = 1,5 kg untuk 3 beban, lalu bagi dengan 3.",
+        "langkah": [
+          "Berat 3 beban = 1,9 - 0,4 = 1,5 kg.",
+          "Berat 1 beban = 1,5 : 3 = 0,5 kg."
+        ]
+      },
+      {
+        "tanya": "Tangki penguji air lab berbentuk balok memiliki panjang 5 dm, lebar 4 dm, dan tinggi 3 dm. Jika diisi dengan debit 6 liter/menit, berapa menit sampai penuh?",
+        "opsi": [
+          "12 menit",
+          "10 menit",
+          "8 menit"
+        ],
+        "kunci": "10 menit",
+        "hint": "Hitung volume balok (5 x 4 x 3 = 60 liter), lalu bagi dengan debit 6 liter/menit.",
+        "langkah": [
+          "Volume = 5 x 4 x 3 = 60 dm3 = 60 liter.",
+          "Waktu = 60 : 6 = 10 menit."
+        ]
+      },
+      {
+        "tanya": "Di Studio Warna, Koko membuat 1,2 liter cat hijau dengan perbandingan kuning : biru adalah 2 : 1. Berapa liter cat kuning yang dibutuhkan?",
+        "opsi": [
+          "0,6 liter",
+          "0,4 liter",
+          "0,8 liter"
+        ],
+        "kunci": "0,8 liter",
+        "hint": "Total perbandingan 2 + 1 = 3 bagian; cari 1 bagian (1,2 : 3 = 0,4), lalu kali 2.",
+        "langkah": [
+          "1 bagian = 1,2 : 3 = 0,4 liter.",
+          "Cat kuning = 2 x 0,4 = 0,8 liter."
+        ]
+      },
+      {
+        "tanya": "Hasil pengukuran suhu cairan di 5 gelas percobaan adalah 24°C, 26°C, 25°C, 28°C, dan 27°C. Berapa °C suhu rata-rata kelima gelas tersebut?",
+        "opsi": [
+          "26°C",
+          "25°C",
+          "27°C"
+        ],
+        "kunci": "26°C",
+        "hint": "Jumlahkan kelima suhu (130°C), lalu bagi dengan 5 gelas.",
+        "langkah": [
+          "Total: 24 + 26 + 25 + 28 + 27 = 130°C.",
+          "Rata-rata: 130 : 5 = 26°C."
+        ]
+      },
+      {
+        "tanya": "Sebanyak 3/4 liter larutan percobaan akan dituang merata ke dalam 6 tabung reaksi kecil. Berapa liter isi masing-masing tabung?",
+        "opsi": [
+          "1/4 liter",
+          "1/8 liter",
+          "1/6 liter"
+        ],
+        "kunci": "1/8 liter",
+        "hint": "Hitung pembagian pecahan: 3/4 : 6 = 3/4 x 1/6, lalu sederhanakan.",
+        "langkah": [
+          "3/4 x 1/6 = 3/24.",
+          "Sederhanakan dengan dibagi 3 menjadi 1/8 liter."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-kata-5",
+    "soal": [
+      {
+        "tanya": "Di Mesin Catat, Koko mengetik laporan: 'Suhu es tetap 0 derajat Celsius selama es masih meleleh karena kalor digunakan untuk mengubah wujud.' Kalimat majemuk bertingkat itu menyatakan hubungan apa?",
+        "opsi": [
+          "Hubungan perbandingan",
+          "Hubungan pilihan",
+          "Hubungan sebab"
+        ],
+        "kunci": "Hubungan sebab",
+        "hint": "Perhatikan konjungsi 'karena' yang menjelaskan alasan suhu tetap 0 derajat.",
+        "langkah": [
+          "Anak kalimat 'karena kalor digunakan...' menerangkan penyebab suhu stabil selama peleburan.",
+          "Penulisan sebab-akibat sangat penting dalam laporan sains."
+        ]
+      },
+      {
+        "tanya": "Pada daftar istilah belakang buku panduan lab (glosarium) terdapat kata 'konduktor'. Apa kegunaan glosarium bagi pembaca buku sains?",
+        "opsi": [
+          "Memuat daftar kata khusus beserta penjelasannya agar pembaca cepat memahami istilah sulit",
+          "Menampilkan iklan mainan terbaru",
+          "Mencatat nomor telepon pembaca"
+        ],
+        "kunci": "Memuat daftar kata khusus beserta penjelasannya agar pembaca cepat memahami istilah sulit",
+        "hint": "Glosarium tersusun alfabetis seperti kamus mini khusus topik buku itu.",
+        "langkah": [
+          "Glosarium membantu pembaca langsung menemukan definisi istilah teknis yang muncul dalam buku.",
+          "Biasanya diletakkan di bagian akhir buku sebelum indeks."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut yang merupakan fakta terukur untuk laporan Mesin Catat?",
+        "opsi": [
+          "Percobaan neraca hari ini terasa jauh lebih seru daripada kemarin.",
+          "Massa batu yang ditimbang di neraca lengan adalah 350 gram.",
+          "Batu itu tampak paling keren di meja laboratorium."
+        ],
+        "kunci": "Massa batu yang ditimbang di neraca lengan adalah 350 gram.",
+        "hint": "Pilih pernyataan yang memuat data pengukuran objektif, bukan perasaan atau penilaian selera.",
+        "langkah": [
+          "350 gram adalah data objektif hasil pengukuran alat baku.",
+          "'Lebih seru' dan 'paling keren' adalah opini subjektif."
+        ]
+      },
+      {
+        "tanya": "Kata kerja 'amati' jika dibentuk menjadi kata benda bermakna proses atau hasil melihat secara teliti memakai imbuhan 'pe-...-an' menjadi apa?",
+        "opsi": [
+          "Penamatan",
+          "Peamatan",
+          "Pengamatan"
+        ],
+        "kunci": "Pengamatan",
+        "hint": "Kata dasar 'amat' berawalan vokal a sehingga memakai bentuk 'peng-...-an'.",
+        "langkah": [
+          "Pe- + amat + -an menjadi 'pengamatan'.",
+          "Istilah ilmiahnya adalah observasi."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Pertama, timbang gelas kosong. Kedua, isi air hingga garis 100 ml lalu timbang lagi. Terakhir, kurangkan berat total dengan berat gelas kosong.' Tujuan teks prosedur tersebut adalah apa?",
+        "opsi": [
+          "Mengetahui massa murni air tanpa berat gelasnya",
+          "Mengukur suhu didih air",
+          "Mengubah warna air menjadi biru"
+        ],
+        "kunci": "Mengetahui massa murni air tanpa berat gelasnya",
+        "hint": "Mengurangkan berat (gelas + air) dengan berat gelas kosong menyisakan berat airnya saja.",
+        "langkah": [
+          "Langkah ini disebut menara/mengurangi berat wadah (tara) agar pengukuran massa cairan akurat.",
+          "Teks prosedur menyajikan langkah sistematis menuju tujuan yang jelas."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-explorer-5",
+    "soal": [
+      {
+        "tanya": "In the Star Dome, the astronomer writes: 'Last night, we observed Saturn's rings through the main telescope.' Which verb is in Simple Past Tense?",
+        "opsi": [
+          "rings",
+          "observed",
+          "telescope"
+        ],
+        "kunci": "observed",
+        "hint": "Cari kata kerja beraturan berakhiran '-ed' yang berarti telah mengamati.",
+        "langkah": [
+          "Observe (V1) ke observed (V2).",
+          "Rings dan telescope adalah kata benda."
+        ]
+      },
+      {
+        "tanya": "Complete the science comparison: 'Among salt, sugar, and sand, sand is the ... difficult to dissolve in water.'",
+        "opsi": [
+          "best",
+          "more",
+          "most"
+        ],
+        "kunci": "most",
+        "hint": "Kata sifat panjang 'difficult' memakai 'the most' untuk superlative.",
+        "langkah": [
+          "Pasir (sand) tidak larut di air, berbeda dari garam dan gula.",
+          "'The most difficult' berarti yang paling sulit."
+        ]
+      },
+      {
+        "tanya": "Koko reads Titik's lab schedule: 'Next Tuesday, our class will test how fast ice melts on wood and metal plates.' When will the experiment happen?",
+        "opsi": [
+          "Next Tuesday (Selasa depan)",
+          "Last Tuesday",
+          "Every Sunday"
+        ],
+        "kunci": "Next Tuesday (Selasa depan)",
+        "hint": "Lihat keterangan waktu masa depan di awal kalimat bersama kata 'will'.",
+        "langkah": [
+          "Next Tuesday = hari Selasa pekan depan.",
+          "'Will test' menunjukkan kegiatan yang akan dilakukan."
+        ]
+      },
+      {
+        "tanya": "A classmate asks, 'Did the ice cube melt faster on the metal plate?' If the answer is yes, choose the correct short reply.",
+        "opsi": [
+          "Yes, it does.",
+          "Yes, it did.",
+          "Yes, they are."
+        ],
+        "kunci": "Yes, it did.",
+        "hint": "Satu buah es batu diganti 'it', dan kata bantu lampaunya mengikuti 'Did'.",
+        "langkah": [
+          "Bentuk jawaban singkat tepat adalah 'Yes, it did.'.",
+          "Logam (konduktor) menghantarkan panas ruangan lebih cepat ke es batu."
+        ]
+      },
+      {
+        "tanya": "Choose the right lab safety advice using 'should': 'You ... label every bottle clearly so nobody mixes up the liquids.'",
+        "opsi": [
+          "did",
+          "was",
+          "should"
+        ],
+        "kunci": "should",
+        "hint": "Memberi saran baik agar setiap botol percobaan diberi label jelas.",
+        "langkah": [
+          "'You should label...' artinya kamu sebaiknya memberi label.",
+          "Label mencegah tertukarnya cairan di laboratorium."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-sains-5",
+    "soal": [
+      {
+        "tanya": "Di Lab Es Lumer, Koko memanaskan es batu di dalam gelas kimia di atas pembakar spiritus hingga berubah jadi air lalu mendidih menjadi uap. Urutan dua perubahan wujud yang terjadi adalah apa?",
+        "opsi": [
+          "Mencair lalu menguap",
+          "Membeku lalu menyublim",
+          "Mengembun lalu mengkristal"
+        ],
+        "kunci": "Mencair lalu menguap",
+        "hint": "Es (padat) ke air (cair) ke uap air (gas).",
+        "langkah": [
+          "Padat menjadi cair disebut mencair (melebur).",
+          "Cair menjadi gas karena pemanasan disebut menguap."
+        ]
+      },
+      {
+        "tanya": "Saat Koko mencampur bubuk kopi dengan air panas lalu menyaringnya melalui kertas saring, ampas kopi tertinggal di kertas sedangkan air kopi bening mengalir ke gelas bawah. Metode pemisahan campuran ini disebut apa?",
+        "opsi": [
+          "Penguapan",
+          "Filtrasi (penyaringan)",
+          "Pembekuan"
+        ],
+        "kunci": "Filtrasi (penyaringan)",
+        "hint": "Memisahkan padatan tak larut dari cairan berdasarkan perbedaan ukuran partikel memakai penyaring.",
+        "langkah": [
+          "Filtrasi memanfaatkan pori-pori kertas saring yang menahan ampas padat dan meloloskan cairan.",
+          "Prinsip ini juga dipakai pada alat penjernih air sederhana."
+        ]
+      },
+      {
+        "tanya": "Saat merebus air terjadi radiasi panas api ke panci, konduksi ke gagang panci, dan konveksi pada aliran air mendidih. Contoh perpindahan panas secara konveksi di alam adalah apa?",
+        "opsi": [
+          "Ujung sendok logam panas saat dicelupkan ke sup",
+          "Sinar matahari menembus ruang hampa ke Bumi",
+          "Terjadinya angin darat dan angin laut"
+        ],
+        "kunci": "Terjadinya angin darat dan angin laut",
+        "hint": "Konveksi selalu disertai aliran partikel zat cair atau gas.",
+        "langkah": [
+          "Angin darat dan angin laut terjadi akibat aliran udara hangat naik dan udara sejuk menggantikannya (konveksi).",
+          "Sinar matahari adalah radiasi dan sendok logam adalah konduksi."
+        ]
+      },
+      {
+        "tanya": "Di Kubah Bintang, Koko melihat melalui teleskop bahwa cahaya bintang menempuh jarak sangat jauh dalam garis lurus. Ketika berkas cahaya melewati lensa cembung teleskop, sifat cahaya apa yang dimanfaatkan?",
+        "opsi": [
+          "Cahaya dapat dibiaskan (dibelokkan) saat melewati medium kaca bening",
+          "Cahaya berubah menjadi bunyi gema",
+          "Cahaya terhenti oleh kaca bening"
+        ],
+        "kunci": "Cahaya dapat dibiaskan (dibelokkan) saat melewati medium kaca bening",
+        "hint": "Lensa kaca bening membelokkan sinar cahaya agar terfokus dan bayangan benda jauh tampak besar.",
+        "langkah": [
+          "Teleskop refraktor memanfaatkan pembiasan cahaya oleh lensa objektif dan lensa okuler.",
+          "Dengan alat optik ini planet dan kawah bulan dapat diamati jelas."
+        ]
+      },
+      {
+        "tanya": "Koko menguji zat tunggal dan campuran di Studio Warna: air murni termasuk zat tunggal, sedangkan air sirup termasuk campuran homogen. Mengapa air sirup disebut campuran homogen?",
+        "opsi": [
+          "Karena sirup mengendap menjadi pasir di dasar",
+          "Karena air dan sirup tercampur merata sempurna hingga tidak terlihat batas penyusunnya",
+          "Karena hanya terdiri atas satu jenis zat saja"
+        ],
+        "kunci": "Karena air dan sirup tercampur merata sempurna hingga tidak terlihat batas penyusunnya",
+        "hint": "Homogen berarti serba sama di seluruh bagian cairan.",
+        "langkah": [
+          "Campuran homogen (larutan) memiliki komposisi merata sehingga rasa manis di atas dan bawah gelas sama.",
+          "Contoh lain: larutan garam, larutan gula, dan udara bersih."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-harmoni-5",
+    "soal": [
+      {
+        "tanya": "Di Studio Warna, empat kelompok sepakat membandingkan hasil eksperimen memakai tabel data baku dan saling memberi saran perbaikan. Sikap ilmiah apa yang sejalan dengan sila keempat Pancasila?",
+        "opsi": [
+          "Mengubah data teman secara diam-diam",
+          "Menolak kritik dan merasa kelompok sendiri selalu sempurna",
+          "Terbuka terhadap masukan, berdiskusi santun berbasis data, dan menghargai pandangan teman"
+        ],
+        "kunci": "Terbuka terhadap masukan, berdiskusi santun berbasis data, dan menghargai pandangan teman",
+        "hint": "Diskusi yang sehat menyatukan kejujuran data dan sopan santun bermusyawarah.",
+        "langkah": [
+          "Saran teman membantu memperbaiki metode percobaan tanpa menjatuhkan siapa pun.",
+          "Budaya diskusi sehat melatih pemikiran kritis sekaligus kerukunan."
+        ]
+      },
+      {
+        "tanya": "Ketika melihat hasil percobaan kelompok lain gagal menyala atau warnanya meleset, reaksi empati yang paling tepat ditunjukkan siswa kelas 5 adalah apa?",
+        "opsi": [
+          "Tidak menertawakan, memberi semangat, dan ikut mendiskusikan langkah yang bisa diperbaiki",
+          "Mengejek mereka di depan kelas",
+          "Menyembunyikan catatan agar mereka tidak tahu caranya"
+        ],
+        "kunci": "Tidak menertawakan, memberi semangat, dan ikut mendiskusikan langkah yang bisa diperbaiki",
+        "hint": "Kegagalan percobaan adalah bagian wajar dalam proses belajar ilmu pengetahuan.",
+        "langkah": [
+          "Empati dan sikap saling mendukung mencerminkan sila kedua Pancasila.",
+          "Suasana kelas yang suportif membuat semua siswa berani bereksperimen."
+        ]
+      },
+      {
+        "tanya": "Dalam menyusun laporan kelompok sains, setiap anggota menuliskan nama seluruh anggota yang berkontribusi dan mencantumkan sumber buku yang dibaca. Mengapa hal ini penting?",
+        "opsi": [
+          "Agar jumlah halaman laporan menjadi tebal",
+          "Sebagai wujud kejujuran, keadilan, dan penghargaan atas kerja keras semua pihak",
+          "Karena guru tidak akan membacanya"
+        ],
+        "kunci": "Sebagai wujud kejujuran, keadilan, dan penghargaan atas kerja keras semua pihak",
+        "hint": "Menghargai kontribusi teman dan penulis buku adalah bagian dari etika jujur.",
+        "langkah": [
+          "Mengakui peran semua anggota mencegah rasa tidak adil dalam kelompok.",
+          "Mencantumkan sumber melatih integritas ilmiah sejak sekolah dasar."
+        ]
+      },
+      {
+        "tanya": "Di laboratorium sekolah terdapat alat kaca yang mahal dan terbatas jumlahnya. Apa tanggung jawab bersama siswa agar alat tersebut dapat terus digunakan sampai bertahun-tahun?",
+        "opsi": [
+          "Meninggalkan gelas kotor di bak cuci tanpa dibilas",
+          "Memakai alat sekuat tenaga hingga retak",
+          "Menggunakan alat sesuai prosedur, tidak menjadikannya mainan, dan mencucinya bersih setelah praktik"
+        ],
+        "kunci": "Menggunakan alat sesuai prosedur, tidak menjadikannya mainan, dan mencucinya bersih setelah praktik",
+        "hint": "Fasilitas pendidikan milik bersama harus dijaga dengan penuh disiplin.",
+        "langkah": [
+          "Merawat barang milik sekolah adalah kewajiban setiap siswa.",
+          "Adik-adik kelas kelak juga bisa ikut merasakan fasilitas praktik yang lengkap."
+        ]
+      },
+      {
+        "tanya": "Ilmuwan Indonesia maupun dunia berasal dari berbagai suku, agama, dan bangsa, namun mereka bekerja sama demi kemaslahatan umat manusia. Nilai persatuan apa yang bisa kita teladani?",
+        "opsi": [
+          "Ilmu pengetahuan menyatukan manusia melalui kolaborasi lintas perbedaan untuk kebaikan bersama",
+          "Ilmu hanya boleh dipelajari oleh satu kelompok saja",
+          "Perbedaan latar belakang menghalangi kerja sama sains"
+        ],
+        "kunci": "Ilmu pengetahuan menyatukan manusia melalui kolaborasi lintas perbedaan untuk kebaikan bersama",
+        "hint": "Kerja sama tanpa diskriminasi melahirkan penemuan besar bagi kemanusiaan.",
+        "langkah": [
+          "Kolaborasi inklusif mempercepat pemecahan masalah lingkungan, kesehatan, dan teknologi.",
+          "Hal ini selaras dengan nilai kemanusiaan dan persatuan Pancasila."
+        ]
+      }
+    ]
+  }
+]

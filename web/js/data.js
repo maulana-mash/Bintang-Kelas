@@ -132,8 +132,8 @@ export const KELAS_TK = [
 ];
 
 export const KELAS_SMP = [
-  { kelas: 7, label: '7', warna: 'laut', art: 'satelit', mapel: ['Matematika'] },
-  { kelas: 8, label: '8', warna: 'mawar', art: 'rover', mapel: ['Matematika'] },
+  { kelas: 7, label: '7', warna: 'laut', art: 'satelit', mapel: ['Matematika', 'Bahasa Indonesia', 'Bahasa Inggris', 'IPAS'] },
+  { kelas: 8, label: '8', warna: 'mawar', art: 'rover', mapel: ['Matematika', 'Bahasa Indonesia', 'Bahasa Inggris', 'IPAS'] },
   { kelas: 9, label: '9', warna: 'senja', art: 'teleskop', mapel: ['Matematika', 'Bahasa Indonesia'] },
 ];
 
@@ -145,6 +145,8 @@ export const MAPEL_MODUL = {
     bab: [
       {
         judul: 'Bilangan Cacah & Nilai Tempat',
+        minKelas: 2,
+        maxKelas: 4,
         ringkas: [
           'Setiap angka memiliki nilai sesuai posisinya: puluh ribuan, ribuan, ratusan, puluhan, dan satuan.',
           'Contoh: pada bilangan 235, angka 2 bernilai 200, angka 3 bernilai 30, dan angka 5 bernilai 5.',
@@ -227,6 +229,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Pecahan, Desimal & Persen',
+        minKelas: 4,
+        maxKelas: 6,
         ringkas: [
           'Pecahan menunjukkan bagian dari satu utuh yang dibagi sama besar.',
           'Pembilang berada di atas (bagian yang dipilih), sedangkan penyebut berada di bawah (jumlah seluruh bagian).',
@@ -309,6 +313,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Operasi Hitung Bersusun & Porogapit',
+        minKelas: 3,
+        maxKelas: 5,
         ringkas: [
           'Penjumlahan dan pengurangan bersusun selalu dikerjakan mulai dari kolom satuan (kanan ke kiri).',
           'Jika angka atas lebih kecil pada pengurangan, tukar 1 puluhan menjadi 10 satuan.',
@@ -391,6 +397,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Rasio, Skala, Data & Peluang',
+        minKelas: 5,
+        maxKelas: 9,
         ringkas: [
           'Rasio membandingkan dua besaran dengan satuan yang sama.',
           'Rata-rata adalah jumlah seluruh nilai dibagi banyaknya data, sedangkan modus adalah nilai yang paling sering muncul.',
@@ -556,7 +564,7 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Pengukuran Waktu, Panjang, Berat & Kecepatan',
-        minKelas: 2,
+        minKelas: 3,
         maxKelas: 6,
         ringkas: [
           'Satu jam = 60 menit; 1 meter = 100 sentimeter; 1 kilogram = 1.000 gram.',
@@ -1061,6 +1069,8 @@ export const MAPEL_MODUL = {
     bab: [
       {
         judul: 'Bumi, Bulan, Tata Surya & Gerhana',
+        minKelas: 3,
+        maxKelas: 6,
         ringkas: [
           'Rotasi Bumi pada porosnya menyebabkan pergantian siang dan malam serta gerak semu harian Matahari.',
           'Gerhana Matahari terjadi ketika Bulan berada tepat di antara Matahari dan Bumi.',
@@ -1157,6 +1167,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Makanan Bergizi, Pencernaan & Pernapasan',
+        minKelas: 3,
+        maxKelas: 6,
         ringkas: [
           'Urutan saluran pencernaan manusia: mulut → kerongkongan → lambung → usus halus → usus besar → anus.',
           'Pencernaan mekanis dilakukan gigi dan otot lambung, sedangkan sari makanan diserap terutama di usus halus.',
@@ -1248,6 +1260,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Gaya, Gerak, Energi & Magnet',
+        minKelas: 3,
+        maxKelas: 6,
         ringkas: [
           'Gaya adalah tarikan atau dorongan yang dapat mengubah kecepatan, arah gerak, dan bentuk benda.',
           'Gaya gesek menahan gerak benda; permukaan kasar memperbesar gesekan, permukaan licin memperkecil gesekan.',
@@ -1350,6 +1364,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Bagian Tumbuhan, Fotosintesis & Perkembangbiakan',
+        minKelas: 3,
+        maxKelas: 6,
         ringkas: [
           'Akar menyerap air dan mineral, batang menyalurkannya, dan daun memasak makanan melalui fotosintesis.',
           'Fotosintesis memerlukan cahaya matahari, air, karbon dioksida, serta klorofil, lalu menghasilkan glukosa dan oksigen.',
@@ -1432,6 +1448,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Wujud Zat & Perubahannya',
+        minKelas: 3,
+        maxKelas: 6,
         ringkas: [
           'Zat padat memiliki bentuk dan volume tetap; zat cair mengikuti wadah; gas mengisi seluruh ruang.',
           'Menerima panas menyebabkan mencair (padat→cair), menguap (cair→gas), dan menyublim (padat→gas).',
@@ -1523,6 +1541,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Ekosistem, Rantai Makanan & Pelestarian Alam',
+        minKelas: 3,
+        maxKelas: 6,
         ringkas: [
           'Rantai makanan menunjukkan aliran energi dari produsen (tumbuhan) ke konsumen tingkat I, II, III, lalu pengurai.',
           'Hubungan saling menguntungkan disebut simbiosis mutualisme (misalnya lebah dan bunga).',
@@ -1613,6 +1633,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Cahaya, Bunyi & Listrik Sederhana',
+        minKelas: 3,
+        maxKelas: 6,
         ringkas: [
           'Cahaya merambat lurus, menembus benda bening, dapat dipantulkan, dan dibiaskan.',
           'Bunyi dihasilkan benda bergetar dan membutuhkan medium (padat, cair, atau gas) untuk merambat.',
@@ -1715,6 +1737,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Siklus Air, Cuaca & Keragaman Geografis Indonesia',
+        minKelas: 3,
+        maxKelas: 6,
         ringkas: [
           'Siklus air meliputi penguapan (evaporasi), pembentukan awan (kondensasi), hujan (presipitasi), dan penyerapan ke tanah (infiltrasi).',
           'Indonesia terletak di antara dua benua (Asia dan Australia) serta dua samudra (Hindia dan Pasifik).',
@@ -1821,6 +1845,8 @@ export const MAPEL_MODUL = {
     bab: [
       {
         judul: 'Ide Pokok, Gagasan Pendukung & Simpulan Paragraf',
+        minKelas: 3,
+        maxKelas: 9,
         ringkas: [
           'Ide pokok adalah inti pembahasan utama yang menjiwai seluruh paragraf.',
           'Paragraf deduktif menempatkan kalimat utama di awal, sedangkan paragraf induktif menempatkannya di akhir.',
@@ -1922,6 +1948,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Kalimat Efektif, Kata Baku & EYD Edisi V',
+        minKelas: 4,
+        maxKelas: 9,
         ringkas: [
           'Kalimat efektif singkat, jelas, tidak boros kata, dan memiliki struktur subjek–predikat yang utuh.',
           'Kata depan "di", "ke", dan "dari" yang menunjukkan tempat ditulis terpisah, sedangkan awalan "di-" ditulis serangkai.',
@@ -2027,6 +2055,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Kosakata, Sinonim, Antonim & Imbuhan',
+        minKelas: 3,
+        maxKelas: 9,
         ringkas: [
           'Sinonim adalah kata yang memiliki makna sama atau mirip, sedangkan antonim adalah kata yang berlawanan makna.',
           'Makna kata sebaiknya dipahami sesuai konteks kalimatnya.',
@@ -2117,6 +2147,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Teks Prosedur, Petunjuk & Formulir',
+        minKelas: 4,
+        maxKelas: 9,
         ringkas: [
           'Teks prosedur memandu pembaca melakukan sesuatu melalui langkah-langkah yang urut dan logis.',
           'Kalimat dalam teks prosedur menggunakan kata kerja perintah (kalimat imperatif) dan keterangan cara yang jelas.',
@@ -2223,6 +2255,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Unsur Cerita, Puisi & Majas',
+        minKelas: 4,
+        maxKelas: 9,
         ringkas: [
           'Unsur intrinsik cerita meliputi tokoh, watak, latar (tempat, waktu, suasana), alur, dan amanat.',
           'Amanat adalah pesan moral baik yang dapat dipetik pembaca dari sebuah cerita.',
@@ -2421,6 +2455,8 @@ export const MAPEL_MODUL = {
     bab: [
       {
         judul: 'Daily Activities & Present Simple',
+        minKelas: 3,
+        maxKelas: 6,
         ringkas: [
           'Use Present Simple for daily habits and routines (e.g., I wake up at 6 a.m.).',
           'Add -s or -es to the verb when the subject is he, she, or it (e.g., She reads a book).',
@@ -2512,6 +2548,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Numbers, Time, Days & Food',
+        minKelas: 2,
+        maxKelas: 6,
         ringkas: [
           '"Half past seven" means 07:30; "quarter past" means :15; "quarter to" means :45.',
           'Use "some" in positive sentences and "any" in negative or question sentences for food.',
@@ -2593,6 +2631,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'My Classroom, Animals & Prepositions',
+        minKelas: 2,
+        maxKelas: 6,
         ringkas: [
           'Prepositions of place tell where an object is: in (di dalam), on (di atas permukaan), under (di bawah), beside (di samping), behind (di belakang).',
           'Use "There is" for one singular object and "There are" for two or more plural objects.',
@@ -2682,6 +2722,7 @@ export const MAPEL_MODUL = {
       {
         judul: 'Yesterday’s Story & Future Plans',
         minKelas: 5,
+        maxKelas: 6,
         ringkas: [
           'Use Past Simple for finished actions in the past (yesterday, last week, two days ago).',
           'Regular verbs add -ed (played, visited), while irregular verbs change form (go → went, eat → ate, see → saw).',
@@ -2771,6 +2812,7 @@ export const MAPEL_MODUL = {
       {
         judul: 'Reading Short Notices, Directions & Dialogues',
         minKelas: 4,
+        maxKelas: 6,
         ringkas: [
           'Short notices give quick rules or schedules (e.g., "Keep Quiet", "Open 08:00–16:00").',
           'Direction phrases help guide someone: go straight, turn left, turn right, across from, next to.',
@@ -2881,6 +2923,8 @@ export const MAPEL_MODUL = {
     bab: [
       {
         judul: 'Nilai & Lambang Pancasila Sehari-hari',
+        minKelas: 2,
+        maxKelas: 6,
         ringkas: [
           'Sila 1 (Bintang): beriman dan menghormati kebebasan beribadah.',
           'Sila 2 (Rantai): bersikap adil, santun, dan peduli kepada sesama manusia.',
@@ -2969,6 +3013,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Hak, Kewajiban & Norma di Masyarakat',
+        minKelas: 3,
+        maxKelas: 6,
         ringkas: [
           'Kewajiban adalah hal yang harus dilaksanakan dengan penuh tanggung jawab, sedangkan hak adalah hal yang layak diterima.',
           'Hak dan kewajiban berjalan seimbang: laksanakan kewajiban sambil tetap menghormati hak orang lain.',
@@ -3058,6 +3104,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Bhinneka Tunggal Ika & Keragaman Nusantara',
+        minKelas: 3,
+        maxKelas: 6,
         ringkas: [
           'Semboyan Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu jua.',
           'Indonesia kaya akan rumah adat (Rumah Gadang, Tongkonan, Honai, Joglo, Betang), bahasa daerah, tarian, dan kuliner.',
@@ -3161,6 +3209,8 @@ export const MAPEL_MODUL = {
       },
       {
         judul: 'Musyawarah, Gotong Royong & Peduli Lingkungan',
+        minKelas: 3,
+        maxKelas: 6,
         ringkas: [
           'Musyawarah bertujuan mencari mufakat dengan menghargai semua pendapat peserta.',
           'Jika hasil musyawarah berbeda dengan usulan kita, kita tetap menerima dan melaksanakannya dengan lapang dada.',

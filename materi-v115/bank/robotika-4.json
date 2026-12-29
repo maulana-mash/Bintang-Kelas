@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-robotika-angka-4",
+    "soal": [
+      {
+        "tanya": "Di Pabrik Gerigi, roda gigi A punya 10 gigi dan roda gigi B punya 15 gigi. Keduanya bertautan dengan tanda merah sejajar. Berapa langkah gigi sampai tanda merah sejajar kembali?",
+        "opsi": [
+          "30 gigi",
+          "25 gigi",
+          "45 gigi"
+        ],
+        "kunci": "30 gigi",
+        "hint": "Cari kelipatan persekutuan terkecil (KPK) dari 10 dan 15.",
+        "langkah": [
+          "Kelipatan 10: 10, 20, 30; kelipatan 15: 15, 30.",
+          "KPK(10, 15) = 30 langkah gigi."
+        ]
+      },
+      {
+        "tanya": "Papan sirkuit robot berbentuk persegi panjang memiliki luas 180 cm2 dan panjang 15 cm. Berapa sentimeter lebar papan sirkuit tersebut?",
+        "opsi": [
+          "15 cm",
+          "12 cm",
+          "10 cm"
+        ],
+        "kunci": "12 cm",
+        "hint": "Lebar = luas dibagi panjang (180 : 15).",
+        "langkah": [
+          "15 x 10 = 150, sisa 30 = 15 x 2.",
+          "Jadi 180 : 15 = 12 cm."
+        ]
+      },
+      {
+        "tanya": "Baterai robot Bip mula-mula terisi 0,85 bagian. Setelah patroli pagi, daya terpakai 0,37 bagian. Berapa bagian daya baterai yang tersisa?",
+        "opsi": [
+          "0,52 bagian",
+          "0,58 bagian",
+          "0,48 bagian"
+        ],
+        "kunci": "0,48 bagian",
+        "hint": "Kurangkan desimal 0,85 - 0,37 dengan menyejajarkan koma.",
+        "langkah": [
+          "Perseratusan: 15 - 7 = 8 (pinjam 1 dari 8).",
+          "Persepuluhan: 7 - 3 = 4, hasilnya 0,48 bagian."
+        ]
+      },
+      {
+        "tanya": "Mesin perakit memproduksi 45 komponen sensor dalam 1 jam. Berapa banyak komponen yang diproduksi dalam 12 jam operasi?",
+        "opsi": [
+          "540 komponen",
+          "495 komponen",
+          "520 komponen"
+        ],
+        "kunci": "540 komponen",
+        "hint": "Hitung 45 x 10 lalu tambahkan dengan 45 x 2.",
+        "langkah": [
+          "45 x 10 = 450 dan 45 x 2 = 90.",
+          "450 + 90 = 540 komponen."
+        ]
+      },
+      {
+        "tanya": "Lengan robot berputar membentuk sudut 65 derajat dari posisi nol. Termasuk jenis sudut apakah sudut 65 derajat?",
+        "opsi": [
+          "Sudut siku-siku",
+          "Sudut lancip",
+          "Sudut tumpul"
+        ],
+        "kunci": "Sudut lancip",
+        "hint": "Bandingkan 65 derajat dengan 90 derajat.",
+        "langkah": [
+          "Sudut kurang dari 90 derajat disebut sudut lancip.",
+          "Karena 65 kurang dari 90, lengan robot membentuk sudut lancip."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-kata-4",
+    "soal": [
+      {
+        "tanya": "Di Radio Kresek, Koko menerima pesan: 'Teknisi memperbaiki sensor gerak Bip di bengkel.' Manakah kata dasar dari 'memperbaiki'?",
+        "opsi": [
+          "Baiki",
+          "Perbaik",
+          "Baik"
+        ],
+        "kunci": "Baik",
+        "hint": "Hilangkan awalan 'memper-' dan akhiran '-i'.",
+        "langkah": [
+          "Imbuhan memper-...-i melekat pada kata dasar sifat 'baik'.",
+          "Maknanya menjadikan baik atau normal kembali."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat petunjuk pengisian daya robot yang paling efektif, jelas, dan hemat kata?",
+        "opsi": [
+          "Matikan sakelar robot, lalu sambungkan kabel pengisi daya hingga lampu indikator hijau.",
+          "Pertama-tama matikan dulu sakelarnya lalu kemudian sambungkanlah kabel sampai menyala terus.",
+          "Kabel pengisi daya harus ada di dekat robot yang mati."
+        ],
+        "kunci": "Matikan sakelar robot, lalu sambungkan kabel pengisi daya hingga lampu indikator hijau.",
+        "hint": "Kalimat efektif tidak mengulang kata berlebih seperti 'pertama-tama dulu' atau 'lalu kemudian'.",
+        "langkah": [
+          "Opsi pertama langsung menyebutkan dua langkah berurutan dan tanda selesainya secara ringkas.",
+          "Opsi kedua boros kata (pleonasme)."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Robot penolong membantu pekerjaan berbahaya seperti memeriksa saluran panas dan mengangkat beban berat di pabrik. Namun, robot tetap butuh pengawasan manusia.' Ide pokok paragraf itu adalah apa?",
+        "opsi": [
+          "Robot akan menggantikan seluruh sekolah di dunia",
+          "Peran robot penolong dalam membantu pekerjaan berat manusia tetap dengan pengawasan",
+          "Cara membuat baterai dari kertas bekas"
+        ],
+        "kunci": "Peran robot penolong dalam membantu pekerjaan berat manusia tetap dengan pengawasan",
+        "hint": "Gabungkan inti kalimat pertama dengan catatan penting di kalimat ketiga.",
+        "langkah": [
+          "Paragraf membahas manfaat robot dalam pekerjaan berisiko serta pentingnya kendali manusia.",
+          "Informasi tersusun seimbang dan faktual."
+        ]
+      },
+      {
+        "tanya": "Pada kalimat 'Koko menguji tombol darurat di panel kontrol.', apakah jenis kalimat tersebut?",
+        "opsi": [
+          "Kalimat intransitif",
+          "Kalimat pasif",
+          "Kalimat aktif transitif"
+        ],
+        "kunci": "Kalimat aktif transitif",
+        "hint": "Subjek melakukan tindakan berawalan 'meng-' dan diikuti objek 'tombol darurat'.",
+        "langkah": [
+          "Koko (S) + menguji (P aktif) + tombol darurat (O) + di panel kontrol (K).",
+          "Adanya objek menjadikannya kalimat aktif transitif."
+        ]
+      },
+      {
+        "tanya": "Jika Koko mengubah kalimat aktif 'Teknisi memeriksa kabel baterai.' menjadi kalimat pasif, kalimat yang benar adalah yang mana?",
+        "opsi": [
+          "Kabel baterai diperiksa oleh teknisi.",
+          "Teknisi diperiksa oleh kabel baterai.",
+          "Memeriksa kabel baterai oleh teknisi."
+        ],
+        "kunci": "Kabel baterai diperiksa oleh teknisi.",
+        "hint": "Objek (kabel baterai) dipindah ke depan menjadi subjek dan awalan me- diganti di-.",
+        "langkah": [
+          "Kalimat pasif memindahkan sasaran tindakan ke posisi subjek dengan predikat berawalan di-.",
+          "Hasilnya: Kabel baterai diperiksa oleh teknisi."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-explorer-4",
+    "soal": [
+      {
+        "tanya": "At Bee Hangar, Koko compares two machines: 'The yellow drone is faster than the small rolling robot.' What does 'faster than' mean?",
+        "opsi": [
+          "Lebih lambat daripada",
+          "Lebih cepat daripada",
+          "Lebih berat daripada"
+        ],
+        "kunci": "Lebih cepat daripada",
+        "hint": "'Fast' berarti cepat; akhiran '-er than' bermakna perbandingan.",
+        "langkah": [
+          "Fast = cepat, faster than = lebih cepat daripada.",
+          "Drone terbang meluncur lebih cepat daripada robot beroda."
+        ]
+      },
+      {
+        "tanya": "Read Koko's screen message: 'The yellow drone is hovering above Landing Pad B right now.' What does 'hovering above' mean?",
+        "opsi": [
+          "Sedang dimatikan di dalam kotak",
+          "Sedang menyelam di bawah air",
+          "Sedang melayang diam di atas landasan"
+        ],
+        "kunci": "Sedang melayang diam di atas landasan",
+        "hint": "'Above' berarti di atas tanpa menyentuh permukaan.",
+        "langkah": [
+          "Hovering = melayang stabil di udara, above = di atas.",
+          "Drone bersiap turun perlahan ke Landing Pad B."
+        ]
+      },
+      {
+        "tanya": "Complete the safety rule at Bee Hangar: 'You ... keep your hands away from spinning propellers.'",
+        "opsi": [
+          "must",
+          "are",
+          "was"
+        ],
+        "kunci": "must",
+        "hint": "Kata bantu keharusan demi keselamatan saat baling-baling berputar.",
+        "langkah": [
+          "'Must keep away' berarti harus menjauhkan tangan.",
+          "Baling-baling yang berputar cepat berbahaya jika disentuh."
+        ]
+      },
+      {
+        "tanya": "The technician asks Koko, 'What time does the battery finish charging?' Koko replies, 'At a quarter past three.' Pukul berapakah pengisian daya selesai?",
+        "opsi": [
+          "15.45 atau 03.45",
+          "15.15 atau 03.15",
+          "15.30 atau 03.30"
+        ],
+        "kunci": "15.15 atau 03.15",
+        "hint": "'A quarter past three' berarti pukul tiga lewat seperempat jam (15 menit).",
+        "langkah": [
+          "A quarter = 15 menit, past = lewat.",
+          "Jadi pukul 3 lewat 15 menit (03.15 atau 15.15)."
+        ]
+      },
+      {
+        "tanya": "Read the repair checklist: 'First, turn off Bip. Second, replace the loose wheel. Finally, test the switch.' What should Koko do right after turning off Bip?",
+        "opsi": [
+          "Paint Bip green",
+          "Test the switch immediately",
+          "Replace the loose wheel (mengganti roda yang longgar)"
+        ],
+        "kunci": "Replace the loose wheel (mengganti roda yang longgar)",
+        "hint": "Perhatikan langkah 'Second' (kedua) setelah langkah pertama.",
+        "langkah": [
+          "Urutannya: 1) matikan Bip, 2) ganti roda longgar, 3) uji sakelar.",
+          "Jadi tepat setelah mematikan Bip adalah mengganti roda longgar."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-sains-4",
+    "soal": [
+      {
+        "tanya": "Di Inti Kilat, Koko menyusun dua baterai dan satu lampu dengan sakelar. Mengapa lampu tetap padam jika kedua baterai dipasang kutub positif (+) saling berhadapan?",
+        "opsi": [
+          "Karena arah dorongan arus listrik kedua baterai saling berlawanan sehingga meniadakan arus",
+          "Karena lampu hanya menyala pakai satu baterai",
+          "Karena kabel tembaga berubah jadi plastik"
+        ],
+        "kunci": "Karena arah dorongan arus listrik kedua baterai saling berlawanan sehingga meniadakan arus",
+        "hint": "Agar tegangan baterai saling menguatkan dalam susunan seri, kutub (+) harus bertemu kutub (-).",
+        "langkah": [
+          "Pada rangkaian seri, baterai dipasang berurutan (+ ke - ke + ke -).",
+          "Jika kutub sama saling berhadapan, dorongan listriknya saling melawan sehingga lampu mati."
+        ]
+      },
+      {
+        "tanya": "Di dalam motor kecil penggerak roda robot Bip terdapat gulungan kawat dan magnet. Ketika arus listrik mengalir dari baterai ke motor, perubahan energi apa yang terjadi?",
+        "opsi": [
+          "Energi cahaya menjadi energi bunyi lalu menjadi es",
+          "Energi kimia baterai menjadi energi listrik lalu menjadi energi gerak",
+          "Energi angin menjadi energi panas"
+        ],
+        "kunci": "Energi kimia baterai menjadi energi listrik lalu menjadi energi gerak",
+        "hint": "Baterai menyimpan energi kimia, kabel menyalurkan listrik, dan motor memutar roda.",
+        "langkah": [
+          "Baterai mengubah energi kimia menjadi energi listrik.",
+          "Motor listrik mengubah energi listrik menjadi energi gerak putar pada roda robot."
+        ]
+      },
+      {
+        "tanya": "Koko menguji empat bahan sebagai penghubung rangkaian lampu baterai: kawat tembaga, sendok aluminium, penggaris kayu, dan gelang karet. Kelompok bahan manakah yang termasuk konduktor listrik?",
+        "opsi": [
+          "Kawat tembaga dan gelang karet",
+          "Penggaris kayu dan gelang karet",
+          "Kawat tembaga dan sendok aluminium"
+        ],
+        "kunci": "Kawat tembaga dan sendok aluminium",
+        "hint": "Konduktor listrik adalah bahan yang dapat menghantarkan arus listrik, umumnya jenis logam.",
+        "langkah": [
+          "Tembaga dan aluminium adalah logam konduktor listrik yang baik.",
+          "Kayu kering dan karet merupakan isolator (tidak menghantarkan listrik)."
+        ]
+      },
+      {
+        "tanya": "Pada suspensi kaki robot mainan terdapat per spiral logam yang kembali ke bentuk semula setelah ditekan. Gaya yang ditimbulkan oleh per spiral itu disebut apa?",
+        "opsi": [
+          "Gaya pegas",
+          "Gaya gravitasi",
+          "Gaya magnet"
+        ],
+        "kunci": "Gaya pegas",
+        "hint": "Gaya yang dimiliki benda elastis seperti per, karet ketapel, dan busur panah.",
+        "langkah": [
+          "Gaya pegas bekerja mengembalikan benda elastis ke bentuk semula setelah ditarik atau ditekan.",
+          "Pada kendaraan dan robot, pegas meredam guncangan saat melintasi jalan tidak rata."
+        ]
+      },
+      {
+        "tanya": "Mengapa penggunaan lampu LED di bengkel robot dan rumah lebih disarankan daripada lampu pijar lama yang sangat panas?",
+        "opsi": [
+          "Karena lampu LED tidak membutuhkan listrik sama sekali",
+          "Lampu LED lebih hemat listrik karena mayoritas energinya jadi cahaya, bukan panas",
+          "Karena lampu pijar terlalu dingin untuk ruangan"
+        ],
+        "kunci": "Lampu LED lebih hemat listrik karena mayoritas energinya jadi cahaya, bukan panas",
+        "hint": "Efisiensi energi berarti lebih banyak listrik dipakai untuk cahaya yang kita butuhkan, bukan terbuang jadi panas.",
+        "langkah": [
+          "Lampu pijar banyak membuang energi listrik menjadi panas, sedangkan LED jauh lebih efisien.",
+          "Penggunaan LED menghemat listrik dan lebih tahan lama."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-harmoni-4",
+    "soal": [
+      {
+        "tanya": "Di Bengkel Rukun, kelompok Koko membuat proyek robot kardus. Salah satu anggota mengusulkan membeli bahan sangat mahal, padahal anggota lain lebih nyaman memakai kardus daur ulang agar terjangkau. Keputusan terbaik sesuai sila kelima adalah apa?",
+        "opsi": [
+          "Mengeluarkan anggota yang tidak setuju",
+          "Memaksa semua anggota membayar iuran mahal",
+          "Memilih bahan daur ulang yang kreatif dan terjangkau agar tidak memberatkan anggota mana pun"
+        ],
+        "kunci": "Memilih bahan daur ulang yang kreatif dan terjangkau agar tidak memberatkan anggota mana pun",
+        "hint": "Keadilan sosial memperhatikan kemampuan bersama dan mendorong sikap hemat tidak boros.",
+        "langkah": [
+          "Memanfaatkan barang daur ulang itu ramah lingkungan, hemat biaya, dan adil bagi seluruh anggota.",
+          "Kreativitas tidak harus bergantung pada bahan mahal."
+        ]
+      },
+      {
+        "tanya": "Saat memakai komputer atau gawai untuk belajar di sekolah maupun di rumah, bagaimana etika penggunaan teknologi yang bertanggung jawab?",
+        "opsi": [
+          "Menggunakan seperlunya sesuai waktu belajar, menjaga sopan santun, dan tidak merusak perangkat",
+          "Bermain gim sampai lupa tidur dan tugas sekolah",
+          "Menulis komentar mengejek teman di pesan daring"
+        ],
+        "kunci": "Menggunakan seperlunya sesuai waktu belajar, menjaga sopan santun, dan tidak merusak perangkat",
+        "hint": "Teknologi memberi manfaat besar jika dipakai dengan disiplin dan budi pekerti.",
+        "langkah": [
+          "Disiplin waktu dan sopan santun digital adalah bagian dari norma kesopanan modern.",
+          "Merawat perangkat bersama membuat fasilitas sekolah awet."
+        ]
+      },
+      {
+        "tanya": "Jika teman sekelompok membuat kesalahan saat menyambung kabel percobaan sehingga lampu belum menyala, apa sikap pemimpin kelompok yang bijak?",
+        "opsi": [
+          "Memarahinya di depan seluruh kelas",
+          "Mengajak memeriksa skema rangkaian bersama tanpa merendahkan teman tersebut",
+          "Melarangnya memegang alat apa pun lagi"
+        ],
+        "kunci": "Mengajak memeriksa skema rangkaian bersama tanpa merendahkan teman tersebut",
+        "hint": "Pemimpin yang baik membimbing dan menjaga kepercayaan diri anggotanya.",
+        "langkah": [
+          "Belajar eksperimen memang wajar menemui kendala teknis.",
+          "Kerja sama saling menghormati membuat seluruh anggota berani belajar."
+        ]
+      },
+      {
+        "tanya": "Mengapa aturan keselamatan kerja seperti memakai alas kering dan mematikan sakelar sebelum merangkai harus ditaati seluruh anggota bengkel tanpa terkecuali?",
+        "opsi": [
+          "Karena hanya berlaku saat guru melihat",
+          "Karena aturan hanya untuk pajangan dinding",
+          "Karena keselamatan semua orang bergantung pada kedisiplinan setiap individu"
+        ],
+        "kunci": "Karena keselamatan semua orang bergantung pada kedisiplinan setiap individu",
+        "hint": "Satu kelalaian bisa membahayakan diri sendiri maupun teman di sebelahnya.",
+        "langkah": [
+          "Disiplin pada prosedur keselamatan mencerminkan tanggung jawab terhadap hak hidup aman semua teman.",
+          "Aturan dijalankan karena kesadaran, bukan hanya saat diawasi."
+        ]
+      },
+      {
+        "tanya": "Setelah proyek Bengkel Rukun selesai, kelompok Koko membagikan panduan merakit robot kardus buatannya kepada kelas lain yang ingin mencoba. Sikap berbagi ilmu ini mencerminkan nilai apa?",
+        "opsi": [
+          "Kemanusiaan, kepedulian, dan semangat maju bersama",
+          "Sikap pelit ilmu",
+          "Keinginan menguasai kelas lain"
+        ],
+        "kunci": "Kemanusiaan, kepedulian, dan semangat maju bersama",
+        "hint": "Ilmu yang dibagikan justru makin bermanfaat dan mempererat persahabatan.",
+        "langkah": [
+          "Berbagi pengetahuan menumbuhkan budaya belajar saling mendukung di sekolah.",
+          "Semua siswa dapat berkembang bersama."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-prasejarah-angka-3",
+    "soal": [
+      {
+        "tanya": "Di Sarang Bintik mula-mula ada 28 butir telur. Sebanyak 11 butir telur sudah menetas pagi ini. Berapa butir telur yang belum menetas?",
+        "opsi": [
+          "15 butir",
+          "19 butir",
+          "17 butir"
+        ],
+        "kunci": "17 butir",
+        "hint": "Kurangkan banyak telur mula-mula dengan banyak telur yang sudah menetas.",
+        "langkah": [
+          "Hitung 28 - 11.",
+          "Satuan 8 - 1 = 7 dan puluhan 2 - 1 = 1, hasilnya 17 butir."
+        ]
+      },
+      {
+        "tanya": "Koko memeriksa 5 sarang dinosaurus di lembah. Di setiap sarang masih ada 6 butir telur yang belum menetas. Berapa seluruh telur yang belum menetas?",
+        "opsi": [
+          "30 butir",
+          "25 butir",
+          "35 butir"
+        ],
+        "kunci": "30 butir",
+        "hint": "Kalikan jumlah sarang dengan isi telur pada masing-masing sarang.",
+        "langkah": [
+          "Jumlah telur = 5 x 6.",
+          "5 x 6 = 30 butir telur."
+        ]
+      },
+      {
+        "tanya": "Di sarang batu barat ada 14 telur dan di sarang timur ada 19 telur. Jika 8 telur di antaranya menetas siang nanti, berapa telur yang tersisa belum menetas?",
+        "opsi": [
+          "23 telur",
+          "25 telur",
+          "27 telur"
+        ],
+        "kunci": "25 telur",
+        "hint": "Jumlahkan telur dari kedua sarang lebih dulu, lalu kurangi 8.",
+        "langkah": [
+          "Total awal: 14 + 19 = 33 telur.",
+          "Sisa belum menetas: 33 - 8 = 25 telur."
+        ]
+      },
+      {
+        "tanya": "Seekor induk dinosaurus menjaga sarang dari pukul 08.20 sampai pukul 09.05. Berapa menit lama induk itu menjaga sarangnya?",
+        "opsi": [
+          "55 menit",
+          "35 menit",
+          "45 menit"
+        ],
+        "kunci": "45 menit",
+        "hint": "Dari 08.20 ke 09.00 adalah 40 menit, lalu tambahkan 5 menit lagi.",
+        "langkah": [
+          "08.20 ke 09.00 membutuhkan 40 menit.",
+          "40 menit + 5 menit = 45 menit."
+        ]
+      },
+      {
+        "tanya": "Berat sebutir telur besar adalah 2 kg 400 gram. Berapa gram berat telur tersebut seluruhnya?",
+        "opsi": [
+          "2.400 gram",
+          "240 gram",
+          "2.040 gram"
+        ],
+        "kunci": "2.400 gram",
+        "hint": "Ingat bahwa 1 kilogram sama dengan 1.000 gram.",
+        "langkah": [
+          "2 kg = 2 x 1.000 gram = 2.000 gram.",
+          "2.000 gram + 400 gram = 2.400 gram."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-kata-3",
+    "soal": [
+      {
+        "tanya": "Koko berdiri di mulut Gua Gema lalu berseru, 'Dino, ayo keluar dari gua!' Tanda baca apa yang dipakai di akhir seruan Koko?",
+        "opsi": [
+          "Tanda tanya (?)",
+          "Tanda seru (!)",
+          "Tanda titik dua (:)"
+        ],
+        "kunci": "Tanda seru (!)",
+        "hint": "Kalimat ajakan dan seruan memakai tanda baca khusus di bagian akhir.",
+        "langkah": [
+          "Kalimat ajakan yang disertai seruan menggunakan tanda seru (!).",
+          "Tanda ini menunjukkan nada suara yang tegas dan bersemangat."
+        ]
+      },
+      {
+        "tanya": "Saat Koko memanggil dari mulut gua, suaranya terdengar memantul berulang kali. Peristiwa suara memantul di dalam gua disebut apa?",
+        "opsi": [
+          "Bisikan",
+          "Siulan",
+          "Gema"
+        ],
+        "kunci": "Gema",
+        "hint": "Perhatikan nama lokasi tujuan ini di dunia prasejarah.",
+        "langkah": [
+          "Gema adalah bunyi pantul yang terdengar setelah bunyi asli selesai diucapkan.",
+          "Dinding batu gua memantulkan suara Koko sehingga timbul gema."
+        ]
+      },
+      {
+        "tanya": "Bacalah paragraf ini: 'Dino bersembunyi di balik batu karena kaget mendengar petir. Setelah Koko memanggil namanya dengan lembut, Dino pun keluar sambil tersenyum.' Mengapa Dino semula bersembunyi?",
+        "opsi": [
+          "Karena kaget mendengar suara petir",
+          "Karena sedang mencari telur hilang",
+          "Karena ingin tidur sepanjang hari"
+        ],
+        "kunci": "Karena kaget mendengar suara petir",
+        "hint": "Lihat alasan setelah kata 'karena' pada kalimat pertama.",
+        "langkah": [
+          "Kalimat pertama menjelaskan penyebab Dino bersembunyi di balik batu.",
+          "Penyebabnya adalah kaget mendengar suara petir."
+        ]
+      },
+      {
+        "tanya": "Lawan kata dari 'lembut' saat Koko memanggil Dino dengan suara lembut adalah apa?",
+        "opsi": [
+          "Halus",
+          "Kasar atau keras",
+          "Pelan"
+        ],
+        "kunci": "Kasar atau keras",
+        "hint": "Cari kata yang maknanya berlawanan dengan suara yang halus dan tenang.",
+        "langkah": [
+          "Halus dan pelan memiliki makna yang dekat dengan lembut.",
+          "Lawan kata (antonim) dari lembut adalah kasar atau keras."
+        ]
+      },
+      {
+        "tanya": "Pilih kalimat langsung yang penulisannya paling tepat ketika Koko menyapa Dino di depan gua.",
+        "opsi": [
+          "Koko berkata, Ayo pulang ke telaga, Dino!",
+          "Koko berkata \"Ayo pulang ke telaga, Dino!\"",
+          "Koko berkata, \"Ayo pulang ke telaga, Dino!\""
+        ],
+        "kunci": "Koko berkata, \"Ayo pulang ke telaga, Dino!\"",
+        "hint": "Kalimat langsung diapit tanda petik ganda dan didahului tanda koma setelah kata 'berkata'.",
+        "langkah": [
+          "Setelah kata pengiring 'Koko berkata' diberi tanda koma.",
+          "Ucapan langsung ditulis di dalam tanda petik ganda dengan huruf kapital di awalnya."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-explorer-3",
+    "soal": [
+      {
+        "tanya": "From across the Jade Waterfall, Dino waves and shouts, 'Hello, friend!' What does 'friend' mean in Indonesian?",
+        "opsi": [
+          "Teman",
+          "Batu",
+          "Hutan"
+        ],
+        "kunci": "Teman",
+        "hint": "Kata sapaan hangat untuk sahabat bermain.",
+        "langkah": [
+          "Dalam bahasa Inggris, 'friend' berarti teman.",
+          "'Hello, friend!' artinya halo, teman."
+        ]
+      },
+      {
+        "tanya": "Koko hears a message from across the river: 'Cross the wooden bridge!' What should Koko cross?",
+        "opsi": [
+          "Gunung batu",
+          "Jembatan kayu",
+          "Gua gelap"
+        ],
+        "kunci": "Jembatan kayu",
+        "hint": "'Wooden' berarti terbuat dari kayu dan 'bridge' berarti jembatan.",
+        "langkah": [
+          "Cross = seberangi, wooden = kayu, bridge = jembatan.",
+          "Pesan itu meminta Koko menyeberangi jembatan kayu."
+        ]
+      },
+      {
+        "tanya": "The waterfall makes a loud sound, so Koko asks Dino to repeat the message. Which polite English phrase should Koko say?",
+        "opsi": [
+          "Go away, please.",
+          "Close the door, please.",
+          "Say it again, please."
+        ],
+        "kunci": "Say it again, please.",
+        "hint": "Kata 'again' berarti lagi atau mengulang kembali.",
+        "langkah": [
+          "'Say it again, please' artinya tolong ucapkan sekali lagi.",
+          "Ungkapan ini sopan dipakai saat pesan kurang terdengar jelas."
+        ]
+      },
+      {
+        "tanya": "Dino points to the clean waterfall and says, 'The water is fresh and clear.' What is the opposite of 'clean' in English?",
+        "opsi": [
+          "Dirty",
+          "Tall",
+          "Happy"
+        ],
+        "kunci": "Dirty",
+        "hint": "Lawan kata dari bersih adalah kotor.",
+        "langkah": [
+          "Clean berarti bersih.",
+          "Lawan katanya dalam bahasa Inggris adalah 'dirty' (kotor)."
+        ]
+      },
+      {
+        "tanya": "Choose the right sentence to warn Dino that the stones near the waterfall are slippery: 'Be careful! The stones are ... .'",
+        "opsi": [
+          "sweet",
+          "wet",
+          "dry"
+        ],
+        "kunci": "wet",
+        "hint": "Batu di dekat air terjun selalu terkena cipratan air sehingga basah.",
+        "langkah": [
+          "Dry berarti kering dan sweet berarti manis.",
+          "Wet berarti basah; batu yang basah mudah licin sehingga harus hati-hati."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-sains-3",
+    "soal": [
+      {
+        "tanya": "Di Tapak Raksasa, Koko menemukan bekas jejak kaki hewan purba yang membatu di lapisan tanah. Sisa atau jejak makhluk hidup purba yang membatu disebut apa?",
+        "opsi": [
+          "Kerikil",
+          "Debu",
+          "Fosil"
+        ],
+        "kunci": "Fosil",
+        "hint": "Ilmuwan mempelajari sisa tulang, daun, atau jejak purba ini untuk mengenal masa lampau.",
+        "langkah": [
+          "Fosil adalah sisa atau jejak makhluk hidup zaman dahulu yang terawetkan di batuan.",
+          "Fosil membantu ilmuwan mengetahui ukuran dan kebiasaan hewan purba."
+        ]
+      },
+      {
+        "tanya": "Koko membandingkan dua jejak di tanah liat: jejak A lebar dan dalam, sedangkan jejak B kecil dan dangkal. Kesimpulan pengamatan yang paling masuk akal adalah apa?",
+        "opsi": [
+          "Hewan pembuat jejak A lebih besar dan berat daripada hewan jejak B",
+          "Hewan pembuat jejak B jauh lebih berat daripada hewan jejak A",
+          "Kedua jejak pasti dibuat oleh burung kecil"
+        ],
+        "kunci": "Hewan pembuat jejak A lebih besar dan berat daripada hewan jejak B",
+        "hint": "Benda yang lebih berat menekan tanah liat lunak lebih dalam.",
+        "langkah": [
+          "Ukuran telapak yang lebar dan cekungan yang dalam menunjukkan beban tubuh lebih besar.",
+          "Jejak kecil dan dangkal umumnya berasal dari hewan bertubuh lebih ringan."
+        ]
+      },
+      {
+        "tanya": "Mengapa tanah liat basah di tepi sungai lebih mudah mencetak bentuk jejak kaki dibandingkan tumpukan batu kerikil keras?",
+        "opsi": [
+          "Karena batu kerikil langsung mencair saat diinjak",
+          "Karena tanah liat lunak dan mudah berubah bentuk saat ditekan",
+          "Karena tanah liat selalu mengapung di udara"
+        ],
+        "kunci": "Karena tanah liat lunak dan mudah berubah bentuk saat ditekan",
+        "hint": "Ingat sifat plastisin atau tanah liat basah ketika ditekan tangan.",
+        "langkah": [
+          "Tanah liat basah bersifat plastis sehingga mudah mengikuti bentuk tekanan.",
+          "Jika mengering dan tertimbun lapisan sedimen, cetakan jejak dapat awet."
+        ]
+      },
+      {
+        "tanya": "Koko menemukan fosil gigi dinosaurus yang lebar dan permukaannya rata seperti gigi geraham sapi. Berdasarkan bentuk giginya, hewan purba itu kemungkinan pemakan apa?",
+        "opsi": [
+          "Pemakan daging mentah saja",
+          "Pemakan batu dan pasir",
+          "Pemakan tumbuhan (herbivora)"
+        ],
+        "kunci": "Pemakan tumbuhan (herbivora)",
+        "hint": "Gigi lebar dan rata berguna untuk mengunyah dan melumatkan daun.",
+        "langkah": [
+          "Hewan pemakan daging umumnya bergigi runcing dan tajam untuk merobek.",
+          "Gigi lebar dan rata cocok untuk menggiling daun dan tumbuhan (herbivora)."
+        ]
+      },
+      {
+        "tanya": "Jika Koko melihat jejak kaki di tanah liat yang jarak antarlangkahnya sangat jauh dan hanya ujung jarinya yang menekan tanah, kemungkinan hewan itu sedang melakukan apa?",
+        "opsi": [
+          "Berlari cepat",
+          "Tidur diam di tempat",
+          "Berdiri santai tanpa bergerak"
+        ],
+        "kunci": "Berlari cepat",
+        "hint": "Bandingkan jarak langkah kakimu sendiri saat berjalan pelan dan saat berlari.",
+        "langkah": [
+          "Saat berlari, jarak antarlangkah menjadi lebih lebar dan tumpuan condong ke ujung kaki.",
+          "Dari pola jejak, peneliti dapat memperkirakan gerak hewan purba."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-harmoni-3",
+    "soal": [
+      {
+        "tanya": "Di Telaga Tanduk, dua kawanan hewan tiba bersamaan saat air telaga sedang surut. Cara paling rukun agar kedua kawanan sama-sama bisa minum adalah apa?",
+        "opsi": [
+          "Saling mendorong di tepi air",
+          "Berbagi sisi telaga dan bergantian dengan tertib",
+          "Menutup telaga agar tidak ada yang minum"
+        ],
+        "kunci": "Berbagi sisi telaga dan bergantian dengan tertib",
+        "hint": "Sumber air bersama harus dinikmati secara adil tanpa pertengkaran.",
+        "langkah": [
+          "Berbagi ruang dan bergiliran membuat semua pihak terpenuhi kebutuhannya.",
+          "Sikap tertib mencegah keributan saat sumber daya terbatas."
+        ]
+      },
+      {
+        "tanya": "Saat mengantre minum di telaga, tampak beberapa anak hewan kecil kesulitan mencapai air karena terhalang tubuh yang lebih besar. Apa sikap adil yang sebaiknya dilakukan?",
+        "opsi": [
+          "Menyuruh yang kecil pergi dari telaga",
+          "Membiarkan yang kecil menunggu sampai malam",
+          "Memberi ruang aman di tepi dangkal untuk yang lebih kecil"
+        ],
+        "kunci": "Memberi ruang aman di tepi dangkal untuk yang lebih kecil",
+        "hint": "Keadilan juga berarti memperhatikan kebutuhan yang lebih lemah atau kecil.",
+        "langkah": [
+          "Peduli terhadap yang lebih kecil menunjukkan sikap kasih sayang dan kemanusiaan.",
+          "Memberi tempat aman di tepi dangkal melindungi mereka saat minum."
+        ]
+      },
+      {
+        "tanya": "Salah satu kawanan tanpa sengaja membuat air tepi telaga keruh karena berlarian di lumpur. Apa tindakan bertanggung jawab setelah menyadari hal itu?",
+        "opsi": [
+          "Berhenti berlarian di air dan pindah ke tepi yang tenang",
+          "Terus berlarian supaya air makin keruh",
+          "Menyalahkan kawanan lain yang baru datang"
+        ],
+        "kunci": "Berhenti berlarian di air dan pindah ke tepi yang tenang",
+        "hint": "Menjaga kebersihan fasilitas bersama adalah kewajiban setiap pengguna.",
+        "langkah": [
+          "Air bersih dibutuhkan seluruh penghuni lembah.",
+          "Segera menghentikan tindakan yang mengganggu menunjukkan rasa tanggung jawab."
+        ]
+      },
+      {
+        "tanya": "Dua pemimpin kawanan berbeda pendapat soal jalur masuk ke telaga. Bagaimana cara menyelesaikan perbedaan pendapat tanpa pertengkaran?",
+        "opsi": [
+          "Memutus hubungan antara kedua kawanan selamanya",
+          "Berdiskusi tenang untuk membuat satu jalur masuk dan satu jalur keluar",
+          "Berteriak keras agar kawanan lain takut"
+        ],
+        "kunci": "Berdiskusi tenang untuk membuat satu jalur masuk dan satu jalur keluar",
+        "hint": "Musyawarah mencari solusi yang memudahkan kedua belah pihak.",
+        "langkah": [
+          "Membuat jalur masuk dan keluar yang teratur mencegah tabrakan.",
+          "Diskusi yang tenang selalu menghasilkan penyelesaian yang lebih aman."
+        ]
+      },
+      {
+        "tanya": "Mengapa menjaga aturan bersama di tempat umum seperti telaga atau taman sekolah sangat penting bagi semua orang?",
+        "opsi": [
+          "Agar tempat umum menjadi sepi dan tidak pernah dipakai",
+          "Agar hanya kelompok tertentu yang boleh datang",
+          "Agar setiap orang merasa aman, nyaman, dan mendapat hak yang sama"
+        ],
+        "kunci": "Agar setiap orang merasa aman, nyaman, dan mendapat hak yang sama",
+        "hint": "Aturan bersama melindungi hak semua pengguna secara seimbang.",
+        "langkah": [
+          "Aturan bersama mencegah saling merugikan di ruang publik.",
+          "Ketika semua menaati aturan, suasana menjadi tertib, aman, dan rukun."
+        ]
+      }
+    ]
+  }
+]

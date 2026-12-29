@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-prasejarah-angka-7",
+    "soal": [
+      {
+        "tanya": "Di Sarang Bintik, perbandingan telur menetas dan belum menetas adalah 3 : 5. Jika seluruhnya ada 64 telur, berapa telur yang belum menetas?",
+        "opsi": [
+          "40 telur",
+          "24 telur",
+          "32 telur"
+        ],
+        "kunci": "40 telur",
+        "hint": "Total perbandingan 3 + 5 = 8 bagian; cari 1 bagian (64 : 8) lalu kalikan 5.",
+        "langkah": [
+          "1 bagian = 64 : 8 = 8 telur.",
+          "Belum menetas = 5 x 8 = 40 telur."
+        ]
+      },
+      {
+        "tanya": "Hasil pengurangan bentuk aljabar (7p - 4q) oleh (3p + 2q) adalah apa?",
+        "opsi": [
+          "4p - 2q",
+          "4p - 6q",
+          "10p - 2q"
+        ],
+        "kunci": "4p - 6q",
+        "hint": "Perhatikan tanda kurung: 7p - 4q - 3p - 2q.",
+        "langkah": [
+          "(7p - 3p) + (-4q - 2q).",
+          "Hasilnya adalah 4p - 6q."
+        ]
+      },
+      {
+        "tanya": "Sebuah museum fosil membeli 50 replika telur dino seharga Rp750.000 lalu menjualnya Rp18.000 per buah. Berapa total keuntungan museum jika semua terjual?",
+        "opsi": [
+          "Rp200.000",
+          "Rp120.000",
+          "Rp150.000"
+        ],
+        "kunci": "Rp150.000",
+        "hint": "Hitung hasil jual total (50 x Rp18.000 = Rp900.000), lalu kurangkan modal Rp750.000.",
+        "langkah": [
+          "Total penjualan = 50 x 18.000 = Rp900.000.",
+          "Keuntungan = 900.000 - 750.000 = Rp150.000."
+        ]
+      },
+      {
+        "tanya": "Panjang sisi-sisi sebuah segitiga tapak fosil adalah (x + 3) cm, (2x - 1) cm, dan (x + 6) cm. Jika kelilingnya 36 cm, berapa nilai x?",
+        "opsi": [
+          "7",
+          "8",
+          "6"
+        ],
+        "kunci": "7",
+        "hint": "Jumlahkan ketiga sisi sama dengan 36: 4x + 8 = 36.",
+        "langkah": [
+          "(x + 3) + (2x - 1) + (x + 6) = 4x + 8 = 36.",
+          "4x = 28, sehingga x = 7."
+        ]
+      },
+      {
+        "tanya": "Diketahui himpunan K = {bilangan prima kurang dari 10} dan L = {1, 3, 5, 7, 9}. Gabungan himpunan K dan L adalah yang mana?",
+        "opsi": [
+          "{3, 5, 7}",
+          "{1, 2, 3, 5, 7, 9}",
+          "{2, 3, 5, 7}"
+        ],
+        "kunci": "{1, 2, 3, 5, 7, 9}",
+        "hint": "K = {2, 3, 5, 7}; gabungan memuat seluruh anggota K maupun L tanpa menulis angka kembar dua kali.",
+        "langkah": [
+          "K = {2, 3, 5, 7} dan L = {1, 3, 5, 7, 9}.",
+          "Gabungan K dan L adalah {1, 2, 3, 5, 7, 9}."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-kata-7",
+    "soal": [
+      {
+        "tanya": "Di Gua Gema, Koko menulis cerita fantasi bertema perjalanan waktu ke zaman dinosaurus. Tahap pengenalan tokoh Koko, Dino, dan latar lembah purba di awal cerita disebut apa?",
+        "opsi": [
+          "Koda",
+          "Resolusi",
+          "Orientasi"
+        ],
+        "kunci": "Orientasi",
+        "hint": "Bagian pembuka narasi sebelum konflik muncul.",
+        "langkah": [
+          "Orientasi memperkenalkan tokoh, watak awal, latar waktu, dan latar tempat.",
+          "Dilanjutkan komplikasi (konflik) dan resolusi (penyelesaian)."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Dinding Gua Gema menjulang gelap dengan tetesan air jernih yang bergema setiap kali jatuh ke kolam batu.' Indra apa saja yang dilibatkan kalimat deskripsi itu?",
+        "opsi": [
+          "Penglihatan dan pendengaran",
+          "Pengecapan dan penciuman",
+          "Perabaan saja"
+        ],
+        "kunci": "Penglihatan dan pendengaran",
+        "hint": "'Menjulang gelap' dan 'air jernih' ditangkap mata, sedangkan 'bergema' ditangkap telinga.",
+        "langkah": [
+          "Citraan visual (penglihatan) dan auditif (pendengaran) menghidupkan suasana gua.",
+          "Teknik ini khas dalam teks deskripsi kelas 7."
+        ]
+      },
+      {
+        "tanya": "Dalam menyusun teks LHO tentang fosil tapak kaki purba, bahasa yang digunakan harus bersifat objektif. Apa ciri kalimat objektif dalam LHO?",
+        "opsi": [
+          "Memakai banyak kata seru perasaan pribadi",
+          "Menyampaikan fakta teramati apa adanya tanpa dipengaruhi selera pribadi penulis",
+          "Berisi tebakan bebas tanpa data"
+        ],
+        "kunci": "Menyampaikan fakta teramati apa adanya tanpa dipengaruhi selera pribadi penulis",
+        "hint": "Misalnya mencatat panjang jejak 45 cm di lapisan batu sedimen, bukan menyebutnya 'menyeramkan sekali'.",
+        "langkah": [
+          "Objektivitas menjamin teks LHO dapat dipercaya sebagai sumber informasi ilmiah.",
+          "Fakta didukung hasil observasi langsung."
+        ]
+      },
+      {
+        "tanya": "Jika kepala sekolah mengirim surat resmi permohonan izin kunjungan siswa ke Museum Geologi, surat tersebut termasuk jenis surat apa?",
+        "opsi": [
+          "Kartu ucapan",
+          "Surat pribadi",
+          "Surat dinas"
+        ],
+        "kunci": "Surat dinas",
+        "hint": "Dikirim oleh instansi sekolah kepada instansi museum menggunakan kop, nomor, dan stempel resmi.",
+        "langkah": [
+          "Surat dinas dipakai untuk urusan resmi antarlembaga atau dari lembaga kepada pihak tertentu.",
+          "Bahasa surat dinas wajib baku, ringkas, dan jelas."
+        ]
+      },
+      {
+        "tanya": "Bacalah pantun dari lembah purba: 'Air terjun mengalir deras, / Jatuh menyapa batu di bawah. / Jangan pernah jadi pemalas, / Belajar tekun meraih berkah.' Berapa jumlah suku kata baris pertama?",
+        "opsi": [
+          "9 suku kata",
+          "6 suku kata",
+          "14 suku kata"
+        ],
+        "kunci": "9 suku kata",
+        "hint": "Pecah baris pertama: A-ir ter-jun me-nga-lir de-ras.",
+        "langkah": [
+          "A-ir (2) + ter-jun (2) + me-nga-lir (3) + de-ras (2) = 9 suku kata.",
+          "Pantun baku memiliki 8 sampai 12 suku kata pada tiap barisnya."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-explorer-7",
+    "soal": [
+      {
+        "tanya": "Read Dino's description of Jade Waterfall: 'The waterfall is tall and sparkling. Cool mist rises from the green pool below.' Which adjective describes the water's appearance?",
+        "opsi": [
+          "Below",
+          "Sparkling (berkilauan)",
+          "Rises"
+        ],
+        "kunci": "Sparkling (berkilauan)",
+        "hint": "Pilih kata sifat yang menggambarkan rupa air yang terkena cahaya.",
+        "langkah": [
+          "Sparkling = berkilauan, tall = tinggi, cool = sejuk.",
+          "Below adalah kata keterangan tempat dan rises adalah kata kerja."
+        ]
+      },
+      {
+        "tanya": "Complete the fossil museum guide's routine: 'The museum ... at 08.00 and closes at 16.00 from Tuesday to Sunday.'",
+        "opsi": [
+          "opening",
+          "open",
+          "opens"
+        ],
+        "kunci": "opens",
+        "hint": "Jadwal tetap dengan subjek tunggal ('The museum') memakai Simple Present + -s.",
+        "langkah": [
+          "Open menjadi 'opens', sejajar dengan 'closes'.",
+          "Simple Present dipakai untuk jadwal resmi (timetables)."
+        ]
+      },
+      {
+        "tanya": "Read the cave safety procedure: '1. Wear a helmet with a headlamp. 2. Follow the guide closely. 3. Never touch ancient cave paintings.' What is the third rule?",
+        "opsi": [
+          "Never touch ancient cave paintings (jangan sentuh lukisan gua kuno)",
+          "Turn off your headlamp",
+          "Run ahead of the guide"
+        ],
+        "kunci": "Never touch ancient cave paintings (jangan sentuh lukisan gua kuno)",
+        "hint": "Baca nomor 3 pada daftar prosedur tersebut.",
+        "langkah": [
+          "Minyak alami jari tangan dapat merusak pigmen lukisan gua prasejarah.",
+          "Prosedur keselamatan melindungi pengunjung sekaligus warisan sejarah."
+        ]
+      },
+      {
+        "tanya": "A visitor asks Koko, 'Are there any real dinosaur bones in this hall?' Choose the correct short positive answer.",
+        "opsi": [
+          "Yes, it is.",
+          "Yes, there are.",
+          "Yes, there is."
+        ],
+        "kunci": "Yes, there are.",
+        "hint": "Cocokkan jawaban dengan pembuka pertanyaan jamak 'Are there...?'.",
+        "langkah": [
+          "Pertanyaan 'Are there...?' dijawab singkat 'Yes, there are.' atau 'No, there aren't.'.",
+          "Bones adalah kata benda jamak."
+        ]
+      },
+      {
+        "tanya": "Read the sign near the clay pit: 'CAUTION: SLIPPERY CLAY AFTER RAIN.' What does 'caution' mean on public notices?",
+        "opsi": [
+          "Jam buka toko",
+          "Ucapan selamat datang",
+          "Peringatan agar berhati-hati"
+        ],
+        "kunci": "Peringatan agar berhati-hati",
+        "hint": "Sering muncul di tanda kuning lantai basah atau jalan licin.",
+        "langkah": [
+          "Caution = hati-hati/waspada, slippery = licin.",
+          "Pengunjung diminta melangkah pelan setelah hujan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-sains-7",
+    "soal": [
+      {
+        "tanya": "Di Tapak Raksasa, Koko mengamati bagaimana gema terjadi di gua dan mengukur jarak dinding batu. Jika kecepatan bunyi di udara 340 m/s dan gema kembali dalam 0,5 detik, berapa meter jarak dinding gua?",
+        "opsi": [
+          "85 meter",
+          "170 meter",
+          "340 meter"
+        ],
+        "kunci": "85 meter",
+        "hint": "Bunyi menempuh jarak bolak-balik (pergi-pulang), sehingga jarak dinding = (v x t) : 2.",
+        "langkah": [
+          "Jarak bolak-balik = 340 x 0,5 = 170 m.",
+          "Jarak satu arah ke dinding = 170 : 2 = 85 meter."
+        ]
+      },
+      {
+        "tanya": "Dalam klasifikasi hewan bertulang belakang (Vertebrata), dinosaurus dan komodo tergolong kelas Reptilia. Ciri khas hewan kelas Reptilia adalah apa?",
+        "opsi": [
+          "Memiliki kelenjar susu dan berambut",
+          "Berkulit kering bersisik, bernapas dengan paru-paru, dan berdarah dingin (poikiloterm)",
+          "Bernapas dengan insang sepanjang hidup di air"
+        ],
+        "kunci": "Berkulit kering bersisik, bernapas dengan paru-paru, dan berdarah dingin (poikiloterm)",
+        "hint": "Suhu tubuh reptil menyesuaikan suhu lingkungan sehingga sering berjemur di pagi hari.",
+        "langkah": [
+          "Lima kelas Vertebrata: Pisces (ikan), Amphibia, Reptilia, Aves (burung), dan Mammalia.",
+          "Sisik kering melindungi tubuh reptil dari kehilangan air."
+        ]
+      },
+      {
+        "tanya": "Ketika Koko mengukur ketebalan lapisan batu fosil secara sangat teliti hingga ketelitian 0,01 cm di lab, alat ukur panjang manakah yang dipakai?",
+        "opsi": [
+          "Neraca pegas",
+          "Meteran kain",
+          "Jangka sorong"
+        ],
+        "kunci": "Jangka sorong",
+        "hint": "Memiliki rahang ukur dalam-luar dan skala nonius dengan ketelitian 0,1 mm (0,01 cm).",
+        "langkah": [
+          "Mistar ketelitiannya 0,1 cm (1 mm), jangka sorong 0,01 cm (0,1 mm), mikrometer sekrup 0,001 cm (0,01 mm).",
+          "Pemilihan alat ukur disesuaikan dengan tingkat ketelitian yang dibutuhkan."
+        ]
+      },
+      {
+        "tanya": "Di lembah prasejarah, tanaman paku purba dan lumut tumbuh subur di sekitar Air Terjun Giok yang lembap. Persamaan utama tumbuhan lumut (Bryophyta) dan paku (Pteridophyta) adalah apa?",
+        "opsi": [
+          "Keduanya berkembang biak dengan spora dan tidak menghasilkan biji",
+          "Keduanya memiliki bunga warna-warni besar",
+          "Keduanya tidak memiliki klorofil"
+        ],
+        "kunci": "Keduanya berkembang biak dengan spora dan tidak menghasilkan biji",
+        "hint": "Keduanya termasuk tumbuhan tak berbiji yang menyukai tempat lembap.",
+        "langkah": [
+          "Lumut dan paku sama-sama berspora dan berklorofil (autotrof).",
+          "Bedanya, tumbuhan paku sudah memiliki akar, batang, daun sejati, dan pembuluh angkut, sedangkan lumut belum."
+        ]
+      },
+      {
+        "tanya": "Fosil ditemukan pada kerak Bumi (litosfer). Dalam susunan lapisan utama Bumi dari paling luar hingga terdalam, urutan yang benar adalah apa?",
+        "opsi": [
+          "Inti dalam, kerak Bumi, mantel, dan atmosfer",
+          "Kerak Bumi, mantel Bumi, inti luar, dan inti dalam",
+          "Mantel, inti luar, kerak, dan stratosfer"
+        ],
+        "kunci": "Kerak Bumi, mantel Bumi, inti luar, dan inti dalam",
+        "hint": "Bayangkan irisan buah alpukat atau telur rebus: kulit terluar adalah kerak, dagingnya mantel, dan pusatnya inti.",
+        "langkah": [
+          "Kerak adalah lapisan batuan tipis terluar tempat makhluk hidup berada.",
+          "Di bawahnya terdapat mantel silikat kental, inti luar cair, dan inti dalam padat."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-harmoni-7",
+    "soal": [
+      {
+        "tanya": "Di Telaga Tanduk, dua kawanan besar berbagi sumber air bersama lewat kesepakatan damai. Dalam masyarakat Indonesia yang majemuk, potensi konflik antar-kelompok dapat dicegah dengan mengutamakan sikap apa?",
+        "opsi": [
+          "Menutup komunikasi dengan pihak berbeda",
+          "Sikap fanatisme sempit membenarkan kelompok sendiri",
+          "Toleransi, dialog terbuka, dan mengutamakan kepentingan umum di atas kepentingan golongan"
+        ],
+        "kunci": "Toleransi, dialog terbuka, dan mengutamakan kepentingan umum di atas kepentingan golongan",
+        "hint": "Menghindari etnosentrisme dan fanatisme sempit menjaga kerukunan sosial.",
+        "langkah": [
+          "Dialog dan sikap inklusif mengubah potensi gesekan menjadi kerja sama produktif.",
+          "Hal ini menjaga harmoni dalam keberagaman SARA."
+        ]
+      },
+      {
+        "tanya": "Dalam sejarah perumusan Pancasila, sikap saling menghormati antaranggota Panitia Sembilan yang berasal dari latar belakang berbeda menghasilkan kesepakatan bersejarah. Mengapa sikap kompromi terhormat penting dalam demokrasi?",
+        "opsi": [
+          "Karena memungkinkan semua pihak mencapai titik temu adil demi persatuan yang lebih besar",
+          "Karena berarti mengabaikan seluruh aturan",
+          "Karena hanya kelompok besar yang didengar"
+        ],
+        "kunci": "Karena memungkinkan semua pihak mencapai titik temu adil demi persatuan yang lebih besar",
+        "hint": "Kompromi dalam musyawarah bukan kelemahan, melainkan kebijaksanaan menjaga persatuan.",
+        "langkah": [
+          "Panitia Sembilan dan PPKI memberi teladan nyata menempatkan keutuhan bangsa sebagai prioritas tertinggi.",
+          "Semangat ini menjadi roh musyawarah mufakat Indonesia."
+        ]
+      },
+      {
+        "tanya": "Sebagai pelajar SMP yang tinggal di wilayah kaya situs sejarah dan fosil seperti Jawa dan Sulawesi, bagaimana wujud kepedulian terhadap pelestarian cagar budaya daerah?",
+        "opsi": [
+          "Mengambil batu situs sebagai koleksi pribadi di rumah",
+          "Mengenalkan sejarah daerah secara benar, menjaga situs, dan melapor jika ada pencurian",
+          "Menganggap sejarah lokal tidak relevan"
+        ],
+        "kunci": "Mengenalkan sejarah daerah secara benar, menjaga situs, dan melapor jika ada pencurian",
+        "hint": "Pelestarian cagar budaya daerah memperkuat identitas daerah sekaligus kebanggaan NKRI.",
+        "langkah": [
+          "Cagar budaya dilindungi undang-undang negara (norma hukum).",
+          "Generasi muda menjadi garda depan menjaga warisan sejarah."
+        ]
+      },
+      {
+        "tanya": "Seseorang yang berkata jujur saat mengembalikan barang temuan meskipun tidak ada orang melihat sedang menaati norma apa?",
+        "opsi": [
+          "Norma olahraga",
+          "Norma mode pakaian",
+          "Norma kesusilaan yang bersumber dari hati nurani"
+        ],
+        "kunci": "Norma kesusilaan yang bersumber dari hati nurani",
+        "hint": "Sanksinya berupa rasa bersalah atau penyesalan batin bila dilanggar.",
+        "langkah": [
+          "Norma kesusilaan membimbing manusia membedakan baik dan buruk dari suara hati nurani.",
+          "Kejujuran membangun karakter warga negara berintegritas."
+        ]
+      },
+      {
+        "tanya": "Kerja sama dalam bidang pertahanan dan keamanan lingkungan kampung diwujudkan melalui sistem keamanan lingkungan (siskamling). Apa manfaat utama keterlibatan warga dalam siskamling?",
+        "opsi": [
+          "Lingkungan aman, warga saling mengenal, dan tanggung jawab keamanan dipikul bersama",
+          "Warga tidak perlu mematuhi hukum negara",
+          "Hanya ketua RT yang berjaga tiap malam"
+        ],
+        "kunci": "Lingkungan aman, warga saling mengenal, dan tanggung jawab keamanan dipikul bersama",
+        "hint": "Keamanan lingkungan adalah tanggung jawab kolektif seluruh warga secara bergiliran.",
+        "langkah": [
+          "Siskamling adalah contoh nyata gotong royong di bidang keamanan masyarakat.",
+          "Rasa aman membuat seluruh aktivitas warga berlangsung tenang."
+        ]
+      }
+    ]
+  }
+]

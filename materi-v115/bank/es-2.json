@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-es-angka-2",
+    "soal": [
+      {
+        "tanya": "Koko dan Pinu menyusun 7 baris balok salju. Setiap baris terdiri atas 5 balok. Berapa jumlah balok salju seluruhnya?",
+        "opsi": [
+          "35 balok",
+          "30 balok",
+          "40 balok"
+        ],
+        "kunci": "35 balok",
+        "hint": "Hitung 7 x 5 dengan loncat lima sebanyak tujuh kali.",
+        "langkah": [
+          "7 x 5 = 35.",
+          "Total dibutuhkan 35 balok salju."
+        ]
+      },
+      {
+        "tanya": "Panjang dinding lorong igloo adalah 2 meter. Berapa sentimeter panjang lorong tersebut?",
+        "opsi": [
+          "20 cm",
+          "200 cm",
+          "2.000 cm"
+        ],
+        "kunci": "200 cm",
+        "hint": "Ingat bahwa 1 meter sama dengan 100 sentimeter.",
+        "langkah": [
+          "1 meter = 100 cm.",
+          "2 meter = 100 + 100 = 200 cm."
+        ]
+      },
+      {
+        "tanya": "Jam di ruang igloo menunjukkan pukul 08.30. Tiga puluh menit kemudian tim akan sarapan hangat. Pukul berapakah mereka sarapan?",
+        "opsi": [
+          "Pukul 09.30",
+          "Pukul 08.60",
+          "Pukul 09.00"
+        ],
+        "kunci": "Pukul 09.00",
+        "hint": "30 menit + 30 menit = 60 menit atau tepat 1 jam.",
+        "langkah": [
+          "Setengah jam (30 menit) setelah pukul 08.30 adalah pukul 09.00.",
+          "Jarum pendek di angka 9 dan jarum panjang di angka 12."
+        ]
+      },
+      {
+        "tanya": "Koko memotong satu loyang pai hangat menjadi 4 potong sama besar. Pinu makan 1 potong. Pecahan bagian Pinu adalah berapa?",
+        "opsi": [
+          "1/4",
+          "1/2",
+          "1/3"
+        ],
+        "kunci": "1/4",
+        "hint": "Satu bagian dari empat potongan sama besar disebut seperempat.",
+        "langkah": [
+          "Seluruh potongan ada 4, dan diambil 1 potong.",
+          "Ditulis dalam pecahan 1/4."
+        ]
+      },
+      {
+        "tanya": "Di pos salju ada 54 buah lentera es, lalu 19 lentera dipinjam tim utara. Berapa lentera es yang masih ada di pos?",
+        "opsi": [
+          "45 lentera",
+          "35 lentera",
+          "33 lentera"
+        ],
+        "kunci": "35 lentera",
+        "hint": "Pinjam 1 puluhan dari 5 untuk satuan: 14 - 9 = 5, lalu puluhan 4 - 1.",
+        "langkah": [
+          "Satuan: 14 - 9 = 5.",
+          "Puluhan: 4 - 1 = 3, hasilnya 35 lentera."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-kata-2",
+    "soal": [
+      {
+        "tanya": "Di perpustakaan salju tertulis pesan: 'Bagaimana cara menyalakan penghangat ruangan?' Kata tanya 'bagaimana' dipakai untuk menanyakan apa?",
+        "opsi": [
+          "Jumlah barang",
+          "Nama tokoh",
+          "Cara atau keadaan"
+        ],
+        "kunci": "Cara atau keadaan",
+        "hint": "Jawabannya menjelaskan langkah-langkah atau kondisi sesuatu.",
+        "langkah": [
+          "Kata tanya 'bagaimana' menanyakan cara melakukan sesuatu atau keadaan.",
+          "Sangat sering dipakai dalam teks petunjuk."
+        ]
+      },
+      {
+        "tanya": "Bacalah catatan harian Koko: 'Pagi ini salju turun lebat di luar igloo. Aku dan Pinu membaca buku cerita sambil minum susu hangat.' Kegiatan apa yang dilakukan Koko dan Pinu?",
+        "opsi": [
+          "Membaca buku cerita sambil minum susu hangat",
+          "Berenang di kolam terbuka",
+          "Memanjat pohon mangga"
+        ],
+        "kunci": "Membaca buku cerita sambil minum susu hangat",
+        "hint": "Perhatikan kalimat kedua pada catatan harian tersebut.",
+        "langkah": [
+          "Kalimat kedua jelas menyebutkan kegiatan mereka di dalam igloo.",
+          "Mereka membaca buku sambil menikmati susu hangat."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut yang merupakan ungkapan permintaan tolong paling santun?",
+        "opsi": [
+          "Ambilkan syal itu sekarang juga!",
+          "Pinu, tolong bantu aku mengambil syal di lemari.",
+          "Kenapa syalku belum diambil?"
+        ],
+        "kunci": "Pinu, tolong bantu aku mengambil syal di lemari.",
+        "hint": "Kalimat permintaan tolong santun menggunakan kata 'tolong'.",
+        "langkah": [
+          "Kata 'tolong' membuat permintaan terdengar ramah dan menghargai teman.",
+          "Teman pun lebih senang membantu."
+        ]
+      },
+      {
+        "tanya": "Pakaian wol tebal membuat badan hangat, sedangkan baju basah membuat badan menggigil. Kata 'menggigil' artinya apa?",
+        "opsi": [
+          "Tidur nyenyak sekali",
+          "Tubuh berkeringat kepanasan",
+          "Tubuh bergetar karena kedinginan"
+        ],
+        "kunci": "Tubuh bergetar karena kedinginan",
+        "hint": "Pernahkah kamu merasakan tubuh gemetar saat kehujanan atau kedinginan?",
+        "langkah": [
+          "Menggigil berarti gemetar karena rasa dingin yang kuat atau demam.",
+          "Memakai baju kering dan hangat membantu tubuh berhenti menggigil."
+        ]
+      },
+      {
+        "tanya": "Perhatikan urutan kalimat acak: (1) Pinu memakai jaket tebal. (2) Pinu membuka pintu igloo. (3) Udara pagi terasa sangat dingin. Urutan cerita yang paling masuk akal adalah yang mana?",
+        "opsi": [
+          "(3) - (1) - (2)",
+          "(2) - (1) - (3)",
+          "(1) - (3) - (2)"
+        ],
+        "kunci": "(3) - (1) - (2)",
+        "hint": "Ketahui dulu cuacanya dingin, lalu pakai jaket, baru keluar membuka pintu.",
+        "langkah": [
+          "Karena udara dingin (3), Pinu memakai jaket tebal lebih dulu (1).",
+          "Setelah siap hangat, baru membuka pintu igloo (2)."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-explorer-2",
+    "soal": [
+      {
+        "tanya": "The snow pilot says to Koko: 'Put on your gloves!' Benda apa yang dimaksud 'gloves'?",
+        "opsi": [
+          "Kacamata renang",
+          "Sarung tangan",
+          "Sandal jepit"
+        ],
+        "kunci": "Sarung tangan",
+        "hint": "Perlengkapan penghangat yang dipakai di kedua tangan saat salju.",
+        "langkah": [
+          "Put on = pakai, gloves = sarung tangan.",
+          "Sarung tangan melindungi jari dari udara dingin."
+        ]
+      },
+      {
+        "tanya": "Koko checks the sled boxes: 'There are sixteen ice blocks.' Berapa jumlah balok es dalam bahasa Indonesia?",
+        "opsi": [
+          "60 balok",
+          "6 balok",
+          "16 balok"
+        ],
+        "kunci": "16 balok",
+        "hint": "Six (6) + teen (belas).",
+        "langkah": [
+          "Six = 6, sixteen = 16, sixty = 60.",
+          "Jadi sixteen ice blocks adalah 16 balok es."
+        ]
+      },
+      {
+        "tanya": "Read the weather note at the snow airport: 'It is snowy and windy today.' Bagaimana cuaca hari ini?",
+        "opsi": [
+          "Bersalju dan berangin",
+          "Cerah dan sangat panas",
+          "Kering tanpa awan"
+        ],
+        "kunci": "Bersalju dan berangin",
+        "hint": "Snow = salju, wind = angin.",
+        "langkah": [
+          "Snowy artinya bersalju dan windy artinya berangin.",
+          "Cuaca ini membuat tim perlu memakai jaket tebal."
+        ]
+      },
+      {
+        "tanya": "The pilot asks, 'Where are my warm socks?' Koko sees them inside the red bag. Which reply is correct?",
+        "opsi": [
+          "It is a green bird.",
+          "They are in the red bag.",
+          "I like ice cream."
+        ],
+        "kunci": "They are in the red bag.",
+        "hint": "Socks (kaus kaki sepasang) memakai kata ganti jamak 'They' dan kata posisi 'in'.",
+        "langkah": [
+          "'They are in the red bag' artinya mereka ada di dalam tas merah.",
+          "Jawaban ini langsung menjawab pertanyaan 'Where'."
+        ]
+      },
+      {
+        "tanya": "Complete the pilot's polite request: 'Please ... the map to me.'",
+        "opsi": [
+          "snow",
+          "sleep",
+          "give"
+        ],
+        "kunci": "give",
+        "hint": "Pilih kata kerja bahasa Inggris yang berarti berikan.",
+        "langkah": [
+          "Give berarti berikan.",
+          "'Please give the map to me' artinya tolong berikan peta itu kepadaku."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-sains-2",
+    "soal": [
+      {
+        "tanya": "Di laboratorium es, Koko meletakkan sepotong es batu di piring lalu membiarkannya di meja kelas. Es yang keras berubah menjadi genangan air. Perubahan wujud ini dari apa menjadi apa?",
+        "opsi": [
+          "Dari padat menjadi cair",
+          "Dari cair menjadi gas",
+          "Dari gas menjadi padat"
+        ],
+        "kunci": "Dari padat menjadi cair",
+        "hint": "Es batu berwujud padat dan air berwujud cair.",
+        "langkah": [
+          "Es batu adalah benda padat, lalu saat menerima panas berubah menjadi air (cair).",
+          "Prosesnya disebut mencair."
+        ]
+      },
+      {
+        "tanya": "Koko menguji bahan jaket salju: kain wol tebal dibandingkan kertas tipis. Mengapa kain wol lebih cocok menahan udara dingin?",
+        "opsi": [
+          "Karena kain wol terbuat dari es batu",
+          "Karena serat kain wol tebal memerangkap udara hangat di dekat tubuh",
+          "Karena kertas terlalu panas dipakai"
+        ],
+        "kunci": "Karena serat kain wol tebal memerangkap udara hangat di dekat tubuh",
+        "hint": "Bahan tebal dan berongga halus menahan panas tubuh agar tidak cepat lepas.",
+        "langkah": [
+          "Serat kain wol menjaga kehangatan tubuh lebih lama dan tahan dipakai bergerak.",
+          "Kertas tipis mudah robek dan tidak menahan angin dingin."
+        ]
+      },
+      {
+        "tanya": "Saat Koko merebus air teh hangat bersama ibu, tampak asap putih tipis keluar dari mulut ceret. Wujud apakah uap air tersebut?",
+        "opsi": [
+          "Wujud batu",
+          "Wujud padat",
+          "Wujud gas"
+        ],
+        "kunci": "Wujud gas",
+        "hint": "Air cair yang dipanaskan terus akan menguap ke udara.",
+        "langkah": [
+          "Uap air berwujud gas yang bergerak naik ke udara.",
+          "Kita harus menjaga jarak aman agar tidak terkena uap panas."
+        ]
+      },
+      {
+        "tanya": "Mengapa beruang kutub memiliki bulu putih tebal dan lapisan lemak di bawah kulitnya?",
+        "opsi": [
+          "Untuk menjaga tubuh tetap hangat di lingkungan bersalju",
+          "Supaya mudah tenggelam di air",
+          "Supaya bisa terbang seperti burung"
+        ],
+        "kunci": "Untuk menjaga tubuh tetap hangat di lingkungan bersalju",
+        "hint": "Bulu dan lemak bekerja seperti jaket alami di daerah dingin.",
+        "langkah": [
+          "Hewan daerah kutub menyesuaikan diri dengan bulu tebal dan lemak pelindung.",
+          "Warna putihnya juga membantu menyamar di hamparan salju."
+        ]
+      },
+      {
+        "tanya": "Di pagi dingin, Koko melihat cangkir berisi air hangat di atas meja. Jika Koko menutup cangkir dengan tutupnya, air hangat di dalamnya akan bagaimana dibanding cangkir terbuka?",
+        "opsi": [
+          "Langsung membeku seketika",
+          "Tetap hangat lebih lama",
+          "Berubah menjadi es krim"
+        ],
+        "kunci": "Tetap hangat lebih lama",
+        "hint": "Tutup cangkir menahan panas agar tidak cepat keluar ke udara dingin.",
+        "langkah": [
+          "Penutup mengurangi lepasnya uap panas ke udara luar.",
+          "Maka minuman di cangkir tertutup lebih awet hangatnya."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-harmoni-2",
+    "soal": [
+      {
+        "tanya": "Tim ekspedisi menyiapkan tempat berteduh bersama sebelum angin malam tiba. Saat semua ikut bekerja sesuai pembagian, sila kelima Pancasila juga terwujud melalui keadilan. Apa simbol sila kelima?",
+        "opsi": [
+          "Rantai emas",
+          "Bintang emas",
+          "Padi dan kapas"
+        ],
+        "kunci": "Padi dan kapas",
+        "hint": "Melambangkan pangan dan sandang sebagai kebutuhan dasar yang adil bagi semua rakyat.",
+        "langkah": [
+          "Padi (pangan) dan kapas (sandang) adalah lambang sila kelima: Keadilan Sosial bagi Seluruh Rakyat Indonesia.",
+          "Keadilan dimulai dari pembagian tugas dan hak yang merata."
+        ]
+      },
+      {
+        "tanya": "Di dalam tenda berteduh hanya ada empat selimut untuk empat orang, lalu datang satu penjelajah lain yang kedinginan. Bagaimana sikap peduli tim?",
+        "opsi": [
+          "Berbagi kehangatan dan meminjamkan jaket cadangan agar semua terlindungi",
+          "Mengunci pintu tenda agar dia di luar",
+          "Membiarkannya kedinginan sendiri"
+        ],
+        "kunci": "Berbagi kehangatan dan meminjamkan jaket cadangan agar semua terlindungi",
+        "hint": "Menolong orang yang sedang kesusahan adalah perilaku mulia.",
+        "langkah": [
+          "Berbagi perlindungan saat cuaca ekstrem menunjukkan solidaritas kemanusiaan.",
+          "Semua orang pun selamat sampai badai reda."
+        ]
+      },
+      {
+        "tanya": "Di sekolah pada musim hujan, lantai teras kelas basah dan licin. Apa yang sebaiknya dilakukan siswa demi keselamatan bersama?",
+        "opsi": [
+          "Berlari kencang sambil meluncur di lantai basah",
+          "Berjalan hati-hati, tidak berlari di teras, dan memakai keset",
+          "Sengaja menumpahkan air lagi ke lantai"
+        ],
+        "kunci": "Berjalan hati-hati, tidak berlari di teras, dan memakai keset",
+        "hint": "Mencegah kecelakaan adalah bentuk tanggung jawab terhadap diri sendiri dan teman.",
+        "langkah": [
+          "Berjalan pelan dan mengeringkan alas kaki di keset mencegah terpeleset.",
+          "Teman-teman lain pun aman melintas."
+        ]
+      },
+      {
+        "tanya": "Saat Koko membantu ibu melipat selimut dan jaket setelah cuaca cerah, bagaimana perasaan keluarga di rumah?",
+        "opsi": [
+          "Selimut menjadi cepat kotor",
+          "Orang tua menjadi marah",
+          "Rumah terasa nyaman, rukun, dan pekerjaan orang tua lebih ringan"
+        ],
+        "kunci": "Rumah terasa nyaman, rukun, dan pekerjaan orang tua lebih ringan",
+        "hint": "Kerja sama antaranggota keluarga mempererat kasih sayang.",
+        "langkah": [
+          "Membantu tugas rumah tangga sesuai usia melatih anak peduli dan mandiri.",
+          "Suasana keluarga pun semakin harmonis."
+        ]
+      },
+      {
+        "tanya": "Salah satu anggota tim es bertugas menjaga persediaan makanan bersama. Mengapa ia harus mencatat jumlah bekal secara jujur dan tidak mengambil diam-diam?",
+        "opsi": [
+          "Karena kejujuran menjaga kepercayaan tim dan memastikan bekal cukup untuk semua",
+          "Karena makanan tidak enak",
+          "Karena catatan tidak pernah dibaca"
+        ],
+        "kunci": "Karena kejujuran menjaga kepercayaan tim dan memastikan bekal cukup untuk semua",
+        "hint": "Sikap amanah membuat setiap anggota tim merasa aman dan dihargai.",
+        "langkah": [
+          "Kejujuran dalam mengelola barang bersama sangat penting.",
+          "Semua anggota pun mendapat bagian makanan secara adil."
+        ]
+      }
+    ]
+  }
+]

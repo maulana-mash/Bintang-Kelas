@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-rimba-angka-5",
+    "soal": [
+      {
+        "tanya": "Di Pohon Angka, Koko membawa 5/6 kg biji pohon lalu menanam 1/3 kg di petak timur. Berapa kilogram biji yang masih tersisa?",
+        "opsi": [
+          "1/6 kg",
+          "4/3 kg",
+          "1/2 kg"
+        ],
+        "kunci": "1/2 kg",
+        "hint": "Ubah 1/3 menjadi 2/6, kurangkan dari 5/6, lalu sederhanakan hasilnya.",
+        "langkah": [
+          "5/6 - 2/6 = 3/6.",
+          "3/6 disederhanakan menjadi 1/2 kg."
+        ]
+      },
+      {
+        "tanya": "Perbandingan jumlah pohon jati dan pohon mahoni di kebun rimba adalah 3 : 5. Jika ada 18 pohon jati, berapa banyak pohon mahoni?",
+        "opsi": [
+          "30 pohon",
+          "25 pohon",
+          "24 pohon"
+        ],
+        "kunci": "30 pohon",
+        "hint": "Cari nilai 1 bagian dari 18 : 3 = 6, lalu kalikan dengan angka perbandingan mahoni (5).",
+        "langkah": [
+          "1 bagian = 18 : 3 = 6 pohon.",
+          "Pohon mahoni = 5 x 6 = 30 pohon."
+        ]
+      },
+      {
+        "tanya": "Koko membuat pot semai berbentuk kubus dengan volume 1.000 cm3. Berapa sentimeter panjang rusuk pot kubus tersebut?",
+        "opsi": [
+          "100 cm",
+          "10 cm",
+          "20 cm"
+        ],
+        "kunci": "10 cm",
+        "hint": "Cari bilangan yang jika dipangkatkan tiga (s x s x s) menghasilkan 1.000.",
+        "langkah": [
+          "Akar pangkat tiga dari 1.000 adalah 10 karena 10 x 10 x 10 = 1.000.",
+          "Jadi panjang rusuk pot adalah 10 cm."
+        ]
+      },
+      {
+        "tanya": "Koko dan Tuni berjalan di jalur rimba sepanjang 6 km dalam waktu 1,5 jam. Berapa km/jam kecepatan rata-rata jalan mereka?",
+        "opsi": [
+          "5 km/jam",
+          "3 km/jam",
+          "4 km/jam"
+        ],
+        "kunci": "4 km/jam",
+        "hint": "Bagi jarak 6 km dengan 1,5 jam (atau hitung 60 : 15).",
+        "langkah": [
+          "v = 6 : 1,5 = 60 : 15.",
+          "Hasilnya adalah 4 km/jam."
+        ]
+      },
+      {
+        "tanya": "Hasil panen biji hutan selama 4 minggu adalah 12 kg, 16 kg, 14 kg, dan 18 kg. Berapa kilogram rata-rata hasil panen per minggu?",
+        "opsi": [
+          "15 kg",
+          "14 kg",
+          "16 kg"
+        ],
+        "kunci": "15 kg",
+        "hint": "Jumlahkan keempat angka tersebut lalu bagi dengan banyaknya minggu (4).",
+        "langkah": [
+          "Jumlah: 12 + 16 + 14 + 18 = 60 kg.",
+          "Rata-rata: 60 : 4 = 15 kg."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-kata-5",
+    "soal": [
+      {
+        "tanya": "Dalam cerita perpustakaan rimba tertulis: 'Pohon beringin tua adalah payung raksasa bagi satwa hutan saat terik.' Gaya bahasa perbandingan langsung ini disebut majas apa?",
+        "opsi": [
+          "Personifikasi",
+          "Metafora",
+          "Ironi"
+        ],
+        "kunci": "Metafora",
+        "hint": "Pohon beringin langsung disamakan dengan 'payung raksasa' tanpa kata 'seperti' atau 'bagai'.",
+        "langkah": [
+          "Metafora mengiaskan satu hal secara langsung dengan hal lain yang memiliki kemiripan fungsi.",
+          "Pohon beringin meneduhkan satwa persis seperti payung."
+        ]
+      },
+      {
+        "tanya": "Bacalah kalimat berikut: 'Koko menyusun peta jalur rimba, lalu ia membagikannya kepada seluruh regu.' Kata hubung 'lalu' menunjukkan kalimat majemuk setara apa?",
+        "opsi": [
+          "Kalimat pasif",
+          "Kalimat majemuk bertingkat tujuan",
+          "Kalimat majemuk setara urutan (sejalan)"
+        ],
+        "kunci": "Kalimat majemuk setara urutan (sejalan)",
+        "hint": "Dua tindakan setara dilakukan berurutan satu demi satu.",
+        "langkah": [
+          "Konjungsi 'lalu' dan 'kemudian' menghubungkan dua klausa setara yang terjadi berurutan.",
+          "Susunan ini membuat alur peristiwa jelas."
+        ]
+      },
+      {
+        "tanya": "Pada sebuah fabel rimba diceritakan kancil, hutan lebat pada pagi berkabut, dan pesan agar tidak sombong. 'Hutan lebat pada pagi berkabut' termasuk unsur intrinsik cerita bagian apa?",
+        "opsi": [
+          "Latar (tempat dan waktu)",
+          "Penokohan",
+          "Amanat"
+        ],
+        "kunci": "Latar (tempat dan waktu)",
+        "hint": "Unsur yang menggambarkan di mana dan kapan peristiwa cerita berlangsung.",
+        "langkah": [
+          "Hutan lebat adalah latar tempat, sedangkan pagi berkabut adalah latar waktu dan suasana.",
+          "Latar membantu pembaca membayangkan dunia cerita."
+        ]
+      },
+      {
+        "tanya": "Kalimat petunjuk di papan konservasi rimba: 'Tanamlah satu bibit pohon di lubang yang telah disiapkan!' Apa fungsi partikel '-lah' pada kata 'tanamlah'?",
+        "opsi": [
+          "Mengubah kata kerja menjadi nama tempat",
+          "Memperhalus nada perintah agar terdengar lebih sopan dan mengajak",
+          "Menyatakan pertanyaan"
+        ],
+        "kunci": "Memperhalus nada perintah agar terdengar lebih sopan dan mengajak",
+        "hint": "Bandingkan kesan 'Tanam!' dengan 'Tanamlah!'.",
+        "langkah": [
+          "Partikel '-lah' pada kalimat imperatif melembutkan perintah menjadi imbauan sopan.",
+          "Banyak digunakan pada poster edukasi dan teks prosedur."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Sebagian orang menebang pohon tanpa menanam kembali. Akibatnya, saat hujan deras lereng bukit rawan longsor.' Jenis hubungan paragraf tersebut adalah apa?",
+        "opsi": [
+          "Definisi",
+          "Perbandingan",
+          "Sebab-akibat"
+        ],
+        "kunci": "Sebab-akibat",
+        "hint": "Perhatikan kata penanda 'Akibatnya' di awal kalimat kedua.",
+        "langkah": [
+          "Penebangan tanpa reboisasi adalah sebab, dan tanah longsor adalah akibatnya.",
+          "Konjungsi 'akibatnya' menegaskan hubungan kausalitas."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-explorer-5",
+    "soal": [
+      {
+        "tanya": "Koko writes in his flight log: 'Last week, we flew over the purple forest and counted rare hornbills.' What is the base verb (Verb 1) of 'flew'?",
+        "opsi": [
+          "Fly",
+          "Flow",
+          "Fall"
+        ],
+        "kunci": "Fly",
+        "hint": "Kata kerja tidak beraturan yang berarti terbang.",
+        "langkah": [
+          "Verb 1 = fly, Verb 2 = flew.",
+          "'We flew over' artinya kami terbang melintasi."
+        ]
+      },
+      {
+        "tanya": "Choose the correct superlative sentence about rainforest animals.",
+        "opsi": [
+          "The orangutan is smarter of all forest.",
+          "The orangutan is one of the smartest apes in the forest.",
+          "The orangutan is the most smartly ape."
+        ],
+        "kunci": "The orangutan is one of the smartest apes in the forest.",
+        "hint": "Kata sifat pendek 'smart' bentuk superlativenya adalah 'the smartest'.",
+        "langkah": [
+          "Smart ke smarter ke the smartest.",
+          "Opsi pertama tepat secara tata bahasa maupun fakta satwa Indonesia."
+        ]
+      },
+      {
+        "tanya": "Tuni says to the patrol team: 'We ... plant twenty new trees tomorrow morning.' Choose the right future marker.",
+        "opsi": [
+          "did",
+          "were",
+          "will"
+        ],
+        "kunci": "will",
+        "hint": "Keterangan waktu 'tomorrow morning' menunjukkan rencana yang akan datang.",
+        "langkah": [
+          "'Will + V1' dipakai untuk menyatakan tindakan masa depan.",
+          "Were dan did hanya dipakai pada kalimat lampau."
+        ]
+      },
+      {
+        "tanya": "Read the forest trail map: 'Walk straight for 200 meters, then turn right at the big purple tree.' What should hikers do when they reach the big purple tree?",
+        "opsi": [
+          "Turn right (belok kanan)",
+          "Turn left (belok kiri)",
+          "Go back to the start"
+        ],
+        "kunci": "Turn right (belok kanan)",
+        "hint": "Baca petunjuk tepat sesudah kata 'then'.",
+        "langkah": [
+          "'Walk straight' = jalan lurus, 'turn right' = belok kanan.",
+          "Membaca petunjuk arah (directions) mencegah tersesat di hutan."
+        ]
+      },
+      {
+        "tanya": "A tourist drops a plastic wrapper on the forest trail. Which polite English reminder using 'should' is best?",
+        "opsi": [
+          "Throw more trash on the trees!",
+          "Excuse me, you should put your trash in the bin.",
+          "Why did you walk yesterday?"
+        ],
+        "kunci": "Excuse me, you should put your trash in the bin.",
+        "hint": "Gabungkan sapaan sopan 'Excuse me' dengan saran 'you should...'.",
+        "langkah": [
+          "'Put your trash in the bin' artinya buang sampahmu ke tempat sampah.",
+          "Bahasa sopan membuat wisatawan bersedia mematuhi aturan taman."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-sains-5",
+    "soal": [
+      {
+        "tanya": "Di hutan hujan, rumput dimakan rusa, rusa dimakan harimau, lalu bangkai hewan diuraikan oleh jamur dan bakteri menjadi zat hara tanah. Peran jamur dan bakteri dalam rantai makanan disebut apa?",
+        "opsi": [
+          "Konsumen tingkat satu",
+          "Produsen utama",
+          "Pengurai (dekomposer)"
+        ],
+        "kunci": "Pengurai (dekomposer)",
+        "hint": "Organisme yang menguraikan sisa makhluk hidup mati kembali menjadi nutrisi tanah.",
+        "langkah": [
+          "Pengurai memecah sisa tumbuhan dan hewan mati menjadi unsur hara bagi tumbuhan baru.",
+          "Tanpa pengurai, sampah organik akan menumpuk di hutan."
+        ]
+      },
+      {
+        "tanya": "Dalam suatu ekosistem hutan, beberapa rantai makanan saling berhubungan karena satu hewan bisa memakan lebih dari satu jenis makanan. Kumpulan rantai makanan yang saling terkait ini disebut apa?",
+        "opsi": [
+          "Jaring-jaring makanan",
+          "Siklus batuan",
+          "Rangkaian listrik"
+        ],
+        "kunci": "Jaring-jaring makanan",
+        "hint": "Bentuk diagramnya bercabang-cabang menyerupai jaring laba-laba.",
+        "langkah": [
+          "Jaring-jaring makanan menggambarkan interaksi makan-dimakan yang lebih nyata di alam.",
+          "Semakin beragam jaring makanan, semakin stabil ekosistem hutan."
+        ]
+      },
+      {
+        "tanya": "Di bawah rindangnya pohon ungu, Koko mengamati hubungan benalu yang menempel di dahan mangga sambil menyerap air dan sari makanan dari pohon mangga hingga mangga merana. Simbiosis apakah itu?",
+        "opsi": [
+          "Simbiosis komensalisme",
+          "Simbiosis parasitisme",
+          "Simbiosis mutualisme"
+        ],
+        "kunci": "Simbiosis parasitisme",
+        "hint": "Satu pihak (benalu) diuntungkan sementara pihak inang (mangga) dirugikan.",
+        "langkah": [
+          "Parasitisme merugikan organisme inang yang ditumpanginya.",
+          "Berbeda dengan anggrek (komensalisme) yang tidak mengambil makanan inang."
+        ]
+      },
+      {
+        "tanya": "Air hujan yang jatuh di lantai hutan berakar lebat meresap perlahan ke dalam lapisan tanah menjadi cadangan air tanah. Tahap meresapnya air ke dalam tanah dalam siklus air disebut apa?",
+        "opsi": [
+          "Kondensasi",
+          "Evaporasi",
+          "Infiltrasi"
+        ],
+        "kunci": "Infiltrasi",
+        "hint": "Evaporasi adalah penguapan dan kondensasi adalah pengembunan awan.",
+        "langkah": [
+          "Infiltrasi adalah proses masuknya air hujan ke pori-pori tanah hingga menjadi air tanah.",
+          "Akar pohon memperbesar daya resap tanah dan mencegah banjir bandang."
+        ]
+      },
+      {
+        "tanya": "Pada sistem pencernaan manusia, setelah makanan dikunyah di mulut dan melewati kerongkongan, organ manakah yang menghasilkan asam lambung untuk membunuh kuman dan melumatkan makanan?",
+        "opsi": [
+          "Lambung",
+          "Tenggorokan",
+          "Paru-paru"
+        ],
+        "kunci": "Lambung",
+        "hint": "Organ pencernaan berbentuk kantong otot sebelum usus halus.",
+        "langkah": [
+          "Di lambung terjadi pencernaan mekanis (otot dinding lambung) dan kimiawi (asam lambung & enzim).",
+          "Setelah itu sari makanan diserap terutama di usus halus."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-harmoni-5",
+    "soal": [
+      {
+        "tanya": "Masyarakat adat di sekitar hutan menerapkan prinsip 'tebang pilih tanam kembali' agar hutan tetap lestari sekaligus memenuhi kebutuhan kayu warga. Sikap bijak ini mencerminkan pengamalan sila keberapa?",
+        "opsi": [
+          "Sikap mengeksploitasi alam tanpa batas",
+          "Sila kelima tentang keseimbangan hak, kewajiban, dan tidak serakah",
+          "Sikap melarang pembangunan"
+        ],
+        "kunci": "Sila kelima tentang keseimbangan hak, kewajiban, dan tidak serakah",
+        "hint": "Keadilan sosial mencakup keadilan ekologis agar generasi berikutnya juga menikmati hutan.",
+        "langkah": [
+          "Tebang pilih hanya mengambil pohon tua dan menggantinya dengan bibit baru.",
+          "Prinsip keberlanjutan mencegah kerugian bagi warga lain akibat banjir atau kekeringan."
+        ]
+      },
+      {
+        "tanya": "Satwa langka Indonesia seperti orangutan Kalimantan, badak bercula satu, dan cenderawasih dilindungi undang-undang negara. Apa konsekuensi hukum bila ada pihak memperjualbelikan satwa dilindungi?",
+        "opsi": [
+          "Dianggap permainan biasa",
+          "Diberi hadiah oleh desa",
+          "Dikenai sanksi tegas sesuai norma hukum negara"
+        ],
+        "kunci": "Dikenai sanksi tegas sesuai norma hukum negara",
+        "hint": "Perlindungan satwa langka diatur dalam undang-undang konservasi sumber daya alam.",
+        "langkah": [
+          "Pelanggaran norma hukum dikenai sanksi nyata berupa denda atau hukuman pidana.",
+          "Warga dapat membantu melapor ke pihak berwenang jika melihat perburuan liar."
+        ]
+      },
+      {
+        "tanya": "Sekolah Koko mengadakan program 'Adiwiyata' yaitu sekolah peduli dan berbudaya lingkungan. Bagaimana peran aktif siswa kelas 5 mendukung program tersebut?",
+        "opsi": [
+          "Membawa botol minum isi ulang, memilah sampah, dan merawat tanaman kelas",
+          "Membeli minuman plastik sekali pakai lalu membuangnya di selokan",
+          "Menyuruh petugas kebersihan saja yang peduli"
+        ],
+        "kunci": "Membawa botol minum isi ulang, memilah sampah, dan merawat tanaman kelas",
+        "hint": "Pengurangan sampah plastik dimulai dari kebiasaan harian setiap siswa.",
+        "langkah": [
+          "Gaya hidup minim sampah dan disiplin merawat taman adalah wujud tanggung jawab bersama.",
+          "Sekolah pun menjadi bersih, sehat, dan inspiratif."
+        ]
+      },
+      {
+        "tanya": "Dalam kegiatan pramuka penjelajahan alam, regu Koko terdiri atas siswa dengan kemampuan fisik berbeda-beda. Bagaimana cara regu menjaga kekompakan di jalur pendakian?",
+        "opsi": [
+          "Membiarkan anggota yang lambat berjalan sendirian",
+          "Menyesuaikan kecepatan jalan bersama, saling menyemangati, dan tidak meninggalkan teman di belakang",
+          "Berlomba paling depan tanpa melihat kondisi regu"
+        ],
+        "kunci": "Menyesuaikan kecepatan jalan bersama, saling menyemangati, dan tidak meninggalkan teman di belakang",
+        "hint": "Kekuatan regu diukur dari kebersamaan sampai seluruh anggota tiba dengan selamat.",
+        "langkah": [
+          "Solidaritas dan kepedulian mencerminkan nilai persatuan dan kemanusiaan.",
+          "Seluruh anggota regu pun tiba di pos akhir dengan aman dan gembira."
+        ]
+      },
+      {
+        "tanya": "Mengapa menjaga kelestarian hutan tropis Indonesia tidak hanya bermanfaat bagi warga sekitar hutan, tetapi juga bagi seluruh penduduk dunia?",
+        "opsi": [
+          "Karena hutan menghasilkan air laut asin",
+          "Karena semua penduduk dunia tinggal di dalam satu hutan",
+          "Karena hutan tropis menyerap karbon dioksida, menghasilkan oksigen, dan menjaga iklim global"
+        ],
+        "kunci": "Karena hutan tropis menyerap karbon dioksida, menghasilkan oksigen, dan menjaga iklim global",
+        "hint": "Itulah sebabnya hutan tropis Nusantara dijuluki salah satu paru-paru dunia.",
+        "langkah": [
+          "Hutan tropis menyimpan keanekaragaman hayati besar dan membantu menstabilkan suhu Bumi.",
+          "Menjaganya adalah kontribusi nyata bangsa Indonesia bagi dunia."
+        ]
+      }
+    ]
+  }
+]

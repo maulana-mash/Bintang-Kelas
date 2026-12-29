@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-kerajaan-angka-5",
+    "soal": [
+      {
+        "tanya": "Di Menara Dentang, kereta kencana tamu kerajaan menempuh jarak 24 km dalam waktu 45 menit (3/4 jam). Berapa km/jam kecepatan kereta kencana tersebut?",
+        "opsi": [
+          "28 km/jam",
+          "32 km/jam",
+          "36 km/jam"
+        ],
+        "kunci": "32 km/jam",
+        "hint": "Kecepatan = jarak : waktu = 24 : 3/4 = 24 x 4/3.",
+        "langkah": [
+          "24 : 3 = 8.",
+          "8 x 4 = 32 km/jam."
+        ]
+      },
+      {
+        "tanya": "Panggung Teater Beludru berbentuk balok dengan panjang 10 m, lebar 6 m, dan tinggi 1,5 m. Berapa m3 volume ruang panggung bagian bawah tersebut?",
+        "opsi": [
+          "75 m3",
+          "60 m3",
+          "90 m3"
+        ],
+        "kunci": "90 m3",
+        "hint": "Kalikan 10 x 6 = 60, lalu kalikan 60 dengan 1,5.",
+        "langkah": [
+          "60 x 1 = 60 dan 60 x 0,5 = 30.",
+          "60 + 30 = 90 m3."
+        ]
+      },
+      {
+        "tanya": "Sebanyak 60% dari 150 tamu di Meja Bundar memilih pertunjukan teater boneka. Berapa banyak tamu yang memilih teater boneka?",
+        "opsi": [
+          "90 tamu",
+          "60 tamu",
+          "85 tamu"
+        ],
+        "kunci": "90 tamu",
+        "hint": "Hitung 60/100 x 150 dengan menyederhanakan nolnya menjadi 6 x 15.",
+        "langkah": [
+          "60/100 x 150 = 6 x 15.",
+          "Hasilnya adalah 90 tamu."
+        ]
+      },
+      {
+        "tanya": "Perbandingan jumlah lentera perak dan lentera ungu di aula kerajaan adalah 3 : 4. Jika ada 28 lentera ungu, berapa jumlah lentera perak?",
+        "opsi": [
+          "24 lentera",
+          "21 lentera",
+          "18 lentera"
+        ],
+        "kunci": "21 lentera",
+        "hint": "Cari nilai 1 bagian (28 : 4 = 7), lalu kalikan dengan angka perbandingan perak (3).",
+        "langkah": [
+          "1 bagian = 28 : 4 = 7 lentera.",
+          "Lentera perak = 3 x 7 = 21 lentera."
+        ]
+      },
+      {
+        "tanya": "Koki istana mencampur 2/3 liter sirup anggur dan 3/4 liter air soda ke dalam mangkuk saji. Berapa liter total minuman saji tersebut?",
+        "opsi": [
+          "1 1/6 liter",
+          "5/7 liter",
+          "1 5/12 liter"
+        ],
+        "kunci": "1 5/12 liter",
+        "hint": "Samakan penyebut ke 12: 8/12 + 9/12 = 17/12, lalu ubah ke pecahan campuran.",
+        "langkah": [
+          "2/3 = 8/12 dan 3/4 = 9/12.",
+          "8/12 + 9/12 = 17/12 = 1 5/12 liter."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-kata-5",
+    "soal": [
+      {
+        "tanya": "Pada pementasan Teater Beludru terdapat tokoh protagonis (Lumi yang jujur) dan tokoh antagonis (Musang licik). Apa peran tokoh antagonis dalam sebuah cerita?",
+        "opsi": [
+          "Tokoh penentang yang memunculkan konflik untuk menguji tokoh utama",
+          "Pembaca daftar hadir penonton",
+          "Pengatur lampu panggung"
+        ],
+        "kunci": "Tokoh penentang yang memunculkan konflik untuk menguji tokoh utama",
+        "hint": "Antagonis berlawanan sifat atau tujuan dengan tokoh utama (protagonis).",
+        "langkah": [
+          "Konflik antara protagonis dan antagonis membuat alur cerita menarik diikuti.",
+          "Dari penyelesaian konflik itulah pembaca memetik amanat cerita."
+        ]
+      },
+      {
+        "tanya": "Bacalah naskah: 'Sungguh berat hati sang kesatria meninggalkan desa, namun tugas menjaga gerbang tetap ia jalankan.' Kata hubung 'namun' menyatakan hubungan makna apa?",
+        "opsi": [
+          "Sebab-akibat",
+          "Pertentangan",
+          "Pilihan"
+        ],
+        "kunci": "Pertentangan",
+        "hint": "Perasaan berat hati berlawanan dengan keteguhan menjalankan tugas.",
+        "langkah": [
+          "Konjungsi 'namun' dan 'tetapi' menghubungkan dua pernyataan yang bertentangan.",
+          "Menggambarkan sikap tanggung jawab tokoh kesatria."
+        ]
+      },
+      {
+        "tanya": "Dalam naskah boneka tertulis: 'Koko menyimak cerita dengan khidmat.' Kata 'khidmat' menurut KBBI memiliki arti apa?",
+        "opsi": [
+          "Sangat tergesa-gesa",
+          "Sambil bercanda ribut",
+          "Hormat, takzim, dan penuh kesungguhan"
+        ],
+        "kunci": "Hormat, takzim, dan penuh kesungguhan",
+        "hint": "Sering juga dipakai menggambarkan suasana upacara bendera yang tenang penuh hormat.",
+        "langkah": [
+          "Khidmat berarti penuh rasa hormat dan kesungguhan hati.",
+          "Menyimak cerita atau upacara dengan khidmat menunjukkan budi pekerti baik."
+        ]
+      },
+      {
+        "tanya": "Urutan rangkaian peristiwa dari pengenalan, munculnya masalah, puncak konflik, hingga penyelesaian dalam cerita Teater Beludru disebut unsur apa?",
+        "opsi": [
+          "Alur (plot)",
+          "Latar tempat",
+          "Judul sampul"
+        ],
+        "kunci": "Alur (plot)",
+        "hint": "Kerangka jalan cerita dari awal sampai akhir.",
+        "langkah": [
+          "Alur mengatur kronologi kejadian dari perkenalan sampai resolusi.",
+          "Alur dapat berupa alur maju, mundur, atau campuran."
+        ]
+      },
+      {
+        "tanya": "Dalam dialog cerita, sang raja merendah kepada tamunya: 'Silakan mampir ke gubuk sederhana kami ini.' Padahal ia tinggal di istana megah. Gaya bahasa merendahkan diri seperti ini disebut majas apa?",
+        "opsi": [
+          "Hiperbola",
+          "Litotes",
+          "Personifikasi"
+        ],
+        "kunci": "Litotes",
+        "hint": "Kebalikan dari hiperbola; sengaja mengecilkan kenyataan untuk menunjukkan kesopanan rendah hati.",
+        "langkah": [
+          "Majas litotes dipakai untuk merendah dengan santun dalam budaya berbahasa Indonesia.",
+          "Contoh lain: terimalah pemberian yang tak seberapa ini."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-explorer-5",
+    "soal": [
+      {
+        "tanya": "At Dragon Gate, Koko reads an ancient chronicle: 'Long ago, the wise queen built a library for every child in the kingdom.' What tense is used in this story?",
+        "opsi": [
+          "Simple Future Tense",
+          "Present Continuous Tense",
+          "Simple Past Tense"
+        ],
+        "kunci": "Simple Past Tense",
+        "hint": "Perhatikan penanda waktu 'Long ago' (dahulu kala) dan kata kerja kedua 'built'.",
+        "langkah": [
+          "Cerita sejarah dan legenda masa lampau selalu memakai Simple Past Tense.",
+          "Built adalah Verb 2 dari build."
+        ]
+      },
+      {
+        "tanya": "The guard asks Koko to complete the password: 'Between honesty, patience, and kindness, which value is the ... important?'",
+        "opsi": [
+          "most",
+          "more",
+          "very"
+        ],
+        "kunci": "most",
+        "hint": "Kata sifat panjang 'important' (3 suku kata) memakai 'the most' untuk bentuk superlative.",
+        "langkah": [
+          "Important ke more important ke the most important.",
+          "Kata sifat panjang tidak ditambah -est melainkan didahului 'most'."
+        ]
+      },
+      {
+        "tanya": "Read the castle invitation: 'Please arrive fifteen minutes before the puppet show starts at 19.30.' At what time should guests arrive?",
+        "opsi": [
+          "19.45",
+          "19.15",
+          "19.00"
+        ],
+        "kunci": "19.15",
+        "hint": "'Fifteen minutes before 19.30' berarti kurangi 15 menit dari 19.30.",
+        "langkah": [
+          "19.30 - 15 menit = 19.15.",
+          "Datang lebih awal membuat tamu duduk rapi sebelum tirai dibuka."
+        ]
+      },
+      {
+        "tanya": "Complete the royal announcement: 'Next Saturday, the velvet theater ... present a new story about Nusantara heroes.'",
+        "opsi": [
+          "was",
+          "did",
+          "will"
+        ],
+        "kunci": "will",
+        "hint": "'Next Saturday' menandakan jadwal masa mendatang.",
+        "langkah": [
+          "'Will present' artinya akan mempersembahkan.",
+          "Cocok untuk pengumuman acara pekan depan."
+        ]
+      },
+      {
+        "tanya": "A guest asks the guard, 'Excuse me, how do I get to Mirror Lake?' Which direction reply is clearest?",
+        "opsi": [
+          "Walk through the garden gate and go straight until you see the lake.",
+          "The lake is very blue and cold.",
+          "I visited the lake yesterday."
+        ],
+        "kunci": "Walk through the garden gate and go straight until you see the lake.",
+        "hint": "Pilih kalimat yang benar-benar memberi langkah arah jalan ('walk through', 'go straight').",
+        "langkah": [
+          "Memberi arah (giving directions) memakai kata kerja perintah rute seperti walk, go straight, turn left/right.",
+          "Dua pilihan lain tidak memberi petunjuk arah."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-sains-5",
+    "soal": [
+      {
+        "tanya": "Di tepi Danau Cermin, Koko mengamati bagaimana bayangan benda di cermin datar tampak sama besar dan tegak, namun sisi kiri-kanannya tertukar. Sifat bayangan cermin datar apakah yang disebut 'maya'?",
+        "opsi": [
+          "Bayangan dapat dipegang dengan tangan",
+          "Bayangan tampak berada di belakang cermin dan tidak dapat ditangkap di layar",
+          "Bayangan selalu terbalik ke bawah"
+        ],
+        "kunci": "Bayangan tampak berada di belakang cermin dan tidak dapat ditangkap di layar",
+        "hint": "Ketika kamu melangkah maju ke cermin, bayanganmu tampak maju dari 'dalam' kaca.",
+        "langkah": [
+          "Cermin datar membentuk bayangan maya, tegak, sama besar, dengan jarak bayangan sama dengan jarak benda.",
+          "Air tenang Danau Cermin bekerja persis seperti cermin datar alami."
+        ]
+      },
+      {
+        "tanya": "Di panggung Teater Beludru, dinding samping ruang panggung dilapisi kain beludru tebal berlipat. Apa fungsi sains kain beludru tebal bagi kualitas suara teater?",
+        "opsi": [
+          "Menghasilkan bunyi musik otomatis",
+          "Memantulkan bunyi berkali-kali hingga berdengung keras",
+          "Menyerap sebagian gelombang bunyi agar tidak terjadi gaung yang mengganggu kejelasan dialog"
+        ],
+        "kunci": "Menyerap sebagian gelombang bunyi agar tidak terjadi gaung yang mengganggu kejelasan dialog",
+        "hint": "Bahan lunak berpori seperti beludru, karpet, dan busa merupakan peredam bunyi.",
+        "langkah": [
+          "Peredam bunyi mencegah pantulan suara tumpang tindih (gaung) di ruang tertutup.",
+          "Suara pemain boneka pun terdengar jernih hingga kursi belakang."
+        ]
+      },
+      {
+        "tanya": "Pada malam hari di Danau Cermin, bulan tampak berubah bentuk dari sabit, separuh, hingga purnama bulat selama sekitar satu bulan. Perubahan kenampakan bentuk bulan dari Bumi ini disebut apa?",
+        "opsi": [
+          "Fase-fase bulan",
+          "Erosi bulan",
+          "Fotosintesis bulan"
+        ],
+        "kunci": "Fase-fase bulan",
+        "hint": "Terjadi karena bulan berevolusi mengelilingi Bumi sehingga bagian yang terkena sinar matahari terlihat berbeda.",
+        "langkah": [
+          "Bentuk fisik bulan sebenarnya selalu bulat, tetapi bagian terangnya yang menghadap Bumi berubah tiap hari.",
+          "Siklus fase bulan dipakai sebagai dasar kalender Hijriah (komariah)."
+        ]
+      },
+      {
+        "tanya": "Para pemain alat musik di istana memainkan kendang (pukul) dan kecapi (petik). Mengapa senar kecapi yang lebih pendek dan kencang menghasilkan nada lebih tinggi daripada senar panjang longgar?",
+        "opsi": [
+          "Karena senar pendek terbuat dari plastik",
+          "Karena senar pendek dan kencang bergetar lebih cepat (frekuensi lebih tinggi)",
+          "Karena senar panjang tidak bisa bergetar"
+        ],
+        "kunci": "Karena senar pendek dan kencang bergetar lebih cepat (frekuensi lebih tinggi)",
+        "hint": "Tinggi rendahnya nada bunyi ditentukan oleh cepat lambatnya getaran (frekuensi).",
+        "langkah": [
+          "Semakin tinggi frekuensi getaran sumber bunyi, semakin tinggi nada yang terdengar.",
+          "Sebaliknya getaran lambat menghasilkan nada rendah (berat)."
+        ]
+      },
+      {
+        "tanya": "Di kolam istana hidup teratai berdaun lebar tipis dan ikan mas. Apa fungsi daun teratai yang lebar dan tipis mengapung di permukaan air?",
+        "opsi": [
+          "Menghalangi cahaya masuk ke daun sendiri",
+          "Menarik akar teratai tenggelam ke dasar batu",
+          "Mempercepat penguapan air dan menangkap cahaya matahari lebih luas untuk fotosintesis"
+        ],
+        "kunci": "Mempercepat penguapan air dan menangkap cahaya matahari lebih luas untuk fotosintesis",
+        "hint": "Tumbuhan air (hidrofit) memiliki banyak air sehingga tidak perlu menghemat penguapan seperti kaktus.",
+        "langkah": [
+          "Daun lebar dan batang berongga udara adalah bentuk adaptasi tumbuhan air.",
+          "Rongga udara membantu teratai mengapung serta menyalurkan oksigen ke akar."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-harmoni-5",
+    "soal": [
+      {
+        "tanya": "Di Meja Bundar, posisi duduk melingkar dipilih agar tidak ada satu tamu pun merasa ditempatkan paling tinggi atau paling rendah. Nilai Pancasila apa yang dilambangkan oleh tata letak setara itu?",
+        "opsi": [
+          "Kesetaraan derajat manusia dan semangat demokrasi musyawarah",
+          "Kekuasaan mutlak satu orang",
+          "Perbedaan kelas sosial"
+        ],
+        "kunci": "Kesetaraan derajat manusia dan semangat demokrasi musyawarah",
+        "hint": "Setiap peserta rapat memiliki hak bicara dan kehormatan yang sama.",
+        "langkah": [
+          "Sila kedua dan keempat menjunjung tinggi kesetaraan derajat serta kebebasan berpendapat yang bertanggung jawab.",
+          "Suasana setara mendorong peserta berani menyampaikan gagasan terbaik."
+        ]
+      },
+      {
+        "tanya": "Sejarah mencatat Sumpah Pemuda pada 28 Oktober 1928 menyatukan pemuda dari berbagai daerah kerajaan dan suku di Nusantara. Apa tiga ikrar utama dalam Sumpah Pemuda?",
+        "opsi": [
+          "Satu warna baju, satu makanan, dan satu pekerjaan",
+          "Bertumpah darah satu, berbangsa satu, dan menjunjung bahasa persatuan Bahasa Indonesia",
+          "Menghapus seluruh budaya daerah"
+        ],
+        "kunci": "Bertumpah darah satu, berbangsa satu, dan menjunjung bahasa persatuan Bahasa Indonesia",
+        "hint": "Satu tanah air Indonesia, satu bangsa Indonesia, dan menjunjung bahasa persatuan Indonesia.",
+        "langkah": [
+          "Sumpah Pemuda menjadi tonggak penting lahirnya kesadaran persatuan nasional.",
+          "Bahasa Indonesia menjadi jembatan komunikasi antarsuku tanpa menghilangkan bahasa daerah."
+        ]
+      },
+      {
+        "tanya": "Di masyarakat, kita mengenal empat jenis norma: norma agama, kesusilaan, kesopanan, dan hukum. Menjalankan ibadah sesuai keyakinan serta jujur karena takut kepada Tuhan termasuk pelaksanaan norma apa?",
+        "opsi": [
+          "Norma mode pakaian",
+          "Norma lalu lintas",
+          "Norma agama"
+        ],
+        "kunci": "Norma agama",
+        "hint": "Norma yang bersumber dari ajaran dan kitab suci agama yang dianut masing-masing pemeluk.",
+        "langkah": [
+          "Norma agama menuntun hubungan manusia dengan Tuhan sekaligus kebaikan terhadap sesama.",
+          "Setiap warga saling menghormati kebebasan beragama."
+        ]
+      },
+      {
+        "tanya": "Saat pementasan drama sejarah kelas 5, ada siswa yang menjadi pemeran utama dan ada yang bertugas menata properti di belakang layar. Bagaimana seharusnya seluruh tim menghargai kedua peran itu?",
+        "opsi": [
+          "Menghargai keduanya sama penting karena pementasan butuh kerja sama depan dan belakang panggung",
+          "Hanya memuji pemeran utama saja",
+          "Menganggap kru properti tidak berkontribusi"
+        ],
+        "kunci": "Menghargai keduanya sama penting karena pementasan butuh kerja sama depan dan belakang panggung",
+        "hint": "Sebuah pertunjukan adalah karya kolektif seluruh anggota tim.",
+        "langkah": [
+          "Saling menghargai peran menjaga semangat persatuan dan keadilan dalam kelompok.",
+          "Setiap kontribusi layak mendapat apresiasi."
+        ]
+      },
+      {
+        "tanya": "Bila terjadi perbedaan pendapat tajam saat menentukan acara perpisahan kelas, apa syarat utama agar musyawarah tidak berubah menjadi pertengkaran?",
+        "opsi": [
+          "Menaikkan suara paling keras agar teman takut",
+          "Berbicara dengan kepala dingin, saling menghormati, dan berfokus mencari solusi terbaik bagi bersama",
+          "Menolak hadir jika usul sendiri tidak dipakai"
+        ],
+        "kunci": "Berbicara dengan kepala dingin, saling menghormati, dan berfokus mencari solusi terbaik bagi bersama",
+        "hint": "Ketenangan dan rasa hormat adalah kunci keberhasilan setiap dialog.",
+        "langkah": [
+          "Musyawarah bukan ajang mencari kemenangan pribadi, melainkan mencari kebaikan bersama.",
+          "Dengan sikap dewasa, keputusan terbaik cepat tercapai."
+        ]
+      }
+    ]
+  }
+]

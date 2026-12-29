@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-bajak-angka-6",
+    "soal": [
+      {
+        "tanya": "Kapten Koko mengukur roda kemudi kapal bundar berjari-jari 35 cm. Dengan pi = 22/7, berapa sentimeter keliling roda kemudi tersebut?",
+        "opsi": [
+          "3.850 cm",
+          "110 cm",
+          "220 cm"
+        ],
+        "kunci": "220 cm",
+        "hint": "Keliling lingkaran = 2 x (22/7) x 35.",
+        "langkah": [
+          "35 : 7 = 5.",
+          "K = 2 x 22 x 5 = 220 cm."
+        ]
+      },
+      {
+        "tanya": "Pelampung penanda jalur kapal berbentuk bola penuh berjari-jari 7 cm. Jika luas permukaan bola = 4 x pi x r x r (pi = 22/7), berapa cm2 luas permukaannya?",
+        "opsi": [
+          "616 cm2",
+          "154 cm2",
+          "308 cm2"
+        ],
+        "kunci": "616 cm2",
+        "hint": "Hitung luas satu lingkaran (154 cm2) lalu kalikan dengan 4.",
+        "langkah": [
+          "pi x r x r = (22/7) x 7 x 7 = 154 cm2.",
+          "Luas permukaan bola = 4 x 154 = 616 cm2."
+        ]
+      },
+      {
+        "tanya": "Sebuah jangkar diturunkan hingga kedalaman -24 meter, lalu ditarik naik 9 meter karena arus karang. Berapa meter posisi jangkar sekarang?",
+        "opsi": [
+          "-33 meter",
+          "-15 meter",
+          "15 meter"
+        ],
+        "kunci": "-15 meter",
+        "hint": "Hitung -24 + 9.",
+        "langkah": [
+          "-24 + 9 = -(24 - 9).",
+          "Hasilnya adalah -15 meter."
+        ]
+      },
+      {
+        "tanya": "Drum penyimpanan air tawar kapal berbentuk tabung memiliki diameter 14 dm dan tinggi 10 dm. Dengan pi = 22/7, berapa liter volume drum itu?",
+        "opsi": [
+          "770 liter",
+          "6.160 liter",
+          "1.540 liter"
+        ],
+        "kunci": "1.540 liter",
+        "hint": "Jari-jari r = 14 : 2 = 7 dm, lalu hitung (22/7) x 7 x 7 x 10.",
+        "langkah": [
+          "Luas alas = (22/7) x 7 x 7 = 154 dm2.",
+          "Volume = 154 x 10 = 1.540 dm3 = 1.540 liter."
+        ]
+      },
+      {
+        "tanya": "Berat 6 peti barang muatan kapal (dalam kg) adalah 18, 22, 20, 24, 18, dan 24. Berapa kg rata-rata berat tiap peti?",
+        "opsi": [
+          "21 kg",
+          "20 kg",
+          "22 kg"
+        ],
+        "kunci": "21 kg",
+        "hint": "Jumlahkan keenam angka (total 126), lalu bagi dengan 6 peti.",
+        "langkah": [
+          "Total: 18 + 22 + 20 + 24 + 18 + 24 = 126 kg.",
+          "Rata-rata: 126 : 6 = 21 kg."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-kata-6",
+    "soal": [
+      {
+        "tanya": "Di Pos Botol ditemukan teks pidato singkat: 'Hadirin sekalian, laut kita bukan tempat pembuangan sampah. Mari wujudkan pelabuhan bersih sejak langkah kecil hari ini!' Kalimat kedua merupakan kalimat apa?",
+        "opsi": [
+          "Kalimat berita pasif",
+          "Kalimat ajakan persuasif",
+          "Kalimat tanya retoris"
+        ],
+        "kunci": "Kalimat ajakan persuasif",
+        "hint": "Diawali kata 'Mari' yang menggerakkan pendengar ikut bertindak.",
+        "langkah": [
+          "Pidato persuasif selalu memuncak pada ajakan nyata bagi pendengar.",
+          "Bahasa yang tegas dan positif mudah diingat."
+        ]
+      },
+      {
+        "tanya": "Di papan pelabuhan Pos Botol, kalimat keberangkatan kapal manakah yang seluruh ejaannya sesuai kaidah baku?",
+        "opsi": [
+          "Nakoda memeriksa jadwal keberangkatan kapal secara cermat.",
+          "Nahkoda memeriksa jadual keberangkatan kapal secara cermat.",
+          "Nakhoda memeriksa jadwal keberangkatan kapal secara cermat."
+        ],
+        "kunci": "Nakhoda memeriksa jadwal keberangkatan kapal secara cermat.",
+        "hint": "Bentuk baku adalah 'nakhoda' (kh) dan 'jadwal' (memakai w, bukan u).",
+        "langkah": [
+          "KBBI menetapkan 'nakhoda' dan 'jadwal' sebagai ejaan baku.",
+          "Opsi pertama sudah tepat seluruhnya."
+        ]
+      },
+      {
+        "tanya": "Bacalah teks eksplanasi pelayaran: 'Angin muson terjadi akibat perbedaan pemanasan daratan Benua Asia dan Australia sepanjang tahun. Pergantian arah angin ini memengaruhi jadwal berlayar nelayan tradisional.' Teks ini menjelaskan hubungan apa?",
+        "opsi": [
+          "Sebab-akibat fenomena angin muson terhadap pelayaran nelayan",
+          "Kisah fiksi kapal bajak laut terbang",
+          "Daftar menu makanan di pelabuhan"
+        ],
+        "kunci": "Sebab-akibat fenomena angin muson terhadap pelayaran nelayan",
+        "hint": "Menghubungkan penyebab alam (pemanasan benua) dengan akibatnya (arah angin dan jadwal pelayaran).",
+        "langkah": [
+          "Teks eksplanasi menguraikan proses alam secara runtut dan objektif.",
+          "Nelayan tradisional sejak lama membaca pola angin muson."
+        ]
+      },
+      {
+        "tanya": "Perbaiki kalimat tidak efektif ini: 'Meskipun ombak besar, tetapi kapal penyelamat tetap berangkat.' Bentuk kalimat efektifnya adalah apa?",
+        "opsi": [
+          "Meskipun tetapi ombak besar, kapal penyelamat berangkat.",
+          "Meskipun ombak besar, kapal penyelamat tetap berangkat.",
+          "Walaupun meskipun ombak besar, kapal tetap berangkat."
+        ],
+        "kunci": "Meskipun ombak besar, kapal penyelamat tetap berangkat.",
+        "hint": "Konjungsi 'meskipun' dan 'tetapi' tidak boleh dipakai bersamaan dalam satu kalimat.",
+        "langkah": [
+          "Cukup gunakan salah satu: 'Meskipun ombak besar, kapal...' atau 'Ombak besar, tetapi kapal...'.",
+          "Menghilangkan konjungsi ganda membuat kalimat efektif."
+        ]
+      },
+      {
+        "tanya": "Saat mengisi formulir manifes (daftar penumpang) kapal feri, penumpang wajib menuliskan nama asli dan usia sesuai identitas resmi. Apa tujuan utama data manifes tersebut?",
+        "opsi": [
+          "Menentukan urutan makan siang",
+          "Mengetahui warna pakaian penumpang",
+          "Memastikan keselamatan, pendataan akurat, dan penanganan cepat jika terjadi keadaan darurat"
+        ],
+        "kunci": "Memastikan keselamatan, pendataan akurat, dan penanganan cepat jika terjadi keadaan darurat",
+        "hint": "Manifes adalah dokumen keselamatan wajib setiap pelayaran dan penerbangan.",
+        "langkah": [
+          "Data penumpang akurat membantu petugas memastikan tidak ada kelebihan muatan dan memudahkan evakuasi bila darurat.",
+          "Setiap penumpang bertanggung jawab mengisi data secara jujur."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-explorer-6",
+    "soal": [
+      {
+        "tanya": "Read the lighthouse keeper's notice: 'All ships are guided into Twin Pier by the ruby signal light at night.' What does 'are guided' mean?",
+        "opsi": [
+          "Dipandu",
+          "Memandu sendiri",
+          "Ditinggalkan"
+        ],
+        "kunci": "Dipandu",
+        "hint": "Pola pasif 'are + Verb 3' dari kata kerja 'guide' (memandu).",
+        "langkah": [
+          "'Are guided by...' artinya dipandu oleh...",
+          "Lampu suar memandu kapal masuk dermaga dengan selamat."
+        ]
+      },
+      {
+        "tanya": "Complete Captain Koko's log: 'While the crew was raising the purple sail, a steady breeze ... to blow.'",
+        "opsi": [
+          "begin",
+          "began",
+          "beginning"
+        ],
+        "kunci": "began",
+        "hint": "Verb 2 (Simple Past) dari kata kerja tidak beraturan 'begin' (mulai).",
+        "langkah": [
+          "Begin (V1) ke began (V2) ke begun (V3).",
+          "Angin stabil mulai bertiup saat awak menaikkan layar."
+        ]
+      },
+      {
+        "tanya": "Choose the right quantifier: 'We only have a ... fresh water left, so we must refill the tanks at the next harbor.'",
+        "opsi": [
+          "many",
+          "few",
+          "little"
+        ],
+        "kunci": "little",
+        "hint": "'Fresh water' adalah kata benda tak terhitung (uncountable); 'sedikit' memakai kata ini.",
+        "langkah": [
+          "'A little' dipakai untuk benda tak terhitung seperti water, milk, dan time.",
+          "'A few' dan 'many' hanya untuk benda dapat dihitung."
+        ]
+      },
+      {
+        "tanya": "Read the harbor safety announcement: 'Passengers must remain seated until the ferry has completely docked.' When may passengers stand up to leave?",
+        "opsi": [
+          "After the ferry has completely docked (setelah feri benar-benar bersandar)",
+          "Before the ferry enters the bay",
+          "While the ferry is still moving fast"
+        ],
+        "kunci": "After the ferry has completely docked (setelah feri benar-benar bersandar)",
+        "hint": "'Until' berarti sampai, dan 'completely docked' berarti bersandar penuh.",
+        "langkah": [
+          "Tetap duduk hingga kapal berhenti penuh mencegah penumpang terjatuh akibat benturan dermaga.",
+          "Rambu keselamatan wajib ditaati semua penumpang."
+        ]
+      },
+      {
+        "tanya": "Complete the sailor's conditional rule: 'If the wind stops completely, the captain ... use the backup electric motor.'",
+        "opsi": [
+          "was",
+          "will",
+          "did"
+        ],
+        "kunci": "will",
+        "hint": "Pengandaian kemungkinan nyata memakai 'If + Simple Present, ... + will + V1'.",
+        "langkah": [
+          "'Will use' berarti akan menggunakan.",
+          "Motor listrik cadangan ramah lingkungan membantu kapal keluar teluk saat angin reda."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-sains-6",
+    "soal": [
+      {
+        "tanya": "Di Layar Ungu, pelaut tradisional dahulu menentukan arah di malam hari tanpa kompas dengan mengamati rasi bintang tertentu di langit. Rasi bintang manakah yang terkenal sebagai penunjuk arah Selatan?",
+        "opsi": [
+          "Matahari terbit",
+          "Rasi Bintang Tujuh",
+          "Rasi Pari (Crux / Layang-layang)"
+        ],
+        "kunci": "Rasi Pari (Crux / Layang-layang)",
+        "hint": "Bentuknya menyerupai layang-layang atau salib di langit belahan selatan.",
+        "langkah": [
+          "Pelaut Nusantara (termasuk pelaut Bugis-Makassar) memakai Rasi Pari untuk arah selatan dan Rasi Biduk untuk utara.",
+          "Pengetahuan astronomi tradisional ini menunjukkan kecerdasan maritim leluhur."
+        ]
+      },
+      {
+        "tanya": "Ketika kapal laut membawa muatan penuh, bagian lambung kapal yang tercelup air makin dalam. Garis batas aman muatan (Plimsoll line) dicat di lambung kapal agar berat total kapal tidak melebihi gaya apa?",
+        "opsi": [
+          "Gaya angkat ke atas (gaya apung) air laut",
+          "Gaya magnet kompas",
+          "Gaya bunyi klakson"
+        ],
+        "kunci": "Gaya angkat ke atas (gaya apung) air laut",
+        "hint": "Benda tetap mengapung selama gaya apung air mampu menahan seluruh berat kapal dan muatannya.",
+        "langkah": [
+          "Kelebihan muatan membuat lambung terlalu rendah dan berbahaya terkena ombak.",
+          "Garis batas muatan menjamin keselamatan pelayaran."
+        ]
+      },
+      {
+        "tanya": "Burung camar laut yang mengikuti kapal Koko memiliki kelenjar khusus di dekat hidungnya untuk membuang kelebihan garam dari air laut yang terminum. Adaptasi fungsi organ dalam tubuh ini disebut apa?",
+        "opsi": [
+          "Adaptasi morfologi",
+          "Adaptasi fisiologi",
+          "Adaptasi tingkah laku"
+        ],
+        "kunci": "Adaptasi fisiologi",
+        "hint": "Berkaitan dengan kerja organ dalam, enzim, atau metabolisme tubuh makhluk hidup.",
+        "langkah": [
+          "Adaptasi fisiologi adalah penyesuaian fungsi alat-alat tubuh bagian dalam terhadap lingkungan.",
+          "Contoh lain adalah ikan air laut mengeluarkan urine sedikit dan pekat."
+        ]
+      },
+      {
+        "tanya": "Pada lampu mercusuar modern bertenaga listrik, komponen apa yang digunakan sebagai pemutus arus otomatis saat terjadi korsleting agar tidak menimbulkan kebakaran di menara?",
+        "opsi": [
+          "Kabel karet polos",
+          "Kaca pembesar",
+          "Sekering atau MCB (pemutus sirkuit)"
+        ],
+        "kunci": "Sekering atau MCB (pemutus sirkuit)",
+        "hint": "Alat pengaman pada kotak meteran listrik di rumah maupun menara mercusuar.",
+        "langkah": [
+          "MCB atau sekering memutus aliran arus secara otomatis ketika beban berlebih atau terjadi hubung singkat.",
+          "Pengaman listrik mencegah kerusakan alat dan kebakaran."
+        ]
+      },
+      {
+        "tanya": "Mengapa kapal yang berlayar dari air sungai (air tawar) menuju air laut (air asin) sedikit terangkat lebih tinggi permukaannya?",
+        "opsi": [
+          "Karena air laut mengandung garam sehingga massa jenisnya lebih besar dan gaya apungnya lebih kuat",
+          "Karena air sungai lebih asin daripada laut",
+          "Karena di laut tidak ada gaya gravitasi"
+        ],
+        "kunci": "Karena air laut mengandung garam sehingga massa jenisnya lebih besar dan gaya apungnya lebih kuat",
+        "hint": "Ingat percobaan telur yang tenggelam di air tawar tetapi mengapung di air garam pekat.",
+        "langkah": [
+          "Semakin besar massa jenis cairan, semakin besar gaya apung yang diberikan pada kapal.",
+          "Karena itu kapal sedikit naik saat memasuki perairan laut asin."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-harmoni-6",
+    "soal": [
+      {
+        "tanya": "Sebagai negara kepulauan terbesar di Asia Tenggara, Indonesia memiliki konsep Wawasan Nusantara yang memandang darat dan laut sebagai satu kesatuan utuh. Makna penting konsep ini adalah apa?",
+        "opsi": [
+          "Setiap pulau berjalan sendiri tanpa aturan pusat",
+          "Seluruh pulau dan lautan Indonesia tak terpisahkan dalam persatuan bangsa, ekonomi, dan pertahanan",
+          "Laut hanya dianggap pemisah antarsuku"
+        ],
+        "kunci": "Seluruh pulau dan lautan Indonesia tak terpisahkan dalam persatuan bangsa, ekonomi, dan pertahanan",
+        "hint": "Melalui Deklarasi Djuanda 1957, laut di antara pulau-pulau Indonesia diakui sebagai penghubung satu wilayah NKRI.",
+        "langkah": [
+          "Wawasan Nusantara memperkuat sila ketiga Pancasila: Persatuan Indonesia.",
+          "Menjaga laut berarti menjaga keutuhan tanah air."
+        ]
+      },
+      {
+        "tanya": "Di Dermaga Kembar, semua kapal mematuhi antrean dan batas muatan demi keselamatan penumpang. Pelanggaran batas muatan oleh awak kapal dapat membahayakan nyawa dan melanggar hak dasar warga negara yaitu hak apa?",
+        "opsi": [
+          "Hak berbelanja di pasar",
+          "Hak mendapat hadiah lomba",
+          "Hak atas keselamatan dan perlindungan hidup"
+        ],
+        "kunci": "Hak atas keselamatan dan perlindungan hidup",
+        "hint": "Keselamatan jiwa adalah hak asasi paling mendasar yang dijamin UUD 1945.",
+        "langkah": [
+          "Penyelenggara transportasi wajib mengutamakan keselamatan di atas keuntungan semata.",
+          "Penumpang pun berhak mengingatkan jika melihat pelanggaran keselamatan."
+        ]
+      },
+      {
+        "tanya": "Di era globalisasi, pelabuhan-pelabuhan Indonesia melayani kapal dagang dari negara ASEAN dan seluruh dunia. Bagaimana sikap warga Indonesia saat berinteraksi dengan pelaut atau wisatawan mancanegara?",
+        "opsi": [
+          "Ramah, jujur, menghormati perbedaan budaya, serta tetap bangga menjaga martabat bangsa Indonesia",
+          "Berlaku curang menaikkan harga tidak wajar",
+          "Bersikap acuh dan tidak sopan"
+        ],
+        "kunci": "Ramah, jujur, menghormati perbedaan budaya, serta tetap bangga menjaga martabat bangsa Indonesia",
+        "hint": "Keramahan dan kejujuran kita mencerminkan citra baik bangsa Indonesia di mata dunia.",
+        "langkah": [
+          "Sikap santun dan jujur memperkuat persahabatan antarbangsa sekaligus memajukan pariwisata nasional.",
+          "Nilai ini selaras dengan sila kedua Pancasila."
+        ]
+      },
+      {
+        "tanya": "Dalam perjanjian kerja sama maritim ASEAN, negara-negara anggota saling berbagi informasi cuaca badai dan koordinasi SAR (pencarian dan pertolongan) di laut. Nilai utama kerja sama ini adalah apa?",
+        "opsi": [
+          "Persaingan menutup informasi cuaca",
+          "Kemanusiaan dan solidaritas kawasan demi keselamatan seluruh pelaut",
+          "Larangan melintasi selat perdagangan"
+        ],
+        "kunci": "Kemanusiaan dan solidaritas kawasan demi keselamatan seluruh pelaut",
+        "hint": "Keselamatan jiwa di laut melampaui batas negara.",
+        "langkah": [
+          "Koordinasi SAR antarnegara ASEAN mempercepat penyelamatan korban kecelakaan laut.",
+          "Indonesia aktif berkontribusi dalam misi kemanusiaan regional."
+        ]
+      },
+      {
+        "tanya": "Ketika kelas 6 mengadakan simulasi sidang dewan pelabuhan untuk mengatur dermaga sibuk, perwakilan nelayan, feri penumpang, dan kapal wisata duduk bersama. Kunci sukses musyawarah multi-pihak tersebut adalah apa?",
+        "opsi": [
+          "Menolak segala bentuk kompromi",
+          "Hanya pihak bermodal besar yang boleh berbicara",
+          "Saling mendengar kepentingan semua pihak dan menyepakati jadwal adil yang mengutamakan keselamatan"
+        ],
+        "kunci": "Saling mendengar kepentingan semua pihak dan menyepakati jadwal adil yang mengutamakan keselamatan",
+        "hint": "Musyawarah mufakat mencari jalan tengah terbaik bagi kepentingan umum.",
+        "langkah": [
+          "Semua pihak merasa dihargai haknya sehingga aturan bersama ditaati dengan penuh kesadaran.",
+          "Ini merupakan praktik demokrasi Pancasila sejak bangku sekolah."
+        ]
+      }
+    ]
+  }
+]

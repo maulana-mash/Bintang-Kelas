@@ -35,10 +35,11 @@ const skillGrade = (href, defaultGrade) => {
   return a[0] === 'main' ? 0 : defaultGrade;
 };
 const coachRef =
-  /^(?:(?:misi|jelajah)\/[a-z-]+\/[012]\/\d|bab\/\d\/[a-z-]+\/\d{1,3}|main\/[a-z]+\/\d|kuis\/\d|ujian\/(?:STS|SAS|TKA)|plus|minus|times|divide|urutan)$/;
+  /^(?:tujuan\/[a-z]+\/[0-4]\/\d|(?:misi|jelajah)\/[a-z-]+\/[012]\/\d|bab\/\d\/[a-z-]+\/\d{1,3}|main\/[a-z]+\/\d|kuis\/\d|ujian\/(?:STS|SAS|TKA)|plus|minus|times|divide|urutan)$/;
 function sourceBank(href) {
   const [r, a, b, c] = href.split('/');
   if (!coachRef.test(href)) return [];
+  if (r==='tujuan' && looks.some(l=>l.id===a)) return questions19(journey(a),+b,+c);
   if (r === 'bab') return MAPEL_MODUL[b]?.bab?.[+c]?.soal || [];
   if (r === 'kuis') return quizItems(+a);
   if (r === 'main') return preschool[a]?.[+b] || [];
@@ -59,6 +60,7 @@ function sourceBank(href) {
   return [];
 }
 function identifySkill(meta, q) {
+  if (meta.href?.startsWith('tujuan/')) return meta.href;
   if (meta.topic) return meta.topic;
   const t = q?.tanya || '';
   if (!/persamaan|aljabar|akar|pecahan|keliling|luas|volume|persen|pangkat|kuadrat|\/|%/i.test(t)) {

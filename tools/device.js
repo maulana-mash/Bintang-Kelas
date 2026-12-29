@@ -12,6 +12,10 @@ const keys = [
   'bk_last',
   'bk_family_v2',
   'bk_coach_v1',
+  'bk_daily_v1',
+  'bk_relics_v1',
+  'bk_finals_v1',
+  'bk_house_v1',
 ];
 const record = 'bintang-kelas-v1';
 const platform = Capacitor.getPlatform();
@@ -25,6 +29,7 @@ const launch = () => {
 };
 function warn(message) {
   const el = document.getElementById('notice');
+  if (!el) return;
   el.textContent = message;
   setTimeout(() => {
     if (el.textContent === message) el.textContent = '';
@@ -66,21 +71,34 @@ async function start() {
     warn('Data perangkat tidak dapat dibaca. Coba buka kembali aplikasi.');
   }
   window.KokoDevice = {
+    platform,
     read: (key) => snapshot[key],
     store,
     flush: () => queue,
     pulse: (finish) => tools.pulse({ finish }).catch(() => {}),
-    save: (data) => tools.save({ data }),
-    say: (text) =>
-      TextToSpeech.speak({ text, lang: 'id-ID', rate: 0.87, category: 'playback' }).catch(() =>
-        warn('Suara Indonesia belum tersedia di perangkat ini.'),
-      ),
+    save: (data, filename) => tools.save(filename ? { data, filename } : { data }),
+    savePdf: (report, filename, pdfBase64) =>
+      tools.savePdf({
+        report: typeof report === 'string' ? report : JSON.stringify(report),
+        filename: filename || 'Rapor-Bintang-Kelas.pdf',
+        ...(pdfBase64 ? { pdfBase64 } : {}),
+      }),
+    say: (text, voice = {}) =>
+      TextToSpeech.speak({
+        text,
+        lang: 'id-ID',
+        rate: voice.rate ?? 0.87,
+        pitch: voice.pitch ?? 1,
+        volume: voice.volume ?? 1,
+        category: 'playback',
+      }).catch(() => warn('Suara Indonesia belum tersedia di perangkat ini.')),
     stop: () => TextToSpeech.stop().catch(() => {}),
-    print: () => tools.printPage().catch(() => warn('Pencetakan tidak tersedia pada perangkat ini.')),
+    print: (title) => tools.printPage(title ? { title } : {}),
   };
   App.addListener('pause', () => {
     window.KokoDevice.stop();
     window.KokoBgm?.pause();
+    document.querySelectorAll('video').forEach((v) => v.pause());
   });
   App.addListener('resume', () => {
     window.KokoBgm?.resume();

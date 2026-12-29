@@ -1,8 +1,10 @@
 import { bindTransfer } from './transfer.js';
 import { journey } from './worlds.js';
-import { mapHome, planetView, closet, missionView } from './galaxy.js';
+import { mapHome, planetView, closet, missionView, expeditionView } from './galaxy.js';
 import { wallet, applyLook, buddy } from './wallet.js';
 import { bgmInit, bgmSync, bgmToggle, bgmTrackName } from './bgm.js';
+import { dailyDialog, dailyCount, evaluateBadges, totalRelicCount, openRelicBag } from './daily.js';
+import { openParentDashboard } from './parent_report.js';
 import { ico } from './icons.js';
 import {
   app,
@@ -56,11 +58,15 @@ $('#mobileNav').innerHTML =
     ...nav,
     ['latih', 'sparkles', 'Saran Koko'],
     ['urutan', 'rocket', 'Jalur angka'],
+    ['irama', 'music', 'Ikuti irama'],
+    ['audio-latih', 'headphones', 'Latihan dunia'],
     ['kuis', 'play', 'Kuis cepat'],
     ['ujian', 'list-checks', 'Latihan ujian'],
     ['bantuan', 'circle-help', 'Bantuan'],
     ['privasi', 'lock', 'Privasi'],
-  ]) + `<button id="mobileProfile">${ico('user-round')} Profil dan mode fokus</button>`;
+  ]) +
+  `<button id="mobileDaily">${ico('badge-check')} Misi harian (${dailyCount()}/3)</button>` +
+  `<button id="mobileProfile">${ico('user-round')} Profil dan mode fokus</button>`;
 $('#grade').innerHTML = Array.from(
   { length: 10 },
   (_, i) => `<option value="${i}">${label(i)}</option>`,
@@ -80,6 +86,11 @@ $$('dialog').forEach(
     }),
 );
 $('#mobileNav').onclick = () => $('#menu').close();
+if ($('#mobileDaily'))
+  $('#mobileDaily').onclick = () => {
+    $('#menu').close();
+    dailyDialog();
+  };
 $('#mobileProfile').onclick = () => {
   $('#menu').close();
   openProfile();
@@ -89,6 +100,7 @@ $('.skip').onclick = (e) => {
   app.focus();
 };
 function openProfile() {
+  if(location.hash!=='#/profil'){location.hash='#/profil';return;}
   $('#name').setCustomValidity('');
   $('#name').oninput = () => $('#name').setCustomValidity('');
   $('#backupResult').textContent = '';
@@ -101,17 +113,17 @@ function openProfile() {
   $('#still').checked = !!s.still;
   $('#vibrate').checked = s.vibrate !== false;
   $('#bgMusic').checked = s.music !== false;
+  if ($('#kokoVoice')) $('#kokoVoice').checked = s.voice !== false;
   $('#liteMode').checked = !!s.lite;
   $('#difficulty').value = s.level || 'auto';
-  $('#activeKid').innerHTML = img(worn()) + '<strong>' + esc(p.nama || 'Penjelajah') + '</strong>';
-  $('#profil').showModal();
-  $('#profil').scrollTop = 0;
+  renderProfile19();
 }
 function toggleSound() {
   const s = settings();
   s.sound = !s.sound;
   write('bk_options_v2', s);
   controls();
+  $('#soundFx').checked=s.sound;
   $('#sound').focus({ preventScroll: true });
   if (s.sound) beep();
   else stopVoice();
@@ -119,6 +131,7 @@ function toggleSound() {
 }
 function toggleMusic() {
   const on = bgmToggle();
+  $('#bgMusic').checked=on;
   controls();
   $('#music')?.focus({ preventScroll: true });
   if (settings().focus && on) toast('Musik latar aktif (jeda saat Mode fokus)');
@@ -150,9 +163,10 @@ function controls() {
     (document.fullscreenEnabled
       ? iconButton('full', fs ? 'minimize' : 'maximize', fs ? 'Keluar dari layar penuh' : 'Layar penuh')
       : '') +
-    `<button id="profile" title="Profil dan mode fokus" aria-label="Profil dan mode fokus">${koko('mini', 34)}<span>${esc(profile().nama || 'Profil')}</span>${ico('chevron-down', 16)}</button>` +
+    `<button id="profile" title="Profil dan mode fokus" aria-label="Profil dan mode fokus">${img('koko-face','avatar avatar19')}<span>${esc(profile().nama || 'Profil')}</span>${ico('chevron-right', 16)}</button>` +
     iconButton('hamburger', 'menu', 'Buka menu');
   $('#music').onclick = toggleMusic;
+  if ($('#dailyBtn')) $('#dailyBtn').onclick = dailyDialog;
   $('#music').classList.toggle('musicOn', musicOn && !!window.KokoBgm?.state().playing);
   $('#music').setAttribute('aria-pressed', String(musicOn));
   $('#sound').onclick = toggleSound;
@@ -197,11 +211,13 @@ $('#profileForm').onsubmit = (e) => {
       lite: $('#liteMode').checked,
       vibrate: $('#vibrate').checked,
       music: $('#bgMusic').checked,
+      voice: $('#kokoVoice') ? $('#kokoVoice').checked : true,
       focus: $('#focusMode').checked,
       still: $('#still').checked,
     });
-    $('#profil').close();
+    openProfile();
     applySettings();
+    syncAudio19();
     controls();
     if (a && b) toast('Profil tersimpan di perangkat ini.');
     if ($('.universe') || $('.planetView')) router();
@@ -241,7 +257,14 @@ app.addEventListener('click', (event) => {
 function home() {
   const last = read('bk_last', null);
   const resume = last && /^#\/(bab|main)\/[a-z0-9/-]+$/.test(last.href);
+  const extraHome = `<div class="v18Ribbon">
+    <button type="button" class="ribbonBtn" id="homeDailyBtn">${ico('badge-check', 18)} Misi Harian <b>${dailyCount()}/3</b></button>
+    <button type="button" class="ribbonBtn" id="homeRelicsBtn">${ico('backpack', 18)} Tas Temuan <b>${totalRelicCount()}/35</b></button>
+    <button type="button" class="ribbonBtn" id="homeVideoBtn">${ico('film', 18)} Video Koko</button>
+    <button type="button" class="ribbonBtn" id="homeParentBtn">${ico('file-text', 18)} Rapor PDF A4</button>
+  </div>`;
   mapHome(` <div class="wrap homeBody">
+  ${extraHome}
   <div class="coachPair">${coachingCard()}${gameInvite()}</div><section class="levelBlock">
    <div class="row"><h2>Pilih jenjangmu<span class="titleRays">${rays}</span></h2><a href="#/kelas" class="more">Lihat semua kelas ${ico('arrow-right', 19)}</a></div>
    ${levelLinks()}
@@ -250,9 +273,11 @@ function home() {
   <section class="extras">
    <h2>Yuk, coba juga!</h2>
    <div class="activities">${[
-     [buddy(), 'kuis', 'Kuis cepat', 'Jawab tiga soal bersama Koko.'],
-     ['kimia', 'lab', 'Lab interaktif', 'Geser Bulan dan buat gerhana.'],
-     ['piala', 'ujian', 'Latihan ujian', 'Coba soal SD dan SMP.'],
+     [buddy(), 'kuis', 'Kuis cepat', 'Jawab soal bersama Koko.'],
+     ['kimia', 'lab', 'Lab interaktif', 'Coba 9 lab dan main bersama Koko.'],
+     ['piala', 'ujian', 'Latihan ujian', 'Coba paket STS, SAS & TKA.'],
+     ['bintang', 'irama', 'Ikuti irama', 'Latih ketukan musik Koko.'],
+     ['planet', 'audio-latih', 'Latihan dunia', '48 soal audio & peta Koko.'],
    ]
      .map(
        ([pic, h, t, d]) =>
@@ -262,15 +287,75 @@ function home() {
   </section>
   <details class="guide"><summary>${ico('circle-help')} Untuk orang tua dan pendamping ${ico('chevron-down')}</summary><p>Mulai dari jenjang anak. Dampingi saat mencoba satu soal, lalu ajak anak bercerita tentang cara ia menemukan jawabannya. Di menu Profil, pilih mode fokus untuk mengurangi hiasan.</p><a href="#/fitur" class="more">Baca panduan belajar ${ico('arrow-right', 18)}</a></details>
  </div>`);
+  if ($('#homeDailyBtn')) $('#homeDailyBtn').onclick = dailyDialog;
+  if ($('#homeRelicsBtn')) $('#homeRelicsBtn').onclick = () => openRelicBag('prasejarah');
+  if ($('#homeVideoBtn')) $('#homeVideoBtn').onclick = openVideoDialog;
+  if ($('#homeParentBtn')) $('#homeParentBtn').onclick = () => guardAction(openParentDashboard);
 }
 function gameInvite() {
   return `<a class="coachInvite playInvite" href="#/urutan">${img('roket')}<span><small>Permainan sentuh</small><b>Jalur angka</b></span>${ico('circle-play', 32)}</a>`;
+}
+function openVideoDialog() {
+  window.KokoBgm?.pause();
+  stopVoice();
+  const dlg = document.createElement('dialog');
+  dlg.className = 'videoDialog';
+  dlg.innerHTML = `<div class="row"><h2>Hitung bersama Koko (48 dtk)</h2><button type="button" class="round" id="closeVid" aria-label="Tutup">${ico('x')}</button></div>
+    <video id="kokoVideo" controls playsinline preload="metadata" style="width:100%;max-height:58vh;border-radius:16px;background:#090f30">
+      <source src="./assets/Hitung-bersama-Koko.mp4" type="video/mp4" />
+      <track kind="captions" srclang="id" label="Bahasa Indonesia" src="./assets/Hitung-bersama-Koko.vtt" default />
+    </video>
+    <div class="videoQuizBar" id="videoQuizBar"><strong>Mode Interaktif:</strong> Jeda otomatis sekitar 4,8 detik tiap adegan untuk menebak jumlah benda.</div>
+    <div class="videoControls">
+      <button type="button" class="btn soft" id="vidRestart">${ico('rotate-ccw', 16)} Ulangi</button>
+      <button type="button" class="btn soft" id="vidSkip">${ico('arrow-right', 16)} Lewati</button>
+      <button type="button" class="btn primary" id="vidInteractive">${ico('sparkles', 16)} Kuis Interaktif</button>
+    </div>`;
+  document.body.append(dlg);
+  const vid = dlg.querySelector('#kokoVideo');
+  const bar = dlg.querySelector('#videoQuizBar');
+  let interactive = false;
+  let lastPrompt = -1;
+  const segments = [
+    { start: 0, pauseAt: 4.8, ans: 5, opts: [4, 5, 6], label: 'Galaksi: 2 + 3 bintang' },
+    { start: 8, pauseAt: 12.8, ans: 4, opts: [3, 4, 5], label: 'Laut: 3 + 1 gelembung' },
+    { start: 16, pauseAt: 20.8, ans: 3, opts: [2, 3, 4], label: 'Rimba: 1 + 2 daun' },
+    { start: 24, pauseAt: 28.8, ans: 6, opts: [5, 6, 7], label: 'Es: 4 + 2 kristal' },
+    { start: 32, pauseAt: 36.8, ans: 4, opts: [3, 4, 5], label: 'Surya: 2 + 2 mentari' },
+  ];
+  vid.ontimeupdate = () => {
+    if (!interactive) return;
+    const seg = segments.find((s, idx) => idx !== lastPrompt && vid.currentTime >= s.pauseAt && vid.currentTime < s.pauseAt + 0.6);
+    if (seg) {
+      lastPrompt = segments.indexOf(seg);
+      vid.pause();
+      bar.innerHTML = `<b>${seg.label}:</b> ` + seg.opts.map((o) => `<button type="button" class="btn soft vOpt" data-ans="${o}">${o}</button>`).join(' ');
+      bar.querySelectorAll('.vOpt').forEach((b) => {
+        b.onclick = () => {
+          const ok = Number(b.dataset.ans) === seg.ans;
+          bar.innerHTML = ok ? '<b>Tepat!</b> Melanjutkan pembahasan…' : `<b>Coba lagi!</b> Jawabannya ${seg.ans}.`;
+          vid.play().catch(() => {});
+        };
+      });
+    }
+  };
+  dlg.querySelector('#vidRestart').onclick = () => { lastPrompt = -1; vid.currentTime = 0; vid.play().catch(() => {}); };
+  dlg.querySelector('#vidSkip').onclick = () => { dlg.close(); };
+  dlg.querySelector('#vidInteractive').onclick = () => {
+    interactive = !interactive;
+    lastPrompt = -1;
+    bar.textContent = interactive ? 'Mode Interaktif AKTIF — video akan berhenti di tiap adegan.' : 'Mode Interaktif nonaktif.';
+    vid.play().catch(() => {});
+  };
+  dlg.querySelector('#closeVid').onclick = () => dlg.close();
+  dlg.onclose = () => { vid.pause(); dlg.remove(); window.KokoBgm?.resume(); };
+  dlg.showModal();
 }
 function gallery(sub) {
   page(
     'Lab interaktif',
     'Coba geser, susun, dan amati apa yang berubah.',
-    `<div class="coachPair">${gameInvite()}${coachingCard()}</div><div class="labs">${LAB_LIST.map((l) => `<article class="sheet lab" id="lab-${l.id}"></article>`).join('')}</div>`,
+    `${gallery19()}<div class="coachPair">${gameInvite()}${coachingCard()}</div><div class="labs">${LAB_LIST.map((l) => `<article class="sheet lab" id="lab-${l.id}"></article>`).join('')}</div>`,
   );
   mountGerhanaLab($('#lab-gerhana'));
   mountPecahanLab($('#lab-pecahan'));
@@ -319,7 +404,7 @@ function information(k) {
     ],
     [
       'Petualangan Koko',
-      'Pilih kelas dan tujuan di peta. Raih bintang dari misi atau latihan, lalu tukarkan di Kostum. Setiap aktivitas memberi hingga tiga bintang. Misi bersama untuk kelompok kelas yang sama hanya memberikan bintang sekali.',
+      'Pilih kelas dan tujuan di peta. Raih bintang dari misi atau latihan, lalu tukarkan di Kostum. Setiap aktivitas memberi hingga tiga bintang. Tiap tujuan berisi lima soal. Perbaiki rekor di kelas dan kostummu untuk menambah saldo.',
     ],
     [
       '1. Pilih kelas dan bab',
@@ -341,6 +426,11 @@ function information(k) {
   );
 }
 function router() {
+  const profilePage=$('#profil');
+  if(profilePage.parentNode===app){profilePage.hidden=true;document.body.append(profilePage);}
+  if(mp3State.voiceEl)mp3State.voiceEl.pause();
+  $('#launch19')?.remove();
+  if(location.hash!=='#/profil')$('#profile')?.removeAttribute('aria-current');
   mobileDock();
   $('.tileGhost')?.remove();
   $('#kokoWelcome')?.remove();
@@ -353,9 +443,9 @@ function router() {
   const [route, a, b, c] = location.hash.replace(/^#\/?/, '').split('?')[0].split('/');
   const target = ['bab', 'main'].includes(route)
     ? 'kelas'
-    : ['planet', 'misi', 'adat', 'jelajah', 'galaksi', 'pratinjau'].includes(route)
+    : ['rumah','cerita','final','medali','tujuan', 'planet', 'misi', 'adat', 'jelajah', 'ekspedisi', 'galaksi', 'pratinjau'].includes(route)
       ? ''
-      : route;
+      : route === 'studio' ? 'lab' : route;
   $$('[data-nav]').forEach((el) => {
     if (el.dataset.nav === target) el.setAttribute('aria-current', 'page');
     else el.removeAttribute('aria-current');
@@ -365,11 +455,26 @@ function router() {
   else if (route === 'pratinjau') mapHome('', a);
   else if (route === 'planet' || route === 'adat') planetView(a, route === 'adat');
   else if (route === 'misi' || route === 'jelajah') missionView(a, b, c, route === 'jelajah');
+  else if (route === 'ekspedisi') expeditionView(a, b);
   else if (route === 'kostum') closet(a);
   else if (route === 'kelas') classes(a);
+  else if (route === 'profil') openProfile();
+  else if (route === 'tujuan') journeyLesson19(a,b,c);
+  else if(route==='rumah') house114(a,b);
+  else if(route==='cerita') story114(a);
+  else if(route==='medali') medalAlbum();
+  else if(route==='final') finaleView(a,b);
+  else if (route === 'studio') studio19(a);
   else if (route === 'lab') gallery(a);
   else if (route === 'latih') startCoach(location.hash.slice('#/latih/'.length));
   else if (route === 'urutan') orderGame();
+  else if (route === 'irama') rhythmGame();
+  else if (route === 'audio-latih') audioPractice(a);
+  else if (route === 'orangtua') {
+    home();
+    guardAction(openParentDashboard);
+    return;
+  }
   else if (route === 'bab') lesson(+a, b, +c);
   else if (route === 'main') activity(a, +b);
   else if (route === 'kuis' || route === 'coba-soal') quick();

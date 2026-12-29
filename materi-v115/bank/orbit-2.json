@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-orbit-angka-2",
+    "soal": [
+      {
+        "tanya": "Di gudang stasiun Planet Angka tertulis jumlah bekal 74 bungkus. Angka 7 pada bilangan 74 bernilai berapa?",
+        "opsi": [
+          "70",
+          "7",
+          "700"
+        ],
+        "kunci": "70",
+        "hint": "Perhatikan posisi angka di depan pada bilangan dua angka.",
+        "langkah": [
+          "Pada bilangan 74, angka 7 menempati tempat puluhan.",
+          "7 puluhan bernilai 70."
+        ]
+      },
+      {
+        "tanya": "Koko memuat 38 kotak makanan di pagi hari dan 25 kotak lagi di siang hari ke dalam roket. Berapa kotak makanan seluruhnya?",
+        "opsi": [
+          "53 kotak",
+          "63 kotak",
+          "65 kotak"
+        ],
+        "kunci": "63 kotak",
+        "hint": "Jumlahkan satuan 8 + 5 lebih dulu lalu simpan 1 puluhan ke angka 3 + 2.",
+        "langkah": [
+          "Satuan: 8 + 5 = 13 (tulis 3 simpan 1).",
+          "Puluhan: 3 + 2 + 1 = 6, sehingga jumlahnya 63 kotak."
+        ]
+      },
+      {
+        "tanya": "Roket memiliki 4 rak peralatan. Setiap rak berisi 5 pasang sarung tangan astronot. Berapa pasang sarung tangan seluruhnya?",
+        "opsi": [
+          "15 pasang",
+          "25 pasang",
+          "20 pasang"
+        ],
+        "kunci": "20 pasang",
+        "hint": "Jumlahkan 5 secara berulang sebanyak 4 kali.",
+        "langkah": [
+          "4 x 5 sama dengan 5 + 5 + 5 + 5.",
+          "Hasilnya adalah 20 pasang sarung tangan."
+        ]
+      },
+      {
+        "tanya": "Persediaan air minum roket mula-mula 62 botol. Sebanyak 27 botol dipakai selama latihan terbang. Berapa botol air yang tersisa?",
+        "opsi": [
+          "35 botol",
+          "45 botol",
+          "37 botol"
+        ],
+        "kunci": "35 botol",
+        "hint": "Pinjam 1 puluhan dari 6 agar satuan menjadi 12 dikurangi 7.",
+        "langkah": [
+          "Satuan: 12 - 7 = 5.",
+          "Puluhan: 5 - 2 = 3, sehingga sisanya 35 botol."
+        ]
+      },
+      {
+        "tanya": "Koko membagi 18 tablet vitamin sama rata ke dalam 3 kotak untuk tiga hari perjalanan. Berapa tablet vitamin di setiap kotak?",
+        "opsi": [
+          "5 tablet",
+          "6 tablet",
+          "9 tablet"
+        ],
+        "kunci": "6 tablet",
+        "hint": "Cari bilangan yang jika dijumlahkan tiga kali hasilnya 18.",
+        "langkah": [
+          "18 : 3 berarti mencari hasil bagi 18 oleh 3.",
+          "Karena 6 + 6 + 6 = 18, tiap kotak berisi 6 tablet."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-kata-2",
+    "soal": [
+      {
+        "tanya": "Di perpustakaan planet ada papan bertuliskan: 'Kapan roket Koko akan meluncur?' Kata tanya 'kapan' dipakai untuk menanyakan apa?",
+        "opsi": [
+          "Alasan peristiwa",
+          "Nama orang",
+          "Waktu kejadian"
+        ],
+        "kunci": "Waktu kejadian",
+        "hint": "Jawabannya biasanya berupa jam, hari, atau tanggal.",
+        "langkah": [
+          "Kata tanya 'kapan' selalu digunakan untuk menanyakan waktu.",
+          "'Siapa' menanyakan orang dan 'mengapa' menanyakan alasan."
+        ]
+      },
+      {
+        "tanya": "Bacalah petunjuk di buku planet: 'Piko menaruh kunci lemari di dalam laci hijau lalu mengunci pintu ruang baca.' Benda apa yang ditaruh di laci hijau?",
+        "opsi": [
+          "Kunci lemari",
+          "Peta bintang",
+          "Helm astronot"
+        ],
+        "kunci": "Kunci lemari",
+        "hint": "Baca ulang bagian awal kalimat sesudah kata 'menaruh'.",
+        "langkah": [
+          "Kalimat menjelaskan Piko menaruh kunci lemari di laci hijau.",
+          "Informasi ditemukan langsung pada bacaan."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut yang memakai tanda seru (!) secara tepat untuk pesan peringatan di perpustakaan?",
+        "opsi": [
+          "Siapa yang meminjam buku bintang ini!",
+          "Jaga ketenangan saat membaca di perpustakaan!",
+          "Koko membaca buku cerita pada hari Selasa!"
+        ],
+        "kunci": "Jaga ketenangan saat membaca di perpustakaan!",
+        "hint": "Tanda seru dipakai pada kalimat perintah atau seruan, bukan kalimat tanya atau berita biasa.",
+        "langkah": [
+          "Kalimat 'Jaga ketenangan...' adalah kalimat perintah sehingga diakhiri tanda seru.",
+          "Kalimat tanya memakai (?) dan kalimat berita memakai (.)."
+        ]
+      },
+      {
+        "tanya": "Pada catatan Koko tertulis: 'Ruang kapsul itu sempit, sedangkan aula planet sangat luas.' Kata yang berlawanan arti dengan 'sempit' adalah apa?",
+        "opsi": [
+          "Dekat",
+          "Kecil",
+          "Luas"
+        ],
+        "kunci": "Luas",
+        "hint": "Perhatikan sifat aula planet yang dibandingkan pada kalimat tersebut.",
+        "langkah": [
+          "Sempit berarti tidak lega atau ruangnya kecil.",
+          "Lawan katanya adalah luas atau lapang."
+        ]
+      },
+      {
+        "tanya": "Lengkapi kalimat petunjuk perpustakaan ini dengan kata depan yang tepat: 'Koko berjalan ... ruang baca menuju meja petugas.'",
+        "opsi": [
+          "dari",
+          "tetapi",
+          "sedang"
+        ],
+        "kunci": "dari",
+        "hint": "Kata depan ini menyatakan tempat asal sebelum 'menuju'.",
+        "langkah": [
+          "Pasangan kata yang tepat untuk arah gerak adalah 'dari ... menuju ...'.",
+          "Kalimat utuhnya: Koko berjalan dari ruang baca menuju meja petugas."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-explorer-2",
+    "soal": [
+      {
+        "tanya": "A new friend from another galaxy asks Koko, 'How many moons are there?' Koko counts 12 moons. What is 12 in English?",
+        "opsi": [
+          "Eleven",
+          "Twelve",
+          "Twenty"
+        ],
+        "kunci": "Twelve",
+        "hint": "Urutan setelah ten (10) dan eleven (11).",
+        "langkah": [
+          "Eleven adalah 11, twelve adalah 12, dan twenty adalah 20.",
+          "Jadi 12 bulan disebut twelve moons."
+        ]
+      },
+      {
+        "tanya": "Koko introduces his robot friend to the alien: 'He is Piko. He is my friend.' Kata ganti 'He' dipakai untuk siapa?",
+        "opsi": [
+          "Benda mati seperti kursi",
+          "Banyak orang sekaligus",
+          "Anak laki-laki atau tokoh laki-laki tunggal"
+        ],
+        "kunci": "Anak laki-laki atau tokoh laki-laki tunggal",
+        "hint": "Bandingkan 'He' (dia laki-laki) dengan 'She' (dia perempuan).",
+        "langkah": [
+          "He berarti dia (laki-laki) dan She berarti dia (perempuan).",
+          "It dipakai untuk benda atau hewan tunggal."
+        ]
+      },
+      {
+        "tanya": "The space friend says, 'The star map is on the table.' Di manakah letak peta bintang itu?",
+        "opsi": [
+          "Di atas meja",
+          "Di bawah meja",
+          "Di dalam tas"
+        ],
+        "kunci": "Di atas meja",
+        "hint": "Perhatikan kata posisi 'on' dalam bahasa Inggris.",
+        "langkah": [
+          "On berarti di atas permukaan benda, under di bawah, in di dalam.",
+          "'On the table' artinya di atas meja."
+        ]
+      },
+      {
+        "tanya": "Complete Koko's greeting when meeting a friend from Mars: 'Nice to ... you!'",
+        "opsi": [
+          "eat",
+          "meet",
+          "jump"
+        ],
+        "kunci": "meet",
+        "hint": "Kata kerja bahasa Inggris yang berarti bertemu.",
+        "langkah": [
+          "'Nice to meet you!' artinya senang bertemu denganmu.",
+          "Ungkapan ini sopan dipakai saat baru berkenalan."
+        ]
+      },
+      {
+        "tanya": "Koko looks out the spacecraft window and writes: 'There ... two bright planets.' Kata bantu jamak yang tepat adalah apa?",
+        "opsi": [
+          "is",
+          "am",
+          "are"
+        ],
+        "kunci": "are",
+        "hint": "Untuk jumlah lebih dari satu (two planets), gunakan bentuk jamak sesudah 'There'.",
+        "langkah": [
+          "'There is' dipakai untuk satu benda, sedangkan 'There are' untuk lebih dari satu.",
+          "Karena ada dua planet, kalimatnya 'There are two bright planets.'."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-sains-2",
+    "soal": [
+      {
+        "tanya": "Di laboratorium Planet Sains, Koko meniup balon karet hingga mengembang besar. Wujud zat apakah yang mengisi bagian dalam balon itu?",
+        "opsi": [
+          "Gas (udara)",
+          "Padat",
+          "Cair"
+        ],
+        "kunci": "Gas (udara)",
+        "hint": "Zat ini tidak terlihat oleh mata namun dapat mengisi seluruh ruang balon.",
+        "langkah": [
+          "Udara yang ditiupkan ke dalam balon berwujud gas.",
+          "Sifat gas adalah menekan dan mengisi bentuk wadahnya."
+        ]
+      },
+      {
+        "tanya": "Koko mengamati kelereng kaca tetap bulat saat dipindahkan dari gelas ke mangkuk. Sifat bentuk tetap ini menunjukkan kelereng berwujud apa?",
+        "opsi": [
+          "Benda cair",
+          "Benda padat",
+          "Benda gas"
+        ],
+        "kunci": "Benda padat",
+        "hint": "Berbeda dari air yang selalu berubah mengikuti gelas atau botol.",
+        "langkah": [
+          "Benda padat memiliki bentuk dan ukuran yang tetap meski dipindahkan tempatnya.",
+          "Kelereng, pensil, dan buku termasuk benda padat."
+        ]
+      },
+      {
+        "tanya": "Saat Koko berdiri di halaman lab menghadap matahari terbit di timur, arah mata angin manakah yang ada tepat di belakang punggung Koko?",
+        "opsi": [
+          "Selatan",
+          "Utara",
+          "Barat"
+        ],
+        "kunci": "Barat",
+        "hint": "Arah berlawanan dari tempat matahari terbit.",
+        "langkah": [
+          "Timur selalu berlawanan dengan barat.",
+          "Jika wajah menghadap timur, punggung menghadap ke barat."
+        ]
+      },
+      {
+        "tanya": "Koko membandingkan dua tanaman kacang: pot 1 diletakkan dekat jendela dan disiram, pot 2 disimpan di lemari gelap tanpa air. Setelah seminggu, mengapa pot 1 tumbuh subur?",
+        "opsi": [
+          "Karena mendapat cukup air dan cahaya matahari",
+          "Karena pot 1 berwarna biru",
+          "Karena tanaman tidak butuh udara"
+        ],
+        "kunci": "Karena mendapat cukup air dan cahaya matahari",
+        "hint": "Ingat dua kebutuhan pokok tumbuhan agar bisa tumbuh sehat.",
+        "langkah": [
+          "Tumbuhan memerlukan air, cahaya matahari, dan udara untuk tumbuh.",
+          "Pot 2 kekurangan cahaya dan air sehingga tidak tumbuh subur."
+        ]
+      },
+      {
+        "tanya": "Koko ingin menguji dugaan apakah kertas tisu lebih cepat basah daripada kain plastik saat ditetesi air. Bagaimana cara mengujinya dengan adil?",
+        "opsi": [
+          "Merendam tisu seember dan tidak meneteskan air ke plastik",
+          "Meneteskan jumlah air yang sama pada keduanya lalu mengamati hasilnya",
+          "Menebak hasilnya tanpa mencoba sama sekali"
+        ],
+        "kunci": "Meneteskan jumlah air yang sama pada keduanya lalu mengamati hasilnya",
+        "hint": "Perbandingan percobaan harus memberi perlakuan air yang sama pada kedua benda.",
+        "langkah": [
+          "Jumlah air yang sama membuat hasil pengamatan jujur dan adil.",
+          "Koko akan melihat tisu menyerap air sedangkan plastik menahan air."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-harmoni-2",
+    "soal": [
+      {
+        "tanya": "Lambang rantai emas pada perisai Garuda Pancasila mengingatkan tim Koko untuk saling menolong dan bersikap ramah. Rantai emas adalah simbol sila keberapa?",
+        "opsi": [
+          "Sila keempat",
+          "Sila pertama",
+          "Sila kedua"
+        ],
+        "kunci": "Sila kedua",
+        "hint": "Bunyinya Kemanusiaan yang Adil dan Beradab.",
+        "langkah": [
+          "Rantai emas melambangkan sila kedua Pancasila.",
+          "Sila ini mengajarkan saling menghormati dan menolong sesama manusia."
+        ]
+      },
+      {
+        "tanya": "Tim astronot cilik mendapat tugas membuat poster planet dalam satu kelompok. Jika ada satu teman belum mendapat bagian kerja, apa tindakan ketua tim yang adil?",
+        "opsi": [
+          "Membagi tugas ulang agar semua anggota ikut berperan sesuai kemampuan",
+          "Membiarkannya menonton saja dari jauh",
+          "Menyuruhnya keluar dari kelompok"
+        ],
+        "kunci": "Membagi tugas ulang agar semua anggota ikut berperan sesuai kemampuan",
+        "hint": "Setiap anggota tim berhak ikut berkontribusi dan merasa dihargai.",
+        "langkah": [
+          "Pembagian tugas merata membuat kerja kelompok terasa adil.",
+          "Semua anggota belajar bekerja sama."
+        ]
+      },
+      {
+        "tanya": "Saat musyawarah memilih nama tim roket, tiga anak memilih 'Bintang' dan dua anak memilih 'Komet'. Bagaimana sikap dua anak yang usulnya belum terpilih?",
+        "opsi": [
+          "Merobek kertas catatan rapat",
+          "Menerima hasil kesepakatan bersama dengan lapang dada",
+          "Tidak mau bicara lagi dengan tim"
+        ],
+        "kunci": "Menerima hasil kesepakatan bersama dengan lapang dada",
+        "hint": "Hasil musyawarah yang sah dihormati semua anggota demi persatuan.",
+        "langkah": [
+          "Sikap lapang dada menjaga kekompakan tim.",
+          "Musyawarah mengajarkan kita mengutamakan kepentingan bersama."
+        ]
+      },
+      {
+        "tanya": "Di ruang belajar roket ada tata tertib: 'Kembalikan buku ke rak sebelum pulang.' Mengapa aturan itu berlaku untuk semua siswa tanpa kecuali?",
+        "opsi": [
+          "Agar rak buku menjadi kosong",
+          "Agar siswa malas membaca buku",
+          "Agar semua siswa disiplin dan ruang belajar selalu rapi bagi siapa saja"
+        ],
+        "kunci": "Agar semua siswa disiplin dan ruang belajar selalu rapi bagi siapa saja",
+        "hint": "Tata tertib bersama melatih kebiasaan baik untuk seluruh anggota.",
+        "langkah": [
+          "Aturan yang ditaati bersama menciptakan suasana nyaman dan adil.",
+          "Tidak ada yang merasa diperlakukan pilih kasih."
+        ]
+      },
+      {
+        "tanya": "Koko dan teman-temannya punya hobi berbeda: ada yang suka menggambar, ada yang suka menghitung, ada yang suka bernyanyi. Bagaimana cara hidup rukun di tengah perbedaan hobi?",
+        "opsi": [
+          "Saling menghargai kegemaran masing-masing dan tidak mengejek",
+          "Memaksa semua teman punya satu hobi yang sama",
+          "Hanya mau menyapa anak yang hobinya sama"
+        ],
+        "kunci": "Saling menghargai kegemaran masing-masing dan tidak mengejek",
+        "hint": "Perbedaan kegemaran membuat pertemanan makin kaya dan seru.",
+        "langkah": [
+          "Menghargai perbedaan hobi menjaga kerukunan di kelas.",
+          "Setiap anak memiliki bakat unik yang patut diapresiasi."
+        ]
+      }
+    ]
+  }
+]

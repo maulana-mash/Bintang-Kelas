@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-transportasi-angka-5",
+    "soal": [
+      {
+        "tanya": "Kereta ekspres dari Peron Uap melaju dengan kecepatan 80 km/jam selama 2,5 jam. Berapa kilometer jarak yang ditempuh kereta tersebut?",
+        "opsi": [
+          "220 km",
+          "160 km",
+          "200 km"
+        ],
+        "kunci": "200 km",
+        "hint": "Jarak = kecepatan x waktu: hitung (80 x 2) ditambah (80 x 0,5).",
+        "langkah": [
+          "80 x 2 = 160 km dan 80 x 0,5 = 40 km.",
+          "160 + 40 = 200 km."
+        ]
+      },
+      {
+        "tanya": "Pada peta jalur rel berskala 1 : 500.000, jarak Stasiun A ke Stasiun B di peta adalah 12 cm. Berapa kilometer jarak sebenarnya kedua stasiun itu?",
+        "opsi": [
+          "60 km",
+          "600 km",
+          "6 km"
+        ],
+        "kunci": "60 km",
+        "hint": "Kalikan 12 x 500.000 = 6.000.000 cm, lalu bagi 100.000.",
+        "langkah": [
+          "Jarak sebenarnya = 12 x 500.000 = 6.000.000 cm.",
+          "6.000.000 : 100.000 = 60 km."
+        ]
+      },
+      {
+        "tanya": "Tangki bahan bakar bus diisi dengan debit 18 liter/menit selama 5 menit. Berapa liter bahan bakar yang masuk ke tangki bus?",
+        "opsi": [
+          "80 liter",
+          "90 liter",
+          "95 liter"
+        ],
+        "kunci": "90 liter",
+        "hint": "Volume = debit x waktu (18 x 5).",
+        "langkah": [
+          "V = 18 x 5.",
+          "Hasilnya adalah 90 liter."
+        ]
+      },
+      {
+        "tanya": "Sebuah kontainer barang di kereta logistik berbentuk balok berukuran panjang 6 m, lebar 2,5 m, dan tinggi 2 m. Berapa m3 volume kontainer tersebut?",
+        "opsi": [
+          "35 m3",
+          "25 m3",
+          "30 m3"
+        ],
+        "kunci": "30 m3",
+        "hint": "Kalikan 2,5 x 2 = 5 terlebih dahulu, lalu kalikan dengan 6.",
+        "langkah": [
+          "2,5 x 2 = 5.",
+          "6 x 5 = 30 m3."
+        ]
+      },
+      {
+        "tanya": "Dari 200 kursi kereta api, sebanyak 85% telah terisi penumpang. Berapa kursi yang masih kosong?",
+        "opsi": [
+          "30 kursi",
+          "170 kursi",
+          "15 kursi"
+        ],
+        "kunci": "30 kursi",
+        "hint": "Jika 85% terisi, maka kursi kosong adalah 15% dari 200.",
+        "langkah": [
+          "Persentase kosong = 100% - 85% = 15%.",
+          "15/100 x 200 = 15 x 2 = 30 kursi kosong."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-kata-5",
+    "soal": [
+      {
+        "tanya": "Di Halte Pelangi tertulis papan: 'Bus listrik kota melaju secepat anak panah menembus pagi.' Perbandingan yang memakai kata 'secepat' seperti itu termasuk gaya bahasa apa?",
+        "opsi": [
+          "Litotes",
+          "Asosiasi (simile)",
+          "Ironi"
+        ],
+        "kunci": "Asosiasi (simile)",
+        "hint": "Majas yang membandingkan dua hal memakai kata pembanding seperti 'bagai', 'laksana', atau 'seperti/secepat'.",
+        "langkah": [
+          "Majas asosiasi/simile menggunakan kata pembanding eksplisit untuk melukiskan kelajuan bus.",
+          "Metafora membandingkan tanpa kata pembanding."
+        ]
+      },
+      {
+        "tanya": "Bacalah pengumuman: 'Penumpang yang membawa koper besar harap meletakkannya di rak bagasi bawah agar lorong tetap lega.' Induk kalimat pada kalimat majemuk bertingkat tersebut adalah yang mana?",
+        "opsi": [
+          "Membawa koper besar saja",
+          "Agar lorong tetap lega",
+          "Penumpang yang membawa koper besar harap meletakkannya di rak bagasi bawah"
+        ],
+        "kunci": "Penumpang yang membawa koper besar harap meletakkannya di rak bagasi bawah",
+        "hint": "Induk kalimat adalah bagian utama sebelum kata penghubung tujuan 'agar'.",
+        "langkah": [
+          "Bagian 'agar lorong tetap lega' adalah anak kalimat keterangan tujuan.",
+          "Induk kalimat dapat berdiri sendiri sebagai pesan inti."
+        ]
+      },
+      {
+        "tanya": "Pada jadwal transportasi tertulis akronim 'Bandara' (Bandar Udara) dan singkatan 'KAI' (Kereta Api Indonesia). Manakah pernyataan yang tepat tentang keduanya?",
+        "opsi": [
+          "Bandara adalah akronim, sedangkan KAI adalah singkatan",
+          "Keduanya sama-sama singkatan yang dieja per huruf",
+          "Bandara bukan gabungan kata"
+        ],
+        "kunci": "Bandara adalah akronim, sedangkan KAI adalah singkatan",
+        "hint": "Bandara dibaca utuh satu kata, sedangkan KAI dieja huruf demi huruf.",
+        "langkah": [
+          "Bandara = ban-da-ra (akronim).",
+          "KAI = K-A-I (singkatan huruf kapital tanpa titik)."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat formulir pemesanan tiket berikut yang penulisan tempat dan tanggal lahirnya baku sesuai EYD V?",
+        "opsi": [
+          "surabaya 14 agustus 2015",
+          "Surabaya, 14 Agustus 2015",
+          "Surabaya - 14 agustus - 2015"
+        ],
+        "kunci": "Surabaya, 14 Agustus 2015",
+        "hint": "Nama kota dan nama bulan diawali huruf kapital, dipisahkan koma setelah nama kota.",
+        "langkah": [
+          "Penulisan baku: Nama Kota, Tanggal Bulan Tahun.",
+          "Surabaya dan Agustus wajib diawali huruf kapital."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Kereta cepat menggunakan tenaga listrik sehingga tidak mengeluarkan asap knalpot di sepanjang rel. Waktu perjalanan antarkota pun jauh lebih singkat.' Manfaat utama kereta listrik berdasarkan bacaan adalah apa?",
+        "opsi": [
+          "Hanya berjalan di jalan berpasir",
+          "Menghasilkan asap lebih tebal di stasiun",
+          "Lebih ramah lingkungan tanpa asap dan menghemat waktu perjalanan"
+        ],
+        "kunci": "Lebih ramah lingkungan tanpa asap dan menghemat waktu perjalanan",
+        "hint": "Gabungkan dua keunggulan yang disebut pada kalimat pertama dan kedua.",
+        "langkah": [
+          "Teks menjelaskan dua manfaat langsung: bebas asap knalpot dan perjalanan lebih singkat.",
+          "Keduanya tertulis eksplisit dalam paragraf."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-explorer-5",
+    "soal": [
+      {
+        "tanya": "Read Koko's travel journal at Cloud Airport: 'Last Friday, we took an airplane to Bali and saw Mount Agung from the window.' What is the Verb 1 of 'took'?",
+        "opsi": [
+          "Take",
+          "Talk",
+          "Tell"
+        ],
+        "kunci": "Take",
+        "hint": "Kata kerja tidak beraturan dalam frasa 'take an airplane' (naik pesawat).",
+        "langkah": [
+          "Take (V1) ke took (V2).",
+          "We took an airplane = kami naik pesawat."
+        ]
+      },
+      {
+        "tanya": "Compare travel options: 'Taking the high-speed train is the most comfortable way to cross the island.' What does 'the most comfortable' mean?",
+        "opsi": [
+          "Yang paling lambat",
+          "Yang paling nyaman",
+          "Yang paling sempit"
+        ],
+        "kunci": "Yang paling nyaman",
+        "hint": "Kata sifat panjang 'comfortable' memakai 'the most' untuk menyatakan tingkat paling tinggi.",
+        "langkah": [
+          "Comfortable = nyaman, the most comfortable = paling nyaman.",
+          "Kereta cepat memberi perjalanan stabil dan nyaman."
+        ]
+      },
+      {
+        "tanya": "Read the airport gate sign: 'Go up the escalator, walk past the bookstore, and Gate 8 is on your right.' Where is Gate 8?",
+        "opsi": [
+          "Di luar gedung bandara",
+          "Di lantai bawah di sebelah tempat parkir",
+          "Di sebelah kanan setelah melewati toko buku di lantai atas eskalator"
+        ],
+        "kunci": "Di sebelah kanan setelah melewati toko buku di lantai atas eskalator",
+        "hint": "'Go up' = naik ke atas, 'past the bookstore' = melewati toko buku, 'on your right' = di kananmu.",
+        "langkah": [
+          "Membaca rambu bahasa Inggris di bandara memudahkan penumpang menemukan pintu keberangkatan.",
+          "Ikuti urutan tiga langkah petunjuk tersebut."
+        ]
+      },
+      {
+        "tanya": "Complete the ferry schedule announcement: 'The orange ferry ... depart for Madura Island in ten minutes.'",
+        "opsi": [
+          "will",
+          "did",
+          "was"
+        ],
+        "kunci": "will",
+        "hint": "'In ten minutes' berarti sepuluh menit lagi (masa depan).",
+        "langkah": [
+          "'Will depart' berarti akan berangkat.",
+          "Cocok untuk pengumuman keberangkatan sebentar lagi."
+        ]
+      },
+      {
+        "tanya": "A tourist asks, 'Did the airport bus already leave?' Choose the correct short answer if the bus has already left.",
+        "opsi": [
+          "Yes, it does.",
+          "Yes, it did.",
+          "Yes, they were."
+        ],
+        "kunci": "Yes, it did.",
+        "hint": "Subjek tunggal benda ('the airport bus') diganti 'it', dan kata bantu lampaunya adalah 'did'.",
+        "langkah": [
+          "Pertanyaan 'Did the airport bus...?' dijawab singkat 'Yes, it did.'.",
+          "Artinya ya, busnya sudah berangkat."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-sains-5",
+    "soal": [
+      {
+        "tanya": "Di Rel Kilat, kereta magnet (maglev) memakai prinsip elektromagnet yang kutubnya diubah-ubah secara cepat oleh komputer. Apa fungsi perubahan kutub elektromagnet secara bergantian di sepanjang rel?",
+        "opsi": [
+          "Membuat rel berubah menjadi karet",
+          "Menghentikan aliran listrik di seluruh stasiun",
+          "Menciptakan gaya tarik di depan dan gaya tolak di belakang agar kereta melaju sangat cepat"
+        ],
+        "kunci": "Menciptakan gaya tarik di depan dan gaya tolak di belakang agar kereta melaju sangat cepat",
+        "hint": "Kutub tak senama di depan menarik kereta, sementara kutub senama di belakang mendorongnya.",
+        "langkah": [
+          "Kombinasi tarikan dan tolakan magnet secara teratur mendorong kereta meluncur tanpa sentuhan roda.",
+          "Teknologi ini memanfaatkan hukum dasar kemagnetan."
+        ]
+      },
+      {
+        "tanya": "Bagaimana cara memperbesar kekuatan daya tarik sebuah elektromagnet sederhana yang dirakit Koko dari paku besi, kawat, dan baterai?",
+        "opsi": [
+          "Menambah jumlah lilitan kawat tembaga dan menambah jumlah baterai secara seri",
+          "Mengurangi lilitan menjadi satu lingkaran saja",
+          "Mengganti inti paku besi dengan sedotan plastik"
+        ],
+        "kunci": "Menambah jumlah lilitan kawat tembaga dan menambah jumlah baterai secara seri",
+        "hint": "Semakin rapat lilitan kawat dan semakin besar arus listrik, semakin kuat medan magnetnya.",
+        "langkah": [
+          "Kekuatan elektromagnet berbanding lurus dengan jumlah lilitan kawat dan kuat arus listrik.",
+          "Inti besi lunak tetap diperlukan untuk memusatkan medan magnet."
+        ]
+      },
+      {
+        "tanya": "Pesawat terbang mampu terangkat ke udara saat melaju kencang di landasan pacu karena bentuk lengkung sayapnya membuat udara di atas sayap mengalir lebih cepat daripada di bawah sayap. Perbedaan tekanan ini menghasilkan apa?",
+        "opsi": [
+          "Gaya magnet yang menarik pesawat ke awan",
+          "Gaya angkat ke atas yang mengangkat badan pesawat terbang",
+          "Gaya gesek yang menarik pesawat mundur"
+        ],
+        "kunci": "Gaya angkat ke atas yang mengangkat badan pesawat terbang",
+        "hint": "Tekanan udara lebih besar di bagian bawah sayap mendorong sayap naik.",
+        "langkah": [
+          "Desain sayap aerofoil menciptakan gaya angkat (lift) lebih besar daripada gaya berat pesawat saat kecepatan cukup.",
+          "Inilah dasar sains penerbangan pesawat modern."
+        ]
+      },
+      {
+        "tanya": "Saat kereta api melaju kencang dan masinis membunyikan klakson, suara klakson terdengar semakin nyaring ketika kereta mendekat lalu melemah saat menjauh. Energi yang merambat dari klakson ke telinga penumpang di peron adalah energi apa?",
+        "opsi": [
+          "Energi pegas rel",
+          "Energi kimia bahan bakar",
+          "Energi bunyi yang merambat melalui medium udara"
+        ],
+        "kunci": "Energi bunyi yang merambat melalui medium udara",
+        "hint": "Getaran klakson mendorong partikel udara hingga sampai ke gendang telinga.",
+        "langkah": [
+          "Bunyi klakson merambat lewat udara ke segala arah sebagai peringatan keselamatan.",
+          "Intensitasnya terasa makin kuat saat jarak makin dekat."
+        ]
+      },
+      {
+        "tanya": "Di sektor transportasi, kendaraan listrik mulai menggantikan sebagian kendaraan berbahan bakar bensin. Apa keuntungan lingkungan utama dari kendaraan listrik?",
+        "opsi": [
+          "Tidak menghasilkan gas buang asap langsung di jalan raya sehingga mengurangi polusi udara kota",
+          "Tidak membutuhkan energi sama sekali",
+          "Membuat jalan raya selalu basah"
+        ],
+        "kunci": "Tidak menghasilkan gas buang asap langsung di jalan raya sehingga mengurangi polusi udara kota",
+        "hint": "Motor listrik tidak membakar bensin atau solar di knalpot.",
+        "langkah": [
+          "Nol emisi knalpot membantu menjaga kesehatan sistem pernapasan warga perkotaan.",
+          "Akan makin bersih bila listriknya berasal dari energi terbarukan seperti PLTS atau PLTA."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-harmoni-5",
+    "soal": [
+      {
+        "tanya": "Di Feri Jingga dan terminal antarpulau, ratusan penumpang berganti angkutan dengan latar suku, bahasa, dan tujuan berbeda. Bagaimana cara menjaga persatuan dan keamanan bersama di tempat transit ramai?",
+        "opsi": [
+          "Saling mendorong agar cepat mendapat tempat",
+          "Tertib mengantre, saling menghargai, mematuhi petugas, dan peduli terhadap penumpang rentan",
+          "Mengejek logat bicara penumpang daerah lain"
+        ],
+        "kunci": "Tertib mengantre, saling menghargai, mematuhi petugas, dan peduli terhadap penumpang rentan",
+        "hint": "Budaya antre dan sopan santun adalah kunci kenyamanan fasilitas umum.",
+        "langkah": [
+          "Ketertiban membuat proses naik-turun kapal lebih cepat dan aman bagi semuanya.",
+          "Keramahan mencerminkan kepribadian bangsa Pancasila."
+        ]
+      },
+      {
+        "tanya": "Ketika membeli tiket kereta atau bus, penumpang wajib membayar sesuai tarif resmi dan duduk sesuai nomor kursi di tiket. Tindakan ini menunjukkan kepatuhan pada norma apa?",
+        "opsi": [
+          "Norma permainan bebas",
+          "Norma pakaian adat",
+          "Norma hukum dan aturan pelayanan publik"
+        ],
+        "kunci": "Norma hukum dan aturan pelayanan publik",
+        "hint": "Aturan resmi perusahaan transportasi dan negara mengatur hak serta kewajiban penumpang.",
+        "langkah": [
+          "Duduk sesuai tiket mencegah pertengkaran dan menjamin hak setiap penumpang yang sudah membayar.",
+          "Kejujuran membayar tarif juga menjaga keberlangsungan layanan publik."
+        ]
+      },
+      {
+        "tanya": "Pembangunan jalan, jembatan, bandara, dan pelabuhan merata hingga daerah terpencil Indonesia bertujuan mewujudkan sila kelima Pancasila. Apa manfaat pemerataan transportasi tersebut?",
+        "opsi": [
+          "Mempermudah akses pendidikan, kesehatan, dan distribusi ekonomi warga di seluruh Nusantara",
+          "Menutup akses perdagangan antardaerah",
+          "Hanya menguntungkan satu kota besar"
+        ],
+        "kunci": "Mempermudah akses pendidikan, kesehatan, dan distribusi ekonomi warga di seluruh Nusantara",
+        "hint": "Keadilan sosial berarti seluruh warga di kota maupun pelosok mendapat kesempatan berkembang.",
+        "langkah": [
+          "Infrastruktur yang merata menurunkan biaya pengiriman barang dan mempercepat layanan darurat.",
+          "Rasa keadilan juga memperkuat keutuhan NKRI."
+        ]
+      },
+      {
+        "tanya": "Di dalam kereta jarak jauh, seorang anak tidak sengaja menumpahkan air minumnya ke dekat sepatu penumpang lain. Apa sikap bertanggung jawab yang sesuai norma kesopanan?",
+        "opsi": [
+          "Pura-pura tidur agar tidak dimarahi",
+          "Segera meminta maaf tulus dan membantu mengelap tumpahan air dengan tisu",
+          "Menyalahkan guncangan kereta tanpa meminta maaf"
+        ],
+        "kunci": "Segera meminta maaf tulus dan membantu mengelap tumpahan air dengan tisu",
+        "hint": "Permintaan maaf tulus dan tindakan cepat meredakan ketidaknyamanan orang lain.",
+        "langkah": [
+          "Kesopanan dan tanggung jawab menjaga suasana gerbong tetap ramah.",
+          "Lantai yang segera dikeringkan juga mencegah orang lain terpeleset."
+        ]
+      },
+      {
+        "tanya": "Mengapa ambulans dan mobil pemadam kebakaran yang membunyikan sirene darurat wajib diberi jalan terlebih dahulu oleh seluruh pengguna jalan raya?",
+        "opsi": [
+          "Karena warnanya mencolok saja",
+          "Karena ukuran mobilnya lebih kecil",
+          "Karena keduanya membawa misi darurat penyelamatan nyawa manusia sesuai aturan hukum dan kemanusiaan"
+        ],
+        "kunci": "Karena keduanya membawa misi darurat penyelamatan nyawa manusia sesuai aturan hukum dan kemanusiaan",
+        "hint": "Setiap detik sangat berharga bagi pasien gawat darurat atau korban kebakaran.",
+        "langkah": [
+          "Memberi prioritas jalan diatur dalam UU Lalu Lintas sekaligus wujud nyata nilai kemanusiaan.",
+          "Tindakan ini dapat menyelamatkan nyawa sesama."
+        ]
+      }
+    ]
+  }
+]

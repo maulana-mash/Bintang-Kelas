@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-bajak-angka-3",
+    "soal": [
+      {
+        "tanya": "Di Peti Ombak, Kapten Koko menemukan 24 koin emas lalu membaginya sama rata kepada 4 awak kapal. Berapa koin yang diterima setiap awak?",
+        "opsi": [
+          "6 koin",
+          "5 koin",
+          "7 koin"
+        ],
+        "kunci": "6 koin",
+        "hint": "Cari bilangan yang jika dikalikan 4 hasilnya tepat 24.",
+        "langkah": [
+          "Pembagian sama rata dihitung dengan 24 : 4.",
+          "Karena 4 x 6 = 24, setiap awak menerima 6 koin."
+        ]
+      },
+      {
+        "tanya": "Kapal layar membawa 3 peti harta. Setiap peti berisi 15 koin tembaga. Berapa jumlah seluruh koin tembaga di kapal?",
+        "opsi": [
+          "35 koin",
+          "45 koin",
+          "55 koin"
+        ],
+        "kunci": "45 koin",
+        "hint": "Jumlahkan 15 sebanyak tiga kali atau hitung 3 x 15.",
+        "langkah": [
+          "Total koin adalah 3 x 15.",
+          "15 + 15 + 15 = 45 koin tembaga."
+        ]
+      },
+      {
+        "tanya": "Ara menyimpan 56 koin perak secara merata ke dalam 7 kantong kanvas. Berapa koin perak pada setiap kantong?",
+        "opsi": [
+          "7 koin",
+          "9 koin",
+          "8 koin"
+        ],
+        "kunci": "8 koin",
+        "hint": "Ingat tabel perkalian 7 yang menghasilkan 56.",
+        "langkah": [
+          "Isi tiap kantong adalah 56 : 7.",
+          "Karena 7 x 8 = 56, tiap kantong berisi 8 koin perak."
+        ]
+      },
+      {
+        "tanya": "Dari 72 koin kas kapal, sebanyak 28 koin dipakai memperbaiki layar dan 19 koin dipakai membeli bekal. Berapa koin yang tersisa?",
+        "opsi": [
+          "25 koin",
+          "27 koin",
+          "23 koin"
+        ],
+        "kunci": "25 koin",
+        "hint": "Jumlahkan pengeluaran 28 + 19 dahulu, lalu kurangkan dari 72.",
+        "langkah": [
+          "Total pengeluaran: 28 + 19 = 47 koin.",
+          "Sisa kas kapal: 72 - 47 = 25 koin."
+        ]
+      },
+      {
+        "tanya": "Di peti terdampar ada 4 kantong berisi masing-masing 9 koin, ditambah 12 koin lepas. Jika semua koin dibagi rata kepada 6 awak, berapa koin tiap awak?",
+        "opsi": [
+          "7 koin",
+          "8 koin",
+          "9 koin"
+        ],
+        "kunci": "8 koin",
+        "hint": "Hitung seluruh koin dulu (4 x 9 + 12), lalu bagi 6.",
+        "langkah": [
+          "Jumlah seluruh koin: (4 x 9) + 12 = 36 + 12 = 48 koin.",
+          "Dibagi 6 awak: 48 : 6 = 8 koin per awak."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-kata-3",
+    "soal": [
+      {
+        "tanya": "Di Pos Botol, Koko menemukan gulungan kertas bertuliskan: 'Berlayarlah ke arah timur sebelum matahari terbenam.' Kata 'berlayarlah' menunjukkan kalimat jenis apa?",
+        "opsi": [
+          "Kalimat tanya",
+          "Kalimat pengandaian",
+          "Kalimat perintah"
+        ],
+        "kunci": "Kalimat perintah",
+        "hint": "Akhiran '-lah' pada kata kerja di awal kalimat memberi arahan untuk dilakukan.",
+        "langkah": [
+          "Kata kerja berakhiran -lah seperti 'berlayarlah' menandai kalimat perintah atau petunjuk.",
+          "Kalimat ini meminta pembaca melakukan tindakan tertentu."
+        ]
+      },
+      {
+        "tanya": "Pesan dalam botol berbunyi, 'Peta pulau karang tersimpan aman di bawah pohon kelapa tua.' Apa persamaan kata dari 'tersimpan'?",
+        "opsi": [
+          "Terjaga di tempatnya",
+          "Terbuang",
+          "Tercecer"
+        ],
+        "kunci": "Terjaga di tempatnya",
+        "hint": "Sesuatu yang tersimpan aman tidak hilang dan tetap berada di tempatnya.",
+        "langkah": [
+          "Tersimpan bermakna ditaruh dan dijaga dengan baik di suatu tempat.",
+          "Tercecer dan terbuang berlawanan makna dengan tersimpan."
+        ]
+      },
+      {
+        "tanya": "Bacalah catatan botol ini: 'Saat ombak mulai tinggi, Kapten Koko menurunkan layar agar kapal tidak miring.' Mengapa Kapten Koko menurunkan layar?",
+        "opsi": [
+          "Karena kapal ingin berlayar lebih kencang",
+          "Agar kapal tetap stabil dan tidak miring",
+          "Karena tali layar sudah hilang"
+        ],
+        "kunci": "Agar kapal tetap stabil dan tidak miring",
+        "hint": "Perhatikan bagian kalimat setelah kata 'agar'.",
+        "langkah": [
+          "Kata 'agar' menjelaskan tujuan dari tindakan menurunkan layar.",
+          "Tujuannya supaya kapal tidak miring saat ombak tinggi."
+        ]
+      },
+      {
+        "tanya": "Pada catatan 'Kapal berlabuh di Teluk Kompas hari Minggu.', mengapa kata 'Teluk Kompas' diawali huruf kapital?",
+        "opsi": [
+          "Karena merupakan kata kerja",
+          "Karena diletakkan di akhir kalimat",
+          "Karena merupakan nama tempat geografi khusus"
+        ],
+        "kunci": "Karena merupakan nama tempat geografi khusus",
+        "hint": "Ingat aturan penulisan nama pulau, teluk, sungai, atau gunung yang disertai nama diri.",
+        "langkah": [
+          "Nama geografi yang diikuti nama diri seperti Teluk Kompas wajib memakai huruf kapital.",
+          "Aturan ini memudahkan pembaca mengenali nama lokasi tertentu."
+        ]
+      },
+      {
+        "tanya": "Pesan rahasia dalam botol berisi dua kalimat: 'Ikuti garis pantai ke utara. Berhenti tepat di depan batu berbentuk kura-kura.' Informasi apa yang tidak ada dalam pesan itu?",
+        "opsi": [
+          "Jam berapa kapal harus berangkat",
+          "Arah menyusuri garis pantai",
+          "Tanda tempat berhenti di pantai"
+        ],
+        "kunci": "Jam berapa kapal harus berangkat",
+        "hint": "Periksa satu per satu informasi yang benar-benar disebut dalam dua kalimat itu.",
+        "langkah": [
+          "Arah pantai (utara) dan tanda berhenti (batu berbentuk kura-kura) disebutkan jelas.",
+          "Waktu keberangkatan tidak tercantum di dalam pesan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-explorer-3",
+    "soal": [
+      {
+        "tanya": "The keeper of Ruby Lighthouse signals to Koko: 'Follow the red light!' What color is the light?",
+        "opsi": [
+          "Biru",
+          "Merah",
+          "Ungu"
+        ],
+        "kunci": "Merah",
+        "hint": "Terjemahkan kata 'red' dalam bahasa Inggris.",
+        "langkah": [
+          "Red berarti merah, dan light berarti cahaya atau lampu.",
+          "Aba-aba tersebut berarti ikuti lampu merah."
+        ]
+      },
+      {
+        "tanya": "The lighthouse keeper shouts through the megaphone, 'Go straight ahead!' What direction should the ship sail?",
+        "opsi": [
+          "Berputar di tempat",
+          "Mundur ke belakang",
+          "Lurus ke depan"
+        ],
+        "kunci": "Lurus ke depan",
+        "hint": "'Straight' berarti lurus dan 'ahead' berarti ke depan.",
+        "langkah": [
+          "Go straight ahead adalah perintah arah untuk berjalan atau berlayar lurus ke depan.",
+          "Aba-aba ini membantu kapal melewati jalur aman."
+        ]
+      },
+      {
+        "tanya": "Koko reads a compass label on the ship: 'North, South, East, West.' Which English word means 'Timur'?",
+        "opsi": [
+          "East",
+          "West",
+          "North"
+        ],
+        "kunci": "East",
+        "hint": "North = Utara, South = Selatan, West = Barat.",
+        "langkah": [
+          "Empat arah mata angin utama: North (Utara), South (Selatan), East (Timur), West (Barat).",
+          "Jadi bahasa Inggris dari Timur adalah 'East'."
+        ]
+      },
+      {
+        "tanya": "The keeper warns Koko about a hidden reef: 'Do not go near the rocks!' What does this warning tell Koko to do?",
+        "opsi": [
+          "Menabrak batu karang dengan cepat",
+          "Menjauh dari batu karang agar aman",
+          "Berhenti di atas batu karang"
+        ],
+        "kunci": "Menjauh dari batu karang agar aman",
+        "hint": "'Do not' berarti jangan, dan 'near' berarti dekat.",
+        "langkah": [
+          "'Do not go near the rocks' artinya jangan pergi dekat batu karang.",
+          "Kapal harus menjaga jarak aman dari batu karang."
+        ]
+      },
+      {
+        "tanya": "Choose the right word when the lighthouse keeper helps guide Koko's ship safely to the bay: 'Thank you for your ... !'",
+        "opsi": [
+          "rock",
+          "storm",
+          "help"
+        ],
+        "kunci": "help",
+        "hint": "Pilih kata benda bahasa Inggris yang berarti bantuan atau pertolongan.",
+        "langkah": [
+          "Storm berarti badai dan rock berarti batu.",
+          "Help berarti bantuan, sehingga kalimatnya bermakna terima kasih atas bantuanmu."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-sains-3",
+    "soal": [
+      {
+        "tanya": "Di Layar Ungu, kapal Koko mulai bergerak meninggalkan teluk saat layar kain dikembangkan. Energi alam apakah yang mendorong layar kapal?",
+        "opsi": [
+          "Energi gerak angin",
+          "Energi panas bumi",
+          "Energi listrik baterai"
+        ],
+        "kunci": "Energi gerak angin",
+        "hint": "Udara yang bergerak menekan permukaan kain layar yang lebar.",
+        "langkah": [
+          "Angin adalah udara yang bergerak dan memiliki energi gerak.",
+          "Saat menabrak layar, angin memberikan gaya dorong sehingga kapal melaju."
+        ]
+      },
+      {
+        "tanya": "Mengapa kapal kayu buatan Koko bisa tetap mengapung di atas air teluk meski berukuran besar?",
+        "opsi": [
+          "Karena kayu kapal ditarik oleh awan dari atas",
+          "Karena badan kapal berongga berisi udara sehingga mendapat gaya angkat air",
+          "Karena air laut berubah menjadi batu di bawah kapal"
+        ],
+        "kunci": "Karena badan kapal berongga berisi udara sehingga mendapat gaya angkat air",
+        "hint": "Bandingkan mangkuk berongga yang mengapung dengan bongkahan padat yang tenggelam.",
+        "langkah": [
+          "Bentuk lambung kapal yang berongga membuat rata-rata massa jenisnya lebih ringan daripada air.",
+          "Air memberikan gaya apung ke atas yang menahan kapal tetap di permukaan."
+        ]
+      },
+      {
+        "tanya": "Untuk mengetahui arah mata angin ketika berlayar di tengah teluk berkabut, alat navigasi manakah yang memanfaatkan sifat magnet Bumi?",
+        "opsi": [
+          "Termometer",
+          "Penggaris",
+          "Kompas"
+        ],
+        "kunci": "Kompas",
+        "hint": "Jarum kecil pada alat ini selalu menunjuk ke arah utara dan selatan.",
+        "langkah": [
+          "Kompas memiliki jarum bermagnet yang dapat berputar bebas.",
+          "Jarum kompas selalu mengarah ke kutub utara dan selatan Bumi."
+        ]
+      },
+      {
+        "tanya": "Jika angin bertiup pelan dari utara ke selatan, bagaimana sebaiknya Koko mengatur layar kapal agar bisa melaju paling cepat ke selatan?",
+        "opsi": [
+          "Membentangkan layar lebar menghadap arah datangnya angin",
+          "Menggulung layar rapat-rapat",
+          "Membuat banyak lubang besar pada layar"
+        ],
+        "kunci": "Membentangkan layar lebar menghadap arah datangnya angin",
+        "hint": "Semakin luas layar yang menangkap tiupan angin, semakin besar dorongannya.",
+        "langkah": [
+          "Layar yang terbentang lebar menangkap lebih banyak hembusan angin.",
+          "Dorongan yang lebih besar membantu kapal bergerak lebih cepat searah angin."
+        ]
+      },
+      {
+        "tanya": "Pada malam hari yang cerah, penjaga mercusuar menyalakan lampu kuat yang berputar di menara tinggi. Mengapa menara mercusuar dibangun sangat tinggi?",
+        "opsi": [
+          "Agar burung laut tidak bisa terbang di langit",
+          "Agar sorotan cahayanya dapat terlihat oleh kapal dari jarak jauh",
+          "Agar ombak bisa mencapai puncak lampu"
+        ],
+        "kunci": "Agar sorotan cahayanya dapat terlihat oleh kapal dari jarak jauh",
+        "hint": "Cahaya merambat lurus dan tidak terhalang bukit atau ombak jika berada di tempat tinggi.",
+        "langkah": [
+          "Posisi tinggi memperluas jangkauan pandang berkas cahaya di atas permukaan laut.",
+          "Awak kapal dari jauh dapat mengenali garis pantai dan karang berbahaya."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-harmoni-3",
+    "soal": [
+      {
+        "tanya": "Di Dermaga Kembar, dua perahu kecil datang bersamaan menuju satu jalur masuk yang sempit. Cara paling aman dan adil mengatur kedua perahu adalah apa?",
+        "opsi": [
+          "Kedua perahu masuk bersamaan meski bersenggolan",
+          "Menyuruh kedua perahu mundur pulang",
+          "Memberi giliran satu perahu masuk lebih dahulu sesuai urutan"
+        ],
+        "kunci": "Memberi giliran satu perahu masuk lebih dahulu sesuai urutan",
+        "hint": "Bergantian di jalur sempit mencegah tabrakan dan adil bagi keduanya.",
+        "langkah": [
+          "Jalur sempit hanya aman dilewati satu perahu pada satu waktu.",
+          "Bergiliran dengan tertib menjaga keselamatan dan kerukunan di dermaga."
+        ]
+      },
+      {
+        "tanya": "Salah satu perahu membawa penumpang yang perlu segera berobat ke pos kesehatan pulau. Bagaimana sikap bijak awak perahu lainnya?",
+        "opsi": [
+          "Mendahulukan perahu yang membawa penumpang sakit",
+          "Tetap memaksa masuk duluan tanpa peduli",
+          "Menertawakan perahu yang sedang terburu-buru"
+        ],
+        "kunci": "Mendahulukan perahu yang membawa penumpang sakit",
+        "hint": "Keadaan darurat kesehatan perlu diutamakan atas dasar kepedulian kemanusiaan.",
+        "langkah": [
+          "Sila kedua Pancasila mengajarkan sikap peduli terhadap keselamatan sesama.",
+          "Memberi prioritas pada orang sakit adalah tindakan yang adil dan manusiawi."
+        ]
+      },
+      {
+        "tanya": "Saat menurunkan barang di dermaga, tali tambat perahu teman terlepas karena angin kencang. Tindakan tolong-menolong yang tepat adalah apa?",
+        "opsi": [
+          "Membiarkan perahu itu hanyut ke tengah laut",
+          "Membantu menarik dan mengikat kembali tali tambat bersama awaknya",
+          "Mengambil barang dari perahu tersebut"
+        ],
+        "kunci": "Membantu menarik dan mengikat kembali tali tambat bersama awaknya",
+        "hint": "Membantu di saat darurat mencegah kerusakan dan mempererat persahabatan.",
+        "langkah": [
+          "Kerja sama cepat mencegah perahu hanyut atau menabrak dermaga.",
+          "Tolong-menolong menciptakan lingkungan dermaga yang aman."
+        ]
+      },
+      {
+        "tanya": "Penjaga dermaga memasang aturan: 'Tambatkan perahu hanya di garis batas kuning agar jalur pejalan kaki tetap lega.' Mengapa semua awak harus patuh?",
+        "opsi": [
+          "Karena warna kuning paling sulit dilihat",
+          "Agar hanya kapal besar yang boleh singgah",
+          "Agar dermaga aman dan tidak menghalangi pengguna lain"
+        ],
+        "kunci": "Agar dermaga aman dan tidak menghalangi pengguna lain",
+        "hint": "Aturan tempat umum dibuat supaya setiap orang dapat beraktivitas dengan selamat.",
+        "langkah": [
+          "Jalur pejalan kaki yang bebas hambatan mencegah orang tersandung tali.",
+          "Disiplin menaati aturan adalah kewajiban bersama."
+        ]
+      },
+      {
+        "tanya": "Setelah semua perahu bersandar, awak kapal melihat sisa tali putus dan plastik di lantai dermaga. Siapa yang bertanggung jawab menjaga kebersihan dermaga itu?",
+        "opsi": [
+          "Seluruh awak perahu dan pengunjung yang menggunakan dermaga",
+          "Hanya anak-anak yang lewat di sana",
+          "Tidak ada seorang pun yang perlu peduli"
+        ],
+        "kunci": "Seluruh awak perahu dan pengunjung yang menggunakan dermaga",
+        "hint": "Fasilitas umum dijaga bersama oleh semua pihak yang memanfaatkannya.",
+        "langkah": [
+          "Menjaga kebersihan fasilitas bersama adalah tanggung jawab setiap pengguna.",
+          "Dermaga yang bersih nyaman dipakai oleh seluruh warga."
+        ]
+      }
+    ]
+  }
+]

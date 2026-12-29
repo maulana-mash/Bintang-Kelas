@@ -26,6 +26,45 @@ import { looks, wallet, token, worn, buddy, applyLook, selectLook, rewardSummary
 import { journey, lessonWorld } from './worlds.js';
 import { missions } from './expeditions.js';
 import { training, session } from './learn.js';
+import { NEW_WORLDS, CODEX_35_MISSIONS } from './koko_data.js';
+import { hasRelic, addRelic, worldRelicCount, openRelicBag } from './daily.js';
+
+let kokoFxRaf = 0;
+function mountKokoFx(canvas, lookId) {
+  if (kokoFxRaf) {
+    cancelAnimationFrame(kokoFxRaf);
+    kokoFxRaf = 0;
+  }
+  if (!canvas || typeof KokoFX === 'undefined') return;
+  const reduced =
+    document.documentElement.classList.contains('still') ||
+    document.documentElement.classList.contains('focus') ||
+    document.documentElement.classList.contains('lite') ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const drawFrame = (ts) => {
+    if (!canvas.isConnected) {
+      kokoFxRaf = 0;
+      return;
+    }
+    if (!document.hidden) {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = canvas.clientWidth || 0;
+      const h = canvas.clientHeight || 0;
+      if (w > 0 && h > 0) {
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        KokoFX.paint(ctx, w, h, lookId, ts * 0.001, reduced, null);
+      }
+    }
+    if (!reduced) kokoFxRaf = requestAnimationFrame(drawFrame);
+  };
+  kokoFxRaf = requestAnimationFrame(drawFrame);
+}
 
 const selectedGrade = () =>
   Number.isInteger(profile().kelas) && profile().kelas >= 0 && profile().kelas <= 9 ? profile().kelas : 3;
@@ -56,6 +95,8 @@ function nextTask(n, all, world) {
 }
 const mapRoute = `<svg aria-hidden="true" viewBox="0 0 1000 330" preserveAspectRatio="none" class="routeLine horizontal"><path d="M95 100 C180 72 177 219 296 218 S391 68 500 73 S593 220 704 218 S810 74 905 100"/></svg>
  <svg aria-hidden="true" class="routeLine vertical" viewBox="0 0 340 520" preserveAspectRatio="none"><path d="M84 61 C146 4 228 29 259 120 C107 120 234 235 84 235 C138 235 204 279 259 295 C105 298 239 420 84 420"/></svg>`;
+const expMapRoute = `<svg aria-hidden="true" viewBox="0 0 1000 330" preserveAspectRatio="none" class="routeLine horizontal"><path d="M95 100 C180 72 177 219 296 218 S391 68 500 73 S593 220 704 218 S810 74 905 100"/></svg>
+ <svg aria-hidden="true" class="routeLine vertical" viewBox="0 0 340 520" preserveAspectRatio="none"><path d="M85 78 Q170 42 255 78 C255 150 218 196 170 250 C122 304 85 350 85 421 Q170 456 255 421"/></svg>`;
 export function mapHome(rest = '', previewId = '') {
   const active = wallet().active,
     preview = looks.find((l) => l.id === previewId);
@@ -64,69 +105,105 @@ export function mapHome(rest = '', previewId = '') {
     n = selectedGrade(),
     all = prog();
   if (typeof bgmSetLook === 'function') bgmSetLook(skin.id);
-  const task = nextTask(n, all, world);
-  const count = missionCount(
-    world.stops.flatMap((p) => missions(p, n)),
-    all,
-  );
+  const isExp = !!world.isExpedition;
+  const relicCount = isExp ? worldRelicCount(world.id) : 0;
+  const task = isExp ? null : nextTask(n, all, world);
+  const count = isExp
+    ? relicCount
+    : missionCount(
+        world.stops.flatMap((p) => missions(p, n)),
+        all,
+      );
   const backToCloset = 'kostum/' + skin.id;
-  const intro = world.culture
-    ? 'Pilih rumah adat dan temukan cerita dari lima daerah!'
-    : world.id === 'surya'
-      ? 'Ikuti jejak cahaya dan pilih bintang tujuanmu!'
-      : 'Pilih ' + world.word + ', selesaikan misi, dan kumpulkan bintang!';
+  const intro = isExp
+    ? relicCount === 5
+      ? world.meta.penutup
+      : world.meta.pengantar
+    : world.culture
+      ? 'Pilih rumah adat dan temukan cerita dari lima daerah!'
+      : world.id === 'surya'
+        ? 'Ikuti jejak cahaya dan pilih bintang tujuanmu!'
+        : 'Pilih ' + world.word + ', selesaikan misi, dan kumpulkan bintang!';
 
-  const target = preview ? backToCloset : task ? task.href : 'kostum';
+  const firstUnfound = isExp ? world.stops.findIndex((s) => !hasRelic(s.latihan)) : 0;
+  const target = preview
+    ? backToCloset
+    : isExp
+      ? `ekspedisi/${world.id}/${firstUnfound >= 0 ? firstUnfound : 0}`
+      : task
+        ? task.href
+        : 'kostum';
   const launchNote = preview
     ? 'Pratinjau peta'
-    : !task
-      ? 'Semua misi sempurna'
-      : count === 15
-        ? 'Perbaiki rekormu'
-        : count
-          ? 'Misi selanjutnya'
-          : 'Misi pertama';
-  const launchTitle = preview ? skin.name : task ? task.name : 'Semua tujuan sudah dijelajahi!';
+    : isExp
+      ? relicCount === 5
+        ? world.meta.lencana
+        : `${relicCount}/5 benda temuan`
+      : !task
+        ? 'Semua misi sempurna'
+        : count === 15
+          ? 'Perbaiki rekormu'
+          : count
+            ? 'Misi selanjutnya'
+            : 'Misi pertama';
+  const launchTitle = preview
+    ? skin.name
+    : isExp
+      ? relicCount === 5
+        ? world.meta.wilayah + ' selesai!'
+        : world.stops[firstUnfound >= 0 ? firstUnfound : 0].judul
+      : task
+        ? task.name
+        : 'Semua tujuan sudah dijelajahi!';
   const detail = preview
     ? 'Intip peta tanpa menukar bintang.'
-    : task
-      ? (task.planet.house?.region || task.planet.title) +
-        ' · ' +
-        (task.items ? task.items.length + ' soal' : '3 pasangan')
-      : 'Pilih kostum favoritmu di Stasiun Koko.';
-  app.innerHTML = `<section class="galaxyStage ${preview ? 'trial' : ''}" data-look="${skin.id}" aria-labelledby="mapTitle">
+    : isExp
+      ? relicCount === 5
+        ? 'Buka Tas Temuan untuk melihat semua koleksimu.'
+        : world.stops[firstUnfound >= 0 ? firstUnfound : 0].misi
+      : task
+        ? (task.planet.house?.region || task.planet.title) +
+          ' · ' +
+          (task.items ? task.items.length + ' soal' : '3 pasangan')
+        : 'Pilih kostum favoritmu di Stasiun Koko.';
+  app.innerHTML = `<section class="galaxyStage ${preview ? 'trial' : ''} ${isExp ? 'expMap route-' + world.meta.routeKind : ''}" data-look="${skin.id}" aria-labelledby="mapTitle">
+ <canvas class="kokoFxCanvas" id="kokoFxCanvas" aria-hidden="true"></canvas>
  <div class="mapWrap">
  <div class="mapTitle"><h1 id="mapTitle">${world.heading} <span>${world.highlight}</span></h1>
  <p>${preview ? 'Ketuk gambar untuk mengenal setiap tujuan.' : intro}</p></div>
  <div class="mapHUD">${preview ? back(backToCloset, 'Kostum') : galaxyGrade(n)}
- ${preview ? `<span class="mapScore">${ico('eye', 18)} Pratinjau</span>` : `<a href="#/progres" class="mapScore" aria-label="${count} dari 15 misi selesai, buka progres">${ico('flag', 18)} ${count}/15 misi <span><i style="width:${(count * 100) / 15}%"></i></span></a>`}</div>
- <nav class="universe" aria-label="Peta ${world.name}">${mapRoute}
+ ${preview ? `<span class="mapScore">${ico('eye', 18)} Pratinjau</span>` : isExp ? `<button type="button" class="mapScore relicBtn" id="openRelicBag" aria-label="Buka tas temuan ${relicCount} dari 5">${ico('backpack', 18)} ${relicCount}/5 temuan <span><i style="width:${(relicCount * 100) / 5}%"></i></span></button>` : `<a href="#/progres" class="mapScore" aria-label="${count} dari 15 misi selesai, buka progres">${ico('flag', 18)} ${count}/15 misi <span><i style="width:${(count * 100) / 15}%"></i></span></a>`}</div>
+ <nav class="universe" aria-label="Peta ${world.name}">${isExp ? expMapRoute : mapRoute}
  ${world.stops
    .map((p, i) => {
-     const ms = missions(p, n),
-       score = missionCount(ms, all),
+     const ms = isExp ? [] : missions(p, n),
+       score = isExp ? (hasRelic(p.latihan) ? 3 : 0) : missionCount(ms, all),
        tag = preview ? 'button' : 'a';
-     return `<${tag} class="world world-${i}" ${preview ? 'data-visit="' + i + '"' : 'href="#/' + p.route + '"'} style="--planet:${p.color}" aria-label="${p.title}, ${p.subject}${preview ? '' : ', ' + score + ' dari 3 misi selesai'}">
- <span class="planetArt">${!preview && score === 3 ? ico('badge-check', 30, 'achieved') : ''}${img(p.art)}</span>
- <b>${p.title}</b>${world.culture ? `<small class="schoolTag">${p.discipline}</small>` : ''}
- ${preview ? '' : mapStatus(ms, all)}
+     const doneMark = !preview && (isExp ? hasRelic(p.latihan) : score === 3);
+     return `<${tag} class="world world-${i} ${isExp ? 'expStop' : ''}" ${preview ? 'data-visit="' + i + '"' : 'href="#/' + p.route + '"'} style="--planet:${isExp ? world.meta.warnaJalur : p.color}" aria-label="${p.title}, ${p.discipline || p.subject}${preview ? '' : isExp ? (hasRelic(p.latihan) ? ', ditemukan' : ', belum ditemukan') : ', ' + score + ' dari 3 misi selesai'}">
+ <span class="planetArt">${doneMark ? ico('badge-check', 30, 'achieved') : ''}${img(p.art)}</span>
+ <b>${p.title}</b>${world.culture || isExp ? `<small class="schoolTag">${p.discipline}</small>` : ''}
+ ${preview || isExp ? '' : mapStatus(ms, all)}
  </${tag}>`;
    })
    .join('')}</nav>
  <section class="launch">
- <button id="hiKoko" title="Sapa Koko" aria-label="Sapa Koko">${img(worn(skin))}</button>
+ <button id="hiKoko" title="Sapa Koko" aria-label="Sapa Koko">${img(world.culture && !preview ? 'koko-batik' : worn(skin))}</button>
  <span class="speech" role="status"></span>
  <div class="missionCopy">
- <div>${ico(preview ? 'eye' : 'flag', 16)} ${launchNote}</div>
+ <div>${ico(preview ? 'eye' : isExp ? 'backpack' : 'flag', 16)} ${launchNote}</div>
  <b>${esc(launchTitle)}</b><small>${detail}</small>
  </div>
- <a class="btn sun launchBtn" href="#/${target}">${ico(preview || !task ? 'shirt' : skin.id === 'orbit' ? 'rocket' : world.icon, 22)} ${preview ? 'Kembali' : task ? 'Mulai misi' : 'Pilih kostum'}</a>
+ <a class="btn sun launchBtn" href="#/${target}">${ico(preview || (!isExp && !task) ? 'shirt' : skin.id === 'orbit' ? 'rocket' : world.icon, 22)} ${preview ? 'Kembali' : isExp ? (relicCount === 5 ? 'Main lagi' : 'Buka lokasi') : task ? 'Mulai misi' : 'Pilih kostum'}</a>
  </section>
  <a class="station" href="#/${backToCloset}" title="Stasiun Koko · Buka koleksi kostum">${img(skin.id === 'orbit' ? 'dunia-stasiun' : buddy(skin))}<span>${ico('shirt', 18)} Kostum Koko</span></a>
  </div>
  ${preview ? '<dialog class="postcard" aria-labelledby="cardName"></dialog>' : ''}
  </section>${rest}`;
+  if (!preview) map19(world,n,all);
   if (preview) $$('[data-visit]').forEach((node, i) => (node.onclick = () => showPlace(world.stops[i])));
+  if ($('#openRelicBag')) $('#openRelicBag').onclick = () => openRelicBag(world.id);
+  mountKokoFx($('#kokoFxCanvas'), skin.id);
   bindGrade();
   const button = $('#hiKoko'),
     speech = $('.speech');
@@ -154,6 +231,7 @@ export function mapHome(rest = '', previewId = '') {
       button.classList.remove('greet', 'kokoTap');
     }, 2900);
   };
+  if (!preview) bindMapFinal(world,n,skin);
 }
 function showPlace(p) {
   const el = $('.postcard');
@@ -474,3 +552,51 @@ export function closet(requested) {
   };
   draw();
 }
+
+export function expeditionView(worldId, stopIdx) {
+  const w = NEW_WORLDS.find((x) => x.id === worldId);
+  const idx = Number(stopIdx);
+  const stop = w?.stops?.[idx];
+  const q = stop ? CODEX_35_MISSIONS.find((m) => m.id === stop.latihan) : null;
+  if (!w || !stop || !q) return unknown();
+  const already = hasRelic(stop.latihan);
+  const meta = {
+    key: 'N-' + w.id + '-' + stop.id,
+    href: `ekspedisi/${w.id}/${idx}`,
+    title: `${w.name} · ${stop.judul}`,
+  };
+  app.innerHTML = `<section class="galaxyStage expFlight" data-look="${w.id}">
+    <div class="wrap page narrow flight">
+      <div class="row">${back('', 'Kembali ke peta')}<span>${esc(w.wilayah)}</span></div>
+      <div class="missionHead">${img(stop.aset.replace(/\.webp$/, ''))}<div><h1>${esc(stop.judul)}</h1>
+      <p>${esc(stop.mapel)} · ${esc(stop.misi)}</p></div></div>
+      <article id="missionPanel" class="workspace sheet"></article>
+    </div>
+  </section>`;
+  const el = $('#missionPanel');
+  const st = session();
+  training(el, [q], meta, st, () => {
+    const res = st.result;
+    const rel = res.stars > 0 ? addRelic(stop.latihan, w.id, stop.temuan) : { added: false, worldCount: worldRelicCount(w.id), badgeComplete: false };
+    el.innerHTML = `<div class="result adventureResult">
+      ${img(stop.aset.replace(/\.webp$/, ''), 'reportKoko')}
+      <h2 tabindex="-1">${res.stars > 0 ? (rel.badgeComplete ? esc(w.lencana) + ' Terbuka!' : 'Benda Temuan Didapat!') : 'Yuk, coba lagi!'}</h2>
+      ${stars(res.stars)}
+      <p>${res.stars > 0 ? `<strong>${esc(stop.temuan)}</strong> ${already ? 'sudah ada di Tas ' + esc(w.buddy) + '.' : 'berhasil disimpan di Tas ' + esc(w.buddy) + '!'} (${rel.worldCount}/5 temuan)` : 'Baca petunjuknya lalu coba sekali lagi untuk mengambil benda temuan.'}</p>
+      ${rewardSummary(res.added)}
+      <div class="actions">
+        <button id="againExp" class="btn soft">${ico('rotate-ccw', 18)} Ulangi</button>
+        <button id="bagExp" class="btn soft">${ico('backpack', 18)} Tas ${esc(w.buddy)}</button>
+        ${link('', 'Kembali ke peta', w.icon)}
+      </div>
+    </div>`;
+    $('#againExp').onclick = () => expeditionView(worldId, idx);
+    $('#bagExp').onclick = () => openRelicBag(worldId);
+    focusEl($('.result h2'));
+    if (res.stars > 0) {
+      burst($('.result'));
+      if (typeof bgmStinger === 'function') bgmStinger('fanfare');
+    }
+  });
+}
+

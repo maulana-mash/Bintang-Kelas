@@ -8,7 +8,7 @@ function bridgeMock(os) {
       Preferences: ['get', 'set'],
       App: ['minimizeApp', 'addListener', 'removeListener'],
       TextToSpeech: ['speak', 'stop'],
-      KokoTools: ['save', 'pulse', 'printPage'],
+      KokoTools: ['save', 'savePdf', 'pulse', 'printPage'],
     }).map(([name, items]) => ({
       name,
       methods: items.map((m) => ({ name: m, rtype: m === 'addListener' ? 'callback' : 'promise' })),
@@ -19,9 +19,19 @@ function bridgeMock(os) {
     },
     nativePromise: async (id, fn, args = {}) => {
       calls[id + '.' + fn] = args;
+      if (window.__kokoMockHandler) {
+        const override = await window.__kokoMockHandler(id, fn, args);
+        if (override !== undefined) return override;
+      }
       if (id === 'Preferences') {
         if (fn === 'get') return { value: sessionStorage.getItem(args.key) };
         sessionStorage.setItem(args.key, args.value);
+      }
+      if (id === 'KokoTools' && fn === 'savePdf') {
+        return { status: 'saved', bytes: 4096, pages: 1, filename: args.filename || 'Rapor-Bintang-Kelas.pdf' };
+      }
+      if (id === 'KokoTools' && fn === 'printPage') {
+        return { status: 'print_dialog_opened', title: args.title || 'Rapor Bintang Kelas' };
       }
       return {};
     },

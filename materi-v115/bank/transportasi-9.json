@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-transportasi-angka-9",
+    "soal": [
+      {
+        "tanya": "Sebuah tiang sinyal Peron Uap setinggi 6 m memiliki bayangan 4 m. Pada saat sama, bayangan menara kontrol Bandara Awan panjangnya 18 m. Berapa meter tinggi menara kontrol tersebut?",
+        "opsi": [
+          "12 meter",
+          "24 meter",
+          "27 meter"
+        ],
+        "kunci": "27 meter",
+        "hint": "Gunakan kesebangunan: tinggi menara / 6 = 18 / 4.",
+        "langkah": [
+          "Tinggi menara = (18 x 6) : 4 = 108 : 4.",
+          "Hasilnya adalah 27 meter."
+        ]
+      },
+      {
+        "tanya": "Jarak pengereman aman kereta api (dalam meter) dimodelkan persamaan kuadrat d(v) = 0,05v^2 + 0,5v. Berapa meter jarak pengereman saat kecepatan v = 20 m/s?",
+        "opsi": [
+          "30 meter",
+          "25 meter",
+          "40 meter"
+        ],
+        "kunci": "30 meter",
+        "hint": "Substitusikan v = 20: 0,05(400) + 0,5(20).",
+        "langkah": [
+          "0,05 x 400 = 20 dan 0,5 x 20 = 10.",
+          "20 + 10 = 30 meter."
+        ]
+      },
+      {
+        "tanya": "Hitung nilai bentuk akar kecepatan uji di Rel Kilat: akar(72) : akar(2) + akar(16).",
+        "opsi": [
+          "12",
+          "10",
+          "8"
+        ],
+        "kunci": "10",
+        "hint": "akar(72) : akar(2) = akar(36) = 6, lalu tambahkan akar(16) = 4.",
+        "langkah": [
+          "akar(72 : 2) = akar(36) = 6.",
+          "6 + 4 = 10."
+        ]
+      },
+      {
+        "tanya": "Posisi pesawat pada radar di titik P(-5, 3) ditranslasikan oleh T(9, -7). Di koordinat mana posisi pesawat sekarang?",
+        "opsi": [
+          "(4, 4)",
+          "(-14, 10)",
+          "(4, -4)"
+        ],
+        "kunci": "(4, -4)",
+        "hint": "Tambahkan x dengan 9 (-5 + 9) dan y dengan -7 (3 - 7).",
+        "langkah": [
+          "x' = -5 + 9 = 4 dan y' = 3 - 7 = -4.",
+          "Posisi baru di P'(4, -4)."
+        ]
+      },
+      {
+        "tanya": "Badan bagian depan hidung pesawat uji berbentuk kerucut berjari-jari 1,5 m dan tinggi 4 m (pi = 3,14). Berapa m3 volume kerucut hidung pesawat itu?",
+        "opsi": [
+          "9,42 m3",
+          "28,26 m3",
+          "18,84 m3"
+        ],
+        "kunci": "9,42 m3",
+        "hint": "Volume kerucut = (1/3) x 3,14 x 1,5 x 1,5 x 4.",
+        "langkah": [
+          "1,5 x 1,5 = 2,25; 2,25 : 3 = 0,75; 0,75 x 4 = 3.",
+          "3 x 3,14 = 9,42 m3."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-kata-9",
+    "soal": [
+      {
+        "tanya": "Di Halte Pelangi dibahas teks diskusi tentang penerapan jalur bebas kendaraan bermotor (Car Free Day) di pusat kota tiap Minggu pagi. Argumen kontra yang wajar dari sebagian pedagang adalah apa?",
+        "opsi": [
+          "Udara kota menjadi terlalu bersih",
+          "Kendaraan bongkar muat barang dagangan harus menyesuaikan jadwal lebih pagi sebelum jalan ditutup",
+          "Warga dilarang berolahraga"
+        ],
+        "kunci": "Kendaraan bongkar muat barang dagangan harus menyesuaikan jadwal lebih pagi sebelum jalan ditutup",
+        "hint": "Argumen kontra dalam diskusi mengungkapkan kendala praktis nyata yang perlu dicarikan jalan tengah.",
+        "langkah": [
+          "Mengetahui kendala pedagang membantu pemerintah mengatur jam bongkar muat khusus dan kantong parkir.",
+          "Diskusi sehat menghasilkan kebijakan yang adil bagi semua."
+        ]
+      },
+      {
+        "tanya": "Bacalah paragraf kohesif ini: 'Jalur kereta cepat menghubungkan dua kota besar kurang dari satu jam. Hal ini mendorong pertumbuhan wisata dan ekonomi wilayah sekitar stasiun.' Frasa 'Hal ini' merujuk pada apa?",
+        "opsi": [
+          "Warna gerbong kereta",
+          "Harga makanan di dalam kereta",
+          "Konektivitas kereta cepat yang memangkas waktu tempuh kurang dari satu jam"
+        ],
+        "kunci": "Konektivitas kereta cepat yang memangkas waktu tempuh kurang dari satu jam",
+        "hint": "Kata tunjuk (referensi) 'Hal ini' mengacu pada keseluruhan gagasan kalimat tepat di depannya.",
+        "langkah": [
+          "Referensi pronominal seperti 'hal ini' dan 'tersebut' memperkuat kohesi gramatikal paragraf.",
+          "Kalimat menjadi ringkas tanpa mengulang panjang."
+        ]
+      },
+      {
+        "tanya": "Dalam menyusun teks rekon faktual tentang sejarah perkeretaapian Indonesia (dimulai dari jalur pertama di Semarang pada 1864 hingga kereta cepat dan MRT modern), pola penyusunan paragraf terbaik adalah apa?",
+        "opsi": [
+          "Pola kronologis (berurutan berdasarkan linimasa tahun dari masa lalu hingga kini)",
+          "Pola acak tanpa penyebutan tahun",
+          "Pola teka-teki fiksi"
+        ],
+        "kunci": "Pola kronologis (berurutan berdasarkan linimasa tahun dari masa lalu hingga kini)",
+        "hint": "Rekon faktual sejarah selalu mengikuti urutan waktu yang runtut.",
+        "langkah": [
+          "Kronologi jelas memperlihatkan evolusi teknologi transportasi nasional.",
+          "Memudahkan pembaca memahami tonggak kemajuan."
+        ]
+      },
+      {
+        "tanya": "Pada infografik prosedur keselamatan saat berada di pesawat terbang ('Safety Card'), mengapa instruksi memasang masker oksigen sendiri dulu baru membantu anak kecil ditekankan jelas?",
+        "opsi": [
+          "Karena anak kecil tidak membutuhkan oksigen",
+          "Karena orang dewasa yang sadar penuh lebih mampu menolong anak secara aman dan cepat",
+          "Karena jumlah masker hanya satu per baris"
+        ],
+        "kunci": "Karena orang dewasa yang sadar penuh lebih mampu menolong anak secara aman dan cepat",
+        "hint": "Memahami alasan logis di balik urutan prosedur keselamatan mencegah kepanikan.",
+        "langkah": [
+          "Penurunan tekanan kabin membuat orang bisa pingsan dalam hitungan detik bila tidak segera memakai masker.",
+          "Urutan langkah pada prosedur keselamatan bersifat krusial."
+        ]
+      },
+      {
+        "tanya": "Bacalah pernyataan tentang Feri Jingga: 'Jadwal pelayaran pagi pukul 07.00 telah berangkat tepat waktu, dan layanan kantin kapal ini menurut saya paling nyaman di Jawa Timur.' Manakah bagian yang berupa fakta objektif?",
+        "opsi": [
+          "Menurut saya",
+          "Layanan kantin kapal ini paling nyaman di Jawa Timur",
+          "Jadwal pelayaran pagi pukul 07.00 telah berangkat tepat waktu"
+        ],
+        "kunci": "Jadwal pelayaran pagi pukul 07.00 telah berangkat tepat waktu",
+        "hint": "Waktu keberangkatan 07.00 dapat dicek objektif pada catatan dermaga, sedangkan 'paling nyaman' adalah opini.",
+        "langkah": [
+          "Memisahkan fakta dari opini dalam satu kalimat majemuk melatih literasi kritis kelas 9.",
+          "Kata 'menurut saya' menjadi penanda langsung opini."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-explorer-9",
+    "soal": [
+      {
+        "tanya": "Read this report text at Cloud Airport: 'Maglev trains are high-speed trains that float above a guideway using magnetic repulsion. Because there is no wheel friction, they run smoothly and quietly.' What allows Maglev trains to float?",
+        "opsi": [
+          "Magnetic repulsion (gaya tolak-menolak magnet)",
+          "Giant rubber tires",
+          "Heavy steam engines"
+        ],
+        "kunci": "Magnetic repulsion (gaya tolak-menolak magnet)",
+        "hint": "Lihat akhir kalimat pertama ('using magnetic repulsion').",
+        "langkah": [
+          "Repulsion = tolakan, wheel friction = gesekan roda.",
+          "Report text memaparkan prinsip kerja transportasi mutakhir."
+        ]
+      },
+      {
+        "tanya": "Complete the Present Perfect sentence: 'Jakarta's MRT ... carried millions of commuters safely since its launch in 2019.'",
+        "opsi": [
+          "have",
+          "has",
+          "was"
+        ],
+        "kunci": "has",
+        "hint": "Subjek tunggal ('Jakarta's MRT') + 'since 2019' memakai 'has + Verb 3'.",
+        "langkah": [
+          "Has carried = telah mengangkut (sejak 2019 hingga sekarang).",
+          "Commuters berarti penumpang penglaju harian."
+        ]
+      },
+      {
+        "tanya": "Complete the Second Conditional sentence about green cities: 'If every main road had a safe bike lane, more students ... cycle to school.'",
+        "opsi": [
+          "did",
+          "will",
+          "would"
+        ],
+        "kunci": "would",
+        "hint": "Klausa If memakai Verb 2 ('had'), berpasangan dengan 'would + V1'.",
+        "langkah": [
+          "Conditional Type 2 membayangkan dampak positif jalur sepeda aman di setiap jalan utama.",
+          "'Would cycle' artinya akan bersepeda."
+        ]
+      },
+      {
+        "tanya": "Change to passive voice: 'Air traffic controllers monitor hundreds of flights every hour.' ke 'Hundreds of flights ... every hour by air traffic controllers.'",
+        "opsi": [
+          "are monitored",
+          "is monitored",
+          "monitoring"
+        ],
+        "kunci": "are monitored",
+        "hint": "Subjek jamak ('Hundreds of flights') pada Simple Present Passive memakai 'are + Verb 3'.",
+        "langkah": [
+          "Monitor ke monitored (V3).",
+          "'Are monitored' berarti dipantau."
+        ]
+      },
+      {
+        "tanya": "Read the travel narrative: 'When Koko arrived at Orange Ferry Pier, the 08.00 boat had already sailed, so he waited calmly for the 08.30 ferry.' Why did Koko wait for the 08.30 ferry?",
+        "opsi": [
+          "Because the pier was closed all day",
+          "Because the 08.00 ferry had departed before he arrived",
+          "Because he wanted to buy a car"
+        ],
+        "kunci": "Because the 08.00 ferry had departed before he arrived",
+        "hint": "Past Perfect ('had already sailed') menunjukkan kapal 08.00 sudah berangkat lebih dulu sebelum Koko tiba.",
+        "langkah": [
+          "Memahami Past Perfect mencegah salah menafsirkan alur kejadian cerita.",
+          "Koko bersikap tenang menunggu jadwal berikutnya."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-sains-9",
+    "soal": [
+      {
+        "tanya": "Di bengkel bus Halte Pelangi, sistem rem hidrolik bekerja berdasarkan Hukum Pascal: tekanan yang diberikan pada minyak rem di ruang tertutup akan diteruskan ke seluruh bagian bagaimana?",
+        "opsi": [
+          "Hilang separuh di tengah pipa",
+          "Hanya ke satu roda depan saja",
+          "Sama besar ke segala arah hingga menggerakkan kampas rem di semua roda serempak"
+        ],
+        "kunci": "Sama besar ke segala arah hingga menggerakkan kampas rem di semua roda serempak",
+        "hint": "Bunyi Hukum Pascal pada fluida (zat cair) dalam ruang tertutup.",
+        "langkah": [
+          "Gaya injak kaki kecil di pedal rem diubah menjadi gaya jepit besar yang seragam pada rem semua roda.",
+          "Minyak rem tidak mudah mampat sehingga tekanan diteruskan sempurna."
+        ]
+      },
+      {
+        "tanya": "Di Rel Kilat, kereta magnet digerakkan oleh interaksi medan magnet kuat dan arus listrik pada kumparan rel (gaya Lorentz). Apa yang terjadi pada arah gaya dorong jika arah arus listrik pada kumparan dibalik?",
+        "opsi": [
+          "Arah gaya dorong ikut berbalik (dipakai pula untuk pengereman magnetik)",
+          "Kereta melaju dua kali lebih cepat ke depan",
+          "Medan magnet hilang permanen"
+        ],
+        "kunci": "Arah gaya dorong ikut berbalik (dipakai pula untuk pengereman magnetik)",
+        "hint": "Arah gaya Lorentz bergantung pada arah arus listrik dan arah medan magnet (kaidah tangan kanan).",
+        "langkah": [
+          "Membalik arah arus membalik arah gaya Lorentz sehingga dapat memperlambat kereta secara mulus tanpa keausan kampas rem.",
+          "Inilah keunggulan sistem propulsi dan rem elektromagnetik."
+        ]
+      },
+      {
+        "tanya": "Sebuah motor listrik bus kota bekerja pada tegangan 400 volt dan arus 50 ampere. Berapa kilowatt (kW) daya listrik yang digunakan motor bus tersebut?",
+        "opsi": [
+          "200 kW",
+          "20 kW",
+          "8 kW"
+        ],
+        "kunci": "20 kW",
+        "hint": "Hitung P = V x I = 400 x 50 = 20.000 Watt, lalu bagi 1.000 menjadi kW.",
+        "langkah": [
+          "P = 400 V x 50 A = 20.000 W.",
+          "20.000 W : 1.000 = 20 kW."
+        ]
+      },
+      {
+        "tanya": "Pada sistem pengisian daya mobil listrik dan kereta cepat, teknologi pengereman regeneratif mengubah sebagian energi gerak saat kendaraan melambat kembali menjadi energi apa?",
+        "opsi": [
+          "Air hujan di jalan",
+          "Asap karbon dioksida",
+          "Energi listrik yang disimpan kembali ke baterai (memakai motor sebagai generator)"
+        ],
+        "kunci": "Energi listrik yang disimpan kembali ke baterai (memakai motor sebagai generator)",
+        "hint": "Pada rem biasa, energi gerak terbuang sebagai panas gesekan; pada kendaraan listrik energi itu dipanen kembali.",
+        "langkah": [
+          "Saat mengerem, roda memutar motor yang beralih fungsi menjadi generator (induksi elektromagnetik).",
+          "Efisiensi energi kendaraan listrik pun meningkat drastis."
+        ]
+      },
+      {
+        "tanya": "Tekanan udara di luar pesawat pada ketinggian 10 km sangat rendah dan tipis oksigen. Mengapa kabin pesawat penumpang diberi sistem tekanan udara buatan (pressurized cabin)?",
+        "opsi": [
+          "Menjaga tekanan udara dan kadar oksigen kabin tetap aman bagi pernapasan dan homeostasis penumpang",
+          "Agar pesawat menjadi lebih berat",
+          "Agar jendela bisa dibuka di atas awan"
+        ],
+        "kunci": "Menjaga tekanan udara dan kadar oksigen kabin tetap aman bagi pernapasan dan homeostasis penumpang",
+        "hint": "Semakin tinggi dari permukaan laut, tekanan atmosfer dan kerapatan oksigen menurun tajam.",
+        "langkah": [
+          "Kabin bertekanan menyimulasikan kondisi udara aman agar paru-paru penumpang tetap mudah mengikat oksigen.",
+          "Penerapan penting fisika fluida dan biologi pernapasan dalam penerbangan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-harmoni-9",
+    "soal": [
+      {
+        "tanya": "Pembangunan transportasi umum massal yang terjangkau, aman, dan ramah penyandang disabilitas adalah wujud nyata pemenuhan hak warga negara sesuai nilai keadilan sosial. Siapa yang bertanggung jawab memelihara fasilitas umum setelah dibangun?",
+        "opsi": [
+          "Hanya petugas stasiun saja",
+          "Pemerintah (perawatan berkala) bersama seluruh warga pengguna (menjaga kebersihan dan tidak merusak)",
+          "Tidak perlu dirawat sama sekali"
+        ],
+        "kunci": "Pemerintah (perawatan berkala) bersama seluruh warga pengguna (menjaga kebersihan dan tidak merusak)",
+        "hint": "Keberlanjutan fasilitas publik membutuhkan sinergi pengelolaan pemerintah dan kesadaran warga.",
+        "langkah": [
+          "Masyarakat yang ikut merawat halte, kereta, dan feri menghemat uang negara dari biaya perbaikan akibat vandalisme.",
+          "Mencerminkan tanggung jawab kewarganegaraan dewasa."
+        ]
+      },
+      {
+        "tanya": "Dalam sistem ketatanegaraan Indonesia, proyek strategis nasional seperti pelabuhan, bandara, dan kereta antarkota diawasi penggunaannya agar tepat sasaran dan bebas korupsi. Prinsip pemerintahan bersih yang wajib dipegang adalah apa?",
+        "opsi": [
+          "Pemberian proyek kepada kerabat tanpa seleksi",
+          "Kerahasiaan penuh tanpa audit",
+          "Transparansi, akuntabilitas (dapat dipertanggungjawabkan), dan supremasi hukum"
+        ],
+        "kunci": "Transparansi, akuntabilitas (dapat dipertanggungjawabkan), dan supremasi hukum",
+        "hint": "Good governance memastikan uang rakyat benar-benar berubah menjadi layanan berkualitas.",
+        "langkah": [
+          "Audit BPK, pengawasan DPR, serta keterbukaan informasi kepada warga menjaga integritas pembangunan nasional.",
+          "Nilai antikorupsi perlu dipahami sejak bangku SMP."
+        ]
+      },
+      {
+        "tanya": "Di Feri Jingga dan transportasi lintas provinsi, kebebasan berpindah dan memilih tempat tinggal di seluruh wilayah Indonesia dijamin Pasal 28E ayat (1) UUD NRI 1945. Apa dampak positif mobilitas warga antarpulau bagi NKRI?",
+        "opsi": [
+          "Mempercepat pertukaran budaya, ekonomi, pendidikan, dan mempererat persatuan nasional",
+          "Memecah belah daerah asal dan tujuan",
+          "Menghapus kebebasan berpendapat"
+        ],
+        "kunci": "Mempercepat pertukaran budaya, ekonomi, pendidikan, dan mempererat persatuan nasional",
+        "hint": "Warga dari berbagai daerah dapat belajar, bekerja, dan bersahabat di mana saja dalam bingkai NKRI.",
+        "langkah": [
+          "Di mana pun warga tinggal, wajib menghormati adat istiadat dan aturan setempat ('di mana bumi dipijak, di situ langit dijunjung').",
+          "Memperkokoh semboyan Bhinneka Tunggal Ika."
+        ]
+      },
+      {
+        "tanya": "Indonesia menjalin kerja sama Konektivitas ASEAN (Master Plan on ASEAN Connectivity) mencakup pelayaran, penerbangan, dan transportasi lintas batas yang aman. Apa manfaat strategisnya bagi Indonesia?",
+        "opsi": [
+          "Menghilangkan batas kedaulatan negara",
+          "Memperkuat perdagangan, pariwisata, dan persahabatan ekonomi Indonesia di kawasan Asia Tenggara",
+          "Menghentikan produksi angkutan dalam negeri"
+        ],
+        "kunci": "Memperkuat perdagangan, pariwisata, dan persahabatan ekonomi Indonesia di kawasan Asia Tenggara",
+        "hint": "Konektivitas regional membuka pasar lebih luas bagi UMKM dan pariwisata Nusantara.",
+        "langkah": [
+          "Pelabuhan dan bandara Indonesia menjadi gerbang utama kerja sama ekonomi kawasan.",
+          "Tetap menjunjung kedaulatan hukum dan keamanan nasional."
+        ]
+      },
+      {
+        "tanya": "Ketika sebuah kebijakan tarif angkutan umum berubah, sekelompok mahasiswa dan warga menyampaikan masukan tertulis secara tertib kepada pemerintah daerah dan DPRD. Tindakan ini mencerminkan pelaksanaan demokrasi Pancasila yang bagaimana?",
+        "opsi": [
+          "Apatis tidak peduli nasib penumpang",
+          "Anarkis merusak halte bus",
+          "Konstruktif, damai, taat hukum, dan mengutamakan dialog solusi bagi kepentingan umum"
+        ],
+        "kunci": "Konstruktif, damai, taat hukum, dan mengutamakan dialog solusi bagi kepentingan umum",
+        "hint": "Kebebasan berpendapat yang bertanggung jawab memperkaya pertimbangan pembuat kebijakan.",
+        "langkah": [
+          "Dialog terbuka menghasilkan kebijakan publik yang adil bagi operator angkutan sekaligus terjangkau bagi rakyat.",
+          "Ini merupakan praktik sehat kedaulatan rakyat."
+        ]
+      }
+    ]
+  }
+]

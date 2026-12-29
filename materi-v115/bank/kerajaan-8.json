@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-kerajaan-angka-8",
+    "soal": [
+      {
+        "tanya": "Di Menara Dentang, sudut keliling pada jam dinding bundar yang menghadap diameter lingkaran selalu membentuk sudut sebesar berapa derajat?",
+        "opsi": [
+          "180 derajat",
+          "90 derajat (siku-siku)",
+          "60 derajat"
+        ],
+        "kunci": "90 derajat (siku-siku)",
+        "hint": "Diameter membentuk sudut pusat 180 derajat, dan sudut keliling adalah setengah dari sudut pusat.",
+        "langkah": [
+          "Sudut pusat garis lurus (diameter) = 180 derajat.",
+          "Sudut kelilingnya = 1/2 x 180 = 90 derajat (Teorema Thales)."
+        ]
+      },
+      {
+        "tanya": "Sebuah kotak mahkota kaca berbentuk balok berukuran panjang 12 cm, lebar 9 cm, dan tinggi 8 cm. Berapa sentimeter panjang diagonal ruang kotak tersebut?",
+        "opsi": [
+          "20 cm",
+          "15 cm",
+          "17 cm"
+        ],
+        "kunci": "17 cm",
+        "hint": "Diagonal ruang balok = akar(p^2 + l^2 + t^2) = akar(144 + 81 + 64).",
+        "langkah": [
+          "144 + 81 + 64 = 289.",
+          "akar(289) = 17 cm."
+        ]
+      },
+      {
+        "tanya": "Persamaan garis yang melalui titik (2, 5) dan memiliki gradien m = 4 adalah yang mana?",
+        "opsi": [
+          "y = 4x - 3",
+          "y = 4x + 3",
+          "y = 4x + 5"
+        ],
+        "kunci": "y = 4x - 3",
+        "hint": "Gunakan y - y1 = m(x - x1), yaitu y - 5 = 4(x - 2).",
+        "langkah": [
+          "y - 5 = 4x - 8.",
+          "y = 4x - 8 + 5 = 4x - 3."
+        ]
+      },
+      {
+        "tanya": "Harga 4 tiket Teater Beludru dewasa dan 2 tiket pelajar Rp220.000, sedangkan 2 tiket dewasa dan 2 tiket pelajar Rp140.000. Berapa harga 1 tiket dewasa?",
+        "opsi": [
+          "Rp30.000",
+          "Rp40.000",
+          "Rp45.000"
+        ],
+        "kunci": "Rp40.000",
+        "hint": "Kurangkan persamaan pertama dengan kedua untuk mengeliminasi 2 tiket pelajar: 2d = 80.000.",
+        "langkah": [
+          "(4d + 2p) - (2d + 2p) = 220.000 - 140.000 = 80.000.",
+          "2d = 80.000, maka d = Rp40.000."
+        ]
+      },
+      {
+        "tanya": "Dalam undian acara Meja Bundar terdapat 30 kupon bernomor 1 sampai 30. Jika diambil 1 kupon acak, berapa peluang terambil nomor kelipatan 5?",
+        "opsi": [
+          "1/3",
+          "1/6",
+          "1/5"
+        ],
+        "kunci": "1/5",
+        "hint": "Kelipatan 5 dari 1 sampai 30 ada 6 nomor ({5, 10, 15, 20, 25, 30}); bagi 6 dengan 30.",
+        "langkah": [
+          "n(A) = 6 dan n(S) = 30.",
+          "P(A) = 6/30 = 1/5."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-kata-8",
+    "soal": [
+      {
+        "tanya": "Di Teater Beludru dipentaskan resensi panggung atas novel klasik Indonesia. Mengapa penulis teks ulasan wajib membaca keseluruhan buku atau menonton film sampai selesai terlebih dahulu?",
+        "opsi": [
+          "Agar penilaian objektif, akurat, dan tidak salah menafsirkan amanat keseluruhan karya",
+          "Agar bisa menulis ulang seluruh buku kata demi kata",
+          "Agar tidak perlu mencantumkan identitas buku"
+        ],
+        "kunci": "Agar penilaian objektif, akurat, dan tidak salah menafsirkan amanat keseluruhan karya",
+        "hint": "Menilai karya dari sebagian kecil saja mudah menimbulkan prasangka keliru.",
+        "langkah": [
+          "Pemahaman utuh membuat sinopsis, evaluasi kelebihan-kekurangan, dan rekomendasi dapat dipertanggungjawabkan.",
+          "Ini merupakan etika dasar penulis resensi."
+        ]
+      },
+      {
+        "tanya": "Bacalah larik puisi Danau Cermin: 'Bulan perak mengapung tenang di permukaan kaca / Mengajak hati yang resah kembali percaya.' Termasuk jenis puisi apakah larik berkiasan simbolik itu?",
+        "opsi": [
+          "Teks prosedur teknis",
+          "Puisi prismatis",
+          "Surat dinas resmi"
+        ],
+        "kunci": "Puisi prismatis",
+        "hint": "Memakai lambang ('permukaan kaca' untuk air danau tenang) dan makna mendalam yang menyentuh batin.",
+        "langkah": [
+          "Puisi prismatis memancarkan banyak tafsir makna melalui majas dan simbol.",
+          "Berbeda dari puisi diafan yang maknanya langsung lugas."
+        ]
+      },
+      {
+        "tanya": "Pada poster pementasan Teater Beludru tertulis: 'Hidupkan Dongeng Nusantara, Jaga Budi Pekerti Bangsa! Saksikan Sabtu Pukul 19.00.' Unsur persuasif pada poster tersebut tampak pada kata apa?",
+        "opsi": [
+          "Teater Beludru",
+          "Sabtu dan Pukul 19.00",
+          "Hidupkan, Jaga, dan Saksikan"
+        ],
+        "kunci": "Hidupkan, Jaga, dan Saksikan",
+        "hint": "Kata kerja ajakan (imperatif persuasif) yang mendorong penonton bertindak.",
+        "langkah": [
+          "Poster acara memadukan kata ajakan kuat dengan informasi waktu jelas.",
+          "Membuat masyarakat tertarik menghadiri pementasan."
+        ]
+      },
+      {
+        "tanya": "Saat berpidato membuka rapat Meja Bundar OSIS, ketua panitia menyampaikan tujuan acara dengan sopan, data anggaran transparan, dan mengajak semua kelas berpartisipasi. Mengapa pidato semacam ini mudah diterima hadirin?",
+        "opsi": [
+          "Karena memadukan kesantunan etika, keterbukaan logika data, dan ajakan inklusif",
+          "Karena diucapkan sangat pelan tidak terdengar",
+          "Karena melarang hadirin bertanya"
+        ],
+        "kunci": "Karena memadukan kesantunan etika, keterbukaan logika data, dan ajakan inklusif",
+        "hint": "Kejujuran data dan sikap ramah membangun kepercayaan audiens.",
+        "langkah": [
+          "Tiga unsur persuasi efektif (etika, logika, emosi positif) hadir seimbang.",
+          "Audiens pun terdorong mendukung acara bersama."
+        ]
+      },
+      {
+        "tanya": "Bacalah kalimat artikel ilmiah populer: 'Wayang kulit ditetapkan UNESCO sebagai Warisan Budaya Takbenda pada tahun 2003 karena nilai filosofi dan seni pertunjukannya yang unik.' Kalimat ini merupakan fakta karena apa?",
+        "opsi": [
+          "Hanya pendapat pribadi satu penonton",
+          "Memuat peristiwa nyata dan tahun resmi yang dapat dibuktikan kebenarannya",
+          "Berisi rekaan cerita fantasi"
+        ],
+        "kunci": "Memuat peristiwa nyata dan tahun resmi yang dapat dibuktikan kebenarannya",
+        "hint": "Penetapan UNESCO tahun 2003 adalah data sejarah resmi yang objektif.",
+        "langkah": [
+          "Artikel populer selalu membedakan fakta terverifikasi dari opini pribadi penulis.",
+          "Fakta sejarah memperkuat argumen pelestarian seni."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-explorer-8",
+    "soal": [
+      {
+        "tanya": "Read the legend at Dragon Gate: 'Once, a greedy king built high walls to keep everyone out, until a drought forced him to ask neighboring villages for help.' What is the main conflict (complication) in this legend?",
+        "opsi": [
+          "The castle garden won a flower prize",
+          "The king threw a giant birthday party",
+          "A severe drought forced the isolated king to seek help from neighbors"
+        ],
+        "kunci": "A severe drought forced the isolated king to seek help from neighbors",
+        "hint": "'Drought' berarti kekeringan panjang yang menguji sikap tertutup sang raja.",
+        "langkah": [
+          "Complication adalah titik krisis yang mendorong perubahan sifat tokoh.",
+          "Kisah ini mengajarkan pentingnya persahabatan dan keterbukaan."
+        ]
+      },
+      {
+        "tanya": "At the Round Table, Ara says, 'I think the puppet show should tell a local folk tale from East Java.' Choose a polite English agreement.",
+        "opsi": [
+          "That's a great idea! It will help students know their local heritage better.",
+          "No, I went to Surabaya yesterday.",
+          "The puppets are made of paper."
+        ],
+        "kunci": "That's a great idea! It will help students know their local heritage better.",
+        "hint": "'That's a great idea!' adalah ungkapan persetujuan antusias yang ramah.",
+        "langkah": [
+          "Local heritage = warisan budaya lokal.",
+          "Respons menyetujui usul Ara sekaligus memberi alasan positif."
+        ]
+      },
+      {
+        "tanya": "Read the greeting card for Lumi after the drama show: 'Bravo, Lumi! Your performance tonight was unforgettable. Wishing you many more standing ovations!' What does 'unforgettable' mean?",
+        "opsi": [
+          "Sangat membosankan",
+          "Tak terlupakan (sangat berkesan)",
+          "Terlalu cepat selesai"
+        ],
+        "kunci": "Tak terlupakan (sangat berkesan)",
+        "hint": "Awalan 'un-' (tidak) + 'forget' (lupa) + '-able' (dapat).",
+        "langkah": [
+          "Unforgettable = tidak dapat dilupakan; standing ovation = tepuk tangan meriah sambil berdiri.",
+          "Kartu ucapan ini memberi apresiasi tulus atas penampilan seni."
+        ]
+      },
+      {
+        "tanya": "Complete the theater recount: 'While the actors ... behind the velvet curtain, the audience took their seats quietly.'",
+        "opsi": [
+          "prepares",
+          "was preparing",
+          "were preparing"
+        ],
+        "kunci": "were preparing",
+        "hint": "Subjeknya jamak ('the actors') dan aktivitas berlangsung bersamaan di masa lampau.",
+        "langkah": [
+          "Subjek jamak memakai 'were + V-ing' dalam Past Continuous Tense.",
+          "'Were preparing' artinya sedang bersiap-siap."
+        ]
+      },
+      {
+        "tanya": "Read the palace museum rule: 'Guests ... bring food or drinks into the Velvet Theater hall.' Choose the right prohibition modal.",
+        "opsi": [
+          "must not",
+          "have to",
+          "should"
+        ],
+        "kunci": "must not",
+        "hint": "Larangan tegas menjaga kebersihan kursi beludru ruang teater.",
+        "langkah": [
+          "'Must not bring' berarti dilarang membawa.",
+          "Aturan ini melindungi karpet dan kursi beludru dari tumpahan minuman."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-sains-8",
+    "soal": [
+      {
+        "tanya": "Di tepi Danau Cermin, sebuah batu dijatuhkan ke air hingga menimbulkan 20 gelombang dalam 5 detik dengan jarak antar-dua puncak berurutan 0,5 meter. Berapa m/s cepat rambat gelombang air itu?",
+        "opsi": [
+          "4 m/s",
+          "2 m/s",
+          "10 m/s"
+        ],
+        "kunci": "2 m/s",
+        "hint": "Cari frekuensi f = 20 : 5 = 4 Hz, lalu hitung v = lambda x f = 0,5 x 4.",
+        "langkah": [
+          "Frekuensi f = n : t = 20 : 5 = 4 Hz; panjang gelombang lambda = 0,5 m.",
+          "Cepat rambat v = 0,5 x 4 = 2 m/s."
+        ]
+      },
+      {
+        "tanya": "Pada pertunjukan di Teater Beludru, lensa proyektor (lensa cembung) berjarak fokus 15 cm membentuk bayangan nyata pada layar ketika slide boneka diletakkan pada jarak 20 cm di depan lensa. Berapa cm jarak layar agar gambar tajam?",
+        "opsi": [
+          "45 cm",
+          "30 cm",
+          "60 cm"
+        ],
+        "kunci": "60 cm",
+        "hint": "Gunakan 1/f = 1/s + 1/s': 1/s' = 1/15 - 1/20 = 4/60 - 3/60 = 1/60.",
+        "langkah": [
+          "1/s' = 1/15 - 1/20 = 1/60.",
+          "Jadi jarak layar s' = 60 cm (perbesaran 60 : 20 = 3 kali)."
+        ]
+      },
+      {
+        "tanya": "Ketika Lumi bernyanyi di aula istana, suara dihasilkan oleh bergetarnya pita suara saat udara dihembuskan dari paru-paru. Volume udara yang keluar-masuk secara normal saat bernapas santai (sekitar 500 ml) disebut volume apa?",
+        "opsi": [
+          "Volume tidal",
+          "Volume residu",
+          "Kapasitas total"
+        ],
+        "kunci": "Volume tidal",
+        "hint": "Volume pernapasan biasa saat duduk santai tanpa menarik atau menghembuskan napas sekuat tenaga.",
+        "langkah": [
+          "Volume tidal sekitar 500 ml; sedangkan udara sisa yang selalu tertinggal di paru-paru disebut volume residu.",
+          "Latihan pernapasan diafragma membantu penyanyi dan pembicara mengatur napas."
+        ]
+      },
+      {
+        "tanya": "Peralatan pemusik istana mencakup rebana dan seruling. Dalam ilmu bunyi, sifat bunyi yang membedakan suara seruling dan suara gitar meskipun keduanya memainkan nada (frekuensi) yang sama persis disebut apa?",
+        "opsi": [
+          "Amplitudo saja",
+          "Warna bunyi (timbre)",
+          "Kecepatan cahaya"
+        ],
+        "kunci": "Warna bunyi (timbre)",
+        "hint": "Kualitas khas bunyi yang bergantung pada bentuk dan bahan sumber getar sehingga kita bisa mengenali alat musik meski mata tertutup.",
+        "langkah": [
+          "Tinggi nada ditentukan frekuensi; kuat lemah bunyi ditentukan amplitudo; ciri khas alat musik ditentukan timbre.",
+          "Setiap suara manusia juga memiliki timbre unik."
+        ]
+      },
+      {
+        "tanya": "Pada mikroskop cahaya di ruang koleksi istana, bayangan benda sangat kecil diperbesar bertingkat oleh dua lensa cembung sekaligus. Nama kedua lensa tersebut adalah apa?",
+        "opsi": [
+          "Lensa cekung dan kaca buram",
+          "Cermin datar dan prisma karet",
+          "Lensa objektif (dekat objek) dan lensa okuler (dekat mata)"
+        ],
+        "kunci": "Lensa objektif (dekat objek) dan lensa okuler (dekat mata)",
+        "hint": "Perbesaran total mikroskop adalah hasil kali perbesaran kedua lensa tersebut.",
+        "langkah": [
+          "Lensa objektif membentuk bayangan nyata terbalik diperbesar, lalu lensa okuler bekerja seperti lup memperbesarnya lagi.",
+          "Mikroskop membuka dunia sel yang tak terlihat mata telanjang."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-harmoni-8",
+    "soal": [
+      {
+        "tanya": "Dalam sejarah Sumpah Pemuda 1928, lagu kebangsaan 'Indonesia Raya' ciptaan W.R. Supratman diperdengarkan pertama kali dengan biola dan membangkitkan haru persatuan. Bagaimana sikap hormat saat lagu Indonesia Raya dinyanyikan?",
+        "opsi": [
+          "Berdiri tegak dengan sikap sempurna penuh khidmat dan ikut menyanyikannya dengan benar",
+          "Duduk sambil mengobrol dengan teman",
+          "Mengubah lirik lagu untuk bahan candaan"
+        ],
+        "kunci": "Berdiri tegak dengan sikap sempurna penuh khidmat dan ikut menyanyikannya dengan benar",
+        "hint": "Aturan penghormatan lagu kebangsaan tercantum dalam UU No. 24 Tahun 2009.",
+        "langkah": [
+          "Sikap khidmat saat Indonesia Raya menunjukkan rasa hormat kepada perjuangan para pahlawan dan kedaulatan NKRI.",
+          "Merupakan wujud nyata komitmen kebangsaan pelajar."
+        ]
+      },
+      {
+        "tanya": "Di Meja Bundar, para utusan sepakat bahwa peraturan tertinggi harus dihormati oleh seluruh rakyat termasuk para pemimpin. Prinsip bahwa pemimpin juga tunduk pada hukum dan tidak kebal hukum mencerminkan negara apa?",
+        "opsi": [
+          "Kekuasaan absolut tanpa batas",
+          "Negara hukum yang demokratis (rule of law)",
+          "Negara tanpa konstitusi"
+        ],
+        "kunci": "Negara hukum yang demokratis (rule of law)",
+        "hint": "Tidak ada seorang pun yang berada di atas hukum sesuai Pasal 1 ayat (3) dan Pasal 27 ayat (1) UUD 1945.",
+        "langkah": [
+          "Prinsip persamaan di hadapan hukum melindungi warga dari penyalahgunaan kekuasaan.",
+          "Pemimpin yang taat aturan menjadi teladan bagi rakyat."
+        ]
+      },
+      {
+        "tanya": "Pancasila berfungsi sebagai 'pemersatu bangsa' yang merangkul seluruh keberagaman kerajaan daerah, suku, dan budaya masa lalu menjadi satu NKRI modern. Apa ancaman yang dapat merusak persatuan bangsa bila dibiarkan?",
+        "opsi": [
+          "Festival budaya Nusantara",
+          "Kerja bakti antarkampung",
+          "Intoleransi, penyebaran ujaran kebencian SARA, dan sikap fanatisme sempit"
+        ],
+        "kunci": "Intoleransi, penyebaran ujaran kebencian SARA, dan sikap fanatisme sempit",
+        "hint": "Sikap menolak perbedaan dan menyebar kebencian melemahkan ikatan Bhinneka Tunggal Ika.",
+        "langkah": [
+          "Pelajar SMP berperan aktif menangkal ujaran kebencian dengan sikap toleran dan kritis.",
+          "Persatuan harus terus dirawat setiap generasi."
+        ]
+      },
+      {
+        "tanya": "Dalam tata urutan peraturan perundang-undangan Indonesia, peraturan di bawah Peraturan Pemerintah (PP) yang ditetapkan Presiden untuk menyelenggarakan kekuasaan pemerintahan adalah apa?",
+        "opsi": [
+          "Peraturan Presiden (Perpres)",
+          "Ketetapan MPR",
+          "UUD 1945"
+        ],
+        "kunci": "Peraturan Presiden (Perpres)",
+        "hint": "Terletak di antara Peraturan Pemerintah (PP) dan Peraturan Daerah Provinsi.",
+        "langkah": [
+          "Urutan lengkap: UUD 1945, TAP MPR, UU/Perppu, PP, Perpres, Perda Provinsi, Perda Kabupaten/Kota.",
+          "Perpres melaksanakan perintah UU, PP, atau menyelenggarakan pemerintahan."
+        ]
+      },
+      {
+        "tanya": "Melalui teater sekolah dan ekstrakurikuler seni tradisi, siswa kelas 8 melestarikan kisah perjuangan pahlawan lokal. Apa dampak positif kegiatan ini terhadap jati diri bangsa?",
+        "opsi": [
+          "Membuat siswa lupa pada pelajaran matematika",
+          "Menumbuhkan rasa bangga pada sejarah bangsa dan meneruskan nilai kepahlawanan kepada generasi muda",
+          "Menimbulkan perpecahan antarkelas"
+        ],
+        "kunci": "Menumbuhkan rasa bangga pada sejarah bangsa dan meneruskan nilai kepahlawanan kepada generasi muda",
+        "hint": "Seni pertunjukan adalah media efektif mewariskan nilai sejarah dan budi pekerti.",
+        "langkah": [
+          "Generasi yang mengenal sejarah bangsanya memiliki komitmen kebangsaan yang kokoh.",
+          "Seni tradisi pun tetap lestari di tengah arus modernisasi."
+        ]
+      }
+    ]
+  }
+]

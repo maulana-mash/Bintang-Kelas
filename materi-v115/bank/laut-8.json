@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-laut-angka-8",
+    "soal": [
+      {
+        "tanya": "Di Karang Angka, kapal selam bergerak 12 km ke timur lalu berbelok tegak lurus 5 km ke utara. Berapa km jarak terpendek kapal dari titik awal?",
+        "opsi": [
+          "17 km",
+          "13 km",
+          "14 km"
+        ],
+        "kunci": "13 km",
+        "hint": "Gunakan teorema Pythagoras pada segitiga siku-siku: akar(12^2 + 5^2).",
+        "langkah": [
+          "c^2 = 12^2 + 5^2 = 144 + 25 = 169.",
+          "c = akar(169) = 13 km (tripel Pythagoras 5, 12, 13)."
+        ]
+      },
+      {
+        "tanya": "Pada sebuah lingkaran peta karang, sudut pusat AOB berukuran 110 derajat. Berapa derajat besar sudut keliling ACB yang menghadap busur AB yang sama?",
+        "opsi": [
+          "70 derajat",
+          "220 derajat",
+          "55 derajat"
+        ],
+        "kunci": "55 derajat",
+        "hint": "Sudut keliling selalu setengah dari sudut pusat jika menghadap busur yang sama.",
+        "langkah": [
+          "Sudut keliling = 1/2 x sudut pusat.",
+          "1/2 x 110 = 55 derajat."
+        ]
+      },
+      {
+        "tanya": "Koko melempar satu dadu bersisi enam saat simulasi jalur arus laut. Berapa peluang munculnya mata dadu bilangan prima (2, 3, atau 5)?",
+        "opsi": [
+          "1/2",
+          "1/3",
+          "2/3"
+        ],
+        "kunci": "1/2",
+        "hint": "Ada 3 kejadian yang diharapkan dari 6 ruang sampel: 3/6 disederhanakan.",
+        "langkah": [
+          "n(A) = 3 ({2, 3, 5}) dan n(S) = 6.",
+          "P(A) = 3/6 = 1/2."
+        ]
+      },
+      {
+        "tanya": "Sebuah juring lingkaran peta karang berjari-jari 14 cm memiliki sudut pusat 90 derajat (pi = 22/7). Berapa cm2 luas juring tersebut?",
+        "opsi": [
+          "616 cm2",
+          "154 cm2",
+          "308 cm2"
+        ],
+        "kunci": "154 cm2",
+        "hint": "90 derajat = 1/4 lingkaran; hitung 1/4 x (22/7) x 14 x 14.",
+        "langkah": [
+          "Luas lingkaran penuh = (22/7) x 14 x 14 = 616 cm2.",
+          "Luas juring = (90/360) x 616 = 1/4 x 616 = 154 cm2."
+        ]
+      },
+      {
+        "tanya": "Pola jumlah mutiara pada barisan geometri adalah 3, 6, 12, 24, ... Berapa jumlah mutiara pada suku ke-6?",
+        "opsi": [
+          "192",
+          "48",
+          "96"
+        ],
+        "kunci": "96",
+        "hint": "Rasio pengalinya selalu 2: suku ke-5 adalah 24 x 2, lalu kali 2 lagi untuk suku ke-6.",
+        "langkah": [
+          "U5 = 24 x 2 = 48.",
+          "U6 = 48 x 2 = 96."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-kata-8",
+    "soal": [
+      {
+        "tanya": "Di dalam botol pesan karang terdapat rancangan poster wisata bahari: gambar terumbu karang cerah disertai kalimat 'Nikmati Keindahannya, Jangan Ambil Karangnya!'. Unsur utama poster yang efektif adalah apa?",
+        "opsi": [
+          "Perpaduan visual menarik dan teks persuasif singkat yang terbaca jelas dari jauh",
+          "Teks kecil memenuhi seluruh kertas tanpa gambar",
+          "Hanya berisi angka tanpa keterangan"
+        ],
+        "kunci": "Perpaduan visual menarik dan teks persuasif singkat yang terbaca jelas dari jauh",
+        "hint": "Poster ditempel di ruang publik agar pesan cepat tertangkap mata orang yang melintas.",
+        "langkah": [
+          "Desain poster memadukan warna kontras, ilustrasi kuat, dan kalimat ajakan ringkas.",
+          "Komposisi ini membuat pesan konservasi laut cepat dipahami."
+        ]
+      },
+      {
+        "tanya": "Bacalah penggalan pidato persuasif Hari Laut Sedunia: 'Menurut penelitian kelautan, 80% sampah laut berasal dari daratan. Maka, memilah sampah di rumah adalah langkah nyata menyelamatkan samudra.' Cara persuasi ini mengandalkan pendekatan apa?",
+        "opsi": [
+          "Pendekatan ancaman fisik",
+          "Pendekatan logika (data dan alasan rasional)",
+          "Pendekatan candaan semata"
+        ],
+        "kunci": "Pendekatan logika (data dan alasan rasional)",
+        "hint": "Dalam pidato persuasif kelas 8 dikenal tiga pendekatan: etika, emosi, dan logika berbasis fakta.",
+        "langkah": [
+          "Menyajikan persentase 80% dan hubungan sebab-akibat logis meyakinkan nalar pendengar.",
+          "Memadukan etika, emosi, dan logika membuat pidato sangat kuat."
+        ]
+      },
+      {
+        "tanya": "Pada artikel ilmiah populer tentang bioluminesensi laut tertulis: 'Plankton bercahaya di malam hari bagaikan kunang-kunang di dasar samudra.' Perbandingan dua fenomena serupa ini memakai teknik apa?",
+        "opsi": [
+          "Kutipan surat dinas",
+          "Tanda kurung definisi hukum",
+          "Analogi atau perbandingan populer"
+        ],
+        "kunci": "Analogi atau perbandingan populer",
+        "hint": "Pembaca mudah membayangkan cahaya plankton lewat hewan kunang-kunang yang akrab dikenal.",
+        "langkah": [
+          "Analogi menjembatani konsep sains asing menjadi gambaran konkret sehari-hari.",
+          "Khas pada artikel ilmiah populer di majalah dan media daring."
+        ]
+      },
+      {
+        "tanya": "Dalam puisi modern tentang laut, puisi prismatis memakai banyak lambang dan kiasan mendalam, sedangkan puisi diafan menggunakan bahasa lugas langsung dipahami. Manakah larik puisi prismatis?",
+        "opsi": [
+          "Ombak merangkai elegi biru di tepian kenangan yang tak pernah kering.",
+          "Pagi ini aku pergi ke pantai naik bus bersama teman sekelas.",
+          "Air laut rasanya asin dan warnanya biru."
+        ],
+        "kunci": "Ombak merangkai elegi biru di tepian kenangan yang tak pernah kering.",
+        "hint": "Cari larik yang kaya makna kias, simbolik, dan perlu perenungan lebih dalam.",
+        "langkah": [
+          "Larik pertama memakai metafora dan personifikasi kaya makna (prismatis).",
+          "Dua larik lain bersifat lugas informatif."
+        ]
+      },
+      {
+        "tanya": "Ketika mengulas film dokumenter penyelamatan terumbu karang, seorang siswa menuliskan judul film, sutradara, tahun rilis, dan durasi di awal ulasan. Bagian teks ulasan itu disebut apa?",
+        "opsi": [
+          "Sinopsis akhir",
+          "Identitas karya",
+          "Saran teknis penutup"
+        ],
+        "kunci": "Identitas karya",
+        "hint": "Memberi informasi pengenal lengkap mengenai buku atau film yang sedang diulas.",
+        "langkah": [
+          "Identitas karya memudahkan pembaca mencari buku atau film tersebut.",
+          "Dilanjutkan orientasi, tafsiran/sinopsis, evaluasi, dan rangkuman rekomendasi."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-explorer-8",
+    "soal": [
+      {
+        "tanya": "Read Koko's diving narrative: 'Long ago, a giant sea turtle guided lost sailors safely through a thick fog to a peaceful island.' Which part of a narrative text introduces the setting and characters?",
+        "opsi": [
+          "Resolution",
+          "Complication",
+          "Orientation"
+        ],
+        "kunci": "Orientation",
+        "hint": "Struktur narrative text: bagian pengenalan awal, diikuti munculnya konflik, lalu penyelesaian.",
+        "langkah": [
+          "Orientation memperkenalkan tokoh (giant sea turtle, sailors) dan latar waktu ('Long ago').",
+          "Complication memuat masalah dan resolution memuat penyelesaian."
+        ]
+      },
+      {
+        "tanya": "Buih asks Koko, 'Should we clean the reef sensors before diving deeper?' Choose the best English response giving a suggestion.",
+        "opsi": [
+          "Yes, we should check and clean them first for accurate data.",
+          "No, we went yesterday.",
+          "They are yellow."
+        ],
+        "kunci": "Yes, we should check and clean them first for accurate data.",
+        "hint": "Pertanyaan meminta saran memakai 'Should we...?', balas dengan 'Yes, we should...'.",
+        "langkah": [
+          "'Should' digunakan untuk memberi saran atau anjuran yang baik.",
+          "Membersihkan sensor memastikan data pengamatan laut akurat."
+        ]
+      },
+      {
+        "tanya": "Read the school announcement: 'Attention! The Marine Science Expo will be held on Saturday, May 16, in the Main Hall. Bring your student ID.' Who is the announcement mainly addressed to?",
+        "opsi": [
+          "Airplane pilots",
+          "Students of the school",
+          "Hospital patients"
+        ],
+        "kunci": "Students of the school",
+        "hint": "Perhatikan petunjuk 'Bring your student ID' di akhir pengumuman.",
+        "langkah": [
+          "Pengumuman (announcement) memuat nama acara, waktu, tempat, dan syarat peserta.",
+          "'Student ID' menunjukkan sasaran utamanya adalah para siswa."
+        ]
+      },
+      {
+        "tanya": "Compare two marine creatures using the correct comparative degree: 'A blue whale is much ... than a reef shark.' (lebih besar)",
+        "opsi": [
+          "more large",
+          "largest",
+          "larger"
+        ],
+        "kunci": "larger",
+        "hint": "Kata sifat satu suku kata 'large' ditambah '-r' diikuti 'than'.",
+        "langkah": [
+          "Large ke larger than (comparative) ke the largest (superlative).",
+          "Bentuk 'more large' tidak tepat untuk kata sifat pendek."
+        ]
+      },
+      {
+        "tanya": "Complete the recount sentence about Koko's submarine trip: 'First we photographed the coral, ... we collected water samples.'",
+        "opsi": [
+          "then",
+          "because",
+          "although"
+        ],
+        "kunci": "then",
+        "hint": "Time connective bahasa Inggris yang berarti 'kemudian' untuk mengurutkan kejadian.",
+        "langkah": [
+          "Time connectives (First, Then, Next, After that, Finally) merangkai peristiwa secara kronologis.",
+          "Because (karena) dan although (meskipun) bukan penghubung urutan waktu."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-sains-8",
+    "soal": [
+      {
+        "tanya": "Di laboratorium bawah laut, Koko mengamati gelombang air laut yang panjang gelombangnya 4 meter dan frekuensinya 2 Hz. Berapa m/s cepat rambat gelombang air tersebut?",
+        "opsi": [
+          "2 m/s",
+          "8 m/s",
+          "6 m/s"
+        ],
+        "kunci": "8 m/s",
+        "hint": "Gunakan rumus cepat rambat gelombang v = lambda x f (panjang gelombang dikali frekuensi).",
+        "langkah": [
+          "v = 4 m x 2 Hz.",
+          "Hasilnya adalah 8 m/s."
+        ]
+      },
+      {
+        "tanya": "Gelombang permukaan air laut arah getarnya tegak lurus terhadap arah rambatnya (membentuk bukit dan lembah), sedangkan gelombang bunyi sonar di air arah getarnya sejajar arah rambatnya. Nama kedua gelombang itu berturut-turut adalah apa?",
+        "opsi": [
+          "Gelombang mekanik saja tanpa beda",
+          "Gelombang radio dan gelombang cahaya",
+          "Gelombang transversal dan gelombang longitudinal"
+        ],
+        "kunci": "Gelombang transversal dan gelombang longitudinal",
+        "hint": "Transversal memiliki puncak-lembah; longitudinal memiliki rapatan-regangan seperti bunyi.",
+        "langkah": [
+          "Gelombang tali dan permukaan air adalah transversal; gelombang bunyi adalah longitudinal.",
+          "Keduanya termasuk gelombang mekanik yang butuh medium."
+        ]
+      },
+      {
+        "tanya": "Untuk mendapatkan air tawar murni dari air laut asin di laboratorium, Koko menguapkan air laut lalu mendinginkan uapnya di tabung kondensor hingga menetes sebagai air murni. Metode pemisahan campuran ini disebut apa?",
+        "opsi": [
+          "Distilasi (penyulingan)",
+          "Filtrasi biasa",
+          "Kromatografi"
+        ],
+        "kunci": "Distilasi (penyulingan)",
+        "hint": "Memisahkan campuran cair berdasarkan perbedaan titik didih melalui penguapan dan pengembunan kembali.",
+        "langkah": [
+          "Air mendidih pada 100°C menguap meninggalkan garam, lalu uap mengembun menjadi air tawar murni (destilat).",
+          "Teknologi desalinasi laut memakai prinsip distilasi atau osmosis balik."
+        ]
+      },
+      {
+        "tanya": "Dalam sistem ekskresi manusia, organ manakah yang menyaring zat sisa metabolisme darah (urea dan kelebihan garam) lalu mengeluarkannya bersama air dalam bentuk urine?",
+        "opsi": [
+          "Paru-paru",
+          "Ginjal",
+          "Lambung"
+        ],
+        "kunci": "Ginjal",
+        "hint": "Sepasang organ berbentuk mirip kacang merah di pinggang belakang yang memiliki jutaan unit penyaring nefron.",
+        "langkah": [
+          "Empat organ ekskresi manusia: ginjal (urine), kulit (keringat), paru-paru (CO2 & uap air), dan hati (empedu).",
+          "Minum air putih cukup membantu menjaga kesehatan ginjal."
+        ]
+      },
+      {
+        "tanya": "Lempeng samudra yang menunjam ke bawah lempeng benua di zona subduksi (seperti di selatan Jawa dan barat Sumatra) dapat memicu gempa bawah laut besar dan gelombang laut raksasa yang disebut apa?",
+        "opsi": [
+          "Pasang surut biasa",
+          "Angin darat",
+          "Tsunami"
+        ],
+        "kunci": "Tsunami",
+        "hint": "Jika terjadi gempa kuat di pantai dan air laut surut mendadak, segera evakuasi ke tempat tinggi.",
+        "langkah": [
+          "Pergerakan vertikal dasar laut akibat gempa tektonik memindahkan massa air sangat besar memicu tsunami.",
+          "Mitigasi bencana pesisir sangat penting di wilayah Cincin Api Indonesia."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-harmoni-8",
+    "soal": [
+      {
+        "tanya": "Ketika pemerintah daerah pantai menyusun Peraturan Daerah (Perda) tentang perlindungan terumbu karang, Perda tersebut tidak boleh bertentangan dengan Undang-Undang (UU) Kelautan. Asas hukum apakah ini?",
+        "opsi": [
+          "Asas hierarki peraturan perundang-undangan (aturan lebih rendah tunduk pada aturan lebih tinggi)",
+          "Asas kebebasan melanggar aturan",
+          "Asas kekuatan fisik"
+        ],
+        "kunci": "Asas hierarki peraturan perundang-undangan (aturan lebih rendah tunduk pada aturan lebih tinggi)",
+        "hint": "Dalam UU No. 12/2011, UU berada di atas Peraturan Daerah.",
+        "langkah": [
+          "Asas lex superior derogat legi inferiori menjaga kesatuan sistem hukum nasional dari pusat hingga daerah.",
+          "Perda merinci pelaksanaan aturan pusat sesuai kebutuhan lokal."
+        ]
+      },
+      {
+        "tanya": "Sumpah Pemuda 28 Oktober 1928 diikuti organisasi pemuda kedaerahan seperti Jong Java, Jong Sumatranen Bond, Jong Celebes, dan Jong Ambon yang bersatu dalam satu tujuan. Nilai kebangsaan utamanya adalah apa?",
+        "opsi": [
+          "Mempertahankan perpecahan antarpulau",
+          "Menanggalkan sifat kedaerahan sempit demi persatuan satu tanah air, satu bangsa, dan satu bahasa",
+          "Melarang kerja sama antarorganisasi pemuda"
+        ],
+        "kunci": "Menanggalkan sifat kedaerahan sempit demi persatuan satu tanah air, satu bangsa, dan satu bahasa",
+        "hint": "Para pemuda dari berbagai pulau menyatukan tekad membangun Indonesia merdeka.",
+        "langkah": [
+          "Kongres Pemuda II di Jakarta membuktikan persatuan pemuda menggerakkan sejarah bangsa.",
+          "Lagu kebangsaan Indonesia Raya karya W.R. Supratman juga pertama kali diperdengarkan di kongres ini."
+        ]
+      },
+      {
+        "tanya": "Fungsi Pancasila sebagai 'sumber dari segala sumber hukum negara' mengandung makna apa bagi seluruh aturan perlindungan laut dan lingkungan di Indonesia?",
+        "opsi": [
+          "Pancasila berada di bawah peraturan daerah",
+          "Hukum boleh mengabaikan rasa keadilan rakyat",
+          "Semua undang-undang dan peraturan harus bersumber dan mencerminkan nilai-nilai luhur Pancasila"
+        ],
+        "kunci": "Semua undang-undang dan peraturan harus bersumber dan mencerminkan nilai-nilai luhur Pancasila",
+        "hint": "Ditegaskan pula pada Pasal 2 UU No. 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan.",
+        "langkah": [
+          "Pancasila menjadi cita hukum (rechtsidee) yang menjiwai seluruh aturan hukum nasional.",
+          "Hukum lingkungan melindungi ciptaan Tuhan sekaligus keadilan bagi rakyat."
+        ]
+      },
+      {
+        "tanya": "Komitmen kebangsaan pelajar SMP dalam menjaga kelestarian laut dan budaya maritim di era digital dapat dilakukan dengan cara apa?",
+        "opsi": [
+          "Membuat kampanye edukasi digital bebas plastik, ikut aksi bersih pantai, dan menolak hoaks",
+          "Hanya menonton tanpa peduli sampah di sekitar",
+          "Mengejek gerakan relawan lingkungan"
+        ],
+        "kunci": "Membuat kampanye edukasi digital bebas plastik, ikut aksi bersih pantai, dan menolak hoaks",
+        "hint": "Semangat Sumpah Pemuda diwujudkan melalui kontribusi nyata sesuai potensi generasi muda masa kini.",
+        "langkah": [
+          "Aksi nyata dan konten positif memperkuat kesadaran kolektif menjaga kekayaan Nusantara.",
+          "Pemuda adalah penggerak perubahan positif bangsa."
+        ]
+      },
+      {
+        "tanya": "Dalam menyusun aturan pelestarian karang di tingkat desa, warga diundang menyampaikan aspirasi sebelum peraturan disahkan. Partisipasi masyarakat ini mencerminkan prinsip pembentukan hukum yang bagaimana?",
+        "opsi": [
+          "Tertutup dan sepihak",
+          "Keterbukaan dan demokratis sehingga aturan sesuai kebutuhan nyata masyarakat",
+          "Tanpa dasar kepentingan umum"
+        ],
+        "kunci": "Keterbukaan dan demokratis sehingga aturan sesuai kebutuhan nyata masyarakat",
+        "hint": "Salah satu asas pembentukan peraturan yang baik adalah asas keterbukaan dan dapat dilaksanakan.",
+        "langkah": [
+          "Pelibatan warga membuat aturan lebih adil, tepat sasaran, dan ditaati dengan kesadaran tinggi.",
+          "Selaras dengan nilai sila keempat Pancasila."
+        ]
+      }
+    ]
+  }
+]

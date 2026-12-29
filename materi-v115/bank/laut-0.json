@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-laut-angka-0",
+    "soal": [
+      {
+        "tanya": "Koko melihat 2 mutiara putih di kerang kiri dan 2 mutiara di kerang kanan. Berapa mutiara semuanya?",
+        "opsi": [
+          "3",
+          "4",
+          "6"
+        ],
+        "kunci": "4",
+        "hint": "Angkat 2 jari kiri dan 2 jari kanan, lalu hitung semuanya.",
+        "langkah": [
+          "2 ditambah 2 sama dengan 4.",
+          "Jadi ada 4 mutiara putih."
+        ]
+      },
+      {
+        "tanya": "Di dekat karang ada 1 paus besar dan 1 ikan badut kecil. Hewan mana yang ukurannya lebih besar?",
+        "opsi": [
+          "Ikan badut",
+          "Sama besar",
+          "Paus"
+        ],
+        "kunci": "Paus",
+        "hint": "Ingat hewan laut raksasa yang tubuhnya sangat panjang.",
+        "langkah": [
+          "Paus adalah hewan laut yang sangat besar.",
+          "Ikan badut bertubuh mungil di dekat karang."
+        ]
+      },
+      {
+        "tanya": "Ada 6 ekor ikan kecil berenang lalu 1 ikan bersembunyi di karang. Berapa ikan yang masih terlihat?",
+        "opsi": [
+          "5 ikan",
+          "4 ikan",
+          "7 ikan"
+        ],
+        "kunci": "5 ikan",
+        "hint": "Hitung mundur satu langkah dari angka enam.",
+        "langkah": [
+          "6 dikurangi 1 sama dengan 5.",
+          "Masih ada 5 ekor ikan yang terlihat."
+        ]
+      },
+      {
+        "tanya": "Buih menata kerang berderet: besar, kecil, besar, kecil. Kerang berikutnya berukuran apa?",
+        "opsi": [
+          "Panjang",
+          "Besar",
+          "Kecil"
+        ],
+        "kunci": "Besar",
+        "hint": "Ikuti urutan bergantian antara besar dan kecil.",
+        "langkah": [
+          "Polanya selalu besar lalu kecil.",
+          "Sesudah kecil, berikutnya adalah kerang besar."
+        ]
+      },
+      {
+        "tanya": "Koko punya 3 bintang laut di kanan dan 4 bintang laut di kiri. Berapa jumlah semua bintang laut?",
+        "opsi": [
+          "6",
+          "8",
+          "7"
+        ],
+        "kunci": "7",
+        "hint": "Mulai dari 4 lalu hitung maju 3 jari: 5, 6, ...",
+        "langkah": [
+          "4 ditambah 3 menjadi 7.",
+          "Jumlah semua bintang laut adalah 7."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-kata-0",
+    "soal": [
+      {
+        "tanya": "Kata 'ikan' dimulai dengan huruf vokal apa?",
+        "opsi": [
+          "I",
+          "A",
+          "U"
+        ],
+        "kunci": "I",
+        "hint": "Sebutkan pelan i-kan dan dengarkan bunyi awalnya.",
+        "langkah": [
+          "Kata ikan diawali huruf I.",
+          "Bunyinya i-kan."
+        ]
+      },
+      {
+        "tanya": "Di dalam botol ada gambar hewan bersirip yang berenang di air. Hewan apakah itu?",
+        "opsi": [
+          "Ayam",
+          "Ikan",
+          "Kucing"
+        ],
+        "kunci": "Ikan",
+        "hint": "Hewan ini hidup di dalam air laut atau kolam.",
+        "langkah": [
+          "Ikan memiliki sirip dan berenang di air.",
+          "Ayam dan kucing hidup di darat."
+        ]
+      },
+      {
+        "tanya": "Air laut terasa asin, sedangkan air gula terasa manis. Bagaimana rasa air laut?",
+        "opsi": [
+          "Pedas",
+          "Pahit",
+          "Asin"
+        ],
+        "kunci": "Asin",
+        "hint": "Rasa yang sama seperti garam di dapur.",
+        "langkah": [
+          "Air laut mengandung garam sehingga rasanya asin.",
+          "Gula rasanya manis."
+        ]
+      },
+      {
+        "tanya": "Dengarkan pesan botol: 'Jangan buang sampah di pantai.' Di mana seharusnya kita membuang sampah?",
+        "opsi": [
+          "Di tempat sampah",
+          "Di dalam laut",
+          "Di atas pasir"
+        ],
+        "kunci": "Di tempat sampah",
+        "hint": "Wadah khusus yang disediakan agar pantai tetap bersih.",
+        "langkah": [
+          "Sampah harus selalu dibuang ke tempat sampah.",
+          "Pantai bersih membuat ikan dan penyu aman."
+        ]
+      },
+      {
+        "tanya": "Sebutkan suku kata dari kata 'bo-tol'. Ada berapa tepukan?",
+        "opsi": [
+          "3 tepukan",
+          "2 tepukan",
+          "1 tepukan"
+        ],
+        "kunci": "2 tepukan",
+        "hint": "Tepuk sekali untuk 'bo' dan sekali untuk 'tol'.",
+        "langkah": [
+          "Bo-tol terdiri dari 2 bagian bunyi.",
+          "Jadi ada 2 tepukan suku kata."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-explorer-0",
+    "soal": [
+      {
+        "tanya": "Koko naik kapal selam kuning. Dalam bahasa Inggris, ikan disebut apa?",
+        "opsi": [
+          "Bird",
+          "Dog",
+          "Fish"
+        ],
+        "kunci": "Fish",
+        "hint": "Hewan laut yang berenang di luar jendela kapal selam.",
+        "langkah": [
+          "Fish dalam bahasa Inggris artinya ikan.",
+          "Bird berarti burung dan dog berarti anjing."
+        ]
+      },
+      {
+        "tanya": "Kapal selam Koko berwarna kuning. Kata bahasa Inggris untuk warna kuning adalah apa?",
+        "opsi": [
+          "Yellow",
+          "Black",
+          "White"
+        ],
+        "kunci": "Yellow",
+        "hint": "Warnanya sama seperti buah pisang matang.",
+        "langkah": [
+          "Yellow berarti kuning.",
+          "Black berarti hitam dan white berarti putih."
+        ]
+      },
+      {
+        "tanya": "Saat melihat karang di depan, Koko berkata 'Stop!'. Apa arti kata 'Stop'?",
+        "opsi": [
+          "Lari",
+          "Berhenti",
+          "Lompat"
+        ],
+        "kunci": "Berhenti",
+        "hint": "Kata ini biasa dipakai saat meminta kendaraan diam.",
+        "langkah": [
+          "Stop berarti berhenti.",
+          "Kapal selam berhenti agar tidak menabrak karang."
+        ]
+      },
+      {
+        "tanya": "Di luar jendela ada dua kura-kura laut. Angka dua dalam bahasa Inggris adalah apa?",
+        "opsi": [
+          "One",
+          "Four",
+          "Two"
+        ],
+        "kunci": "Two",
+        "hint": "Hitung pelan: one, ..., three.",
+        "langkah": [
+          "Two berarti dua.",
+          "One berarti satu dan four berarti empat."
+        ]
+      },
+      {
+        "tanya": "Koko menunjuk air laut yang jernih dan berkata 'Water'. Apa arti 'Water'?",
+        "opsi": [
+          "Air",
+          "Api",
+          "Batu"
+        ],
+        "kunci": "Air",
+        "hint": "Benda cair yang kita minum dan memenuhi lautan.",
+        "langkah": [
+          "Water dalam bahasa Inggris berarti air.",
+          "Ikan hidup di dalam water (air)."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-sains-0",
+    "soal": [
+      {
+        "tanya": "Di bak air lab laut, Koko memasukkan bebek karet dan batu kerikil. Benda mana yang jatuh tenggelam ke dasar bak?",
+        "opsi": [
+          "Bebek karet",
+          "Batu kerikil",
+          "Daun kering"
+        ],
+        "kunci": "Batu kerikil",
+        "hint": "Benda keras dan padat ini berat di dalam air.",
+        "langkah": [
+          "Batu kerikil tenggelam ke dasar bak air.",
+          "Bebek karet dan daun kering mengapung di permukaan."
+        ]
+      },
+      {
+        "tanya": "Hewan laut manakah yang memiliki cangkang keras di punggungnya dan berenang pelan?",
+        "opsi": [
+          "Cacing tanah",
+          "Ubur-ubur",
+          "Penyu laut"
+        ],
+        "kunci": "Penyu laut",
+        "hint": "Bentuknya mirip kura-kura yang hidup di laut.",
+        "langkah": [
+          "Penyu laut memiliki cangkang keras pelindung tubuh.",
+          "Ubur-ubur bertubuh lunak dan transparan."
+        ]
+      },
+      {
+        "tanya": "Saat tangan Koko dicelupkan ke dalam air laut, tangan menjadi terasa apa?",
+        "opsi": [
+          "Basah",
+          "Berdebu",
+          "Kering"
+        ],
+        "kunci": "Basah",
+        "hint": "Apa yang kamu rasakan saat mencuci tangan dengan air?",
+        "langkah": [
+          "Air membuat benda yang terkena menjadi basah.",
+          "Setelah dilap handuk, tangan kembali kering."
+        ]
+      },
+      {
+        "tanya": "Ikan menggerakkan bagian tubuhnya agar bisa berenang ke depan di dalam air. Bagian tubuh ikan itu adalah apa?",
+        "opsi": [
+          "Tanduk",
+          "Sirip dan ekor",
+          "Sayap bulu"
+        ],
+        "kunci": "Sirip dan ekor",
+        "hint": "Bagian tipis di samping dan belakang tubuh ikan.",
+        "langkah": [
+          "Ikan berenang menggunakan sirip dan ekornya.",
+          "Burung memakai sayap bulu untuk terbang."
+        ]
+      },
+      {
+        "tanya": "Air bersih di terumbu karang membuat ikan tetap sehat. Apa yang terjadi jika air laut penuh sampah plastik?",
+        "opsi": [
+          "Air laut berubah jadi es krim",
+          "Ikan jadi bisa terbang",
+          "Ikan bisa sakit dan terganggu"
+        ],
+        "kunci": "Ikan bisa sakit dan terganggu",
+        "hint": "Sampah di rumah ikan membuat lingkungan jadi kotor dan berbahaya.",
+        "langkah": [
+          "Sampah plastik mengotori laut dan berbahaya bagi hewan laut.",
+          "Menjaga kebersihan membuat laut tetap sehat."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-harmoni-0",
+    "soal": [
+      {
+        "tanya": "Koko dan Buih melihat botol plastik hanyut di pantai. Apa yang sebaiknya mereka lakukan bersama?",
+        "opsi": [
+          "Memungut dan membuangnya ke tempat sampah",
+          "Menendangnya ke tengah laut",
+          "Membiarkannya saja"
+        ],
+        "kunci": "Memungut dan membuangnya ke tempat sampah",
+        "hint": "Pantai akan bersih jika kita mau peduli memungut sampah.",
+        "langkah": [
+          "Membuang botol ke tempat sampah menjaga laut tetap bersih.",
+          "Kerja sama membuat pantai nyaman untuk semua."
+        ]
+      },
+      {
+        "tanya": "Saat bermain pasir di tepi pantai, teman lupa membawa sekop mainan. Sikap baik Koko adalah apa?",
+        "opsi": [
+          "Menyembunyikan semua sekop",
+          "Berbagi sekop untuk bermain bersama",
+          "Menyuruh teman pulang"
+        ],
+        "kunci": "Berbagi sekop untuk bermain bersama",
+        "hint": "Bermain bersama akan lebih seru jika saling berbagi.",
+        "langkah": [
+          "Berbagi mainan menunjukkan sikap ramah dan peduli.",
+          "Koko dan teman bisa membuat istana pasir bersama."
+        ]
+      },
+      {
+        "tanya": "Para penyelam berbaris rapi sebelum naik ke perahu. Mengapa kita harus ikut berbaris tertib?",
+        "opsi": [
+          "Supaya teman terjatuh",
+          "Supaya perahu tenggelam",
+          "Supaya tidak saling dorong dan semua aman"
+        ],
+        "kunci": "Supaya tidak saling dorong dan semua aman",
+        "hint": "Naik perahu sambil dorong-dorongan bisa berbahaya.",
+        "langkah": [
+          "Berbaris rapi menjaga keselamatan diri sendiri dan teman.",
+          "Semua penumpang pun cepat naik dengan nyaman."
+        ]
+      },
+      {
+        "tanya": "Ibu guru mengingatkan anak-anak agar tidak menyentuh terumbu karang hidup saat melihat akuarium terbuka. Apa sikap anak yang patuh?",
+        "opsi": [
+          "Melihat dengan mata saja tanpa menyentuh",
+          "Memegang karang diam-diam",
+          "Memasukkan batu ke akuarium"
+        ],
+        "kunci": "Melihat dengan mata saja tanpa menyentuh",
+        "hint": "Menaati pesan guru melindungi hewan dan tumbuhan laut.",
+        "langkah": [
+          "Terumbu karang mudah rusak jika disentuh tangan.",
+          "Mengamati dengan mata saja sudah menyenangkan dan aman."
+        ]
+      },
+      {
+        "tanya": "Seorang teman terpeleset pelan di jalan pantai yang basah. Apa yang segera dilakukan Koko?",
+        "opsi": [
+          "Menertawakannya sambil menunjuk",
+          "Menolongnya berdiri dan bertanya apakah ia baik-baik saja",
+          "Berlari menjauh tanpa menoleh"
+        ],
+        "kunci": "Menolongnya berdiri dan bertanya apakah ia baik-baik saja",
+        "hint": "Teman yang jatuh membutuhkan uluran tangan dan perhatian.",
+        "langkah": [
+          "Menolong teman yang jatuh adalah sikap kasih sayang.",
+          "Memastikan teman baik-baik saja membuatnya tenang."
+        ]
+      }
+    ]
+  }
+]

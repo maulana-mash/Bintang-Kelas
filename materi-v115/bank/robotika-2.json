@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-robotika-angka-2",
+    "soal": [
+      {
+        "tanya": "Di Pabrik Gerigi, roda gigi diberi nomor berpola tambah 5: 15, 20, 25, 30. Nomor roda gigi kelima adalah berapa?",
+        "opsi": [
+          "35",
+          "34",
+          "40"
+        ],
+        "kunci": "35",
+        "hint": "Tambahkan 5 pada bilangan terakhir.",
+        "langkah": [
+          "Setiap langkah naik 5: 15, 20, 25, 30.",
+          "30 + 5 = 35."
+        ]
+      },
+      {
+        "tanya": "Koko memasang 7 baris lampu kecil pada panel robot. Setiap baris memiliki 3 lampu. Berapa jumlah lampu kecil seluruhnya?",
+        "opsi": [
+          "18 lampu",
+          "21 lampu",
+          "24 lampu"
+        ],
+        "kunci": "21 lampu",
+        "hint": "Hitung 7 x 3 atau jumlahkan 3 sebanyak tujuh kali.",
+        "langkah": [
+          "7 x 3 = 21.",
+          "Ada 21 lampu kecil pada panel robot."
+        ]
+      },
+      {
+        "tanya": "Bip memiliki 32 baterai kecil lalu menyimpannya sama banyak ke dalam 4 kotak pengisi daya. Berapa baterai di tiap kotak?",
+        "opsi": [
+          "7 baterai",
+          "9 baterai",
+          "8 baterai"
+        ],
+        "kunci": "8 baterai",
+        "hint": "Cari bilangan yang bila dikalikan 4 hasilnya 32.",
+        "langkah": [
+          "32 : 4 = 8.",
+          "Cek: 4 x 8 = 32, jadi tiap kotak berisi 8 baterai."
+        ]
+      },
+      {
+        "tanya": "Sebuah papan rangkaian panjangnya 75 cm, lalu dipotong 29 cm untuk kaki robot kecil. Berapa sentimeter sisa papan itu?",
+        "opsi": [
+          "46 cm",
+          "54 cm",
+          "44 cm"
+        ],
+        "kunci": "46 cm",
+        "hint": "Pinjam 1 puluhan dari 7 untuk satuan: 15 - 9 = 6, lalu puluhan 6 - 2.",
+        "langkah": [
+          "Satuan: 15 - 9 = 6.",
+          "Puluhan: 6 - 2 = 4, hasilnya 46 cm."
+        ]
+      },
+      {
+        "tanya": "Di gudang bengkel terdapat 58 roda karet dan 37 roda plastik. Berapa jumlah seluruh roda di gudang itu?",
+        "opsi": [
+          "85 roda",
+          "95 roda",
+          "93 roda"
+        ],
+        "kunci": "95 roda",
+        "hint": "Jumlahkan satuan 8 + 7 = 15 lalu simpan 1 puluhan.",
+        "langkah": [
+          "Satuan: 8 + 7 = 15 (tulis 5 simpan 1).",
+          "Puluhan: 5 + 3 + 1 = 9, hasilnya 95 roda."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-kata-2",
+    "soal": [
+      {
+        "tanya": "Di Radio Kresek, Koko menerima pesan terputus: 'Roda Bip lepas di depan bengkel barat.' Informasi tempat terjadinya masalah adalah di mana?",
+        "opsi": [
+          "Di atas menara timur",
+          "Di dalam hanggar selatan",
+          "Di depan bengkel barat"
+        ],
+        "kunci": "Di depan bengkel barat",
+        "hint": "Perhatikan bagian akhir kalimat sesudah kata depan 'di'.",
+        "langkah": [
+          "Pesan menyebutkan lokasi tepat di depan bengkel barat.",
+          "Membaca informasi lokasi memudahkan tim datang membantu."
+        ]
+      },
+      {
+        "tanya": "Susun kata acak berikut menjadi pesan darurat yang jelas: 'baterai - memerlukan - segera - Bip - baru'.",
+        "opsi": [
+          "Bip segera memerlukan baterai baru.",
+          "Baterai baru memerlukan Bip segera.",
+          "Segera baterai Bip memerlukan baru."
+        ],
+        "kunci": "Bip segera memerlukan baterai baru.",
+        "hint": "Mulai dengan nama robot ('Bip') yang membutuhkan baterai.",
+        "langkah": [
+          "Subjeknya Bip, predikatnya segera memerlukan, objeknya baterai baru.",
+          "Pesan menjadi langsung dipahami teknisi."
+        ]
+      },
+      {
+        "tanya": "Manakah kata yang tepat untuk melengkapi petunjuk: 'Tekan tombol merah untuk ... mesin saat selesai.'",
+        "opsi": [
+          "menggambar",
+          "mematikan",
+          "memasak"
+        ],
+        "kunci": "mematikan",
+        "hint": "Tindakan yang dilakukan pada mesin ketika pekerjaan sudah selesai.",
+        "langkah": [
+          "Setelah selesai dipakai, mesin harus dimatikan agar aman dan hemat daya.",
+          "Kata kerja yang tepat adalah 'mematikan'."
+        ]
+      },
+      {
+        "tanya": "Koko memeriksa kabel longgar lalu mengencangkannya. Lawan kata dari 'longgar' pada sambungan baut adalah apa?",
+        "opsi": [
+          "Tipis",
+          "Lebar",
+          "Kencang atau rapat"
+        ],
+        "kunci": "Kencang atau rapat",
+        "hint": "Keadaan baut setelah diputar pas memakai obeng.",
+        "langkah": [
+          "Longgar berarti tidak erat atau mudah goyang.",
+          "Lawan katanya adalah kencang atau rapat."
+        ]
+      },
+      {
+        "tanya": "Pilih kalimat sopan yang diucapkan Koko melalui radio setelah menerima bantuan baterai dari teknisi pos lain.",
+        "opsi": [
+          "Terima kasih banyak, baterai sudah kami terima dengan baik.",
+          "Sudah ya, aku tutup radionya sekarang!",
+          "Kenapa pengirimannya lama sekali?"
+        ],
+        "kunci": "Terima kasih banyak, baterai sudah kami terima dengan baik.",
+        "hint": "Ucapan balasan yang santun sekaligus memberi kabar bahwa barang sudah tiba.",
+        "langkah": [
+          "Mengucapkan terima kasih dan memberi konfirmasi membuat komunikasi radio lengkap dan ramah.",
+          "Teknisi pengirim pun tahu bantuannya sudah sampai."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-explorer-2",
+    "soal": [
+      {
+        "tanya": "At Bee Hangar, Koko directs the yellow drone: 'Turn right and land on the green circle.' Di manakah drone harus mendarat?",
+        "opsi": [
+          "Di kotak merah",
+          "Di lingkaran hijau",
+          "Di segitiga biru"
+        ],
+        "kunci": "Di lingkaran hijau",
+        "hint": "'Green' = hijau, 'circle' = lingkaran.",
+        "langkah": [
+          "Land on = mendarat di atas, green circle = lingkaran hijau.",
+          "Drone belok kanan lalu turun ke lingkaran hijau."
+        ]
+      },
+      {
+        "tanya": "The drone display shows 17 minutes of flight time left. What is 17 in English?",
+        "opsi": [
+          "Seven",
+          "Seventy",
+          "Seventeen"
+        ],
+        "kunci": "Seventeen",
+        "hint": "Seven (7) ditambah akhiran belasan (-teen).",
+        "langkah": [
+          "Seven = 7, seventeen = 17, seventy = 70.",
+          "Jadi 17 menit adalah seventeen minutes."
+        ]
+      },
+      {
+        "tanya": "Koko checks the robot parts and says: 'The tool box is next to the yellow drone.' Di mana kotak perkakas berada?",
+        "opsi": [
+          "Di sebelah drone kuning",
+          "Di dalam drone kuning",
+          "Di atas awan"
+        ],
+        "kunci": "Di sebelah drone kuning",
+        "hint": "Ingat arti kata posisi 'next to'.",
+        "langkah": [
+          "Tool box = kotak perkakas, next to = di sebelah.",
+          "Kotak perkakas terletak di sebelah drone kuning."
+        ]
+      },
+      {
+        "tanya": "The hangar helper asks, 'Can the yellow drone carry this small letter?' Jika bisa, jawaban singkat yang benar adalah apa?",
+        "opsi": [
+          "No, I am five.",
+          "Yes, it can.",
+          "Yes, they is."
+        ],
+        "kunci": "Yes, it can.",
+        "hint": "Satu buah drone memakai kata ganti benda tunggal 'it' dan kata bantu 'can'.",
+        "langkah": [
+          "The yellow drone diganti dengan 'it'.",
+          "Jawaban positif untuk pertanyaan 'Can...?' adalah 'Yes, it can.'."
+        ]
+      },
+      {
+        "tanya": "Complete the robot flight log: 'The drone flies ... when the battery is full.'",
+        "opsi": [
+          "apple",
+          "chair",
+          "fast"
+        ],
+        "kunci": "fast",
+        "hint": "Pilih kata keterangan kecepatan yang berarti cepat.",
+        "langkah": [
+          "Fast berarti cepat.",
+          "Saat baterai penuh, drone dapat terbang cepat."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-sains-2",
+    "soal": [
+      {
+        "tanya": "Di Inti Kilat, lampu senter percobaan tidak menyala meski baterainya baru. Koko melihat kawat kabel putus di tengah. Mengapa lampu tetap padam?",
+        "opsi": [
+          "Karena jalur aliran listrik terputus sehingga arus tidak sampai ke lampu",
+          "Karena baterai terlalu baru",
+          "Karena lampu berwarna bening"
+        ],
+        "kunci": "Karena jalur aliran listrik terputus sehingga arus tidak sampai ke lampu",
+        "hint": "Aliran listrik butuh jalur sambungan utuh dari baterai ke lampu lalu kembali ke baterai.",
+        "langkah": [
+          "Listrik hanya mengalir pada rangkaian yang tersambung utuh (tertutup).",
+          "Kabel putus memutus aliran arus sehingga lampu padam."
+        ]
+      },
+      {
+        "tanya": "Di bengkel robot ada setrika listrik, lampu meja, dan blender. Alat listrik manakah yang mengubah energi listrik menjadi energi gerak putaran?",
+        "opsi": [
+          "Setrika listrik",
+          "Blender dan kipas angin",
+          "Lampu tidur"
+        ],
+        "kunci": "Blender dan kipas angin",
+        "hint": "Amati alat listrik yang bilahnya berputar kencang saat dinyalakan.",
+        "langkah": [
+          "Blender dan kipas angin memiliki motor listrik yang menghasilkan gerak berputar.",
+          "Setrika menghasilkan panas dan lampu menghasilkan cahaya."
+        ]
+      },
+      {
+        "tanya": "Koko menguji apakah penggaris besi dan penggaris plastik dapat ditarik magnet di meja Inti Kilat. Hasil pengamatan yang benar adalah yang mana?",
+        "opsi": [
+          "Penggaris plastik tertarik, besi tidak",
+          "Keduanya tertarik kuat oleh magnet",
+          "Penggaris besi tertarik magnet, sedangkan penggaris plastik tidak"
+        ],
+        "kunci": "Penggaris besi tertarik magnet, sedangkan penggaris plastik tidak",
+        "hint": "Besi termasuk logam magnetis, sedangkan plastik nonmagnetis.",
+        "langkah": [
+          "Magnet menarik benda dari bahan besi atau baja.",
+          "Plastik, kayu, dan karet tidak ditarik magnet."
+        ]
+      },
+      {
+        "tanya": "Bip bergerak maju menggunakan empat roda bundar. Apa fungsi utama roda pada kendaraan dan robot darat?",
+        "opsi": [
+          "Memudahkan perpindahan benda dengan mengurangi gesekan di lantai",
+          "Membuat robot berhenti di tempat",
+          "Mengubah listrik menjadi air"
+        ],
+        "kunci": "Memudahkan perpindahan benda dengan mengurangi gesekan di lantai",
+        "hint": "Bandingkan mendorong kotak tanpa roda dengan mendorong kereta dorong beroda.",
+        "langkah": [
+          "Roda yang berputar mengurangi hambatan gesek terhadap permukaan jalan.",
+          "Tenaga yang dibutuhkan untuk bergerak pun menjadi jauh lebih ringan."
+        ]
+      },
+      {
+        "tanya": "Baterai bekas yang sudah habis tidak boleh dibuang ke sungai atau dibakar. Apa tindakan aman yang harus dilakukan terhadap baterai bekas?",
+        "opsi": [
+          "Melemparnya ke api unggun",
+          "Mengumpulkannya terpisah di tempat sampah khusus limbah baterai",
+          "Memasukkannya ke kolam ikan"
+        ],
+        "kunci": "Mengumpulkannya terpisah di tempat sampah khusus limbah baterai",
+        "hint": "Di dalam baterai terdapat bahan kimia yang bisa mencemari air dan tanah.",
+        "langkah": [
+          "Baterai bekas termasuk limbah bahan berbahaya (B3) rumah tangga.",
+          "Memisahkan di wadah khusus mencegah pencemaran lingkungan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-harmoni-2",
+    "soal": [
+      {
+        "tanya": "Di Bengkel Rukun, Koko, Bip, dan teman-teman membagi tugas merakit robot: ada yang mencari baut, ada yang memasang roda, dan ada yang membaca panduan. Mengapa pembagian tugas itu mencerminkan persatuan?",
+        "opsi": [
+          "Karena tidak ada yang mau bicara",
+          "Karena setiap anggota bekerja membuat robot berbeda sendiri-sendiri",
+          "Karena semua anggota kompak bersatu menuju satu tujuan bersama"
+        ],
+        "kunci": "Karena semua anggota kompak bersatu menuju satu tujuan bersama",
+        "hint": "Berbeda tugas bukan berarti terpecah, justru saling melengkapi.",
+        "langkah": [
+          "Perbedaan peran yang saling mendukung memperkuat kekompakan tim.",
+          "Robot Bip pun segera pulih kembali."
+        ]
+      },
+      {
+        "tanya": "Saat bekerja di bengkel kelompok, seorang teman mengusulkan cara baru memasang baterai yang lebih rapi. Bagaimana sikap terbuka yang baik?",
+        "opsi": [
+          "Mendengarkan usulnya dan mencobanya bersama jika memang lebih aman dan rapi",
+          "Menolak mentah-mentah sebelum ia selesai bicara",
+          "Mengabaikannya karena ia anggota baru"
+        ],
+        "kunci": "Mendengarkan usulnya dan mencobanya bersama jika memang lebih aman dan rapi",
+        "hint": "Ide bagus bisa datang dari siapa saja di dalam kelompok.",
+        "langkah": [
+          "Menghargai gagasan teman mencerminkan sikap demokratis dan rendah hati.",
+          "Kelompok pun mendapatkan cara kerja terbaik."
+        ]
+      },
+      {
+        "tanya": "Di kelas, Koko meminjam penghapus dan penggaris milik teman sebangku. Apa kewajiban Koko setelah selesai menggunakannya?",
+        "opsi": [
+          "Menyimpannya di kotak pensil sendiri",
+          "Mengembalikannya segera dalam keadaan utuh sambil berterima kasih",
+          "Menaruhnya sembarangan di lantai"
+        ],
+        "kunci": "Mengembalikannya segera dalam keadaan utuh sambil berterima kasih",
+        "hint": "Menjaga kepercayaan teman dimulai dari tanggung jawab pada barang pinjaman.",
+        "langkah": [
+          "Mengembalikan barang pinjaman dengan baik menjaga kerukunan di kelas.",
+          "Teman pun tidak ragu menolong lagi lain waktu."
+        ]
+      },
+      {
+        "tanya": "Jika kita melihat kabel pengisi daya di rumah terkelupas kulit plastiknya, apa tindakan bertanggung jawab yang dilakukan anak kelas 2?",
+        "opsi": [
+          "Menyembunyikannya di bawah bantal",
+          "Mencoba memegangnya dengan tangan basah",
+          "Tidak menyentuhnya dan segera melapor kepada orang tua"
+        ],
+        "kunci": "Tidak menyentuhnya dan segera melapor kepada orang tua",
+        "hint": "Kabel terkelupas sangat berbahaya dan hanya boleh ditangani orang dewasa.",
+        "langkah": [
+          "Melapor segera kepada orang tua melindungi seluruh anggota keluarga dari bahaya listrik.",
+          "Anak yang bijak selalu mengutamakan keselamatan."
+        ]
+      },
+      {
+        "tanya": "Ketika robot hasil kerja kelompok diuji dan belum langsung berhasil di percobaan pertama, sikap pantang menyerah yang baik adalah apa?",
+        "opsi": [
+          "Tetap tenang, saling menyemangati, dan memeriksa kembali langkahnya bersama",
+          "Saling menyalahkan lalu membubarkan kelompok",
+          "Menangis dan merusak bagian robot lainnya"
+        ],
+        "kunci": "Tetap tenang, saling menyemangati, dan memeriksa kembali langkahnya bersama",
+        "hint": "Kegagalan awal adalah bagian wajar dari belajar dan mencoba.",
+        "langkah": [
+          "Ketenangan dan kerja sama membantu tim menemukan bagian yang perlu diperbaiki.",
+          "Sikap pantang menyerah membuahkan keberhasilan."
+        ]
+      }
+    ]
+  }
+]

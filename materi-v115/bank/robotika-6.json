@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-robotika-angka-6",
+    "soal": [
+      {
+        "tanya": "Roda gigi melingkar di Pabrik Gerigi memiliki diameter 20 cm. Dengan pi = 3,14, berapa sentimeter keliling roda gigi tersebut?",
+        "opsi": [
+          "62,8 cm",
+          "31,4 cm",
+          "314 cm"
+        ],
+        "kunci": "62,8 cm",
+        "hint": "Keliling lingkaran = pi x diameter (3,14 x 20).",
+        "langkah": [
+          "K = 3,14 x 20 = 31,4 x 2.",
+          "Hasilnya adalah 62,8 cm."
+        ]
+      },
+      {
+        "tanya": "Sebuah kotak kemasan komponen robot berbentuk kubus mempunyai panjang rusuk 15 cm. Berapa cm2 luas permukaan luar seluruh kubus tersebut?",
+        "opsi": [
+          "225 cm2",
+          "1.350 cm2",
+          "3.375 cm2"
+        ],
+        "kunci": "1.350 cm2",
+        "hint": "Kubus punya 6 sisi persegi sama luas: hitung 6 x 15 x 15.",
+        "langkah": [
+          "Luas satu sisi = 15 x 15 = 225 cm2.",
+          "Luas permukaan = 6 x 225 = 1.350 cm2."
+        ]
+      },
+      {
+        "tanya": "Suhu ruang uji komponen dingin awalnya -15°C, lalu mesin pemanas dinaikkan suhunya sebesar 28°C. Berapa °C suhu ruang uji sekarang?",
+        "opsi": [
+          "43°C",
+          "-13°C",
+          "13°C"
+        ],
+        "kunci": "13°C",
+        "hint": "Hitung penjumlahan bilangan bulat -15 + 28.",
+        "langkah": [
+          "-15 + 28 = 28 - 15.",
+          "Hasilnya adalah 13°C."
+        ]
+      },
+      {
+        "tanya": "Waktu rakit (dalam menit) 7 tim robotika adalah 18, 20, 15, 22, 18, 17, dan 16. Berapa menit median waktu rakit ketujuh tim tersebut?",
+        "opsi": [
+          "18 menit",
+          "17 menit",
+          "20 menit"
+        ],
+        "kunci": "18 menit",
+        "hint": "Urutkan ketujuh data dari terkecil ke terbesar lalu ambil urutan ke-4.",
+        "langkah": [
+          "Urutan naik: 15, 16, 17, 18, 18, 20, 22.",
+          "Data ke-4 tepat di tengah adalah 18 menit."
+        ]
+      },
+      {
+        "tanya": "Baterai silinder (tabung) robot memiliki jari-jari 3 cm dan tinggi 10 cm. Dengan pi = 3,14, berapa cm3 volume baterai tersebut?",
+        "opsi": [
+          "94,2 cm3",
+          "282,6 cm3",
+          "188,4 cm3"
+        ],
+        "kunci": "282,6 cm3",
+        "hint": "Volume tabung = 3,14 x 3 x 3 x 10.",
+        "langkah": [
+          "3 x 3 x 10 = 90.",
+          "3,14 x 90 = 31,4 x 9 = 282,6 cm3."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-kata-6",
+    "soal": [
+      {
+        "tanya": "Di Radio Kresek diterima teks eksplanasi singkat: 'Korsleting terjadi saat kawat bermuatan positif dan negatif bersentuhan langsung tanpa beban sehingga arus melonjak panas.' Bagian apakah kalimat itu?",
+        "opsi": [
+          "Biodata pengirim",
+          "Salam penutup pidato",
+          "Penjelasan proses sebab-akibat"
+        ],
+        "kunci": "Penjelasan proses sebab-akibat",
+        "hint": "Menjawab pertanyaan mengapa korsleting dapat menimbulkan panas dan percikan.",
+        "langkah": [
+          "Teks eksplanasi menjelaskan proses teknis secara runtut dan objektif.",
+          "Kata 'saat' dan 'sehingga' menandai alur sebab-akibat."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut yang seluruh ejaannya baku sesuai KBBI untuk manual teknisi robot?",
+        "opsi": [
+          "Teknisi memasang baterai dan kabel tembaga sesuai prosedur.",
+          "Tekhnisi memasang baterei dan kabel tembaga sesuai prosedure.",
+          "Teknisi memasang batrai dan kabel tembaga sesuai prosudur."
+        ],
+        "kunci": "Teknisi memasang baterai dan kabel tembaga sesuai prosedur.",
+        "hint": "Bentuk baku KBBI adalah 'teknisi', 'baterai', dan 'prosedur'.",
+        "langkah": [
+          "Baterei, batrai, dan tekhnisi adalah bentuk tidak baku.",
+          "Opsi pertama sudah baku sepenuhnya."
+        ]
+      },
+      {
+        "tanya": "Perbaiki kalimat tidak efektif ini: 'Robot Bip bekerja sangat cepat sekali dalam memilah barang.' Bentuk kalimat efektifnya adalah apa?",
+        "opsi": [
+          "Sangat cepat sekali robot Bip bekerja memilah barang.",
+          "Robot Bip bekerja sangat cepat dalam memilah barang.",
+          "Robot Bip sangat cepat sekali bekerja dalam memilah."
+        ],
+        "kunci": "Robot Bip bekerja sangat cepat dalam memilah barang.",
+        "hint": "Hilangkan pemborosan kata 'sangat ... sekali' agar kalimat hemat dan tegas.",
+        "langkah": [
+          "Cukup memilih 'sangat cepat' atau 'cepat sekali', jangan digabung keduanya.",
+          "Kalimat menjadi ringkas dan baku."
+        ]
+      },
+      {
+        "tanya": "Saat Koko menyampaikan pidato tentang bijak menggunakan gawai dan teknologi di hadapan siswa SD, pernyataan mana yang paling tepat untuk bagian isi pidato?",
+        "opsi": [
+          "Selamat pagi Bapak Kepala Sekolah dan hadirin sekalian.",
+          "Buang semua buku pelajaran dan bermain gim sepanjang malam.",
+          "Gunakan gawai untuk belajar dan berkarya kreatif, serta batasi waktu layar agar mata tetap sehat."
+        ],
+        "kunci": "Gunakan gawai untuk belajar dan berkarya kreatif, serta batasi waktu layar agar mata tetap sehat.",
+        "hint": "Bagian isi pidato memuat gagasan pokok, argumen, dan nasihat inti sesuai tema.",
+        "langkah": [
+          "Opsi pertama langsung menyajikan pesan edukatif seputar pemanfaatan teknologi secara bijak.",
+          "Opsi ketiga adalah salam pembuka, bukan isi."
+        ]
+      },
+      {
+        "tanya": "Ketika mendaftar lomba robotika tingkat SD, siswa mengisi formulir daring dengan kolom 'Asal Sekolah' dan 'Nama Pembimbing'. Mengapa data perlu diperiksa ulang sebelum tombol kirim ditekan?",
+        "opsi": [
+          "Agar tidak ada salah ketik pada nama peserta maupun sertifikat resmi lomba",
+          "Agar formulir terkirim sepuluh kali ganda",
+          "Agar panitia tidak mengetahui asal sekolah"
+        ],
+        "kunci": "Agar tidak ada salah ketik pada nama peserta maupun sertifikat resmi lomba",
+        "hint": "Data yang sudah dikirim ke sistem pendaftaran sering langsung dipakai untuk kartu peserta dan piagam.",
+        "langkah": [
+          "Menyunting dan mengecek ulang formulir sebelum mengirim adalah kebiasaan teliti dan bertanggung jawab.",
+          "Mencegah kendala administrasi saat hari perlombaan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-explorer-6",
+    "soal": [
+      {
+        "tanya": "Read Koko's hangar manual: 'The yellow drone is controlled wirelessly from the main tablet.' What does 'is controlled' mean?",
+        "opsi": [
+          "Mengendalikan sendiri",
+          "Dikendalikan",
+          "Dimatikan selamanya"
+        ],
+        "kunci": "Dikendalikan",
+        "hint": "Kalimat pasif Present Tense ('is + Verb 3') dari kata kerja 'control'.",
+        "langkah": [
+          "Is controlled = dikendalikan, wirelessly = tanpa kabel (nirkabel).",
+          "Drone kuning dikendalikan secara nirkabel dari tablet utama."
+        ]
+      },
+      {
+        "tanya": "Complete the workshop recount: 'While Bip was charging in the corner, Koko ... the loose gears carefully.'",
+        "opsi": [
+          "tightening",
+          "tightens",
+          "tightened"
+        ],
+        "kunci": "tightened",
+        "hint": "Tindakan tuntas yang dilakukan bersamaan di masa lampau ('was charging') memakai Simple Past (V2).",
+        "langkah": [
+          "Tighten (mengencangkan) ke tightened (V2).",
+          "Koko mengencangkan roda gigi yang longgar selagi Bip diisi daya."
+        ]
+      },
+      {
+        "tanya": "Choose the right quantifier: 'Do we have ... spare screws left in the metal box?'",
+        "opsi": [
+          "any",
+          "much",
+          "a little"
+        ],
+        "kunci": "any",
+        "hint": "Kalimat tanya dengan benda jamak dapat dihitung ('spare screws' = sekrup cadangan).",
+        "langkah": [
+          "'Any' tepat dipakai pada kalimat tanya ('Do we have any...?').",
+          "'Much' dan 'a little' hanya untuk kata benda tak terhitung."
+        ]
+      },
+      {
+        "tanya": "Read the Bee Hangar safety card: 'Never charge lithium batteries on soft beds or near water. Always unplug the charger once full.' What should you do when the battery is full?",
+        "opsi": [
+          "Put the battery near water",
+          "Unplug the charger (mencabut pengisi daya)",
+          "Cover it with a thick blanket"
+        ],
+        "kunci": "Unplug the charger (mencabut pengisi daya)",
+        "hint": "Baca kalimat kedua pada kartu keselamatan tersebut.",
+        "langkah": [
+          "Unplug = mencabut colokan, once full = segera setelah penuh.",
+          "Langkah ini mencegah panas berlebih dan memperpanjang umur baterai."
+        ]
+      },
+      {
+        "tanya": "Complete the conditional troubleshooting note: 'If the wire is broken inside, the lamp ... not light up.'",
+        "opsi": [
+          "did",
+          "was",
+          "will"
+        ],
+        "kunci": "will",
+        "hint": "Sebab-akibat nyata dalam bahasa Inggris memakai 'If + Simple Present, ... + will + V1'.",
+        "langkah": [
+          "'Will not light up' berarti tidak akan menyala.",
+          "Memeriksa kabel putus adalah langkah pertama perbaikan rangkaian."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-sains-6",
+    "soal": [
+      {
+        "tanya": "Di Inti Kilat, Koko membuat rangkaian campuran listrik: dua lampu dipasang paralel di ruang utama, lalu terhubung seri dengan satu sakelar induk. Apa yang terjadi jika sakelar induk dimatikan?",
+        "opsi": [
+          "Kedua lampu paralel sama-sama padam karena aliran arus utama dari sumber terputus",
+          "Hanya satu lampu yang padam",
+          "Kedua lampu menyala lebih terang"
+        ],
+        "kunci": "Kedua lampu paralel sama-sama padam karena aliran arus utama dari sumber terputus",
+        "hint": "Sakelar induk berada di jalur utama sebelum percabangan paralel.",
+        "langkah": [
+          "Jika jalur utama terputus, tidak ada arus listrik yang mencapai cabang mana pun.",
+          "Prinsip ini sama dengan sakelar utama (MCB) di rumah kita."
+        ]
+      },
+      {
+        "tanya": "Di dalam robot Bip dan komputer terdapat komponen semikonduktor dan baterai isi ulang. Mengapa baterai bekas dan perangkat elektronik rusak (e-waste) harus didaur ulang di jalur khusus?",
+        "opsi": [
+          "Karena baterai bekas terbuat dari tepung gandum",
+          "Karena mengandung logam berat dan bahan kimia beracun yang dapat mencemari tanah serta air tanah",
+          "Agar tanah kebun menjadi makin subur"
+        ],
+        "kunci": "Karena mengandung logam berat dan bahan kimia beracun yang dapat mencemari tanah serta air tanah",
+        "hint": "Limbah elektronik mengandung timbal, merkuri, atau litium yang berbahaya bagi ekosistem.",
+        "langkah": [
+          "Daur ulang khusus (e-waste) menyelamatkan lingkungan sekaligus memanfaatkan kembali logam berharga.",
+          "Jangan membuang baterai ke sungai atau membakarnya."
+        ]
+      },
+      {
+        "tanya": "Bagaimana pembangkit listrik tenaga air (PLTA) maupun pembangkit tenaga angin (PLTB) menghasilkan energi listrik di generatornya?",
+        "opsi": [
+          "Angin membekukan air menjadi baterai",
+          "Air dicampur langsung dengan kabel tembaga",
+          "Putaran turbin memutar kumparan dan magnet di dalam generator sehingga timbul arus listrik"
+        ],
+        "kunci": "Putaran turbin memutar kumparan dan magnet di dalam generator sehingga timbul arus listrik",
+        "hint": "Prinsip induksi elektromagnetik yang ditemukan Michael Faraday.",
+        "langkah": [
+          "Gerak relatif antara magnet dan kumparan kawat di dalam generator mengubah energi gerak menjadi energi listrik.",
+          "Prinsip dasar ini digunakan hampir di seluruh pembangkit listrik dunia."
+        ]
+      },
+      {
+        "tanya": "Mengapa penggunaan rangkaian paralel di rumah tangga membuat tegangan yang diterima televisi, kulkas, dan lampu kamar tetap stabil sesuai kebutuhan masing-masing?",
+        "opsi": [
+          "Karena setiap cabang paralel terhubung langsung ke sumber tegangan yang sama secara mandiri",
+          "Karena semua alat menyala hanya jika dinyalakan bersamaan",
+          "Karena arus listrik tidak pernah mengalir di rangkaian paralel"
+        ],
+        "kunci": "Karena setiap cabang paralel terhubung langsung ke sumber tegangan yang sama secara mandiri",
+        "hint": "Bandingkan dengan seri di mana tegangan terbagi-bagi dan alat saling bergantung.",
+        "langkah": [
+          "Pada rangkaian paralel, tiap peralatan dapat dinyalakan atau dimatikan sendiri tanpa mematikan alat lain.",
+          "Kinerja dan kecerahan lampu pun tetap optimal."
+        ]
+      },
+      {
+        "tanya": "Saat Koko menggerakkan lengan robotik yang memiliki poros putar mirip sendi bahu manusia, sendi pada tubuh manusia yang mampu bergerak bebas ke segala arah seperti itu adalah sendi apa?",
+        "opsi": [
+          "Sendi engsel",
+          "Sendi peluru",
+          "Sendi mati"
+        ],
+        "kunci": "Sendi peluru",
+        "hint": "Terdapat pada hubungan tulang lengan atas dengan gelang bahu, serta tulang paha dengan panggul.",
+        "langkah": [
+          "Sendi peluru memungkinkan gerakan memutar dan ke segala arah.",
+          "Banyak desain lengan robot terinspirasi langsung dari anatomi sendi manusia (biomimikri)."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-harmoni-6",
+    "soal": [
+      {
+        "tanya": "Di era globalisasi teknologi, pelajar Indonesia banyak meraih medali olimpiade robotika dan sains tingkat ASEAN serta dunia. Apa sikap yang perlu dijaga saat meraih prestasi internasional?",
+        "opsi": [
+          "Berhenti belajar karena merasa sudah paling hebat",
+          "Sombong dan merendahkan tim negara lain",
+          "Rendah hati, bersyukur, menghormati tim negara lain, dan terus berkarya bagi bangsa"
+        ],
+        "kunci": "Rendah hati, bersyukur, menghormati tim negara lain, dan terus berkarya bagi bangsa",
+        "hint": "Karakter Pancasila memadukan kecerdasan global dengan kerendahan hati.",
+        "langkah": [
+          "Prestasi internasional mengharumkan nama Indonesia sekaligus mempererat persahabatan antarbangsa.",
+          "Sikap rendah hati mendorong kita terus berkarya lebih bermanfaat."
+        ]
+      },
+      {
+        "tanya": "Dalam kerja sama teknologi dan pendidikan di ASEAN, pelajar dapat mengikuti pertukaran inovasi ramah lingkungan antarnegara. Apa manfaat pertukaran pengetahuan ini?",
+        "opsi": [
+          "Mempercepat kemajuan sains bersama, memperluas wawasan, dan menumbuhkan persahabatan lintas negara",
+          "Menyebabkan persaingan saling bermusuhan",
+          "Menghilangkan bahasa Indonesia"
+        ],
+        "kunci": "Mempercepat kemajuan sains bersama, memperluas wawasan, dan menumbuhkan persahabatan lintas negara",
+        "hint": "Berbagi inovasi energi bersih dan teknologi edukasi menguntungkan seluruh kawasan.",
+        "langkah": [
+          "Kerja sama IPTEK ASEAN membantu memecahkan tantangan bersama seperti perubahan iklim dan pendidikan.",
+          "Pelajar Indonesia tetap menjaga jati diri bangsa di kancah internasional."
+        ]
+      },
+      {
+        "tanya": "Di Bengkel Rukun, tim merakit alat bantu sederhana bagi warga lanjut usia agar mudah menyalakan lampu rumah tanpa kesulitan berjalan di gelap. Karya teknologi seperti ini mengamalkan nilai sila keberapa?",
+        "opsi": [
+          "Sikap memamerkan teknologi mahal",
+          "Sila kedua (kemanusiaan) dan sila kelima (keadilan sosial)",
+          "Sikap acuh terhadap lansia"
+        ],
+        "kunci": "Sila kedua (kemanusiaan) dan sila kelima (keadilan sosial)",
+        "hint": "Teknologi terbaik adalah teknologi yang inklusif dan membantu kelompok yang membutuhkan.",
+        "langkah": [
+          "Inovasi berlandaskan empati memberi manfaat nyata bagi kualitas hidup masyarakat.",
+          "Sains dan nilai Pancasila berjalan saling menguatkan."
+        ]
+      },
+      {
+        "tanya": "Ketika mengakses internet untuk mencari tutorial perakitan robot, siswa menemukan situs yang meminta data pribadi keluarga dan kata sandi. Bagaimana langkah aman yang bertanggung jawab?",
+        "opsi": [
+          "Membagikan tautan mencurigakan itu ke semua teman",
+          "Langsung menuliskan alamat lengkap rumah dan kata sandi",
+          "Menutup situs tersebut, tidak membagikan data pribadi, dan melapor kepada orang tua atau guru"
+        ],
+        "kunci": "Menutup situs tersebut, tidak membagikan data pribadi, dan melapor kepada orang tua atau guru",
+        "hint": "Keamanan data pribadi adalah bagian penting dari literasi digital di era globalisasi.",
+        "langkah": [
+          "Melindungi privasi mencegah penyalahgunaan data dan penipuan daring.",
+          "Selalu berkonsultasi dengan orang dewasa saat menemukan hal mencurigakan di internet."
+        ]
+      },
+      {
+        "tanya": "Dalam musyawarah pembagian tugas pameran robotika kelas 6, setiap siswa diberi peran sesuai bakat sekaligus kesempatan mencoba peran baru agar saling mengerti. Apa dampak positif cara ini?",
+        "opsi": [
+          "Tim bekerja efisien, tidak ada yang tersisih, dan semua anggota belajar secara adil",
+          "Hanya satu orang yang menguasai semua materi",
+          "Pameran tertunda karena saling berebut"
+        ],
+        "kunci": "Tim bekerja efisien, tidak ada yang tersisih, dan semua anggota belajar secara adil",
+        "hint": "Keadilan dalam tim menggabungkan efisiensi kerja dan kesempatan belajar yang setara.",
+        "langkah": [
+          "Setiap anggota merasa dihargai dan bertanggung jawab atas keberhasilan bersama.",
+          "Semangat gotong royong pun tumbuh alami."
+        ]
+      }
+    ]
+  }
+]

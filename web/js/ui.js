@@ -9,6 +9,7 @@ export const esc = (v) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 export const app = $('#app');
+export const assetPath = (file) => (typeof embedded === 'object' ? embedded[file] || '' : './assets/' + file);
 export const img = (src, cls = '') => `<img class="${cls}" src="./assets/${src}.webp" alt="">`;
 export const koko = (mood = 'mini', size = 54) =>
   document.documentElement.dataset.look && document.documentElement.dataset.look !== 'orbit'
@@ -93,6 +94,7 @@ export function earn(key, title, href, correct, total) {
   if (!prev || prev.benar / prev.total <= correct / total) all[key] = result;
   else all[key] = { ...prev, title, href, ts: result.ts };
   write('bk_progres_v1', all);
+  if (result.stars > 0 && typeof recordDailyActivity === 'function') recordDailyActivity(key);
   const added = Math.max(0, result.stars - baseline);
   applyLook();
   return { ...result, added };
@@ -106,7 +108,7 @@ export function applySettings() {
 }
 let ctx;
 export function beep(ok = true) {
-  if (!settings().sound) return;
+  if (!settings().sound || !level19('effect')) return;
   try {
     ctx ??= new AudioContext();
     if (ctx.state === 'suspended') ctx.resume();
@@ -117,7 +119,7 @@ export function beep(ok = true) {
     gain.connect(ctx.destination);
     osc.frequency.setValueAtTime(ok ? 520 : 330, t);
     osc.frequency.exponentialRampToValueAtTime(ok ? 855 : 285, t + 0.12);
-    gain.gain.setValueAtTime(0.045, t);
+    gain.gain.setValueAtTime(0.08*level19("effect")/100, t);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
     osc.start(t);
     osc.stop(t + 0.26);
@@ -145,6 +147,7 @@ export function speak(str) {
   const utter = new SpeechSynthesisUtterance(normal);
   utter.lang = 'id-ID';
   utter.rate = 0.87;
+  utter.pitch=0.94;
   if (typeof bgmDuck === 'function') bgmDuck(true, Math.min(15000, Math.max(2500, normal.length * 90)));
   utter.onend = () => {
     if (typeof bgmDuck === 'function') bgmDuck(false);

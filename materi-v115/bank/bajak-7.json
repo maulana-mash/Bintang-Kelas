@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-bajak-angka-7",
+    "soal": [
+      {
+        "tanya": "Di Peti Ombak, Kapten Koko membagikan koin memenuhi persamaan 5(x + 1) - 3x = 21. Berapa nilai x?",
+        "opsi": [
+          "6",
+          "10",
+          "8"
+        ],
+        "kunci": "8",
+        "hint": "Jabarkan 5x + 5 - 3x = 21 sehingga menjadi 2x + 5 = 21.",
+        "langkah": [
+          "2x = 21 - 5 = 16.",
+          "x = 16 : 2 = 8."
+        ]
+      },
+      {
+        "tanya": "Sebuah kapal layar membutuhkan 12 hari untuk mencapai pulau tujuan dengan kecepatan 15 knot. Jika kecepatan dinaikkan menjadi 20 knot, berapa hari waktu tempuhnya?",
+        "opsi": [
+          "9 hari",
+          "16 hari",
+          "10 hari"
+        ],
+        "kunci": "9 hari",
+        "hint": "Perbandingan berbalik nilai: makin cepat kapal, makin singkat harinya (12 x 15 : 20).",
+        "langkah": [
+          "Jarak total = 12 x 15 = 180 satuan jarak.",
+          "Waktu baru = 180 : 20 = 9 hari."
+        ]
+      },
+      {
+        "tanya": "Di Dermaga Kembar, dua tali tambat sejajar dipotong jembatan kayu membentuk sudut sehadap. Jika sudut pertama (4x - 10) derajat dan sudut sehadapnya 70 derajat, berapa nilai x?",
+        "opsi": [
+          "15",
+          "20",
+          "25"
+        ],
+        "kunci": "20",
+        "hint": "Sudut sehadap pada garis sejajar besarnya sama: 4x - 10 = 70.",
+        "langkah": [
+          "4x = 70 + 10 = 80.",
+          "x = 80 : 4 = 20."
+        ]
+      },
+      {
+        "tanya": "Koperasi pelaut meminjamkan modal Rp1.000.000 kepada nelayan dengan bunga tunggal 9% per tahun. Berapa bunga selama 8 bulan?",
+        "opsi": [
+          "Rp72.000",
+          "Rp90.000",
+          "Rp60.000"
+        ],
+        "kunci": "Rp60.000",
+        "hint": "Hitung bunga 1 tahun (9% x 1.000.000 = 90.000), lalu kalikan 8/12 (atau 2/3).",
+        "langkah": [
+          "Bunga 1 tahun = Rp90.000.",
+          "Bunga 8 bulan = (8/12) x 90.000 = (2/3) x 90.000 = Rp60.000."
+        ]
+      },
+      {
+        "tanya": "Layar tambahan berbentuk trapesium sama kaki memiliki sisi sejajar 6 m dan 10 m dengan tinggi 5 m. Berapa m2 luas kain layar tambahan itu?",
+        "opsi": [
+          "40 m2",
+          "80 m2",
+          "30 m2"
+        ],
+        "kunci": "40 m2",
+        "hint": "Luas trapesium = 1/2 x (6 + 10) x 5.",
+        "langkah": [
+          "Jumlah sisi sejajar = 6 + 10 = 16 m.",
+          "Luas = 1/2 x 16 x 5 = 8 x 5 = 40 m2."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-kata-7",
+    "soal": [
+      {
+        "tanya": "Di Pos Botol ditemukan pantun pelaut: 'Berlayar jauh ke pulau seberang, / Angin berembus di layar ungu. / Hati yang jujur disayang orang, / Hidup tenteram sepanjang waktu.' Apa pesan utama pantun itu?",
+        "opsi": [
+          "Layar kapal sebaiknya berwarna ungu",
+          "Kejujuran membuat seseorang dipercaya dan hidup tenang",
+          "Pelaut hanya boleh berlayar siang hari"
+        ],
+        "kunci": "Kejujuran membuat seseorang dipercaya dan hidup tenang",
+        "hint": "Perhatikan bagian isi pada baris 3 dan 4 pantun tersebut.",
+        "langkah": [
+          "Isi pantun menekankan manfaat kejujuran dalam pergaulan dan ketenangan hidup.",
+          "Baris 1 dan 2 berfungsi sebagai sampiran."
+        ]
+      },
+      {
+        "tanya": "Dalam berita pelayaran tertulis: 'Pelabuhan Tanjung Perak mencatat lonjakan penumpang kapal feri sebesar 15 persen menjelang libur sekolah.' Mengapa kalimat ini merupakan fakta berita, bukan opini?",
+        "opsi": [
+          "Karena memakai majas hiperbola",
+          "Karena hanya menebak perasaan penumpang",
+          "Karena menyampaikan data terukur dari lokasi dan waktu tertentu yang dapat diverifikasi"
+        ],
+        "kunci": "Karena menyampaikan data terukur dari lokasi dan waktu tertentu yang dapat diverifikasi",
+        "hint": "Angka 15 persen dan lokasi Tanjung Perak dapat dicek langsung ke data pelabuhan.",
+        "langkah": [
+          "Teks berita wajib mengutamakan fakta objektif, aktual, dan berimbang.",
+          "Data persentase memperkuat kejelasan informasi."
+        ]
+      },
+      {
+        "tanya": "Pada cerita fantasi bajak laut penolong, tokoh Kapten Koko menemukan kompas yang selalu menunjuk ke pulau yang sedang membutuhkan bantuan. Bagian akhir saat masalah pulau terselesaikan disebut apa?",
+        "opsi": [
+          "Resolusi",
+          "Orientasi",
+          "Komplikasi"
+        ],
+        "kunci": "Resolusi",
+        "hint": "Tahap penutup alur naratif sesudah konflik mencapai puncaknya.",
+        "langkah": [
+          "Resolusi menyajikan penyelesaian masalah serta keadaan akhir para tokoh.",
+          "Biasanya meninggalkan pesan moral bagi pembaca."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut yang merupakan bagian isi surat dinas permohonan izin berlabuh dari ketua ekspedisi kepada kepala pelabuhan?",
+        "opsi": [
+          "Hai Pak Kepala, boleh dong kapal kami parkir sebentar besok ya!",
+          "Sehubungan dengan ekspedisi siswa, kami memohon izin menyandarkan kapal latih pada 15 Juli.",
+          "Salam rindu dari seluruh awak kapal Layar Ungu."
+        ],
+        "kunci": "Sehubungan dengan ekspedisi siswa, kami memohon izin menyandarkan kapal latih pada 15 Juli.",
+        "hint": "Surat dinas menggunakan ragam bahasa formal, lugas, dan langsung menyatakan maksud serta tanggal.",
+        "langkah": [
+          "Opsi pertama baku, sopan, dan memuat informasi jelas tentang maksud dan waktu.",
+          "Dua pilihan lain memakai ragam santai khas surat pribadi."
+        ]
+      },
+      {
+        "tanya": "Perhatikan kalimat teks deskripsi Mercusuar Rubi: 'Menara putih menjulang di ujung karang itu memancarkan berkas cahaya merah menyala menembus gulita malam.' Kata sifat yang menggambarkan warna pada kalimat itu adalah apa?",
+        "opsi": [
+          "Menara dan malam",
+          "Menjulang dan menembus",
+          "Putih dan merah"
+        ],
+        "kunci": "Putih dan merah",
+        "hint": "Cari kata yang menerangkan warna fisik menara dan berkas cahaya.",
+        "langkah": [
+          "Putih menerangkan menara dan merah menerangkan cahaya.",
+          "Penggunaan kata sifat warna memperkuat citra visual pembaca."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-explorer-7",
+    "soal": [
+      {
+        "tanya": "Read the Ruby Lighthouse description: 'The lighthouse stands on a rocky cliff. Its powerful red beam shines every night to warn ships of sharp reefs.' Why does the red beam shine every night?",
+        "opsi": [
+          "To warn ships of sharp underwater reefs",
+          "To attract fish to the cliff",
+          "To decorate the harbor roof"
+        ],
+        "kunci": "To warn ships of sharp underwater reefs",
+        "hint": "Lihat tujuan di akhir kalimat kedua ('to warn ships of...').",
+        "langkah": [
+          "Warn = memperingatkan, sharp reefs = karang tajam.",
+          "Cahaya suar melindungi kapal agar tidak menabrak karang."
+        ]
+      },
+      {
+        "tanya": "Complete the harbor safety instruction: '... your life vest properly before stepping onto the wooden deck.'",
+        "opsi": [
+          "Fastened",
+          "Fasten",
+          "Fastening"
+        ],
+        "kunci": "Fasten",
+        "hint": "Kalimat perintah (imperative) diawali kata kerja dasar (Verb 1) yang berarti kencangkan/kancingkan.",
+        "langkah": [
+          "'Fasten your life vest' artinya kencangkan rompi pelampungmu.",
+          "Instruksi langsung selalu memakai Verb 1."
+        ]
+      },
+      {
+        "tanya": "Read the harbor notice: 'NO FISHING FROM THIS PIER - BOAT DOCKING AREA.' What does this notice tell visitors?",
+        "opsi": [
+          "Boats cannot dock at this pier.",
+          "Visitors may catch big fish here.",
+          "Visitors are not allowed to fish from the pier."
+        ],
+        "kunci": "Visitors are not allowed to fish from the pier.",
+        "hint": "'No fishing' adalah larangan memancing karena area dipakai bersandar perahu.",
+        "langkah": [
+          "Tali pancing dapat tersangkut baling-baling perahu yang sedang bersandar (docking).",
+          "Larangan ini menjaga keamanan bersama."
+        ]
+      },
+      {
+        "tanya": "Captain Koko asks the lighthouse keeper, 'How often do you check the backup generator?' Choose the correct answer.",
+        "opsi": [
+          "I check it every Monday morning.",
+          "I checked it in the kitchen.",
+          "Yes, it is red."
+        ],
+        "kunci": "I check it every Monday morning.",
+        "hint": "'How often' menanyakan jadwal keteraturan (frekuensi) pemeriksaan generator.",
+        "langkah": [
+          "'Every Monday morning' menyatakan rutinitas mingguan.",
+          "Simple Present Tense tepat untuk kebiasaan teratur."
+        ]
+      },
+      {
+        "tanya": "Complete the description of Captain Koko's ship: 'There ... two purple sails and one shiny brass compass on the ship.'",
+        "opsi": [
+          "is",
+          "are",
+          "am"
+        ],
+        "kunci": "are",
+        "hint": "Kata benda pertama setelah 'There' adalah jamak ('two purple sails').",
+        "langkah": [
+          "Karena dimulai dengan benda jamak ('two purple sails'), digunakan 'There are'.",
+          "Brass compass berarti kompas kuningan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-sains-7",
+    "soal": [
+      {
+        "tanya": "Di Layar Ungu, perahu bermassa total 500 kg melaju ke depan karena dorongan angin 400 N sambil mendapat hambatan air 150 N ke belakang. Berapa m/s2 percepatan perahu menurut Hukum II Newton?",
+        "opsi": [
+          "0,8 m/s2",
+          "1,1 m/s2",
+          "0,5 m/s2"
+        ],
+        "kunci": "0,5 m/s2",
+        "hint": "Cari resultan gaya dulu (400 - 150 = 250 N), lalu bagi dengan massa 500 kg.",
+        "langkah": [
+          "Resultan gaya F = 400 - 150 = 250 N.",
+          "Percepatan a = F : m = 250 : 500 = 0,5 m/s2."
+        ]
+      },
+      {
+        "tanya": "Saat perahu melaju konstan lalu tiba-tiba menabrak tumpukan pasir dangkal dan berhenti mendadak, barang di atas meja kapal meluncur ke depan. Sifat mempertahankan keadaan gerak ini sesuai hukum apa?",
+        "opsi": [
+          "Hukum I Newton (kelembaman/inersia)",
+          "Hukum kekekalan kalor",
+          "Hukum pemuaian zat"
+        ],
+        "kunci": "Hukum I Newton (kelembaman/inersia)",
+        "hint": "Benda yang sedang bergerak cenderung terus bergerak lurus beraturan bila tidak ada gaya penahan.",
+        "langkah": [
+          "Hukum I Newton menjelaskan kelembaman (inersia) benda.",
+          "Karena itu barang di dek kapal diikat rapi agar tidak terlempar saat kapal berhenti mendadak."
+        ]
+      },
+      {
+        "tanya": "Kapten Koko menguji jangkar besi yang dibiarkan basah oleh air laut asin ternyata jauh lebih cepat berkarat dibanding besi kering di kabin. Perkaratan besi (korosi) merupakan contoh perubahan apa?",
+        "opsi": [
+          "Perubahan fisika yang hilang jika ditiup",
+          "Perubahan kimia karena besi bereaksi dengan oksigen dan air membentuk karat (oksida besi)",
+          "Peleburan logam"
+        ],
+        "kunci": "Perubahan kimia karena besi bereaksi dengan oksigen dan air membentuk karat (oksida besi)",
+        "hint": "Karat adalah zat baru yang rapuh dan berbeda sifat dari besi murni.",
+        "langkah": [
+          "Air garam mempercepat reaksi oksidasi (korosi) pada besi.",
+          "Pengecatan lambung dan pelapisan antikarat melindungi logam kapal."
+        ]
+      },
+      {
+        "tanya": "Jika Koko mengisi gelas ukur dengan air setinggi 60 ml, lalu memasukkan koin logam kuno hingga permukaan air naik ke 68 ml, dan massa koin 64 gram, berapa g/cm3 massa jenis koin itu?",
+        "opsi": [
+          "4 g/cm3",
+          "6 g/cm3",
+          "8 g/cm3"
+        ],
+        "kunci": "8 g/cm3",
+        "hint": "Volume koin = 68 - 60 = 8 ml (8 cm3); massa jenis = 64 : 8.",
+        "langkah": [
+          "Volume benda tak beraturan diukur lewat kenaikan air: 68 - 60 = 8 cm3.",
+          "Massa jenis = 64 : 8 = 8 g/cm3."
+        ]
+      },
+      {
+        "tanya": "Di perairan teluk, Koko mengamati hubungan ikan remora yang menempel di dekat tubuh hiu untuk memakan sisa makanan hiu dan terlindung dari pemangsa, sementara hiu tidak dirugikan. Interaksi ini disebut apa?",
+        "opsi": [
+          "Simbiosis komensalisme",
+          "Simbiosis parasitisme",
+          "Kompetisi"
+        ],
+        "kunci": "Simbiosis komensalisme",
+        "hint": "Satu organisme (remora) diuntungkan, sedangkan organisme lain (hiu) tidak untung dan tidak dirugikan.",
+        "langkah": [
+          "Ikan remora dan hiu adalah contoh klasik komensalisme di ekosistem laut.",
+          "Memahami interaksi biotik membantu menjaga keseimbangan ekosistem."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-harmoni-7",
+    "soal": [
+      {
+        "tanya": "Di Dermaga Kembar, semua kapal mematuhi aturan antrean sandar yang berlaku adil bagi kapal besar maupun perahu kecil. Prinsip keadilan hukum seperti ini dalam UUD 1945 tercantum pada Pasal berapa?",
+        "opsi": [
+          "Pasal 35 tentang bendera",
+          "Pasal 27 ayat (1) tentang persamaan kedudukan di dalam hukum",
+          "Pasal 36 tentang bahasa"
+        ],
+        "kunci": "Pasal 27 ayat (1) tentang persamaan kedudukan di dalam hukum",
+        "hint": "Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan.",
+        "langkah": [
+          "Pasal 27 ayat (1) menjamin tidak ada perlakuan diskriminatif di hadapan hukum.",
+          "Baik pemilik kapal besar maupun nelayan kecil wajib menaati aturan dermaga yang sama."
+        ]
+      },
+      {
+        "tanya": "Masyarakat bahari di berbagai wilayah Indonesia (seperti suku Bugis, Makassar, Bajo, Madura, dan Melayu) memberi sumbangan besar bagi kejayaan maritim NKRI. Apa sikap tepat terhadap keberagaman budaya maritim tersebut?",
+        "opsi": [
+          "Melupakan sejarah maritim daerah lain",
+          "Menganggap hanya satu suku yang berhak melaut",
+          "Menghargai keahlian pelayaran tiap daerah sebagai kekayaan bersama bangsa Indonesia"
+        ],
+        "kunci": "Menghargai keahlian pelayaran tiap daerah sebagai kekayaan bersama bangsa Indonesia",
+        "hint": "Keberagaman kearifan daerah memperkaya identitas Indonesia sebagai negara maritim.",
+        "langkah": [
+          "Kapal Pinisi Bugis, perahu Sandeq Mandar, hingga perahu Jukung Bali adalah kebanggaan bersama Nusantara.",
+          "Menghargainya memperkuat persatuan dalam Bhinneka Tunggal Ika."
+        ]
+      },
+      {
+        "tanya": "Ketika terjadi kecelakaan kapal nelayan di perairan selat, warga pesisir bersama Basarnas dan TNI AL segera bergotong royong melakukan evakuasi. Kerja sama ini merupakan wujud sinergi di bidang apa?",
+        "opsi": [
+          "Kemanusiaan, pertahanan, dan keamanan maritim",
+          "Persaingan dagang bebas",
+          "Kegiatan hiburan semata"
+        ],
+        "kunci": "Kemanusiaan, pertahanan, dan keamanan maritim",
+        "hint": "Keselamatan warga di laut melibatkan kepedulian warga sekaligus aparat negara.",
+        "langkah": [
+          "Gotong royong penyelamatan mencerminkan sila kedua dan ketiga Pancasila.",
+          "Sinergi rakyat dan aparat negara memperkokoh ketahanan nasional."
+        ]
+      },
+      {
+        "tanya": "Saat rapat karang taruna desa pesisir membahas jadwal festival perahu hias, seorang anggota menyela dan mengejek usul peserta lain. Norma apakah yang dilanggar oleh perilaku tersebut?",
+        "opsi": [
+          "Norma perpajakan",
+          "Norma kesopanan dalam bermusyawarah",
+          "Norma lalu lintas udara"
+        ],
+        "kunci": "Norma kesopanan dalam bermusyawarah",
+        "hint": "Tata krama berbicara santun dan menghargai giliran bicara peserta rapat.",
+        "langkah": [
+          "Menghormati pendapat orang lain menjaga suasana musyawarah tetap sejuk dan produktif.",
+          "Mufakat mudah tercapai bila semua peserta menjaga sopan santun."
+        ]
+      },
+      {
+        "tanya": "Sejarah mencatat Deklarasi Djuanda 13 Desember 1957 memperjuangkan pengakuan dunia bahwa laut di antara pulau-pulau Indonesia adalah bagian tak terpisahkan dari wilayah NKRI. Hari tersebut diperingati sebagai apa?",
+        "opsi": [
+          "Hari Film Nasional",
+          "Hari Kebangkitan Ekonomi",
+          "Hari Nusantara"
+        ],
+        "kunci": "Hari Nusantara",
+        "hint": "Diperingati tiap 13 Desember untuk mengenang tonggak negara kepulauan Indonesia.",
+        "langkah": [
+          "Berkat Deklarasi Djuanda, wilayah NKRI menyatu utuh tanpa laut bebas yang memotong di tengah pulau-pulau kita.",
+          "Memahami sejarah ini menumbuhkan cinta tanah air bahari."
+        ]
+      }
+    ]
+  }
+]

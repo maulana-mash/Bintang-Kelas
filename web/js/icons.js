@@ -101,6 +101,28 @@ const paths = {
     '<path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />',
   'music-off':
     '<path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /><path d="m2 2 20 20" />',
+  fossil:
+    '<path d="M12 3a9 9 0 1 0 9 9 6 6 0 1 0-6-6 3 3 0 1 0 3 3" />',
+  sprout:
+    '<path d="M7 20h10" /><path d="M12 20v-9" /><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7Z" /><path d="M12 13c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6Z" />',
+  compass:
+    '<circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />',
+  cpu:
+    '<rect x="6" y="6" width="12" height="12" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />',
+  crown:
+    '<path d="M2 18h20l-2-11-5 5-3-7-3 7-5-5-2 11Z" /><path d="M4 21h16" />',
+  train:
+    '<rect x="5" y="3" width="14" height="14" rx="3" /><path d="M5 11h14" /><path d="M9 14h.01M15 14h.01" /><path d="m8 17-2 4M16 17l2 4M7 20h10" />',
+  film:
+    '<rect x="2" y="4" width="20" height="16" rx="2" /><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5" />',
+  award:
+    '<circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />',
+  backpack:
+    '<path d="M9 6V5a3 3 0 0 1 6 0v1M5 20V11a7 7 0 0 1 14 0v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z" /><path d="M8 21v-5h8v5M10 10h4" />',
+  'file-text':
+    '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 13h8M8 17h6M8 9h2" />',
+  'shield-check':
+    '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" />',
 };
 export function ico(name, size = 21, cls = '') {
   if (!paths[name]) throw Error('Ikon belum ada: ' + name);

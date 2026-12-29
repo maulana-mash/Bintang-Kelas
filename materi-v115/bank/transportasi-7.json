@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-transportasi-angka-7",
+    "soal": [
+      {
+        "tanya": "Kereta Tutu dari Peron Uap menempuh perjalanan dalam 5 jam dengan kecepatan 60 km/jam. Jika kecepatan dinaikkan menjadi 75 km/jam, berapa jam waktu tempuhnya?",
+        "opsi": [
+          "3,5 jam",
+          "6,25 jam",
+          "4 jam"
+        ],
+        "kunci": "4 jam",
+        "hint": "Perbandingan berbalik nilai: jarak = 5 x 60 = 300 km, lalu bagi 300 dengan 75.",
+        "langkah": [
+          "Jarak total = 5 x 60 = 300 km.",
+          "Waktu baru = 300 : 75 = 4 jam."
+        ]
+      },
+      {
+        "tanya": "Harga tiket kereta kelas eksekutif Rp240.000 diberi potongan 15% untuk rombongan pelajar. Berapa rupiah harga 1 tiket setelah potongan?",
+        "opsi": [
+          "Rp204.000",
+          "Rp225.000",
+          "Rp196.000"
+        ],
+        "kunci": "Rp204.000",
+        "hint": "Hitung 15% x 240.000 = Rp36.000, lalu kurangkan dari Rp240.000.",
+        "langkah": [
+          "Diskon = (15/100) x 240.000 = 15 x 2.400 = Rp36.000.",
+          "Harga bayar = 240.000 - 36.000 = Rp204.000."
+        ]
+      },
+      {
+        "tanya": "Pada peta jalur rel berskala 1 : 800.000, jarak Stasiun Surabaya ke kota tujuan adalah 15 cm. Berapa kilometer jarak sebenarnya?",
+        "opsi": [
+          "12 km",
+          "120 km",
+          "1.200 km"
+        ],
+        "kunci": "120 km",
+        "hint": "Kalikan 15 x 800.000 = 12.000.000 cm, lalu bagi 100.000.",
+        "langkah": [
+          "Jarak sebenarnya = 15 x 800.000 = 12.000.000 cm.",
+          "12.000.000 : 100.000 = 120 km."
+        ]
+      },
+      {
+        "tanya": "Dua rel lurus sejajar dipotong jalan raya miring membentuk pasangan sudut dalam sepihak. Jika sudut pertama 115 derajat, berapa derajat sudut dalam sepihak pasangannya?",
+        "opsi": [
+          "75 derajat",
+          "115 derajat",
+          "65 derajat"
+        ],
+        "kunci": "65 derajat",
+        "hint": "Jumlah dua sudut dalam sepihak pada garis sejajar selalu 180 derajat.",
+        "langkah": [
+          "Sudut dalam sepihak saling berpelurus (jumlah = 180 derajat).",
+          "180 - 115 = 65 derajat."
+        ]
+      },
+      {
+        "tanya": "Diagram lingkaran angkutan siswa SMP menunjukkan 90 derajat naik sepeda, 180 derajat naik bus, dan sisanya jalan kaki. Jika total 200 siswa, berapa siswa yang berjalan kaki?",
+        "opsi": [
+          "50 siswa",
+          "100 siswa",
+          "40 siswa"
+        ],
+        "kunci": "50 siswa",
+        "hint": "Sudut jalan kaki = 360 - (90 + 180) = 90 derajat = 1/4 lingkaran; hitung 1/4 x 200.",
+        "langkah": [
+          "Sudut jalan kaki = 360 - 270 = 90 derajat.",
+          "Jumlah siswa = (90/360) x 200 = 1/4 x 200 = 50 siswa."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-kata-7",
+    "soal": [
+      {
+        "tanya": "Di Halte Pelangi, Koko membaca berita: 'Pemerintah kota menambah 15 armada bus listrik ramah lingkungan untuk mengurangi kemacetan jam kerja.' Unsur berita apakah yang belum tampak pada kalimat teras itu?",
+        "opsi": [
+          "Siapa pelakunya",
+          "Kapan (waktu dimulainya penambahan armada)",
+          "Apa yang dilakukan"
+        ],
+        "kunci": "Kapan (waktu dimulainya penambahan armada)",
+        "hint": "Pemerintah kota (siapa), menambah 15 bus listrik (apa), mengurangi kemacetan (mengapa); cari unsur waktu.",
+        "langkah": [
+          "Kalimat belum menyebutkan tanggal atau bulan pelaksanaan (kapan).",
+          "Unsur waktu biasanya dilengkapi pada kalimat berikutnya dalam berita."
+        ]
+      },
+      {
+        "tanya": "Pada teks prosedur naik kereta komuter tertulis: 'Tempelkan kartu uang elektronik di gerbang masuk, tunggu palang terbuka, lalu melangkah cepat namun tertib.' Kata 'namun' menyatakan hubungan apa?",
+        "opsi": [
+          "Syarat",
+          "Sebab-akibat",
+          "Pertentangan yang menyeimbangkan dua cara gerak"
+        ],
+        "kunci": "Pertentangan yang menyeimbangkan dua cara gerak",
+        "hint": "Melangkah cepat agar antrean lancar, namun tetap tertib tidak mendorong.",
+        "langkah": [
+          "Konjungsi 'namun' menghubungkan dua sifat yang saling mengimbangi.",
+          "Membuat arahan prosedur jelas dan aman."
+        ]
+      },
+      {
+        "tanya": "Bacalah kalimat deskripsi Bandara Awan: 'Jendela kaca raksasa ruang tunggu memantulkan cahaya fajar, sementara pesawat putih meluncur pelan menuju landasan.' Latar waktu yang tergambar adalah kapan?",
+        "opsi": [
+          "Pagi hari menjelang matahari terbit (fajar)",
+          "Tengah malam gulita",
+          "Sore hari saat hujan deras"
+        ],
+        "kunci": "Pagi hari menjelang matahari terbit (fajar)",
+        "hint": "Perhatikan kata kunci 'cahaya fajar' pada kalimat deskripsi itu.",
+        "langkah": [
+          "Fajar adalah waktu dini hari menjelang terbitnya matahari di ufuk timur.",
+          "Diksi waktu memperkaya suasana teks deskripsi."
+        ]
+      },
+      {
+        "tanya": "Jika kepala stasiun mengirim surat dinas pemberitahuan perubahan jadwal kereta kepada kepala sekolah peserta karyawisata, bagian surat yang meringkas inti maksud surat di bawah nomor surat disebut apa?",
+        "opsi": [
+          "Salam penutup",
+          "Hal (perihal)",
+          "Tembusan"
+        ],
+        "kunci": "Hal (perihal)",
+        "hint": "Misalnya ditulis 'Hal: Perubahan Jadwal Keberangkatan Kereta'.",
+        "langkah": [
+          "Perihal atau hal memberi gambaran singkat topik surat dinas sejak awal dibaca.",
+          "Memudahkan penerima mengelompokkan surat resmi."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut yang ejaan gabungan kata dan istilah transportasinya baku sesuai EYD V?",
+        "opsi": [
+          "Kereta antar-kota itu beroprasi tepat waktu setiap hari.",
+          "Kereta antar kota itu beroperasi tepat waktu setiap hari.",
+          "Kereta antarkota itu beroperasi tepat waktu setiap hari."
+        ],
+        "kunci": "Kereta antarkota itu beroperasi tepat waktu setiap hari.",
+        "hint": "Bentuk terikat 'antar-' ditulis serangkai dengan kata berikutnya bila bukan huruf kapital ('antarkota', 'antarpulau').",
+        "langkah": [
+          "EYD V mengatur bentuk terikat seperti antar-, pasca-, dan non- dirangkai dengan kata dasar ('antarkota').",
+          "Kata bakunya juga 'beroperasi', bukan 'beroprasi'."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-explorer-7",
+    "soal": [
+      {
+        "tanya": "Read the Cloud Airport boarding steps: '1. Show your ticket and ID card. 2. Put your bag through the scanner. 3. Wait calmly at your boarding gate.' What do passengers do right after showing their ticket?",
+        "opsi": [
+          "Put their bag through the scanner",
+          "Board the airplane immediately",
+          "Buy a new ID card"
+        ],
+        "kunci": "Put their bag through the scanner",
+        "hint": "Lihat langkah nomor 2 tepat setelah langkah nomor 1.",
+        "langkah": [
+          "Scanner adalah mesin pemindai keamanan barang bawaan di bandara.",
+          "Mengikuti urutan prosedur membuat proses boarding cepat dan aman."
+        ]
+      },
+      {
+        "tanya": "Read the public sign on the city bus: 'PRIORITY SEATS FOR ELDERLY, PREGNANT WOMEN, AND PEOPLE WITH DISABILITIES.' Who should offer these seats if a pregnant woman boards?",
+        "opsi": [
+          "The bus driver",
+          "Healthy young passengers sitting in the priority seats",
+          "Elderly passengers"
+        ],
+        "kunci": "Healthy young passengers sitting in the priority seats",
+        "hint": "Penumpang muda yang sehat wajib mempersilakan penumpang prioritas duduk.",
+        "langkah": [
+          "Priority seats = kursi prioritas, elderly = lansia, pregnant women = ibu hamil.",
+          "Tanda ini menumbuhkan empati di transportasi umum."
+        ]
+      },
+      {
+        "tanya": "Complete the description of the Maglev train: 'It ... quietly above the track and reaches high speeds safely.'",
+        "opsi": [
+          "gliding",
+          "glide",
+          "glides"
+        ],
+        "kunci": "glides",
+        "hint": "Subjek tunggal 'It' pada Simple Present Tense sejajar dengan kata kerja 'reaches'.",
+        "langkah": [
+          "Glide = meluncur mulus; untuk subjek 'It' menjadi 'glides'.",
+          "Selaras dengan bentuk paralel 'reaches'."
+        ]
+      },
+      {
+        "tanya": "A traveler asks at Orange Ferry terminal, 'How long does the ferry take to cross the strait?' Choose the best answer.",
+        "opsi": [
+          "It takes about forty-five minutes.",
+          "It leaves from Pier 2.",
+          "Yes, the ferry is orange."
+        ],
+        "kunci": "It takes about forty-five minutes.",
+        "hint": "'How long' menanyakan durasi atau lama waktu perjalanan.",
+        "langkah": [
+          "'About forty-five minutes' menjawab lama penyeberangan selat (strait).",
+          "Dua pilihan lain menjawab lokasi dan warna."
+        ]
+      },
+      {
+        "tanya": "Complete the daily transport habit: 'Rani ... goes to school by bicycle because her house is only one kilometer away.' (sering/selalu)",
+        "opsi": [
+          "never",
+          "always",
+          "rarely"
+        ],
+        "kunci": "always",
+        "hint": "Karena jaraknya dekat hanya 1 km, ia rutin bersepeda setiap hari.",
+        "langkah": [
+          "Always = selalu, menunjukkan kebiasaan positif dan ramah lingkungan.",
+          "Never (tidak pernah) dan rarely (jarang) tidak cocok dengan alasan 'only one kilometer away'."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-sains-7",
+    "soal": [
+      {
+        "tanya": "Di Peron Uap, kereta mula-mula diam lalu dipercepat beraturan hingga mencapai kecepatan 20 m/s dalam waktu 10 detik. Berapa m/s2 percepatan kereta tersebut?",
+        "opsi": [
+          "0,5 m/s2",
+          "200 m/s2",
+          "2 m/s2"
+        ],
+        "kunci": "2 m/s2",
+        "hint": "Percepatan a = perubahan kecepatan dibagi selang waktu: (20 - 0) : 10.",
+        "langkah": [
+          "a = (vt - v0) : t = (20 - 0) : 10.",
+          "Hasilnya adalah 2 m/s2 (gerak lurus berubah beraturan dipercepat)."
+        ]
+      },
+      {
+        "tanya": "Sebuah kereta cepat menempuh 40 km pertama dalam 30 menit dan 80 km berikutnya dalam 1 jam. Berapa km/jam kelajuan rata-rata kereta selama seluruh perjalanan?",
+        "opsi": [
+          "80 km/jam",
+          "60 km/jam",
+          "90 km/jam"
+        ],
+        "kunci": "80 km/jam",
+        "hint": "Kelajuan rata-rata = jarak total (40 + 80 = 120 km) dibagi waktu total (0,5 + 1 = 1,5 jam).",
+        "langkah": [
+          "Jarak total = 120 km; waktu total = 1,5 jam.",
+          "Kelajuan rata-rata = 120 : 1,5 = 80 km/jam."
+        ]
+      },
+      {
+        "tanya": "Di Rel Kilat, kereta magnet memanfaatkan gaya tak sentuh (gaya magnet) untuk melayang dan bergerak. Manakah pasangan gaya lain yang juga termasuk gaya tak sentuh?",
+        "opsi": [
+          "Gaya otot dan gaya gesek ban",
+          "Gaya gravitasi dan gaya listrik statis",
+          "Gaya dorong tangan dan gaya pegas"
+        ],
+        "kunci": "Gaya gravitasi dan gaya listrik statis",
+        "hint": "Gaya tak sentuh bekerja antarobjek meski keduanya tidak bersentuhan langsung.",
+        "langkah": [
+          "Gaya gravitasi, gaya magnet, dan gaya listrik bekerja melalui medan tanpa kontak fisik.",
+          "Gaya otot, gesek, dan pegas termasuk gaya sentuh."
+        ]
+      },
+      {
+        "tanya": "Batang rel baja sepanjang 10 meter memuai saat suhu siang naik. Jika koefisien muai panjang baja adalah 0,000012/°C dan suhu naik 50°C, berapa sentimeter pertambahan panjang rel tersebut?",
+        "opsi": [
+          "0,06 cm",
+          "6 cm",
+          "0,6 cm"
+        ],
+        "kunci": "0,6 cm",
+        "hint": "Hitung delta L = L0 x alfa x delta T = 1.000 cm x 0,000012 x 50.",
+        "langkah": [
+          "L0 = 10 m = 1.000 cm.",
+          "delta L = 1.000 x 0,000012 x 50 = 0,012 x 50 = 0,6 cm (6 mm)."
+        ]
+      },
+      {
+        "tanya": "Asap kendaraan bermotor berbahan bakar fosil melepaskan gas karbon monoksida (CO) yang beracun dan partikel debu halus ke atmosfer. Pencemaran lingkungan jenis apakah yang ditimbulkan?",
+        "opsi": [
+          "Pencemaran udara yang mengganggu kesehatan saluran pernapasan",
+          "Pencemaran tanah oleh kompos",
+          "Penghijauan alami kota"
+        ],
+        "kunci": "Pencemaran udara yang mengganggu kesehatan saluran pernapasan",
+        "hint": "Emisi knalpot kendaraan adalah salah satu penyumbang terbesar polutan udara perkotaan.",
+        "langkah": [
+          "Gas CO mengikat hemoglobin darah sehingga menghambat pengangkutan oksigen tubuh.",
+          "Beralih ke angkutan umum listrik, sepeda, dan menanam pohon kota mengurangi pencemaran udara."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-harmoni-7",
+    "soal": [
+      {
+        "tanya": "Di Feri Jingga, penumpang dari pulau barat dan timur Indonesia berganti kapal dengan tertib dan saling membantu mengangkat koper lansia. Nilai keberagaman apa yang tampak hidup di ruang publik tersebut?",
+        "opsi": [
+          "Persaingan antardaerah",
+          "Kerukunan, empati, dan persatuan antarsuku dalam bingkai Bhinneka Tunggal Ika",
+          "Ketidakpedulian terhadap sesama"
+        ],
+        "kunci": "Kerukunan, empati, dan persatuan antarsuku dalam bingkai Bhinneka Tunggal Ika",
+        "hint": "Ruang transit umum mempertemukan warga dari berbagai suku dan menjadi tempat nyata menumbuhkan empati.",
+        "langkah": [
+          "Menolong lansia tanpa memandang asal daerah mengamalkan sila kedua dan ketiga Pancasila.",
+          "Perjalanan antarpulau pun terasa hangat dan aman."
+        ]
+      },
+      {
+        "tanya": "Mengapa seorang pelajar SMP berusia 13 tahun dilarang mengendarai sepeda motor di jalan raya meskipun sudah bisa mengemudikannya?",
+        "opsi": [
+          "Karena pelajar dilarang keluar rumah",
+          "Karena sepeda motor hanya boleh dipakai di rumah",
+          "Melanggar UU Lalu Lintas yang mensyaratkan kepemilikan SIM (usia minimal 17 tahun)"
+        ],
+        "kunci": "Melanggar UU Lalu Lintas yang mensyaratkan kepemilikan SIM (usia minimal 17 tahun)",
+        "hint": "Pengendara di bawah umur belum matang secara emosi maupun hukum untuk menghadapi risiko jalan raya.",
+        "langkah": [
+          "Mematuhi batas usia SIM melindungi keselamatan diri sendiri dan pengguna jalan lainnya.",
+          "Pelajar SMP dapat memakai sepeda, jalan kaki, angkutan umum, atau diantar orang tua."
+        ]
+      },
+      {
+        "tanya": "Jembatan Suramadu, jalan tol Trans-Sumatra, Trans-Jawa, hingga pelabuhan di Papua dibangun untuk menghubungkan karakteristik daerah-daerah di Indonesia. Apa dampak sosial-ekonomi utamanya?",
+        "opsi": [
+          "Memperlancar arus barang dan mobilitas warga sehingga memperkecil kesenjangan antardaerah",
+          "Memutus interaksi antarprovinsi",
+          "Menghilangkan pasar tradisional daerah"
+        ],
+        "kunci": "Memperlancar arus barang dan mobilitas warga sehingga memperkecil kesenjangan antardaerah",
+        "hint": "Akses cepat menurunkan biaya logistik dan membuka peluang ekonomi daerah.",
+        "langkah": [
+          "Pemerataan konektivitas mewujudkan keadilan sosial bagi seluruh rakyat Indonesia.",
+          "Persatuan wilayah NKRI pun makin kokoh."
+        ]
+      },
+      {
+        "tanya": "Saat menunggu di Halte Pelangi yang penuh, seseorang memutar video bervolume sangat keras tanpa earphone sehingga mengganggu penumpang lain. Norma apakah yang terabaikan?",
+        "opsi": [
+          "Norma perdagangan internasional",
+          "Norma kesopanan dan tenggang rasa di ruang publik",
+          "Norma perpajakan"
+        ],
+        "kunci": "Norma kesopanan dan tenggang rasa di ruang publik",
+        "hint": "Kenyamanan ruang umum dijaga dengan menghormati ketenangan orang di sekitar kita.",
+        "langkah": [
+          "Memakai earphone atau mengecilkan suara ponsel adalah bentuk adab digital di tempat umum.",
+          "Saling tenggang rasa mencegah ketegangan antarpenumpang."
+        ]
+      },
+      {
+        "tanya": "Dalam kegiatan OSIS membuat kampanye 'Tertib Lalu Lintas dan Gemar Naik Angkutan Umum', siswa bekerja sama dengan pihak kepolisian dan dinas perhubungan setempat. Bentuk kerja sama ini menunjukkan apa?",
+        "opsi": [
+          "Kegiatan tanpa manfaat sosial",
+          "Pengambilalihan tugas polisi oleh siswa",
+          "Partisipasi aktif pelajar bersama instansi pemerintah membangun budaya taat hukum"
+        ],
+        "kunci": "Partisipasi aktif pelajar bersama instansi pemerintah membangun budaya taat hukum",
+        "hint": "Budaya sadar hukum tumbuh paling kuat saat masyarakat dan pemerintah berkolaborasi.",
+        "langkah": [
+          "Edukasi sejak usia SMP menekan angka kecelakaan lalu lintas di masa depan.",
+          "Pelajar menjadi duta keselamatan di keluarga dan sekolah."
+        ]
+      }
+    ]
+  }
+]

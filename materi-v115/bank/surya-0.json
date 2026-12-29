@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-surya-angka-0",
+    "soal": [
+      {
+        "tanya": "Di Istana Emas ada 4 lentera menyala dan 2 lentera belum menyala. Berapa lentera semuanya?",
+        "opsi": [
+          "5",
+          "7",
+          "6"
+        ],
+        "kunci": "6",
+        "hint": "Angkat 4 jari lalu tambah 2 jari lagi.",
+        "langkah": [
+          "4 ditambah 2 menjadi 6.",
+          "Jadi ada 6 lentera di Istana Emas."
+        ]
+      },
+      {
+        "tanya": "Suri punya 3 mahkota kecil dan Koko punya 1 mahkota kecil. Siapa yang mahkotanya lebih banyak?",
+        "opsi": [
+          "Suri",
+          "Koko",
+          "Sama banyak"
+        ],
+        "kunci": "Suri",
+        "hint": "Bandingkan jumlah 3 dengan 1.",
+        "langkah": [
+          "Tiga lebih banyak daripada satu.",
+          "Jadi mahkota milik Suri lebih banyak."
+        ]
+      },
+      {
+        "tanya": "Matahari di langit tampak bulat bersinar. Manakah benda yang berbentuk lingkaran?",
+        "opsi": [
+          "Penggaris lurus",
+          "Piring bundar",
+          "Buku gambar"
+        ],
+        "kunci": "Piring bundar",
+        "hint": "Cari benda yang tepinya melingkar utuh tanpa sudut.",
+        "langkah": [
+          "Piring bundar berbentuk lingkaran seperti matahari.",
+          "Penggaris dan buku gambar punya sudut lurus."
+        ]
+      },
+      {
+        "tanya": "Di meja istana ada 8 keping emas lalu 3 keping disimpan ke kotak. Berapa keping emas yang masih di meja?",
+        "opsi": [
+          "4 keping",
+          "6 keping",
+          "5 keping"
+        ],
+        "kunci": "5 keping",
+        "hint": "Hitung mundur 3 langkah dari angka 8: 7, 6, ...",
+        "langkah": [
+          "8 dikurangi 3 sama dengan 5.",
+          "Masih ada 5 keping emas di meja."
+        ]
+      },
+      {
+        "tanya": "Lampu taman istana berderet warna: oranye, kuning, oranye, kuning. Lampu selanjutnya warna apa?",
+        "opsi": [
+          "Oranye",
+          "Ungu",
+          "Hitam"
+        ],
+        "kunci": "Oranye",
+        "hint": "Dua warna ini selalu menyala bergantian satu per satu.",
+        "langkah": [
+          "Polanya oranye lalu kuning.",
+          "Setelah kuning, giliran warna oranye."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-kata-0",
+    "soal": [
+      {
+        "tanya": "Di halaman buku zamrud ada gambar matahari terbit. Kapan matahari mulai terbit?",
+        "opsi": [
+          "Tengah malam",
+          "Pagi hari",
+          "Saat tidur nyenyak"
+        ],
+        "kunci": "Pagi hari",
+        "hint": "Waktu saat kita bangun tidur dan langit mulai terang.",
+        "langkah": [
+          "Matahari terbit di sebelah timur pada pagi hari.",
+          "Pagi hari adalah awal kegiatan kita."
+        ]
+      },
+      {
+        "tanya": "Kata 'emas' dimulai dengan huruf vokal apa?",
+        "opsi": [
+          "I",
+          "O",
+          "E"
+        ],
+        "kunci": "E",
+        "hint": "Dengarkan bunyi paling awal dari kata e-mas.",
+        "langkah": [
+          "Kata emas diawali huruf E.",
+          "Pengucapannya e-mas."
+        ]
+      },
+      {
+        "tanya": "Ruangan istana terang saat lampu menyala, lalu menjadi apa ketika semua lampu dimatikan malam hari?",
+        "opsi": [
+          "Gelap",
+          "Basah",
+          "Berat"
+        ],
+        "kunci": "Gelap",
+        "hint": "Lawan kata dari terang.",
+        "langkah": [
+          "Tanpa cahaya, ruangan menjadi gelap.",
+          "Gelap adalah lawan kata dari terang."
+        ]
+      },
+      {
+        "tanya": "Dengarkan kisah buku zamrud: 'Burung api hinggap di menara tinggi.' Hewan apa yang disebut dalam kisah itu?",
+        "opsi": [
+          "Ikan mas",
+          "Burung api",
+          "Kelinci"
+        ],
+        "kunci": "Burung api",
+        "hint": "Ingat nama hewan di awal kalimat tadi.",
+        "langkah": [
+          "Kalimat menceritakan burung api yang hinggap di menara.",
+          "Burung api adalah sahabat Koko di Istana Senja."
+        ]
+      },
+      {
+        "tanya": "Berapa tepukan suku kata pada kata 'si-nar'?",
+        "opsi": [
+          "3 tepukan",
+          "1 tepukan",
+          "2 tepukan"
+        ],
+        "kunci": "2 tepukan",
+        "hint": "Tepuk pelan saat menyebut si lalu nar.",
+        "langkah": [
+          "Si-nar terdiri atas 2 bunyi suku kata.",
+          "Jadi ada 2 tepukan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-explorer-0",
+    "soal": [
+      {
+        "tanya": "Penjelajah langit menunjuk matahari dan berkata 'Sun!'. Apa arti 'Sun'?",
+        "opsi": [
+          "Matahari",
+          "Awan",
+          "Hujan"
+        ],
+        "kunci": "Matahari",
+        "hint": "Benda terang di langit siang hari.",
+        "langkah": [
+          "Sun dalam bahasa Inggris berarti matahari.",
+          "Sinar matahari membuat bumi hangat."
+        ]
+      },
+      {
+        "tanya": "Pagi hari di Istana Senja, Koko menyapa 'Good morning!'. Kapan sapaan itu dipakai?",
+        "opsi": [
+          "Saat malam hari",
+          "Saat pagi hari",
+          "Saat hujan lebat"
+        ],
+        "kunci": "Saat pagi hari",
+        "hint": "Morning berarti pagi.",
+        "langkah": [
+          "Good morning artinya selamat pagi.",
+          "Kita mengucapkannya saat bertemu di pagi hari."
+        ]
+      },
+      {
+        "tanya": "Mahkota emas Pangeran Surya berwarna kuning keemasan. Apa bahasa Inggris untuk emas?",
+        "opsi": [
+          "Tree",
+          "Milk",
+          "Gold"
+        ],
+        "kunci": "Gold",
+        "hint": "Warnanya berkilau kuning seperti medali juara satu.",
+        "langkah": [
+          "Gold dalam bahasa Inggris berarti emas.",
+          "Milk berarti susu dan tree berarti pohon."
+        ]
+      },
+      {
+        "tanya": "Koko menghitung lima awan cerah di langit. Angka lima dalam bahasa Inggris adalah apa?",
+        "opsi": [
+          "Five",
+          "Two",
+          "One"
+        ],
+        "kunci": "Five",
+        "hint": "Hitung dengan jari satu tangan: one, two, three, four, ...",
+        "langkah": [
+          "Five berarti lima.",
+          "Satu tangan kita memiliki five fingers (lima jari)."
+        ]
+      },
+      {
+        "tanya": "Penjelajah langit menunjuk langit biru cerah dan berkata 'Sky'. Apa arti 'Sky'?",
+        "opsi": [
+          "Tanah",
+          "Langit",
+          "Laut"
+        ],
+        "kunci": "Langit",
+        "hint": "Tempat awan, matahari, dan bintang berada di atas kita.",
+        "langkah": [
+          "Sky dalam bahasa Inggris berarti langit.",
+          "Blue sky berarti langit biru."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-sains-0",
+    "soal": [
+      {
+        "tanya": "Saat Koko berdiri di bawah sinar matahari di halaman, muncul bentuk hitam tubuh Koko di tanah. Bentuk itu disebut apa?",
+        "opsi": [
+          "Salju",
+          "Pelangi",
+          "Bayangan"
+        ],
+        "kunci": "Bayangan",
+        "hint": "Bentuk gelap yang selalu ikut bergerak saat kita berjalan di bawah cahaya.",
+        "langkah": [
+          "Bayangan muncul saat tubuh kita menghalangi cahaya.",
+          "Di bawah sinar matahari atau lampu, bayangan terlihat jelas."
+        ]
+      },
+      {
+        "tanya": "Ibu menjemur baju basah di halaman yang terkena sinar matahari. Lama-lama baju basah menjadi apa?",
+        "opsi": [
+          "Kering",
+          "Membeku",
+          "Makin basah"
+        ],
+        "kunci": "Kering",
+        "hint": "Panas matahari membuat air pada baju menguap ke udara.",
+        "langkah": [
+          "Panas matahari membantu mengeringkan pakaian basah.",
+          "Matahari adalah sumber energi panas alami."
+        ]
+      },
+      {
+        "tanya": "Benda manakah yang bisa memantulkan wajah Koko saat Koko bercermin di menara?",
+        "opsi": [
+          "Batu bata",
+          "Cermin kaca",
+          "Kain handuk"
+        ],
+        "kunci": "Cermin kaca",
+        "hint": "Benda mengilap yang biasa ada di kamar untuk merapikan rambut.",
+        "langkah": [
+          "Cermin memantulkan cahaya sehingga bayangan wajah kita terlihat jelas.",
+          "Batu bata dan handuk tidak memantulkan gambar wajah."
+        ]
+      },
+      {
+        "tanya": "Saat siang sangat panas terik, benda mana yang melindungi kepala Koko ketika berjalan di luar?",
+        "opsi": [
+          "Sepatu roda",
+          "Selimut tebal",
+          "Topi atau payung"
+        ],
+        "kunci": "Topi atau payung",
+        "hint": "Benda yang menaungi kepala dari sinar terik matahari.",
+        "langkah": [
+          "Topi dan payung melindungi kepala dan mata dari panas matahari.",
+          "Minum air putih juga penting saat cuaca panas."
+        ]
+      },
+      {
+        "tanya": "Ketika hujan mulai reda dan matahari bersinar lagi, lengkungan warna-warni indah kadang muncul di langit. Apa namanya?",
+        "opsi": [
+          "Pelangi",
+          "Kabut",
+          "Awan gelap"
+        ],
+        "kunci": "Pelangi",
+        "hint": "Warnanya merah, jingga, kuning, hijau, biru, nila, ungu.",
+        "langkah": [
+          "Pelangi terbentuk saat cahaya matahari melewati titik-titik air hujan.",
+          "Warna-warnanya tampak melengkung indah di langit."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-harmoni-0",
+    "soal": [
+      {
+        "tanya": "Warga Istana Senja ingin bermain bersama. Ada yang mau main lompat tali, ada yang mau menggambar. Bagaimana cara memilih yang adil?",
+        "opsi": [
+          "Berteriak sampai teman menangis",
+          "Berbicara baik-baik lalu bergantian main keduanya",
+          "Merusak gambar milik teman"
+        ],
+        "kunci": "Berbicara baik-baik lalu bergantian main keduanya",
+        "hint": "Dengan bergantian, semua anak bisa menikmati permainan kesukaannya.",
+        "langkah": [
+          "Berbicara tenang dan bergantian membuat semua anak senang.",
+          "Tidak ada teman yang merasa ditinggalkan."
+        ]
+      },
+      {
+        "tanya": "Koko diberi 2 kue madu untuk dimakan berdua bersama Suri. Bagaimana cara membaginya dengan adil?",
+        "opsi": [
+          "Membuang kue ke taman",
+          "Koko ambil 2 kue semuanya",
+          "Koko 1 kue dan Suri 1 kue"
+        ],
+        "kunci": "Koko 1 kue dan Suri 1 kue",
+        "hint": "Adil berarti masing-masing mendapat bagian yang sama.",
+        "langkah": [
+          "Dua kue dibagi dua menjadi masing-masing 1 kue.",
+          "Berbagi adil membuat persahabatan makin erat."
+        ]
+      },
+      {
+        "tanya": "Saat keluar dari kamar siang hari yang sudah terang benderang, apa yang sebaiknya dilakukan pada lampu kamar?",
+        "opsi": [
+          "Mematikan lampu agar hemat listrik",
+          "Menyalakan semua lampu di rumah",
+          "Membiarkan lampu menyala terus"
+        ],
+        "kunci": "Mematikan lampu agar hemat listrik",
+        "hint": "Siang hari sudah terang oleh cahaya matahari.",
+        "langkah": [
+          "Mematikan lampu yang tidak dipakai adalah kebiasaan hemat energi.",
+          "Tindakan kecil ini membantu menjaga bumi."
+        ]
+      },
+      {
+        "tanya": "Teman Koko sedang bercerita di depan kelas kecil Istana Senja. Apa sikap pendengar yang sopan?",
+        "opsi": [
+          "Menutup telinga sambil berteriak",
+          "Duduk tenang dan mendengarkan sampai selesai",
+          "Berjalan keluar ruangan"
+        ],
+        "kunci": "Duduk tenang dan mendengarkan sampai selesai",
+        "hint": "Kita juga ingin didengarkan saat giliran kita bercerita.",
+        "langkah": [
+          "Mendengarkan dengan tenang menunjukkan rasa hormat kepada teman.",
+          "Suasana kelas pun terasa nyaman."
+        ]
+      },
+      {
+        "tanya": "Jika kita selesai meminjam buku gambar di perpustakaan, di mana buku itu harus dikembalikan?",
+        "opsi": [
+          "Di halaman luar rumah",
+          "Di bawah kasur",
+          "Di rak buku tempat asalnya"
+        ],
+        "kunci": "Di rak buku tempat asalnya",
+        "hint": "Mengembalikan ke tempat semula memudahkan teman lain membaca.",
+        "langkah": [
+          "Menaruh buku kembali ke raknya menjaga kerapian dan tanggung jawab.",
+          "Buku pun tetap awet dan tidak hilang."
+        ]
+      }
+    ]
+  }
+]

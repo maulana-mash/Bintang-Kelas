@@ -36,7 +36,13 @@ const bridgeMock = require('./bridge-mock.cjs');
     await desktop.click('#profile');
     await desktop.fill('#name', 'Kiki');
     await desktop.click('#profileForm button[type=submit]');
-    await desktop.click('.launchBtn');
+    await desktop.click('#profil .back');
+    // Test migration of a 1.8 score before adding the remaining three stars.
+    await desktop.evaluate(()=>localStorage.setItem('bk_progres_v1',JSON.stringify({
+      'G-test1':{benar:3,total:3,stars:3,ts:123},
+      'G-test2':{benar:2,total:3,stars:2,ts:124}
+    })));
+    await desktop.goto(url('web/Bintang-Kelas.html')+'#/misi/angka/0/3');
     for (const i of [1, 0, 2]) {
       await desktop.click('[data-opt="' + i + '"]');
       await desktop.click('#next');
@@ -60,7 +66,7 @@ const bridgeMock = require('./bridge-mock.cjs');
       const file = { name: 'koko.json', mimeType: 'application/json', buffer: bytes };
       const open = async () => {
         await p.click('#profile');
-        if (!(await p.locator('#copyPanel[open]').count())) await p.click('#copyPanel summary');
+        await p.waitForSelector('#app #profil'); if (!(await p.locator('#copyPanel[open]').count())) await p.click('#copyPanel summary');
       };
       assert.ok(await p.locator('html.onPhone.' + os).count());
       await open();
@@ -69,9 +75,9 @@ const bridgeMock = require('./bridge-mock.cjs');
       assert.equal(await p.getAttribute('html', 'data-look'), 'orbit');
       await p.setInputFiles('#loadBackup', file);
       await p.waitForSelector('html[data-look=laut] .world');
-      await p.waitForSelector('dialog#profil', { state: 'hidden' });
+      await p.waitForSelector('#profil', { state: 'hidden' });
       assert.equal(await p.textContent('[data-balance]'), '0');
-      assert.equal(await p.locator('.miniStars .done').count(), 1);
+      assert.equal(await p.locator('.miniStars .done').count(), 0);
       await p.evaluate(async () => {
         await KokoDevice.flush();
         localStorage.clear();
@@ -83,7 +89,7 @@ const bridgeMock = require('./bridge-mock.cjs');
         await p.screenshot({ path: process.env.PREVIEW, animations: 'disabled' });
       await open();
       await p.setInputFiles('#loadBackup', file);
-      await p.waitForSelector('dialog#profil', { state: 'hidden' });
+      await p.waitForSelector('#profil', { state: 'hidden' });
       await open();
       await p.click('#saveBackup');
       const out = JSON.parse(await p.evaluate(() => calls['KokoTools.save'].data));
@@ -140,3 +146,4 @@ const bridgeMock = require('./bridge-mock.cjs');
     await b.close();
   }
 })();
+

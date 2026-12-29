@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-transportasi-angka-4",
+    "soal": [
+      {
+        "tanya": "Kereta Tutu menempuh jarak 240 kilometer dari Surabaya ke kota tujuan dalam waktu 4 jam dengan kecepatan tetap. Berapa kilometer jarak yang ditempuh kereta setiap 1 jam?",
+        "opsi": [
+          "80 km",
+          "50 km",
+          "60 km"
+        ],
+        "kunci": "60 km",
+        "hint": "Bagi jarak total (240 km) dengan lama perjalanan (4 jam).",
+        "langkah": [
+          "Kecepatan = 240 : 4.",
+          "Hasilnya adalah 60 km per jam."
+        ]
+      },
+      {
+        "tanya": "Jadwal bus di Halte Pelangi mencatat: bus jalur A tiba tiap 12 menit dan bus jalur B tiap 18 menit. Jika pukul 06.00 keduanya berangkat bersama, pukul berapa berangkat bersama lagi?",
+        "opsi": [
+          "06.36",
+          "06.30",
+          "06.48"
+        ],
+        "kunci": "06.36",
+        "hint": "Cari KPK dari 12 dan 18, lalu tambahkan menitnya ke pukul 06.00.",
+        "langkah": [
+          "Kelipatan 12: 12, 24, 36; kelipatan 18: 18, 36.",
+          "KPK(12, 18) = 36 menit, sehingga 06.00 + 36 menit = 06.36."
+        ]
+      },
+      {
+        "tanya": "Kereta senja berangkat pukul 14.35 dan tiba di stasiun akhir pukul 17.20. Berapa lama perjalanan kereta senja tersebut?",
+        "opsi": [
+          "3 jam 15 menit",
+          "2 jam 45 menit",
+          "2 jam 15 menit"
+        ],
+        "kunci": "2 jam 45 menit",
+        "hint": "Dari 14.35 ke 16.35 adalah 2 jam, lalu hitung sisa menit dari 16.35 ke 17.20.",
+        "langkah": [
+          "14.35 ke 16.35 = 2 jam.",
+          "16.35 ke 17.00 = 25 menit, lalu 25 + 20 = 45 menit; total 2 jam 45 menit."
+        ]
+      },
+      {
+        "tanya": "Panjang lintasan uji kereta magnet adalah 2,5 kilometer. Berapa meter panjang lintasan uji tersebut?",
+        "opsi": [
+          "25.000 meter",
+          "250 meter",
+          "2.500 meter"
+        ],
+        "kunci": "2.500 meter",
+        "hint": "Ingat 1 kilometer = 1.000 meter; kalikan 2,5 dengan 1.000.",
+        "langkah": [
+          "2 km = 2.000 m dan 0,5 km = 500 m.",
+          "2.000 + 500 = 2.500 meter."
+        ]
+      },
+      {
+        "tanya": "Sebuah kapal feri mengangkut 168 penumpang yang terdiri atas 3/4 penumpang dewasa dan sisanya anak-anak. Berapa banyak penumpang anak-anak di kapal feri itu?",
+        "opsi": [
+          "42 anak",
+          "126 anak",
+          "56 anak"
+        ],
+        "kunci": "42 anak",
+        "hint": "Jika dewasa 3/4 bagian, maka anak-anak adalah 1/4 bagian dari 168.",
+        "langkah": [
+          "Bagian anak-anak: 1 - 3/4 = 1/4.",
+          "1/4 x 168 = 168 : 4 = 42 anak."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-kata-4",
+    "soal": [
+      {
+        "tanya": "Bacalah pengumuman di Halte Pelangi: 'Berhubung ada perbaikan jalan di Simpang Tiga, bus jalur hijau sementara dialihkan melewati Jalan Melati.' Apa penyebab pengalihan jalur bus itu?",
+        "opsi": [
+          "Bus jalur hijau kehabisan kursi",
+          "Ada perbaikan jalan di Simpang Tiga",
+          "Jalan Melati ditutup total"
+        ],
+        "kunci": "Ada perbaikan jalan di Simpang Tiga",
+        "hint": "Perhatikan alasan yang diawali kata 'Berhubung' di awal pengumuman.",
+        "langkah": [
+          "Kata 'berhubung' menyatakan sebab atau alasan pengalihan rute.",
+          "Penyebabnya adalah perbaikan jalan di Simpang Tiga."
+        ]
+      },
+      {
+        "tanya": "Pada kalimat 'Penumpang membeli tiket kereta secara tertib di loket.', pola struktur kalimatnya adalah apa?",
+        "opsi": [
+          "K tempat - S - O",
+          "O - P - S",
+          "S - P - O - K cara - K tempat"
+        ],
+        "kunci": "S - P - O - K cara - K tempat",
+        "hint": "Penumpang (S), membeli (P), tiket kereta (O), secara tertib (K cara), di loket (K tempat).",
+        "langkah": [
+          "Semua unsur kalimat tersusun runtut sesuai kaidah baku bahasa Indonesia.",
+          "Kalimat ini juga tergolong kalimat aktif transitif."
+        ]
+      },
+      {
+        "tanya": "Kata dasar 'tumpang' yang mendapat imbuhan 'pe-' menjadi sebutan bagi orang yang naik kendaraan umum. Bentuk baku katanya adalah apa?",
+        "opsi": [
+          "Penumpang",
+          "Petumpang",
+          "Pentumpang"
+        ],
+        "kunci": "Penumpang",
+        "hint": "Huruf 't' di awal kata dasar luluh menjadi 'n' saat bertemu awalan pe-.",
+        "langkah": [
+          "Sama seperti awalan me-, awalan pe- meluluhkan huruf K-T-S-P.",
+          "Pe- + tumpang menjadi 'penumpang'."
+        ]
+      },
+      {
+        "tanya": "Perhatikan dua kalimat berikut: (1) 'Kereta tiba di stasiun tepat waktu.' (2) 'Ia merasa waktu tunggu terasa lama saat antre.' Manakah pernyataan benar tentang kata 'tepat waktu'?",
+        "opsi": [
+          "Bermakna berangkat esok hari",
+          "Bermakna sesuai jadwal yang telah ditetapkan tanpa terlambat",
+          "Bermakna kereta berhenti di tengah rel"
+        ],
+        "kunci": "Bermakna sesuai jadwal yang telah ditetapkan tanpa terlambat",
+        "hint": "Tepat waktu adalah ciri disiplin pelayanan transportasi umum.",
+        "langkah": [
+          "Tepat waktu berarti datang atau berangkat persis sesuai jadwal.",
+          "Disiplin waktu memudahkan penumpang merencanakan perjalanan."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat petunjuk keselamatan transportasi yang paling efektif untuk papan pengumuman kapal feri?",
+        "opsi": [
+          "Jaket pelampung di bawah kursi warnanya jingga terang.",
+          "Semua para penumpang-penumpang sekalian harap memakai jaket pelampung dan juga mengikuti arahan.",
+          "Kenakan jaket pelampung dan ikuti arahan awak kapal saat keadaan darurat."
+        ],
+        "kunci": "Kenakan jaket pelampung dan ikuti arahan awak kapal saat keadaan darurat.",
+        "hint": "Hindari pemborosan kata seperti 'semua para penumpang-penumpang'.",
+        "langkah": [
+          "Kalimat efektif ringkas, tegas, dan langsung mudah dipahami saat darurat.",
+          "Opsi kedua tidak efektif karena mengulang kata jamak berlebihan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-explorer-4",
+    "soal": [
+      {
+        "tanya": "At Cloud Airport, Koko compares travel speeds: 'An airplane is faster than a train, and a train is faster than a bicycle.' Which vehicle is the slowest?",
+        "opsi": [
+          "A bicycle",
+          "A train",
+          "An airplane"
+        ],
+        "kunci": "A bicycle",
+        "hint": "'Slowest' berarti paling lambat.",
+        "langkah": [
+          "Urutan dari tercepat ke terlambat: airplane, train, bicycle.",
+          "Jadi yang paling lambat (the slowest) adalah a bicycle (sepeda)."
+        ]
+      },
+      {
+        "tanya": "Read the boarding pass note: 'Boarding time: 09.45. Please be at Gate 6 fifteen minutes earlier.' Pukul berapakah penumpang diminta sudah ada di Gate 6?",
+        "opsi": [
+          "10.00",
+          "09.30",
+          "09.15"
+        ],
+        "kunci": "09.30",
+        "hint": "'Fifteen minutes earlier' berarti 15 menit lebih awal dari 09.45.",
+        "langkah": [
+          "09.45 dikurangi 15 menit = 09.30.",
+          "Datang lebih awal mencegah ketinggalan pesawat."
+        ]
+      },
+      {
+        "tanya": "Complete the airport announcement: 'Passengers for Flight 204 ... boarding now at Gate 3.'",
+        "opsi": [
+          "has",
+          "is",
+          "are"
+        ],
+        "kunci": "are",
+        "hint": "Subjeknya jamak ('Passengers') dan kata kerjanya 'boarding' (V-ing).",
+        "langkah": [
+          "Present Continuous untuk subjek jamak memakai 'are + V-ing'.",
+          "'Are boarding now' artinya sedang naik ke pesawat sekarang."
+        ]
+      },
+      {
+        "tanya": "Read the traffic sign: 'Pedestrians must cross the street at the zebra crossing.' Who are 'pedestrians'?",
+        "opsi": [
+          "Pejalan kaki",
+          "Pengemudi truk",
+          "Pilot pesawat"
+        ],
+        "kunci": "Pejalan kaki",
+        "hint": "Orang-orang yang menyeberang jalan memakai zebra cross.",
+        "langkah": [
+          "Pedestrian berarti pejalan kaki.",
+          "Aturan ini menjaga keselamatan pejalan kaki saat menyeberang jalan."
+        ]
+      },
+      {
+        "tanya": "Complete the sentence about daily commute: 'My father ... the commuter train to his office every weekday.'",
+        "opsi": [
+          "taking",
+          "takes",
+          "take"
+        ],
+        "kunci": "takes",
+        "hint": "Kebiasaan tiap hari kerja ('every weekday') dengan subjek tunggal ('My father') memakai V1 + -s.",
+        "langkah": [
+          "'Take the train' berarti naik kereta.",
+          "Untuk subjek tunggal 'My father', kata kerja menjadi 'takes'."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-sains-4",
+    "soal": [
+      {
+        "tanya": "Di Rel Kilat, kereta maglev melayang beberapa milimeter di atas rel berkat gaya tolak magnet kuat. Apa pengaruh fisika utama dari hilangnya sentuhan langsung antara roda dan rel?",
+        "opsi": [
+          "Kereta tidak memerlukan listrik sama sekali",
+          "Gaya gravitasi Bumi hilang seluruhnya",
+          "Gaya gesek permukaan nyaris hilang sehingga kereta melaju sangat cepat dan senyap"
+        ],
+        "kunci": "Gaya gesek permukaan nyaris hilang sehingga kereta melaju sangat cepat dan senyap",
+        "hint": "Gesekan roda-rel adalah penghambat utama kecepatan dan sumber suara bising pada kereta biasa.",
+        "langkah": [
+          "Tanpa gesekan mekanis roda-rel, hambatan gerak berkurang drastis.",
+          "Kereta magnet pun melaju sangat mulus, cepat, dan minim getaran."
+        ]
+      },
+      {
+        "tanya": "Koko menguji elektromagnet sederhana di Rel Kilat dengan melilitkan kawat tembaga pada paku besi lalu menyambungkannya ke baterai. Paku besi pun menarik klip kertas. Apa yang terjadi saat kabel baterai dilepas?",
+        "opsi": [
+          "Sifat kemagnetan paku besi segera hilang sehingga klip kertas jatuh",
+          "Paku besi berubah menjadi magnet permanen selamanya",
+          "Klip kertas meleleh"
+        ],
+        "kunci": "Sifat kemagnetan paku besi segera hilang sehingga klip kertas jatuh",
+        "hint": "Elektromagnet hanya bersifat magnet selama dialiri arus listrik.",
+        "langkah": [
+          "Sifat magnet sementara yang bisa dinyalakan dan dimatikan dengan listrik inilah keunggulan elektromagnet.",
+          "Elektromagnet dipakai pada bel listrik, derek besi, dan sistem kereta maglev."
+        ]
+      },
+      {
+        "tanya": "Bentuk bagian depan pesawat terbang dan kereta cepat dibuat meruncing halus (aerodinamis). Apa tujuan sains dari bentuk meruncing tersebut?",
+        "opsi": [
+          "Agar pesawat terlihat lebih berat",
+          "Mengurangi hambatan udara saat melaju berkecepatan tinggi sehingga lebih cepat dan hemat energi",
+          "Agar menangkap angin sebanyak mungkin untuk berhenti"
+        ],
+        "kunci": "Mengurangi hambatan udara saat melaju berkecepatan tinggi sehingga lebih cepat dan hemat energi",
+        "hint": "Bandingkan bentuk hidung pesawat yang lancip dengan kotak persegi datar saat menembus angin.",
+        "langkah": [
+          "Bentuk aerodinamis membelah aliran udara dengan mulus sehingga gaya hambat udara kecil.",
+          "Efisiensi bahan bakar atau listrik pun meningkat."
+        ]
+      },
+      {
+        "tanya": "Mengapa penggunaan transportasi umum seperti bus kota dan kereta listrik membantu menjaga kualitas udara perkotaan dibanding semua orang memakai kendaraan pribadi masing-masing?",
+        "opsi": [
+          "Karena kendaraan pribadi tidak punya roda",
+          "Karena bus dan kereta tidak pernah berhenti di halte",
+          "Satu bus atau kereta mengangkut banyak orang sekaligus sehingga mengurangi macet dan asap"
+        ],
+        "kunci": "Satu bus atau kereta mengangkut banyak orang sekaligus sehingga mengurangi macet dan asap",
+        "hint": "Bandingkan jumlah asap dari 40 mobil dengan 1 bus atau kereta listrik.",
+        "langkah": [
+          "Angkutan umum massal menekan konsumsi bahan bakar per penumpang.",
+          "Udara kota menjadi lebih bersih dan kemacetan berkurang."
+        ]
+      },
+      {
+        "tanya": "Saat kapal feri berlayar melintasi selat, baling-baling kapal mendorong air ke arah belakang sehingga badan kapal melaju ke depan. Prinsip gaya aksi-reaksi ini menunjukkan apa?",
+        "opsi": [
+          "Dorongan air ke belakang menghasilkan gaya dorong berlawanan arah yang menggerakkan kapal ke depan",
+          "Air menarik kapal mundur ke pelabuhan",
+          "Kapal bergerak tanpa gaya apa pun"
+        ],
+        "kunci": "Dorongan air ke belakang menghasilkan gaya dorong berlawanan arah yang menggerakkan kapal ke depan",
+        "hint": "Sama seperti saat kamu berenang: tangan mendorong air ke belakang agar tubuh meluncur ke depan.",
+        "langkah": [
+          "Setiap gaya aksi menimbulkan gaya reaksi yang sama besar dan berlawanan arah.",
+          "Baling-baling kapal dan dayung memanfaatkan prinsip gaya ini."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-harmoni-4",
+    "soal": [
+      {
+        "tanya": "Di Feri Jingga dan transportasi umum lainnya terdapat kursi prioritas bagi lansia, ibu hamil, ibu membawa balita, dan penyandang disabilitas. Nilai Pancasila apakah yang mendasari aturan kursi prioritas?",
+        "opsi": [
+          "Persaingan siapa cepat dia dapat",
+          "Kemanusiaan yang Adil dan Beradab serta Keadilan Sosial",
+          "Sikap mementingkan kenyamanan pribadi"
+        ],
+        "kunci": "Kemanusiaan yang Adil dan Beradab serta Keadilan Sosial",
+        "hint": "Keadilan bukan berarti menyamakan semua tanpa melihat kondisi, melainkan membantu yang paling membutuhkan.",
+        "langkah": [
+          "Kelompok prioritas memiliki keterbatasan fisik untuk berdiri lama di kendaraan bergerak.",
+          "Memberi kursi prioritas adalah wujud empati dan keadilan sosial."
+        ]
+      },
+      {
+        "tanya": "Pengendara sepeda motor wajib memakai helm standar dan berhenti di belakang garis putih saat lampu merah menyala. Pelanggaran terhadap aturan lalu lintas ini merupakan pelanggaran norma apa?",
+        "opsi": [
+          "Norma makan",
+          "Norma keindahan",
+          "Norma hukum"
+        ],
+        "kunci": "Norma hukum",
+        "hint": "Aturan lalu lintas tercantum dalam undang-undang negara dan memiliki sanksi tilang.",
+        "langkah": [
+          "Undang-undang lalu lintas adalah norma hukum yang melindungi nyawa seluruh pengguna jalan.",
+          "Mematuhinya bukan sekadar takut polisi, melainkan menjaga keselamatan bersama."
+        ]
+      },
+      {
+        "tanya": "Mengapa pengendara tidak boleh memarkir kendaraan di atas trotoar jalan raya?",
+        "opsi": [
+          "Karena trotoar adalah hak pejalan kaki agar dapat berjalan aman tanpa turun ke jalur kendaraan",
+          "Karena trotoar terlalu halus untuk ban",
+          "Karena pejalan kaki harus berjalan di tengah jalan raya"
+        ],
+        "kunci": "Karena trotoar adalah hak pejalan kaki agar dapat berjalan aman tanpa turun ke jalur kendaraan",
+        "hint": "Setiap bagian jalan memiliki fungsi dan hak pengguna masing-masing.",
+        "langkah": [
+          "Mengambil ruang trotoar merampas hak keamanan pejalan kaki termasuk anak sekolah dan penyandang disabilitas.",
+          "Menghormati hak pengguna jalan lain menjaga ketertiban kota."
+        ]
+      },
+      {
+        "tanya": "Di stasiun kereta api antarkota bertemu penumpang dari beragam daerah dan bahasa. Jika ada wisatawan dari luar kota kebingungan membaca papan peron, sikap warga yang baik adalah apa?",
+        "opsi": [
+          "Membiarkannya ketinggalan kereta",
+          "Membantu menunjukkan arah peron dengan ramah dan bahasa Indonesia yang jelas",
+          "Memberinya petunjuk arah yang salah sambil tertawa"
+        ],
+        "kunci": "Membantu menunjukkan arah peron dengan ramah dan bahasa Indonesia yang jelas",
+        "hint": "Keramahan terhadap tamu dan sesama warga memperkuat persaudaraan bangsa.",
+        "langkah": [
+          "Menolong orang yang kebingungan adalah perilaku terpuji dan mencerminkan keramahan Indonesia.",
+          "Bahasa Indonesia memudahkan komunikasi lintas daerah."
+        ]
+      },
+      {
+        "tanya": "Saat seluruh penumpang ikut menjaga kebersihan halte, stasiun, dan kursi kereta tanpa mencoret-coret, apa manfaat jangka panjang bagi masyarakat?",
+        "opsi": [
+          "Petugas stasiun tidak punya tempat duduk",
+          "Tiket kendaraan menjadi tidak berlaku",
+          "Fasilitas umum tetap nyaman, awet, dan biaya perawatan bisa dipakai membangun fasilitas baru"
+        ],
+        "kunci": "Fasilitas umum tetap nyaman, awet, dan biaya perawatan bisa dipakai membangun fasilitas baru",
+        "hint": "Fasilitas publik dibiayai dari uang rakyat sehingga merawatnya menguntungkan semua warga.",
+        "langkah": [
+          "Merawat fasilitas umum adalah kewajiban setiap warga negara.",
+          "Lingkungan transportasi yang bersih membuat lebih banyak orang senang naik angkutan umum."
+        ]
+      }
+    ]
+  }
+]

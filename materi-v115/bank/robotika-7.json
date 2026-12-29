@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-robotika-angka-7",
+    "soal": [
+      {
+        "tanya": "Di Pabrik Gerigi, roda gigi A berjumlah 18 gigi bertautan dengan roda gigi B berjumlah 12 gigi. Jika roda A berputar 4 kali, berapa kali roda B berputar?",
+        "opsi": [
+          "6 kali",
+          "3 kali",
+          "8 kali"
+        ],
+        "kunci": "6 kali",
+        "hint": "Perbandingan berbalik nilai: makin sedikit giginya, makin banyak putarannya (18 x 4 : 12).",
+        "langkah": [
+          "Total langkah gigi = 18 x 4 = 72 gigi.",
+          "Putaran roda B = 72 : 12 = 6 kali."
+        ]
+      },
+      {
+        "tanya": "Batas aman arus sirkuit robot memenuhi pertidaksamaan 3x + 4 kurang dari 25. Bilangan bulat terbesar untuk x yang memenuhi adalah berapa?",
+        "opsi": [
+          "7",
+          "6",
+          "8"
+        ],
+        "kunci": "6",
+        "hint": "Kurangkan 4 (3x kurang dari 21), lalu bagi 3 sehingga x kurang dari 7 (bukan sama dengan 7).",
+        "langkah": [
+          "3x kurang dari 21, maka x kurang dari 7.",
+          "Bilangan bulat terbesar di bawah 7 adalah 6."
+        ]
+      },
+      {
+        "tanya": "Harga komponen motor servo di toko Rp120.000 dengan pajak pertambahan nilai (PPN) 10%. Berapa rupiah total yang harus dibayar teknisi?",
+        "opsi": [
+          "Rp130.000",
+          "Rp108.000",
+          "Rp132.000"
+        ],
+        "kunci": "Rp132.000",
+        "hint": "Pajak menambah harga bayar: hitung 10% x 120.000 = Rp12.000 lalu tambahkan.",
+        "langkah": [
+          "PPN = 10% x 120.000 = Rp12.000.",
+          "Total bayar = 120.000 + 12.000 = Rp132.000."
+        ]
+      },
+      {
+        "tanya": "Sederhanakan bentuk aljabar daya rangkaian: 4(2x + 3y) - 3(x + 2y).",
+        "opsi": [
+          "5x + 6y",
+          "5x + 18y",
+          "11x + 6y"
+        ],
+        "kunci": "5x + 6y",
+        "hint": "Jabarkan menjadi 8x + 12y - 3x - 6y, lalu gabungkan suku sejenis.",
+        "langkah": [
+          "(8x - 3x) + (12y - 6y).",
+          "Hasilnya adalah 5x + 6y."
+        ]
+      },
+      {
+        "tanya": "Sebuah pelat pelindung dada robot berbentuk belah ketupat memiliki keliling 52 cm. Berapa sentimeter panjang setiap sisi pelat tersebut?",
+        "opsi": [
+          "14 cm",
+          "13 cm",
+          "26 cm"
+        ],
+        "kunci": "13 cm",
+        "hint": "Keempat sisi belah ketupat sama panjang, jadi bagi keliling (52) dengan 4.",
+        "langkah": [
+          "Panjang sisi = 52 : 4.",
+          "Hasilnya adalah 13 cm."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-kata-7",
+    "soal": [
+      {
+        "tanya": "Di Radio Kresek, Koko membaca prosedur penanganan darurat: '1. Putuskan sakelar utama. 2. Jauhi percikan kabel. 3. Hubungi petugas teknisi.' Apa ciri kebahasaan dominan pada teks tersebut?",
+        "opsi": [
+          "Memakai kalimat tanya beruntun",
+          "Menggunakan banyak kiasan puisi",
+          "Menggunakan kalimat perintah singkat yang tegas dan berurutan"
+        ],
+        "kunci": "Menggunakan kalimat perintah singkat yang tegas dan berurutan",
+        "hint": "Lihat kata kerja awal di setiap poin: Putuskan, Jauhi, Hubungi.",
+        "langkah": [
+          "Prosedur darurat menuntut kalimat imperatif lugas agar cepat dipahami dan dilaksanakan.",
+          "Penomoran menegaskan urutan tindakan yang tidak boleh terbalik."
+        ]
+      },
+      {
+        "tanya": "Dalam teks LHO mengenai robot pemilah sampah di sekolah, bagian yang menjelaskan kegunaan robot tersebut untuk mengurangi sampah plastik termasuk struktur apa?",
+        "opsi": [
+          "Deskripsi manfaat",
+          "Definisi umum",
+          "Orientasi cerita"
+        ],
+        "kunci": "Deskripsi manfaat",
+        "hint": "Bagian penutup teks LHO yang memaparkan peran atau keuntungan objek bagi manusia/lingkungan.",
+        "langkah": [
+          "Tiga struktur LHO: definisi umum, deskripsi bagian, dan deskripsi manfaat.",
+          "Menjelaskan manfaat melengkapi pemahaman pembaca."
+        ]
+      },
+      {
+        "tanya": "Bacalah teks berita teknologi: 'Tim siswa SMP di Surabaya menciptakan robot penyiram tanaman otomatis berbasis sensor kelembapan tanah.' Unsur berita ADIKSIMBA 'bagaimana' dapat ditambahkan dengan menjelaskan apa?",
+        "opsi": [
+          "Warna baju seragam tim",
+          "Cara kerja sensor kelembapan memicu pompa air menyala otomatis",
+          "Hari libur sekolah bulan depan"
+        ],
+        "kunci": "Cara kerja sensor kelembapan memicu pompa air menyala otomatis",
+        "hint": "Unsur 'bagaimana' (how) menerangkan proses atau mekanisme terjadinya peristiwa.",
+        "langkah": [
+          "Menjelaskan cara kerja alat melengkapi tubuh berita sains dan teknologi.",
+          "Pembaca memperoleh wawasan nyata, bukan sekadar judul."
+        ]
+      },
+      {
+        "tanya": "Jika ketua klub robotika SMP mengirim surat undangan resmi kepada kepala sekolah untuk membuka pameran robot, salam pembuka surat dinas yang baku adalah yang mana?",
+        "opsi": [
+          "Salam ceria selalu,",
+          "Halo Pak Kepsek,",
+          "Dengan hormat,"
+        ],
+        "kunci": "Dengan hormat,",
+        "hint": "Salam pembuka formal baku yang diakhiri tanda koma.",
+        "langkah": [
+          "'Dengan hormat,' merupakan salam pembuka resmi dalam surat dinas bahasa Indonesia.",
+          "Kata 'hormat' ditulis huruf kecil dan diakhiri koma."
+        ]
+      },
+      {
+        "tanya": "Manakah penulisan gabungan kata berimbuhan awalan dan akhiran (konfiks) berikut yang tepat sesuai EYD V?",
+        "opsi": [
+          "Mempertanggungjawabkan hasil pengujian robot",
+          "Memper tanggung jawabkan hasil pengujian robot",
+          "Mempertanggung jawabkan hasil pengujian robot"
+        ],
+        "kunci": "Mempertanggungjawabkan hasil pengujian robot",
+        "hint": "Gabungan kata seperti 'tanggung jawab' jika mendapat awalan sekaligus akhiran ditulis serangkai seluruhnya.",
+        "langkah": [
+          "Kaidah EYD V: tanggung jawab (dipisah), bertanggung jawab (dipisah), mempertanggungjawabkan (serangkai).",
+          "Opsi pertama sudah tepat."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-explorer-7",
+    "soal": [
+      {
+        "tanya": "Read Koko's description of Bip: 'Bip is a small blue robot with two glowing eyes and four rubber wheels. It can carry light boxes across the workshop.' What can Bip do?",
+        "opsi": [
+          "Fly above the clouds",
+          "Carry light boxes across the workshop",
+          "Swim under the deep ocean"
+        ],
+        "kunci": "Carry light boxes across the workshop",
+        "hint": "Perhatikan kalimat kedua yang memakai kata bantu kemampuan 'can'.",
+        "langkah": [
+          "'Carry light boxes' berarti membawa kotak-kotak ringan.",
+          "Teks deskriptif juga sering menjelaskan kemampuan atau fungsi benda."
+        ]
+      },
+      {
+        "tanya": "Complete the drone landing steps: 'First, slow down the propellers. Next, align with the landing pad. ..., land smoothly and switch off the power.'",
+        "opsi": [
+          "Never",
+          "Always",
+          "Finally"
+        ],
+        "kunci": "Finally",
+        "hint": "Kata penghubung penutup untuk langkah terakhir dalam teks prosedur.",
+        "langkah": [
+          "Sequence words: First, Next/Then, Finally (akhirnya/terakhir).",
+          "Menandai langkah paling akhir prosedur."
+        ]
+      },
+      {
+        "tanya": "Read the Bee Hangar sign: 'AUTHORIZED TECHNICIANS ONLY BEYOND THIS LINE.' Who may cross the line?",
+        "opsi": [
+          "Only permitted technicians (hanya teknisi yang berwenang)",
+          "All visitors and pets",
+          "Anyone carrying snacks"
+        ],
+        "kunci": "Only permitted technicians (hanya teknisi yang berwenang)",
+        "hint": "'Authorized' berarti memiliki izin/kewenangan resmi.",
+        "langkah": [
+          "Rambu ini membatasi akses ke area mesin berbahaya di hanggar.",
+          "Melindungi pengunjung dari risiko kecelakaan kerja."
+        ]
+      },
+      {
+        "tanya": "A student asks Koko, 'Do the yellow drones fly in heavy rain?' Choose the correct short negative answer.",
+        "opsi": [
+          "No, it doesn't.",
+          "No, they don't.",
+          "No, they aren't."
+        ],
+        "kunci": "No, they don't.",
+        "hint": "Subjeknya jamak ('the yellow drones' = they) dan pertanyaan diawali 'Do'.",
+        "langkah": [
+          "Pertanyaan Simple Present 'Do they...?' dijawab singkat 'No, they don't.'.",
+          "Air hujan dapat merusak sirkuit elektronik drone."
+        ]
+      },
+      {
+        "tanya": "Read the workshop timetable: 'Robot Club meets every Thursday from 15.00 to 16.30 in Room 2B.' How long is each Robot Club session?",
+        "opsi": [
+          "Forty-five minutes",
+          "Two full hours",
+          "One hour and thirty minutes (90 minutes)"
+        ],
+        "kunci": "One hour and thirty minutes (90 minutes)",
+        "hint": "Hitung selisih waktu dari 15.00 hingga 16.30.",
+        "langkah": [
+          "15.00 ke 16.30 adalah 1 jam 30 menit (90 menit).",
+          "Berlangsung setiap hari Kamis di Ruang 2B."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-sains-7",
+    "soal": [
+      {
+        "tanya": "Di Inti Kilat, Koko mengukur ketebalan pelat tembaga tipis memakai mikrometer sekrup dengan ketelitian hingga 0,01 mm. Jika skala utama menunjukkan 4,5 mm dan skala putar menunjuk angka 18, berapa mm hasil ukurnya?",
+        "opsi": [
+          "4,68 mm",
+          "4,518 mm",
+          "6,30 mm"
+        ],
+        "kunci": "4,68 mm",
+        "hint": "Kalikan angka skala putar dengan 0,01 mm (0,18 mm), lalu jumlahkan ke skala utama 4,5 mm.",
+        "langkah": [
+          "Skala putar = 18 x 0,01 mm = 0,18 mm.",
+          "Hasil ukur = 4,5 + 0,18 = 4,68 mm."
+        ]
+      },
+      {
+        "tanya": "Sebuah komponen baterai memanas dari 25°C menjadi 45°C saat diuji di lab. Kenaikan suhu sebesar 20°C tersebut jika dinyatakan dalam skala Fahrenheit setara kenaikan berapa derajat Fahrenheit?",
+        "opsi": [
+          "68°F",
+          "36°F",
+          "20°F"
+        ],
+        "kunci": "36°F",
+        "hint": "Perbandingan selisih suhu C : F adalah 5 : 9, jadi selisih F = (9/5) x 20 (tanpa menambah 32 karena ini selisih).",
+        "langkah": [
+          "delta F = (9/5) x delta C = (9/5) x 20.",
+          "9 x 4 = 36°F."
+        ]
+      },
+      {
+        "tanya": "Robot beroda bermassa 2 kg awalnya diam, lalu didorong motor sehingga kecepatannya mencapai 6 m/s dalam waktu 3 detik. Berapa Newton gaya resultan yang menggerakkan robot?",
+        "opsi": [
+          "6 N",
+          "12 N",
+          "4 N"
+        ],
+        "kunci": "4 N",
+        "hint": "Cari percepatan a = (6 - 0) : 3 = 2 m/s2, lalu gunakan Hukum II Newton F = m x a.",
+        "langkah": [
+          "Percepatan a = 6 : 3 = 2 m/s2.",
+          "Gaya F = 2 kg x 2 m/s2 = 4 N."
+        ]
+      },
+      {
+        "tanya": "Di bengkel robot, Koko melihat kawat tembaga murni, air murni, dan kuningan (campuran tembaga-seng). Di antara ketiganya, manakah yang termasuk unsur tunggal?",
+        "opsi": [
+          "Tembaga (Cu)",
+          "Air (H2O)",
+          "Kuningan"
+        ],
+        "kunci": "Tembaga (Cu)",
+        "hint": "Unsur adalah zat tunggal yang tidak dapat diuraikan lagi menjadi zat lebih sederhana lewat reaksi kimia biasa.",
+        "langkah": [
+          "Tembaga (Cu) adalah unsur logam; air (H2O) adalah senyawa; kuningan adalah campuran logam (aloi).",
+          "Memahami perbedaan unsur, senyawa, dan campuran penting dalam sains material."
+        ]
+      },
+      {
+        "tanya": "Sebuah balok logam pendingin robot bermassa 0,5 kg dipanaskan hingga suhunya naik 20°C dengan menyerap kalor 4.500 J. Berapa J/kg°C kalor jenis logam tersebut?",
+        "opsi": [
+          "900 J/kg°C",
+          "450 J/kg°C",
+          "225 J/kg°C"
+        ],
+        "kunci": "450 J/kg°C",
+        "hint": "Dari Q = m x c x delta T, maka c = Q : (m x delta T) = 4.500 : (0,5 x 20).",
+        "langkah": [
+          "m x delta T = 0,5 x 20 = 10.",
+          "c = 4.500 : 10 = 450 J/kg°C (sesuai kalor jenis besi/baja)."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-harmoni-7",
+    "soal": [
+      {
+        "tanya": "Di Bengkel Rukun, anggota klub robotika SMP berasal dari berbagai latar agama, suku, dan ekonomi keluarga. Mereka sepakat menggunakan alat sekolah bersama-sama secara bergiliran. Sikap ini mencegah kesenjangan sosial sesuai sila keberapa?",
+        "opsi": [
+          "Sikap eksklusif kelompok",
+          "Sikap membedakan siswa berdasarkan kekayaan",
+          "Sila kelima: Keadilan Sosial bagi Seluruh Rakyat Indonesia"
+        ],
+        "kunci": "Sila kelima: Keadilan Sosial bagi Seluruh Rakyat Indonesia",
+        "hint": "Fasilitas pendidikan sekolah memberi kesempatan belajar merata bagi semua siswa.",
+        "langkah": [
+          "Keadilan akses alat praktik memungkinkan setiap anak berbakat berkembang tanpa terhalang biaya.",
+          "Kerja sama bengkel juga mempererat persatuan sekolah."
+        ]
+      },
+      {
+        "tanya": "Dalam menyusun anggaran dasar klub robotika sekolah (OSIS), siswa memastikan aturannya tidak bertentangan dengan tata tertib sekolah dan nilai Pancasila. Dalam kehidupan bernegara, aturan tertinggi yang menjadi rujukan semua peraturan adalah apa?",
+        "opsi": [
+          "UUD NRI Tahun 1945",
+          "Tata tertib kelas",
+          "Pengumuman papan mading"
+        ],
+        "kunci": "UUD NRI Tahun 1945",
+        "hint": "Hukum dasar tertulis tertinggi negara Indonesia yang disahkan PPKI pada 18 Agustus 1945.",
+        "langkah": [
+          "Seluruh peraturan di Indonesia wajib bersumber dan selaras dengan Pancasila serta UUD NRI 1945.",
+          "Prinsip ini menjaga kepastian hukum nasional."
+        ]
+      },
+      {
+        "tanya": "Seorang anggota bengkel secara tidak sengaja merusak sensor kecil saat menguji Bip. Ia langsung melapor kepada pembina dan mencatatnya di buku inventaris. Pelaksanaan norma apakah yang ditunjukkannya?",
+        "opsi": [
+          "Pelanggaran tata tertib",
+          "Norma kesusilaan (kejujuran) dan tanggung jawab aturan bengkel",
+          "Sikap menghindar dari masalah"
+        ],
+        "kunci": "Norma kesusilaan (kejujuran) dan tanggung jawab aturan bengkel",
+        "hint": "Kejujuran melaporkan kerusakan membuat komponen cepat diganti sebelum dipakai kelompok berikutnya.",
+        "langkah": [
+          "Sikap bertanggung jawab menjaga kepercayaan seluruh anggota klub.",
+          "Pembina pun dapat membimbing perbaikan dengan tepat."
+        ]
+      },
+      {
+        "tanya": "Saat lomba inovasi teknologi tingkat kota, tim sekolah Koko bertanding dengan sekolah lain dari berbagai kecamatan. Sikap sportivitas dalam keberagaman antargolongan sekolah ditunjukkan dengan cara apa?",
+        "opsi": [
+          "Mengejek tim yang robotnya gagal melaju",
+          "Menyabotase robot sekolah lawan",
+          "Bertanding jujur sesuai aturan, saling menyapa ramah, dan menghormati keputusan juri"
+        ],
+        "kunci": "Bertanding jujur sesuai aturan, saling menyapa ramah, dan menghormati keputusan juri",
+        "hint": "Persaingan sehat melahirkan inovasi terbaik sekaligus memperluas persahabatan antarsekolah.",
+        "langkah": [
+          "Sportivitas mencerminkan nilai kemanusiaan dan persatuan.",
+          "Kemenangan sejati diraih secara jujur dan bermartabat."
+        ]
+      },
+      {
+        "tanya": "Kerja sama antara guru, siswa, dan orang tua dalam mendukung kegiatan ekstrakurikuler sains di sekolah merupakan contoh kerja sama dalam bidang apa?",
+        "opsi": [
+          "Bidang pendidikan dan sosial kemasyarakatan",
+          "Bidang pertikaian antarkelompok",
+          "Bidang kepentingan pribadi semata"
+        ],
+        "kunci": "Bidang pendidikan dan sosial kemasyarakatan",
+        "hint": "Tri pusat pendidikan meliputi keluarga, sekolah, dan masyarakat yang saling mendukung.",
+        "langkah": [
+          "Dukungan bersama mempercepat kemajuan prestasi dan karakter pelajar Indonesia.",
+          "Gotong royong pendidikan melahirkan generasi unggul."
+        ]
+      }
+    ]
+  }
+]

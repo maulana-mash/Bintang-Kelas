@@ -1,0 +1,121 @@
+{
+  "byWorld": {
+    "orbit": {
+      "paket": 10,
+      "tujuan": 50,
+      "soal": 250
+    },
+    "laut": {
+      "paket": 10,
+      "tujuan": 50,
+      "soal": 250
+    },
+    "rimba": {
+      "paket": 10,
+      "tujuan": 50,
+      "soal": 250
+    },
+    "es": {
+      "paket": 10,
+      "tujuan": 50,
+      "soal": 250
+    },
+    "nusantara": {
+      "paket": 10,
+      "tujuan": 50,
+      "soal": 250
+    },
+    "surya": {
+      "paket": 10,
+      "tujuan": 50,
+      "soal": 250
+    },
+    "prasejarah": {
+      "paket": 10,
+      "tujuan": 50,
+      "soal": 250
+    },
+    "pertanian": {
+      "paket": 10,
+      "tujuan": 50,
+      "soal": 250
+    },
+    "bajak": {
+      "paket": 10,
+      "tujuan": 50,
+      "soal": 250
+    },
+    "robotika": {
+      "paket": 10,
+      "tujuan": 50,
+      "soal": 250
+    },
+    "kerajaan": {
+      "paket": 10,
+      "tujuan": 50,
+      "soal": 250
+    },
+    "transportasi": {
+      "paket": 10,
+      "tujuan": 50,
+      "soal": 250
+    },
+    "laboratorium": {
+      "paket": 10,
+      "tujuan": 50,
+      "soal": 250
+    }
+  },
+  "byGrade": {
+    "0": {
+      "paket": 13,
+      "tujuan": 65,
+      "soal": 325
+    },
+    "1": {
+      "paket": 13,
+      "tujuan": 65,
+      "soal": 325
+    },
+    "2": {
+      "paket": 13,
+      "tujuan": 65,
+      "soal": 325
+    },
+    "3": {
+      "paket": 13,
+      "tujuan": 65,
+      "soal": 325
+    },
+    "4": {
+      "paket": 13,
+      "tujuan": 65,
+      "soal": 325
+    },
+    "5": {
+      "paket": 13,
+      "tujuan": 65,
+      "soal": 325
+    },
+    "6": {
+      "paket": 13,
+      "tujuan": 65,
+      "soal": 325
+    },
+    "7": {
+      "paket": 13,
+      "tujuan": 65,
+      "soal": 325
+    },
+    "8": {
+      "paket": 13,
+      "tujuan": 65,
+      "soal": 325
+    },
+    "9": {
+      "paket": 13,
+      "tujuan": 65,
+      "soal": 325
+    }
+  }
+}

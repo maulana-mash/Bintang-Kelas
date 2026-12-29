@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-surya-angka-2",
+    "soal": [
+      {
+        "tanya": "Di gerbang Istana Emas tertulis kode bilangan 95. Jika diuraikan menurut nilai tempatnya, bilangan 95 sama dengan apa?",
+        "opsi": [
+          "9 + 5",
+          "50 + 9",
+          "90 + 5"
+        ],
+        "kunci": "90 + 5",
+        "hint": "Angka 9 adalah puluhan dan angka 5 adalah satuan.",
+        "langkah": [
+          "9 puluhan = 90 dan 5 satuan = 5.",
+          "Jadi 95 = 90 + 5."
+        ]
+      },
+      {
+        "tanya": "Suri menaruh 8 baris lentera di taman istana. Setiap baris ada 4 lentera emas. Berapa jumlah semua lentera di taman?",
+        "opsi": [
+          "32 lentera",
+          "28 lentera",
+          "36 lentera"
+        ],
+        "kunci": "32 lentera",
+        "hint": "Hitung perkalian 8 x 4.",
+        "langkah": [
+          "4 x 4 = 16, maka 8 x 4 adalah dua kalinya.",
+          "16 + 16 = 32 lentera."
+        ]
+      },
+      {
+        "tanya": "Di aula istana terdapat 46 tamu pagi dan 37 tamu siang. Berapa jumlah seluruh tamu yang hadir?",
+        "opsi": [
+          "73 tamu",
+          "83 tamu",
+          "85 tamu"
+        ],
+        "kunci": "83 tamu",
+        "hint": "Jumlahkan satuan 6 + 7 = 13 lalu simpan 1 ke puluhan.",
+        "langkah": [
+          "Satuan: 6 + 7 = 13 (tulis 3 simpan 1).",
+          "Puluhan: 4 + 3 + 1 = 8, hasilnya 83 tamu."
+        ]
+      },
+      {
+        "tanya": "Lampu surya menyala dari pukul 18.00 sampai pukul 21.00 setiap malam. Berapa jam lampu surya itu menyala?",
+        "opsi": [
+          "2 jam",
+          "4 jam",
+          "3 jam"
+        ],
+        "kunci": "3 jam",
+        "hint": "Hitung selisih antara 21 dan 18.",
+        "langkah": [
+          "21 - 18 = 3.",
+          "Lampu surya menyala selama 3 jam."
+        ]
+      },
+      {
+        "tanya": "Pangeran Surya membagikan 27 koin emas mainan sama rata kepada 3 pemenang lomba. Berapa koin yang diterima setiap pemenang?",
+        "opsi": [
+          "9 koin",
+          "8 koin",
+          "7 koin"
+        ],
+        "kunci": "9 koin",
+        "hint": "Cari bilangan yang jika dikalikan 3 hasilnya 27.",
+        "langkah": [
+          "27 : 3 = 9.",
+          "Cek: 9 + 9 + 9 = 27 koin."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-kata-2",
+    "soal": [
+      {
+        "tanya": "Bacalah kisah buku zamrud ini: 'Pangeran Surya menanam bunga matahari di halaman timur. Setiap pagi kelopaknya menghadap cahaya mentari.' Di halaman sebelah mana bunga itu ditanam?",
+        "opsi": [
+          "Halaman barat",
+          "Halaman timur",
+          "Halaman belakang"
+        ],
+        "kunci": "Halaman timur",
+        "hint": "Perhatikan akhir kalimat pertama pada kutipan buku zamrud.",
+        "langkah": [
+          "Kalimat pertama menyebut bunga matahari ditanam di halaman timur.",
+          "Sisi timur langsung mendapat sinar matahari pagi."
+        ]
+      },
+      {
+        "tanya": "Pada kalimat 'Sinar mentari pagi terasa hangat di kulit.', kata 'mentari' memiliki persamaan arti (sinonim) dengan kata apa?",
+        "opsi": [
+          "Bintang jatuh",
+          "Bulan sabit",
+          "Matahari"
+        ],
+        "kunci": "Matahari",
+        "hint": "Benda langit bercahaya hangat pada pagi dan siang hari.",
+        "langkah": [
+          "Mentari adalah kata lain (sinonim) dari matahari.",
+          "Kata ini sering dipakai dalam puisi dan cerita."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut yang memakai tanda tanya (?) dengan benar?",
+        "opsi": [
+          "Mengapa bunga matahari menghadap ke sinar pagi?",
+          "Bunga matahari berwarna kuning cerah?",
+          "Siram tanaman itu setiap pagi?"
+        ],
+        "kunci": "Mengapa bunga matahari menghadap ke sinar pagi?",
+        "hint": "Kalimat tanya diawali kata tanya seperti 'mengapa'.",
+        "langkah": [
+          "Kata 'Mengapa' menanyakan sebab dan wajib diakhiri tanda tanya (?).",
+          "Dua pilihan lain adalah kalimat berita dan kalimat perintah."
+        ]
+      },
+      {
+        "tanya": "Bacalah kalimat ini: 'Suri menyapu halaman istana dengan bersih.' Subjek atau pelaku pada kalimat tersebut adalah siapa?",
+        "opsi": [
+          "Halaman",
+          "Suri",
+          "Bersih"
+        ],
+        "kunci": "Suri",
+        "hint": "Subjek adalah orang atau tokoh yang melakukan pekerjaan.",
+        "langkah": [
+          "Yang melakukan pekerjaan menyapu adalah Suri.",
+          "Jadi Suri adalah subjek kalimat."
+        ]
+      },
+      {
+        "tanya": "Lengkapi pantun singkat dari buku zamrud: 'Pagi cerah langitnya biru, ... .' Baris isi manakah yang bersajak akhir '-ru' dan berisi nasihat baik?",
+        "opsi": [
+          "Tidur siang sampai sore tiba.",
+          "Pergi bermain lupa waktu makan.",
+          "Rajin belajar menuntut ilmu baru."
+        ],
+        "kunci": "Rajin belajar menuntut ilmu baru.",
+        "hint": "Cocokkan bunyi akhiran kata 'biru' dengan akhiran baris jawabannya.",
+        "langkah": [
+          "Kata 'biru' berakhiran bunyi -ru, cocok dengan kata 'baru'.",
+          "Isinya juga memberi ajakan rajin belajar."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-explorer-2",
+    "soal": [
+      {
+        "tanya": "Koko sends a message to the sky explorer: 'It is sunny today. Let us play outside!' Bagaimana cuaca menurut pesan Koko?",
+        "opsi": [
+          "Cerah bermatahari",
+          "Hujan deras",
+          "Ber kabut dingin"
+        ],
+        "kunci": "Cerah bermatahari",
+        "hint": "Kata 'sunny' berasal dari kata 'sun' (matahari).",
+        "langkah": [
+          "Sunny berarti cerah dengan sinar matahari.",
+          "Outside berarti di luar ruangan."
+        ]
+      },
+      {
+        "tanya": "The sky explorer sees 18 golden birds in the sky. How do you say 18 in English?",
+        "opsi": [
+          "Eighty",
+          "Eighteen",
+          "Eight"
+        ],
+        "kunci": "Eighteen",
+        "hint": "Bilangan delapan belas memakai akhiran '-teen'.",
+        "langkah": [
+          "Eight = 8, eighteen = 18, eighty = 80.",
+          "Jadi 18 burung emas adalah eighteen golden birds."
+        ]
+      },
+      {
+        "tanya": "Koko points to the evening sky and says: 'The sun goes down in the west.' Kata 'west' berarti arah mata angin mana?",
+        "opsi": [
+          "Utara",
+          "Timur",
+          "Barat"
+        ],
+        "kunci": "Barat",
+        "hint": "Arah tempat matahari terbenam setiap sore hari.",
+        "langkah": [
+          "West berarti barat dan east berarti timur.",
+          "Matahari selalu terbenam di arah barat."
+        ]
+      },
+      {
+        "tanya": "Complete the greeting from the tower: 'Good morning! Have a ... day!'",
+        "opsi": [
+          "nice",
+          "desk",
+          "run"
+        ],
+        "kunci": "nice",
+        "hint": "Pilih kata sifat bahasa Inggris yang berarti menyenangkan atau baik.",
+        "langkah": [
+          "'Have a nice day!' artinya semoga harimu menyenangkan.",
+          "Desk (meja) dan run (lari) tidak cocok di posisi kata sifat."
+        ]
+      },
+      {
+        "tanya": "The sky explorer asks, 'What day is after Monday?' Hari apakah sesudah hari Senin (Monday) dalam bahasa Inggris?",
+        "opsi": [
+          "Sunday",
+          "Tuesday",
+          "Friday"
+        ],
+        "kunci": "Tuesday",
+        "hint": "Urutan hari: Monday (Senin), ... (Selasa), Wednesday (Rabu).",
+        "langkah": [
+          "Tuesday berarti hari Selasa.",
+          "Sunday adalah Minggu dan Friday adalah Jumat."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-sains-2",
+    "soal": [
+      {
+        "tanya": "Dari menara Bintang Sains, Koko mengarahkan sinar senter ke lubang kecil pada tiga karton lurus. Sinar muncul di ujung karton ketiga. Ini membuktikan sifat cahaya apa?",
+        "opsi": [
+          "Cahaya hanya bergerak ke bawah",
+          "Cahaya berbelok seperti ular",
+          "Cahaya merambat lurus"
+        ],
+        "kunci": "Cahaya merambat lurus",
+        "hint": "Jika salah satu karton digeser tidak sejajar, cahaya tidak tembus lagi.",
+        "langkah": [
+          "Sinar senter hanya melewati ketiga lubang jika tersusun lurus.",
+          "Percobaan sederhana ini membuktikan cahaya merambat lurus."
+        ]
+      },
+      {
+        "tanya": "Pada siang hari, tumbuhan hijau di taman Istana Senja memanfaatkan cahaya matahari untuk membantu membuat makanannya. Bagian tumbuhan mana yang paling banyak menangkap sinar matahari?",
+        "opsi": [
+          "Daun",
+          "Akar di dalam tanah",
+          "Biji di dalam buah"
+        ],
+        "kunci": "Daun",
+        "hint": "Bagian tumbuhan berwarna hijau yang melebar menghadap langit.",
+        "langkah": [
+          "Daun berwarna hijau bertugas menangkap cahaya matahari untuk membuat makanan.",
+          "Bentuk daun yang lebar memudahkan penerimaan cahaya."
+        ]
+      },
+      {
+        "tanya": "Koko meletakkan sebuah boneka kayu di dekat senter, lalu menjauhkan boneka dari senter. Bagaimana ukuran bayangan saat benda didekatkan ke sumber cahaya?",
+        "opsi": [
+          "Bayangan hilang sama sekali",
+          "Bayangan tampak menjadi lebih besar",
+          "Bayangan berubah menjadi bulat"
+        ],
+        "kunci": "Bayangan tampak menjadi lebih besar",
+        "hint": "Coba bayangkan telapak tanganmu didekatkan ke lampu senter di kamar gelap.",
+        "langkah": [
+          "Semakin dekat benda ke sumber cahaya, semakin banyak berkas cahaya yang dihalangi.",
+          "Akibatnya bayangan di dinding tampak lebih besar."
+        ]
+      },
+      {
+        "tanya": "Mengapa baju berwarna gelap terasa lebih cepat panas saat dipakai bermain di bawah terik matahari dibanding baju berwarna putih?",
+        "opsi": [
+          "Karena warna gelap selalu basah",
+          "Karena warna putih terbuat dari es",
+          "Karena warna gelap menyerap panas matahari lebih banyak"
+        ],
+        "kunci": "Karena warna gelap menyerap panas matahari lebih banyak",
+        "hint": "Warna terang memantulkan sebagian sinar matahari, sedangkan warna gelap menyerapnya.",
+        "langkah": [
+          "Kain gelap menyerap lebih banyak energi panas cahaya matahari.",
+          "Pakaian cerah terasa lebih sejuk dipakai di siang terik."
+        ]
+      },
+      {
+        "tanya": "Pada malam hari yang cerah, bulan tampak bersinar terang di langit. Apakah bulan menghasilkan cahaya sendiri seperti matahari?",
+        "opsi": [
+          "Tidak, bulan hanya memantulkan cahaya dari matahari",
+          "Ya, bulan terbakar seperti api unggun",
+          "Ya, di bulan ada jutaan lampu listrik"
+        ],
+        "kunci": "Tidak, bulan hanya memantulkan cahaya dari matahari",
+        "hint": "Bulan adalah benda langit gelap yang terkena sinar matahari.",
+        "langkah": [
+          "Matahari adalah bintang yang memancarkan cahaya sendiri.",
+          "Bulan tampak bersinar karena permukaannya memantulkan cahaya matahari."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-harmoni-2",
+    "soal": [
+      {
+        "tanya": "Warga Istana Senja bermusyawarah memilih jadwal kerja bakti taman. Lambang sila keempat Pancasila yang melambangkan musyawarah mufakat adalah apa?",
+        "opsi": [
+          "Padi dan kapas",
+          "Kepala banteng",
+          "Rantai emas"
+        ],
+        "kunci": "Kepala banteng",
+        "hint": "Hewan sosial yang suka berkumpul bersama melambangkan musyawarah rakyat.",
+        "langkah": [
+          "Kepala banteng adalah lambang sila keempat Pancasila.",
+          "Musyawarah dilakukan bersama agar keputusan adil bagi semua."
+        ]
+      },
+      {
+        "tanya": "Di kelas, dua kelompok ingin memakai lapangan olahraga di jam istirahat yang sama. Bagaimana penyelesaian adil yang dapat disepakati?",
+        "opsi": [
+          "Mengambil bola kelompok lain",
+          "Mengusir kelompok yang datang sedikit belakangan",
+          "Membagi lapangan menjadi dua area atau bergantian waktu main"
+        ],
+        "kunci": "Membagi lapangan menjadi dua area atau bergantian waktu main",
+        "hint": "Semua siswa memiliki hak yang sama memakai fasilitas sekolah.",
+        "langkah": [
+          "Berbagi ruang atau bergantian waktu membuat kedua kelompok tetap bisa berolahraga.",
+          "Kerukunan antarkelas pun terjaga."
+        ]
+      },
+      {
+        "tanya": "Saat kerja kelompok membuat jam matahari kertas, teman Koko agak kesulitan menggunting pola lingkaran. Sikap peduli Koko adalah apa?",
+        "opsi": [
+          "Membantu memegang kertasnya dan mengarahkan dengan sabar",
+          "Marah karena ia lambat",
+          "Menyuruhnya tidak usah dapat nilai"
+        ],
+        "kunci": "Membantu memegang kertasnya dan mengarahkan dengan sabar",
+        "hint": "Saling menolong saat teman kesulitan mencerminkan persahabatan sejati.",
+        "langkah": [
+          "Membantu dengan sabar membuat teman berani mencoba sampai bisa.",
+          "Hasil kerja kelompok juga menjadi lebih rapi."
+        ]
+      },
+      {
+        "tanya": "Ibu meminta Koko menjaga adik sebentar sementara ibu menjemur pakaian. Apa sikap tanggung jawab yang tepat?",
+        "opsi": [
+          "Meninggalkan adik sendiri lalu pergi keluar rumah",
+          "Menemani adik bermain dengan aman sampai ibu selesai",
+          "Membiarkan adik menangis tanpa peduli"
+        ],
+        "kunci": "Menemani adik bermain dengan aman sampai ibu selesai",
+        "hint": "Melaksanakan pesan orang tua menjaga keselamatan adik di rumah.",
+        "langkah": [
+          "Menjaga adik dengan penuh kasih sayang adalah wujud bakti kepada orang tua.",
+          "Hubungan kakak dan adik pun semakin dekat."
+        ]
+      },
+      {
+        "tanya": "Pada hari Minggu pagi, warga komplek bekerja bakti membersihkan selokan depan rumah. Meskipun anak kelas 2 belum kuat mengangkat batu berat, bagaimana cara ikut berpartisipasi?",
+        "opsi": [
+          "Tidur sampai siang tanpa menyapa warga",
+          "Bermain lempar batu ke selokan",
+          "Membantu menyapu daun kering dan membawakan air minum untuk warga"
+        ],
+        "kunci": "Membantu menyapu daun kering dan membawakan air minum untuk warga",
+        "hint": "Bantuan ringan yang aman tetap sangat berarti dalam kegiatan warga.",
+        "langkah": [
+          "Berperan sesuai usia melatih kepedulian sosial sejak kecil.",
+          "Warga pun senang melihat semangat gotong royong anak-anak."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-pertanian-angka-8",
+    "soal": [
+      {
+        "tanya": "Di Pasar Pelangi, harga 2 kg apel dan 3 kg jeruk adalah Rp90.000, sedangkan 2 kg apel dan 1 kg jeruk Rp60.000. Berapa harga 1 kg jeruk?",
+        "opsi": [
+          "Rp22.500",
+          "Rp15.000",
+          "Rp18.000"
+        ],
+        "kunci": "Rp15.000",
+        "hint": "Kurangkan persamaan pertama dan kedua untuk mengeliminasi 2 kg apel: 2j = 30.000.",
+        "langkah": [
+          "(2a + 3j) - (2a + j) = 90.000 - 60.000 = 30.000.",
+          "2j = 30.000, maka j = Rp15.000."
+        ]
+      },
+      {
+        "tanya": "Sebidang kebun berbentuk persegi panjang memiliki panjang 24 m dan lebar 10 m. Koko memasang pipa irigasi lurus diagonal melintasi kebun itu. Berapa meter panjang pipa diagonalnya?",
+        "opsi": [
+          "28 meter",
+          "34 meter",
+          "26 meter"
+        ],
+        "kunci": "26 meter",
+        "hint": "Gunakan teorema Pythagoras: akar(24^2 + 10^2) = akar(576 + 100).",
+        "langkah": [
+          "d^2 = 576 + 100 = 676.",
+          "d = akar(676) = 26 meter (kelipatan 2 dari tripel 5, 12, 13)."
+        ]
+      },
+      {
+        "tanya": "Hasil panen kebun tomat meningkat mengikuti barisan aritmetika: minggu ke-1 = 20 kg, minggu ke-2 = 26 kg, minggu ke-3 = 32 kg. Berapa kg panen pada minggu ke-8?",
+        "opsi": [
+          "62 kg",
+          "68 kg",
+          "56 kg"
+        ],
+        "kunci": "62 kg",
+        "hint": "Gunakan Un = a + (n - 1)b dengan a = 20 dan b = 6.",
+        "langkah": [
+          "U8 = 20 + (8 - 1) x 6 = 20 + 42.",
+          "Hasilnya adalah 62 kg."
+        ]
+      },
+      {
+        "tanya": "Bak penampung pupuk organik berbentuk balok terbuka tanpa tutup berukuran panjang 4 m, lebar 3 m, dan tinggi 2 m. Berapa m2 luas dinding dan alas bagian dalam bak itu?",
+        "opsi": [
+          "52 m2",
+          "40 m2",
+          "24 m2"
+        ],
+        "kunci": "40 m2",
+        "hint": "Hitung 1 luas alas (4 x 3 = 12) ditambah keliling alas dikali tinggi: 2(4+3) x 2 = 28.",
+        "langkah": [
+          "Luas alas = 4 x 3 = 12 m2; luas 4 dinding = 2(4 + 3) x 2 = 28 m2.",
+          "Total luas = 12 + 28 = 40 m2."
+        ]
+      },
+      {
+        "tanya": "Dalam keranjang bibit terdapat 6 benih merah, 9 benih kuning, dan 5 benih hijau. Jika diambil 1 benih acak, berapa peluang terambil benih merah atau hijau?",
+        "opsi": [
+          "9/20",
+          "3/10",
+          "11/20"
+        ],
+        "kunci": "11/20",
+        "hint": "Total benih = 6 + 9 + 5 = 20; merah atau hijau ada 6 + 5 = 11.",
+        "langkah": [
+          "n(S) = 20 dan n(merah atau hijau) = 6 + 5 = 11.",
+          "Peluang = 11/20."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-kata-8",
+    "soal": [
+      {
+        "tanya": "Di Pasar Pelangi terpajang iklan: 'Segarnya Langsung dari Kebun Desa! Beli Sayur Lokal, Dukung Petani Nusantara.' Unsur persuasi iklan tersebut mengutamakan nilai apa?",
+        "opsi": [
+          "Kesegaran produk sekaligus kebanggaan mendukung ekonomi petani lokal",
+          "Menjatuhkan produk desa tetangga",
+          "Menyembunyikan asal sayur"
+        ],
+        "kunci": "Kesegaran produk sekaligus kebanggaan mendukung ekonomi petani lokal",
+        "hint": "Iklan yang etis menonjolkan kelebihan nyata produk tanpa merendahkan pesaing.",
+        "langkah": [
+          "Menghubungkan kualitas segar dengan kepedulian sosial membuat iklan menarik hati pembeli.",
+          "Etika iklan melarang klaim palsu atau menjelekkan pihak lain."
+        ]
+      },
+      {
+        "tanya": "Bacalah artikel ilmiah populer pertanian: 'Sistem tumpangsari menanam jagung dan kacang tanah di satu lahan bersamaan sehingga tanah tetap subur.' Kalimat ini tergolong pernyataan apa?",
+        "opsi": [
+          "Subjektif berdasar perasaan sedih",
+          "Objektif faktual menjelaskan metode pertanian",
+          "Kalimat seru dongeng"
+        ],
+        "kunci": "Objektif faktual menjelaskan metode pertanian",
+        "hint": "Menyajikan cara kerja dan manfaat tumpangsari secara rasional tanpa opini pribadi.",
+        "langkah": [
+          "Kacang tanah mengikat nitrogen tanah sementara jagung memanfaatkannya.",
+          "Artikel ilmiah populer menjelaskan kearifan agronomi secara lugas."
+        ]
+      },
+      {
+        "tanya": "Pada puisi bertema panen di Pohon Pendongeng tertulis: 'Butir padi menguning tunduk merendah / Mengajari insan tentang arti syukur yang indah.' Filosofi hidup apakah yang disimbolkan oleh padi yang merunduk?",
+        "opsi": [
+          "Petani malas memanen padi",
+          "Padi tidak bisa berdiri tegak karena sakit",
+          "Semakin berisi ilmu dan rezeki, seseorang hendaknya semakin rendah hati"
+        ],
+        "kunci": "Semakin berisi ilmu dan rezeki, seseorang hendaknya semakin rendah hati",
+        "hint": "Ingat peribahasa Nusantara: seperti ilmu padi, makin berisi makin merunduk.",
+        "langkah": [
+          "Simbolisasi alam dalam puisi modern menanamkan nilai kerendahan hati dan rasa syukur.",
+          "Diksi sederhana namun sarat makna filosofis."
+        ]
+      },
+      {
+        "tanya": "Ketika berpidato mengajak warga sekolah membuat lubang biopori resapan air di halaman kebun, bagian pidato yang menjelaskan manfaat biopori mencegah genangan dan menghasilkan kompos adalah bagian apa?",
+        "opsi": [
+          "Isi pidato (argumen persuasif)",
+          "Salam pembuka",
+          "Daftar hadir audiens"
+        ],
+        "kunci": "Isi pidato (argumen persuasif)",
+        "hint": "Bagian inti pidato yang memaparkan gagasan pokok dan alasan kuat mengapa audiens perlu ikut serta.",
+        "langkah": [
+          "Argumen logis tentang pencegahan banjir dan pembuatan kompos meyakinkan hadirin.",
+          "Dilanjutkan ajakan konkret pada penutup pidato."
+        ]
+      },
+      {
+        "tanya": "Dalam teks ulasan dokumenter 'Petani Muda Indonesia', pengulas menyarankan agar film itu ditonton pelajar SMP untuk mengenal inovasi pertanian modern. Bagian saran ini termasuk apa?",
+        "opsi": [
+          "Orientasi judul",
+          "Rangkuman dan rekomendasi",
+          "Daftar pustaka"
+        ],
+        "kunci": "Rangkuman dan rekomendasi",
+        "hint": "Menutup resensi dengan manfaat karya bagi kelompok pembaca atau penonton tertentu.",
+        "langkah": [
+          "Rekomendasi mengarahkan audiens yang paling cocok menikmati karya tersebut.",
+          "Melengkapi struktur teks ulasan yang utuh."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-explorer-8",
+    "soal": [
+      {
+        "tanya": "Read Koko's recount about Rainbow Market: 'Last Sunday we joined the Young Farmers Market. We sold all 30 baskets of apples before noon and donated part of the profit to the village library.' What did they do with part of the profit?",
+        "opsi": [
+          "Lost it on the bus",
+          "Spent it all on video games",
+          "Donated it to the village library"
+        ],
+        "kunci": "Donated it to the village library",
+        "hint": "Lihat kalimat kedua sesudah kata 'and donated...'.",
+        "langkah": [
+          "Donated = menyumbangkan, profit = keuntungan.",
+          "Recount text menceritakan rangkaian kejadian positif secara runtut."
+        ]
+      },
+      {
+        "tanya": "Pipi asks, 'What do you think of using natural compost instead of chemical spray?' Choose the best English opinion.",
+        "opsi": [
+          "In my view, natural compost is much healthier for the soil and our food.",
+          "Yes, I picked ten carrots yesterday.",
+          "The greenhouse has glass walls."
+        ],
+        "kunci": "In my view, natural compost is much healthier for the soil and our food.",
+        "hint": "'In my view,...' adalah variasi sopan dari 'In my opinion,...'.",
+        "langkah": [
+          "Comparative 'much healthier' memperkuat alasan pendapat.",
+          "Dua opsi lain tidak menyatakan pendapat."
+        ]
+      },
+      {
+        "tanya": "Read the greenhouse memo: 'Dear Gardening Club, please water the lettuce seedlings at 07.00 and check the drip pipes for leaks. Thanks! - Mr. Rudi.' What two tasks must the club do?",
+        "opsi": [
+          "Paint the roof and harvest coconuts",
+          "Water the seedlings and check the drip pipes for leaks",
+          "Close the school gate early"
+        ],
+        "kunci": "Water the seedlings and check the drip pipes for leaks",
+        "hint": "Perhatikan dua kata kerja perintah ('water' dan 'check') pada memo Pak Rudi.",
+        "langkah": [
+          "Drip pipes = pipa irigasi tetes, leaks = kebocoran.",
+          "Memo singkat memuat arahan kerja operasional."
+        ]
+      },
+      {
+        "tanya": "Complete the narrative about the Talking Apple Tree: 'Once, a greedy merchant cut down too many branches, so the orchard stopped bearing sweet fruit.' What moral lesson does this complication teach?",
+        "opsi": [
+          "Orchards do not need care.",
+          "Cutting all branches makes trees grow faster.",
+          "Greed damages nature and hurts everyone in the end."
+        ],
+        "kunci": "Greed damages nature and hurts everyone in the end.",
+        "hint": "'Greedy' berarti serakah; keserakahan merusak keseimbangan alam.",
+        "langkah": [
+          "Teks naratif menyampaikan pelajaran moral melalui akibat perbuatan tokoh.",
+          "Menjaga alam secara bijak memberi manfaat jangka panjang."
+        ]
+      },
+      {
+        "tanya": "Compare three farm tools: 'The hand trowel is ... than the shovel, so it is easier for planting small herbs in pots.'",
+        "opsi": [
+          "smaller",
+          "smallest",
+          "more small"
+        ],
+        "kunci": "smaller",
+        "hint": "Perbandingan dua alat ('than the shovel') memakai bentuk comparative dari 'small'.",
+        "langkah": [
+          "Small ke smaller than ke the smallest.",
+          "Hand trowel adalah sekop tangan kecil untuk berkebun di pot."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-sains-8",
+    "soal": [
+      {
+        "tanya": "Di kebun pertanian, gerobak dorong beroda satu (angkong) memiliki roda sebagai titik tumpu di depan, bak pasir sebagai beban di tengah, dan pegangan kuasa di belakang. Termasuk tuas jenis keberapa gerobak dorong itu?",
+        "opsi": [
+          "Tuas jenis pertama",
+          "Tuas jenis kedua",
+          "Tuas jenis ketiga"
+        ],
+        "kunci": "Tuas jenis kedua",
+        "hint": "Ingat susunannya: Tumpu - Beban - Kuasa (beban di tengah, sama seperti pemecah kemiri dan pembuka tutup botol).",
+        "langkah": [
+          "Tuas jenis kedua selalu memiliki lengan kuasa lebih panjang dari lengan beban sehingga keuntungan mekanis lebih dari 1.",
+          "Sangat meringankan petani mengangkut hasil panen."
+        ]
+      },
+      {
+        "tanya": "Pada tumbuhan pertanian seperti tebu dan jagung, gula hasil fotosintesis dari daun disalurkan menuju batang dan biji melalui jaringan pembuluh apa?",
+        "opsi": [
+          "Rambut akar saja",
+          "Xilem (pembuluh kayu)",
+          "Floem (pembuluh tapis)"
+        ],
+        "kunci": "Floem (pembuluh tapis)",
+        "hint": "Berbeda dengan xilem yang mengangkut air dari akar ke atas, jaringan ini mengedarkan zat makanan hasil fotosintesis ke seluruh tubuh.",
+        "langkah": [
+          "Floem mengangkut zat organik (sukrosa) dua arah dari daun ke organ penyimpan seperti buah, umbi, dan batang.",
+          "Pada tanaman berkambium, floem terletak di bagian kulit batang sebelah luar xilem."
+        ]
+      },
+      {
+        "tanya": "Koko menimba air sumur kebun bermassa 15 kg (berat 150 N) menggunakan satu katrol bebas yang terpasang pada ember. Berapa Newton gaya tarik ideal yang dibutuhkan Koko?",
+        "opsi": [
+          "75 N",
+          "150 N",
+          "300 N"
+        ],
+        "kunci": "75 N",
+        "hint": "Katrol bebas (bergerak) memiliki keuntungan mekanis KM = 2, sehingga gaya tarik cukup setengah berat beban.",
+        "langkah": [
+          "F = W : KM = 150 N : 2.",
+          "Hasilnya adalah 75 N."
+        ]
+      },
+      {
+        "tanya": "Pada sistem pencernaan manusia, sayur hijau dan buah dari Pasar Pelangi kaya akan serat pangan (selulosa) serta vitamin. Apa manfaat utama serat pangan di usus besar?",
+        "opsi": [
+          "Menggantikan oksigen di paru-paru",
+          "Memperlancar gerak peristaltik dan mencegah sembelit (konstipasi)",
+          "Menghentikan penyerapan air seluruhnya"
+        ],
+        "kunci": "Memperlancar gerak peristaltik dan mencegah sembelit (konstipasi)",
+        "hint": "Serat menjaga feses tetap lunak sehingga pencernaan lancar dan sehat.",
+        "langkah": [
+          "Kekurangan serat dan air minum mudah memicu konstipasi (sembelit).",
+          "Menu gizi seimbang selalu menyertakan sayur dan buah harian."
+        ]
+      },
+      {
+        "tanya": "Di laboratorium pertanian, Koko melihat rumus kimia garam dapur (NaCl), karbon dioksida (CO2), dan unsur nitrogen (N2). Berapa jumlah total atom penyusun dalam 1 molekul air (H2O)?",
+        "opsi": [
+          "4 atom",
+          "2 atom",
+          "3 atom (2 atom H dan 1 atom O)"
+        ],
+        "kunci": "3 atom (2 atom H dan 1 atom O)",
+        "hint": "Perhatikan angka indeks di belakang lambang unsur: H sebanyak 2 dan O sebanyak 1.",
+        "langkah": [
+          "Rumus kimia H2O berarti 2 atom hidrogen berikatan dengan 1 atom oksigen.",
+          "Total terdapat 3 atom dalam setiap molekul air."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-harmoni-8",
+    "soal": [
+      {
+        "tanya": "Pemerintah mengeluarkan Peraturan Pemerintah (PP) tentang ketahanan pangan dan perlindungan lahan pertanian berkelanjutan sebagai pelaksana Undang-Undang Pangan. Tujuan utama peraturan ini adalah apa?",
+        "opsi": [
+          "Menjamin ketersediaan pangan adil bagi seluruh rakyat dan melindungi sawah produktif",
+          "Menghapus seluruh lahan pertanian",
+          "Menutup pasar tradisional rakyat"
+        ],
+        "kunci": "Menjamin ketersediaan pangan adil bagi seluruh rakyat dan melindungi sawah produktif",
+        "hint": "Hukum negara hadir melindungi kepentingan dasar seluruh masyarakat Indonesia.",
+        "langkah": [
+          "Perlindungan lahan pertanian mencegah krisis pangan di masa depan.",
+          "Mewujudkan sila kelima Pancasila dalam bidang ekonomi dan pangan."
+        ]
+      },
+      {
+        "tanya": "Pancasila sebagai cita-cita dan tujuan bangsa Indonesia mengarahkan pembangunan pertanian dan ekonomi menuju masyarakat yang bagaimana?",
+        "opsi": [
+          "Masyarakat yang hanya menguntungkan segelintir pemilik modal",
+          "Masyarakat adil, makmur, sejahtera, dan berkeadilan sosial secara merata",
+          "Masyarakat tanpa aturan hukum"
+        ],
+        "kunci": "Masyarakat adil, makmur, sejahtera, dan berkeadilan sosial secara merata",
+        "hint": "Tercantum jelas pada Pembukaan UUD NRI Tahun 1945 alinea kedua dan keempat.",
+        "langkah": [
+          "Kemakmuran rakyat yang merata di desa maupun kota adalah tujuan mulia kemerdekaan.",
+          "Sektor pertanian dan industri saling menopang kesejahteraan bangsa."
+        ]
+      },
+      {
+        "tanya": "Dalam sejarah Kebangkitan Nasional, organisasi Sarekat Dagang Islam (1911) yang kemudian menjadi Sarekat Islam memperjuangkan penguatan ekonomi pedagang dan petani pribumi secara bersatu. Teladan apakah yang relevan saat ini?",
+        "opsi": [
+          "Mengutamakan kepentingan pribadi tanpa peduli warga",
+          "Menolak segala bentuk organisasi",
+          "Membangun kemandirian ekonomi lokal melalui kerja sama, kejujuran, dan dukungan produk dalam negeri"
+        ],
+        "kunci": "Membangun kemandirian ekonomi lokal melalui kerja sama, kejujuran, dan dukungan produk dalam negeri",
+        "hint": "Persatuan di bidang ekonomi memperkuat martabat dan kemandirian bangsa.",
+        "langkah": [
+          "Dukungan terhadap UMKM dan petani lokal meneruskan semangat kemandirian ekonomi bangsa.",
+          "Koperasi dan kolaborasi digital membantu petani berkembang."
+        ]
+      },
+      {
+        "tanya": "Di Titian Bebek, kesepakatan warga desa menjaga kebersihan saluran irigasi dan tidak membuang limbah ke sungai pertanian menunjukkan budaya taat aturan. Apa akibatnya jika sebagian warga melanggar sepihak?",
+        "opsi": [
+          "Aliran irigasi tersumbat, tanaman tercemar, dan menimbulkan kerugian serta konflik warga",
+          "Sawah menjadi lebih subur",
+          "Tidak berdampak bagi siapa pun"
+        ],
+        "kunci": "Aliran irigasi tersumbat, tanaman tercemar, dan menimbulkan kerugian serta konflik warga",
+        "hint": "Dalam kehidupan bersama, pelanggaran satu pihak merugikan hak banyak warga lainnya.",
+        "langkah": [
+          "Disiplin bersama menjaga keberlanjutan sumber daya desa.",
+          "Kesadaran hukum dan gotong royong saling melengkapi."
+        ]
+      },
+      {
+        "tanya": "Saat pelajar SMP membuat proyek kewirausahaan hidroponik di sekolah, kelompok sepakat mencatat modal, biaya, dan keuntungan secara terbuka lalu membagi hasil adil. Nilai Pancasila apa yang dipraktikkan?",
+        "opsi": [
+          "Sikap curang mencari untung sendiri",
+          "Kejujuran, transparansi, musyawarah, dan keadilan sosial",
+          "Sikap memaksa teman membayar lebih"
+        ],
+        "kunci": "Kejujuran, transparansi, musyawarah, dan keadilan sosial",
+        "hint": "Praktik usaha jujur sejak SMP membentuk budaya ekonomi sehat di masa depan.",
+        "langkah": [
+          "Keterbukaan laporan mencegah perselisihan dan menumbuhkan kepercayaan kelompok.",
+          "Ini merupakan cerminan demokrasi ekonomi Pancasila."
+        ]
+      }
+    ]
+  }
+]

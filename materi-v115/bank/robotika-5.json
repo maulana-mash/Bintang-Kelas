@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-robotika-angka-5",
+    "soal": [
+      {
+        "tanya": "Di Pabrik Gerigi, perbandingan jumlah roda gigi kecil dan roda gigi besar adalah 5 : 3. Jika jumlah seluruh roda gigi 64 buah, berapa banyak roda gigi besar?",
+        "opsi": [
+          "24 buah",
+          "40 buah",
+          "18 buah"
+        ],
+        "kunci": "24 buah",
+        "hint": "Jumlahkan angka perbandingan (5 + 3 = 8), cari 1 bagian (64 : 8), lalu kalikan 3.",
+        "langkah": [
+          "8 bagian = 64 buah, jadi 1 bagian = 8 buah.",
+          "Roda gigi besar = 3 x 8 = 24 buah."
+        ]
+      },
+      {
+        "tanya": "Sebuah wadah pendingin mesin robot berbentuk kubus memiliki panjang rusuk 12 cm. Berapa cm3 volume wadah tersebut?",
+        "opsi": [
+          "1.440 cm3",
+          "1.728 cm3",
+          "144 cm3"
+        ],
+        "kunci": "1.728 cm3",
+        "hint": "Hitung 12 x 12 = 144, lalu kalikan 144 dengan 12.",
+        "langkah": [
+          "144 x 10 = 1.440 dan 144 x 2 = 288.",
+          "1.440 + 288 = 1.728 cm3."
+        ]
+      },
+      {
+        "tanya": "Robot pengantar bergerak melintasi lorong pabrik sepanjang 180 meter dalam waktu 30 detik. Berapa meter/detik kecepatan robot tersebut?",
+        "opsi": [
+          "9 m/detik",
+          "5 m/detik",
+          "6 m/detik"
+        ],
+        "kunci": "6 m/detik",
+        "hint": "Kecepatan = jarak dibagi waktu (180 : 30).",
+        "langkah": [
+          "v = 180 : 30 = 18 : 3.",
+          "Hasilnya adalah 6 meter per detik."
+        ]
+      },
+      {
+        "tanya": "Baterai cadangan Bip terisi 4/5 bagian. Setelah dipakai menguji lampu sebanyak 1/2 bagian, berapa bagian daya yang tersisa?",
+        "opsi": [
+          "3/10 bagian",
+          "3/3 bagian",
+          "1/5 bagian"
+        ],
+        "kunci": "3/10 bagian",
+        "hint": "Samakan penyebut ke 10 (8/10 dikurangi 5/10).",
+        "langkah": [
+          "4/5 = 8/10 dan 1/2 = 5/10.",
+          "8/10 - 5/10 = 3/10 bagian."
+        ]
+      },
+      {
+        "tanya": "Pada jaring-jaring sebuah kubus penutup kepala robot, berapa banyak bangun datar persegi kongruen (sama besar) yang membentuk jaring-jaring kubus utuh?",
+        "opsi": [
+          "4 persegi",
+          "6 persegi",
+          "8 persegi"
+        ],
+        "kunci": "6 persegi",
+        "hint": "Hitung seluruh sisi kubus: atas, bawah, depan, belakang, kiri, dan kanan.",
+        "langkah": [
+          "Kubus memiliki 6 sisi berbentuk persegi yang sama luas.",
+          "Maka jaring-jaring kubus selalu tersusun dari 6 persegi."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-kata-5",
+    "soal": [
+      {
+        "tanya": "Di Radio Kresek diterima kalimat: 'Bip segera menuju gerbang selatan apabila alarm darurat berbunyi.' Kata penghubung 'apabila' menandai kalimat majemuk bertingkat hubungan apa?",
+        "opsi": [
+          "Hubungan sebab",
+          "Hubungan perlawanan",
+          "Hubungan syarat"
+        ],
+        "kunci": "Hubungan syarat",
+        "hint": "Sinonim dari konjungsi 'jika' atau 'bila'.",
+        "langkah": [
+          "Konjungsi 'apabila' menyatakan syarat terjadinya tindakan di induk kalimat.",
+          "Syarat Bip menuju gerbang selatan adalah berbunyinya alarm."
+        ]
+      },
+      {
+        "tanya": "Pada manual robot terdapat singkatan 'LED' dan akronim 'Tilang'. Manakah kata berikut yang merupakan akronim karena dilafalkan sebagai satu kata?",
+        "opsi": [
+          "Puskesmas (Pusat Kesehatan Masyarakat)",
+          "PLN (Perusahaan Listrik Negara)",
+          "KTP (Kartu Tanda Penduduk)"
+        ],
+        "kunci": "Puskesmas (Pusat Kesehatan Masyarakat)",
+        "hint": "Cari gabungan suku kata yang dibaca utuh seperti kata biasa, bukan dieja per huruf.",
+        "langkah": [
+          "Puskesmas dibaca utuh 'pus-kes-mas' sehingga termasuk akronim.",
+          "PLN dan KTP dieja huruf demi huruf sehingga termasuk singkatan."
+        ]
+      },
+      {
+        "tanya": "Bacalah kalimat berikut: 'Teknisi mengganti sakelar yang rusak dengan sakelar baru.' Bentuk baku kata 'sakelar' dibandingkan 'saklar' menurut KBBI adalah yang mana?",
+        "opsi": [
+          "Saklar",
+          "Sakelar",
+          "Sakler"
+        ],
+        "kunci": "Sakelar",
+        "hint": "Perhatikan ejaan baku yang dipakai pada kalimat soal itu sendiri.",
+        "langkah": [
+          "Dalam KBBI, bentuk baku pemutus-penyambung arus listrik adalah 'sakelar'.",
+          "Membiasakan kosakata baku membuat laporan teknis profesional."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat petunjuk keselamatan di bengkel yang menggunakan kata kerja imperatif berakhiran '-lah' secara tepat?",
+        "opsi": [
+          "Mengapa periksalah kabel itu sekarang?",
+          "Kabel di meja sudah periksalah oleh teknisi.",
+          "Periksalah kondisi kabel sebelum menyalakan daya listrik!"
+        ],
+        "kunci": "Periksalah kondisi kabel sebelum menyalakan daya listrik!",
+        "hint": "Partikel '-lah' dilekatkan pada kata kerja perintah di awal kalimat imperatif.",
+        "langkah": [
+          "'Periksalah' memberi arahan keselamatan secara tegas namun tetap santun.",
+          "Dua pilihan lain salah menempatkan bentuk perintah."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Teknologi robotika membantu meringankan pekerjaan berulang di industri. Di bidang kesehatan, lengan robot presisi membantu dokter saat tindakan bedah. Namun, manusia tetap memegang kendali utama.' Apa ide pokok paragraf itu?",
+        "opsi": [
+          "Manfaat teknologi robotika di industri dan kesehatan di bawah kendali manusia",
+          "Robot tidak berguna bagi dunia medis",
+          "Cara merakit sepeda motor balap"
+        ],
+        "kunci": "Manfaat teknologi robotika di industri dan kesehatan di bawah kendali manusia",
+        "hint": "Rangkum manfaat di kalimat pertama-kedua dan penegasan di kalimat ketiga.",
+        "langkah": [
+          "Paragraf memaparkan kontribusi positif robotika sekaligus menegaskan peran utama manusia.",
+          "Ide pokok merangkum keseluruhan pesan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-explorer-5",
+    "soal": [
+      {
+        "tanya": "Read Koko's hangar log: 'Yesterday the yellow drone flew smoothly and landed on Pad 3.' What did the yellow drone do yesterday?",
+        "opsi": [
+          "Jatuh rusak di luar hanggar",
+          "Terbang mulus lalu mendarat di Landasan 3",
+          "Tidak menyala sama sekali"
+        ],
+        "kunci": "Terbang mulus lalu mendarat di Landasan 3",
+        "hint": "'Flew smoothly' = terbang dengan mulus, 'landed' = mendarat.",
+        "langkah": [
+          "Kedua kata kerja 'flew' dan 'landed' adalah bentuk lampau (Simple Past).",
+          "Uji terbang kemarin berlangsung sukses."
+        ]
+      },
+      {
+        "tanya": "Complete the comparison of three drones: 'Drone C has the ... battery life of all three models.' (paling lama/panjang)",
+        "opsi": [
+          "long",
+          "longer",
+          "longest"
+        ],
+        "kunci": "longest",
+        "hint": "Frasa 'of all three models' memerlukan bentuk superlative.",
+        "langkah": [
+          "Long ke longer ke the longest.",
+          "Drone C memiliki daya tahan baterai paling lama."
+        ]
+      },
+      {
+        "tanya": "The workshop team plans an upgrade: 'Next week, we are going to test a solar charger for Bip.' What is the team's plan?",
+        "opsi": [
+          "Menguji pengisi daya tenaga surya untuk Bip minggu depan",
+          "Membeli baterai bekas kemarin",
+          "Menjual Bip ke toko lain"
+        ],
+        "kunci": "Menguji pengisi daya tenaga surya untuk Bip minggu depan",
+        "hint": "'Are going to test' = akan menguji, 'solar charger' = pengisi daya tenaga surya.",
+        "langkah": [
+          "Pola 'be going to + V1' menyatakan rencana terprogram di masa depan.",
+          "Inovasi ini menghemat listrik bengkel."
+        ]
+      },
+      {
+        "tanya": "Read the hangar direction sign: 'Emergency Exit: Go straight along the yellow line, then turn right at the tool rack.' Where should people go after reaching the tool rack?",
+        "opsi": [
+          "Turn left (belok kiri)",
+          "Turn right (belok kanan)",
+          "Stop and sit down"
+        ],
+        "kunci": "Turn right (belok kanan)",
+        "hint": "Lihat perintah setelah kata 'then'.",
+        "langkah": [
+          "Yellow line = garis kuning, tool rack = rak perkakas, turn right = belok kanan.",
+          "Membaca rambu darurat penting bagi keselamatan."
+        ]
+      },
+      {
+        "tanya": "Bip's battery indicator is blinking red at 5%. Which English suggestion using 'should' is most appropriate?",
+        "opsi": [
+          "You should remove all wheels from Bip.",
+          "You should fly Bip in the heavy rain.",
+          "You should recharge Bip before starting a new mission."
+        ],
+        "kunci": "You should recharge Bip before starting a new mission.",
+        "hint": "'Recharge' berarti mengisi ulang daya baterai.",
+        "langkah": [
+          "Mengisi daya saat baterai kritis mencegah robot mati di tengah misi.",
+          "Saran ini logis dan tepat secara bahasa."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-sains-5",
+    "soal": [
+      {
+        "tanya": "Di Inti Kilat, Koko menyusun dua lampu dalam satu jalur kabel tunggal (rangkaian seri). Jika lampu pertama dicabut atau putus, apa yang terjadi pada lampu kedua?",
+        "opsi": [
+          "Lampu kedua ikut padam karena aliran listrik satu jalur terputus",
+          "Lampu kedua menyala dua kali lebih terang",
+          "Lampu kedua tetap menyala normal"
+        ],
+        "kunci": "Lampu kedua ikut padam karena aliran listrik satu jalur terputus",
+        "hint": "Pada rangkaian seri, arus hanya punya satu lintasan tunggal.",
+        "langkah": [
+          "Ketika satu komponen seri putus, rangkaian menjadi terbuka sehingga arus berhenti mengalir.",
+          "Itulah sebabnya lampu rumah umumnya disusun secara paralel."
+        ]
+      },
+      {
+        "tanya": "Berbeda dengan seri, pada rangkaian listrik paralel dua lampu dipasang bercabang. Apa keunggulan rangkaian paralel untuk instalasi lampu rumah dan robot?",
+        "opsi": [
+          "Kabel yang dipakai selalu lebih pendek",
+          "Jika satu lampu padam atau dimatikan, lampu di cabang lain tetap menyala normal",
+          "Lampu tidak memerlukan sumber listrik"
+        ],
+        "kunci": "Jika satu lampu padam atau dimatikan, lampu di cabang lain tetap menyala normal",
+        "hint": "Setiap cabang paralel terhubung langsung ke sumber tegangan secara mandiri.",
+        "langkah": [
+          "Arus tetap mengalir ke cabang yang masih tertutup meski satu cabang terputus.",
+          "Nyala tiap lampu paralel juga sama terang."
+        ]
+      },
+      {
+        "tanya": "Untuk membuat magnet buatan dari batang besi di bengkel robot, Koko menggosokkan satu kutub magnet permanen pada batang besi berulang kali. Bagaimana arah gosokan yang benar agar besi menjadi magnet?",
+        "opsi": [
+          "Diketuk-ketuk keras sampai patah",
+          "Digosok bolak-balik maju mundur",
+          "Digosok searah (satu arah saja) secara berulang"
+        ],
+        "kunci": "Digosok searah (satu arah saja) secara berulang",
+        "hint": "Gosokan satu arah menata magnet elementer di dalam besi menjadi sejajar.",
+        "langkah": [
+          "Tiga cara membuat magnet: digosok searah, induksi (didekatkan), dan dialiri arus listrik (elektromagnet).",
+          "Gosokan bolak-balik justru membuat arah magnet elementer kembali acak."
+        ]
+      },
+      {
+        "tanya": "Selain membuat magnet, magnet juga bisa hilang sifat kemagnetannya bila diperlakukan keliru. Tindakan manakah yang dapat melemahkan atau menghilangkan sifat magnet?",
+        "opsi": [
+          "Dipanaskan hingga suhu tinggi atau dipukul-pukul keras berulang kali",
+          "Disimpan rapi di dalam kotak kayu",
+          "Dipakai menempelkan catatan di kulkas"
+        ],
+        "kunci": "Dipanaskan hingga suhu tinggi atau dipukul-pukul keras berulang kali",
+        "hint": "Panas tinggi dan benturan keras mengacak kembali susunan partikel magnet di dalamnya.",
+        "langkah": [
+          "Magnet akan rusak kemagnetannya jika dibakar/dipanaskan, dibanting/dipukul keras, atau dialiri arus bolak-balik.",
+          "Karena itu alat bermagnet harus dirawat hati-hati."
+        ]
+      },
+      {
+        "tanya": "Di dalam kota daya robotika, listrik yang dipakai berasal dari pembangkit lalu dialirkan melalui kabel tembaga berbungkus karet plastik. Mengapa kabel dibungkus plastik atau karet?",
+        "opsi": [
+          "Karena plastik membuat listrik mengalir lebih cepat ke tangan",
+          "Karena plastik dan karet adalah isolator yang mencegah manusia tersetrum saat menyentuh kabel",
+          "Agar kabel berubah menjadi magnet"
+        ],
+        "kunci": "Karena plastik dan karet adalah isolator yang mencegah manusia tersetrum saat menyentuh kabel",
+        "hint": "Konduktor tembaga ada di dalam untuk mengalirkan arus, sedangkan pelindung luar harus penghambat arus.",
+        "langkah": [
+          "Isolator melindungi pengguna dari kontak langsung dengan arus listrik.",
+          "Jangan pernah memakai kabel yang kulit isolatornya sudah terkelupas."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-harmoni-5",
+    "soal": [
+      {
+        "tanya": "Di Bengkel Rukun, tim terdiri atas siswa laki-laki dan perempuan yang sama-sama terampil merakit robot Bip. Prinsip Pancasila apa yang menolak anggapan bahwa bidang teknik hanya untuk satu gender saja?",
+        "opsi": [
+          "Diskriminasi di ruang belajar",
+          "Pembatasan bakat siswa",
+          "Kesetaraan hak dan keadilan sosial bagi seluruh anak Indonesia"
+        ],
+        "kunci": "Kesetaraan hak dan keadilan sosial bagi seluruh anak Indonesia",
+        "hint": "Setiap anak tanpa memandang jenis kelamin berhak mengembangkan minat sains dan teknologi.",
+        "langkah": [
+          "Kesetaraan kesempatan belajar mencerminkan sila kedua dan sila kelima Pancasila.",
+          "Kerja tim yang beragam justru memunculkan ide-ide kreatif lebih kaya."
+        ]
+      },
+      {
+        "tanya": "Saat mengerjakan proyek sains kelompok, ada anggota yang ingin menyalin karya orang lain dari internet lalu mengakuinya sebagai buatan sendiri. Mengapa hal itu tidak boleh dilakukan?",
+        "opsi": [
+          "Karena melanggar kejujuran, menghina usaha sendiri, dan tidak menghargai hak karya orang lain",
+          "Karena internet tidak punya gambar robot",
+          "Karena terlalu cepat selesai"
+        ],
+        "kunci": "Karena melanggar kejujuran, menghina usaha sendiri, dan tidak menghargai hak karya orang lain",
+        "hint": "Mengakui karya orang lain sebagai milik sendiri (plagiarisme) bertentangan dengan norma kesusilaan dan hukum.",
+        "langkah": [
+          "Kita boleh mencari inspirasi lalu mencantumkan sumber, tetapi karya harus dibuat dengan usaha jujur sendiri.",
+          "Kejujuran akademik melatih karakter unggul."
+        ]
+      },
+      {
+        "tanya": "Jika tim Bengkel Rukun mendapat dana terbatas dari sekolah untuk membeli komponen proyek, bagaimana pengelolaan yang jujur dan adil?",
+        "opsi": [
+          "Membeli barang pribadi di luar keperluan proyek",
+          "Membuat daftar belanja prioritas, menyimpan nota, dan melaporkan sisa dana secara terbuka",
+          "Menghilangkan catatan belanja"
+        ],
+        "kunci": "Membuat daftar belanja prioritas, menyimpan nota, dan melaporkan sisa dana secara terbuka",
+        "hint": "Transparansi keuangan menjaga kepercayaan seluruh anggota tim dan guru.",
+        "langkah": [
+          "Nota dan laporan terbuka adalah bukti sikap amanah.",
+          "Prioritas belanja memastikan proyek selesai tepat sasaran."
+        ]
+      },
+      {
+        "tanya": "Dalam pembagian kerja memperbaiki Bip, seorang anggota yang sudah menyelesaikan bagiannya lebih cepat melihat teman lain masih kerepotan. Tindakan gotong royong yang tepat adalah apa?",
+        "opsi": [
+          "Langsung pulang meninggalkan bengkel",
+          "Duduk bermain gim sendiri sambil mengejek teman yang lambat",
+          "Menawarkan bantuan pada bagian yang masih butuh tenaga agar tim selesai bersama"
+        ],
+        "kunci": "Menawarkan bantuan pada bagian yang masih butuh tenaga agar tim selesai bersama",
+        "hint": "Keberhasilan proyek adalah tanggung jawab bersama seluruh anggota tim.",
+        "langkah": [
+          "Saling membantu mempercepat pekerjaan dan mempererat kekompakan.",
+          "Semangat inilah yang menjadi jiwa gotong royong."
+        ]
+      },
+      {
+        "tanya": "Mengapa kemajuan teknologi robotika dan kecerdasan buatan harus selalu diarahkan untuk kebaikan manusia dan menjaga kelestarian alam?",
+        "opsi": [
+          "Agar teknologi membawa manfaat adil, memudahkan kehidupan, dan tidak merusak lingkungan",
+          "Agar manusia berhenti berpikir dan belajar",
+          "Agar teknologi hanya dinikmati segelintir orang"
+        ],
+        "kunci": "Agar teknologi membawa manfaat adil, memudahkan kehidupan, dan tidak merusak lingkungan",
+        "hint": "Ilmu pengetahuan dan teknologi yang beretika selalu berpihak pada kemanusiaan.",
+        "langkah": [
+          "Etika Pancasila menuntun pemanfaatan teknologi agar beradab, adil, dan berkelanjutan.",
+          "Generasi muda perlu cerdas teknologi sekaligus berkarakter mulia."
+        ]
+      }
+    ]
+  }
+]

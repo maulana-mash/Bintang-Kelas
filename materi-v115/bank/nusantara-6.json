@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-nusantara-angka-6",
+    "soal": [
+      {
+        "tanya": "Hiasan piring ukir bundar di dinding Rumah Gadang berdiameter 28 cm. Dengan pi = 22/7, berapa cm2 luas piring ukir tersebut?",
+        "opsi": [
+          "88 cm2",
+          "616 cm2",
+          "2.464 cm2"
+        ],
+        "kunci": "616 cm2",
+        "hint": "Cari jari-jari r = 28 : 2 = 14 cm, lalu hitung L = (22/7) x 14 x 14.",
+        "langkah": [
+          "r = 14 cm.",
+          "L = (22/7) x 14 x 14 = 22 x 2 x 14 = 616 cm2."
+        ]
+      },
+      {
+        "tanya": "Atap limas segiempat sebuah miniatur bangunan adat memiliki alas persegi bersisi 10 cm dan tinggi limas 12 cm. Berapa cm3 volume limas tersebut?",
+        "opsi": [
+          "600 cm3",
+          "1.200 cm3",
+          "400 cm3"
+        ],
+        "kunci": "400 cm3",
+        "hint": "Volume limas = 1/3 x luas alas x tinggi.",
+        "langkah": [
+          "Luas alas persegi = 10 x 10 = 100 cm2.",
+          "Volume = 1/3 x 100 x 12 = 100 x 4 = 400 cm3."
+        ]
+      },
+      {
+        "tanya": "Tabel jumlah gonjong dari 8 Rumah Gadang di sebuah nagari adalah: 4, 6, 4, 6, 8, 6, 4, 6. Berapa modus dan rata-rata (mean) data tersebut berturut-turut?",
+        "opsi": [
+          "Modus 6 dan rata-rata 5,5",
+          "Modus 4 dan rata-rata 6",
+          "Modus 8 dan rata-rata 5"
+        ],
+        "kunci": "Modus 6 dan rata-rata 5,5",
+        "hint": "Hitung yang paling sering muncul (6 muncul 4 kali) dan bagi jumlah semua data (44) dengan 8.",
+        "langkah": [
+          "Modus = 6 (muncul 4 kali).",
+          "Jumlah = 44, maka rata-rata = 44 : 8 = 5,5."
+        ]
+      },
+      {
+        "tanya": "Sebuah wadah penyimpanan kain songket berbentuk balok berukuran panjang 80 cm, lebar 50 cm, dan tinggi 40 cm. Berapa cm2 luas permukaan luar seluruh peti tersebut?",
+        "opsi": [
+          "16.000 cm2",
+          "18.400 cm2",
+          "9.200 cm2"
+        ],
+        "kunci": "18.400 cm2",
+        "hint": "Luas permukaan balok = 2 x (pl + pt + lt).",
+        "langkah": [
+          "pl = 4.000, pt = 3.200, lt = 2.000; jumlah = 9.200 cm2.",
+          "Luas permukaan = 2 x 9.200 = 18.400 cm2."
+        ]
+      },
+      {
+        "tanya": "Rasio pengunjung lokal dan mancanegara di desa adat Rumah Gadang adalah 7 : 3. Jika total pengunjung hari itu 250 orang, berapa banyak pengunjung mancanegara?",
+        "opsi": [
+          "60 orang",
+          "175 orang",
+          "75 orang"
+        ],
+        "kunci": "75 orang",
+        "hint": "Total bagian 7 + 3 = 10; hitung 3/10 x 250.",
+        "langkah": [
+          "1 bagian = 250 : 10 = 25 orang.",
+          "Pengunjung mancanegara = 3 x 25 = 75 orang."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-kata-6",
+    "soal": [
+      {
+        "tanya": "Bacalah: 'Rumah adat Tongkonan menghadap ke utara sebagai simbol penghormatan kepada leluhur. Atapnya yang melengkung menyerupai perahu mengingatkan asal-usul pelaut nenek moyang Toraja.' Simpulan teks laporan ini adalah apa?",
+        "opsi": [
+          "Orientasi dan bentuk Tongkonan mencerminkan sejarah serta filosofi masyarakat Toraja",
+          "Tongkonan hanya dibangun di tepi pantai berpasir",
+          "Arah bangunan Tongkonan ditentukan secara acak"
+        ],
+        "kunci": "Orientasi dan bentuk Tongkonan mencerminkan sejarah serta filosofi masyarakat Toraja",
+        "hint": "Rangkum kaitan bentuk fisik Tongkonan dengan makna budaya yang dijelaskan dalam kedua kalimat.",
+        "langkah": [
+          "Arah utara dan lengkung perahu memuat filosofi leluhur dan sejarah maritim masyarakat Toraja.",
+          "Simpulan menyatukan kedua fakta secara utuh."
+        ]
+      },
+      {
+        "tanya": "Manakah kata baku sesuai KBBI untuk melengkapi kalimat: 'Bentuk arsitektur Tongkonan memiliki nilai ... tinggi bagi bangsa Indonesia.'",
+        "opsi": [
+          "estetika dan kreatifitas",
+          "estetika dan kreativitas",
+          "estetis dan kreatipitas"
+        ],
+        "kunci": "estetika dan kreativitas",
+        "hint": "Kata serapan berakhiran '-tas' memakai huruf 'v' (kreativitas, aktivitas, efektivitas).",
+        "langkah": [
+          "Bentuk baku KBBI adalah 'kreativitas', bukan 'kreatifitas'.",
+          "Estetika berarti nilai keindahan."
+        ]
+      },
+      {
+        "tanya": "Saat Koko berpidato mengenalkan Tongkonan di hadapan tamu sekolah, kalimat pembuka yang efektif sekaligus santun adalah yang mana?",
+        "opsi": [
+          "Tongkonan itu ada di Sulawesi Selatan, sekian dan terima kasih.",
+          "Halo semuanya, pokoknya langsung saja lihat gambar rumah ini ya.",
+          "Selamat pagi hadirin yang saya hormati, mari mengenal keunikan arsitektur Tongkonan."
+        ],
+        "kunci": "Selamat pagi hadirin yang saya hormati, mari mengenal keunikan arsitektur Tongkonan.",
+        "hint": "Pembukaan pidato memuat salam, penghormatan hadirin, dan pengantar topik secara ramah.",
+        "langkah": [
+          "Opsi pertama lengkap, santun, dan langsung menarik minat pendengar terhadap topik.",
+          "Dua opsi lain kurang formal atau mencampur penutup di awal."
+        ]
+      },
+      {
+        "tanya": "Perhatikan kalimat tidak efektif ini: 'Di rumah adat Tongkonan menyimpan berbagai benda pusaka keluarga.' Perbaikan yang tepat agar subjeknya jelas adalah apa?",
+        "opsi": [
+          "Rumah adat Tongkonan menyimpan berbagai benda pusaka keluarga.",
+          "Di dalam rumah adat Tongkonan menyimpan benda pusaka.",
+          "Menyimpan di rumah adat Tongkonan benda pusaka."
+        ],
+        "kunci": "Rumah adat Tongkonan menyimpan berbagai benda pusaka keluarga.",
+        "hint": "Hilangkan kata depan 'Di' di awal kalimat karena membuat kalimat kehilangan subjek.",
+        "langkah": [
+          "Kata depan 'di' mengubah subjek menjadi keterangan tempat sehingga kalimat jadi rancu.",
+          "Dengan menghapus 'Di', 'Rumah adat Tongkonan' menjadi subjek yang jelas."
+        ]
+      },
+      {
+        "tanya": "Pada sebuah artikel budaya tentang Tongkonan, penulis mencantumkan foto asli, data tahun pembangunan, dan hasil wawancara tetua adat. Manfaat sumber terpercaya dalam teks nonfiksi adalah apa?",
+        "opsi": [
+          "Membuat artikel menjadi dongeng fiksi",
+          "Memastikan kebenaran informasi dapat dipertanggungjawabkan secara ilmiah",
+          "Mengurangi kejelasan bacaan"
+        ],
+        "kunci": "Memastikan kebenaran informasi dapat dipertanggungjawabkan secara ilmiah",
+        "hint": "Teks nonfiksi (laporan/artikel) selalu bertumpu pada fakta dan narasumber sahih.",
+        "langkah": [
+          "Bukti dokumentasi dan wawancara narasumber mencegah kesalahan informasi budaya.",
+          "Pembaca pun memperoleh pengetahuan akurat."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-explorer-6",
+    "soal": [
+      {
+        "tanya": "Read this cultural note: 'Honai is built with local wood and thick dried grass so that heat stays inside during freezing mountain nights.' What is the function of the thick dried grass roof?",
+        "opsi": [
+          "To let cold wind blow freely inside",
+          "To make the floor wet during rain",
+          "To keep warmth inside during cold mountain nights"
+        ],
+        "kunci": "To keep warmth inside during cold mountain nights",
+        "hint": "'So that heat stays inside' menjelaskan tujuan penggunaan bahan atap jerami tebal.",
+        "langkah": [
+          "Freezing mountain nights = malam pegunungan yang sangat dingin.",
+          "Atap jerami tebal menahan kehangatan ruang dalam Honai."
+        ]
+      },
+      {
+        "tanya": "Complete the factual sentence about Honai: 'Traditional Honai houses are carefully ... by community members working together.'",
+        "opsi": [
+          "built",
+          "build",
+          "building"
+        ],
+        "kunci": "built",
+        "hint": "Kalimat pasif ('are ... by') memakai kata kerja bentuk ketiga (Verb 3) dari 'build'.",
+        "langkah": [
+          "Build (V1) ke built (V2) ke built (V3).",
+          "'Are built by...' berarti dibangun oleh..."
+        ]
+      },
+      {
+        "tanya": "Read Koko's recount: 'While our guide was explaining the history of Honai, the students were taking careful notes.' What were both actions doing?",
+        "opsi": [
+          "Happening next year",
+          "Happening at the same time in the past",
+          "Never happening at all"
+        ],
+        "kunci": "Happening at the same time in the past",
+        "hint": "Kedua klausa memakai Past Continuous ('was explaining' dan 'were taking') dihubungkan oleh 'While'.",
+        "langkah": [
+          "Pola 'While + Past Continuous, Past Continuous' menyatakan dua kegiatan yang berlangsung bersamaan di masa lampau.",
+          "Pemandu menjelaskan sambil siswa mencatat."
+        ]
+      },
+      {
+        "tanya": "Choose the right quantifier: 'There are ... unique traditional houses across the Indonesian archipelago, from Sumatra to Papua.'",
+        "opsi": [
+          "little",
+          "much",
+          "many"
+        ],
+        "kunci": "many",
+        "hint": "'Unique traditional houses' adalah kata benda dapat dihitung jamak.",
+        "langkah": [
+          "Many dipakai untuk benda jamak dapat dihitung (countable plural).",
+          "Archipelago berarti kepulauan."
+        ]
+      },
+      {
+        "tanya": "A foreign friend asks, 'Why should young generations learn about traditional houses like Honai and Joglo?' Choose the best English answer.",
+        "opsi": [
+          "Because traditional houses teach smart local wisdom and preserve national identity.",
+          "Because modern engineers never study architecture.",
+          "Because nobody lives in mountains anymore."
+        ],
+        "kunci": "Because traditional houses teach smart local wisdom and preserve national identity.",
+        "hint": "'Local wisdom' = kearifan lokal, 'preserve national identity' = menjaga jati diri bangsa.",
+        "langkah": [
+          "Rumah adat menyimpan kecerdasan adaptasi iklim sekaligus identitas budaya Indonesia.",
+          "Jawaban ini informatif dan sesuai konteks global."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-sains-6",
+    "soal": [
+      {
+        "tanya": "Di Joglo, empat tiang saka guru menopang atap tengah yang tinggi tanpa menggunakan banyak paku besi, melainkan memakai sambungan purus-lubang dan pasak kayu. Dari sisi sains konstruksi, mengapa sambungan ini unggul di wilayah rawan gempa?",
+        "opsi": [
+          "Kayu memiliki daya tarik magnet terhadap tanah",
+          "Sambungan kayu dapat sedikit bergeser menyerap energi getaran gempa tanpa langsung patah kaku",
+          "Atap Joglo tidak memiliki massa sama sekali"
+        ],
+        "kunci": "Sambungan kayu dapat sedikit bergeser menyerap energi getaran gempa tanpa langsung patah kaku",
+        "hint": "Struktur yang lentur (fleksibel) meredam energi getaran gempa lebih baik daripada sambungan getas.",
+        "langkah": [
+          "Beban atap terdistribusi simetris melalui 4 tiang saka guru menuju batu umpak di dasar.",
+          "Kelenturan sambungan kayu membantu Joglo bertahan dari guncangan tektonik."
+        ]
+      },
+      {
+        "tanya": "Pencahayaan dan ventilasi alami pada pendopo Joglo yang terbuka di keempat sisinya mengurangi kebutuhan lampu dan pendingin udara di siang hari. Dalam ilmu lingkungan, konsep bangunan hemat energi ini disebut apa?",
+        "opsi": [
+          "Pencemaran termal",
+          "Pemanasan global buatan",
+          "Arsitektur ramah lingkungan (hemat energi alami)"
+        ],
+        "kunci": "Arsitektur ramah lingkungan (hemat energi alami)",
+        "hint": "Desain tradisional memanfaatkan angin dan sinar matahari secara cerdas untuk menekan pemakaian listrik.",
+        "langkah": [
+          "Desain tropis Joglo memberi pencahayaan alami dan sirkulasi konveksi tanpa listrik tambahan.",
+          "Prinsip ini banyak diadaptasi kembali oleh arsitek modern."
+        ]
+      },
+      {
+        "tanya": "Rumah adat Nusantara memakai bahan lokal alami seperti kayu jati (Joglo), bambu dan ijuk (Rumah Gadang/Tongkonan), serta kayu dan jerami (Honai). Dibanding plastik sintetis, keunggulan bahan organik alami ini adalah apa?",
+        "opsi": [
+          "Dapat diperbarui dengan penanaman kembali dan terurai alami di akhir masa pakainya",
+          "Tidak bisa dibakar oleh api",
+          "Berasal dari pengeboran minyak bumi"
+        ],
+        "kunci": "Dapat diperbarui dengan penanaman kembali dan terurai alami di akhir masa pakainya",
+        "hint": "Kayu, bambu, dan jerami berasal dari tumbuhan (sumber daya hayati terbarukan).",
+        "langkah": [
+          "Bahan nabati ramah lingkungan jika dikelola lewat penanaman kembali berkelanjutan.",
+          "Limbah organiknya pun terurai oleh dekomposer tanpa mencemari tanah."
+        ]
+      },
+      {
+        "tanya": "Dalam sejarah perjuangan dan kebudayaan Nusantara, rempah-rempah seperti cengkih, pala, dan lada dari kepulauan Indonesia mendorong pelayaran dunia dan interaksi budaya global sejak berabad lalu. Faktor alam apa yang membuat Indonesia kaya rempah?",
+        "opsi": [
+          "Suhu beku salju sepanjang tahun",
+          "Iklim tropis basah, sinar matahari sepanjang tahun, dan tanah subur abu gunung berapi",
+          "Ketiadaan hujan selama sepuluh tahun"
+        ],
+        "kunci": "Iklim tropis basah, sinar matahari sepanjang tahun, dan tanah subur abu gunung berapi",
+        "hint": "Indonesia terletak di garis khatulistiwa dan di jalur Cincin Api Pasifik.",
+        "langkah": [
+          "Curah hujan tinggi, cahaya matahari melimpah, dan tanah vulkanik menyuburkan berbagai tanaman rempah.",
+          "Kekayaan ini menjadikan Nusantara pusat perdagangan maritim bersejarah."
+        ]
+      },
+      {
+        "tanya": "Saat mengamati miniatur struktur atap Joglo dan Rumah Gadang di laboratorium, mengapa atap kedua rumah adat di Indonesia itu sama-sama dibuat curam (miring tajam)?",
+        "opsi": [
+          "Agar menahan air hujan tetap menggenang di atap",
+          "Agar menampung tumpukan salju tebal",
+          "Menyesuaikan iklim tropis bercurah hujan tinggi agar air hujan langsung mengalir turun cepat"
+        ],
+        "kunci": "Menyesuaikan iklim tropis bercurah hujan tinggi agar air hujan langsung mengalir turun cepat",
+        "hint": "Curah hujan tropis sangat deras sehingga atap datar mudah bocor atau melengkung menahan air.",
+        "langkah": [
+          "Kemiringan curam mempercepat aliran air hujan turun ke saluran tanah.",
+          "Beban air pada rangka kayu pun minimal dan atap tidak mudah lapuk."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-harmoni-6",
+    "soal": [
+      {
+        "tanya": "Rumah Betang mencerminkan falsafah 'Huma Betang' masyarakat Dayak: hidup rukun, jujur, setara, dan saling menghormati meski berbeda agama atau latar keluarga. Hubungan falsafah ini dengan Pancasila adalah apa?",
+        "opsi": [
+          "Selaras penuh dengan seluruh nilai Pancasila dalam praktik hidup bermasyarakat",
+          "Bertentangan dengan persatuan nasional",
+          "Hanya berlaku pada masa lampau saja"
+        ],
+        "kunci": "Selaras penuh dengan seluruh nilai Pancasila dalam praktik hidup bermasyarakat",
+        "hint": "Falsafah lokal seperti Huma Betang adalah perwujudan hidup nyata nilai-nilai Pancasila.",
+        "langkah": [
+          "Kejujuran, kesetaraan, toleransi, dan gotong royong di Rumah Betang menguatkan persatuan bangsa.",
+          "Kearifan lokal menjadi fondasi penting ketahanan budaya Indonesia."
+        ]
+      },
+      {
+        "tanya": "Di era globalisasi, budaya populer luar negeri mudah ditonton setiap hari. Bagaimana cara kreatif pelajar kelas 6 agar budaya rumah adat dan kesenian Nusantara tetap dicintai anak muda?",
+        "opsi": [
+          "Menyembunyikan warisan budaya di gudang tertutup",
+          "Membuat konten edukatif menarik, pameran miniatur, dan bangga memakai produk budaya lokal",
+          "Menganggap budaya sendiri kuno dan memalukan"
+        ],
+        "kunci": "Membuat konten edukatif menarik, pameran miniatur, dan bangga memakai produk budaya lokal",
+        "hint": "Teknologi digital justru dapat menjadi panggung memperkenalkan budaya Indonesia ke seluruh dunia.",
+        "langkah": [
+          "Inovasi penyajian budaya membuat generasi muda bangga pada jati diri bangsanya.",
+          "Cinta budaya lokal juga mendukung ekonomi kreatif pengrajin Nusantara."
+        ]
+      },
+      {
+        "tanya": "Negara-negara ASEAN memiliki beragam rumah tradisional panggung kayu yang mirip dengan Rumah Betang, Rumah Gadang, dan Tongkonan di Indonesia. Apa makna kesamaan budaya serumpun ini?",
+        "opsi": [
+          "Memicu perebutan asal-usul budaya",
+          "Membuktikan semua negara harus menjadi satu pemerintahan",
+          "Menunjukkan kedekatan akar budaya dan iklim kawasan Asia Tenggara yang memperkuat persahabatan ASEAN"
+        ],
+        "kunci": "Menunjukkan kedekatan akar budaya dan iklim kawasan Asia Tenggara yang memperkuat persahabatan ASEAN",
+        "hint": "Kerja sama sosial-budaya ASEAN mempererat saling pengertian antarbangsa serumpun.",
+        "langkah": [
+          "Pertukaran seni, arsitektur, dan festival budaya ASEAN menumbuhkan rasa saling menghargai.",
+          "Indonesia tetap aktif mendaftarkan dan merawat warisan budayanya secara resmi."
+        ]
+      },
+      {
+        "tanya": "Dalam menjaga persatuan Indonesia yang beragam dari Aceh hingga Papua, Pasal 32 UUD 1945 mengamanatkan negara memajukan kebudayaan nasional dengan menjamin kebebasan masyarakat memelihara budaya daerah. Apa peran kita sebagai pelajar?",
+        "opsi": [
+          "Menghormati bahasa, adat, dan seni daerah sendiri maupun daerah lain serta tidak saling mengejek",
+          "Menghapus pelajaran seni daerah di sekolah",
+          "Hanya menghargai budaya satu provinsi saja"
+        ],
+        "kunci": "Menghormati bahasa, adat, dan seni daerah sendiri maupun daerah lain serta tidak saling mengejek",
+        "hint": "Kebudayaan nasional Indonesia tumbuh dari puncak-puncak kebudayaan seluruh daerah.",
+        "langkah": [
+          "Sikap menghormati budaya daerah memperkuat Bhinneka Tunggal Ika.",
+          "Keragaman budaya adalah kekuatan pemersatu bangsa."
+        ]
+      },
+      {
+        "tanya": "Saat kelompok kelas 6 mengerjakan proyek pameran 5 rumah adat Nusantara, satu anggota mengusulkan membagi poster secara adil sesuai minat dan membantu teman yang kesulitan menggambar. Sikap ini mencerminkan sila keberapa?",
+        "opsi": [
+          "Sikap memaksakan kehendak",
+          "Sila ketiga (persatuan) dan sila kelima (keadilan sosial)",
+          "Sikap membiarkan teman gagal"
+        ],
+        "kunci": "Sila ketiga (persatuan) dan sila kelima (keadilan sosial)",
+        "hint": "Pembagian tugas proporsional dan saling menolong menghasilkan karya pameran yang kompak dan adil.",
+        "langkah": [
+          "Keadilan dalam pembagian peran membuat semua anggota berkembang bersama.",
+          "Persatuan kelompok menghasilkan pameran budaya Nusantara yang membanggakan."
+        ]
+      }
+    ]
+  }
+]

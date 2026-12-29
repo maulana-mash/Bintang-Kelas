@@ -982,3 +982,130 @@ export const practiceExamples = {
     'Hasil musyawarah mufakat dilaksanakan dengan tanggung jawab bersama.',
   ],
 };
+
+// Bab pemula Matematika Kelas 1-2 (ditambahkan sesudah topics agar mainIndex dan indeks lama 0..19 tidak bergeser).
+MAPEL_MODUL.matematika.bab.push({
+  judul: 'Penjumlahan & Pengurangan Konkret 1?20',
+  pemula: true,
+  minKelas: 1,
+  maxKelas: 2,
+  lab: 'blok',
+  ringkas: [
+    'Penjumlahan menggabungkan dua kelompok benda menjadi satu jumlah lebih banyak.',
+    'Pengurangan mengambil sebagian benda dari kelompok awal untuk melihat sisanya.',
+  ],
+  tips: 'Hitung maju untuk penjumlahan dan hitung mundur untuk pengurangan memakai jari atau gambar benda.',
+  soal: [
+    add(2, 3),
+    add(3, 1),
+    add(1, 2),
+    soal(
+      'Di piring ada 9 stroberi. Sebanyak 4 stroberi dimakan adik. Berapa stroberi yang tersisa?',
+      ['4', '5', '6'],
+      '5',
+      'Hitung mundur 4 langkah dari 9.',
+      '9 ? 4 = 5 stroberi.',
+    ),
+    soal(
+      'Rani mempunyai 7 pensil warna, lalu ibu memberinya 5 pensil lagi. Berapa jumlah pensil Rani sekarang?',
+      ['11', '12', '13'],
+      '12',
+      'Mulai dari 7, lalu hitung maju 5 langkah.',
+      '7 + 5 = 12 pensil.',
+    ),
+  ],
+});
+
+// Draf materi SMP Kelas 7-8 (dari 12-draf-SMP.json Codex). Ditandai draf: true untuk peninjauan guru.
+const smpDraftMeta = [
+  [
+    7,
+    'bahasa-indonesia',
+    'bahasa-indonesia',
+    'Draf ? Tujuan Teks & Fakta Terverifikasi',
+    [
+      'Paragraf pengumuman atau informasi sering memuat tujuan kegiatan setelah kata hubung seperti ?agar? atau ?supaya?.',
+      'Informasi faktual dapat diperiksa langsung menggunakan bukti seperti daftar hadir, sedangkan opini berupa penilaian pribadi.',
+    ],
+    'Pisahkan kalimat yang dapat dihitung atau dibuktikan dengan data dari kalimat yang berisi pendapat pribadi.',
+  ],
+  [
+    7,
+    'bahasa-inggris',
+    'bahasa-inggris',
+    'Draf ? Schedule, Frequency & Telling Time',
+    [
+      'Kata keterangan frekuensi seperti once (sekali), twice (dua kali), dan every day menyatakan seberapa sering kegiatan berlangsung.',
+      'Untuk menghitung sisa waktu, ubah frasa seperti half past three (15.30) ke angka jam lalu kurangkan dari waktu tutup.',
+    ],
+    'Perhatikan kata kunci waktu seperti twice a week, half past, dan angka jam sebelum menghitung selisihnya.',
+  ],
+  [
+    7,
+    'ipa',
+    'ipas',
+    'Draf ? Pengukuran, Rata-rata & Variabel Eksperimen',
+    [
+      'Pengukuran berulang membantu mengurangi kesalahan acak; nilai rata-rata diperoleh dari jumlah hasil ukur dibagi banyaknya pengukuran.',
+      'Dalam percobaan ilmiah, variabel bebas adalah faktor yang sengaja dibedakan, sedangkan variabel kontrol dijaga tetap sama.',
+    ],
+    'Periksa faktor mana yang dibuat sama dan faktor mana yang sengaja dibuat berbeda di antara dua wadah percobaan.',
+  ],
+  [
+    8,
+    'bahasa-indonesia',
+    'bahasa-indonesia',
+    'Draf ? Menilai Klaim & Rentang Pengamatan',
+    [
+      'Klaim yang menggunakan kata mutlak seperti ?semua? memerlukan data menyeluruh agar dapat dinilai kebenarannya secara objektif.',
+      'Memperpanjang rentang waktu pengamatan membantu membandingkan pola antarhari sehingga simpulan lebih kuat.',
+    ],
+    'Saat menemukan kata ?semua? atau ?selalu?, tanyakan apakah data mencakup seluruh anggota yang dimaksud.',
+  ],
+  [
+    8,
+    'bahasa-inggris',
+    'bahasa-inggris',
+    'Draf ? Past Event Markers & Conditional If',
+    [
+      'Penanda waktu seperti yesterday, last week, atau ago menandakan peristiwa sudah terjadi di masa lampau (Past Simple).',
+      'Kalimat pengandaian tipe pertama memakai pola ?If + kondisi sekarang, will + tindakan? untuk menyatakan syarat.',
+    ],
+    'Cari kata penunjuk waktu lampau atau klausa setelah kata ?if? untuk memahami syarat terjadinya kegiatan.',
+  ],
+  [
+    8,
+    'ipa',
+    'ipas',
+    'Draf ? Kelajuan Rata-rata & Energi Listrik',
+    [
+      'Kelajuan rata-rata benda yang bergerak lurus dihitung dengan membagi jarak tempuh dengan selang waktunya (v = s / t).',
+      'Energi listrik (Wh) yang dipakai peralatan merupakan hasil kali daya listrik (W) dengan lama pemakaian dalam jam (h).',
+    ],
+    'Samakan satuan terlebih dahulu: meter per detik (m/s) untuk kelajuan dan watt-jam (Wh) untuk energi listrik.',
+  ],
+];
+
+if (typeof CODEX_SMP_DRAFT !== 'undefined') {
+  for (const [kelas, rawMapel, targetKey, judul, ringkas, tips] of smpDraftMeta) {
+    const items = CODEX_SMP_DRAFT.filter((q) => q.kelas === kelas && q.mapel === rawMapel).map((q) => ({
+      id: q.id,
+      tanya: q.tanya,
+      opsi: q.opsi.slice(),
+      kunci: q.kunci,
+      hint: q.hint,
+      langkah: q.langkah.slice(),
+    }));
+    if (items.length && MAPEL_MODUL[targetKey]) {
+      MAPEL_MODUL[targetKey].bab.push({
+        judul,
+        minKelas: kelas,
+        maxKelas: kelas,
+        draf: true,
+        ringkas,
+        tips,
+        soal: items,
+      });
+    }
+  }
+}

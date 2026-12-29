@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-prasejarah-angka-2",
+    "soal": [
+      {
+        "tanya": "Di Sarang Bintik terdapat 42 telur dinosaurus. Sebanyak 15 telur menetas pagi ini. Berapa telur yang belum menetas?",
+        "opsi": [
+          "27 telur",
+          "37 telur",
+          "29 telur"
+        ],
+        "kunci": "27 telur",
+        "hint": "Pinjam 1 puluhan dari 4 agar satuan menjadi 12 dikurangi 5.",
+        "langkah": [
+          "Satuan: 12 - 5 = 7.",
+          "Puluhan: 3 - 1 = 2, hasilnya 27 telur."
+        ]
+      },
+      {
+        "tanya": "Koko memeriksa 6 sarang di tepi lembah. Setiap sarang berisi 4 butir telur belum menetas. Berapa seluruh telur di keenam sarang itu?",
+        "opsi": [
+          "20 telur",
+          "24 telur",
+          "28 telur"
+        ],
+        "kunci": "24 telur",
+        "hint": "Hitung perkalian 6 x 4 atau jumlahkan 4 sebanyak enam kali.",
+        "langkah": [
+          "6 x 4 = 24.",
+          "Ada 24 telur yang belum menetas."
+        ]
+      },
+      {
+        "tanya": "Seekor bayi dino menetas 2 minggu yang lalu. Jika 1 minggu ada 7 hari, berapa hari usia bayi dino itu sekarang?",
+        "opsi": [
+          "21 hari",
+          "10 hari",
+          "14 hari"
+        ],
+        "kunci": "14 hari",
+        "hint": "Jumlahkan 7 hari ditambah 7 hari.",
+        "langkah": [
+          "1 minggu = 7 hari.",
+          "2 minggu = 2 x 7 = 14 hari."
+        ]
+      },
+      {
+        "tanya": "Di lembah selatan ada 29 telur dan di lembah utara ada 36 telur. Berapa jumlah semua telur di kedua lembah?",
+        "opsi": [
+          "65 telur",
+          "55 telur",
+          "63 telur"
+        ],
+        "kunci": "65 telur",
+        "hint": "Jumlahkan satuan 9 + 6 = 15 lalu simpan 1 ke puluhan.",
+        "langkah": [
+          "Satuan: 9 + 6 = 15 (tulis 5 simpan 1).",
+          "Puluhan: 2 + 3 + 1 = 6, sehingga total 65 telur."
+        ]
+      },
+      {
+        "tanya": "Sebanyak 28 buah beri purba dibagikan rata kepada 4 bayi dino. Berapa buah beri untuk masing-masing bayi dino?",
+        "opsi": [
+          "6 buah",
+          "7 buah",
+          "8 buah"
+        ],
+        "kunci": "7 buah",
+        "hint": "Cari bilangan yang bila dikalikan 4 menghasilkan 28.",
+        "langkah": [
+          "28 : 4 = 7.",
+          "Cek kembali: 4 x 7 = 28 buah beri."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-kata-2",
+    "soal": [
+      {
+        "tanya": "Di mulut Gua Gema, Koko berseru: 'Siapa yang ada di dalam gua?' Kata tanya 'siapa' digunakan untuk menanyakan apa?",
+        "opsi": [
+          "Tempat kejadian",
+          "Waktu kejadian",
+          "Orang atau tokoh pelaku"
+        ],
+        "kunci": "Orang atau tokoh pelaku",
+        "hint": "Jawabannya berupa nama, misalnya Dino.",
+        "langkah": [
+          "Kata tanya 'siapa' menanyakan pelaku atau nama tokoh.",
+          "Jadi jawaban yang sesuai adalah tokoh yang ada di dalam gua."
+        ]
+      },
+      {
+        "tanya": "Bacalah paragraf pendek ini: 'Dino sempat takut karena hujan lebat mengguyur lembah. Mendengar panggilan ramah Koko dari mulut gua, Dino merasa lega lalu keluar.' Mengapa Dino akhirnya berani keluar gua?",
+        "opsi": [
+          "Karena mendengar panggilan ramah Koko sehingga merasa lega",
+          "Karena hujan berubah menjadi salju",
+          "Karena gua dipenuhi kupu-kupu"
+        ],
+        "kunci": "Karena mendengar panggilan ramah Koko sehingga merasa lega",
+        "hint": "Baca kembali kalimat kedua pada paragraf tersebut.",
+        "langkah": [
+          "Kalimat kedua menjelaskan suara ramah Koko membuat Dino merasa lega.",
+          "Dino pun berani keluar dari gua."
+        ]
+      },
+      {
+        "tanya": "Manakah kata yang tepat untuk melengkapi kalimat: 'Suara Koko ... keras di dinding batu gua.'",
+        "opsi": [
+          "mencair",
+          "memantul",
+          "mengapung"
+        ],
+        "kunci": "memantul",
+        "hint": "Peristiwa bunyi kembali ke telinga saat mengenai dinding batu keras.",
+        "langkah": [
+          "Bunyi yang mengenai dinding gua memantul menghasilkan gema.",
+          "Mencair dan mengapung tidak dipakai untuk bunyi."
+        ]
+      },
+      {
+        "tanya": "Di dalam gua suasananya gelap, sedangkan di luar mulut gua sangat terang. Kata apa yang bersinonim dengan 'gelap'?",
+        "opsi": [
+          "Silau",
+          "Bening",
+          "Kelam atau gulita"
+        ],
+        "kunci": "Kelam atau gulita",
+        "hint": "Kata sifat yang sama-sama menggambarkan ketiadaan cahaya.",
+        "langkah": [
+          "Gelap bersinonim dengan kelam atau gulita.",
+          "Silau justru terlalu terang."
+        ]
+      },
+      {
+        "tanya": "Koko menuliskan cerita petualangannya bersama Dino. Kalimat manakah yang penulisan huruf kapital dan tanda bacanya sudah benar?",
+        "opsi": [
+          "Koko dan Dino bermain di Gua Gema.",
+          "koko dan dino bermain di gua gema",
+          "Koko Dan Dino Bermain Di Gua Gema?"
+        ],
+        "kunci": "Koko dan Dino bermain di Gua Gema.",
+        "hint": "Gunakan huruf kapital di awal kalimat, nama tokoh, dan nama tempat khusus, lalu akhiri titik.",
+        "langkah": [
+          "Koko, Dino, dan Gua Gema memakai huruf kapital.",
+          "Karena merupakan kalimat berita, diakhiri tanda titik (.)."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-explorer-2",
+    "soal": [
+      {
+        "tanya": "From across the Jade Waterfall, Dino writes a sign: 'Walk slowly on the bridge.' Apa arti 'slowly'?",
+        "opsi": [
+          "Dengan sangat cepat",
+          "Dengan pelan-pelan",
+          "Dengan melompat"
+        ],
+        "kunci": "Dengan pelan-pelan",
+        "hint": "Berasal dari kata sifat 'slow' (pelan).",
+        "langkah": [
+          "Walk = berjalan, slowly = dengan pelan, bridge = jembatan.",
+          "Dino mengingatkan agar berjalan pelan-pelan di jembatan."
+        ]
+      },
+      {
+        "tanya": "Koko counts 13 green ferns near the waterfall. What is 13 in English?",
+        "opsi": [
+          "Three",
+          "Thirty",
+          "Thirteen"
+        ],
+        "kunci": "Thirteen",
+        "hint": "Bilangan belasan sesudah twelve (12).",
+        "langkah": [
+          "Three = 3, thirteen = 13, thirty = 30.",
+          "Jadi 13 pakis hijau adalah thirteen green ferns."
+        ]
+      },
+      {
+        "tanya": "Read Dino's message: 'I have a small stone and a long stick.' Apa arti 'long stick'?",
+        "opsi": [
+          "Tongkat panjang",
+          "Batu bulat",
+          "Daun pendek"
+        ],
+        "kunci": "Tongkat panjang",
+        "hint": "'Long' adalah lawan kata dari 'short' (pendek).",
+        "langkah": [
+          "Long = panjang, stick = tongkat atau ranting kayu.",
+          "Jadi Dino membawa batu kecil dan tongkat panjang."
+        ]
+      },
+      {
+        "tanya": "Dino asks across the river, 'Can you hear me?' Jika Koko mendengar suaranya jelas, jawaban bahasa Inggris yang tepat adalah apa?",
+        "opsi": [
+          "No, it is blue.",
+          "Yes, I can hear you!",
+          "Yes, two apples."
+        ],
+        "kunci": "Yes, I can hear you!",
+        "hint": "'Hear' berarti mendengar.",
+        "langkah": [
+          "'Can you hear me?' artinya bisakah kamu mendengarku.",
+          "Jawabannya 'Yes, I can hear you!' (Ya, aku bisa mendengarmu)."
+        ]
+      },
+      {
+        "tanya": "Complete the waterfall warning sign: 'Do not ... near the slippery edge.'",
+        "opsi": [
+          "table",
+          "book",
+          "run"
+        ],
+        "kunci": "run",
+        "hint": "Pilih kata kerja bahasa Inggris yang berarti berlari.",
+        "langkah": [
+          "'Do not run' artinya jangan berlari.",
+          "Di tepi air terjun yang licin (slippery), berlari sangat berbahaya."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-sains-2",
+    "soal": [
+      {
+        "tanya": "Di Tapak Raksasa, Koko menemukan jejak kaki di tanah liat yang sudah mengeras karena panas matahari. Mengapa tanah liat basah bisa mengeras setelah dijemur lama?",
+        "opsi": [
+          "Karena air di dalam tanah liat menguap sehingga tanah mengering dan padat",
+          "Karena tanah liat berubah menjadi es",
+          "Karena matahari menempelkan besi ke tanah"
+        ],
+        "kunci": "Karena air di dalam tanah liat menguap sehingga tanah mengering dan padat",
+        "hint": "Sifat inilah yang dipakai pengrajin saat membuat gerabah atau celengan tanah liat.",
+        "langkah": [
+          "Tanah liat lunak ketika mengandung air.",
+          "Saat airnya menguap oleh panas matahari, tanah liat menjadi kering dan keras."
+        ]
+      },
+      {
+        "tanya": "Dinosaurus berkembang biak dengan bertelur di sarang. Hewan masa kini manakah yang juga berkembang biak dengan cara bertelur?",
+        "opsi": [
+          "Kambing dan sapi",
+          "Kura-kura dan bebek",
+          "Kucing dan kelinci"
+        ],
+        "kunci": "Kura-kura dan bebek",
+        "hint": "Pilih pasangan hewan yang tidak melahirkan anak langsung, melainkan bertelur.",
+        "langkah": [
+          "Kura-kura (reptil) dan bebek (unggas) berkembang biak dengan bertelur.",
+          "Kambing, sapi, kucing, dan kelinci melahirkan anaknya."
+        ]
+      },
+      {
+        "tanya": "Koko mengamati dua jejak kaki di lumpur: jejak pertama memiliki selaput di antara jari-jarinya seperti kaki bebek. Kemungkinan hewan pembuat jejak itu pandai melakukan apa?",
+        "opsi": [
+          "Memanjat kaca licin",
+          "Terbang ke luar angkasa",
+          "Berenang di air"
+        ],
+        "kunci": "Berenang di air",
+        "hint": "Selaput kaki bekerja seperti dayung saat berada di dalam air.",
+        "langkah": [
+          "Kaki berselaput membantu hewan air seperti bebek dan katak mendorong air saat berenang.",
+          "Bentuk tubuh hewan selalu sesuai dengan lingkungannya."
+        ]
+      },
+      {
+        "tanya": "Mengapa di dalam gua batu yang besar suara Koko bisa memantul terdengar kembali (gema)?",
+        "opsi": [
+          "Karena bunyi dapat dipantulkan oleh permukaan dinding yang keras",
+          "Karena dinding gua terbuat dari kapas lembut",
+          "Karena udara di gua hilang seluruhnya"
+        ],
+        "kunci": "Karena bunyi dapat dipantulkan oleh permukaan dinding yang keras",
+        "hint": "Permukaan keras seperti batu dan tembok memantulkan bunyi, sedangkan busa menyerap bunyi.",
+        "langkah": [
+          "Gelombang bunyi yang menabrak dinding batu keras akan dipantulkan kembali.",
+          "Pantulan bunyi setelah suara asli selesai disebut gema."
+        ]
+      },
+      {
+        "tanya": "Koko memeriksa tanah kebun yang subur di lembah purba. Selain tanah, unsur alam apakah yang sangat dibutuhkan tumbuhan pakis agar tumbuh tinggi?",
+        "opsi": [
+          "Batu baterai dan kabel",
+          "Air, cahaya matahari, dan udara",
+          "Plastik dan kaca"
+        ],
+        "kunci": "Air, cahaya matahari, dan udara",
+        "hint": "Ingat kebutuhan alami seluruh tumbuhan hijau di bumi.",
+        "langkah": [
+          "Tumbuhan memerlukan air, sinar matahari, udara, dan zat hara tanah.",
+          "Tanpa salah satunya, pertumbuhan tumbuhan terhambat."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-harmoni-2",
+    "soal": [
+      {
+        "tanya": "Di Telaga Tanduk, dua kawanan hewan sepakat membagi tepi utara untuk kawanan kecil dan tepi selatan untuk kawanan besar. Apa manfaat kesepakatan bersama itu?",
+        "opsi": [
+          "Air telaga tidak boleh disentuh",
+          "Hanya kawanan besar yang boleh minum",
+          "Semua kawanan bisa minum dengan aman, tertib, dan adil"
+        ],
+        "kunci": "Semua kawanan bisa minum dengan aman, tertib, dan adil",
+        "hint": "Pembagian ruang yang jelas mencegah desak-desakan.",
+        "langkah": [
+          "Kesepakatan adil melindungi yang kecil dan tetap memenuhi hak yang besar.",
+          "Hidup berdampingan pun terasa damai."
+        ]
+      },
+      {
+        "tanya": "Saat melihat antrean panjang di tempat cuci tangan sekolah setelah pelajaran olahraga, apa sikap tertib yang benar?",
+        "opsi": [
+          "Berdiri rapi di barisan dan menunggu giliran dengan sabar",
+          "Menyelip ke depan sambil mendorong teman",
+          "Menyalakan keran lalu pergi tanpa menutupnya"
+        ],
+        "kunci": "Berdiri rapi di barisan dan menunggu giliran dengan sabar",
+        "hint": "Budaya antre adalah cerminan sikap menghormati hak teman lain.",
+        "langkah": [
+          "Mengantre rapi mencegah keributan dan membuat semua cepat selesai cuci tangan.",
+          "Jangan lupa menutup keran air sesudah dipakai."
+        ]
+      },
+      {
+        "tanya": "Dua teman Koko berselisih karena salah paham saat bermain bersama. Sebagai teman yang rukun, apa yang sebaiknya Koko lakukan?",
+        "opsi": [
+          "Mengadu domba agar mereka makin marah",
+          "Menenangkan keduanya dan mengajak mereka saling mendengarkan lalu bermaafan",
+          "Menonton sambil bertepuk tangan"
+        ],
+        "kunci": "Menenangkan keduanya dan mengajak mereka saling mendengarkan lalu bermaafan",
+        "hint": "Menjadi pendamai memperkuat persatuan antarteman.",
+        "langkah": [
+          "Salah paham cepat selesai jika kedua pihak mau berbicara baik-baik.",
+          "Saling memaafkan mengembalikan kerukunan."
+        ]
+      },
+      {
+        "tanya": "Ketika bermain di rumah teman, kita melihat koleksi mainan dinosaurusnya yang rapi di rak. Apa aturan bertamu yang sopan?",
+        "opsi": [
+          "Membawa pulang satu mainan tanpa izin",
+          "Langsung menumpahkan semua mainan di lantai",
+          "Meminta izin sebelum menyentuh mainan dan merapikannya kembali selesai main"
+        ],
+        "kunci": "Meminta izin sebelum menyentuh mainan dan merapikannya kembali selesai main",
+        "hint": "Sopan santun saat bertamu membuat tuan rumah senang menerima kita kembali.",
+        "langkah": [
+          "Meminta izin dan merapikan mainan menunjukkan sikap menghormati rumah orang lain.",
+          "Jangan pernah mengambil barang yang bukan milik kita."
+        ]
+      },
+      {
+        "tanya": "Air bersih di telaga dan di rumah adalah anugerah Tuhan yang terbatas saat musim kemarau. Sikap bijak kita terhadap air bersih adalah apa?",
+        "opsi": [
+          "Menggunakan air secukupnya dan menutup keran rapat setelah dipakai",
+          "Membiarkan selang air mengalir terus di halaman",
+          "Membuang sampah ke saluran air"
+        ],
+        "kunci": "Menggunakan air secukupnya dan menutup keran rapat setelah dipakai",
+        "hint": "Menghemat air menjaga ketersediaan air bagi semua orang.",
+        "langkah": [
+          "Hemat air adalah wujud syukur sekaligus kepedulian terhadap lingkungan.",
+          "Tindakan kecil di rumah memberi dampak besar bagi bumi."
+        ]
+      }
+    ]
+  }
+]

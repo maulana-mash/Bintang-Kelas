@@ -1,0 +1,1042 @@
+[
+  {
+    "file": "orbit-3.json",
+    "kostum": "Astronot Koko",
+    "kelas": 3,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "0e1282187e2905e23127612ffb337d7e963867cef7d11227260f31a6f0868dea"
+  },
+  {
+    "file": "laut-3.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 3,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "388ca9e6a7b34ae352f8e1dd33be934932ca29f2f6b059716dac4dcf56549555"
+  },
+  {
+    "file": "rimba-3.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 3,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "619a354a3d5e6383f7457ec4c57a767013e4ba4837419fae10870a4da40493c9"
+  },
+  {
+    "file": "es-3.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 3,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "c5af244768ce0776eba549f165645326db7df622794ac697e42352158ed4f1a9"
+  },
+  {
+    "file": "nusantara-3.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 3,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "236817cdc3a6e664c60f3dbfc44c7e89e995ae761ff5c0f1d7911ca5cbcc47c7"
+  },
+  {
+    "file": "surya-3.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 3,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "fd777e5f20e6a8fec08fece8cc700af5fe79f273254c5ad151ac8db20e6e101c"
+  },
+  {
+    "file": "prasejarah-3.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 3,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "790b3daee803a4c3477e35a19ef5e072c0bd3e50d559e6b3c400c74cc8c27492"
+  },
+  {
+    "file": "pertanian-3.json",
+    "kostum": "Petani Koko",
+    "kelas": 3,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "a45ac65f9918ba81bb94596c3e495b2351204d8421472c68ed7c8e33841d65df"
+  },
+  {
+    "file": "bajak-3.json",
+    "kostum": "Kapten Koko",
+    "kelas": 3,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "f52f18b720598884d1cb550d1019bdd9a7327521281448bc78e8fba7467cab30"
+  },
+  {
+    "file": "robotika-3.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 3,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "ae5037b3cd79b56be6e399288bf45a1dd4b94744a848e8e591fe102b705073d0"
+  },
+  {
+    "file": "kerajaan-3.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 3,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "f2cbcb382ecb62ae3ebeeb501d0fcdfb3fb9929577195506ac630a3d6ddfe4d8"
+  },
+  {
+    "file": "transportasi-3.json",
+    "kostum": "Masinis Koko",
+    "kelas": 3,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "0f078b711d8f2b6ad39c215fb64557c0de970edc2fa5a08a691a76a9257107bf"
+  },
+  {
+    "file": "laboratorium-3.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 3,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "eb55cff28226ac58fbc6ed66097b792043684e2ff7b60122ced4d7353ceab850"
+  },
+  {
+    "file": "orbit-0.json",
+    "kostum": "Astronot Koko",
+    "kelas": 0,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "271302f1261f3b871500fd382f43de96dd3bf91b53dc3ce3d9d692f860c77574"
+  },
+  {
+    "file": "laut-0.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 0,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "423e79f265d8b18a96dcf5441bcb61af23820a8fe58e11d1fb2e0b071c44e24b"
+  },
+  {
+    "file": "rimba-0.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 0,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "e4ababf076127d59ca732a88eb91e1278df5a3b413c4f3f2c276660ea6cf374f"
+  },
+  {
+    "file": "es-0.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 0,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "177539ffb6ab2c29fefa4efa7b14384719f7521f7d00df6d29fe7adea7ee27ab"
+  },
+  {
+    "file": "nusantara-0.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 0,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "d44277a5706d6b632feffc4ad61e11ff1b34dc411047157c6d4bc5f553c12e28"
+  },
+  {
+    "file": "surya-0.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 0,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "2c38087b2cc5f3dd922e8b8a41cb00efad42c6f2bb91493e00d0561ac9e96901"
+  },
+  {
+    "file": "prasejarah-0.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 0,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "2dea52594798c4f4fa1c70f044f18fa0afe5da1fc3fa80ff39e3417b19e2ba5f"
+  },
+  {
+    "file": "pertanian-0.json",
+    "kostum": "Petani Koko",
+    "kelas": 0,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "7caa1cd9e06f96021429f0e2f4db531a0ce6bffa014c21b8a81015d43bb121f4"
+  },
+  {
+    "file": "bajak-0.json",
+    "kostum": "Kapten Koko",
+    "kelas": 0,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "1e35a37141f29f7dead5a4eade8f449b4f10b57af89e1d364b31c25ca78f3543"
+  },
+  {
+    "file": "robotika-0.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 0,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "839623c55358e334380121d7e9fef9852f2508404ec7e61503ab37e7cb5791b7"
+  },
+  {
+    "file": "kerajaan-0.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 0,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "1ea726e926674271c51909a60f24ee2cf81dd21a31e12eeb01eacb0dba46b6ea"
+  },
+  {
+    "file": "transportasi-0.json",
+    "kostum": "Masinis Koko",
+    "kelas": 0,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "295adfbfc4d5305de4db5af2a1558a217cc310972de317e81b8d3b00ea69a94a"
+  },
+  {
+    "file": "laboratorium-0.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 0,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "dd634911bda34156d64ffe837fa89c023f3d311da1aa137b78529c0132617098"
+  },
+  {
+    "file": "orbit-1.json",
+    "kostum": "Astronot Koko",
+    "kelas": 1,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "45fdff452d091cda87268ca17bf8f3ae2d79a1b5ac15a6d3b310510bc2fe427e"
+  },
+  {
+    "file": "laut-1.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 1,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "93c7d866e48a69b60c0aaa8537560d9b64e9b87498e70b69d88c172537e66058"
+  },
+  {
+    "file": "rimba-1.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 1,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "b78704e19400f677a25dda50b50014b12ca30a603311ed2918215bffdd760fe5"
+  },
+  {
+    "file": "es-1.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 1,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "f0a34d137f89067fc2216d8cec60cefce20a7554c5a7e89a5ef713b9eb690a41"
+  },
+  {
+    "file": "nusantara-1.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 1,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "3c7ccb27f6dfd4b11c70a78b34def0b1ccc80d672252e3891879d29588862c7f"
+  },
+  {
+    "file": "surya-1.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 1,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "016258502d029b43c4bde24117e2fd7d2a2dbcd84a74d8429022f3118368a926"
+  },
+  {
+    "file": "prasejarah-1.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 1,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "1ec7db481dbec7d933867ce0bd3a2d94ed6ab9fafd7545669ecd5f62bf1870b6"
+  },
+  {
+    "file": "pertanian-1.json",
+    "kostum": "Petani Koko",
+    "kelas": 1,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "09f392e16b9951b6765bc9e7ba8d495ff144652b2ee54956a53bf078b2339d95"
+  },
+  {
+    "file": "bajak-1.json",
+    "kostum": "Kapten Koko",
+    "kelas": 1,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "cb726ebe23cb3e2feccfc33d3a209b3710c7153cd3387a319654d5631c70d8b8"
+  },
+  {
+    "file": "robotika-1.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 1,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "86ed32d28ab755aab2be70efeb0706a09d66403d465b491fc5efe2b501551ee5"
+  },
+  {
+    "file": "kerajaan-1.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 1,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "ccb5977a943c67c13f23676f0000bd0f361644942396f4318d3ad4b5ea89edd9"
+  },
+  {
+    "file": "transportasi-1.json",
+    "kostum": "Masinis Koko",
+    "kelas": 1,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "6ca64ac1cdbc6606657bc6d869b0f7e2a1ad9141d2eb12a3f55b99a9d8726c55"
+  },
+  {
+    "file": "laboratorium-1.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 1,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "093c7251c11a0b8fc0633aa2f25353717279103f04b29a2671ab29c8ee926e61"
+  },
+  {
+    "file": "orbit-2.json",
+    "kostum": "Astronot Koko",
+    "kelas": 2,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "e31ed90996bb6ead4f843ccacd7bb4cc8adf8c1dadf4de0d1f52e3b7fc504112"
+  },
+  {
+    "file": "laut-2.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 2,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "4a5508fb557f55c24a5b98b3be80e60fe74262c6aaab028ff2a18dc9d1659ac6"
+  },
+  {
+    "file": "rimba-2.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 2,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "9575557fae728dc4ba7b9dd7c6ae1fb891309580fa59eec35ffca70aa672b7bb"
+  },
+  {
+    "file": "es-2.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 2,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "0abcc6baeee3c5f2321488997a252fab549dba9e5caf998cd13c38c677602206"
+  },
+  {
+    "file": "nusantara-2.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 2,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "35e7c200f93f3de64fbc82bdc95f69e80d22016acd6b8e69dd18ad79dfe96937"
+  },
+  {
+    "file": "surya-2.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 2,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "268c9f29931f80f99e40c0f44b33707e5a1a6080950c9bc51134b6e62aada681"
+  },
+  {
+    "file": "prasejarah-2.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 2,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "a2c852a02d686c77b00b9286e006b56f4d8e1f631440e1921728e76e7ea1fe34"
+  },
+  {
+    "file": "pertanian-2.json",
+    "kostum": "Petani Koko",
+    "kelas": 2,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "fa25e10c70f4bbabb4fde936af006590ae84406dad396539a8fb7f1ba75ff5e5"
+  },
+  {
+    "file": "bajak-2.json",
+    "kostum": "Kapten Koko",
+    "kelas": 2,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "b519d0250106ab11ba71d351371b5ef0b8949c2a9ff8af0602ad5928ebe6c063"
+  },
+  {
+    "file": "robotika-2.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 2,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "973e5df863f77101f4e93a521343d3da2089af58bf6b5dc04f3741ca5d39a3b6"
+  },
+  {
+    "file": "kerajaan-2.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 2,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "019f2e3c209fec0d50e88d3604fa90db72a768adb1e6ed9d4b33092245f400ee"
+  },
+  {
+    "file": "transportasi-2.json",
+    "kostum": "Masinis Koko",
+    "kelas": 2,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "baad919734f5d3b12f4584213cf558cb790eda0d9ceead398ef1f94fac55be3d"
+  },
+  {
+    "file": "laboratorium-2.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 2,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "e9e541fa61081475fa6253a1c4c7fa3f5fd11cb0b2ce5a6aef0ff56898021c23"
+  },
+  {
+    "file": "orbit-4.json",
+    "kostum": "Astronot Koko",
+    "kelas": 4,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "88842b775880554f9b0ef312310872a78c69a8af54bb1f086a671c9fd9b2ac81"
+  },
+  {
+    "file": "laut-4.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 4,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "10bae8f3b76be89926113cd0cde0bd356a04f5a1be9ef5ddc38c8b08f48d7a65"
+  },
+  {
+    "file": "rimba-4.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 4,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "42bfa03ad91a577cadbd085bc4c60b9f89f14a336c8c956b7ef5a165fb85aca6"
+  },
+  {
+    "file": "es-4.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 4,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "b59593974c6c8ece868241b501b87733209d5436a060847776571fbdd3352822"
+  },
+  {
+    "file": "nusantara-4.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 4,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "f1568aa2af6b583c2d4fdabd6eef521ca79ea8a7230654e117e2067326606c8b"
+  },
+  {
+    "file": "surya-4.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 4,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "a416a3d6162d773835745ea015049f104ed7da1a5e504c16254903643e82f210"
+  },
+  {
+    "file": "prasejarah-4.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 4,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "af9f149fd0508dfb26e00e669b9e3edd649f61ba42b6e0cdcfbdc7fab03af146"
+  },
+  {
+    "file": "pertanian-4.json",
+    "kostum": "Petani Koko",
+    "kelas": 4,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "ff75c24ca15c9fcb87be9b95f9c55cfdfe32bb775d65e0957c1f16aaf58d87d0"
+  },
+  {
+    "file": "bajak-4.json",
+    "kostum": "Kapten Koko",
+    "kelas": 4,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "72b5eed094819d708029a002b3f61273bd03188798b0ea5f89b905ab1c2132e0"
+  },
+  {
+    "file": "robotika-4.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 4,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "5aea4cbf21ff897b61dd8844b1c74f09fb5c2583950f8607bb7b0da18e64ca51"
+  },
+  {
+    "file": "kerajaan-4.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 4,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "787f3e6a9eb44e328c5de4ec411374c46b9826c95c21920a5f752c31ca5fc241"
+  },
+  {
+    "file": "transportasi-4.json",
+    "kostum": "Masinis Koko",
+    "kelas": 4,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "37a71ef006e75b04c36a57ce94efe1f0a5fa2197e3e41965974e495b3d589aca"
+  },
+  {
+    "file": "laboratorium-4.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 4,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "e0ad3e611aad1aa9f7460c440dbe52a1a40c407ce8c4c1052739fe436188c6e7"
+  },
+  {
+    "file": "orbit-5.json",
+    "kostum": "Astronot Koko",
+    "kelas": 5,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "397393ec8a81173881e02ed18b07902adaa39a6da733c584b51337180696156b"
+  },
+  {
+    "file": "laut-5.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 5,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "9fe8d5937ad44cf1b52251cf76dd974ee26606e76dad3a325059ef67349f3fb4"
+  },
+  {
+    "file": "rimba-5.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 5,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "38563e2904d060b2585c76bdf68d5a0fb1a37d5ea3b247b25d4d139e6e7aded6"
+  },
+  {
+    "file": "es-5.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 5,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "6a0823fd58f915e7a070a7e915657c6b3ba5e7f2642330ddeebf782000000da1"
+  },
+  {
+    "file": "nusantara-5.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 5,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "e979a72a2c9c52a445169e3c4c8942954b53603632016e35c71c9a12197bd9c8"
+  },
+  {
+    "file": "surya-5.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 5,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "4afc795c9814723a9a067a389427fa5a236dc4749077a8bb98ff51dbc4a4ad24"
+  },
+  {
+    "file": "prasejarah-5.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 5,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "037601ea59d404fb74d82332181b03e18b0320082bdda3d58d8a94a252507dd7"
+  },
+  {
+    "file": "pertanian-5.json",
+    "kostum": "Petani Koko",
+    "kelas": 5,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "11884d2ee2439093eb5c6025071be6e6b9b02edb19b29e2d009a91350364eb3f"
+  },
+  {
+    "file": "bajak-5.json",
+    "kostum": "Kapten Koko",
+    "kelas": 5,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "c188c6c09db86cfd2dafc4c1320bd34378b38399d33f5fc353c994080030b294"
+  },
+  {
+    "file": "robotika-5.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 5,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "ff36f2cd3e6220e4f11af7891c881999d39de3038e41e5440dbfeaa989f370b2"
+  },
+  {
+    "file": "kerajaan-5.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 5,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "442b1dc6325098a82adf0f68f9d010350cfe5ba0ec1361f361721e0c70a73f10"
+  },
+  {
+    "file": "transportasi-5.json",
+    "kostum": "Masinis Koko",
+    "kelas": 5,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "838182335a05b430b3bdee6e8ccaf494a4efaac6818a8f32377bd9a072a65919"
+  },
+  {
+    "file": "laboratorium-5.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 5,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "d6a68cc010bc3e9a5b805a190d63146e14175b985d432692177c8f77df454333"
+  },
+  {
+    "file": "orbit-6.json",
+    "kostum": "Astronot Koko",
+    "kelas": 6,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "86e5b84154feeb9a23ed75c340923887e34fcfaf80000c730444e2bb54a46a4c"
+  },
+  {
+    "file": "laut-6.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 6,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "4cd51757d9147ba265589e5d0f36c2d0ac38682614202f953bf34aef430f455a"
+  },
+  {
+    "file": "rimba-6.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 6,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "bab185c8c01f79b34a48c71d1f5813bce8c8d7b2ac645539253494d45ead0f72"
+  },
+  {
+    "file": "es-6.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 6,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "a955bed5ebdc4054be030e9918f009f64533d5ef96629fb09aced6b44e094bfc"
+  },
+  {
+    "file": "nusantara-6.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 6,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "f5736d35c81a36e1dc5e4c672e71b5f8ce179847164eeee94b63e2489a8cbfd9"
+  },
+  {
+    "file": "surya-6.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 6,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "76792a53924fb86bcda4848aecb6ee123c4b50938d7a59c52d785f80b874b018"
+  },
+  {
+    "file": "prasejarah-6.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 6,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "ccb4dd0a636c019178cb892bcdc98ebe3abef7d46a5c0a1bc08504d8f47bb270"
+  },
+  {
+    "file": "pertanian-6.json",
+    "kostum": "Petani Koko",
+    "kelas": 6,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "bc47b0a89094608f8ce68ea3f09082fbd51916546b3e1c8a68e06d417a9cc234"
+  },
+  {
+    "file": "bajak-6.json",
+    "kostum": "Kapten Koko",
+    "kelas": 6,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "4075c2c28144bc6ac746fc25ebc4251141759d8fcaf3fc4a7f3d7250f4d8eee2"
+  },
+  {
+    "file": "robotika-6.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 6,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "bab635bd602690768d434c880bae0e9f816dea2e8123adeb056c948b441a15e3"
+  },
+  {
+    "file": "kerajaan-6.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 6,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "99382485b13c334d8db8a4bf2ecb17789466610a97c1a625adc09018eeaa1e11"
+  },
+  {
+    "file": "transportasi-6.json",
+    "kostum": "Masinis Koko",
+    "kelas": 6,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "9ffb0b6f4445823dad000417de9936a330bc53a2fc6f43dcfe98f54ef0b60ad5"
+  },
+  {
+    "file": "laboratorium-6.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 6,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "c114b43ab4fa8f15d3921be1cc55b398140dbe9cb43d71f3045669a3cbff2c79"
+  },
+  {
+    "file": "orbit-7.json",
+    "kostum": "Astronot Koko",
+    "kelas": 7,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "85a6ea078d2cef382e6fb4be33f00c9f50a46207bc52b545c508f8a697f6659c"
+  },
+  {
+    "file": "laut-7.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 7,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "5e38a1b2688172d4b12f2d2b4eaeaa9d2e6298d8b78caf5dc8781fc8d8b79c0d"
+  },
+  {
+    "file": "rimba-7.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 7,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "53740a92e136d2bd778375c32f1fcbd1c3461e15ad8e06c8c2b0b74b9974d392"
+  },
+  {
+    "file": "es-7.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 7,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "ded0835fe180d02fcab2722b2e527f00a8fef536478f27969e08475456a177de"
+  },
+  {
+    "file": "nusantara-7.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 7,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "1dc3419b226c06777fac9455fb0d0c0f184a2649caeb5e84a4ec07ab3c845bbc"
+  },
+  {
+    "file": "surya-7.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 7,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "b40ade3ecb12500646344d5290aec2f92628ee7bb3021f0459a5b6a5f2d387b0"
+  },
+  {
+    "file": "prasejarah-7.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 7,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "bb1fa5b1a80a34d1a953562c3b3e2cb3419df5be2220f3d248a3a48b32d29e43"
+  },
+  {
+    "file": "pertanian-7.json",
+    "kostum": "Petani Koko",
+    "kelas": 7,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "1fe2408cdb43c7e7a799dff5eb06564aaf124db0484b95cf79f0f61e2809a286"
+  },
+  {
+    "file": "bajak-7.json",
+    "kostum": "Kapten Koko",
+    "kelas": 7,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "96f1824cd7c3554bffad4bac8c5a1ef6522381b631ff755ca73f6ce0e1d0bf69"
+  },
+  {
+    "file": "robotika-7.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 7,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "b496ba3db52d3518a142038dc9f3afaf775817ab2b6c4762b7d047abb899000d"
+  },
+  {
+    "file": "kerajaan-7.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 7,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "a6766ac39aa8aaafade257920f0715896311ce729bea72cb470958b4da62d3a5"
+  },
+  {
+    "file": "transportasi-7.json",
+    "kostum": "Masinis Koko",
+    "kelas": 7,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "7a63864090591a03cbcf6bc415c10c82e2d1d2efb18bd66650473accc4dc534e"
+  },
+  {
+    "file": "laboratorium-7.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 7,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "38b369e2f4d269a3e01a31ed169a5f360c9131cb7b3cd4342415bba8d6381712"
+  },
+  {
+    "file": "orbit-8.json",
+    "kostum": "Astronot Koko",
+    "kelas": 8,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "a10cdad9cd32c8eb22ab36078304839bea795545b7481742b9cfaa52cc1f20a6"
+  },
+  {
+    "file": "laut-8.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 8,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "c9e1852ac0f7718a83539c8950c39a3e5c45da2c1ace0a627bf8ba68b1fb719c"
+  },
+  {
+    "file": "rimba-8.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 8,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "ba372cd36b383d8b33037d89cd8a884e8d969f5986d393e60cf34a0560c0d8fe"
+  },
+  {
+    "file": "es-8.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 8,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "50c718ccc4efd5ba559246150b6d527aacfc57143da30ddb4a0f6ae91d3ab136"
+  },
+  {
+    "file": "nusantara-8.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 8,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "1a571991c264620d8a4c84d49f21279ec9e107f0e33be31286baf2a93ef932d3"
+  },
+  {
+    "file": "surya-8.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 8,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "066b236dd2a5e520dddaf9115d5320c53c25fd33e5eef357daf25c308a6df7d3"
+  },
+  {
+    "file": "prasejarah-8.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 8,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "7c3c452226e14a67073b02db0d2adb535b290000823e33ac0d13c51f7f090f91"
+  },
+  {
+    "file": "pertanian-8.json",
+    "kostum": "Petani Koko",
+    "kelas": 8,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "6ddfc849f9b9a812c9d47c140397a717f4e6450656e2cbb0f616e69cf5b81ce2"
+  },
+  {
+    "file": "bajak-8.json",
+    "kostum": "Kapten Koko",
+    "kelas": 8,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "682392a9eb822c6b2e896df5b12d17041c5e33b68a16d5c99e3e8df8bc778a90"
+  },
+  {
+    "file": "robotika-8.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 8,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "db00fe7ac1efe510eecd5b4d02e07257d310c7dd966083233f316a873627e36f"
+  },
+  {
+    "file": "kerajaan-8.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 8,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "ef484ede8d0deb0c1796a2bf0a6200fd3f8700339c4cab741edbca03aa280080"
+  },
+  {
+    "file": "transportasi-8.json",
+    "kostum": "Masinis Koko",
+    "kelas": 8,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "387a26993d988c01d1ebe3ab468c8483d60d2014ad9b6d28cefd76b8c0b24510"
+  },
+  {
+    "file": "laboratorium-8.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 8,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "23c6f2ed9467e4932b99c903e8ab2d121e7f6f4e7eb4ef1500834c0f7077cab5"
+  },
+  {
+    "file": "orbit-9.json",
+    "kostum": "Astronot Koko",
+    "kelas": 9,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "d0c2bedc4430ec1f5ec14ba15b78d4953794e53a9b18c6bbf723e8e87337cd1a"
+  },
+  {
+    "file": "laut-9.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 9,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "518dd8df2fac85127a8ae2b493423b0272aebee6bf799c8d14613e86dc5ce515"
+  },
+  {
+    "file": "rimba-9.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 9,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "98dc2aec378a6a35a659d9110e8e6348bd5d26c89076a9b8adad53ab0717e24b"
+  },
+  {
+    "file": "es-9.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 9,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "a97e806e213d04aa778792d88e999a489c9ef234e3a1ca5f2a333b18f3fe25a4"
+  },
+  {
+    "file": "nusantara-9.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 9,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "c26f0312f2397484f734b669d63053f68693f75b5baebefb6b13e8aaf0140a24"
+  },
+  {
+    "file": "surya-9.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 9,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "1204197c3b0dc1e68b3a334e2b750acebc076f6641c125d153e89ebb71d37c74"
+  },
+  {
+    "file": "prasejarah-9.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 9,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "2f7754d16cb1d5739f9a43c2dcb3bdf992750bbe4dd2f6d98a9ef5f592e1259c"
+  },
+  {
+    "file": "pertanian-9.json",
+    "kostum": "Petani Koko",
+    "kelas": 9,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "cf18e73c6c98a03e5ce4cea7c3cf28278e2b4baebc496916821e696bb2ccabca"
+  },
+  {
+    "file": "bajak-9.json",
+    "kostum": "Kapten Koko",
+    "kelas": 9,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "7f615dc983c0c5b40b035329e41d02a8f6b4e8fc3e629d40342be33a82245c99"
+  },
+  {
+    "file": "robotika-9.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 9,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "886f371d6c86a2f0ddb8dcf9dadf3fd2e846b556032a71acd8b967af28c219f0"
+  },
+  {
+    "file": "kerajaan-9.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 9,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "9a6b803a918d5b0894f2282974bfaa2ce0003d4441a1b6bc18ebc19e2a47ac19"
+  },
+  {
+    "file": "transportasi-9.json",
+    "kostum": "Masinis Koko",
+    "kelas": 9,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "9553e1592fb28415437764ba7fc567a0f363db415ac38c0d39233bb0d32e4ac9"
+  },
+  {
+    "file": "laboratorium-9.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 9,
+    "tujuan": 5,
+    "soal": 25,
+    "sha256": "8ca06dc71ecad907af751ad41d807221ee9857d3cbeeef82b90dec58ddeddade"
+  }
+]

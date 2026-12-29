@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-laut-angka-3",
+    "soal": [
+      {
+        "tanya": "Di dasar Karang Angka, Koko menemukan 3 kotak kerang. Setiap kotak berisi 9 butir mutiara. Berapa jumlah mutiara seluruhnya?",
+        "opsi": [
+          "24 butir",
+          "27 butir",
+          "30 butir"
+        ],
+        "kunci": "27 butir",
+        "hint": "Hitung hasil perkalian 3 dengan 9 atau jumlahkan 9 sebanyak tiga kali.",
+        "langkah": [
+          "Jumlah mutiara adalah 3 x 9.",
+          "9 + 9 + 9 = 27 butir mutiara."
+        ]
+      },
+      {
+        "tanya": "Kapal selam Koko menyelam sejauh 42 meter, lalu turun lagi 19 meter ke palung karang. Berapa meter kedalaman kapal selam sekarang?",
+        "opsi": [
+          "63 meter",
+          "51 meter",
+          "61 meter"
+        ],
+        "kunci": "61 meter",
+        "hint": "Tambahkan kedalaman awal dengan jarak turun tambahannya.",
+        "langkah": [
+          "Hitung 42 + 19.",
+          "42 + 20 = 62, lalu kurangi 1 menjadi 61 meter."
+        ]
+      },
+      {
+        "tanya": "Buih mengumpulkan 36 butir mutiara dan membaginya sama rata ke dalam 4 kantong jaring. Berapa butir mutiara di tiap kantong?",
+        "opsi": [
+          "9 butir",
+          "7 butir",
+          "8 butir"
+        ],
+        "kunci": "9 butir",
+        "hint": "Cari bilangan yang jika dikalikan 4 hasilnya 36.",
+        "langkah": [
+          "Pembagian sama rata berarti 36 : 4.",
+          "Karena 4 x 9 = 36, setiap kantong berisi 9 butir mutiara."
+        ]
+      },
+      {
+        "tanya": "Persediaan udara kapal selam cukup untuk 90 menit. Koko sudah menyelam selama 45 menit di terumbu barat dan 15 menit di gua karang. Berapa menit sisa udaranya?",
+        "opsi": [
+          "25 menit",
+          "30 menit",
+          "35 menit"
+        ],
+        "kunci": "30 menit",
+        "hint": "Jumlahkan waktu yang sudah terpakai lebih dulu, lalu kurangkan dari 90.",
+        "langkah": [
+          "Waktu yang sudah dipakai: 45 + 15 = 60 menit.",
+          "Sisa persediaan udara: 90 - 60 = 30 menit."
+        ]
+      },
+      {
+        "tanya": "Pelampung penanda jalur kapal selam dipasang setiap 8 meter mulai dari meter ke-8 hingga meter ke-40. Berapa banyak pelampung yang terpasang?",
+        "opsi": [
+          "6 pelampung",
+          "4 pelampung",
+          "5 pelampung"
+        ],
+        "kunci": "5 pelampung",
+        "hint": "Sebutkan kelipatan 8 sampai 40: 8, 16, dan seterusnya.",
+        "langkah": [
+          "Posisi pelampung berada di meter ke-8, 16, 24, 32, dan 40.",
+          "Banyaknya adalah 40 : 8 = 5 pelampung."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-kata-3",
+    "soal": [
+      {
+        "tanya": "Di dalam botol karang tertulis, 'Jangan membuang plastik ke laut!' Kalimat tersebut termasuk jenis kalimat apa?",
+        "opsi": [
+          "Kalimat larangan",
+          "Kalimat berita",
+          "Kalimat tanya"
+        ],
+        "kunci": "Kalimat larangan",
+        "hint": "Perhatikan kata 'jangan' di awal kalimat.",
+        "langkah": [
+          "Kata 'jangan' digunakan untuk melarang seseorang melakukan sesuatu.",
+          "Oleh karena itu, pesan botol tersebut adalah kalimat larangan."
+        ]
+      },
+      {
+        "tanya": "Pesan dalam botol berbunyi, 'Air laut di teluk ini sangat jernih.' Arti kata jernih pada kalimat tersebut adalah apa?",
+        "opsi": [
+          "Keruh dan gelap",
+          "Bening dan bersih",
+          "Asin dan dingin"
+        ],
+        "kunci": "Bening dan bersih",
+        "hint": "Bayangkan air yang membuat ikan dan karang di dasarnya terlihat jelas.",
+        "langkah": [
+          "Jernih berarti bening, terang, dan tidak keruh.",
+          "Air laut yang jernih memudahkan penyelam melihat terumbu karang."
+        ]
+      },
+      {
+        "tanya": "Koko menemukan potongan kata acak: 'karang - di - bersembunyi - ikan - sela'. Susunan kalimat yang paling tepat adalah yang mana?",
+        "opsi": [
+          "Karang bersembunyi di sela ikan.",
+          "Di sela ikan karang bersembunyi.",
+          "Ikan bersembunyi di sela karang."
+        ],
+        "kunci": "Ikan bersembunyi di sela karang.",
+        "hint": "Tentukan pelaku yang bisa bergerak lebih dahulu sebagai subjek kalimat.",
+        "langkah": [
+          "Ikan adalah makhluk hidup yang dapat bersembunyi.",
+          "Susunan S-P-K yang benar adalah 'Ikan bersembunyi di sela karang.'."
+        ]
+      },
+      {
+        "tanya": "Bacalah pesan ini: 'Buih menyusuri karang selatan sejak pagi. Ia menemukan jaring tua yang tersangkut di dekat rumput laut.' Di mana jaring tua itu ditemukan?",
+        "opsi": [
+          "Di dekat rumput laut",
+          "Di pinggir pantai utara",
+          "Di atas kapal selam"
+        ],
+        "kunci": "Di dekat rumput laut",
+        "hint": "Baca kembali akhir kalimat kedua secara cermat.",
+        "langkah": [
+          "Kalimat kedua menjelaskan posisi jaring tua yang tersangkut.",
+          "Lokasinya berada di dekat rumput laut."
+        ]
+      },
+      {
+        "tanya": "Pesan botol terakhir berbunyi: 'Terumbu karang menjadi rumah ikan kecil. Karena itu, penyelam tidak boleh menginjaknya.' Pesan utama bacaan tersebut adalah apa?",
+        "opsi": [
+          "Ikan kecil hanya tinggal di permukaan laut yang dalam",
+          "Kita harus melindungi terumbu karang agar habitat ikan terjaga",
+          "Penyelam dilarang berenang di sekitar laut dangkal"
+        ],
+        "kunci": "Kita harus melindungi terumbu karang agar habitat ikan terjaga",
+        "hint": "Gabungkan alasan pada kalimat pertama dengan ajakan pada kalimat kedua.",
+        "langkah": [
+          "Terumbu karang berfungsi sebagai rumah bagi ikan kecil.",
+          "Pesan utamanya adalah menjaga karang dengan tidak menginjaknya."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-explorer-3",
+    "soal": [
+      {
+        "tanya": "Koko guides the yellow submarine. What does the English word 'yellow' mean in Indonesian?",
+        "opsi": [
+          "Merah",
+          "Hijau",
+          "Kuning"
+        ],
+        "kunci": "Kuning",
+        "hint": "Ingat warna kapal selam pemandu Koko di Karang Explorer.",
+        "langkah": [
+          "Dalam kosakata warna bahasa Inggris, 'yellow' berarti kuning.",
+          "Yellow submarine berarti kapal selam kuning."
+        ]
+      },
+      {
+        "tanya": "The submarine sees a big rock ahead. Which English command tells the pilot to turn left?",
+        "opsi": [
+          "Turn left!",
+          "Turn right!",
+          "Go straight!"
+        ],
+        "kunci": "Turn left!",
+        "hint": "Kata 'left' berarti kiri dan 'right' berarti kanan.",
+        "langkah": [
+          "Turn berarti belok dan left berarti kiri.",
+          "Jadi perintah belok kiri adalah 'Turn left!'."
+        ]
+      },
+      {
+        "tanya": "Koko counts colorful sea creatures near the window: 'Look! There are five orange fish.' How many fish does Koko see?",
+        "opsi": [
+          "Four fish",
+          "Five fish",
+          "Six fish"
+        ],
+        "kunci": "Five fish",
+        "hint": "Perhatikan angka dalam bahasa Inggris sebelum kata 'orange fish'.",
+        "langkah": [
+          "Pada kalimat tertulis 'five orange fish'.",
+          "Five berarti lima, jadi ada 5 ekor ikan."
+        ]
+      },
+      {
+        "tanya": "A turtle swims slowly in front of the submarine. What should Koko tell the driver so the turtle stays safe?",
+        "opsi": [
+          "Go faster, please!",
+          "Close the window!",
+          "Please stop now!"
+        ],
+        "kunci": "Please stop now!",
+        "hint": "Pilih perintah yang meminta kapal berhenti agar penyu aman.",
+        "langkah": [
+          "Jika ada penyu melintas di depan, kapal harus berhenti sementara.",
+          "'Please stop now!' artinya tolong berhenti sekarang."
+        ]
+      },
+      {
+        "tanya": "Complete Koko's radio report from the submarine: 'The coral reef is very ... and clean.'",
+        "opsi": [
+          "beautiful",
+          "hungry",
+          "sleepy"
+        ],
+        "kunci": "beautiful",
+        "hint": "Pilih kata sifat yang cocok menggambarkan pemandangan karang.",
+        "langkah": [
+          "Hungry (lapar) dan sleepy (mengantuk) dipakai untuk perasaan makhluk hidup.",
+          "Beautiful (indah) tepat untuk menggambarkan terumbu karang yang bersih."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-sains-3",
+    "soal": [
+      {
+        "tanya": "Di laboratorium bawah laut, Koko melihat ikan bernapas di dalam air. Organ pernapasan utama pada ikan adalah apa?",
+        "opsi": [
+          "Paru-paru",
+          "Insang",
+          "Trakea"
+        ],
+        "kunci": "Insang",
+        "hint": "Bagian ini berada di sisi kepala ikan dan menyaring oksigen dari air.",
+        "langkah": [
+          "Sebagian besar ikan hidup di air dan mengambil oksigen terlarut dengan insang.",
+          "Paru-paru dimiliki hewan seperti paus, penyu, dan manusia."
+        ]
+      },
+      {
+        "tanya": "Koko menjatuhkan bola plastik berongga dan batu karang kecil ke bak air. Bola plastik tetap di permukaan air. Peristiwa itu disebut apa?",
+        "opsi": [
+          "Membeku",
+          "Tenggelam",
+          "Mengapung"
+        ],
+        "kunci": "Mengapung",
+        "hint": "Benda berada di atas permukaan air, bukan jatuh ke dasar.",
+        "langkah": [
+          "Benda yang berada di permukaan air disebut mengapung.",
+          "Batu karang yang jatuh ke dasar bak mengalami peristiwa tenggelam."
+        ]
+      },
+      {
+        "tanya": "Di sekitar terumbu karang, rumput laut dan alga hijau membuat makanannya sendiri dengan bantuan sinar matahari. Peran mereka dalam rantai makanan laut adalah apa?",
+        "opsi": [
+          "Produsen",
+          "Pemangsa puncak",
+          "Pengurai"
+        ],
+        "kunci": "Produsen",
+        "hint": "Makhluk hidup yang menghasilkan makanan sendiri dari cahaya matahari.",
+        "langkah": [
+          "Tumbuhan air dan alga melakukan fotosintesis menghasilkan makanan sendiri.",
+          "Dalam ekosistem, penghasil makanan pertama disebut produsen."
+        ]
+      },
+      {
+        "tanya": "Koko mengamati penyu laut sesekali berenang naik ke permukaan air. Mengapa penyu perlu naik ke permukaan?",
+        "opsi": [
+          "Untuk mencari pasir karang",
+          "Untuk menghirup udara dengan paru-paru",
+          "Untuk menghindari ikan kecil"
+        ],
+        "kunci": "Untuk menghirup udara dengan paru-paru",
+        "hint": "Penyu adalah reptil laut yang tidak bernapas dengan insang.",
+        "langkah": [
+          "Penyu bernapas menggunakan paru-paru meski hidup di laut.",
+          "Ia harus naik ke permukaan secara berkala untuk mengambil oksigen dari udara."
+        ]
+      },
+      {
+        "tanya": "Sampah kantong plastik yang hanyut di laut sering membahayakan penyu. Mengapa kantong plastik tersebut sangat berbahaya bagi penyu?",
+        "opsi": [
+          "Plastik mengubah air laut menjadi air tawar",
+          "Plastik membuat suhu air laut langsung membeku",
+          "Bentuknya menyerupai ubur-ubur sehingga bisa tertelan penyu"
+        ],
+        "kunci": "Bentuknya menyerupai ubur-ubur sehingga bisa tertelan penyu",
+        "hint": "Ingat makanan alami penyu laut yang bening dan melayang di air.",
+        "langkah": [
+          "Penyu sering memakan ubur-ubur yang melayang bening di air.",
+          "Kantong plastik tampak mirip ubur-ubur sehingga berisiko tertelan dan melukai penyu."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-harmoni-3",
+    "soal": [
+      {
+        "tanya": "Saat kerja bakti membersihkan pantai, para penyelam membagi tugas memungut sampah dan memilah botol. Sikap kerja bersama ini mencerminkan nilai apa?",
+        "opsi": [
+          "Gotong royong",
+          "Persaingan bebas",
+          "Mementingkan diri sendiri"
+        ],
+        "kunci": "Gotong royong",
+        "hint": "Bekerja bersama secara sukarela untuk kepentingan umum.",
+        "langkah": [
+          "Gotong royong adalah bekerja bersama demi kebaikan bersama.",
+          "Pantai lebih cepat bersih saat seluruh tim saling membantu."
+        ]
+      },
+      {
+        "tanya": "Koko melihat penyelam baru kesulitan memasang tali jaring pengumpul sampah. Tindakan terbaik yang dilakukan Koko adalah apa?",
+        "opsi": [
+          "Meninggalkannya agar belajar sendiri",
+          "Menawarkan bantuan dengan ramah",
+          "Memintanya menunggu di darat saja"
+        ],
+        "kunci": "Menawarkan bantuan dengan ramah",
+        "hint": "Sikap peduli memperkuat persatuan dalam tim.",
+        "langkah": [
+          "Membantu teman yang kesulitan adalah pengamalan nilai kemanusiaan.",
+          "Dengan dibantu ramah, penyelam baru bisa ikut menjaga karang dengan aman."
+        ]
+      },
+      {
+        "tanya": "Di pos konservasi laut terdapat papan aturan: 'Dilarang mengambil bintang laut hidup sebagai suvenir.' Mengapa semua pengunjung wajib menaati aturan itu?",
+        "opsi": [
+          "Agar bintang laut hanya dilihat penjaga pos",
+          "Karena bintang laut terlalu berat dibawa",
+          "Agar kehidupan laut tetap lestari untuk semua"
+        ],
+        "kunci": "Agar kehidupan laut tetap lestari untuk semua",
+        "hint": "Pikirkan dampak bagi ekosistem laut jika semua orang mengambil hewan laut.",
+        "langkah": [
+          "Aturan konservasi dibuat untuk melindungi makhluk hidup di habitat aslinya.",
+          "Menaati aturan bersama menjaga kelestarian laut untuk generasi berikutnya."
+        ]
+      },
+      {
+        "tanya": "Dua kelompok penyelam ingin membersihkan dua sisi karang yang berbeda, tetapi perahu hanya ada satu. Bagaimana cara menyelesaikannya?",
+        "opsi": [
+          "Mengatur jadwal bergantian sesuai prioritas area",
+          "Berlomba siapa yang paling cepat naik perahu",
+          "Membatalkan seluruh kegiatan bersih laut"
+        ],
+        "kunci": "Mengatur jadwal bergantian sesuai prioritas area",
+        "hint": "Cari kesepakatan bersama agar kedua area tetap bisa dibersihkan.",
+        "langkah": [
+          "Musyawarah jadwal membuat satu perahu tetap bermanfaat untuk kedua kelompok.",
+          "Area yang lebih mendesak dapat didahulukan, lalu dilanjutkan area berikutnya."
+        ]
+      },
+      {
+        "tanya": "Seorang teman menemukan dompet tahan air milik wisatawan lain yang terjatuh di dekat dermaga. Sikap jujur dan bertanggung jawab yang harus dilakukan adalah apa?",
+        "opsi": [
+          "Membagi isinya bersama teman-teman kelompok bersih pantai",
+          "Menyerahkannya ke pos penjaga pantai agar dikembalikan ke pemiliknya",
+          "Membiarkannya tergeletak di pasir hingga terbawa ombak"
+        ],
+        "kunci": "Menyerahkannya ke pos penjaga pantai agar dikembalikan ke pemiliknya",
+        "hint": "Barang temuan bukan hak kita dan harus dikembalikan lewat tempat resmi.",
+        "langkah": [
+          "Kejujuran berarti tidak mengambil barang milik orang lain.",
+          "Menitipkan ke pos penjaga pantai adalah cara aman mengembalikan barang kepada pemilik."
+        ]
+      }
+    ]
+  }
+]

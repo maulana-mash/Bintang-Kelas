@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-es-angka-8",
+    "soal": [
+      {
+        "tanya": "Tangga kayu sepanjang 10 meter disandarkan pada dinding pos es yang tinggi ujung atasnya 8 meter dari tanah. Berapa meter jarak kaki tangga dari pangkal dinding?",
+        "opsi": [
+          "6 meter",
+          "4 meter",
+          "9 meter"
+        ],
+        "kunci": "6 meter",
+        "hint": "Sisi miring = 10 m, sisi tegak = 8 m; gunakan Pythagoras akar(10^2 - 8^2).",
+        "langkah": [
+          "a^2 = 100 - 64 = 36.",
+          "a = akar(36) = 6 meter (tripel Pythagoras 6, 8, 10)."
+        ]
+      },
+      {
+        "tanya": "Sebuah kotak logistik ekspedisi es berbentuk prisma segitiga dengan alas siku-siku (sisi siku 6 cm dan 8 cm, sisi miring 10 cm) serta tinggi prisma 15 cm. Berapa cm2 luas permukaan seluruh prisma itu?",
+        "opsi": [
+          "360 cm2",
+          "408 cm2",
+          "384 cm2"
+        ],
+        "kunci": "408 cm2",
+        "hint": "Luas permukaan = (2 x luas alas) + (keliling alas x tinggi prisma).",
+        "langkah": [
+          "Luas alas = 1/2 x 6 x 8 = 24 cm2 (2 alas = 48 cm2); keliling alas = 6 + 8 + 10 = 24 cm.",
+          "Luas selimut = 24 x 15 = 360 cm2; total = 48 + 360 = 408 cm2."
+        ]
+      },
+      {
+        "tanya": "Harga 3 pasang sarung tangan dan 2 syal di pos es Rp190.000, sedangkan 1 pasang sarung tangan dan 2 syal Rp110.000. Berapa harga 1 pasang sarung tangan?",
+        "opsi": [
+          "Rp45.000",
+          "Rp35.000",
+          "Rp40.000"
+        ],
+        "kunci": "Rp40.000",
+        "hint": "Eliminasi syal dengan mengurangkan persamaan pertama dan kedua: 2x = 80.000.",
+        "langkah": [
+          "(3x + 2y) - (x + 2y) = 190.000 - 110.000 = 80.000.",
+          "2x = 80.000, maka x = Rp40.000."
+        ]
+      },
+      {
+        "tanya": "Persamaan garis jalur ski es adalah y = -2x + 6. Jika garis jalur penyelamat tegak lurus dengannya, berapa gradien garis jalur penyelamat?",
+        "opsi": [
+          "1/2",
+          "-2",
+          "2"
+        ],
+        "kunci": "1/2",
+        "hint": "Hasil kali gradien dua garis tegak lurus selalu -1 (m1 x m2 = -1).",
+        "langkah": [
+          "m1 = -2, maka (-2) x m2 = -1.",
+          "m2 = (-1) : (-2) = 1/2."
+        ]
+      },
+      {
+        "tanya": "Catatan suhu pagi pos es terurut (dalam °C) selama 7 hari: -8, -6, -5, -4, -3, -2, -1. Berapa °C jangkauan (range) data suhu tersebut?",
+        "opsi": [
+          "9°C",
+          "7°C",
+          "6°C"
+        ],
+        "kunci": "7°C",
+        "hint": "Jangkauan = nilai terbesar dikurangi nilai terkecil: (-1) - (-8).",
+        "langkah": [
+          "Data maksimum = -1 dan minimum = -8.",
+          "Jangkauan = -1 - (-8) = -1 + 8 = 7°C."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-kata-8",
+    "soal": [
+      {
+        "tanya": "Di perpustakaan salju terdapat slogan keselamatan: 'Siapkan Diri Sebelum Badai, Pulang Selamat Tanpa Lalai.' Mengapa rima akhir (-ai) membuat slogan lebih efektif?",
+        "opsi": [
+          "Membuat teks terlalu rumit dibaca",
+          "Menghilangkan makna keselamatan",
+          "Memberi irama menarik sehingga pesan keselamatan cepat dihafal dan melekat di ingatan"
+        ],
+        "kunci": "Memberi irama menarik sehingga pesan keselamatan cepat dihafal dan melekat di ingatan",
+        "hint": "Permainan bunyi yang selaras meningkatkan daya ingat pembaca terhadap pesan kampanye.",
+        "langkah": [
+          "Slogan persuasif sering memakai rima, paralelisme, dan diksi kuat.",
+          "Pesan singkat namun bermakna dalam sangat efektif."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Suhu kutub memengaruhi pola angin dunia sebagaimana pendingin ruangan menurunkan suhu seluruh kamar.' Kalimat dalam artikel ilmiah populer itu memakai pola pengembangan apa?",
+        "opsi": [
+          "Perbandingan atau analogi",
+          "Daftar riwayat tokoh",
+          "Dialog drama"
+        ],
+        "kunci": "Perbandingan atau analogi",
+        "hint": "Perhatikan kata pembanding 'sebagaimana' yang mengibaratkan wilayah kutub seperti pendingin ruangan Bumi.",
+        "langkah": [
+          "Kata 'sebagaimana', 'ibarat', dan 'seperti' menandai analogi penjelas konsep ilmiah.",
+          "Memudahkan pembaca memahami peran iklim kutub."
+        ]
+      },
+      {
+        "tanya": "Saat mengulas buku biografi penjelajah kutub, siswa menulis: 'Meskipun ilustrasi petanya sedikit kecil, kisah keberanian dan kerja sama timnya amat menginspirasi.' Kalimat ini menunjukkan sikap pengulas yang bagaimana?",
+        "opsi": [
+          "Hanya mencari kesalahan penulis",
+          "Seimbang dan objektif dengan menyebutkan kekurangan sekaligus keunggulan karya",
+          "Memuji berlebihan tanpa membaca isi"
+        ],
+        "kunci": "Seimbang dan objektif dengan menyebutkan kekurangan sekaligus keunggulan karya",
+        "hint": "Resensi yang baik bersifat konstruktif, adil, dan berimbang.",
+        "langkah": [
+          "Menyebut kekurangan kecil (peta) disertai kekuatan utama (inspirasi) membantu pembaca menilai utuh.",
+          "Kritik disampaikan dengan bahasa santun."
+        ]
+      },
+      {
+        "tanya": "Pada pidato kesiapsiagaan bencana cuaca ekstrem di sekolah, pembicara menegaskan: 'Keselamatan bukan pilihan, melainkan tanggung jawab moral kita terhadap keluarga.' Pendekatan persuasi yang menonjol adalah apa?",
+        "opsi": [
+          "Pendekatan iklan dagang",
+          "Pendekatan humor",
+          "Pendekatan etika (nilai tanggung jawab dan kewajiban moral)"
+        ],
+        "kunci": "Pendekatan etika (nilai tanggung jawab dan kewajiban moral)",
+        "hint": "Etika (ethos) menyentuh kesadaran benar-salah dan tanggung jawab moral pendengar.",
+        "langkah": [
+          "Menghubungkan kesiapsiagaan dengan tanggung jawab kepada keluarga memperkuat kesadaran moral.",
+          "Tiga pilar pidato persuasif: etika, emosi, dan logika."
+        ]
+      },
+      {
+        "tanya": "Bacalah teks LHO gletser: 'Gletser adalah bongkahan es raksasa yang bergerak sangat lambat di lembah pegunungan karena gaya gravitasi.' Unsur kebahasaan khas LHO pada kalimat itu adalah apa?",
+        "opsi": [
+          "Penggunaan kata kerja definisi 'adalah' dan istilah teknis ilmiah 'gravitasi'",
+          "Penggunaan kata ganti aku dan kamu",
+          "Penggunaan kalimat seru larangan"
+        ],
+        "kunci": "Penggunaan kata kerja definisi 'adalah' dan istilah teknis ilmiah 'gravitasi'",
+        "hint": "Teks LHO objektif selalu memakai kata definisi, kata benda umum, dan istilah ilmiah bidangnya.",
+        "langkah": [
+          "Definisi umum memaparkan hakikat objek pengamatan secara ilmiah.",
+          "Kalimat tidak memuat opini subjektif penulis."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-explorer-8",
+    "soal": [
+      {
+        "tanya": "Read Koko's recount: 'Last winter, we built a snow shelter. It took four hours, and we felt exhausted but proud at the end.' Which part is 'we felt exhausted but proud at the end'?",
+        "opsi": [
+          "Orientation",
+          "Re-orientation (penutup dan kesan pribadi penulis)",
+          "Complication"
+        ],
+        "kunci": "Re-orientation (penutup dan kesan pribadi penulis)",
+        "hint": "Bagian penutup recount text yang merangkum perasaan atau kesan akhir penulis setelah kejadian selesai.",
+        "langkah": [
+          "Exhausted = sangat lelah, proud = bangga.",
+          "Re-orientation menutup cerita pengalaman dengan refleksi pribadi."
+        ]
+      },
+      {
+        "tanya": "The pilot asks, 'Do you think we should wait another hour until the fog clears?' Choose a polite opinion agreeing with the pilot.",
+        "opsi": [
+          "Yes, the snow was white yesterday.",
+          "No, I bought a red coat.",
+          "Yes, I believe waiting is the safest choice for all of us."
+        ],
+        "kunci": "Yes, I believe waiting is the safest choice for all of us.",
+        "hint": "Ungkapan pendapat santun bisa diawali 'I believe...' atau 'I think...'.",
+        "langkah": [
+          "'I believe waiting is the safest choice' menunjukkan persetujuan rasional demi keselamatan.",
+          "Superlative 'the safest' berarti yang paling aman."
+        ]
+      },
+      {
+        "tanya": "Complete the expedition rule expressing necessity: 'All crew members ... carry a whistle and a thermal blanket during patrols.'",
+        "opsi": [
+          "have to",
+          "may not",
+          "was"
+        ],
+        "kunci": "have to",
+        "hint": "Ungkapan kewajiban eksternal dua kata sesuai aturan keselamatan tim untuk subjek jamak.",
+        "langkah": [
+          "Subjek jamak ('All crew members') memakai 'have to' (wajib/harus).",
+          "Peluit dan selimut termal sangat vital saat darurat salju."
+        ]
+      },
+      {
+        "tanya": "Read the rescue camp memo: 'To: Snow Patrol Team. Please check the radio batteries before 18.00 tonight. Temperature may drop to -12 C. - Captain.' What is the team asked to do?",
+        "opsi": [
+          "Leave the camp immediately",
+          "Check the radio batteries before 18.00",
+          "Turn off all heaters"
+        ],
+        "kunci": "Check the radio batteries before 18.00",
+        "hint": "Baca instruksi langsung setelah kata 'Please' pada memo kapten.",
+        "langkah": [
+          "Suhu dingin ekstrem dapat menurunkan daya baterai lebih cepat sehingga perlu dicek rutin.",
+          "Memo menyampaikan instruksi kerja secara ringkas dan tepat waktu."
+        ]
+      },
+      {
+        "tanya": "Compare the three winter boots: 'Model C is ... than Model A, and it is the warmest pair in the store.'",
+        "opsi": [
+          "more warm",
+          "warmest",
+          "warmer"
+        ],
+        "kunci": "warmer",
+        "hint": "Perbandingan dua model ('than Model A') memakai comparative dari kata sifat pendek 'warm'.",
+        "langkah": [
+          "Warm ke warmer than (comparative) ke the warmest (superlative).",
+          "Pasangan 'warmer than' dan 'the warmest' melengkapi kalimat secara tepat."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-sains-8",
+    "soal": [
+      {
+        "tanya": "Di laboratorium es, Koko memindahkan kotak logistik bermassa 40 kg (berat 400 N) ke atas truk setinggi 1,5 m memakai bidang miring sepanjang 6 m. Berapa Newton gaya dorong minimal (abaikan gesekan)?",
+        "opsi": [
+          "100 N",
+          "160 N",
+          "200 N"
+        ],
+        "kunci": "100 N",
+        "hint": "Keuntungan mekanis bidang miring KM = s : h = 6 : 1,5 = 4; gaya F = W : KM = 400 : 4.",
+        "langkah": [
+          "KM = panjang bidang : tinggi = 6 : 1,5 = 4.",
+          "F = 400 N : 4 = 100 N."
+        ]
+      },
+      {
+        "tanya": "Sebuah kereta luncur bermassa 10 kg meluncur dengan kecepatan 4 m/s di lereng es datar. Berapa Joule energi kinetik kereta luncur tersebut?",
+        "opsi": [
+          "40 J",
+          "80 J",
+          "160 J"
+        ],
+        "kunci": "80 J",
+        "hint": "Gunakan rumus energi kinetik Ek = 1/2 x m x v^2.",
+        "langkah": [
+          "Ek = 1/2 x 10 x 4^2 = 5 x 16.",
+          "Hasilnya adalah 80 Joule."
+        ]
+      },
+      {
+        "tanya": "Dalam sistem pernapasan manusia saat udara dingin, udara yang masuk melalui rongga hidung dihangatkan oleh pembuluh darah kapiler, dilembapkan lendir, dan disaring debunya oleh apa?",
+        "opsi": [
+          "Katup jantung",
+          "Tulang rusuk",
+          "Rambut-rambut halus hidung (silia)"
+        ],
+        "kunci": "Rambut-rambut halus hidung (silia)",
+        "hint": "Itulah mengapa bernapas lewat hidung jauh lebih sehat daripada lewat mulut.",
+        "langkah": [
+          "Rongga hidung menyaring kotoran, melembapkan, dan menyesuaikan suhu udara sebelum ke paru-paru.",
+          "Udara dingin yang langsung masuk lewat mulut mudah mengiritasi tenggorokan."
+        ]
+      },
+      {
+        "tanya": "Dalam peredaran darah manusia di suhu dingin, darah yang dipompa dari jantung ke seluruh tubuh mengalir lewat pembuluh berdinding tebal dan elastis berdenyut yang disebut apa?",
+        "opsi": [
+          "Pembuluh nadi (arteri)",
+          "Pembuluh balik (vena)",
+          "Saluran bronkus"
+        ],
+        "kunci": "Pembuluh nadi (arteri)",
+        "hint": "Arteri membawa darah keluar dari jantung (umumnya kaya oksigen), sedangkan vena membawa darah kembali ke jantung.",
+        "langkah": [
+          "Denyut nadi yang terasa di pergelangan tangan berasal dari aliran darah bertekanan tinggi di arteri.",
+          "Vena memiliki katup sepanjang pembuluh agar darah tidak mengalir balik."
+        ]
+      },
+      {
+        "tanya": "Indonesia rawan letusan gunung api karena terletak di pertemuan tiga lempeng tektonik besar (Indo-Australia, Eurasia, Pasifik). Saat terjadi hujan abu vulkanik, langkah mitigasi kesehatan paling tepat adalah apa?",
+        "opsi": [
+          "Berolahraga lari di bawah hujan abu",
+          "Memakai masker dan kacamata pelindung serta menghindari menghirup debu abu di luar ruangan",
+          "Membuka lebar semua jendela rumah"
+        ],
+        "kunci": "Memakai masker dan kacamata pelindung serta menghindari menghirup debu abu di luar ruangan",
+        "hint": "Abu vulkanik berupa serpihan batuan sangat halus tajam yang berbahaya bagi paru-paru dan mata.",
+        "langkah": [
+          "Masker melindungi saluran pernapasan dari silika halus abu vulkanik.",
+          "Kesiapsiagaan bencana mengurangi risiko cedera dan gangguan pernapasan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-harmoni-8",
+    "soal": [
+      {
+        "tanya": "Di dalam pos ekspedisi, seluruh anggota tim mematuhi kesepakatan keselamatan meski tanpa pengawasan ketua. Kesadaran mematuhi aturan hukum karena merasa aturan itu baik dan melindungi bersama disebut apa?",
+        "opsi": [
+          "Pelanggaran hukum",
+          "Kepatuhan terpaksa karena takut saja",
+          "Kesadaran hukum yang tinggi"
+        ],
+        "kunci": "Kesadaran hukum yang tinggi",
+        "hint": "Taat hukum sejati lahir dari kesadaran diri, bukan sekadar karena ada petugas yang melihat.",
+        "langkah": [
+          "Warga yang sadar hukum mematuhi tata tertib di mana pun berada.",
+          "Budaya taat hukum mewujudkan kehidupan bermasyarakat yang tertib dan damai."
+        ]
+      },
+      {
+        "tanya": "Dalam tata urutan peraturan perundang-undangan Indonesia, peraturan yang ditetapkan Presiden untuk menjalankan Undang-Undang sebagaimana mestinya adalah apa?",
+        "opsi": [
+          "Peraturan Pemerintah (PP)",
+          "Ketetapan MPR",
+          "Tata tertib OSIS"
+        ],
+        "kunci": "Peraturan Pemerintah (PP)",
+        "hint": "Terletak tepat satu tingkat di bawah Undang-Undang/Perppu dan di atas Peraturan Presiden.",
+        "langkah": [
+          "Pasal 5 ayat (2) UUD 1945 menyatakan Presiden menetapkan Peraturan Pemerintah untuk menjalankan undang-undang.",
+          "PP merinci petunjuk teknis pelaksanaan suatu UU."
+        ]
+      },
+      {
+        "tanya": "Nilai luhur Sumpah Pemuda 1928 mencakup rasa cinta bangsa, persatuan, dan sikap rela berkorban. Contoh sikap rela berkorban pelajar kelas 8 saat daerah lain dilanda bencana alam adalah apa?",
+        "opsi": [
+          "Mengabaikan kabar bencana karena jauh dari kota sendiri",
+          "Menyisihkan sebagian uang saku dan tenaga ikut aksi penggalangan bantuan kemanusiaan OSIS",
+          "Memakai dana bantuan untuk membeli barang pribadi"
+        ],
+        "kunci": "Menyisihkan sebagian uang saku dan tenaga ikut aksi penggalangan bantuan kemanusiaan OSIS",
+        "hint": "Kepedulian nyata melatih solidaritas sebangsa dan setanah air.",
+        "langkah": [
+          "Bantuan sekecil apa pun yang dikumpulkan bersama sangat meringankan beban korban bencana.",
+          "Ini mengamalkan sila kedua dan ketiga Pancasila sekaligus semangat Sumpah Pemuda."
+        ]
+      },
+      {
+        "tanya": "Mengapa Pancasila disebut sebagai 'ideologi terbuka' yang tetap kokoh sejak 1945 hingga era teknologi modern saat ini?",
+        "opsi": [
+          "Karena menutup diri dari kemajuan ilmu pengetahuan",
+          "Karena sila-silanya boleh diganti setiap tahun",
+          "Karena nilai dasarnya tetap abadi, sementara penerapannya luwes mengikuti perkembangan zaman"
+        ],
+        "kunci": "Karena nilai dasarnya tetap abadi, sementara penerapannya luwes mengikuti perkembangan zaman",
+        "hint": "Lima nilai dasar Pancasila tidak berubah, namun bisa diterapkan untuk etika digital, iklim, dan demokrasi modern.",
+        "langkah": [
+          "Keterbukaan Pancasila membuatnya selalu relevan menghadapi tantangan globalisasi.",
+          "Namun Pancasila tetap memiliki batas tegas menolak ideologi yang merusak persatuan dan HAM."
+        ]
+      },
+      {
+        "tanya": "Saat mempersiapkan tempat berteduh darurat tim, perbedaan pendapat diselesaikan berdasarkan data cuaca dan suara bersama tanpa ada yang merasa dikucilkan. Ini mencerminkan penerapan nilai Pancasila sebagai apa?",
+        "opsi": [
+          "Pedoman praktis penyelesaian masalah bersama (pandangan hidup)",
+          "Sekadar hafalan teks tanpa praktik",
+          "Alat memaksakan pendapat pribadi"
+        ],
+        "kunci": "Pedoman praktis penyelesaian masalah bersama (pandangan hidup)",
+        "hint": "Pancasila hadir hidup dalam setiap pengambilan keputusan sehari-hari.",
+        "langkah": [
+          "Mengamalkan Pancasila sebagai pandangan hidup membuat tim kompak, adil, dan tangguh menghadapi krisis.",
+          "Karakter ini sangat berharga bagi generasi muda Indonesia."
+        ]
+      }
+    ]
+  }
+]

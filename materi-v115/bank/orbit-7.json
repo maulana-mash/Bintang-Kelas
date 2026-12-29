@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-orbit-angka-7",
+    "soal": [
+      {
+        "tanya": "Persediaan kapsul oksigen Koko memenuhi persamaan 3x + 8 = 29, dengan x jumlah rak cadangan. Berapa nilai x?",
+        "opsi": [
+          "7",
+          "9",
+          "6"
+        ],
+        "kunci": "7",
+        "hint": "Kurangkan kedua ruas dengan 8 terlebih dahulu, lalu bagi hasilnya dengan 3.",
+        "langkah": [
+          "3x = 29 - 8 = 21.",
+          "x = 21 : 3 = 7 rak cadangan."
+        ]
+      },
+      {
+        "tanya": "Sederhanakan bentuk aljabar jalur energi roket berikut: 5a - 2b + 3a + 6b.",
+        "opsi": [
+          "8a - 8b",
+          "8a + 4b",
+          "2a + 4b"
+        ],
+        "kunci": "8a + 4b",
+        "hint": "Kelompokkan suku sejenis: gabungkan suku bervariabel a dan suku bervariabel b secara terpisah.",
+        "langkah": [
+          "(5a + 3a) + (-2b + 6b).",
+          "Hasilnya adalah 8a + 4b."
+        ]
+      },
+      {
+        "tanya": "Di Planet Angka, dari 30 astronot muda, 18 suka navigasi, 15 suka biologi ruang angkasa, dan 7 suka keduanya. Berapa astronot yang tidak menyukai keduanya?",
+        "opsi": [
+          "5 orang",
+          "3 orang",
+          "4 orang"
+        ],
+        "kunci": "4 orang",
+        "hint": "Gunakan prinsip diagram Venn: yang suka minimal satu = 18 + 15 - 7, lalu kurangkan dari 30.",
+        "langkah": [
+          "Suka minimal satu bidang = 18 + 15 - 7 = 26 orang.",
+          "Tidak menyukai keduanya = 30 - 26 = 4 orang."
+        ]
+      },
+      {
+        "tanya": "Pesediaan makanan roket cukup untuk 12 awak selama 15 hari. Jika awak bertambah menjadi 18 orang dengan jatah harian sama, berapa hari persediaan itu cukup?",
+        "opsi": [
+          "10 hari",
+          "22,5 hari",
+          "9 hari"
+        ],
+        "kunci": "10 hari",
+        "hint": "Gunakan perbandingan berbalik nilai: semakin banyak awak, semakin singkat hari persediaan (12 x 15 : 18).",
+        "langkah": [
+          "Total porsi = 12 x 15 = 180 porsi-hari.",
+          "Untuk 18 awak: 180 : 18 = 10 hari."
+        ]
+      },
+      {
+        "tanya": "Dua sudut lintasan satelit saling berpelurus dengan besar (2x + 10) derajat dan (3x - 5) derajat. Berapa nilai x?",
+        "opsi": [
+          "37",
+          "35",
+          "30"
+        ],
+        "kunci": "35",
+        "hint": "Jumlah dua sudut saling berpelurus selalu 180 derajat.",
+        "langkah": [
+          "(2x + 10) + (3x - 5) = 180, maka 5x + 5 = 180.",
+          "5x = 175, sehingga x = 35."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-kata-7",
+    "soal": [
+      {
+        "tanya": "Di perpustakaan planet, Koko membaca teks yang melukiskan permukaan kawah bulan secara rinci hingga pembaca seolah melihatnya langsung. Jenis teks apakah itu?",
+        "opsi": [
+          "Teks gurindam",
+          "Teks surat dinas",
+          "Teks deskripsi"
+        ],
+        "kunci": "Teks deskripsi",
+        "hint": "Teks yang menggambarkan objek tertentu secara indrawi agar pembaca seakan melihat atau merasakannya.",
+        "langkah": [
+          "Ciri utama teks deskripsi adalah pelukisan detail objek melibatkan pancaindra.",
+          "Strukturnya terdiri atas identifikasi, deskripsi bagian, dan simpulan/kesan."
+        ]
+      },
+      {
+        "tanya": "Dalam cerita fantasi tentang stasiun orbit ajaib, muncul portal waktu yang memindahkan Koko ke galaksi lain. Unsur intrinsik yang khas pada teks cerita fantasi adalah apa?",
+        "opsi": [
+          "Adanya unsur keajaiban, kemisteriusan, atau daya khayal di luar logika nyata",
+          "Semua tokoh wajib berupa data statistik",
+          "Wajib memuat kop surat lembaga"
+        ],
+        "kunci": "Adanya unsur keajaiban, kemisteriusan, atau daya khayal di luar logika nyata",
+        "hint": "Fantasi membangun dunia imajinatif yang tidak terbatas pada hukum kehidupan sehari-hari.",
+        "langkah": [
+          "Cerita fantasi menonjolkan keajaiban, tokoh berdaya unik, dan latar lintas ruang-waktu.",
+          "Strukturnya meliputi orientasi, komplikasi, dan resolusi."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Kepala Stasiun Orbit menugaskan Koko memeriksa pemancar.' Manakah penulisan surat dinas yang membedakannya dari surat pribadi?",
+        "opsi": [
+          "Memakai sapaan santai 'Hai sahabatku'",
+          "Memiliki kop surat, nomor surat, perihal, dan bahasa baku resmi",
+          "Tidak perlu mencantumkan tanggal surat"
+        ],
+        "kunci": "Memiliki kop surat, nomor surat, perihal, dan bahasa baku resmi",
+        "hint": "Surat dinas dikeluarkan oleh instansi atau organisasi untuk keperluan formal.",
+        "langkah": [
+          "Surat dinas wajib menyertakan kepala surat (kop), nomor, lampiran, hal, dan ragam bahasa resmi.",
+          "Surat pribadi bersifat personal tanpa kop maupun nomor surat."
+        ]
+      },
+      {
+        "tanya": "Pada berita peluncuran satelit tertulis siapa, kapan, di mana, dan mengapa satelit diluncurkan di paragraf pertama. Paragraf pembuka berita yang memuat inti pokok disebut apa?",
+        "opsi": [
+          "Lampiran iklan",
+          "Ekor berita",
+          "Teras berita (lead)"
+        ],
+        "kunci": "Teras berita (lead)",
+        "hint": "Dalam struktur piramida terbalik, informasi terpenting diletakkan di bagian paling atas berita.",
+        "langkah": [
+          "Teras berita (lead) merangkum unsur penting ADIKSIMBA agar pembaca langsung menangkap inti berita.",
+          "Bagian tubuh dan ekor memuat rincian tambahan."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut yang penulisan kata depan 'di' dan imbuhan 'di-' seluruhnya benar sesuai EYD V?",
+        "opsi": [
+          "Peta bintang disimpan di dalam laci ruang kendali.",
+          "Peta bintang di simpan didalam laci ruang kendali.",
+          "Peta bintang disimpan didalam laci ruang kendali."
+        ],
+        "kunci": "Peta bintang disimpan di dalam laci ruang kendali.",
+        "hint": "Imbuhan kata kerja pasif ditulis serangkai, sedangkan penunjuk tempat ditulis terpisah.",
+        "langkah": [
+          "'Disimpan' adalah kata kerja pasif sehingga disambung.",
+          "'Di dalam' menunjukkan lokasi sehingga ditulis terpisah."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-explorer-7",
+    "soal": [
+      {
+        "tanya": "Koko greets a new student from another galaxy: 'Hello, I am Koko. I come from Surabaya, and my hobby is stargazing.' What information does Koko share?",
+        "opsi": [
+          "His favorite food and pet",
+          "His name, origin, and hobby",
+          "His phone number and age"
+        ],
+        "kunci": "His name, origin, and hobby",
+        "hint": "Perhatikan tiga fakta: 'I am Koko', 'from Surabaya', dan 'my hobby is stargazing'.",
+        "langkah": [
+          "Origin = asal daerah (Surabaya), stargazing = mengamati bintang.",
+          "Perkenalan diri (self-introduction) umumnya memuat nama, asal, dan minat."
+        ]
+      },
+      {
+        "tanya": "Complete the sentence about Piko's daily routine at the space station: 'Piko ... checks the radar before breakfast.' (selalu)",
+        "opsi": [
+          "seldom",
+          "never",
+          "always"
+        ],
+        "kunci": "always",
+        "hint": "Adverb of frequency bahasa Inggris yang berarti 100% rutin dilakukan setiap hari.",
+        "langkah": [
+          "Always = selalu, seldom = jarang, never = tidak pernah.",
+          "Adverb of frequency diletakkan sebelum kata kerja utama ('always checks')."
+        ]
+      },
+      {
+        "tanya": "Read Koko's room description: 'My cabin is tidy and bright. It has a round window and a blue desk.' What is the purpose of this text?",
+        "opsi": [
+          "To describe Koko's cabin clearly",
+          "To invite friends to a party",
+          "To tell a funny past story"
+        ],
+        "kunci": "To describe Koko's cabin clearly",
+        "hint": "Teks deskriptif memakai Simple Present dan kata sifat ('tidy', 'bright', 'round') untuk menggambarkan tempat.",
+        "langkah": [
+          "Descriptive text bertujuan mendeskripsikan orang, tempat, atau benda tertentu.",
+          "Identifikasi diikuti deskripsi ciri-cirinya."
+        ]
+      },
+      {
+        "tanya": "A space visitor asks, 'Excuse me, how often do you exercise in orbit?' Choose the most accurate reply.",
+        "opsi": [
+          "I exercised in the kitchen.",
+          "I exercise twice a day to keep my muscles strong.",
+          "Yes, I am a student."
+        ],
+        "kunci": "I exercise twice a day to keep my muscles strong.",
+        "hint": "'How often' menanyakan frekuensi (seberapa sering) suatu kegiatan dilakukan.",
+        "langkah": [
+          "'Twice a day' berarti dua kali sehari.",
+          "Jawaban langsung menjawab frekuensi latihan rutin."
+        ]
+      },
+      {
+        "tanya": "Read the space station sign: 'KEEP THIS AIRLOCK DOOR CLOSED AT ALL TIMES.' What does the sign mean?",
+        "opsi": [
+          "The door is broken permanently.",
+          "Anyone may prop the door open.",
+          "People must not leave the airlock door open."
+        ],
+        "kunci": "People must not leave the airlock door open.",
+        "hint": "'Keep closed at all times' berarti pintu harus selalu dalam keadaan tertutup.",
+        "langkah": [
+          "Public notice memakai kalimat perintah tegas demi keselamatan.",
+          "Pintu airlock yang terbuka membahayakan tekanan udara kabin."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-sains-7",
+    "soal": [
+      {
+        "tanya": "Di laboratorium Planet Sains, Koko mengukur panjang, massa, waktu, dan suhu logam meteorit. Manakah pasangan besaran pokok SI beserta satuan internasionalnya yang tepat?",
+        "opsi": [
+          "Massa (kilogram) dan waktu (sekon)",
+          "Luas (meter) dan suhu (gram)",
+          "Kecepatan (newton) dan panjang (liter)"
+        ],
+        "kunci": "Massa (kilogram) dan waktu (sekon)",
+        "hint": "Ingat tujuh besaran pokok SI: panjang (m), massa (kg), waktu (s), suhu (K), kuat arus (A), intensitas cahaya (cd), jumlah zat (mol).",
+        "langkah": [
+          "Kilogram (kg) adalah satuan SI massa dan sekon (s) adalah satuan SI waktu.",
+          "Luas dan kecepatan termasuk besaran turunan."
+        ]
+      },
+      {
+        "tanya": "Sebongkah batuan meteorit di lab memiliki massa 540 gram dan volume 200 cm3. Berapa gram/cm3 massa jenis batuan tersebut?",
+        "opsi": [
+          "2,4 g/cm3",
+          "2,7 g/cm3",
+          "3,2 g/cm3"
+        ],
+        "kunci": "2,7 g/cm3",
+        "hint": "Gunakan rumus massa jenis: massa dibagi volume (540 : 200).",
+        "langkah": [
+          "Massa jenis = 540 : 200 = 54 : 20.",
+          "54 : 20 = 2,7 g/cm3 (mendekati massa jenis aluminium)."
+        ]
+      },
+      {
+        "tanya": "Saat mesin roket menyemburkan gas panas ke bawah, badan roket meluncur terdorong ke atas dengan gaya sama besar berlawanan arah. Fenomena ini menjelaskan hukum gerak apa?",
+        "opsi": [
+          "Hukum pemuaian air",
+          "Hukum kekekalan warna",
+          "Hukum III Newton (aksi-reaksi)"
+        ],
+        "kunci": "Hukum III Newton (aksi-reaksi)",
+        "hint": "Setiap gaya aksi yang diberikan benda pertama menimbulkan gaya reaksi sama besar dan berlawanan arah.",
+        "langkah": [
+          "Hukum III Newton dinyatakan dengan F aksi = -F reaksi.",
+          "Gaya dorong gas ke bawah (aksi) memunculkan gaya dorong ke atas pada roket (reaksi)."
+        ]
+      },
+      {
+        "tanya": "Jika gaya dorong mesin ke kanan sebesar 85 N dan gaya gesek menghambat ke kiri sebesar 25 N pada kereta uji lab, berapa resultan gaya yang bekerja?",
+        "opsi": [
+          "60 N ke kanan",
+          "110 N ke kanan",
+          "60 N ke kiri"
+        ],
+        "kunci": "60 N ke kanan",
+        "hint": "Dua gaya berlawanan arah dicari selisihnya dan arahnya mengikuti gaya yang lebih besar.",
+        "langkah": [
+          "Resultan gaya = 85 N - 25 N = 60 N.",
+          "Karena gaya ke kanan lebih besar, arah resultan ke kanan."
+        ]
+      },
+      {
+        "tanya": "Di antara tahapan metode ilmiah di lab Planet Sains, urutan langkah yang benar setelah merumuskan masalah adalah apa?",
+        "opsi": [
+          "Langsung menyimpulkan dulu lalu baru mencari masalah",
+          "Menyusun hipotesis, merancang dan melakukan percobaan, menganalisis data, lalu menyimpulkan",
+          "Mengarang data tanpa eksperimen"
+        ],
+        "kunci": "Menyusun hipotesis, merancang dan melakukan percobaan, menganalisis data, lalu menyimpulkan",
+        "hint": "Setelah pertanyaan dirumuskan, ilmuwan membuat dugaan sementara sebelum mengujinya.",
+        "langkah": [
+          "Alur metode ilmiah: observasi, rumusan masalah, hipotesis, eksperimen, analisis data, kesimpulan.",
+          "Proses sistematis ini menjaga keabsahan temuan sains."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-harmoni-7",
+    "soal": [
+      {
+        "tanya": "Pada sidang pertama BPUPKI (29 Mei - 1 Juni 1945), tiga tokoh menyampaikan gagasan dasar negara Indonesia merdeka. Siapakah ketiga tokoh tersebut?",
+        "opsi": [
+          "B.J. Habibie, Ki Hajar Dewantara, dan Kartini",
+          "Pattimura, Diponegoro, dan Imam Bonjol",
+          "Moh. Yamin, Soepomo, dan Ir. Soekarno"
+        ],
+        "kunci": "Moh. Yamin, Soepomo, dan Ir. Soekarno",
+        "hint": "Gagasan ketiganya kemudian digodok Panitia Sembilan menjadi Piagam Jakarta.",
+        "langkah": [
+          "Moh. Yamin (29 Mei), Soepomo (31 Mei), dan Ir. Soekarno (1 Juni 1945) memaparkan usulan dasar negara.",
+          "Nama 'Pancasila' disampaikan oleh Ir. Soekarno pada 1 Juni 1945."
+        ]
+      },
+      {
+        "tanya": "Lembaga yang mengesahkan UUD NRI Tahun 1945 sekaligus menetapkan Pancasila secara resmi sebagai dasar negara pada 18 Agustus 1945 adalah apa?",
+        "opsi": [
+          "PPKI (Panitia Persiapan Kemerdekaan Indonesia)",
+          "VOC",
+          "Dewan Koperasi"
+        ],
+        "kunci": "PPKI (Panitia Persiapan Kemerdekaan Indonesia)",
+        "hint": "Lembaga yang melanjutkan tugas BPUPKI setelah Indonesia memproklamasikan kemerdekaan.",
+        "langkah": [
+          "Sidang pertama PPKI tanggal 18 Agustus 1945 mengesahkan UUD 1945, memilih Presiden-Wapres, dan membentuk KNIP.",
+          "Rumusan sah Pancasila tercantum dalam alinea keempat Pembukaan UUD 1945."
+        ]
+      },
+      {
+        "tanya": "Di Planet Harmoni, tim sepakat menerapkan aturan tertulis berkonsekuensi jelas bagi semua anggota agar tidak ada perlakuan pilih kasih. Dalam kehidupan bernegara, prinsip ini disebut supremasi apa?",
+        "opsi": [
+          "Kekuasaan tanpa aturan",
+          "Supremasi hukum (negara hukum)",
+          "Hak istimewa golongan"
+        ],
+        "kunci": "Supremasi hukum (negara hukum)",
+        "hint": "Pasal 1 ayat (3) UUD NRI 1945 menegaskan Indonesia adalah negara hukum.",
+        "langkah": [
+          "Negara hukum menempatkan aturan hukum di atas kekuasaan pribadi sehingga keadilan terjamin.",
+          "Semua warga memiliki kedudukan setara di mata hukum."
+        ]
+      },
+      {
+        "tanya": "Seorang anggota tim mengusulkan solusi terbaik, tetapi ada anggota lain yang menolak hanya karena perbedaan asal daerah pengusul. Sikap menolak berdasar stereotip suku ini disebut apa?",
+        "opsi": [
+          "Toleransi sosial",
+          "Musyawarah mufakat",
+          "Diskriminasi atau prasangka sukuisme yang bertentangan dengan Pancasila"
+        ],
+        "kunci": "Diskriminasi atau prasangka sukuisme yang bertentangan dengan Pancasila",
+        "hint": "Menilai gagasan harus berdasarkan manfaat dan kebenarannya, bukan latar belakang suku pengusul.",
+        "langkah": [
+          "Prasangka SARA merusak persatuan dan melanggar sila kedua serta sila ketiga.",
+          "Keputusan adil selalu menilai kualitas argumen secara objektif."
+        ]
+      },
+      {
+        "tanya": "Kerja sama antaranggota tim sekolah dalam berbagai kegiatan OSIS, pramuka, dan bakti sosial merupakan wujud pengamalan nilai luhur bangsa Indonesia yang disebut apa?",
+        "opsi": [
+          "Gotong royong",
+          "Individualisme",
+          "Egoisme kelompok"
+        ],
+        "kunci": "Gotong royong",
+        "hint": "Tradisi bekerja bersama secara sukarela demi tujuan bersama yang sudah berakar kuat di Nusantara.",
+        "langkah": [
+          "Gotong royong memperkuat persatuan dan mempercepat terwujudnya kesejahteraan bersama.",
+          "Nilai ini relevan di bidang sosial, ekonomi, pendidikan, hingga pertahanan."
+        ]
+      }
+    ]
+  }
+]

@@ -12,6 +12,10 @@ function collectLearning() {
     options: settings(),
     scores: prog(),
     bag: { active: state.active.id, best: state.best, bought: state.bought },
+    daily: read('bk_daily_v1', null),
+    medals: read(finalKey,{}),
+    house: rooms114(read(houseKey114,{})),
+    relics: read('bk_relics_v1', {}),
     last: read('bk_last', null),
   };
 }
@@ -22,7 +26,7 @@ function mergeLearning(raw) {
   const obj = (o) => o && typeof o === 'object' && !Array.isArray(o);
   const whole = (n, limit) => Number.isSafeInteger(n) && n >= 0 && n <= limit;
   const keyOk = (k) =>
-    /^(?:K[0-9]-[a-z-]+-[0-9]+|(?:N|G|A)-[A-Za-z0-9-]{1,64}|PAUD-[a-z0-9-]+|kuis-[0-9]|ujian-[A-Za-z0-9-]+)$/.test(
+    /^(?:K[0-9]-[a-z-]+-[0-9]+|(?:N|G|A)-[A-Za-z0-9-]{1,64}|PAUD-[a-z0-9-]+|kuis-[0-9]|ujian-[A-Za-z0-9-]+|irama|audio-[a-z0-9-]+)$/.test(
       k,
     );
   assert(obj(raw) && raw.format === 'bintang-kelas' && [1, 2].includes(raw.version));
@@ -55,7 +59,9 @@ function mergeLearning(raw) {
     if (r.href !== undefined) {
       assert(
         typeof r.href === 'string' &&
-          /^(?:urutan|(?:bab|main|kuis|ujian|misi|jelajah|latih)\/[a-zA-Z0-9/-]{1,120})$/.test(r.href),
+          /^(?:urutan|irama|audio-latih|(?:bab|main|kuis|ujian|misi|jelajah|tujuan|ekspedisi|latih)\/[a-zA-Z0-9/-]{1,120})$/.test(
+            r.href,
+          ),
       );
       rec.href = r.href;
     }
@@ -67,8 +73,8 @@ function mergeLearning(raw) {
     best[key] = Math.max(best[key] || 0, n);
   }
   for (const [id, n] of Object.entries(bag.bought)) {
-    assert(looks.some((l) => l.id === id && l.cost === n));
-    bought[id] = n;
+    assert(looks.some((l) => l.id === id && (l.cost === n || l.oldCost === n)));
+    bought[id] ??= n;
   }
   assert(Object.hasOwn(bought, bag.active) && typeof bag.active === 'string');
   const sum = (d) => Object.values(d).reduce((a, b) => a + b, 0);
@@ -87,14 +93,72 @@ function mergeLearning(raw) {
       else if (tries > history[i].tries) history[i] = row;
     }
   }
+  const mergedRelics = { ...(own.relics || {}) };
+  if (raw.relics != null) {
+    assert(obj(raw.relics));
+    for (const [rk, rv] of Object.entries(raw.relics)) {
+      assert(
+        /^BK-JELAJAH-[A-Z]+-[A-Z]+$/.test(rk) &&
+          obj(rv) &&
+          typeof rv.world === 'string' &&
+          rv.world.length <= 32 &&
+          typeof rv.temuan === 'string' &&
+          rv.temuan.length <= 80,
+      );
+      if (!mergedRelics[rk]) mergedRelics[rk] = { world: rv.world, temuan: rv.temuan, ts: whole(rv.ts, 8640000000000000) ? rv.ts : 0 };
+    }
+  }
+  let mergedDaily = own.daily || null;
+  if (raw.daily != null) {
+    assert(
+      obj(raw.daily) &&
+        typeof raw.daily.date === 'string' &&
+        /^\d{4}-\d{2}-\d{2}$/.test(raw.daily.date) &&
+        Array.isArray(raw.daily.done) &&
+        raw.daily.done.length <= 200 &&
+        raw.daily.done.every((x) => typeof x === 'string' && x.length <= 80),
+    );
+    if (!mergedDaily || raw.daily.date > mergedDaily.date) {
+      mergedDaily = {
+        date: raw.daily.date,
+        done: [...new Set(raw.daily.done)],
+        streak: whole(raw.daily.streak, 10000) ? raw.daily.streak : 0,
+        lastCompleted: typeof raw.daily.lastCompleted === 'string' ? raw.daily.lastCompleted.slice(0, 10) : '',
+      };
+    } else if (raw.daily.date === mergedDaily.date) {
+      mergedDaily = {
+        ...mergedDaily,
+        done: [...new Set([...(mergedDaily.done || []), ...raw.daily.done])],
+        streak: Math.max(mergedDaily.streak || 0, whole(raw.daily.streak, 10000) ? raw.daily.streak : 0),
+      };
+    }
+  }
+  const stamps={...own.medals};
+  if(raw.medals!=null){
+    assert(obj(raw.medals));
+    for(const [key,ts] of Object.entries(raw.medals)){
+      const [world,grade]=key.split('-');
+      assert(looks.some(t=>t.id===world)&&Object.hasOwn(bought,world)&&/^[0-9]$/.test(grade)&&key===medalKey(world,grade)&&whole(ts,8640000000000000)&&ts>0);
+      assert(journey(world).stops.every((p,i)=>best[trail19(journey(world),i,+grade).key]>0));
+      stamps[key]=Math.min(stamps[key]||ts,ts);
+    }
+  }
   const data = {
+    bk_finals_v1: stamps,
+    bk_house_v1: houseMerge114(own.house,raw.house),
     bk_coach_v1: history.slice(0, 240),
     bk_progres_v1: merged,
     bk_galaksi_v1: { best, bought, active: bag.active },
     bk_profil_v1: { nama: who.nama, kelas: who.kelas },
+    bk_relics_v1: mergedRelics,
+    bk_daily_v1: mergedDaily,
     bk_options_v2: {
       sound: options.sound === true,
+      musicVolume: level19('music',options),
+      voiceVolume: level19('voice',options),
+      effectVolume: level19('effect',options),
       music: options.music !== false,
+      voice: options.voice !== false,
       vibrate: options.vibrate !== false,
       lite: !!options.lite,
       level: ['auto', 'easy', 'hard'].includes(options.level) ? options.level : 'auto',
@@ -165,7 +229,7 @@ export function bindTransfer() {
       }
       const who = getFamily()?.active;
       if (protectedFamily() && !(await authorizeRestore())) return;
-      if (getFamily()?.active !== who || !$('#profil').open) return;
+      if (getFamily()?.active !== who || $('#profil').hidden) return;
       const data = mergeLearning(raw);
       if (
         data.bk_profil_v1.nama &&
@@ -199,7 +263,7 @@ export function bindTransfer() {
         });
       else for (const [key, value] of Object.entries(data)) saved = write(key, value) && saved;
       await window.KokoDevice?.flush();
-      $('#profil').close();
+
       window.dispatchEvent(new Event('bk-change'));
       if (location.hash === '#/') window.dispatchEvent(new Event('hashchange'));
       else location.hash = '#/';

@@ -668,8 +668,7 @@ function bgmBusTargets() {
 }
 
 function bgmTargetVol() {
-  if (bgm.ducked) return 0.14;
-  return bgmBusTargets().master;
+  return (bgm.ducked ? 0.25 : 1)*bgmBusTargets().master*level19('music')/58;
 }
 
 function bgmContextCutoff() {
@@ -1388,7 +1387,9 @@ function scheduleBgmStep() {
 // ============================================================================
 export function bgmStinger(kind = 'koko', lookOverride) {
   const s = settings();
-  if (!s.sound && s.music === false) return;
+  const line={koko:'salam',win:'tepat',nudge:'coba',fanfare:'bintang',equip:'kostum'}[kind];
+  if(line)window.kokoSpeakClip?.(line);
+  if (!s.sound || s.focus || !level19('effect',s)) return;
   const c = ensureBgmAudio();
   if (!c) return;
   if (c.state === 'suspended') {
@@ -1400,6 +1401,12 @@ export function bgmStinger(kind = 'koko', lookOverride) {
   const t = c.currentTime + 0.015;
   const sc = w.scale;
 
+  // Putar MP3 suara karakter Koko bila tersedia (8 ucapan khas dari paket Koko-Peta)
+  if (kind === 'fanfare' && id === 'nusantara' && mp3State.usingMp3) {
+    startMp3Track('nusantara', 'bintang');
+    return;
+  }
+
   // Pastikan master sedikit terbuka bila efek suara aktif walau BGM mati
   if (!bgm.playing && bgm.master && s.sound) {
     fadeMaster(0.58, 0.03);
@@ -1408,33 +1415,34 @@ export function bgmStinger(kind = 'koko', lookOverride) {
     }, 850);
   }
 
+  const playFx=(voice,midi,t,dur,vol,pan)=>playVoice(voice,midi,t,dur,vol*level19('effect',s)/80,pan);
   if (kind === 'koko') {
     const notes = [sc[5], sc[7], sc[9]];
-    notes.forEach((m, i) => playVoice(w.leadVoice, m, t + i * 0.065, 0.22, 0.14, (i - 1) * 0.25));
+    notes.forEach((m, i) => playFx(w.leadVoice, m, t + i * 0.065, 0.22, 0.14, (i - 1) * 0.25));
   } else if (kind === 'win') {
     [sc[5], sc[7], sc[8], sc[10]].forEach((m, i) =>
-      playVoice(w.leadVoice, m, t + i * 0.055, 0.26, 0.14, (i - 1.5) * 0.2),
+      playFx(w.leadVoice, m, t + i * 0.055, 0.26, 0.14, (i - 1.5) * 0.2),
     );
   } else if (kind === 'nudge') {
-    playVoice('marimba', sc[4], t, 0.14, 0.11, -0.1);
-    playVoice('marimba', sc[3], t + 0.09, 0.18, 0.1, 0.1);
+    playFx('marimba', sc[4], t, 0.14, 0.11, -0.1);
+    playFx('marimba', sc[3], t + 0.09, 0.18, 0.1, 0.1);
   } else if (kind === 'fanfare') {
     [sc[5], sc[7], sc[8], sc[10]].forEach((m, i) =>
-      playVoice(w.leadVoice, m, t + i * 0.085, i === 3 ? 0.65 : 0.2, 0.16, (i - 1.5) * 0.22),
+      playFx(w.leadVoice, m, t + i * 0.085, i === 3 ? 0.65 : 0.2, 0.16, (i - 1.5) * 0.22),
     );
-    playVoice(w.counterVoice, sc[10] + 12, t + 0.28, 0.55, 0.08, 0);
+    playFx(w.counterVoice, sc[10] + 12, t + 0.28, 0.55, 0.08, 0);
   } else if (kind === 'switch' || kind === 'equip') {
     // Signature World Entrance Flourish unik untuk masing-masing kostum!
     const boost = kind === 'equip' ? 1.15 : 0.9;
     [sc[5], sc[6], sc[7], sc[9], sc[10]].forEach((m, i) =>
-      playVoice(w.leadVoice, m, t + i * 0.055, 0.28, 0.12 * boost, -0.5 + i * 0.25),
+      playFx(w.leadVoice, m, t + i * 0.055, 0.28, 0.12 * boost, -0.5 + i * 0.25),
     );
-    if (id === 'nusantara') playVoice('gong', 48, t, 1.1, 0.15 * boost, 0);
+    if (id === 'nusantara') playFx('gong', 48, t, 1.1, 0.15 * boost, 0);
     else if (id === 'laut') triggerWorldEvent('laut');
     else if (id === 'rimba') triggerWorldEvent('rimba');
     else if (id === 'es') triggerWorldEvent('es');
-    else if (id === 'surya') playVoice('sunHarp', sc[10] + 12, t + 0.22, 0.5, 0.08 * boost, 0.3);
-    else if (id === 'orbit') playVoice('stardust', sc[10] + 12, t + 0.2, 0.45, 0.075 * boost, -0.3);
+    else if (id === 'surya') playFx('sunHarp', sc[10] + 12, t + 0.22, 0.5, 0.08 * boost, 0.3);
+    else if (id === 'orbit') playFx('stardust', sc[10] + 12, t + 0.2, 0.45, 0.075 * boost, -0.3);
   }
 }
 
@@ -1446,21 +1454,272 @@ function fadeMaster(target, sec = 0.22) {
   bgm.master.gain.linearRampToValueAtTime(Math.max(0.0001, target), t + sec);
 }
 
-function startBgmLoop() {
+// ============================================================================
+// Mesin Audio Hybrid v1.7 (12 MP3 Orisinal + 6 Segmen Nusantara + 8 Suara Koko
+// + Fallback Sintesis Web Audio ? Satu Pengelola Audio, Tanpa Tumpang Tindih)
+// ============================================================================
+const NEW_WORLD_TRACKS = {
+  prasejarah: 'Lembah Telur Purba ? Langkah Raksasa',
+  pertanian: 'Festival Panen Pipi ? Kebun Bernyanyi',
+  bajak: 'Rahasia Teluk Kompas ? Ombak dan Layar',
+  robotika: 'Kota Daya Bip ? Sirkuit Ceria',
+  kerajaan: 'Negeri Bulan Perak ? Pesta Lentera',
+  transportasi: 'Lintas Negeri Tutu ? Kereta Senja',
+  laboratorium: 'Akademi Penemu Titik ? Rahasia Tabung',
+};
+const ALL_WORLD_IDS = [...Object.keys(BGM_WORLDS), ...Object.keys(NEW_WORLD_TRACKS)];
+
+const mp3State = {
+  active: null,
+  fading: new Set(),
+  token: 0,
+  usingMp3: false,
+  nusIntroDone: false,
+  nusSeg: 'peta',
+  voiceEl: null,
+  lastVoiceAt: 0,
+  rafId: 0,
+};
+
+function canUseMp3For(lookId) {
+  if (typeof embedded === 'object') return false;
+  return ALL_WORLD_IDS.includes(lookId);
+}
+
+function mp3TargetVol() {
+  const base = (bgm.context === 'focusPlay' ? 0.65 : 1)*level19('music')/100;
+  return bgm.ducked ? base * 0.25 : base; // ~12 dB ducking saat Koko / TTS berbicara
+}
+
+function mp3UrlFor(lookId, segOverride = '') {
+  if (lookId === 'nusantara') {
+    const seg = segOverride || (bgm.context === 'focusPlay' ? 'misi' : mp3State.nusIntroDone ? 'peta' : 'intro');
+    mp3State.nusSeg = seg;
+    return assetPath(`koko-nusantara-${seg}.mp3`);
+  }
+  return assetPath(`koko-${lookId}.mp3`);
+}
+
+function stopMp3All(immediate = false) {
+  mp3State.token++;
+  if (mp3State.rafId) {
+    cancelAnimationFrame(mp3State.rafId);
+    mp3State.rafId = 0;
+  }
+  const all = new Set(mp3State.fading);
+  if (mp3State.active) all.add(mp3State.active);
+  mp3State.active = null;
+  mp3State.fading.clear();
+  mp3State.usingMp3 = false;
+  for (const a of all) {
+    try {
+      a.onended = null;
+      a.ontimeupdate = null;
+      a.pause();
+      if (immediate) {
+        a.removeAttribute('src');
+        a.load();
+      }
+    } catch {}
+  }
+}
+
+function syncMp3Volume() {
+  if (mp3State.active && mp3State.usingMp3) {
+    mp3State.active.volume = Math.max(0, Math.min(1, mp3TargetVol()));
+  }
+}
+
+function stopSynthOnly(immediate = false) {
+  clearTimeout(bgm.swapTimer);
+  clearTimeout(bgm.eventTimer);
+  if (bgm.timer) {
+    clearInterval(bgm.timer);
+    bgm.timer = 0;
+  }
+  stopWorldAmbience();
+  if (bgm.ctx && bgm.master) {
+    fadeMaster(0.0001, immediate ? 0.04 : 0.18);
+    if (immediate && bgm.ctx.state === 'running') {
+      bgm.ctx.suspend().catch(() => {});
+    }
+  }
+}
+
+function startMp3Track(lookId, segOverride = '') {
+  if (!bgmEnabled() || bgm.pausedByHost || document.hidden) return false;
+  if (!canUseMp3For(lookId)) return false;
+
+  // Pastikan mesin sintesis berhenti penuh agar tidak pernah berbunyi bersamaan
+  stopSynthOnly(false);
+
+  const src = mp3UrlFor(lookId, segOverride);
+  if (!src) return false;
+  const token = ++mp3State.token;
+  const isNus = lookId === 'nusantara';
+  const seg = mp3State.nusSeg;
+  const isOneShot = isNus && ['intro', 'jeda', 'perayaan', 'bintang'].includes(seg);
+  const dualCrossfade = isNus && ['peta', 'misi'].includes(seg);
+
+  const prev = mp3State.active;
+  if (prev) mp3State.fading.add(prev);
+
+  const nextAudio = new Audio(src);
+  nextAudio.preload = 'auto';
+  nextAudio.volume = 0;
+  nextAudio.loop = !isOneShot && !dualCrossfade;
+  mp3State.active = nextAudio;
+  mp3State.usingMp3 = true;
+  bgm.playing = true;
+  updateMusicBtn();
+
+  let crossfadeStarted = false;
+  if (dualCrossfade) {
+    nextAudio.ontimeupdate = () => {
+      if (token !== mp3State.token || crossfadeStarted) return;
+      if (nextAudio.duration && nextAudio.duration - nextAudio.currentTime <= 0.72) {
+        crossfadeStarted = true;
+        startMp3Track('nusantara', seg);
+      }
+    };
+  }
+  if (isOneShot) {
+    nextAudio.onended = () => {
+      if (token !== mp3State.token) return;
+      if (seg === 'intro') {
+        mp3State.nusIntroDone = true;
+        startMp3Track('nusantara', bgm.context === 'focusPlay' ? 'misi' : 'peta');
+      } else if (seg === 'jeda' || seg === 'bintang' || seg === 'perayaan') {
+        startMp3Track('nusantara', bgm.context === 'focusPlay' ? 'misi' : 'peta');
+      }
+    };
+  }
+
+  const startTs = performance.now();
+  const fadeMs = dualCrossfade && prev ? 680 : 420;
+  const fadingList = [...mp3State.fading].map((a) => [a, a.volume]);
+
+  const blend = (nowTs) => {
+    if (token !== mp3State.token) return;
+    const k = Math.min(1, (nowTs - startTs) / fadeMs);
+    const target = mp3TargetVol();
+    nextAudio.volume = Math.max(0, Math.min(1, target * k));
+    for (const [oldA, oldV] of fadingList) {
+      oldA.volume = Math.max(0, oldV * (1 - k));
+    }
+    if (k < 1) {
+      mp3State.rafId = requestAnimationFrame(blend);
+    } else {
+      mp3State.rafId = 0;
+      for (const [oldA] of fadingList) {
+        try {
+          oldA.pause();
+          oldA.removeAttribute('src');
+          oldA.load();
+        } catch {}
+        mp3State.fading.delete(oldA);
+      }
+    }
+  };
+
+  nextAudio
+    .play()
+    .then(() => {
+      if (token !== mp3State.token) {
+        nextAudio.pause();
+        return;
+      }
+      if (isNus && seg === 'intro') mp3State.nusIntroDone = true;
+      mp3State.rafId = requestAnimationFrame(blend);
+    })
+    .catch(() => {
+      if (token !== mp3State.token) return;
+      stopMp3All(true);
+      bgm.playing = false;
+      startSynthLoop();
+    });
+  return true;
+}
+
+window.kokoSpeakClip = (clipId, force = false) => {
+  const s = settings();
+  if (s.focus || s.voice === false || !level19('voice',s) || document.hidden) return false;
+  if (typeof embedded === 'object') return false;
+  const nowTs = Date.now();
+  if (!force && nowTs - mp3State.lastVoiceAt < 1800) return false;
+  const clip = typeof KOKO_VOICES !== 'undefined' && KOKO_VOICES.find((v) => v.id === clipId);
+  if (!clip) return false;
+  mp3State.lastVoiceAt = nowTs;
+  try {
+    if (mp3State.voiceEl) {
+      mp3State.voiceEl.pause();
+      mp3State.voiceEl.onended = null;
+    }
+    const v = new Audio(assetPath(clip.src));
+    v.volume = level19('voice',s)/100;
+    mp3State.voiceEl = v;
+    bgmDuck(true, Math.ceil((clip.durasi || 4) * 1000) + 400);
+    v.onended = () => {
+      if (mp3State.voiceEl === v) bgmDuck(false);
+    };
+    v.onerror = () => {
+      if (mp3State.voiceEl === v) bgmDuck(false);
+    };
+    v.play().catch(() => bgmDuck(false));
+    return true;
+  } catch {
+    bgmDuck(false);
+    return false;
+  }
+};
+
+window.kokoTapBeat = (n = 0) => {
+  const s = settings();
+  if (s.focus || document.hidden || !level19('effect',s)) return;
+  const idx = (Math.abs(Number(n)) % 3) + 1;
+  if (typeof embedded !== 'object') {
+    try {
+      const a = new Audio(assetPath(`efek-${idx}.mp3`));
+      a.volume = level19('effect',s)/100;
+      a.play().catch(() => {});
+      return;
+    } catch {}
+  }
+  const c = ensureBgmAudio();
+  if (c && c.state === 'running') {
+    playVoice('marimba', [60, 64, 67][idx - 1], c.currentTime + 0.01, 0.16, 0.14*level19("effect")/100, 0);
+  }
+};
+
+function startSynthLoop() {
   if (!bgmEnabled() || bgm.pausedByHost || document.hidden) return;
   const c = ensureBgmAudio();
   if (!c) return;
   if (c.state === 'suspended') {
-    c.resume().then(() => {
-      if (bgmEnabled() && !bgm.pausedByHost && !document.hidden) beginScheduler();
-    }).catch(() => {});
+    c.resume()
+      .then(() => {
+        if (bgmEnabled() && !bgm.pausedByHost && !document.hidden && !mp3State.usingMp3) beginScheduler();
+      })
+      .catch(() => {});
     return;
   }
   beginScheduler();
 }
 
+function startBgmLoop() {
+  if (!bgmEnabled() || bgm.pausedByHost || document.hidden) return;
+  if (canUseMp3For(bgm.look)) {
+    if (mp3State.usingMp3 && mp3State.active && !mp3State.active.paused) {
+      syncMp3Volume();
+      return;
+    }
+    if (startMp3Track(bgm.look)) return;
+  }
+  startSynthLoop();
+}
+
 function beginScheduler() {
-  if (!bgm.ctx || bgm.ctx.state !== 'running') return;
+  if (!bgm.ctx || bgm.ctx.state !== 'running' || mp3State.usingMp3) return;
   if (!bgm.playing) {
     bgm.playing = true;
     bgm.nextTime = bgm.ctx.currentTime + 0.05;
@@ -1475,20 +1734,14 @@ function beginScheduler() {
 }
 
 function stopBgmLoop(immediate = false) {
-  clearTimeout(bgm.swapTimer);
-  clearTimeout(bgm.eventTimer);
-  if (bgm.timer) {
-    clearInterval(bgm.timer);
-    bgm.timer = 0;
+  stopMp3All(immediate);
+  if (immediate && mp3State.voiceEl) {
+    try {
+      mp3State.voiceEl.pause();
+    } catch {}
   }
+  stopSynthOnly(immediate);
   bgm.playing = false;
-  stopWorldAmbience();
-  if (bgm.ctx && bgm.master) {
-    fadeMaster(0.0001, immediate ? 0.04 : 0.18);
-    if (immediate && bgm.ctx.state === 'running') {
-      bgm.ctx.suspend().catch(() => {});
-    }
-  }
   updateMusicBtn();
 }
 
@@ -1504,40 +1757,54 @@ function updateMusicBtn() {
 }
 
 export function bgmTrackName(id = bgm.look) {
-  return (BGM_WORLDS[id] || BGM_WORLDS.orbit).name;
+  return NEW_WORLD_TRACKS[id] || (BGM_WORLDS[id] || BGM_WORLDS.orbit).name;
 }
 
 export function bgmSetContext(ctxMode = 'explore') {
   const next = ['explore', 'focusPlay', 'closet'].includes(ctxMode) ? ctxMode : 'explore';
   if (bgm.context === next) return;
+  const prev = bgm.context;
   bgm.context = next;
+  if (mp3State.usingMp3 && bgm.playing) {
+    if (bgm.look === 'nusantara') {
+      const wantSeg = next === 'focusPlay' ? 'misi' : 'peta';
+      if (mp3State.nusSeg !== wantSeg && (prev === 'focusPlay' || next === 'focusPlay')) {
+        startMp3Track('nusantara', wantSeg);
+      }
+    }
+    syncMp3Volume();
+  }
   if (bgm.ctx && bgm.contextFilter) {
     bgm.contextFilter.frequency.setTargetAtTime(bgmContextCutoff(), bgm.ctx.currentTime, 0.25);
   }
   applyBusBalance(0.28);
-  if (bgm.playing) fadeMaster(bgmTargetVol(), 0.3);
+  if (bgm.playing && !mp3State.usingMp3) fadeMaster(bgmTargetVol(), 0.3);
 }
 
 export function bgmSetLook(lookId, withFlourish = false) {
-  const next = BGM_WORLDS[lookId] ? lookId : 'orbit';
+  const next = ALL_WORLD_IDS.includes(lookId) ? lookId : 'orbit';
   if (bgm.look === next) return;
   clearTimeout(bgm.swapTimer);
-  if (!bgm.playing || !bgm.ctx) {
-    bgm.look = next;
-    bgm.step = 0;
-    bgm.cycle = 0;
-    updateMusicBtn();
+  bgm.look = next;
+  bgm.step = 0;
+  bgm.cycle = 0;
+  updateMusicBtn();
+  if (!bgm.playing) return;
+  if (canUseMp3For(next)) {
+    startMp3Track(next);
+    if (withFlourish) bgmStinger('switch', next);
+    return;
+  }
+  stopMp3All(false);
+  if (!bgm.ctx) {
+    startSynthLoop();
     return;
   }
   fadeMaster(0.0001, 0.18);
   bgm.swapTimer = window.setTimeout(() => {
-    bgm.look = next;
-    bgm.step = 0;
-    bgm.cycle = 0;
     startWorldAmbience(next);
     scheduleNextWorldEvent();
-    updateMusicBtn();
-    if (bgm.ctx && bgm.playing) {
+    if (bgm.ctx && bgm.playing && !mp3State.usingMp3) {
       bgm.nextTime = bgm.ctx.currentTime + 0.04;
       fadeMaster(bgmTargetVol(), 0.32);
       if (withFlourish) bgmStinger('switch', next);
@@ -1549,7 +1816,7 @@ export function bgmSync() {
   const activeId = wallet().active.id;
   const h = location.hash || '';
   const inCloset = h.startsWith('#/kostum') || h.startsWith('#/pratinjau');
-  const inFocusPlay = /^#\/(bab|main|misi|jelajah|kuis|coba-soal|ujian|latih|urutan|lab)\b/.test(h);
+  const inFocusPlay = /^#\/(final|studio|tujuan|bab|main|misi|jelajah|ekspedisi|kuis|coba-soal|ujian|latih|urutan|lab|irama|audio-latih)\b/.test(h);
   bgmSetContext(inCloset ? 'closet' : inFocusPlay ? 'focusPlay' : 'explore');
   if (!inCloset) bgmSetLook(activeId, false);
   if (!bgmEnabled() || bgm.pausedByHost || document.hidden) {
@@ -1564,7 +1831,8 @@ export function bgmSync() {
 export function bgmDuck(active, autoReleaseMs = 0) {
   clearTimeout(bgm.duckTimer);
   bgm.ducked = !!active;
-  if (bgm.playing && bgm.ctx) fadeMaster(bgmTargetVol(), active ? 0.12 : 0.35);
+  if (mp3State.usingMp3) syncMp3Volume();
+  if (bgm.playing && !mp3State.usingMp3 && bgm.ctx) fadeMaster(bgmTargetVol(), active ? 0.12 : 0.35);
   if (active && autoReleaseMs > 0) {
     bgm.duckTimer = window.setTimeout(() => bgmDuck(false), autoReleaseMs);
   }
@@ -1613,11 +1881,18 @@ export function bgmInit() {
     setLook: bgmSetLook,
     setContext: bgmSetContext,
     stinger: bgmStinger,
+    playNusantaraSegment: (seg) => {
+      if (bgmEnabled()) startMp3Track('nusantara', seg);
+    },
+    speakClip: (id, force) => window.kokoSpeakClip?.(id, force),
     triggerEvent: () => triggerWorldEvent(bgm.look),
     duck: bgmDuck,
     state: () => ({
       enabled: bgmEnabled(),
       playing: bgm.playing,
+      engine: mp3State.usingMp3 ? 'mp3' : 'synth',
+      variant: 'full',
+      nusantaraSeg: mp3State.nusSeg,
       unlocked: bgm.unlocked,
       look: bgm.look,
       context: bgm.context,

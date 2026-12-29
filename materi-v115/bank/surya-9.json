@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-surya-angka-9",
+    "soal": [
+      {
+        "tanya": "Di Bintang Angka, sederhanakan operasi eksponen daya panel surya: (3^4)^2 : 3^5.",
+        "opsi": [
+          "81",
+          "9",
+          "27"
+        ],
+        "kunci": "27",
+        "hint": "Pangkat dipangkatkan dikalikan (4 x 2 = 8), lalu dibagi berarti pangkat dikurangi 5 (8 - 5 = 3).",
+        "langkah": [
+          "(3^4)^2 = 3^8.",
+          "3^8 : 3^5 = 3^(8 - 5) = 3^3 = 27."
+        ]
+      },
+      {
+        "tanya": "Tinggi pantulan cahaya parabola di menara surya memenuhi fungsi f(x) = x^2 - 8x + 12. Pada nilai x berapa grafik memotong sumbu-X (f(x) = 0)?",
+        "opsi": [
+          "x = 2 dan x = 6",
+          "x = 3 dan x = 4",
+          "x = -2 dan x = -6"
+        ],
+        "kunci": "x = 2 dan x = 6",
+        "hint": "Faktorkan x^2 - 8x + 12 = (x - 2)(x - 6) = 0.",
+        "langkah": [
+          "(x - 2)(x - 6) = 0.",
+          "Jadi grafik memotong sumbu-X di x = 2 dan x = 6."
+        ]
+      },
+      {
+        "tanya": "Sebuah menara cahaya berbentuk kerucut berjari-jari alas 7 m dan tinggi 12 m (pi = 22/7). Berapa m3 volume kerucut menara tersebut?",
+        "opsi": [
+          "1.848 m3",
+          "616 m3",
+          "308 m3"
+        ],
+        "kunci": "616 m3",
+        "hint": "Volume kerucut = 1/3 x (22/7) x 7 x 7 x 12.",
+        "langkah": [
+          "Luas alas = (22/7) x 7 x 7 = 154 m2.",
+          "Volume = 1/3 x 154 x 12 = 154 x 4 = 616 m3."
+        ]
+      },
+      {
+        "tanya": "Titik cermin S(5, -1) dirotasikan 180 derajat terhadap titik asal O(0, 0). Di mana koordinat bayangan S'?",
+        "opsi": [
+          "(5, 1)",
+          "(-1, 5)",
+          "(-5, 1)"
+        ],
+        "kunci": "(-5, 1)",
+        "hint": "Rotasi 180 derajat pusat O(0, 0) membalik tanda kedua koordinat: (-x, -y).",
+        "langkah": [
+          "x' = -5 dan y' = -(-1) = 1.",
+          "Jadi bayangannya S'(-5, 1)."
+        ]
+      },
+      {
+        "tanya": "Sebuah dadu bersisi enam dilempar sebanyak 120 kali dalam uji statistik Istana Emas. Berapa frekuensi harapan munculnya mata dadu faktor dari 6 ({1, 2, 3, 6})?",
+        "opsi": [
+          "80 kali",
+          "60 kali",
+          "90 kali"
+        ],
+        "kunci": "80 kali",
+        "hint": "Peluang = 4/6 = 2/3; kalikan (2/3) x 120.",
+        "langkah": [
+          "Faktor dari 6 ada 4 angka (1, 2, 3, 6), maka P = 4/6 = 2/3.",
+          "Frekuensi harapan = (2/3) x 120 = 80 kali."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-kata-9",
+    "soal": [
+      {
+        "tanya": "Pada buku zamrud terdapat teks diskusi tentang transisi kendaraan listrik: argumen pro menyoroti nol asap knalpot, sedangkan argumen kontra menyoroti pengelolaan limbah baterai. Teks diskusi ini melatih keterampilan apa?",
+        "opsi": [
+          "Menolak segala perubahan teknologi",
+          "Berpikir kritis, adil menimbang berbagai sudut pandang, dan merumuskan solusi seimbang",
+          "Mengabaikan masalah limbah baterai"
+        ],
+        "kunci": "Berpikir kritis, adil menimbang berbagai sudut pandang, dan merumuskan solusi seimbang",
+        "hint": "Isu publik modern selalu punya sisi manfaat dan tantangan yang perlu dikelola bersama.",
+        "langkah": [
+          "Memahami pro-kontra mendorong solusi nyata seperti kewajiban daur ulang baterai dan pembangkit listrik bersih.",
+          "Teks diskusi membentuk warga yang rasional."
+        ]
+      },
+      {
+        "tanya": "Bacalah kalimat laporan percobaan panel surya: 'Semakin tegak sudut datang cahaya pada sel surya, semakin besar tegangan yang terbaca pada voltmeter.' Hubungan antarvariabel yang disimpulkan adalah apa?",
+        "opsi": [
+          "Voltmeter hanya bekerja di ruangan gelap",
+          "Sudut cahaya tidak memengaruhi tegangan",
+          "Hubungan berbanding lurus antara ketegakan sudut cahaya dan besar tegangan keluaran"
+        ],
+        "kunci": "Hubungan berbanding lurus antara ketegakan sudut cahaya dan besar tegangan keluaran",
+        "hint": "Perhatikan pola korelasi 'Semakin ..., semakin ...' pada kesimpulan percobaan.",
+        "langkah": [
+          "Kesimpulan laporan percobaan merumuskan pola hubungan antara variabel bebas (sudut) dan variabel terikat (tegangan).",
+          "Kalimat jelas, ringkas, dan berbasis data."
+        ]
+      },
+      {
+        "tanya": "Bacalah paragraf kohesif ini: 'Istana Senja membangun pembangkit surya mandiri. Langkah tersebut berhasil menurunkan biaya listrik hingga 40%. Selain itu, emisi karbon desa berkurang drastis.' Fungsi konjungsi 'Selain itu,' adalah apa?",
+        "opsi": [
+          "Menambahkan informasi pendukung yang memperkuat gagasan sebelumnya",
+          "Menyatakan pertentangan mutlak",
+          "Mengakhiri surat dinas"
+        ],
+        "kunci": "Menambahkan informasi pendukung yang memperkuat gagasan sebelumnya",
+        "hint": "Menambah manfaat kedua (emisi berkurang) di samping manfaat pertama (biaya turun).",
+        "langkah": [
+          "'Selain itu,' adalah konjungsi antarkalimat aditif (penambahan) yang diikuti tanda koma.",
+          "Menjaga alur koherensi paragraf tetap mulus."
+        ]
+      },
+      {
+        "tanya": "Dalam teks cerita inspiratif tentang siswi desa terpencil yang merancang lampu belajar tenaga surya dari komponen bekas agar adiknya bisa belajar malam hari, unsur yang paling menyentuh pembaca adalah apa?",
+        "opsi": [
+          "Kemewahan laboratorium raksasa",
+          "Ketulusan kasih sayang dan kreativitas mengatasi keterbatasan",
+          "Kemarahan tokoh terhadap lingkungan"
+        ],
+        "kunci": "Ketulusan kasih sayang dan kreativitas mengatasi keterbatasan",
+        "hint": "Cerita inspiratif menonjolkan ketangguhan karakter dan kepedulian tulus tokohnya.",
+        "langkah": [
+          "Nilai kemanusiaan dan inovasi sederhana dalam cerita menginspirasi pembaca berbuat manfaat bagi sekitar.",
+          "Struktur koda menegaskan pesan harapan tersebut."
+        ]
+      },
+      {
+        "tanya": "Ketika merancang prosedur berbasis infografik 'Cara Menghitung Tagihan Listrik Rumah', urutan elemen paling logis agar mudah diikuti pembaca adalah apa?",
+        "opsi": [
+          "Menulis daftar merek lampu saja",
+          "Langsung menebak angka tarif tanpa melihat daya alat",
+          "Catat daya alat (Watt), kalikan lama nyala (jam), ubah ke kWh (:1.000), lalu kalikan tarif per kWh"
+        ],
+        "kunci": "Catat daya alat (Watt), kalikan lama nyala (jam), ubah ke kWh (:1.000), lalu kalikan tarif per kWh",
+        "hint": "Prosedur infografik wajib menyajikan langkah kronologis yang benar secara matematis dan visual.",
+        "langkah": [
+          "Urutan hitung yang tepat membantu keluarga memantau dan menghemat pemakaian listrik bulanan.",
+          "Visual langkah bernomor membuat pembaca langsung bisa mempraktikkannya."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-explorer-9",
+    "soal": [
+      {
+        "tanya": "Read this report text: 'Solar energy is renewable power obtained directly from sunlight. Photovoltaic cells convert photons of light into electric current without burning fossil fuels.' What converts sunlight into electric current?",
+        "opsi": [
+          "Photovoltaic cells (sel fotovoltaik)",
+          "Fossil fuels",
+          "Diesel generators"
+        ],
+        "kunci": "Photovoltaic cells (sel fotovoltaik)",
+        "hint": "Lihat subjek kalimat kedua ('Photovoltaic cells convert...').",
+        "langkah": [
+          "Convert = mengubah, electric current = arus listrik.",
+          "Report text menjelaskan mekanisme ilmiah secara ringkas dan akurat."
+        ]
+      },
+      {
+        "tanya": "Complete the Second Conditional about clean energy: 'If every city used solar streetlights, towns ... save millions of kilowatt-hours each year.'",
+        "opsi": [
+          "will",
+          "would",
+          "did"
+        ],
+        "kunci": "would",
+        "hint": "Klausa If memakai Simple Past ('used'), sehingga pasangannya adalah 'would + V1'.",
+        "langkah": [
+          "Conditional Type 2 membayangkan dampak besar dari penerapan lampu jalan surya secara luas.",
+          "'Would save' artinya akan menghemat."
+        ]
+      },
+      {
+        "tanya": "Complete the Present Perfect question: 'How long ... Golden Palace used solar panels on its towers?'",
+        "opsi": [
+          "did",
+          "have",
+          "has"
+        ],
+        "kunci": "has",
+        "hint": "Subjek tunggal ('Golden Palace') + Verb 3 ('used') pada Present Perfect memakai kata bantu ini.",
+        "langkah": [
+          "Has + subjek tunggal + V3 dipakai untuk menanyakan durasi ('How long') hingga sekarang.",
+          "Jawabannya bisa memakai 'for five years' atau 'since 2021'."
+        ]
+      },
+      {
+        "tanya": "Read Suri's congratulation note: 'Congrats on getting the highest score in Physics, Koko! I wish you continued success in the national finals!' What is the writer's hope?",
+        "opsi": [
+          "That Koko continues to succeed in the national finals",
+          "That Koko stops joining contests",
+          "That the finals are cancelled"
+        ],
+        "kunci": "That Koko continues to succeed in the national finals",
+        "hint": "Baca kalimat kedua yang diawali ungkapan harapan 'I wish you...'.",
+        "langkah": [
+          "Continued success = kesuksesan yang berkelanjutan.",
+          "Ucapan selamat dan harapan positif mempererat dukungan antarteman."
+        ]
+      },
+      {
+        "tanya": "Rewrite into passive voice: 'Engineers inspect the solar inverter every month.' ke 'The solar inverter ... every month by engineers.'",
+        "opsi": [
+          "are inspected",
+          "is inspected",
+          "was inspect"
+        ],
+        "kunci": "is inspected",
+        "hint": "Subjek tunggal ('The solar inverter') + 'every month' (Simple Present Passive).",
+        "langkah": [
+          "Simple Present Passive subjek tunggal: is + Verb 3 ('is inspected').",
+          "Artinya inverter surya diperiksa setiap bulan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-sains-9",
+    "soal": [
+      {
+        "tanya": "Dari menara Bintang Sains, listrik dialirkan memakai transformator step-down: kumparan primer 1.000 lilitan bertegangan 220 V, sedangkan kumparan sekunder 100 lilitan. Berapa volt tegangan keluarannya (Vs)?",
+        "opsi": [
+          "110 V",
+          "2.200 V",
+          "22 V"
+        ],
+        "kunci": "22 V",
+        "hint": "Gunakan perbandingan trafo ideal Vp / Vs = Np / Ns: 220 / Vs = 1.000 / 100 = 10.",
+        "langkah": [
+          "Np : Ns = 1.000 : 100 = 10.",
+          "Vs = 220 : 10 = 22 volt (trafo penurun tegangan)."
+        ]
+      },
+      {
+        "tanya": "Sebuah lampu sorot surya bekerja pada tegangan 12 volt dengan kuat arus listrik 2,5 ampere. Berapa Watt daya listrik (P = V x I) lampu sorot tersebut?",
+        "opsi": [
+          "30 Watt",
+          "14,5 Watt",
+          "4,8 Watt"
+        ],
+        "kunci": "30 Watt",
+        "hint": "Kalikan tegangan V (12 V) dengan kuat arus I (2,5 A).",
+        "langkah": [
+          "P = V x I = 12 x 2,5.",
+          "12 x 2 = 24 dan 12 x 0,5 = 6, total = 30 Watt."
+        ]
+      },
+      {
+        "tanya": "Di dalam generator pembangkit listrik, arus listrik induksi (GGL induksi) timbul ketika kumparan kawat diputar di dalam medan magnet (prinsip Faraday). Faktor apa yang memperbesar GGL induksi yang dihasilkan?",
+        "opsi": [
+          "Menghentikan putaran kumparan",
+          "Memperbanyak jumlah lilitan kumparan, memperkuat magnet, dan mempercepat putaran",
+          "Mengganti kawat tembaga dengan benang plastik"
+        ],
+        "kunci": "Memperbanyak jumlah lilitan kumparan, memperkuat magnet, dan mempercepat putaran",
+        "hint": "Induksi elektromagnetik bergantung pada laju perubahan garis gaya magnet yang menembus kumparan.",
+        "langkah": [
+          "Tiga faktor penguat GGL induksi: jumlah lilitan (N), kekuatan medan magnet (B), dan kecepatan perubahan fluks.",
+          "Prinsip ini bekerja pada dinamo sepeda hingga turbin PLTA raksasa."
+        ]
+      },
+      {
+        "tanya": "Sebuah kawat lurus berarus listrik 2 A sepanjang 0,5 m berada tegak lurus dalam medan magnet 4 Tesla di alat uji menara surya. Berapa Newton gaya Lorentz (F = B x I x L) yang bekerja pada kawat?",
+        "opsi": [
+          "2 N",
+          "16 N",
+          "4 N"
+        ],
+        "kunci": "4 N",
+        "hint": "Kalikan B (4 T) x I (2 A) x L (0,5 m).",
+        "langkah": [
+          "F = 4 x 2 x 0,5 = 4 x 1.",
+          "Hasilnya adalah 4 Newton (prinsip dasar putaran motor listrik)."
+        ]
+      },
+      {
+        "tanya": "Di antara teknologi berikut, manakah yang termasuk teknologi ramah lingkungan bidang energi berkelanjutan untuk mengurangi ketergantungan pada batu bara?",
+        "opsi": [
+          "Panel surya fotovoltaik, turbin angin, pembangkit panas bumi, dan sel bahan bakar hidrogen",
+          "Pembangkit diesel berbahan bakar minyak berat",
+          "Pembakaran sampah plastik terbuka"
+        ],
+        "kunci": "Panel surya fotovoltaik, turbin angin, pembangkit panas bumi, dan sel bahan bakar hidrogen",
+        "hint": "Teknologi hijau memanfaatkan sumber daya terbarukan dengan emisi karbon sangat rendah.",
+        "langkah": [
+          "Transisi ke energi terbarukan menekan pemanasan global dan menjaga kualitas udara.",
+          "Inovasi ini membuka banyak peluang karier teknik masa depan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-harmoni-9",
+    "soal": [
+      {
+        "tanya": "Pokok Pikiran ketiga Pembukaan UUD NRI 1945 menyatakan negara yang berkedaulatan rakyat berdasar atas kerakyatan dan permusyawaratan/perwakilan. Dalam pelaksanaannya, kedaulatan berada di tangan siapa menurut Pasal 1 ayat (2) UUD 1945?",
+        "opsi": [
+          "Di tangan satu orang pemimpin saja",
+          "Di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar",
+          "Di tangan lembaga asing"
+        ],
+        "kunci": "Di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar",
+        "hint": "Kedaulatan rakyat diwujudkan melalui pemilu langsung yang jujur, adil, dan perwakilan demokratis.",
+        "langkah": [
+          "Pasal 1 ayat (2) UUD 1945 menegaskan prinsip demokrasi konstitusional Indonesia.",
+          "Rakyat memilih Presiden, DPR, DPD, dan DPRD secara luber jurdil setiap lima tahun."
+        ]
+      },
+      {
+        "tanya": "Pemilihan umum di Indonesia berasas LUBER JURDIL (Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil). Makna asas 'Rahasia' dalam pemilu demokratis adalah apa?",
+        "opsi": [
+          "Daftar calon dirahasiakan sebelum pencoblosan",
+          "Hasil akhir pemilu disembunyikan dari rakyat",
+          "Pilihan pemilih dijamin tidak diketahui oleh siapa pun agar bebas dari tekanan atau intimidasi"
+        ],
+        "kunci": "Pilihan pemilih dijamin tidak diketahui oleh siapa pun agar bebas dari tekanan atau intimidasi",
+        "hint": "Hanya pilihan individu di bilik suara yang rahasia, sedangkan proses penghitungan suara dilakukan terbuka dan transparan.",
+        "langkah": [
+          "Asas rahasia melindungi kemerdekaan hati nurani setiap pemilih.",
+          "Pelajar SMP dapat mempraktikkan asas luber jurdil pada pemilihan Ketua OSIS."
+        ]
+      },
+      {
+        "tanya": "Dalam sistem pembagian kekuasaan Indonesia, lembaga yang berwenang mengubah dan menetapkan UUD serta melantik Presiden dan Wakil Presiden hasil pemilu adalah apa?",
+        "opsi": [
+          "MPR (Majelis Permusyawaratan Rakyat)",
+          "BPK",
+          "Komisi Yudisial"
+        ],
+        "kunci": "MPR (Majelis Permusyawaratan Rakyat)",
+        "hint": "Terdiri atas seluruh anggota DPR ditambah seluruh anggota DPD sesuai Pasal 2 dan 3 UUD 1945.",
+        "langkah": [
+          "MPR tidak mengubah Pembukaan UUD 1945 maupun bentuk Negara Kesatuan Republik Indonesia.",
+          "Setiap lembaga negara bekerja sesuai kewenangan konstitusionalnya."
+        ]
+      },
+      {
+        "tanya": "Warga Istana Senja membentuk forum keterbukaan anggaran desa untuk mengawasi proyek lampu surya. Partisipasi aktif masyarakat mengawasi kebijakan publik ini menunjukkan ciri masyarakat apa?",
+        "opsi": [
+          "Masyarakat apatis yang tidak peduli lingkungan",
+          "Masyarakat madani (civil society) yang kritis, partisipatif, dan bertanggung jawab",
+          "Masyarakat tanpa aturan"
+        ],
+        "kunci": "Masyarakat madani (civil society) yang kritis, partisipatif, dan bertanggung jawab",
+        "hint": "Demokrasi sehat membutuhkan pemerintah yang transparan sekaligus warga yang aktif mengawasi secara santun.",
+        "langkah": [
+          "Pengawasan publik mencegah korupsi dan memastikan pembangunan tepat sasaran.",
+          "Hal ini mencerminkan kedewasaan berdemokrasi Pancasila."
+        ]
+      },
+      {
+        "tanya": "Di kancah internasional, Indonesia aktif mendorong kerja sama energi bersih dan pendidikan di forum G20 serta ASEAN. Peran aktif ini sejalan dengan cita-cita nasional apa?",
+        "opsi": [
+          "Mengabaikan kebutuhan dalam negeri",
+          "Menutup perdagangan teknologi dengan negara lain",
+          "Mewujudkan perdamaian abadi, keadilan sosial global, dan kesejahteraan rakyat Indonesia"
+        ],
+        "kunci": "Mewujudkan perdamaian abadi, keadilan sosial global, dan kesejahteraan rakyat Indonesia",
+        "hint": "Diplomasi bebas aktif selalu menyelaraskan kepentingan nasional dengan kontribusi bagi dunia.",
+        "langkah": [
+          "Kerja sama internasional membawa investasi teknologi bersih sekaligus memperkuat posisi Indonesia.",
+          "Pelajar kelas 9 dipersiapkan menjadi warga global yang tetap berakar pada Pancasila."
+        ]
+      }
+    ]
+  }
+]

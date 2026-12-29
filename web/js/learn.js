@@ -41,8 +41,8 @@ const mark = (st) =>
   st
     ? `<span class="badge">${st.benar}/${st.total} ${ico('star', 16, 'solid')}</span>`
     : ico('chevron-right', 20);
-const listLink = (route, title, st) =>
-  `<a class="line" href="#/${route}"><span>${esc(title)}</span>${mark(st)}</a>`;
+const listLink = (route, title, st, draf = false) =>
+  `<a class="line" href="#/${route}"><span>${esc(title)}${draf ? ' <small class="draftTag">Draf</small>' : ''}</span>${mark(st)}</a>`;
 const groupNames = ['PAUD & TK', 'Sekolah Dasar', 'SMP'];
 const iconsBySubject = {
   matematika: 'calculator',
@@ -112,9 +112,10 @@ export function classes(arg) {
             (b.maxKelas && n > b.maxKelas)
           )
             return '';
-         return listLink(`bab/${n}/${key}/${j}`, b.judul, history[`K${n}-${key}-${j}`]);
+         return listLink(`bab/${n}/${key}/${j}`, b.judul, history[`K${n}-${key}-${j}`], !!b.draf);
        })
        .filter(Boolean);
+     if (!rows.length) return '';
      if (n < 3 && key !== 'matematika') rows.unshift(rows.pop());
      return `<section class="sheet subject"><h3>${ico(iconsBySubject[key], 24)}${name}</h3>${rows.join('')}</section>`;
    })
@@ -173,7 +174,7 @@ export function training(el, items, meta, state, done) {
             ? `<p class="solution">Jawaban yang tepat adalah <b>${esc(s.kunci)}</b>.</p>${steps(s)}`
             : '');
   el.innerHTML = `<div class="task ${s.art || s.choiceArt ? 'visual' : ''}">
-  <div class="row taskHead"><strong>Soal ${i + 1} dari ${items.length}</strong><button id="speak" class="textBtn">${ico('volume-2', 19)} Dengarkan</button></div>
+  <div class="row taskHead"><strong>${prev===undefined ? liveKoko(wallet().active.id,'think',46) : ''}Soal ${i + 1} dari ${items.length}</strong><button id="speak" class="textBtn">${ico('volume-2', 19)} Dengarkan</button></div>
   ${meter(i, items.length)}
   ${meta.tier === 0 && prev === undefined ? `<div class="coachHint">${kokoFace('think', 42)}<span>${esc(s.hint || s.langkah[0].replace(/<[^>]+>/g, ''))}</span></div>` : ''}
   <h2 tabindex="-1" class="question">${esc(s.tanya)}</h2>
@@ -368,7 +369,17 @@ export function lesson(n, key, i) {
       el.innerHTML = `<h2>Inti materi</h2><ul>${bab.ringkas.map((t) => `<li>${t}</li>`).join('')}</ul>
     <aside>${koko()}<span><strong>Tips Koko</strong><br>${bab.tips}</span></aside>
     <div class="actions"><button class="btn primary" id="goMisi">Mulai latihan ${ico('arrow-right', 19)}</button><button class="btn soft" id="goLab">${lab ? 'Buka lab' : 'Coba contoh'}</button><button class="textBtn" id="print">${ico('printer', 19)} Cetak soal</button></div>`;
-      $('#print').onclick = () => (window.KokoDevice ? window.KokoDevice.print() : window.print());
+      $('#print').onclick = async () => {
+        if (window.KokoDevice?.print) {
+          try {
+            await window.KokoDevice.print('Lembar-Soal-Bintang-Kelas');
+          } catch {
+            toast('Layanan cetak belum tersedia di perangkat ini.');
+          }
+        } else {
+          window.print();
+        }
+      };
       $('#goMisi').onclick = () => show('misi');
       $('#goLab').onclick = () => show('lab');
     } else if (tab === 'lab') {
@@ -594,7 +605,13 @@ export function progress() {
     back('', 'Beranda'),
     'narrow',
   );
-  $('#app h1').insertAdjacentHTML('afterend', coachReport());
+  $('#app h1').insertAdjacentHTML('afterend','<a class="albumLink" href="#/medali">'+ico('award',21)+' Album medali · '+medalsCount(selectedGrade())+'/13</a>');
+  const badges = typeof evaluateBadges === 'function' ? evaluateBadges() : [];
+  const badgeHtml = badges.length
+    ? `<section class="sheet badgeShelf"><div class="row"><h2>${ico('award', 22)} Lencana Pencapaian (${badges.filter((b) => b.unlocked).length}/${badges.length})</h2><button type="button" class="btn soft" id="openParentPdf">${ico('file-text', 18)} Rapor PDF A4</button></div><div class="badgeGrid">${badges.map((b) => `<div class="badgeCard ${b.unlocked ? 'on' : ''}">${b.art ? img(b.art) : ico(b.ikon || 'star', 24)}<div><b>${esc(b.nama)}</b><small>${esc(b.syarat)}</small></div></div>`).join('')}</div></section>`
+    : '';
+  $('#app h1').insertAdjacentHTML('afterend', coachReport() + badgeHtml);
+  if ($('#openParentPdf')) $('#openParentPdf').onclick = () => guardAction(openParentDashboard);
   $$('[data-clear]').forEach(
     (btn, idx) =>
       (btn.onclick = () =>

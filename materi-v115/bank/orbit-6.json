@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-orbit-angka-6",
+    "soal": [
+      {
+        "tanya": "Suhu di luar stasiun orbit tercatat -18°C pada sisi bayangan dan naik 25°C saat terkena sinar matahari. Berapa °C suhu sekarang?",
+        "opsi": [
+          "7°C",
+          "-7°C",
+          "43°C"
+        ],
+        "kunci": "7°C",
+        "hint": "Hitung penjumlahan bilangan bulat negatif dan positif: -18 + 25.",
+        "langkah": [
+          "-18 + 25 sama dengan 25 - 18.",
+          "Hasilnya adalah 7°C."
+        ]
+      },
+      {
+        "tanya": "Jendela bundar kapsul ruang angkasa berjari-jari 14 cm. Dengan pi = 22/7, berapa sentimeter keliling jendela tersebut?",
+        "opsi": [
+          "44 cm",
+          "88 cm",
+          "154 cm"
+        ],
+        "kunci": "88 cm",
+        "hint": "Rumus keliling lingkaran adalah 2 x pi x r.",
+        "langkah": [
+          "K = 2 x (22/7) x 14.",
+          "14 : 7 = 2, maka 2 x 22 x 2 = 88 cm."
+        ]
+      },
+      {
+        "tanya": "Tangki bahan bakar roket berbentuk tabung memiliki jari-jari alas 7 dm dan tinggi 10 dm. Dengan pi = 22/7, berapa liter volumenya?",
+        "opsi": [
+          "770 liter",
+          "440 liter",
+          "1.540 liter"
+        ],
+        "kunci": "1.540 liter",
+        "hint": "Volume tabung = pi x r x r x t (1 dm3 = 1 liter).",
+        "langkah": [
+          "Luas alas = (22/7) x 7 x 7 = 154 dm2.",
+          "Volume = 154 x 10 = 1.540 dm3 = 1.540 liter."
+        ]
+      },
+      {
+        "tanya": "Skor latihan simulasi Koko dalam 7 sesi adalah 80, 90, 85, 90, 75, 95, dan 85. Berapa nilai median (nilai tengah) data tersebut?",
+        "opsi": [
+          "85",
+          "90",
+          "80"
+        ],
+        "kunci": "85",
+        "hint": "Urutkan ketujuh angka dari terkecil hingga terbesar lalu ambil data ke-4.",
+        "langkah": [
+          "Urutan naik: 75, 80, 85, 85, 90, 90, 95.",
+          "Data tepat di tengah (urutan ke-4) adalah 85."
+        ]
+      },
+      {
+        "tanya": "Hitung hasil operasi campuran persediaan orbit: 1,5 + 3/4 x 2.",
+        "opsi": [
+          "4,5",
+          "3",
+          "2,25"
+        ],
+        "kunci": "3",
+        "hint": "Dahulukan operasi perkalian (3/4 x 2) sebelum menjumlahkannya dengan 1,5.",
+        "langkah": [
+          "3/4 x 2 = 6/4 = 1,5.",
+          "1,5 + 1,5 = 3."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-kata-6",
+    "soal": [
+      {
+        "tanya": "Dalam teks eksplanasi ilmiah di perpustakaan planet, bagian penutup yang berisi kesimpulan atau pandangan penulis terhadap fenomena disebut apa?",
+        "opsi": [
+          "Salam pembuka",
+          "Daftar pustaka",
+          "Interpretasi"
+        ],
+        "kunci": "Interpretasi",
+        "hint": "Struktur teks eksplanasi meliputi pernyataan umum, deretan penjelas, dan bagian penutup ini.",
+        "langkah": [
+          "Interpretasi menyimpulkan rangkaian sebab-akibat yang telah diuraikan pada deretan penjelas.",
+          "Bagian ini bersifat opsional namun memperkuat pemahaman pembaca."
+        ]
+      },
+      {
+        "tanya": "Bacalah pembukaan pidato Koko: 'Yang terhormat Ibu Guru dan teman-teman yang saya banggakan, mari kita syukuri nikmat belajar hari ini.' Bagian pidato apakah kutipan itu?",
+        "opsi": [
+          "Sapaan penghormatan dan pendahuluan",
+          "Isi pokok pidato",
+          "Salam penutup"
+        ],
+        "kunci": "Sapaan penghormatan dan pendahuluan",
+        "hint": "Terletak di awal pidato sebelum masuk ke gagasan utama.",
+        "langkah": [
+          "Pidato resmi diawali salam pembuka, sapaan kehormatan, dan ucapan syukur.",
+          "Tujuannya menarik perhatian dan menghormati hadirin."
+        ]
+      },
+      {
+        "tanya": "Manakah deretan kata berikut yang seluruhnya merupakan kata baku sesuai KBBI?",
+        "opsi": [
+          "Aktifitas, sistim, dan enerjik",
+          "Aktivitas, sistem, dan energi",
+          "Aktivitas, sistim, dan tehnologi"
+        ],
+        "kunci": "Aktivitas, sistem, dan energi",
+        "hint": "Perhatikan penggunaan huruf 'v' pada aktivitas dan huruf 'e' pada sistem.",
+        "langkah": [
+          "Bentuk baku KBBI: aktivitas (bukan aktifitas), sistem (bukan sistim), teknologi (bukan tehnologi).",
+          "Penggunaan kosakata baku wajib dalam teks ilmiah dan pidato resmi."
+        ]
+      },
+      {
+        "tanya": "Ketika mengisi formulir pendaftaran klub astronomi sekolah, kolom 'Nama Lengkap' dan 'Tanggal Lahir' wajib diisi berdasarkan apa?",
+        "opsi": [
+          "Perkiraan tanggal tanpa mengecek",
+          "Nama samaran permainan daring",
+          "Data diri resmi yang jujur sesuai akta kelahiran atau kartu pelajar"
+        ],
+        "kunci": "Data diri resmi yang jujur sesuai akta kelahiran atau kartu pelajar",
+        "hint": "Formulir administrasi digunakan sebagai dokumen resmi pendataan.",
+        "langkah": [
+          "Kejujuran dan ketepatan data pada formulir mencegah kesalahan administrasi.",
+          "Penulisan juga harus rapi dan mudah dibaca."
+        ]
+      },
+      {
+        "tanya": "Perbaiki kalimat tidak efektif ini: 'Para astronot-astronot itu saling bersalam-salaman.' Bentuk kalimat efektif yang paling tepat adalah apa?",
+        "opsi": [
+          "Para astronot itu bersalaman.",
+          "Astronot-astronot itu semua bersalaman.",
+          "Para semua astronot saling bersalam-salaman."
+        ],
+        "kunci": "Para astronot itu bersalaman.",
+        "hint": "Hindari jamak ganda ('para' + kata ulang) dan pengulangan makna 'saling' dengan 'ber-...-an'.",
+        "langkah": [
+          "Kata 'para' sudah bermakna jamak sehingga tidak perlu mengulang 'astronot-astronot'.",
+          "'Bersalaman' sudah bermakna saling berjabat tangan sehingga tidak perlu ditambah 'saling'."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-explorer-6",
+    "soal": [
+      {
+        "tanya": "Read Koko's space journal: 'While we were watching the meteor shower, a bright shooting star flashed across the sky.' What were they doing when the star flashed?",
+        "opsi": [
+          "They were sleeping inside the cabin",
+          "They were watching the meteor shower",
+          "They were fixing the kitchen door"
+        ],
+        "kunci": "They were watching the meteor shower",
+        "hint": "Perhatikan klausa Past Continuous yang diawali kata 'While'.",
+        "langkah": [
+          "'Were watching' menunjukkan aktivitas yang sedang berlangsung di masa lampau.",
+          "Kejadian singkat 'flashed' menyela aktivitas tersebut."
+        ]
+      },
+      {
+        "tanya": "The galactic guest asks, 'How ... oxygen tanks are stored in the rocket?' Choose the correct quantifier for countable nouns.",
+        "opsi": [
+          "any",
+          "much",
+          "many"
+        ],
+        "kunci": "many",
+        "hint": "'Oxygen tanks' adalah benda yang dapat dihitung jamak (countable plural).",
+        "langkah": [
+          "'How many' dipakai untuk benda dapat dihitung, sedangkan 'How much' untuk benda tak terhitung (air, pasir, uang).",
+          "Jadi pertanyaan tepatnya 'How many oxygen tanks...'."
+        ]
+      },
+      {
+        "tanya": "Complete the space station announcement: 'Visitors ... enter the engine room without a guide.' (dilarang keras)",
+        "opsi": [
+          "must not",
+          "can",
+          "may"
+        ],
+        "kunci": "must not",
+        "hint": "Modal larangan tegas demi keselamatan di ruang mesin.",
+        "langkah": [
+          "'Must not' (mustn't) menyatakan larangan keras.",
+          "Pengunjung dilarang masuk ruang mesin tanpa pemandu."
+        ]
+      },
+      {
+        "tanya": "Read this email snippet: 'Hi Koko, thanks for inviting me to Earth! Could you send me a map of Surabaya before I land?' What does the sender ask Koko to send?",
+        "opsi": [
+          "A ticket to Jupiter",
+          "A map of Surabaya",
+          "A new helmet"
+        ],
+        "kunci": "A map of Surabaya",
+        "hint": "Baca permintaan sopan yang diawali 'Could you send me...'.",
+        "langkah": [
+          "Pengirim surel meminta peta Kota Surabaya sebelum mendarat.",
+          "'Could you...?' adalah cara meminta tolong secara santun."
+        ]
+      },
+      {
+        "tanya": "Choose the correct sentence describing a known scientific fact about our Solar System.",
+        "opsi": [
+          "Earth is revolve around the Sun yesterday.",
+          "Earth revolved around the Sun next week.",
+          "Earth revolves around the Sun once every year."
+        ],
+        "kunci": "Earth revolves around the Sun once every year.",
+        "hint": "Kebenaran umum sains selalu memakai Simple Present Tense dengan subjek tunggal + V1-s.",
+        "langkah": [
+          "Revolve = berevolusi; untuk subjek tunggal 'Earth' menjadi 'revolves'.",
+          "Bumi mengelilingi Matahari satu kali setiap tahun."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-sains-6",
+    "soal": [
+      {
+        "tanya": "Di laboratorium Planet Sains, Koko mempelajari tata surya. Planet manakah yang dikenal memiliki cincin es dan batuan paling besar dan tampak jelas?",
+        "opsi": [
+          "Saturnus",
+          "Merkurius",
+          "Mars"
+        ],
+        "kunci": "Saturnus",
+        "hint": "Planet keenam dari Matahari setelah Jupiter.",
+        "langkah": [
+          "Urutan planet dari Matahari: Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus.",
+          "Saturnus terkenal dengan sistem cincin es dan batu yang megah."
+        ]
+      },
+      {
+        "tanya": "Bumi berputar pada porosnya dari barat ke timur selama sekitar 24 jam (rotasi Bumi). Akibat langsung dari rotasi Bumi bagi kehidupan kita adalah apa?",
+        "opsi": [
+          "Terjadinya pergantian empat musim tahunan",
+          "Terjadinya siang dan malam serta perbedaan zona waktu di Bumi",
+          "Berubahnya jarak Bumi ke Saturnus setiap jam"
+        ],
+        "kunci": "Terjadinya siang dan malam serta perbedaan zona waktu di Bumi",
+        "hint": "Bedakan akibat rotasi harian (24 jam) dengan revolusi tahunan (365,25 hari).",
+        "langkah": [
+          "Rotasi Bumi menyebabkan pergantian siang-malam, gerak semu harian Matahari, dan perbedaan waktu (WIB, WITA, WIT).",
+          "Revolusi Bumi dan kemiringan sumbu menyebabkan pergantian musim."
+        ]
+      },
+      {
+        "tanya": "Ketika posisi Matahari, Bulan, dan Bumi berada pada satu garis lurus dengan Bulan di tengah sehingga bayangan Bulan jatuh menutupi sebagian permukaan Bumi, peristiwa apakah yang terjadi?",
+        "opsi": [
+          "Pasang surut hujan",
+          "Gerhana Bulan",
+          "Gerhana Matahari"
+        ],
+        "kunci": "Gerhana Matahari",
+        "hint": "Bulan menghalangi cahaya Matahari yang menuju ke Bumi pada siang hari.",
+        "langkah": [
+          "Urutan Gerhana Matahari: Matahari - Bulan - Bumi.",
+          "Gerhana Bulan terjadi saat Bumi berada di tengah (Matahari - Bumi - Bulan)."
+        ]
+      },
+      {
+        "tanya": "Pada tata surya, empat planet berbatu yang orbitnya dekat Matahari (Merkurius, Venus, Bumi, Mars) dipisahkan dari planet raksasa gas oleh sabuk benda langit apa?",
+        "opsi": [
+          "Sabuk Asteroid",
+          "Bima Sakti",
+          "Awan hujan"
+        ],
+        "kunci": "Sabuk Asteroid",
+        "hint": "Kumpulan batuan luar angkasa yang mengorbit di antara planet Mars dan Jupiter.",
+        "langkah": [
+          "Sabuk Asteroid memisahkan planet dalam (terestrial) dan planet luar (raksasa gas dan es).",
+          "Planet luar meliputi Jupiter, Saturnus, Uranus, dan Neptunus."
+        ]
+      },
+      {
+        "tanya": "Dalam sistem gerak manusia, astronot di ruang hampa tetap berolahraga agar otot dan tulangnya tidak melemah. Hubungan antartulang di siku dan lutut yang hanya bergerak satu arah disebut sendi apa?",
+        "opsi": [
+          "Sendi peluru",
+          "Sendi engsel",
+          "Sendi putar"
+        ],
+        "kunci": "Sendi engsel",
+        "hint": "Cara kerjanya mirip engsel pintu yang hanya membuka dan menutup satu arah.",
+        "langkah": [
+          "Sendi engsel terdapat pada siku, lutut, dan ruas jari.",
+          "Sendi peluru (bahu dan panggul) bergerak bebas ke segala arah."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-harmoni-6",
+    "soal": [
+      {
+        "tanya": "Di Planet Harmoni, tim merumuskan aturan bersama bahwa setiap siswa berhak mendapat pendidikan setara. Dalam UUD 1945, hak setiap warga negara memperoleh pendidikan tercantum pada pasal berapa?",
+        "opsi": [
+          "Pasal 36",
+          "Pasal 1",
+          "Pasal 31"
+        ],
+        "kunci": "Pasal 31",
+        "hint": "Pasal yang secara khusus mengatur pendidikan dan kebudayaan nasional.",
+        "langkah": [
+          "Pasal 31 ayat (1) UUD 1945 menyatakan setiap warga negara berhak mendapat pendidikan.",
+          "Kewajiban siswa adalah belajar tekun memanfaatkan hak tersebut."
+        ]
+      },
+      {
+        "tanya": "Kelima sila Pancasila merupakan satu kesatuan utuh yang saling menjiwai. Saat tim Koko berdiskusi adil tanpa membedakan agama teman lalu menolong anggota yang kesulitan, sila apa saja yang terwujud sekaligus?",
+        "opsi": [
+          "Sila pertama, kedua, keempat, dan kelima secara selaras",
+          "Hanya satu sila yang berdiri terpisah",
+          "Tidak ada kaitan dengan Pancasila"
+        ],
+        "kunci": "Sila pertama, kedua, keempat, dan kelima secara selaras",
+        "hint": "Menghargai agama (sila 1), menolong sesama (sila 2), musyawarah (sila 4), bersikap adil (sila 5).",
+        "langkah": [
+          "Pengamalan Pancasila dalam kehidupan nyata saling terhubung dan saling menguatkan.",
+          "Satu tindakan baik sering mencerminkan beberapa sila sekaligus."
+        ]
+      },
+      {
+        "tanya": "Di era globalisasi, informasi dan budaya asing masuk sangat cepat melalui internet. Bagaimana sikap pelajar Indonesia agar tetap berkarakter Pancasila?",
+        "opsi": [
+          "Meniru seluruh tren asing tanpa mempertimbangkan baik buruknya",
+          "Menyaring budaya asing yang positif dan tetap menjaga jati diri serta nilai luhur bangsa",
+          "Menolak segala kemajuan ilmu pengetahuan dunia"
+        ],
+        "kunci": "Menyaring budaya asing yang positif dan tetap menjaga jati diri serta nilai luhur bangsa",
+        "hint": "Bersikap terbuka pada ilmu pengetahuan, tetapi selektif berpegang pada norma dan budaya bangsa.",
+        "langkah": [
+          "Pancasila menjadi filter (penyaring) nilai di tengah arus globalisasi.",
+          "Kita mengambil sisi positif seperti disiplin dan teknologi sambil menjaga kesantunan Nusantara."
+        ]
+      },
+      {
+        "tanya": "Dalam rapat pemilihan program sosial sekolah, keputusan akhir berbeda dari usulan Koko. Namun Koko tetap melaksanakan keputusan itu dengan penuh tanggung jawab. Sikap ini menunjukkan nilai apa?",
+        "opsi": [
+          "Sikap tidak peduli terhadap rapat",
+          "Sikap mudah menyerah tanpa prinsip",
+          "Tanggung jawab demokratis dan lapang dada menerima hasil musyawarah"
+        ],
+        "kunci": "Tanggung jawab demokratis dan lapang dada menerima hasil musyawarah",
+        "hint": "Demokrasi dewasa menuntut komitmen menjalankan keputusan bersama setelah musyawarah selesai.",
+        "langkah": [
+          "Mengutarakan pendapat secara jujur saat rapat dan kompak menjalankan hasil akhir adalah ciri warga demokratis.",
+          "Kerukunan tim tetap terjaga utuh."
+        ]
+      },
+      {
+        "tanya": "Indonesia aktif bekerja sama dengan negara-negara tetangga di Asia Tenggara dalam organisasi regional yang didirikan pada 8 Agustus 1967. Apa nama organisasi tersebut?",
+        "opsi": [
+          "ASEAN",
+          "OSIS",
+          "KUD"
+        ],
+        "kunci": "ASEAN",
+        "hint": "Association of Southeast Asian Nations, berawal dari Deklarasi Bangkok.",
+        "langkah": [
+          "Indonesia adalah salah satu dari lima negara pendiri ASEAN bersama Malaysia, Thailand, Singapura, dan Filipina.",
+          "Kerja sama ASEAN mencakup bidang ekonomi, pendidikan, budaya, dan perdamaian kawasan."
+        ]
+      }
+    ]
+  }
+]

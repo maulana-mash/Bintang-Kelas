@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-laboratorium-angka-9",
+    "soal": [
+      {
+        "tanya": "Di Neraca Ajaib, massa satu partikel debu mikro tercatat 2,5 x 10^(-6) gram. Berapa gram massa 4.000 partikel debu yang sama dalam notasi ilmiah?",
+        "opsi": [
+          "1 x 10^(-2) g",
+          "1 x 10^(-3) g",
+          "1 x 10^(-1) g"
+        ],
+        "kunci": "1 x 10^(-2) g",
+        "hint": "Tulis 4.000 = 4 x 10^3, lalu kalikan (2,5 x 4) x 10^(-6 + 3) = 10 x 10^(-3).",
+        "langkah": [
+          "2,5 x 4 = 10 dan 10^(-6) x 10^3 = 10^(-3).",
+          "10 x 10^(-3) = 1 x 10^(-2) gram (0,01 gram)."
+        ]
+      },
+      {
+        "tanya": "Sebuah tabung reaksi berjari-jari 1 cm dan tinggi 10 cm memiliki dasar berbentuk setengah bola berjari-jari 1 cm (pi = 3,14). Berapa cm3 volume bagian tabung lurusnya saja?",
+        "opsi": [
+          "62,8 cm3",
+          "31,4 cm3",
+          "15,7 cm3"
+        ],
+        "kunci": "31,4 cm3",
+        "hint": "Volume tabung = pi x r^2 x t = 3,14 x 1^2 x 10.",
+        "langkah": [
+          "V = 3,14 x 1 x 10.",
+          "Hasilnya adalah 31,4 cm3."
+        ]
+      },
+      {
+        "tanya": "Kurva laju reaksi kimia di Mesin Catat mengikuti persamaan kuadrat x^2 - 10x + 21 = 0. Berapa selisih positif antara kedua akar persamaan kuadrat tersebut?",
+        "opsi": [
+          "3",
+          "10",
+          "4"
+        ],
+        "kunci": "4",
+        "hint": "Faktorkan (x - 7)(x - 3) = 0 sehingga akarnya 7 dan 3, lalu hitung 7 - 3.",
+        "langkah": [
+          "(x - 7)(x - 3) = 0 ke x1 = 7 dan x2 = 3.",
+          "Selisih positifnya = 7 - 3 = 4."
+        ]
+      },
+      {
+        "tanya": "Dalam uji peluang Studio Warna, dua dadu warna dilempar bersamaan sekali. Berapa peluang munculnya jumlah mata dadu sama dengan 9?",
+        "opsi": [
+          "1/9",
+          "1/6",
+          "1/12"
+        ],
+        "kunci": "1/9",
+        "hint": "Pasangan berjumlah 9 dari 36 kemungkinan ada 4: (3,6), (4,5), (5,4), (6,3); sederhanakan 4/36.",
+        "langkah": [
+          "n(A) = 4 dan n(S) = 36.",
+          "P(A) = 4/36 = 1/9."
+        ]
+      },
+      {
+        "tanya": "Rasionalkan penyebut bentuk akar takaran larutan lab: 8 / (akar(5) - 1).",
+        "opsi": [
+          "4(akar(5) + 1)",
+          "2(akar(5) + 1)",
+          "2(akar(5) - 1)"
+        ],
+        "kunci": "2(akar(5) + 1)",
+        "hint": "Kalikan pembilang dan penyebut dengan sekawannya (akar(5) + 1): penyebut menjadi 5 - 1 = 4.",
+        "langkah": [
+          "8(akar(5) + 1) / (5 - 1) = 8(akar(5) + 1) / 4.",
+          "8 : 4 = 2, sehingga hasilnya 2(akar(5) + 1)."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-kata-9",
+    "soal": [
+      {
+        "tanya": "Di Mesin Catat, Koko menyusun teks laporan percobaan uji lakmus asam-basa. Urutan struktur teks laporan percobaan ilmiah yang baku dan runtut adalah apa?",
+        "opsi": [
+          "Salam pembuka, isi surat pribadi, dan koda",
+          "Simpulan dulu, judul di tengah, alat dihilangkan",
+          "Judul, tujuan, alat dan bahan, langkah kerja, hasil pengamatan, dan simpulan"
+        ],
+        "kunci": "Judul, tujuan, alat dan bahan, langkah kerja, hasil pengamatan, dan simpulan",
+        "hint": "Dimulai dari tujuan eksperimen, persiapan, pelaksanaan, data hasil, hingga penarikan kesimpulan.",
+        "langkah": [
+          "Struktur baku laporan percobaan memudahkan pembaca memverifikasi seluruh metode dan temuan.",
+          "Bahasa yang digunakan lugas, baku, dan objektif."
+        ]
+      },
+      {
+        "tanya": "Dalam teks diskusi tanaman transgenik, pro menyoroti ketahanan hama sementara kontra menyoroti kekhawatiran dampak jangka panjang. Sikap ilmiah terbaik pada simpulan adalah apa?",
+        "opsi": [
+          "Mendukung riset inovasi pangan dengan syarat pengawasan uji keamanan ketat dan pelabelan transparan",
+          "Menolak semua ilmu biologi tanpa alasan",
+          "Menyebarkan produk tanpa pengujian keamanan"
+        ],
+        "kunci": "Mendukung riset inovasi pangan dengan syarat pengawasan uji keamanan ketat dan pelabelan transparan",
+        "hint": "Jalan tengah rasional menghargai kemajuan sains sekaligus melindungi keselamatan konsumen dan alam.",
+        "langkah": [
+          "Pengujian ketat dan label jujur memberi kebebasan informasi bagi masyarakat.",
+          "Simpulan teks diskusi selalu menyeimbangkan manfaat dan kehati-hatian."
+        ]
+      },
+      {
+        "tanya": "Bacalah paragraf ini: 'Data pengukuran suhu dicatat setiap dua menit secara konsisten. Dengan demikian, grafik perubahan wujud es dapat digambar secara presisi.' Fungsi konjungsi antarkalimat 'Dengan demikian,' adalah apa?",
+        "opsi": [
+          "Menyatakan pertentangan dua pendapat",
+          "Menyatakan simpulan logis dari kalimat sebelumnya",
+          "Menyatakan pilihan bebas"
+        ],
+        "kunci": "Menyatakan simpulan logis dari kalimat sebelumnya",
+        "hint": "Merangkum hasil langsung dari kedisiplinan mencatat data di kalimat pertama.",
+        "langkah": [
+          "'Dengan demikian,' diikuti koma menandai hubungan penyimpulan antarkalimat.",
+          "Memperkuat kohesi dan koherensi teks ilmiah."
+        ]
+      },
+      {
+        "tanya": "Pada cerita inspiratif tentang ilmuwan muda Indonesia yang tekun meneliti penjernih air berbahan biji kelor hingga membantu desa kekeringan memperoleh air layak pakai, koda cerita tersebut berisi apa?",
+        "opsi": [
+          "Rumus tekanan gas saja",
+          "Daftar nomor halaman buku",
+          "Refleksi bahwa ilmu pengetahuan paling bermakna ketika dipakai meringankan kesulitan sesama"
+        ],
+        "kunci": "Refleksi bahwa ilmu pengetahuan paling bermakna ketika dipakai meringankan kesulitan sesama",
+        "hint": "Koda menutup cerita inspiratif dengan perenungan nilai kehidupan yang mendalam.",
+        "langkah": [
+          "Menghubungkan sains dengan empati kemanusiaan meninggalkan kesan mendalam bagi pembaca.",
+          "Memotivasi siswa kelas 9 terus berkarya."
+        ]
+      },
+      {
+        "tanya": "Saat mengevaluasi sebuah artikel kesehatan populer di internet, indikator utama bahwa artikel tersebut layak dipercaya (kredibel) adalah apa?",
+        "opsi": [
+          "Ditulis atau ditinjau pakar kompeten, berreferensi ilmiah sahih, dan memisahkan fakta-opini",
+          "Menggunakan judul sensasional huruf kapital semua tanpa nama penulis",
+          "Memaksa pembaca langsung membeli obat rahasia"
+        ],
+        "kunci": "Ditulis atau ditinjau pakar kompeten, berreferensi ilmiah sahih, dan memisahkan fakta-opini",
+        "hint": "Kredibilitas informasi dinilai dari penulis, sumber rujukan, dan objektivitas bahasanya.",
+        "langkah": [
+          "Literasi kritis kelas 9 membekali siswa memilah informasi sahih dari disinformasi digital.",
+          "Cek sumber selalu menjadi langkah pertama."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-explorer-9",
+    "soal": [
+      {
+        "tanya": "Read this report text: 'Telescopes make distant celestial objects appear magnified. Modern space telescopes orbit above Earth's atmosphere to capture sharper images.' Why do they orbit above it?",
+        "opsi": [
+          "To stay closer to the ocean floor",
+          "To capture sharper images without atmospheric distortion",
+          "To make stars disappear"
+        ],
+        "kunci": "To capture sharper images without atmospheric distortion",
+        "hint": "Baca bagian akhir kalimat kedua ('to capture sharper images').",
+        "langkah": [
+          "Celestial objects = benda langit, magnified = diperbesar, sharper = lebih tajam.",
+          "Atmosfer Bumi membiaskan dan mengaburkan sebagian cahaya bintang sehingga teleskop luar angkasa seperti Hubble dan James Webb menghasilkan gambar amat tajam."
+        ]
+      },
+      {
+        "tanya": "Complete the Present Perfect sentence: 'Titik and Koko ... completed all twelve chemistry experiments accurately this term.'",
+        "opsi": [
+          "did",
+          "has",
+          "have"
+        ],
+        "kunci": "have",
+        "hint": "Subjek jamak ('Titik and Koko') + Verb 3 ('completed') memakai 'have'.",
+        "langkah": [
+          "'Have completed' berarti telah menyelesaikan pada periode semester ini ('this term').",
+          "Accurately = dengan akurat."
+        ]
+      },
+      {
+        "tanya": "Complete the Second Conditional sentence: 'If our school lab had an electron microscope, students ... see tiny viruses clearly.'",
+        "opsi": [
+          "would",
+          "will",
+          "had"
+        ],
+        "kunci": "would",
+        "hint": "Pengandaian kondisi yang belum dimiliki saat ini ('If ... had') memakai 'would + V1'.",
+        "langkah": [
+          "Conditional Type 2: If + V2, subjek + would + V1.",
+          "Mikroskop elektron memiliki perbesaran jauh melampaui mikroskop cahaya."
+        ]
+      },
+      {
+        "tanya": "Change to passive voice for a lab report: 'Scientists measure acidity using a pH meter.' ke 'Acidity ... using a pH meter.'",
+        "opsi": [
+          "are measured",
+          "is measured",
+          "measuring"
+        ],
+        "kunci": "is measured",
+        "hint": "Subjek tunggal tak terhitung ('Acidity' = tingkat keasaman) pada Simple Present Passive memakai 'is + Verb 3'.",
+        "langkah": [
+          "Measure ke measured (V3).",
+          "'Is measured' artinya diukur."
+        ]
+      },
+      {
+        "tanya": "Read Koko's science fair recount: 'Before the judges arrived at Studio Warna, our group had already calibrated the balance scale twice.' What had the group done BEFORE the judges arrived?",
+        "opsi": [
+          "Left the exhibition hall",
+          "Packed up all equipment",
+          "Calibrated the balance scale twice (mengkalibrasi neraca dua kali)"
+        ],
+        "kunci": "Calibrated the balance scale twice (mengkalibrasi neraca dua kali)",
+        "hint": "Perhatikan klausa Past Perfect ('had already calibrated') yang tuntas lebih dulu.",
+        "langkah": [
+          "Balance scale = neraca timbangan, calibrated = dikalibrasi/disetel akurat.",
+          "Persiapan teliti menjamin demonstrasi percobaan lancar."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-sains-9",
+    "soal": [
+      {
+        "tanya": "Di Studio Warna, Koko menguji larutan indikator alami ekstrak bunga sepatu dan kunyit. Sebelumnya ia menguji larutan dengan pH meter: larutan X memiliki pH 2 dan larutan Y memiliki pH 12. Sifat kimia X dan Y berturut-turut adalah apa?",
+        "opsi": [
+          "X bersifat asam kuat dan Y bersifat basa kuat",
+          "X bersifat basa kuat dan Y bersifat asam kuat",
+          "Keduanya bersifat garam netral"
+        ],
+        "kunci": "X bersifat asam kuat dan Y bersifat basa kuat",
+        "hint": "Semakin mendekati 0 semakin asam kuat; semakin mendekati 14 semakin basa kuat.",
+        "langkah": [
+          "pH 2 berada jauh di bawah 7 (asam kuat); pH 12 berada jauh di atas 7 (basa kuat).",
+          "Saat memegang asam atau basa kuat di lab wajib mengenakan sarung tangan dan kacamata pelindung."
+        ]
+      },
+      {
+        "tanya": "Pada percobaan elektrokimia di lab, Koko merakit baterai buah dari jeruk nipis yang ditancapi pelat seng (Zn) dan pelat tembaga (Cu) hingga mampu menyalakan lampu LED kecil. Mengapa jeruk nipis dapat menjadi larutan elektrolit?",
+        "opsi": [
+          "Karena kulit jeruk bersifat magnet permanen",
+          "Sari jeruk mengandung asam sitrat elektrolit penghantar arus bersama reaksi redoks logam",
+          "Karena jeruk menyimpan baterai pabrik di dalamnya"
+        ],
+        "kunci": "Sari jeruk mengandung asam sitrat elektrolit penghantar arus bersama reaksi redoks logam",
+        "hint": "Perbedaan potensial antara dua logam berbeda (Cu dan Zn) di dalam larutan elektrolit asam memicu aliran elektron.",
+        "langkah": [
+          "Sel volta sederhana mengubah energi kimia reaksi redoks menjadi energi listrik.",
+          "Prinsip dasar inilah yang melandasi teknologi baterai modern."
+        ]
+      },
+      {
+        "tanya": "Dalam uji genetika di Kubah Bintang, golongan darah manusia dikendalikan alel ganda (IA, IB, IO). Jika seorang ayah bergenotipe IAIO (golongan A) menikah dengan ibu IBIO (golongan B), golongan darah apa saja yang MUNGKIN dimiliki anaknya?",
+        "opsi": [
+          "Hanya golongan A dan B saja tanpa O",
+          "Hanya golongan AB saja",
+          "Golongan A, B, AB, atau O (keempatnya mungkin)"
+        ],
+        "kunci": "Golongan A, B, AB, atau O (keempatnya mungkin)",
+        "hint": "Silangkan gamet (IA, IO) dengan (IB, IO): hasilnya IAIB (AB), IAIO (A), IBIO (B), dan IOIO (O).",
+        "langkah": [
+          "Keempat kombinasi genotipe memiliki peluang masing-masing 25%: AB, A, B, dan O.",
+          "Penerapan nyata pewarisan sifat pada manusia."
+        ]
+      },
+      {
+        "tanya": "Pada sebuah reaksi kimia pembakaran pita magnesium di laboratorium (2Mg + O2 menghasilkan 2MgO), menurut Hukum Kekekalan Massa (Lavoisier), bagaimana perbandingan massa total zat sebelum dan sesudah reaksi di ruang tertutup?",
+        "opsi": [
+          "Massa total zat sebelum reaksi selalu sama dengan massa total zat sesudah reaksi",
+          "Massa sesudah reaksi selalu hilang menjadi nol",
+          "Massa bertambah tak terhingga tanpa oksigen"
+        ],
+        "kunci": "Massa total zat sebelum reaksi selalu sama dengan massa total zat sesudah reaksi",
+        "hint": "Materi tidak diciptakan maupun dimusnahkan dalam reaksi kimia, melainkan hanya ditata ulang ikatan atomnya.",
+        "langkah": [
+          "Jika 48 g Mg bereaksi habis dengan 32 g O2, massa MgO yang terbentuk tepat 48 + 32 = 80 gram.",
+          "Hukum Lavoisier menjadi fondasi kimia modern."
+        ]
+      },
+      {
+        "tanya": "Di Lab Es Lumer, Koko menyelidiki pengaruh penambahan garam pada es batu di tabung pembuatan es putar tradisional: suhu campuran es-garam turun hingga -5°C sehingga adonan susu cepat membeku. Fenomena apakah ini?",
+        "opsi": [
+          "Kenaikan titik beku air menjadi 50°C",
+          "Penurunan titik beku larutan oleh garam sehingga es menyerap panas kuat dari adonan",
+          "Pembuatan api dari garam"
+        ],
+        "kunci": "Penurunan titik beku larutan oleh garam sehingga es menyerap panas kuat dari adonan",
+        "hint": "Garam menurunkan titik beku air di bawah 0°C; proses peleburan es menyerap kalor besar dari tabung susu.",
+        "langkah": [
+          "Inilah rahasia ilmiah pembuatan es puter tradisional Nusantara tanpa listrik.",
+          "Sains sangat dekat dengan kuliner dan kehidupan sehari-hari."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-harmoni-9",
+    "soal": [
+      {
+        "tanya": "Di Studio Warna, seluruh kelas 9 menyepakati standar penilaian ilmiah yang jujur, transparan, dan objektif. Sikap menjunjung kebenaran dan keadilan tanpa diskriminasi ini adalah perwujudan Pancasila sebagai apa?",
+        "opsi": [
+          "Kebiasaan yang boleh diubah demi keuntungan pribadi",
+          "Aturan khusus saat pameran saja",
+          "Sistem etika dan panduan moral kehidupan berbangsa serta bernegara"
+        ],
+        "kunci": "Sistem etika dan panduan moral kehidupan berbangsa serta bernegara",
+        "hint": "Pancasila menuntun perilaku bermoral di bidang sains, hukum, politik, ekonomi, hingga sosial.",
+        "langkah": [
+          "Etika Pancasila mencegah penyalahgunaan ilmu pengetahuan dan kekuasaan.",
+          "Ilmu yang dilandasi moral membawa kemaslahatan luas."
+        ]
+      },
+      {
+        "tanya": "Dalam tata ketatanegaraan Indonesia, siapakah lembaga negara yang berwenang memutus sengketa kewenangan lembaga negara, perselisihan hasil pemilu, serta uji materi UU terhadap UUD NRI 1945?",
+        "opsi": [
+          "Mahkamah Konstitusi (MK)",
+          "Badan Pemeriksa Keuangan (BPK)",
+          "Dewan Perwakilan Daerah (DPD)"
+        ],
+        "kunci": "Mahkamah Konstitusi (MK)",
+        "hint": "Diatur pada Pasal 24C ayat (1) UUD NRI 1945 dengan putusan bersifat final dan mengikat.",
+        "langkah": [
+          "MK berperan sebagai pengawal konstitusi (the guardian of the constitution) dan demokrasi.",
+          "Keberadaannya memastikan jalannya negara tetap sesuai UUD 1945."
+        ]
+      },
+      {
+        "tanya": "Pembukaan UUD NRI 1945 alinea keempat memuat tujuan 'mencerdaskan kehidupan bangsa'. Bagaimana wujud tanggung jawab pelajar kelas 9 yang segera lulus SMP terhadap tujuan mulia tersebut?",
+        "opsi": [
+          "Berhenti belajar begitu lulus ujian SMP",
+          "Semangat belajar sepanjang hayat, jujur dalam karya ilmiah, dan berbagi ilmu bagi sekitar",
+          "Menyimpan ilmu hanya untuk merendahkan orang lain"
+        ],
+        "kunci": "Semangat belajar sepanjang hayat, jujur dalam karya ilmiah, dan berbagi ilmu bagi sekitar",
+        "hint": "Pendidikan bukan sekadar mencari ijazah, melainkan membangun daya pikir kritis dan pengabdian sosial.",
+        "langkah": [
+          "Generasi terdidik dan berakhlak adalah kunci kemajuan Indonesia di kancah global.",
+          "Ilmu yang dibagikan menumbuhkan kecerdasan kolektif bangsa."
+        ]
+      },
+      {
+        "tanya": "Ketika menemukan produk inovasi sains atau karya tulis teman di pameran, sikap menghormati hak kekayaan intelektual (HKI) dan kejujuran akademik ditunjukkan dengan cara apa?",
+        "opsi": [
+          "Menghapus label nama pembuat pada poster pameran",
+          "Menyalin karyanya diam-diam untuk lomba lain atas nama sendiri",
+          "Memberi apresiasi tulus, meminta izin jika mengutip ide, dan selalu mencantumkan nama penciptanya"
+        ],
+        "kunci": "Memberi apresiasi tulus, meminta izin jika mengutip ide, dan selalu mencantumkan nama penciptanya",
+        "hint": "Menghargai karya orang lain adalah bagian dari keadilan (sila 5) dan taat hukum hak cipta.",
+        "langkah": [
+          "Perlindungan hak cipta mendorong lahirnya semakin banyak penemu dan kreator unggul Indonesia.",
+          "Kejujuran akademik adalah karakter wajib pelajar."
+        ]
+      },
+      {
+        "tanya": "Indonesia memiliki potensi besar sumber daya alam dan generasi muda kreatif untuk menyongsong Indonesia Emas. Kombinasi karakter apa yang paling dibutuhkan agar Indonesia bersatu, berdaulat, adil, dan makmur?",
+        "opsi": [
+          "Beriman berakhlak mulia, berkebinekaan global, gotong royong, mandiri, kritis, dan kreatif",
+          "Hanya pandai berhitung tanpa peduli kejujuran dan sesama",
+          "Menutup diri dari kerja sama dengan siapa pun"
+        ],
+        "kunci": "Beriman berakhlak mulia, berkebinekaan global, gotong royong, mandiri, kritis, dan kreatif",
+        "hint": "Keenam dimensi tersebut merupakan rumusan utuh Profil Pelajar Pancasila.",
+        "langkah": [
+          "Profil Pelajar Pancasila menyatukan kecerdasan intelektual, kreativitas, dan keluhuran budi pekerti.",
+          "Inilah bekal terbaik melangkah ke jenjang pendidikan berikutnya dan masa depan bangsa."
+        ]
+      }
+    ]
+  }
+]

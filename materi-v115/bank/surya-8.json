@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-surya-angka-8",
+    "soal": [
+      {
+        "tanya": "Panjang garis singgung persekutuan luar dua lingkaran roda surya berjari-jari 11 cm dan 5 cm dengan jarak pusat 10 cm adalah berapa sentimeter?",
+        "opsi": [
+          "12 cm",
+          "6 cm",
+          "8 cm"
+        ],
+        "kunci": "8 cm",
+        "hint": "Gunakan rumus l = akar(p^2 - (R - r)^2) dengan p = 10 dan R - r = 6.",
+        "langkah": [
+          "l^2 = 10^2 - (11 - 5)^2 = 100 - 36 = 64.",
+          "l = akar(64) = 8 cm."
+        ]
+      },
+      {
+        "tanya": "Persamaan garis yang melalui titik (0, 4) di Bintang Angka dengan gradien m = -3 adalah yang mana?",
+        "opsi": [
+          "y = -3x + 4",
+          "y = 4x - 3",
+          "y = 3x + 4"
+        ],
+        "kunci": "y = -3x + 4",
+        "hint": "Titik (0, 4) menunjukkan perpotongan sumbu y adalah c = 4 pada rumus y = mx + c.",
+        "langkah": [
+          "Substitusikan m = -3 dan c = 4 ke y = mx + c.",
+          "Diperoleh y = -3x + 4."
+        ]
+      },
+      {
+        "tanya": "Diketahui SPLDV biaya energi: x + y = 14 dan x - y = 4. Berapa nilai hasil kali x dan y?",
+        "opsi": [
+          "40",
+          "45",
+          "48"
+        ],
+        "kunci": "45",
+        "hint": "Jumlahkan kedua persamaan (2x = 18 ke x = 9), lalu cari y = 5, dan kalikan 9 x 5.",
+        "langkah": [
+          "2x = 18 sehingga x = 9; maka y = 14 - 9 = 5.",
+          "x dikali y = 9 x 5 = 45."
+        ]
+      },
+      {
+        "tanya": "Pola jumlah lentera di tangga Istana Emas adalah pola bilangan persegi: 1, 4, 9, 16, 25, ... Berapa jumlah lentera pada tingkat ke-12?",
+        "opsi": [
+          "169 lentera",
+          "121 lentera",
+          "144 lentera"
+        ],
+        "kunci": "144 lentera",
+        "hint": "Suku ke-n pola bilangan persegi adalah n^2 (12 x 12).",
+        "langkah": [
+          "U12 = 12^2 = 12 x 12.",
+          "Hasilnya adalah 144 lentera."
+        ]
+      },
+      {
+        "tanya": "Pada pelemparan dua koin emas mainan secara bersamaan, berapa peluang munculnya tepat satu sisi angka dan satu sisi gambar?",
+        "opsi": [
+          "1/2",
+          "1/4",
+          "3/4"
+        ],
+        "kunci": "1/2",
+        "hint": "Ruang sampel ada 4: {AA, AG, GA, GG}; yang memiliki satu angka dan satu gambar ada 2 (AG dan GA).",
+        "langkah": [
+          "n(A) = 2 ({AG, GA}) dan n(S) = 4.",
+          "P(A) = 2/4 = 1/2."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-kata-8",
+    "soal": [
+      {
+        "tanya": "Pada poster kampanye Istana Senja tertulis: 'Matikan Satu Lampu Siang Ini, Nyalakan Harapan Bumi Esok Hari!' Gaya bahasa perbandingan kontras 'matikan' dan 'nyalakan' memperindah teks iklan jenis apa?",
+        "opsi": [
+          "Teks laporan percobaan lab",
+          "Poster dan slogan layanan masyarakat",
+          "Surat kuasa resmi"
+        ],
+        "kunci": "Poster dan slogan layanan masyarakat",
+        "hint": "Mengajak masyarakat mengubah kebiasaan hemat listrik tanpa menjual barang dagangan.",
+        "langkah": [
+          "Kontras kata 'matikan' dan 'nyalakan' memberi daya pikat kuat dalam pesan persuasif.",
+          "Pesan hemat energi pun mudah diingat."
+        ]
+      },
+      {
+        "tanya": "Bacalah artikel populer di buku zamrud: 'Pembangkit listrik tenaga surya atap kini kian terjangkau. Selain menurunkan tagihan bulanan, panel ini tidak menghasilkan asap.' Gagasan utama paragraf itu adalah apa?",
+        "opsi": [
+          "Daftar cuaca bulan Desember",
+          "Cara membongkar atap rumah",
+          "Keunggulan ekonomis dan ekologis panel surya atap masa kini"
+        ],
+        "kunci": "Keunggulan ekonomis dan ekologis panel surya atap masa kini",
+        "hint": "Gabungkan manfaat biaya ('terjangkau', 'menurunkan tagihan') dan manfaat lingkungan ('tidak menghasilkan asap').",
+        "langkah": [
+          "Paragraf merangkum dua kelebihan besar PLTS atap secara ringkas dan populer.",
+          "Informasi faktual memudahkan pembaca menimbang manfaatnya."
+        ]
+      },
+      {
+        "tanya": "Dalam puisi modern buku zamrud tertulis: 'Cahaya pagi menyiram halaman / Kicau pipit mengetuk kaca jendela / Semangat baru tumbuh di dada.' Citraan apakah yang muncul pada larik kedua?",
+        "opsi": [
+          "Citraan pendengaran (auditif)",
+          "Citraan penciuman",
+          "Citraan pengecapan"
+        ],
+        "kunci": "Citraan pendengaran (auditif)",
+        "hint": "Kata 'kicau pipit' dan 'mengetuk kaca' merangsang indra telinga.",
+        "langkah": [
+          "Citraan auditif menghadirkan bunyi alam pagi hari dalam imajinasi pembaca.",
+          "Suasana puisi terasa segar dan optimis."
+        ]
+      },
+      {
+        "tanya": "Seorang siswa mengulas kumpulan cerita pendek tentang energi bersih: 'Bahasa cerita mudah dicerna remaja, tetapi beberapa tokoh pendukung kurang digali wataknya.' Kalimat ini adalah bagian teks ulasan apa?",
+        "opsi": [
+          "Identitas penerbit",
+          "Evaluasi kelebihan dan kekurangan karya",
+          "Judul resensi"
+        ],
+        "kunci": "Evaluasi kelebihan dan kekurangan karya",
+        "hint": "Menyebut sisi baik (bahasa mudah dicerna) sekaligus catatan perbaikan (tokoh pendukung).",
+        "langkah": [
+          "Evaluasi objektif menjadi ciri utama teks ulasan berkualitas.",
+          "Kata hubung 'tetapi' menandai perimbangan kelebihan dan kelemahan."
+        ]
+      },
+      {
+        "tanya": "Pada pidato persuasif di sekolah, Koko mengutip ayat atau nilai luhur tentang larangan berbuat boros lalu menyajikan tabel tagihan listrik sekolah. Dua pendekatan persuasi yang dipadukan Koko adalah apa?",
+        "opsi": [
+          "Pendekatan dongeng dan tebak-tebakan",
+          "Pendekatan ancaman dan paksaan",
+          "Pendekatan etika dan pendekatan logika"
+        ],
+        "kunci": "Pendekatan etika dan pendekatan logika",
+        "hint": "Nilai moral larangan boros adalah etika, sedangkan tabel tagihan listrik adalah data logika.",
+        "langkah": [
+          "Memadukan etika moral dan bukti data nyata membuat pidato sangat meyakinkan.",
+          "Pendengar tergerak karena tahu alasannya baik sekaligus masuk akal."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-explorer-8",
+    "soal": [
+      {
+        "tanya": "Read Koko's recount to the sky explorer: 'Last weekend, we tested our mini solar car at the palace yard. At first it moved slowly, but after adjusting the panel angle, it raced smoothly!' What made the car move faster?",
+        "opsi": [
+          "Adjusting the solar panel angle (mengatur sudut panel surya)",
+          "Adding heavy stones on the roof",
+          "Driving it inside a dark closet"
+        ],
+        "kunci": "Adjusting the solar panel angle (mengatur sudut panel surya)",
+        "hint": "Baca bagian sesudah kata 'but after...' pada kalimat kedua.",
+        "langkah": [
+          "Sudut panel yang tegak lurus sinar matahari menangkap energi cahaya maksimal.",
+          "Teks recount menceritakan rangkaian peristiwa uji coba secara kronologis."
+        ]
+      },
+      {
+        "tanya": "Suri says, 'In my opinion, every school roof should have at least two solar panels for learning.' If Koko partially disagrees politely due to budget, which reply is best?",
+        "opsi": [
+          "Your idea is totally wrong!",
+          "I see your point, but some schools may start with small portable solar kits first.",
+          "Solar panels are blue rectangles."
+        ],
+        "kunci": "I see your point, but some schools may start with small portable solar kits first.",
+        "hint": "Ungkapan ketidaksetujuan santun (polite disagreement) diawali pengakuan ide teman ('I see your point, but...').",
+        "langkah": [
+          "Menghargai pendapat lawan bicara sebelum menawarkan alternatif menjaga diskusi tetap ramah.",
+          "Sangat penting dalam keterampilan speaking kelas 8."
+        ]
+      },
+      {
+        "tanya": "Read the school announcement: 'Solar Science Competition! Registration closes Friday, October 9 at 15.00. Submit your team's prototype sketch to Ms. Nadia.' What must teams submit before the deadline?",
+        "opsi": [
+          "Their lunch menu",
+          "A finished airplane",
+          "Their prototype sketch (sketsa purwarupa tim)"
+        ],
+        "kunci": "Their prototype sketch (sketsa purwarupa tim)",
+        "hint": "Perhatikan kalimat terakhir pengumuman ('Submit your...').",
+        "langkah": [
+          "Submit = serahkan/kumpulkan, prototype sketch = sketsa rancangan awal.",
+          "Deadline = batas waktu pengumpulan (Jumat, 9 Oktober pukul 15.00)."
+        ]
+      },
+      {
+        "tanya": "Complete the narrative about the Golden Palace: 'Once upon a time, the villagers did not know how to store daylight, ... a young inventor created a crystal mirror tower.'",
+        "opsi": [
+          "until",
+          "because",
+          "although"
+        ],
+        "kunci": "until",
+        "hint": "Kata penghubung waktu yang berarti 'hingga/sampai' seorang penemu muda menciptakan menara cermin.",
+        "langkah": [
+          "Until menandai titik perubahan dalam alur cerita narasi.",
+          "Once upon a time adalah pembuka khas teks naratif."
+        ]
+      },
+      {
+        "tanya": "Choose the right suggestion using 'should' for saving energy in the classroom.",
+        "opsi": [
+          "Students should leave the air conditioner running after school.",
+          "Students should open the curtains in the morning instead of turning on all lights.",
+          "Students should break the window glass."
+        ],
+        "kunci": "Students should open the curtains in the morning instead of turning on all lights.",
+        "hint": "'Open the curtains' berarti membuka tirai agar cahaya matahari alami masuk.",
+        "langkah": [
+          "Instead of = daripada.",
+          "Saran ini praktis dan hemat listrik."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-sains-8",
+    "soal": [
+      {
+        "tanya": "Di menara Bintang Sains, sebuah lensa cembung berkekuatan +4 dioptri digunakan Koko memfokuskan berkas sinar matahari. Berapa sentimeter jarak titik fokus (f) lensa tersebut?",
+        "opsi": [
+          "50 cm",
+          "40 cm",
+          "25 cm"
+        ],
+        "kunci": "25 cm",
+        "hint": "Gunakan rumus kekuatan lensa P = 100 / f (dalam cm), sehingga f = 100 : 4.",
+        "langkah": [
+          "P = 100 : f, maka f = 100 : P.",
+          "f = 100 : 4 = 25 cm."
+        ]
+      },
+      {
+        "tanya": "Seseorang penderita rabun jauh (miopi) hanya mampu melihat jelas paling jauh pada jarak 50 cm (punctum remotum = 50 cm). Berapa dioptri kekuatan lensa kacamata cekung yang dibutuhkannya?",
+        "opsi": [
+          "-2 dioptri",
+          "+2 dioptri",
+          "-0,5 dioptri"
+        ],
+        "kunci": "-2 dioptri",
+        "hint": "Gunakan rumus kacamata miopi P = -100 / PR (dalam cm), dengan PR = 50 cm.",
+        "langkah": [
+          "P = -100 : 50 = -2 dioptri.",
+          "Tanda negatif menunjukkan lensa cekung (divergen)."
+        ]
+      },
+      {
+        "tanya": "Sebuah benda diletakkan 30 cm di depan cermin cekung yang memiliki jarak fokus 10 cm. Berapa cm jarak bayangan yang terbentuk (1/f = 1/s + 1/s')?",
+        "opsi": [
+          "20 cm",
+          "15 cm",
+          "10 cm"
+        ],
+        "kunci": "15 cm",
+        "hint": "Hitung 1/s' = 1/10 - 1/30 = 3/30 - 1/30 = 2/30, lalu balik pecahannya.",
+        "langkah": [
+          "1/s' = 2/30 = 1/15.",
+          "Jadi jarak bayangan s' = 15 cm (bersifat nyata, terbalik, diperkecil)."
+        ]
+      },
+      {
+        "tanya": "Cahaya matahari merupakan gelombang elektromagnetik yang tidak memerlukan zat perantara untuk merambat. Gelombang lain yang juga termasuk spektrum elektromagnetik adalah apa?",
+        "opsi": [
+          "Gelombang permukaan air laut",
+          "Gelombang bunyi di udara dan gelombang tali",
+          "Gelombang radio, inframerah, dan sinar ultraviolet"
+        ],
+        "kunci": "Gelombang radio, inframerah, dan sinar ultraviolet",
+        "hint": "Gelombang elektromagnetik dapat merambat melalui ruang hampa dengan kecepatan cahaya 300.000 km/s.",
+        "langkah": [
+          "Spektrum elektromagnetik meliputi gelombang radio, mikro, inframerah, cahaya tampak, UV, sinar-X, dan gamma.",
+          "Bunyi, tali, dan air termasuk gelombang mekanik."
+        ]
+      },
+      {
+        "tanya": "Di puncak menara, sebuah benda bermassa 5 kg jatuh bebas dari ketinggian 20 m (g = 10 m/s2). Menurut hukum kekekalan energi mekanik, berapa Joule energi kinetik benda tepat saat menyentuh tanah?",
+        "opsi": [
+          "1.000 J",
+          "100 J",
+          "500 J"
+        ],
+        "kunci": "1.000 J",
+        "hint": "Seluruh energi potensial awal (m x g x h) berubah menjadi energi kinetik di tanah.",
+        "langkah": [
+          "Ep awal = 5 x 10 x 20 = 1.000 J.",
+          "Di tanah (h = 0), seluruh Ep berubah menjadi Ek = 1.000 Joule."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-harmoni-8",
+    "soal": [
+      {
+        "tanya": "Dalam pembukaan UUD NRI Tahun 1945 alinea keempat tercantum rumusan Pancasila sekaligus tujuan negara Indonesia. Mengapa Pembukaan UUD 1945 tidak boleh diubah oleh siapa pun?",
+        "opsi": [
+          "Karena ditulis dengan tinta khusus saja",
+          "Karena memuat dasar negara Pancasila dan pokok kaidah fundamental berdirinya NKRI",
+          "Karena tidak memiliki kaitan dengan pasal-pasal UUD"
+        ],
+        "kunci": "Karena memuat dasar negara Pancasila dan pokok kaidah fundamental berdirinya NKRI",
+        "hint": "Mengubah Pembukaan UUD 1945 berarti membubarkan negara hasil Proklamasi 17 Agustus 1945.",
+        "langkah": [
+          "Pasal-pasal UUD 1945 dapat diamandemen MPR sesuai kebutuhan zaman, tetapi Pembukaan tetap dipertahankan utuh.",
+          "Pembukaan menjadi sumber inspirasi seluruh peraturan nasional."
+        ]
+      },
+      {
+        "tanya": "Di Istana Senja, warga belajar tentang pentingnya kesadaran pajak dan hemat energi demi membiayai penerangan umum serta sekolah. Kepatuhan warga membayar pajak sesuai undang-undang adalah pelaksanaan fungsi hukum apa?",
+        "opsi": [
+          "Menghambat pembangunan jalan dan sekolah",
+          "Menguntungkan satu orang pegawai",
+          "Mendukung keadilan sosial dan pembiayaan pembangunan fasilitas umum bagi seluruh rakyat"
+        ],
+        "kunci": "Mendukung keadilan sosial dan pembiayaan pembangunan fasilitas umum bagi seluruh rakyat",
+        "hint": "Pajak diatur dalam Pasal 23A UUD 1945 berdasarkan undang-undang untuk keperluan negara.",
+        "langkah": [
+          "Dana pajak kembali kepada masyarakat dalam bentuk sekolah, rumah sakit, jembatan, dan subsidi energi.",
+          "Pengelolaan pajak wajib jujur dan transparan."
+        ]
+      },
+      {
+        "tanya": "Tokoh Kebangkitan Nasional Ki Hajar Dewantara mendirikan Taman Siswa dengan semboyan terkenal 'Ing Ngarsa Sung Tulada, Ing Madya Mangun Karsa, Tut Wuri Handayani'. Arti 'Ing Ngarsa Sung Tulada' adalah apa?",
+        "opsi": [
+          "Di depan memberi teladan (contoh yang baik)",
+          "Di belakang memberi dorongan",
+          "Di tengah membangun semangat"
+        ],
+        "kunci": "Di depan memberi teladan (contoh yang baik)",
+        "hint": "Ngarsa = depan, tulada = teladan; madya = tengah, wuri = belakang.",
+        "langkah": [
+          "Pemimpin sejati di depan memberi teladan, di tengah membangkitkan semangat, dan di belakang mendorong maju.",
+          "Nilai kepemimpinan ini sangat cocok diterapkan di OSIS dan organisasi pemuda."
+        ]
+      },
+      {
+        "tanya": "Dalam tata urutan peraturan perundang-undangan Indonesia, kedudukan Ketetapan MPR (TAP MPR) berada tepat di antara peraturan apa dan apa?",
+        "opsi": [
+          "Di bawah Peraturan Daerah",
+          "Di bawah UUD NRI 1945 dan di atas Undang-Undang/Perppu",
+          "Di atas UUD NRI 1945"
+        ],
+        "kunci": "Di bawah UUD NRI 1945 dan di atas Undang-Undang/Perppu",
+        "hint": "Ingat urutan tiga teratas UU No. 12 Tahun 2011: UUD 1945, lalu TAP MPR, lalu UU/Perppu.",
+        "langkah": [
+          "Hierarki teratas: 1) UUD NRI 1945, 2) Ketetapan MPR, 3) UU/Perppu.",
+          "Setiap tingkatan lebih rendah wajib merujuk pada tingkatan di atasnya."
+        ]
+      },
+      {
+        "tanya": "Pelajar kelas 8 dapat menunjukkan komitmen kebangsaan di sekolah melalui sikap anti-kecurangan saat ujian dan aktif kegiatan positif. Mengapa kejujuran akademik berhubungan langsung dengan masa depan bangsa?",
+        "opsi": [
+          "Karena kecurangan membuat bangsa lebih maju",
+          "Karena nilai ujian tidak penting",
+          "Karena kebiasaan jujur sejak sekolah melahirkan calon pemimpin bangsa yang amanah dan antikorupsi"
+        ],
+        "kunci": "Karena kebiasaan jujur sejak sekolah melahirkan calon pemimpin bangsa yang amanah dan antikorupsi",
+        "hint": "Integritas bangsa dibangun dari karakter jujur jutaan pelajar hari ini.",
+        "langkah": [
+          "Korupsi dan ketidakadilan berawal dari menganggap remeh ketidakjujuran kecil.",
+          "Pelajar jujur adalah investasi terbesar bagi Indonesia maju."
+        ]
+      }
+    ]
+  }
+]

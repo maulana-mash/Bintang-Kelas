@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-robotika-angka-0",
+    "soal": [
+      {
+        "tanya": "Di Pabrik Gerigi ada 2 roda gigi besar dan 3 roda gigi kecil. Berapa roda gigi semuanya?",
+        "opsi": [
+          "5",
+          "4",
+          "6"
+        ],
+        "kunci": "5",
+        "hint": "Hitung 2 jari ditambah 3 jari.",
+        "langkah": [
+          "2 ditambah 3 sama dengan 5.",
+          "Ada 5 roda gigi semuanya."
+        ]
+      },
+      {
+        "tanya": "Bip menyusun lampu robot berpola: hijau, merah, hijau, merah. Lampu berikutnya warna apa?",
+        "opsi": [
+          "Cokelat",
+          "Hijau",
+          "Abu-abu"
+        ],
+        "kunci": "Hijau",
+        "hint": "Perhatikan dua warna lampu yang menyala bergantian.",
+        "langkah": [
+          "Polanya selalu hijau lalu merah.",
+          "Setelah merah, lampu kembali hijau."
+        ]
+      },
+      {
+        "tanya": "Kepala robot Bip berbentuk kotak persegi empat. Benda mana yang bentuknya juga segi empat?",
+        "opsi": [
+          "Bola basket",
+          "Roda sepeda",
+          "Dadu mainan"
+        ],
+        "kunci": "Dadu mainan",
+        "hint": "Cari benda yang bersudut kotak seperti kepala robot.",
+        "langkah": [
+          "Dadu berbentuk kubus dengan sisi kotak segi empat.",
+          "Bola dan roda berbentuk bulat."
+        ]
+      },
+      {
+        "tanya": "Di meja bengkel ada 6 baut lalu 2 baut sudah dipasang ke robot. Berapa baut yang masih di meja?",
+        "opsi": [
+          "4 baut",
+          "3 baut",
+          "5 baut"
+        ],
+        "kunci": "4 baut",
+        "hint": "Angkat 6 jari lalu lipat 2 jari.",
+        "langkah": [
+          "6 dikurangi 2 sama dengan 4.",
+          "Sisa baut di meja ada 4."
+        ]
+      },
+      {
+        "tanya": "Kotak kiri berisi 7 baterai dan kotak kanan berisi 5 baterai. Kotak mana yang baterainya lebih banyak?",
+        "opsi": [
+          "Kotak kanan",
+          "Kotak kiri",
+          "Sama banyak"
+        ],
+        "kunci": "Kotak kiri",
+        "hint": "Bandingkan jumlah 7 dan 5.",
+        "langkah": [
+          "Tujuh lebih banyak daripada lima.",
+          "Jadi kotak kiri berisi baterai lebih banyak."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-kata-0",
+    "soal": [
+      {
+        "tanya": "Robot sahabat Koko di kota daya bernama Bip. Nama 'Bip' diawali huruf apa?",
+        "opsi": [
+          "R",
+          "P",
+          "B"
+        ],
+        "kunci": "B",
+        "hint": "Dengarkan bunyi paling depan saat menyebut Bip.",
+        "langkah": [
+          "Kata Bip diawali huruf B.",
+          "Huruf akhirnya adalah P."
+        ]
+      },
+      {
+        "tanya": "Dari Radio Kresek terdengar suara minta bantuan. Bagian tubuh mana yang kita pakai untuk mendengar radio?",
+        "opsi": [
+          "Telinga",
+          "Lutut",
+          "Siku"
+        ],
+        "kunci": "Telinga",
+        "hint": "Indra pendengaran yang ada di kanan dan kiri kepala kita.",
+        "langkah": [
+          "Kita mendengarkan suara dan bunyi memakai telinga.",
+          "Dengan mendengar baik, pesan radio jadi jelas."
+        ]
+      },
+      {
+        "tanya": "Dengarkan pesan radio: 'Lampu taman padam.' Jika lampu menyala lagi, taman berubah menjadi apa?",
+        "opsi": [
+          "Dingin",
+          "Terang",
+          "Basah"
+        ],
+        "kunci": "Terang",
+        "hint": "Kebalikan dari gelap saat lampu padam.",
+        "langkah": [
+          "Lampu yang menyala membuat taman kembali terang.",
+          "Kita bisa melihat jalan dengan jelas."
+        ]
+      },
+      {
+        "tanya": "Ada berapa tepukan suku kata pada kata 'ro-bot'?",
+        "opsi": [
+          "3 tepukan",
+          "1 tepukan",
+          "2 tepukan"
+        ],
+        "kunci": "2 tepukan",
+        "hint": "Tepuk pelan saat menyebut ro lalu bot.",
+        "langkah": [
+          "Ro-bot terdiri atas 2 suku kata.",
+          "Jadi ada 2 tepukan tangan."
+        ]
+      },
+      {
+        "tanya": "Koko melengkapi pesan jelas: 'Tolong ambilkan ... obeng di meja.' Jika hanya ada satu obeng, kata jumlah mana yang tepat?",
+        "opsi": [
+          "satu",
+          "seribu",
+          "kosong"
+        ],
+        "kunci": "satu",
+        "hint": "Ingat jumlah obeng yang disebutkan di pertanyaan.",
+        "langkah": [
+          "Karena hanya ada satu obeng, kita sebut 'satu obeng'.",
+          "Pesan yang jelas memudahkan teman membantu."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-explorer-0",
+    "soal": [
+      {
+        "tanya": "Drone kecil di Hanggar Lebah berwarna kuning. Apa bahasa Inggris dari kata lebah?",
+        "opsi": [
+          "Dog",
+          "Bee",
+          "Cow"
+        ],
+        "kunci": "Bee",
+        "hint": "Serangga kecil penghasil madu yang bunyinya 'bi'.",
+        "langkah": [
+          "Bee dalam bahasa Inggris berarti lebah.",
+          "Dog berarti anjing dan cow berarti sapi."
+        ]
+      },
+      {
+        "tanya": "Saat meminta drone kuning turun mendarat, Koko berkata 'Down!'. Ke arah mana 'Down'?",
+        "opsi": [
+          "Ke atas",
+          "Ke samping",
+          "Ke bawah"
+        ],
+        "kunci": "Ke bawah",
+        "hint": "Kebalikan dari up (ke atas).",
+        "langkah": [
+          "Down berarti ke bawah.",
+          "Drone bergerak turun ke landasan."
+        ]
+      },
+      {
+        "tanya": "Koko menekan tombol hijau bertuliskan 'On' pada mainan robot. Apa yang terjadi saat tombol 'On' ditekan?",
+        "opsi": [
+          "Robot menyala",
+          "Robot hilang",
+          "Robot tidur"
+        ],
+        "kunci": "Robot menyala",
+        "hint": "Kebalikan dari off (mati).",
+        "langkah": [
+          "On berarti menyala atau aktif.",
+          "Off berarti mati atau berhenti."
+        ]
+      },
+      {
+        "tanya": "Di landasan ada tiga drone mainan. Dalam bahasa Inggris, angka satu adalah 'One' dan dua adalah 'Two'. Kalau nol atau kosong disebut apa?",
+        "opsi": [
+          "Ten",
+          "Zero",
+          "Six"
+        ],
+        "kunci": "Zero",
+        "hint": "Bentuk angkanya bulat seperti huruf O.",
+        "langkah": [
+          "Zero dalam bahasa Inggris berarti nol.",
+          "Ten adalah sepuluh dan six adalah enam."
+        ]
+      },
+      {
+        "tanya": "Drone kuning berhasil mendarat rapi dan Koko bersorak 'Good job!'. Apa arti 'Good job'?",
+        "opsi": [
+          "Sampai jumpa",
+          "Hati-hati",
+          "Kerja bagus"
+        ],
+        "kunci": "Kerja bagus",
+        "hint": "Ucapan pujian ketika teman berhasil menyelesaikan tugas.",
+        "langkah": [
+          "Good job artinya kerja bagus atau hebat.",
+          "Memuji teman membuat teman makin bersemangat."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-sains-0",
+    "soal": [
+      {
+        "tanya": "Senter mainan Koko tiba-tiba tidak mau menyala. Benda kecil apa di dalam senter yang biasanya perlu diganti jika dayanya habis?",
+        "opsi": [
+          "Baterai",
+          "Kertas",
+          "Kapas"
+        ],
+        "kunci": "Baterai",
+        "hint": "Sumber tenaga kecil berbentuk tabung di dalam mainan atau senter.",
+        "langkah": [
+          "Senter mainan menyala menggunakan tenaga dari baterai.",
+          "Jika baterai habis, lampu senter padam sampai diganti."
+        ]
+      },
+      {
+        "tanya": "Untuk menyalakan lampu kamar di dinding, apa yang kita tekan pelan dengan jari kering?",
+        "opsi": [
+          "Jendela kaca",
+          "Sakelar lampu",
+          "Bantal tidur"
+        ],
+        "kunci": "Sakelar lampu",
+        "hint": "Tombol khusus di dinding untuk menyalakan dan mematikan lampu.",
+        "langkah": [
+          "Sakelar berfungsi menyambung atau memutus aliran listrik lampu.",
+          "Pastikan tangan kering saat menyentuh sakelar."
+        ]
+      },
+      {
+        "tanya": "Mengapa anak kecil tidak boleh memasukkan jari atau benda logam ke lubang colokan listrik di dinding?",
+        "opsi": [
+          "Karena lampu jadi terlalu wangi",
+          "Karena colokan bisa berubah jadi es",
+          "Karena sangat berbahaya bisa tersetrum listrik"
+        ],
+        "kunci": "Karena sangat berbahaya bisa tersetrum listrik",
+        "hint": "Listrik di dinding sangat kuat dan harus selalu dijauhi anak-anak.",
+        "langkah": [
+          "Colokan listrik mengandung arus kuat yang berbahaya jika disentuh.",
+          "Selalu minta bantuan orang dewasa bila perlu menyambung listrik."
+        ]
+      },
+      {
+        "tanya": "Kipas angin di bengkel berputar kencang setelah dinyalakan. Apa yang dihasilkan kipas angin?",
+        "opsi": [
+          "Angin sejuk",
+          "Air hujan",
+          "Cahaya pelangi"
+        ],
+        "kunci": "Angin sejuk",
+        "hint": "Baling-baling kipas menggerakkan udara di sekitarnya.",
+        "langkah": [
+          "Kipas angin menggerakkan udara sehingga terasa hembusan angin.",
+          "Ruangan bengkel pun terasa lebih nyaman."
+        ]
+      },
+      {
+        "tanya": "Bip adalah robot mainan dari logam dan plastik. Apakah Bip perlu makan nasi dan bisa tumbuh besar seperti anak-anak?",
+        "opsi": [
+          "Ya, robot makan nasi setiap pagi",
+          "Tidak, karena robot adalah benda buatan manusia",
+          "Ya, robot tumbuh tinggi setiap bulan"
+        ],
+        "kunci": "Tidak, karena robot adalah benda buatan manusia",
+        "hint": "Bedakan makhluk hidup dengan mesin buatan manusia.",
+        "langkah": [
+          "Robot adalah benda mati buatan manusia yang bekerja memakai energi listrik atau baterai.",
+          "Makhluk hidup seperti manusia, hewan, dan tumbuhan membutuhkan makanan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-robotika-harmoni-0",
+    "soal": [
+      {
+        "tanya": "Di Bengkel Rukun, Koko dan teman ingin merakit robot mainan bersama. Agar semua ikut senang, bagaimana cara mengerjakannya?",
+        "opsi": [
+          "Menyuruh teman pergi ke luar",
+          "Memegang semua bagian sendirian",
+          "Membagi bagian mainan dan merakit bersama"
+        ],
+        "kunci": "Membagi bagian mainan dan merakit bersama",
+        "hint": "Bermain dan bekerja bareng lebih seru daripada sendirian.",
+        "langkah": [
+          "Membagi peran membuat setiap anak merasa ikut terlibat.",
+          "Robot mainan juga cepat selesai dirakit."
+        ]
+      },
+      {
+        "tanya": "Teman Koko kesulitan memasang roda mainan kecil. Apa sikap sahabat yang baik?",
+        "opsi": [
+          "Membantunya memasang dengan sabar",
+          "Merebut mainannya sambil marah",
+          "Menertawakan tangannya"
+        ],
+        "kunci": "Membantunya memasang dengan sabar",
+        "hint": "Saling membantu membuat teman percaya diri mencoba lagi.",
+        "langkah": [
+          "Menolong dengan sabar menunjukkan kasih sayang.",
+          "Teman pun belajar cara memasang roda dengan gembira."
+        ]
+      },
+      {
+        "tanya": "Setelah selesai bermain mainan robot dan balok di ruang tamu, apa yang harus dilakukan?",
+        "opsi": [
+          "Membiarkannya berserakan di pintu",
+          "Mengembalikan semua mainan ke kotak rapi",
+          "Menyembunyikannya di bawah sofa"
+        ],
+        "kunci": "Mengembalikan semua mainan ke kotak rapi",
+        "hint": "Mainan yang disimpan rapi tidak mudah hilang atau terinjak.",
+        "langkah": [
+          "Merapikan mainan sendiri melatih anak disiplin dan bertanggung jawab.",
+          "Ruang tamu tetap bersih dan aman."
+        ]
+      },
+      {
+        "tanya": "Jika Koko ingin meminjam robot mainan milik teman, kata sopan apa yang diucapkan lebih dahulu?",
+        "opsi": [
+          "Langsung ambil tanpa bicara",
+          "Berikan itu padaku sekarang!",
+          "Boleh aku pinjam sebentar?"
+        ],
+        "kunci": "Boleh aku pinjam sebentar?",
+        "hint": "Selalu minta izin dengan ramah sebelum memakai barang orang lain.",
+        "langkah": [
+          "Meminta izin dengan sopan menunjukkan sikap menghargai milik teman.",
+          "Teman pun senang meminjamkan mainannya."
+        ]
+      },
+      {
+        "tanya": "Jika mainan pinjaman kita tidak sengaja lepas bagiannya, sikap jujur yang baik adalah apa?",
+        "opsi": [
+          "Mengaku jujur, minta maaf, dan bantu memasangnya kembali",
+          "Sembunyikan lalu bilang bukan aku",
+          "Pura-pura tidak tahu"
+        ],
+        "kunci": "Mengaku jujur, minta maaf, dan bantu memasangnya kembali",
+        "hint": "Kejujuran membuat orang lain tetap percaya pada kita.",
+        "langkah": [
+          "Anak jujur berani mengakui kesalahan dengan tenang.",
+          "Meminta maaf dan membantu memperbaiki menjaga persahabatan."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,4812 @@
+[
+  {
+    "file": "orbit-3.json",
+    "kostum": "Astronot Koko",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-orbit-angka-3",
+        "lokasi": "Planet Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung persediaan dan periksa jalur penerbangan Koko."
+      },
+      {
+        "key": "G-v19-orbit-kata-3",
+        "lokasi": "Planet Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca petunjuk dan pecahkan pesan di perpustakaan planet."
+      },
+      {
+        "key": "G-v19-orbit-explorer-3",
+        "lokasi": "Planet Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk menyapa teman dari galaksi lain."
+      },
+      {
+        "key": "G-v19-orbit-sains-3",
+        "lokasi": "Planet Sains",
+        "mapel": "IPAS",
+        "konteks": "Amati alam dan bantu Koko menguji dugaan di laboratorium."
+      },
+      {
+        "key": "G-v19-orbit-harmoni-3",
+        "lokasi": "Planet Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu teman satu tim membuat keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "laut-3.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-laut-angka-3",
+        "lokasi": "Karang Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung mutiara dan tentukan jalur kapal selam Koko."
+      },
+      {
+        "key": "G-v19-laut-kata-3",
+        "lokasi": "Karang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan dalam botol di antara terumbu karang."
+      },
+      {
+        "key": "G-v19-laut-explorer-3",
+        "lokasi": "Karang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu kapal selam kuning."
+      },
+      {
+        "key": "G-v19-laut-sains-3",
+        "lokasi": "Karang Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu rahasia alam di laboratorium bawah laut."
+      },
+      {
+        "key": "G-v19-laut-harmoni-3",
+        "lokasi": "Karang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu para penyelam bekerja sama menjaga terumbu karang."
+      }
+    ]
+  },
+  {
+    "file": "rimba-3.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-rimba-angka-3",
+        "lokasi": "Pohon Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung biji dan susun pola daun bersama Koko."
+      },
+      {
+        "key": "G-v19-rimba-kata-3",
+        "lokasi": "Pohon Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan cerita baru di antara dahan perpustakaan rimba."
+      },
+      {
+        "key": "G-v19-rimba-explorer-3",
+        "lokasi": "Pohon Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu penerbangan di atas hutan."
+      },
+      {
+        "key": "G-v19-rimba-sains-3",
+        "lokasi": "Pohon Sains",
+        "mapel": "IPAS",
+        "konteks": "Selidiki alam di bawah rindangnya pohon ungu."
+      },
+      {
+        "key": "G-v19-rimba-harmoni-3",
+        "lokasi": "Pohon Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Ajak teman merawat rumah bersama di tengah rimba."
+      }
+    ]
+  },
+  {
+    "file": "es-3.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-es-angka-3",
+        "lokasi": "Igloo Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung balok salju untuk membangun igloo bersama Koko."
+      },
+      {
+        "key": "G-v19-es-kata-3",
+        "lokasi": "Igloo Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan yang tersimpan di perpustakaan salju."
+      },
+      {
+        "key": "G-v19-es-explorer-3",
+        "lokasi": "Igloo Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Bantu pilot menyampaikan pesan dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-es-sains-3",
+        "lokasi": "Igloo Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu cara kerja alam di laboratorium es."
+      },
+      {
+        "key": "G-v19-es-harmoni-3",
+        "lokasi": "Igloo Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bekerja sama menyiapkan tempat berteduh bagi tim ekspedisi."
+      }
+    ]
+  },
+  {
+    "file": "nusantara-3.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-nusantara-angka-3",
+        "lokasi": "Rumah Gadang",
+        "mapel": "Matematika",
+        "konteks": "Perhatikan atap yang melengkung dan meruncing. Bagian itu disebut gonjong. Jumlah gonjong bisa berbeda pada tiap Rumah Gadang."
+      },
+      {
+        "key": "G-v19-nusantara-kata-3",
+        "lokasi": "Tongkonan",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Lihat kedua ujung atap Tongkonan yang menjulang. Lengkungnya mirip perahu. Di bawahnya, tiang-tiang kayu menopang lantai rumah."
+      },
+      {
+        "key": "G-v19-nusantara-explorer-3",
+        "lokasi": "Honai",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Honai memiliki dinding kayu yang melingkar dan atap jerami yang tebal. Bentuk rumah ini membantu penghuninya tetap hangat saat udara di luar dingin."
+      },
+      {
+        "key": "G-v19-nusantara-sains-3",
+        "lokasi": "Joglo",
+        "mapel": "Sains",
+        "konteks": "Bagian tengah atap Joglo lebih tinggi daripada tepinya. Empat tiang utama di tengah bangunan disebut saka guru. Tiang itu membantu menyangga atap."
+      },
+      {
+        "key": "G-v19-nusantara-harmoni-3",
+        "lokasi": "Rumah Betang",
+        "mapel": "Pancasila",
+        "konteks": "Rumah Betang berbentuk panjang dan berdiri di atas tiang. Beberapa keluarga bisa tinggal bersama di dalamnya. Mereka bekerja sama dan saling menghargai."
+      }
+    ]
+  },
+  {
+    "file": "surya-3.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-surya-angka-3",
+        "lokasi": "Bintang Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan teka-teki angka di istana emas Koko."
+      },
+      {
+        "key": "G-v19-surya-kata-3",
+        "lokasi": "Bintang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca kisah yang tersimpan di halaman buku zamrud."
+      },
+      {
+        "key": "G-v19-surya-explorer-3",
+        "lokasi": "Bintang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kirim pesan dalam bahasa Inggris kepada penjelajah langit."
+      },
+      {
+        "key": "G-v19-surya-sains-3",
+        "lokasi": "Bintang Sains",
+        "mapel": "IPAS",
+        "konteks": "Lakukan penyelidikan dari menara Bintang Sains."
+      },
+      {
+        "key": "G-v19-surya-harmoni-3",
+        "lokasi": "Bintang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu warga Istana Senja mengambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "prasejarah-3.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-prasejarah-angka-3",
+        "lokasi": "Sarang Bintik",
+        "mapel": "Matematika",
+        "konteks": "Hitung telur yang belum menetas."
+      },
+      {
+        "key": "G-v19-prasejarah-kata-3",
+        "lokasi": "Gua Gema",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Panggil Dino dari mulut gua."
+      },
+      {
+        "key": "G-v19-prasejarah-explorer-3",
+        "lokasi": "Air Terjun Giok",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami pesan dari seberang air."
+      },
+      {
+        "key": "G-v19-prasejarah-sains-3",
+        "lokasi": "Tapak Raksasa",
+        "mapel": "Sains",
+        "konteks": "Baca jejak di tanah liat."
+      },
+      {
+        "key": "G-v19-prasejarah-harmoni-3",
+        "lokasi": "Telaga Tanduk",
+        "mapel": "Pancasila",
+        "konteks": "Bantu dua kawanan minum bersama."
+      }
+    ]
+  },
+  {
+    "file": "pertanian-3.json",
+    "kostum": "Petani Koko",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-pertanian-angka-3",
+        "lokasi": "Kincir Emas",
+        "mapel": "Matematika",
+        "konteks": "Isi semua karung dengan hasil gilingan."
+      },
+      {
+        "key": "G-v19-pertanian-kata-3",
+        "lokasi": "Pohon Pendongeng",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan kata yang hilang dari cerita pohon apel."
+      },
+      {
+        "key": "G-v19-pertanian-explorer-3",
+        "lokasi": "Pasar Pelangi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Layani pembeli pertama hari ini."
+      },
+      {
+        "key": "G-v19-pertanian-sains-3",
+        "lokasi": "Rumah Embun",
+        "mapel": "Sains",
+        "konteks": "Selidiki titik air di kaca rumah bibit."
+      },
+      {
+        "key": "G-v19-pertanian-harmoni-3",
+        "lokasi": "Titian Bebek",
+        "mapel": "Pancasila",
+        "konteks": "Buka jalan bagi rombongan anak bebek."
+      }
+    ]
+  },
+  {
+    "file": "bajak-3.json",
+    "kostum": "Kapten Koko",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-bajak-angka-3",
+        "lokasi": "Peti Ombak",
+        "mapel": "Matematika",
+        "konteks": "Bagikan koin dari peti yang terdampar."
+      },
+      {
+        "key": "G-v19-bajak-kata-3",
+        "lokasi": "Pos Botol",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan rahasia dari dalam botol."
+      },
+      {
+        "key": "G-v19-bajak-explorer-3",
+        "lokasi": "Mercusuar Rubi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Terjemahkan aba-aba penjaga suar."
+      },
+      {
+        "key": "G-v19-bajak-sains-3",
+        "lokasi": "Layar Ungu",
+        "mapel": "Sains",
+        "konteks": "Bantu kapal meninggalkan teluk."
+      },
+      {
+        "key": "G-v19-bajak-harmoni-3",
+        "lokasi": "Dermaga Kembar",
+        "mapel": "Pancasila",
+        "konteks": "Atur dua perahu yang ingin merapat."
+      }
+    ]
+  },
+  {
+    "file": "robotika-3.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-robotika-angka-3",
+        "lokasi": "Pabrik Gerigi",
+        "mapel": "Matematika",
+        "konteks": "Lengkapi susunan roda gigi."
+      },
+      {
+        "key": "G-v19-robotika-kata-3",
+        "lokasi": "Radio Kresek",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Susun pesan darurat yang jelas."
+      },
+      {
+        "key": "G-v19-robotika-explorer-3",
+        "lokasi": "Hanggar Lebah",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Arahkan drone kuning ke tempat mendarat."
+      },
+      {
+        "key": "G-v19-robotika-sains-3",
+        "lokasi": "Inti Kilat",
+        "mapel": "Sains",
+        "konteks": "Cari penyebab lampu tidak menyala."
+      },
+      {
+        "key": "G-v19-robotika-harmoni-3",
+        "lokasi": "Bengkel Rukun",
+        "mapel": "Pancasila",
+        "konteks": "Bagi pekerjaan memperbaiki Bip."
+      }
+    ]
+  },
+  {
+    "file": "kerajaan-3.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-kerajaan-angka-3",
+        "lokasi": "Menara Dentang",
+        "mapel": "Matematika",
+        "konteks": "Cari tahu kapan pesta dimulai."
+      },
+      {
+        "key": "G-v19-kerajaan-kata-3",
+        "lokasi": "Teater Beludru",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan tokoh utama cerita boneka."
+      },
+      {
+        "key": "G-v19-kerajaan-explorer-3",
+        "lokasi": "Gerbang Naga",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami kata sandi penjaga istana."
+      },
+      {
+        "key": "G-v19-kerajaan-sains-3",
+        "lokasi": "Danau Cermin",
+        "mapel": "Sains",
+        "konteks": "Cari tahu mengapa tampak dua bulan."
+      },
+      {
+        "key": "G-v19-kerajaan-harmoni-3",
+        "lokasi": "Meja Bundar",
+        "mapel": "Pancasila",
+        "konteks": "Bantu para tamu memilih acara."
+      }
+    ]
+  },
+  {
+    "file": "transportasi-3.json",
+    "kostum": "Masinis Koko",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-transportasi-angka-3",
+        "lokasi": "Peron Uap",
+        "mapel": "Matematika",
+        "konteks": "Hitung waktu perjalanan kereta."
+      },
+      {
+        "key": "G-v19-transportasi-kata-3",
+        "lokasi": "Halte Pelangi",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pengumuman sopir bus."
+      },
+      {
+        "key": "G-v19-transportasi-explorer-3",
+        "lokasi": "Bandara Awan",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk menuju pesawat."
+      },
+      {
+        "key": "G-v19-transportasi-sains-3",
+        "lokasi": "Rel Kilat",
+        "mapel": "Sains",
+        "konteks": "Selidiki rahasia kereta magnet."
+      },
+      {
+        "key": "G-v19-transportasi-harmoni-3",
+        "lokasi": "Feri Jingga",
+        "mapel": "Pancasila",
+        "konteks": "Bantu penumpang berganti kapal."
+      }
+    ]
+  },
+  {
+    "file": "laboratorium-3.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-laboratorium-angka-3",
+        "lokasi": "Neraca Ajaib",
+        "mapel": "Matematika",
+        "konteks": "Buat kedua sisi neraca seimbang."
+      },
+      {
+        "key": "G-v19-laboratorium-kata-3",
+        "lokasi": "Mesin Catat",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Ketik hasil pengamatan yang tepat."
+      },
+      {
+        "key": "G-v19-laboratorium-explorer-3",
+        "lokasi": "Kubah Bintang",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk dari pengamat langit."
+      },
+      {
+        "key": "G-v19-laboratorium-sains-3",
+        "lokasi": "Lab Es Lumer",
+        "mapel": "Sains",
+        "konteks": "Amati es saat menerima panas."
+      },
+      {
+        "key": "G-v19-laboratorium-harmoni-3",
+        "lokasi": "Studio Warna",
+        "mapel": "Pancasila",
+        "konteks": "Sepakati cara membandingkan hasil kelompok."
+      }
+    ]
+  },
+  {
+    "file": "orbit-0.json",
+    "kostum": "Astronot Koko",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-orbit-angka-0",
+        "lokasi": "Planet Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung persediaan dan periksa jalur penerbangan Koko."
+      },
+      {
+        "key": "G-v19-orbit-kata-0",
+        "lokasi": "Planet Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca petunjuk dan pecahkan pesan di perpustakaan planet."
+      },
+      {
+        "key": "G-v19-orbit-explorer-0",
+        "lokasi": "Planet Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk menyapa teman dari galaksi lain."
+      },
+      {
+        "key": "G-v19-orbit-sains-0",
+        "lokasi": "Planet Sains",
+        "mapel": "IPAS",
+        "konteks": "Amati alam dan bantu Koko menguji dugaan di laboratorium."
+      },
+      {
+        "key": "G-v19-orbit-harmoni-0",
+        "lokasi": "Planet Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu teman satu tim membuat keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "laut-0.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-laut-angka-0",
+        "lokasi": "Karang Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung mutiara dan tentukan jalur kapal selam Koko."
+      },
+      {
+        "key": "G-v19-laut-kata-0",
+        "lokasi": "Karang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan dalam botol di antara terumbu karang."
+      },
+      {
+        "key": "G-v19-laut-explorer-0",
+        "lokasi": "Karang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu kapal selam kuning."
+      },
+      {
+        "key": "G-v19-laut-sains-0",
+        "lokasi": "Karang Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu rahasia alam di laboratorium bawah laut."
+      },
+      {
+        "key": "G-v19-laut-harmoni-0",
+        "lokasi": "Karang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu para penyelam bekerja sama menjaga terumbu karang."
+      }
+    ]
+  },
+  {
+    "file": "rimba-0.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-rimba-angka-0",
+        "lokasi": "Pohon Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung biji dan susun pola daun bersama Koko."
+      },
+      {
+        "key": "G-v19-rimba-kata-0",
+        "lokasi": "Pohon Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan cerita baru di antara dahan perpustakaan rimba."
+      },
+      {
+        "key": "G-v19-rimba-explorer-0",
+        "lokasi": "Pohon Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu penerbangan di atas hutan."
+      },
+      {
+        "key": "G-v19-rimba-sains-0",
+        "lokasi": "Pohon Sains",
+        "mapel": "IPAS",
+        "konteks": "Selidiki alam di bawah rindangnya pohon ungu."
+      },
+      {
+        "key": "G-v19-rimba-harmoni-0",
+        "lokasi": "Pohon Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Ajak teman merawat rumah bersama di tengah rimba."
+      }
+    ]
+  },
+  {
+    "file": "es-0.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-es-angka-0",
+        "lokasi": "Igloo Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung balok salju untuk membangun igloo bersama Koko."
+      },
+      {
+        "key": "G-v19-es-kata-0",
+        "lokasi": "Igloo Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan yang tersimpan di perpustakaan salju."
+      },
+      {
+        "key": "G-v19-es-explorer-0",
+        "lokasi": "Igloo Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Bantu pilot menyampaikan pesan dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-es-sains-0",
+        "lokasi": "Igloo Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu cara kerja alam di laboratorium es."
+      },
+      {
+        "key": "G-v19-es-harmoni-0",
+        "lokasi": "Igloo Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bekerja sama menyiapkan tempat berteduh bagi tim ekspedisi."
+      }
+    ]
+  },
+  {
+    "file": "nusantara-0.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-nusantara-angka-0",
+        "lokasi": "Rumah Gadang",
+        "mapel": "Matematika",
+        "konteks": "Perhatikan atap yang melengkung dan meruncing. Bagian itu disebut gonjong. Jumlah gonjong bisa berbeda pada tiap Rumah Gadang."
+      },
+      {
+        "key": "G-v19-nusantara-kata-0",
+        "lokasi": "Tongkonan",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Lihat kedua ujung atap Tongkonan yang menjulang. Lengkungnya mirip perahu. Di bawahnya, tiang-tiang kayu menopang lantai rumah."
+      },
+      {
+        "key": "G-v19-nusantara-explorer-0",
+        "lokasi": "Honai",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Honai memiliki dinding kayu yang melingkar dan atap jerami yang tebal. Bentuk rumah ini membantu penghuninya tetap hangat saat udara di luar dingin."
+      },
+      {
+        "key": "G-v19-nusantara-sains-0",
+        "lokasi": "Joglo",
+        "mapel": "Sains",
+        "konteks": "Bagian tengah atap Joglo lebih tinggi daripada tepinya. Empat tiang utama di tengah bangunan disebut saka guru. Tiang itu membantu menyangga atap."
+      },
+      {
+        "key": "G-v19-nusantara-harmoni-0",
+        "lokasi": "Rumah Betang",
+        "mapel": "Pancasila",
+        "konteks": "Rumah Betang berbentuk panjang dan berdiri di atas tiang. Beberapa keluarga bisa tinggal bersama di dalamnya. Mereka bekerja sama dan saling menghargai."
+      }
+    ]
+  },
+  {
+    "file": "surya-0.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-surya-angka-0",
+        "lokasi": "Bintang Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan teka-teki angka di istana emas Koko."
+      },
+      {
+        "key": "G-v19-surya-kata-0",
+        "lokasi": "Bintang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca kisah yang tersimpan di halaman buku zamrud."
+      },
+      {
+        "key": "G-v19-surya-explorer-0",
+        "lokasi": "Bintang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kirim pesan dalam bahasa Inggris kepada penjelajah langit."
+      },
+      {
+        "key": "G-v19-surya-sains-0",
+        "lokasi": "Bintang Sains",
+        "mapel": "IPAS",
+        "konteks": "Lakukan penyelidikan dari menara Bintang Sains."
+      },
+      {
+        "key": "G-v19-surya-harmoni-0",
+        "lokasi": "Bintang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu warga Istana Senja mengambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "prasejarah-0.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-prasejarah-angka-0",
+        "lokasi": "Sarang Bintik",
+        "mapel": "Matematika",
+        "konteks": "Hitung telur yang belum menetas."
+      },
+      {
+        "key": "G-v19-prasejarah-kata-0",
+        "lokasi": "Gua Gema",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Panggil Dino dari mulut gua."
+      },
+      {
+        "key": "G-v19-prasejarah-explorer-0",
+        "lokasi": "Air Terjun Giok",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami pesan dari seberang air."
+      },
+      {
+        "key": "G-v19-prasejarah-sains-0",
+        "lokasi": "Tapak Raksasa",
+        "mapel": "Sains",
+        "konteks": "Baca jejak di tanah liat."
+      },
+      {
+        "key": "G-v19-prasejarah-harmoni-0",
+        "lokasi": "Telaga Tanduk",
+        "mapel": "Pancasila",
+        "konteks": "Bantu dua kawanan minum bersama."
+      }
+    ]
+  },
+  {
+    "file": "pertanian-0.json",
+    "kostum": "Petani Koko",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-pertanian-angka-0",
+        "lokasi": "Kincir Emas",
+        "mapel": "Matematika",
+        "konteks": "Isi semua karung dengan hasil gilingan."
+      },
+      {
+        "key": "G-v19-pertanian-kata-0",
+        "lokasi": "Pohon Pendongeng",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan kata yang hilang dari cerita pohon apel."
+      },
+      {
+        "key": "G-v19-pertanian-explorer-0",
+        "lokasi": "Pasar Pelangi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Layani pembeli pertama hari ini."
+      },
+      {
+        "key": "G-v19-pertanian-sains-0",
+        "lokasi": "Rumah Embun",
+        "mapel": "Sains",
+        "konteks": "Selidiki titik air di kaca rumah bibit."
+      },
+      {
+        "key": "G-v19-pertanian-harmoni-0",
+        "lokasi": "Titian Bebek",
+        "mapel": "Pancasila",
+        "konteks": "Buka jalan bagi rombongan anak bebek."
+      }
+    ]
+  },
+  {
+    "file": "bajak-0.json",
+    "kostum": "Kapten Koko",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-bajak-angka-0",
+        "lokasi": "Peti Ombak",
+        "mapel": "Matematika",
+        "konteks": "Bagikan koin dari peti yang terdampar."
+      },
+      {
+        "key": "G-v19-bajak-kata-0",
+        "lokasi": "Pos Botol",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan rahasia dari dalam botol."
+      },
+      {
+        "key": "G-v19-bajak-explorer-0",
+        "lokasi": "Mercusuar Rubi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Terjemahkan aba-aba penjaga suar."
+      },
+      {
+        "key": "G-v19-bajak-sains-0",
+        "lokasi": "Layar Ungu",
+        "mapel": "Sains",
+        "konteks": "Bantu kapal meninggalkan teluk."
+      },
+      {
+        "key": "G-v19-bajak-harmoni-0",
+        "lokasi": "Dermaga Kembar",
+        "mapel": "Pancasila",
+        "konteks": "Atur dua perahu yang ingin merapat."
+      }
+    ]
+  },
+  {
+    "file": "robotika-0.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-robotika-angka-0",
+        "lokasi": "Pabrik Gerigi",
+        "mapel": "Matematika",
+        "konteks": "Lengkapi susunan roda gigi."
+      },
+      {
+        "key": "G-v19-robotika-kata-0",
+        "lokasi": "Radio Kresek",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Susun pesan darurat yang jelas."
+      },
+      {
+        "key": "G-v19-robotika-explorer-0",
+        "lokasi": "Hanggar Lebah",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Arahkan drone kuning ke tempat mendarat."
+      },
+      {
+        "key": "G-v19-robotika-sains-0",
+        "lokasi": "Inti Kilat",
+        "mapel": "Sains",
+        "konteks": "Cari penyebab lampu tidak menyala."
+      },
+      {
+        "key": "G-v19-robotika-harmoni-0",
+        "lokasi": "Bengkel Rukun",
+        "mapel": "Pancasila",
+        "konteks": "Bagi pekerjaan memperbaiki Bip."
+      }
+    ]
+  },
+  {
+    "file": "kerajaan-0.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-kerajaan-angka-0",
+        "lokasi": "Menara Dentang",
+        "mapel": "Matematika",
+        "konteks": "Cari tahu kapan pesta dimulai."
+      },
+      {
+        "key": "G-v19-kerajaan-kata-0",
+        "lokasi": "Teater Beludru",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan tokoh utama cerita boneka."
+      },
+      {
+        "key": "G-v19-kerajaan-explorer-0",
+        "lokasi": "Gerbang Naga",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami kata sandi penjaga istana."
+      },
+      {
+        "key": "G-v19-kerajaan-sains-0",
+        "lokasi": "Danau Cermin",
+        "mapel": "Sains",
+        "konteks": "Cari tahu mengapa tampak dua bulan."
+      },
+      {
+        "key": "G-v19-kerajaan-harmoni-0",
+        "lokasi": "Meja Bundar",
+        "mapel": "Pancasila",
+        "konteks": "Bantu para tamu memilih acara."
+      }
+    ]
+  },
+  {
+    "file": "transportasi-0.json",
+    "kostum": "Masinis Koko",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-transportasi-angka-0",
+        "lokasi": "Peron Uap",
+        "mapel": "Matematika",
+        "konteks": "Hitung waktu perjalanan kereta."
+      },
+      {
+        "key": "G-v19-transportasi-kata-0",
+        "lokasi": "Halte Pelangi",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pengumuman sopir bus."
+      },
+      {
+        "key": "G-v19-transportasi-explorer-0",
+        "lokasi": "Bandara Awan",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk menuju pesawat."
+      },
+      {
+        "key": "G-v19-transportasi-sains-0",
+        "lokasi": "Rel Kilat",
+        "mapel": "Sains",
+        "konteks": "Selidiki rahasia kereta magnet."
+      },
+      {
+        "key": "G-v19-transportasi-harmoni-0",
+        "lokasi": "Feri Jingga",
+        "mapel": "Pancasila",
+        "konteks": "Bantu penumpang berganti kapal."
+      }
+    ]
+  },
+  {
+    "file": "laboratorium-0.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-laboratorium-angka-0",
+        "lokasi": "Neraca Ajaib",
+        "mapel": "Matematika",
+        "konteks": "Buat kedua sisi neraca seimbang."
+      },
+      {
+        "key": "G-v19-laboratorium-kata-0",
+        "lokasi": "Mesin Catat",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Ketik hasil pengamatan yang tepat."
+      },
+      {
+        "key": "G-v19-laboratorium-explorer-0",
+        "lokasi": "Kubah Bintang",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk dari pengamat langit."
+      },
+      {
+        "key": "G-v19-laboratorium-sains-0",
+        "lokasi": "Lab Es Lumer",
+        "mapel": "Sains",
+        "konteks": "Amati es saat menerima panas."
+      },
+      {
+        "key": "G-v19-laboratorium-harmoni-0",
+        "lokasi": "Studio Warna",
+        "mapel": "Pancasila",
+        "konteks": "Sepakati cara membandingkan hasil kelompok."
+      }
+    ]
+  },
+  {
+    "file": "orbit-1.json",
+    "kostum": "Astronot Koko",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-orbit-angka-1",
+        "lokasi": "Planet Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung persediaan dan periksa jalur penerbangan Koko."
+      },
+      {
+        "key": "G-v19-orbit-kata-1",
+        "lokasi": "Planet Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca petunjuk dan pecahkan pesan di perpustakaan planet."
+      },
+      {
+        "key": "G-v19-orbit-explorer-1",
+        "lokasi": "Planet Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk menyapa teman dari galaksi lain."
+      },
+      {
+        "key": "G-v19-orbit-sains-1",
+        "lokasi": "Planet Sains",
+        "mapel": "IPAS",
+        "konteks": "Amati alam dan bantu Koko menguji dugaan di laboratorium."
+      },
+      {
+        "key": "G-v19-orbit-harmoni-1",
+        "lokasi": "Planet Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu teman satu tim membuat keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "laut-1.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-laut-angka-1",
+        "lokasi": "Karang Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung mutiara dan tentukan jalur kapal selam Koko."
+      },
+      {
+        "key": "G-v19-laut-kata-1",
+        "lokasi": "Karang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan dalam botol di antara terumbu karang."
+      },
+      {
+        "key": "G-v19-laut-explorer-1",
+        "lokasi": "Karang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu kapal selam kuning."
+      },
+      {
+        "key": "G-v19-laut-sains-1",
+        "lokasi": "Karang Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu rahasia alam di laboratorium bawah laut."
+      },
+      {
+        "key": "G-v19-laut-harmoni-1",
+        "lokasi": "Karang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu para penyelam bekerja sama menjaga terumbu karang."
+      }
+    ]
+  },
+  {
+    "file": "rimba-1.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-rimba-angka-1",
+        "lokasi": "Pohon Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung biji dan susun pola daun bersama Koko."
+      },
+      {
+        "key": "G-v19-rimba-kata-1",
+        "lokasi": "Pohon Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan cerita baru di antara dahan perpustakaan rimba."
+      },
+      {
+        "key": "G-v19-rimba-explorer-1",
+        "lokasi": "Pohon Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu penerbangan di atas hutan."
+      },
+      {
+        "key": "G-v19-rimba-sains-1",
+        "lokasi": "Pohon Sains",
+        "mapel": "IPAS",
+        "konteks": "Selidiki alam di bawah rindangnya pohon ungu."
+      },
+      {
+        "key": "G-v19-rimba-harmoni-1",
+        "lokasi": "Pohon Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Ajak teman merawat rumah bersama di tengah rimba."
+      }
+    ]
+  },
+  {
+    "file": "es-1.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-es-angka-1",
+        "lokasi": "Igloo Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung balok salju untuk membangun igloo bersama Koko."
+      },
+      {
+        "key": "G-v19-es-kata-1",
+        "lokasi": "Igloo Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan yang tersimpan di perpustakaan salju."
+      },
+      {
+        "key": "G-v19-es-explorer-1",
+        "lokasi": "Igloo Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Bantu pilot menyampaikan pesan dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-es-sains-1",
+        "lokasi": "Igloo Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu cara kerja alam di laboratorium es."
+      },
+      {
+        "key": "G-v19-es-harmoni-1",
+        "lokasi": "Igloo Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bekerja sama menyiapkan tempat berteduh bagi tim ekspedisi."
+      }
+    ]
+  },
+  {
+    "file": "nusantara-1.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-nusantara-angka-1",
+        "lokasi": "Rumah Gadang",
+        "mapel": "Matematika",
+        "konteks": "Perhatikan atap yang melengkung dan meruncing. Bagian itu disebut gonjong. Jumlah gonjong bisa berbeda pada tiap Rumah Gadang."
+      },
+      {
+        "key": "G-v19-nusantara-kata-1",
+        "lokasi": "Tongkonan",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Lihat kedua ujung atap Tongkonan yang menjulang. Lengkungnya mirip perahu. Di bawahnya, tiang-tiang kayu menopang lantai rumah."
+      },
+      {
+        "key": "G-v19-nusantara-explorer-1",
+        "lokasi": "Honai",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Honai memiliki dinding kayu yang melingkar dan atap jerami yang tebal. Bentuk rumah ini membantu penghuninya tetap hangat saat udara di luar dingin."
+      },
+      {
+        "key": "G-v19-nusantara-sains-1",
+        "lokasi": "Joglo",
+        "mapel": "Sains",
+        "konteks": "Bagian tengah atap Joglo lebih tinggi daripada tepinya. Empat tiang utama di tengah bangunan disebut saka guru. Tiang itu membantu menyangga atap."
+      },
+      {
+        "key": "G-v19-nusantara-harmoni-1",
+        "lokasi": "Rumah Betang",
+        "mapel": "Pancasila",
+        "konteks": "Rumah Betang berbentuk panjang dan berdiri di atas tiang. Beberapa keluarga bisa tinggal bersama di dalamnya. Mereka bekerja sama dan saling menghargai."
+      }
+    ]
+  },
+  {
+    "file": "surya-1.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-surya-angka-1",
+        "lokasi": "Bintang Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan teka-teki angka di istana emas Koko."
+      },
+      {
+        "key": "G-v19-surya-kata-1",
+        "lokasi": "Bintang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca kisah yang tersimpan di halaman buku zamrud."
+      },
+      {
+        "key": "G-v19-surya-explorer-1",
+        "lokasi": "Bintang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kirim pesan dalam bahasa Inggris kepada penjelajah langit."
+      },
+      {
+        "key": "G-v19-surya-sains-1",
+        "lokasi": "Bintang Sains",
+        "mapel": "IPAS",
+        "konteks": "Lakukan penyelidikan dari menara Bintang Sains."
+      },
+      {
+        "key": "G-v19-surya-harmoni-1",
+        "lokasi": "Bintang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu warga Istana Senja mengambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "prasejarah-1.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-prasejarah-angka-1",
+        "lokasi": "Sarang Bintik",
+        "mapel": "Matematika",
+        "konteks": "Hitung telur yang belum menetas."
+      },
+      {
+        "key": "G-v19-prasejarah-kata-1",
+        "lokasi": "Gua Gema",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Panggil Dino dari mulut gua."
+      },
+      {
+        "key": "G-v19-prasejarah-explorer-1",
+        "lokasi": "Air Terjun Giok",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami pesan dari seberang air."
+      },
+      {
+        "key": "G-v19-prasejarah-sains-1",
+        "lokasi": "Tapak Raksasa",
+        "mapel": "Sains",
+        "konteks": "Baca jejak di tanah liat."
+      },
+      {
+        "key": "G-v19-prasejarah-harmoni-1",
+        "lokasi": "Telaga Tanduk",
+        "mapel": "Pancasila",
+        "konteks": "Bantu dua kawanan minum bersama."
+      }
+    ]
+  },
+  {
+    "file": "pertanian-1.json",
+    "kostum": "Petani Koko",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-pertanian-angka-1",
+        "lokasi": "Kincir Emas",
+        "mapel": "Matematika",
+        "konteks": "Isi semua karung dengan hasil gilingan."
+      },
+      {
+        "key": "G-v19-pertanian-kata-1",
+        "lokasi": "Pohon Pendongeng",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan kata yang hilang dari cerita pohon apel."
+      },
+      {
+        "key": "G-v19-pertanian-explorer-1",
+        "lokasi": "Pasar Pelangi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Layani pembeli pertama hari ini."
+      },
+      {
+        "key": "G-v19-pertanian-sains-1",
+        "lokasi": "Rumah Embun",
+        "mapel": "Sains",
+        "konteks": "Selidiki titik air di kaca rumah bibit."
+      },
+      {
+        "key": "G-v19-pertanian-harmoni-1",
+        "lokasi": "Titian Bebek",
+        "mapel": "Pancasila",
+        "konteks": "Buka jalan bagi rombongan anak bebek."
+      }
+    ]
+  },
+  {
+    "file": "bajak-1.json",
+    "kostum": "Kapten Koko",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-bajak-angka-1",
+        "lokasi": "Peti Ombak",
+        "mapel": "Matematika",
+        "konteks": "Bagikan koin dari peti yang terdampar."
+      },
+      {
+        "key": "G-v19-bajak-kata-1",
+        "lokasi": "Pos Botol",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan rahasia dari dalam botol."
+      },
+      {
+        "key": "G-v19-bajak-explorer-1",
+        "lokasi": "Mercusuar Rubi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Terjemahkan aba-aba penjaga suar."
+      },
+      {
+        "key": "G-v19-bajak-sains-1",
+        "lokasi": "Layar Ungu",
+        "mapel": "Sains",
+        "konteks": "Bantu kapal meninggalkan teluk."
+      },
+      {
+        "key": "G-v19-bajak-harmoni-1",
+        "lokasi": "Dermaga Kembar",
+        "mapel": "Pancasila",
+        "konteks": "Atur dua perahu yang ingin merapat."
+      }
+    ]
+  },
+  {
+    "file": "robotika-1.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-robotika-angka-1",
+        "lokasi": "Pabrik Gerigi",
+        "mapel": "Matematika",
+        "konteks": "Lengkapi susunan roda gigi."
+      },
+      {
+        "key": "G-v19-robotika-kata-1",
+        "lokasi": "Radio Kresek",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Susun pesan darurat yang jelas."
+      },
+      {
+        "key": "G-v19-robotika-explorer-1",
+        "lokasi": "Hanggar Lebah",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Arahkan drone kuning ke tempat mendarat."
+      },
+      {
+        "key": "G-v19-robotika-sains-1",
+        "lokasi": "Inti Kilat",
+        "mapel": "Sains",
+        "konteks": "Cari penyebab lampu tidak menyala."
+      },
+      {
+        "key": "G-v19-robotika-harmoni-1",
+        "lokasi": "Bengkel Rukun",
+        "mapel": "Pancasila",
+        "konteks": "Bagi pekerjaan memperbaiki Bip."
+      }
+    ]
+  },
+  {
+    "file": "kerajaan-1.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-kerajaan-angka-1",
+        "lokasi": "Menara Dentang",
+        "mapel": "Matematika",
+        "konteks": "Cari tahu kapan pesta dimulai."
+      },
+      {
+        "key": "G-v19-kerajaan-kata-1",
+        "lokasi": "Teater Beludru",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan tokoh utama cerita boneka."
+      },
+      {
+        "key": "G-v19-kerajaan-explorer-1",
+        "lokasi": "Gerbang Naga",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami kata sandi penjaga istana."
+      },
+      {
+        "key": "G-v19-kerajaan-sains-1",
+        "lokasi": "Danau Cermin",
+        "mapel": "Sains",
+        "konteks": "Cari tahu mengapa tampak dua bulan."
+      },
+      {
+        "key": "G-v19-kerajaan-harmoni-1",
+        "lokasi": "Meja Bundar",
+        "mapel": "Pancasila",
+        "konteks": "Bantu para tamu memilih acara."
+      }
+    ]
+  },
+  {
+    "file": "transportasi-1.json",
+    "kostum": "Masinis Koko",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-transportasi-angka-1",
+        "lokasi": "Peron Uap",
+        "mapel": "Matematika",
+        "konteks": "Hitung waktu perjalanan kereta."
+      },
+      {
+        "key": "G-v19-transportasi-kata-1",
+        "lokasi": "Halte Pelangi",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pengumuman sopir bus."
+      },
+      {
+        "key": "G-v19-transportasi-explorer-1",
+        "lokasi": "Bandara Awan",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk menuju pesawat."
+      },
+      {
+        "key": "G-v19-transportasi-sains-1",
+        "lokasi": "Rel Kilat",
+        "mapel": "Sains",
+        "konteks": "Selidiki rahasia kereta magnet."
+      },
+      {
+        "key": "G-v19-transportasi-harmoni-1",
+        "lokasi": "Feri Jingga",
+        "mapel": "Pancasila",
+        "konteks": "Bantu penumpang berganti kapal."
+      }
+    ]
+  },
+  {
+    "file": "laboratorium-1.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-laboratorium-angka-1",
+        "lokasi": "Neraca Ajaib",
+        "mapel": "Matematika",
+        "konteks": "Buat kedua sisi neraca seimbang."
+      },
+      {
+        "key": "G-v19-laboratorium-kata-1",
+        "lokasi": "Mesin Catat",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Ketik hasil pengamatan yang tepat."
+      },
+      {
+        "key": "G-v19-laboratorium-explorer-1",
+        "lokasi": "Kubah Bintang",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk dari pengamat langit."
+      },
+      {
+        "key": "G-v19-laboratorium-sains-1",
+        "lokasi": "Lab Es Lumer",
+        "mapel": "Sains",
+        "konteks": "Amati es saat menerima panas."
+      },
+      {
+        "key": "G-v19-laboratorium-harmoni-1",
+        "lokasi": "Studio Warna",
+        "mapel": "Pancasila",
+        "konteks": "Sepakati cara membandingkan hasil kelompok."
+      }
+    ]
+  },
+  {
+    "file": "orbit-2.json",
+    "kostum": "Astronot Koko",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-orbit-angka-2",
+        "lokasi": "Planet Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung persediaan dan periksa jalur penerbangan Koko."
+      },
+      {
+        "key": "G-v19-orbit-kata-2",
+        "lokasi": "Planet Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca petunjuk dan pecahkan pesan di perpustakaan planet."
+      },
+      {
+        "key": "G-v19-orbit-explorer-2",
+        "lokasi": "Planet Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk menyapa teman dari galaksi lain."
+      },
+      {
+        "key": "G-v19-orbit-sains-2",
+        "lokasi": "Planet Sains",
+        "mapel": "IPAS",
+        "konteks": "Amati alam dan bantu Koko menguji dugaan di laboratorium."
+      },
+      {
+        "key": "G-v19-orbit-harmoni-2",
+        "lokasi": "Planet Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu teman satu tim membuat keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "laut-2.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-laut-angka-2",
+        "lokasi": "Karang Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung mutiara dan tentukan jalur kapal selam Koko."
+      },
+      {
+        "key": "G-v19-laut-kata-2",
+        "lokasi": "Karang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan dalam botol di antara terumbu karang."
+      },
+      {
+        "key": "G-v19-laut-explorer-2",
+        "lokasi": "Karang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu kapal selam kuning."
+      },
+      {
+        "key": "G-v19-laut-sains-2",
+        "lokasi": "Karang Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu rahasia alam di laboratorium bawah laut."
+      },
+      {
+        "key": "G-v19-laut-harmoni-2",
+        "lokasi": "Karang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu para penyelam bekerja sama menjaga terumbu karang."
+      }
+    ]
+  },
+  {
+    "file": "rimba-2.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-rimba-angka-2",
+        "lokasi": "Pohon Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung biji dan susun pola daun bersama Koko."
+      },
+      {
+        "key": "G-v19-rimba-kata-2",
+        "lokasi": "Pohon Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan cerita baru di antara dahan perpustakaan rimba."
+      },
+      {
+        "key": "G-v19-rimba-explorer-2",
+        "lokasi": "Pohon Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu penerbangan di atas hutan."
+      },
+      {
+        "key": "G-v19-rimba-sains-2",
+        "lokasi": "Pohon Sains",
+        "mapel": "IPAS",
+        "konteks": "Selidiki alam di bawah rindangnya pohon ungu."
+      },
+      {
+        "key": "G-v19-rimba-harmoni-2",
+        "lokasi": "Pohon Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Ajak teman merawat rumah bersama di tengah rimba."
+      }
+    ]
+  },
+  {
+    "file": "es-2.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-es-angka-2",
+        "lokasi": "Igloo Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung balok salju untuk membangun igloo bersama Koko."
+      },
+      {
+        "key": "G-v19-es-kata-2",
+        "lokasi": "Igloo Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan yang tersimpan di perpustakaan salju."
+      },
+      {
+        "key": "G-v19-es-explorer-2",
+        "lokasi": "Igloo Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Bantu pilot menyampaikan pesan dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-es-sains-2",
+        "lokasi": "Igloo Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu cara kerja alam di laboratorium es."
+      },
+      {
+        "key": "G-v19-es-harmoni-2",
+        "lokasi": "Igloo Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bekerja sama menyiapkan tempat berteduh bagi tim ekspedisi."
+      }
+    ]
+  },
+  {
+    "file": "nusantara-2.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-nusantara-angka-2",
+        "lokasi": "Rumah Gadang",
+        "mapel": "Matematika",
+        "konteks": "Perhatikan atap yang melengkung dan meruncing. Bagian itu disebut gonjong. Jumlah gonjong bisa berbeda pada tiap Rumah Gadang."
+      },
+      {
+        "key": "G-v19-nusantara-kata-2",
+        "lokasi": "Tongkonan",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Lihat kedua ujung atap Tongkonan yang menjulang. Lengkungnya mirip perahu. Di bawahnya, tiang-tiang kayu menopang lantai rumah."
+      },
+      {
+        "key": "G-v19-nusantara-explorer-2",
+        "lokasi": "Honai",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Honai memiliki dinding kayu yang melingkar dan atap jerami yang tebal. Bentuk rumah ini membantu penghuninya tetap hangat saat udara di luar dingin."
+      },
+      {
+        "key": "G-v19-nusantara-sains-2",
+        "lokasi": "Joglo",
+        "mapel": "Sains",
+        "konteks": "Bagian tengah atap Joglo lebih tinggi daripada tepinya. Empat tiang utama di tengah bangunan disebut saka guru. Tiang itu membantu menyangga atap."
+      },
+      {
+        "key": "G-v19-nusantara-harmoni-2",
+        "lokasi": "Rumah Betang",
+        "mapel": "Pancasila",
+        "konteks": "Rumah Betang berbentuk panjang dan berdiri di atas tiang. Beberapa keluarga bisa tinggal bersama di dalamnya. Mereka bekerja sama dan saling menghargai."
+      }
+    ]
+  },
+  {
+    "file": "surya-2.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-surya-angka-2",
+        "lokasi": "Bintang Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan teka-teki angka di istana emas Koko."
+      },
+      {
+        "key": "G-v19-surya-kata-2",
+        "lokasi": "Bintang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca kisah yang tersimpan di halaman buku zamrud."
+      },
+      {
+        "key": "G-v19-surya-explorer-2",
+        "lokasi": "Bintang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kirim pesan dalam bahasa Inggris kepada penjelajah langit."
+      },
+      {
+        "key": "G-v19-surya-sains-2",
+        "lokasi": "Bintang Sains",
+        "mapel": "IPAS",
+        "konteks": "Lakukan penyelidikan dari menara Bintang Sains."
+      },
+      {
+        "key": "G-v19-surya-harmoni-2",
+        "lokasi": "Bintang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu warga Istana Senja mengambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "prasejarah-2.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-prasejarah-angka-2",
+        "lokasi": "Sarang Bintik",
+        "mapel": "Matematika",
+        "konteks": "Hitung telur yang belum menetas."
+      },
+      {
+        "key": "G-v19-prasejarah-kata-2",
+        "lokasi": "Gua Gema",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Panggil Dino dari mulut gua."
+      },
+      {
+        "key": "G-v19-prasejarah-explorer-2",
+        "lokasi": "Air Terjun Giok",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami pesan dari seberang air."
+      },
+      {
+        "key": "G-v19-prasejarah-sains-2",
+        "lokasi": "Tapak Raksasa",
+        "mapel": "Sains",
+        "konteks": "Baca jejak di tanah liat."
+      },
+      {
+        "key": "G-v19-prasejarah-harmoni-2",
+        "lokasi": "Telaga Tanduk",
+        "mapel": "Pancasila",
+        "konteks": "Bantu dua kawanan minum bersama."
+      }
+    ]
+  },
+  {
+    "file": "pertanian-2.json",
+    "kostum": "Petani Koko",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-pertanian-angka-2",
+        "lokasi": "Kincir Emas",
+        "mapel": "Matematika",
+        "konteks": "Isi semua karung dengan hasil gilingan."
+      },
+      {
+        "key": "G-v19-pertanian-kata-2",
+        "lokasi": "Pohon Pendongeng",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan kata yang hilang dari cerita pohon apel."
+      },
+      {
+        "key": "G-v19-pertanian-explorer-2",
+        "lokasi": "Pasar Pelangi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Layani pembeli pertama hari ini."
+      },
+      {
+        "key": "G-v19-pertanian-sains-2",
+        "lokasi": "Rumah Embun",
+        "mapel": "Sains",
+        "konteks": "Selidiki titik air di kaca rumah bibit."
+      },
+      {
+        "key": "G-v19-pertanian-harmoni-2",
+        "lokasi": "Titian Bebek",
+        "mapel": "Pancasila",
+        "konteks": "Buka jalan bagi rombongan anak bebek."
+      }
+    ]
+  },
+  {
+    "file": "bajak-2.json",
+    "kostum": "Kapten Koko",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-bajak-angka-2",
+        "lokasi": "Peti Ombak",
+        "mapel": "Matematika",
+        "konteks": "Bagikan koin dari peti yang terdampar."
+      },
+      {
+        "key": "G-v19-bajak-kata-2",
+        "lokasi": "Pos Botol",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan rahasia dari dalam botol."
+      },
+      {
+        "key": "G-v19-bajak-explorer-2",
+        "lokasi": "Mercusuar Rubi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Terjemahkan aba-aba penjaga suar."
+      },
+      {
+        "key": "G-v19-bajak-sains-2",
+        "lokasi": "Layar Ungu",
+        "mapel": "Sains",
+        "konteks": "Bantu kapal meninggalkan teluk."
+      },
+      {
+        "key": "G-v19-bajak-harmoni-2",
+        "lokasi": "Dermaga Kembar",
+        "mapel": "Pancasila",
+        "konteks": "Atur dua perahu yang ingin merapat."
+      }
+    ]
+  },
+  {
+    "file": "robotika-2.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-robotika-angka-2",
+        "lokasi": "Pabrik Gerigi",
+        "mapel": "Matematika",
+        "konteks": "Lengkapi susunan roda gigi."
+      },
+      {
+        "key": "G-v19-robotika-kata-2",
+        "lokasi": "Radio Kresek",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Susun pesan darurat yang jelas."
+      },
+      {
+        "key": "G-v19-robotika-explorer-2",
+        "lokasi": "Hanggar Lebah",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Arahkan drone kuning ke tempat mendarat."
+      },
+      {
+        "key": "G-v19-robotika-sains-2",
+        "lokasi": "Inti Kilat",
+        "mapel": "Sains",
+        "konteks": "Cari penyebab lampu tidak menyala."
+      },
+      {
+        "key": "G-v19-robotika-harmoni-2",
+        "lokasi": "Bengkel Rukun",
+        "mapel": "Pancasila",
+        "konteks": "Bagi pekerjaan memperbaiki Bip."
+      }
+    ]
+  },
+  {
+    "file": "kerajaan-2.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-kerajaan-angka-2",
+        "lokasi": "Menara Dentang",
+        "mapel": "Matematika",
+        "konteks": "Cari tahu kapan pesta dimulai."
+      },
+      {
+        "key": "G-v19-kerajaan-kata-2",
+        "lokasi": "Teater Beludru",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan tokoh utama cerita boneka."
+      },
+      {
+        "key": "G-v19-kerajaan-explorer-2",
+        "lokasi": "Gerbang Naga",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami kata sandi penjaga istana."
+      },
+      {
+        "key": "G-v19-kerajaan-sains-2",
+        "lokasi": "Danau Cermin",
+        "mapel": "Sains",
+        "konteks": "Cari tahu mengapa tampak dua bulan."
+      },
+      {
+        "key": "G-v19-kerajaan-harmoni-2",
+        "lokasi": "Meja Bundar",
+        "mapel": "Pancasila",
+        "konteks": "Bantu para tamu memilih acara."
+      }
+    ]
+  },
+  {
+    "file": "transportasi-2.json",
+    "kostum": "Masinis Koko",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-transportasi-angka-2",
+        "lokasi": "Peron Uap",
+        "mapel": "Matematika",
+        "konteks": "Hitung waktu perjalanan kereta."
+      },
+      {
+        "key": "G-v19-transportasi-kata-2",
+        "lokasi": "Halte Pelangi",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pengumuman sopir bus."
+      },
+      {
+        "key": "G-v19-transportasi-explorer-2",
+        "lokasi": "Bandara Awan",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk menuju pesawat."
+      },
+      {
+        "key": "G-v19-transportasi-sains-2",
+        "lokasi": "Rel Kilat",
+        "mapel": "Sains",
+        "konteks": "Selidiki rahasia kereta magnet."
+      },
+      {
+        "key": "G-v19-transportasi-harmoni-2",
+        "lokasi": "Feri Jingga",
+        "mapel": "Pancasila",
+        "konteks": "Bantu penumpang berganti kapal."
+      }
+    ]
+  },
+  {
+    "file": "laboratorium-2.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-laboratorium-angka-2",
+        "lokasi": "Neraca Ajaib",
+        "mapel": "Matematika",
+        "konteks": "Buat kedua sisi neraca seimbang."
+      },
+      {
+        "key": "G-v19-laboratorium-kata-2",
+        "lokasi": "Mesin Catat",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Ketik hasil pengamatan yang tepat."
+      },
+      {
+        "key": "G-v19-laboratorium-explorer-2",
+        "lokasi": "Kubah Bintang",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk dari pengamat langit."
+      },
+      {
+        "key": "G-v19-laboratorium-sains-2",
+        "lokasi": "Lab Es Lumer",
+        "mapel": "Sains",
+        "konteks": "Amati es saat menerima panas."
+      },
+      {
+        "key": "G-v19-laboratorium-harmoni-2",
+        "lokasi": "Studio Warna",
+        "mapel": "Pancasila",
+        "konteks": "Sepakati cara membandingkan hasil kelompok."
+      }
+    ]
+  },
+  {
+    "file": "orbit-4.json",
+    "kostum": "Astronot Koko",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-orbit-angka-4",
+        "lokasi": "Planet Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung persediaan dan periksa jalur penerbangan Koko."
+      },
+      {
+        "key": "G-v19-orbit-kata-4",
+        "lokasi": "Planet Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca petunjuk dan pecahkan pesan di perpustakaan planet."
+      },
+      {
+        "key": "G-v19-orbit-explorer-4",
+        "lokasi": "Planet Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk menyapa teman dari galaksi lain."
+      },
+      {
+        "key": "G-v19-orbit-sains-4",
+        "lokasi": "Planet Sains",
+        "mapel": "IPAS",
+        "konteks": "Amati alam dan bantu Koko menguji dugaan di laboratorium."
+      },
+      {
+        "key": "G-v19-orbit-harmoni-4",
+        "lokasi": "Planet Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu teman satu tim membuat keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "laut-4.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-laut-angka-4",
+        "lokasi": "Karang Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung mutiara dan tentukan jalur kapal selam Koko."
+      },
+      {
+        "key": "G-v19-laut-kata-4",
+        "lokasi": "Karang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan dalam botol di antara terumbu karang."
+      },
+      {
+        "key": "G-v19-laut-explorer-4",
+        "lokasi": "Karang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu kapal selam kuning."
+      },
+      {
+        "key": "G-v19-laut-sains-4",
+        "lokasi": "Karang Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu rahasia alam di laboratorium bawah laut."
+      },
+      {
+        "key": "G-v19-laut-harmoni-4",
+        "lokasi": "Karang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu para penyelam bekerja sama menjaga terumbu karang."
+      }
+    ]
+  },
+  {
+    "file": "rimba-4.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-rimba-angka-4",
+        "lokasi": "Pohon Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung biji dan susun pola daun bersama Koko."
+      },
+      {
+        "key": "G-v19-rimba-kata-4",
+        "lokasi": "Pohon Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan cerita baru di antara dahan perpustakaan rimba."
+      },
+      {
+        "key": "G-v19-rimba-explorer-4",
+        "lokasi": "Pohon Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu penerbangan di atas hutan."
+      },
+      {
+        "key": "G-v19-rimba-sains-4",
+        "lokasi": "Pohon Sains",
+        "mapel": "IPAS",
+        "konteks": "Selidiki alam di bawah rindangnya pohon ungu."
+      },
+      {
+        "key": "G-v19-rimba-harmoni-4",
+        "lokasi": "Pohon Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Ajak teman merawat rumah bersama di tengah rimba."
+      }
+    ]
+  },
+  {
+    "file": "es-4.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-es-angka-4",
+        "lokasi": "Igloo Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung balok salju untuk membangun igloo bersama Koko."
+      },
+      {
+        "key": "G-v19-es-kata-4",
+        "lokasi": "Igloo Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan yang tersimpan di perpustakaan salju."
+      },
+      {
+        "key": "G-v19-es-explorer-4",
+        "lokasi": "Igloo Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Bantu pilot menyampaikan pesan dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-es-sains-4",
+        "lokasi": "Igloo Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu cara kerja alam di laboratorium es."
+      },
+      {
+        "key": "G-v19-es-harmoni-4",
+        "lokasi": "Igloo Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bekerja sama menyiapkan tempat berteduh bagi tim ekspedisi."
+      }
+    ]
+  },
+  {
+    "file": "nusantara-4.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-nusantara-angka-4",
+        "lokasi": "Rumah Gadang",
+        "mapel": "Matematika",
+        "konteks": "Perhatikan atap yang melengkung dan meruncing. Bagian itu disebut gonjong. Jumlah gonjong bisa berbeda pada tiap Rumah Gadang."
+      },
+      {
+        "key": "G-v19-nusantara-kata-4",
+        "lokasi": "Tongkonan",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Lihat kedua ujung atap Tongkonan yang menjulang. Lengkungnya mirip perahu. Di bawahnya, tiang-tiang kayu menopang lantai rumah."
+      },
+      {
+        "key": "G-v19-nusantara-explorer-4",
+        "lokasi": "Honai",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Honai memiliki dinding kayu yang melingkar dan atap jerami yang tebal. Bentuk rumah ini membantu penghuninya tetap hangat saat udara di luar dingin."
+      },
+      {
+        "key": "G-v19-nusantara-sains-4",
+        "lokasi": "Joglo",
+        "mapel": "Sains",
+        "konteks": "Bagian tengah atap Joglo lebih tinggi daripada tepinya. Empat tiang utama di tengah bangunan disebut saka guru. Tiang itu membantu menyangga atap."
+      },
+      {
+        "key": "G-v19-nusantara-harmoni-4",
+        "lokasi": "Rumah Betang",
+        "mapel": "Pancasila",
+        "konteks": "Rumah Betang berbentuk panjang dan berdiri di atas tiang. Beberapa keluarga bisa tinggal bersama di dalamnya. Mereka bekerja sama dan saling menghargai."
+      }
+    ]
+  },
+  {
+    "file": "surya-4.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-surya-angka-4",
+        "lokasi": "Bintang Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan teka-teki angka di istana emas Koko."
+      },
+      {
+        "key": "G-v19-surya-kata-4",
+        "lokasi": "Bintang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca kisah yang tersimpan di halaman buku zamrud."
+      },
+      {
+        "key": "G-v19-surya-explorer-4",
+        "lokasi": "Bintang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kirim pesan dalam bahasa Inggris kepada penjelajah langit."
+      },
+      {
+        "key": "G-v19-surya-sains-4",
+        "lokasi": "Bintang Sains",
+        "mapel": "IPAS",
+        "konteks": "Lakukan penyelidikan dari menara Bintang Sains."
+      },
+      {
+        "key": "G-v19-surya-harmoni-4",
+        "lokasi": "Bintang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu warga Istana Senja mengambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "prasejarah-4.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-prasejarah-angka-4",
+        "lokasi": "Sarang Bintik",
+        "mapel": "Matematika",
+        "konteks": "Hitung telur yang belum menetas."
+      },
+      {
+        "key": "G-v19-prasejarah-kata-4",
+        "lokasi": "Gua Gema",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Panggil Dino dari mulut gua."
+      },
+      {
+        "key": "G-v19-prasejarah-explorer-4",
+        "lokasi": "Air Terjun Giok",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami pesan dari seberang air."
+      },
+      {
+        "key": "G-v19-prasejarah-sains-4",
+        "lokasi": "Tapak Raksasa",
+        "mapel": "Sains",
+        "konteks": "Baca jejak di tanah liat."
+      },
+      {
+        "key": "G-v19-prasejarah-harmoni-4",
+        "lokasi": "Telaga Tanduk",
+        "mapel": "Pancasila",
+        "konteks": "Bantu dua kawanan minum bersama."
+      }
+    ]
+  },
+  {
+    "file": "pertanian-4.json",
+    "kostum": "Petani Koko",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-pertanian-angka-4",
+        "lokasi": "Kincir Emas",
+        "mapel": "Matematika",
+        "konteks": "Isi semua karung dengan hasil gilingan."
+      },
+      {
+        "key": "G-v19-pertanian-kata-4",
+        "lokasi": "Pohon Pendongeng",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan kata yang hilang dari cerita pohon apel."
+      },
+      {
+        "key": "G-v19-pertanian-explorer-4",
+        "lokasi": "Pasar Pelangi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Layani pembeli pertama hari ini."
+      },
+      {
+        "key": "G-v19-pertanian-sains-4",
+        "lokasi": "Rumah Embun",
+        "mapel": "Sains",
+        "konteks": "Selidiki titik air di kaca rumah bibit."
+      },
+      {
+        "key": "G-v19-pertanian-harmoni-4",
+        "lokasi": "Titian Bebek",
+        "mapel": "Pancasila",
+        "konteks": "Buka jalan bagi rombongan anak bebek."
+      }
+    ]
+  },
+  {
+    "file": "bajak-4.json",
+    "kostum": "Kapten Koko",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-bajak-angka-4",
+        "lokasi": "Peti Ombak",
+        "mapel": "Matematika",
+        "konteks": "Bagikan koin dari peti yang terdampar."
+      },
+      {
+        "key": "G-v19-bajak-kata-4",
+        "lokasi": "Pos Botol",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan rahasia dari dalam botol."
+      },
+      {
+        "key": "G-v19-bajak-explorer-4",
+        "lokasi": "Mercusuar Rubi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Terjemahkan aba-aba penjaga suar."
+      },
+      {
+        "key": "G-v19-bajak-sains-4",
+        "lokasi": "Layar Ungu",
+        "mapel": "Sains",
+        "konteks": "Bantu kapal meninggalkan teluk."
+      },
+      {
+        "key": "G-v19-bajak-harmoni-4",
+        "lokasi": "Dermaga Kembar",
+        "mapel": "Pancasila",
+        "konteks": "Atur dua perahu yang ingin merapat."
+      }
+    ]
+  },
+  {
+    "file": "robotika-4.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-robotika-angka-4",
+        "lokasi": "Pabrik Gerigi",
+        "mapel": "Matematika",
+        "konteks": "Lengkapi susunan roda gigi."
+      },
+      {
+        "key": "G-v19-robotika-kata-4",
+        "lokasi": "Radio Kresek",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Susun pesan darurat yang jelas."
+      },
+      {
+        "key": "G-v19-robotika-explorer-4",
+        "lokasi": "Hanggar Lebah",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Arahkan drone kuning ke tempat mendarat."
+      },
+      {
+        "key": "G-v19-robotika-sains-4",
+        "lokasi": "Inti Kilat",
+        "mapel": "Sains",
+        "konteks": "Cari penyebab lampu tidak menyala."
+      },
+      {
+        "key": "G-v19-robotika-harmoni-4",
+        "lokasi": "Bengkel Rukun",
+        "mapel": "Pancasila",
+        "konteks": "Bagi pekerjaan memperbaiki Bip."
+      }
+    ]
+  },
+  {
+    "file": "kerajaan-4.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-kerajaan-angka-4",
+        "lokasi": "Menara Dentang",
+        "mapel": "Matematika",
+        "konteks": "Cari tahu kapan pesta dimulai."
+      },
+      {
+        "key": "G-v19-kerajaan-kata-4",
+        "lokasi": "Teater Beludru",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan tokoh utama cerita boneka."
+      },
+      {
+        "key": "G-v19-kerajaan-explorer-4",
+        "lokasi": "Gerbang Naga",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami kata sandi penjaga istana."
+      },
+      {
+        "key": "G-v19-kerajaan-sains-4",
+        "lokasi": "Danau Cermin",
+        "mapel": "Sains",
+        "konteks": "Cari tahu mengapa tampak dua bulan."
+      },
+      {
+        "key": "G-v19-kerajaan-harmoni-4",
+        "lokasi": "Meja Bundar",
+        "mapel": "Pancasila",
+        "konteks": "Bantu para tamu memilih acara."
+      }
+    ]
+  },
+  {
+    "file": "transportasi-4.json",
+    "kostum": "Masinis Koko",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-transportasi-angka-4",
+        "lokasi": "Peron Uap",
+        "mapel": "Matematika",
+        "konteks": "Hitung waktu perjalanan kereta."
+      },
+      {
+        "key": "G-v19-transportasi-kata-4",
+        "lokasi": "Halte Pelangi",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pengumuman sopir bus."
+      },
+      {
+        "key": "G-v19-transportasi-explorer-4",
+        "lokasi": "Bandara Awan",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk menuju pesawat."
+      },
+      {
+        "key": "G-v19-transportasi-sains-4",
+        "lokasi": "Rel Kilat",
+        "mapel": "Sains",
+        "konteks": "Selidiki rahasia kereta magnet."
+      },
+      {
+        "key": "G-v19-transportasi-harmoni-4",
+        "lokasi": "Feri Jingga",
+        "mapel": "Pancasila",
+        "konteks": "Bantu penumpang berganti kapal."
+      }
+    ]
+  },
+  {
+    "file": "laboratorium-4.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-laboratorium-angka-4",
+        "lokasi": "Neraca Ajaib",
+        "mapel": "Matematika",
+        "konteks": "Buat kedua sisi neraca seimbang."
+      },
+      {
+        "key": "G-v19-laboratorium-kata-4",
+        "lokasi": "Mesin Catat",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Ketik hasil pengamatan yang tepat."
+      },
+      {
+        "key": "G-v19-laboratorium-explorer-4",
+        "lokasi": "Kubah Bintang",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk dari pengamat langit."
+      },
+      {
+        "key": "G-v19-laboratorium-sains-4",
+        "lokasi": "Lab Es Lumer",
+        "mapel": "Sains",
+        "konteks": "Amati es saat menerima panas."
+      },
+      {
+        "key": "G-v19-laboratorium-harmoni-4",
+        "lokasi": "Studio Warna",
+        "mapel": "Pancasila",
+        "konteks": "Sepakati cara membandingkan hasil kelompok."
+      }
+    ]
+  },
+  {
+    "file": "orbit-5.json",
+    "kostum": "Astronot Koko",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-orbit-angka-5",
+        "lokasi": "Planet Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung persediaan dan periksa jalur penerbangan Koko."
+      },
+      {
+        "key": "G-v19-orbit-kata-5",
+        "lokasi": "Planet Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca petunjuk dan pecahkan pesan di perpustakaan planet."
+      },
+      {
+        "key": "G-v19-orbit-explorer-5",
+        "lokasi": "Planet Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk menyapa teman dari galaksi lain."
+      },
+      {
+        "key": "G-v19-orbit-sains-5",
+        "lokasi": "Planet Sains",
+        "mapel": "IPAS",
+        "konteks": "Amati alam dan bantu Koko menguji dugaan di laboratorium."
+      },
+      {
+        "key": "G-v19-orbit-harmoni-5",
+        "lokasi": "Planet Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu teman satu tim membuat keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "laut-5.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-laut-angka-5",
+        "lokasi": "Karang Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung mutiara dan tentukan jalur kapal selam Koko."
+      },
+      {
+        "key": "G-v19-laut-kata-5",
+        "lokasi": "Karang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan dalam botol di antara terumbu karang."
+      },
+      {
+        "key": "G-v19-laut-explorer-5",
+        "lokasi": "Karang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu kapal selam kuning."
+      },
+      {
+        "key": "G-v19-laut-sains-5",
+        "lokasi": "Karang Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu rahasia alam di laboratorium bawah laut."
+      },
+      {
+        "key": "G-v19-laut-harmoni-5",
+        "lokasi": "Karang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu para penyelam bekerja sama menjaga terumbu karang."
+      }
+    ]
+  },
+  {
+    "file": "rimba-5.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-rimba-angka-5",
+        "lokasi": "Pohon Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung biji dan susun pola daun bersama Koko."
+      },
+      {
+        "key": "G-v19-rimba-kata-5",
+        "lokasi": "Pohon Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan cerita baru di antara dahan perpustakaan rimba."
+      },
+      {
+        "key": "G-v19-rimba-explorer-5",
+        "lokasi": "Pohon Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu penerbangan di atas hutan."
+      },
+      {
+        "key": "G-v19-rimba-sains-5",
+        "lokasi": "Pohon Sains",
+        "mapel": "IPAS",
+        "konteks": "Selidiki alam di bawah rindangnya pohon ungu."
+      },
+      {
+        "key": "G-v19-rimba-harmoni-5",
+        "lokasi": "Pohon Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Ajak teman merawat rumah bersama di tengah rimba."
+      }
+    ]
+  },
+  {
+    "file": "es-5.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-es-angka-5",
+        "lokasi": "Igloo Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung balok salju untuk membangun igloo bersama Koko."
+      },
+      {
+        "key": "G-v19-es-kata-5",
+        "lokasi": "Igloo Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan yang tersimpan di perpustakaan salju."
+      },
+      {
+        "key": "G-v19-es-explorer-5",
+        "lokasi": "Igloo Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Bantu pilot menyampaikan pesan dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-es-sains-5",
+        "lokasi": "Igloo Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu cara kerja alam di laboratorium es."
+      },
+      {
+        "key": "G-v19-es-harmoni-5",
+        "lokasi": "Igloo Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bekerja sama menyiapkan tempat berteduh bagi tim ekspedisi."
+      }
+    ]
+  },
+  {
+    "file": "nusantara-5.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-nusantara-angka-5",
+        "lokasi": "Rumah Gadang",
+        "mapel": "Matematika",
+        "konteks": "Perhatikan atap yang melengkung dan meruncing. Bagian itu disebut gonjong. Jumlah gonjong bisa berbeda pada tiap Rumah Gadang."
+      },
+      {
+        "key": "G-v19-nusantara-kata-5",
+        "lokasi": "Tongkonan",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Lihat kedua ujung atap Tongkonan yang menjulang. Lengkungnya mirip perahu. Di bawahnya, tiang-tiang kayu menopang lantai rumah."
+      },
+      {
+        "key": "G-v19-nusantara-explorer-5",
+        "lokasi": "Honai",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Honai memiliki dinding kayu yang melingkar dan atap jerami yang tebal. Bentuk rumah ini membantu penghuninya tetap hangat saat udara di luar dingin."
+      },
+      {
+        "key": "G-v19-nusantara-sains-5",
+        "lokasi": "Joglo",
+        "mapel": "Sains",
+        "konteks": "Bagian tengah atap Joglo lebih tinggi daripada tepinya. Empat tiang utama di tengah bangunan disebut saka guru. Tiang itu membantu menyangga atap."
+      },
+      {
+        "key": "G-v19-nusantara-harmoni-5",
+        "lokasi": "Rumah Betang",
+        "mapel": "Pancasila",
+        "konteks": "Rumah Betang berbentuk panjang dan berdiri di atas tiang. Beberapa keluarga bisa tinggal bersama di dalamnya. Mereka bekerja sama dan saling menghargai."
+      }
+    ]
+  },
+  {
+    "file": "surya-5.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-surya-angka-5",
+        "lokasi": "Bintang Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan teka-teki angka di istana emas Koko."
+      },
+      {
+        "key": "G-v19-surya-kata-5",
+        "lokasi": "Bintang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca kisah yang tersimpan di halaman buku zamrud."
+      },
+      {
+        "key": "G-v19-surya-explorer-5",
+        "lokasi": "Bintang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kirim pesan dalam bahasa Inggris kepada penjelajah langit."
+      },
+      {
+        "key": "G-v19-surya-sains-5",
+        "lokasi": "Bintang Sains",
+        "mapel": "IPAS",
+        "konteks": "Lakukan penyelidikan dari menara Bintang Sains."
+      },
+      {
+        "key": "G-v19-surya-harmoni-5",
+        "lokasi": "Bintang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu warga Istana Senja mengambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "prasejarah-5.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-prasejarah-angka-5",
+        "lokasi": "Sarang Bintik",
+        "mapel": "Matematika",
+        "konteks": "Hitung telur yang belum menetas."
+      },
+      {
+        "key": "G-v19-prasejarah-kata-5",
+        "lokasi": "Gua Gema",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Panggil Dino dari mulut gua."
+      },
+      {
+        "key": "G-v19-prasejarah-explorer-5",
+        "lokasi": "Air Terjun Giok",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami pesan dari seberang air."
+      },
+      {
+        "key": "G-v19-prasejarah-sains-5",
+        "lokasi": "Tapak Raksasa",
+        "mapel": "Sains",
+        "konteks": "Baca jejak di tanah liat."
+      },
+      {
+        "key": "G-v19-prasejarah-harmoni-5",
+        "lokasi": "Telaga Tanduk",
+        "mapel": "Pancasila",
+        "konteks": "Bantu dua kawanan minum bersama."
+      }
+    ]
+  },
+  {
+    "file": "pertanian-5.json",
+    "kostum": "Petani Koko",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-pertanian-angka-5",
+        "lokasi": "Kincir Emas",
+        "mapel": "Matematika",
+        "konteks": "Isi semua karung dengan hasil gilingan."
+      },
+      {
+        "key": "G-v19-pertanian-kata-5",
+        "lokasi": "Pohon Pendongeng",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan kata yang hilang dari cerita pohon apel."
+      },
+      {
+        "key": "G-v19-pertanian-explorer-5",
+        "lokasi": "Pasar Pelangi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Layani pembeli pertama hari ini."
+      },
+      {
+        "key": "G-v19-pertanian-sains-5",
+        "lokasi": "Rumah Embun",
+        "mapel": "Sains",
+        "konteks": "Selidiki titik air di kaca rumah bibit."
+      },
+      {
+        "key": "G-v19-pertanian-harmoni-5",
+        "lokasi": "Titian Bebek",
+        "mapel": "Pancasila",
+        "konteks": "Buka jalan bagi rombongan anak bebek."
+      }
+    ]
+  },
+  {
+    "file": "bajak-5.json",
+    "kostum": "Kapten Koko",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-bajak-angka-5",
+        "lokasi": "Peti Ombak",
+        "mapel": "Matematika",
+        "konteks": "Bagikan koin dari peti yang terdampar."
+      },
+      {
+        "key": "G-v19-bajak-kata-5",
+        "lokasi": "Pos Botol",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan rahasia dari dalam botol."
+      },
+      {
+        "key": "G-v19-bajak-explorer-5",
+        "lokasi": "Mercusuar Rubi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Terjemahkan aba-aba penjaga suar."
+      },
+      {
+        "key": "G-v19-bajak-sains-5",
+        "lokasi": "Layar Ungu",
+        "mapel": "Sains",
+        "konteks": "Bantu kapal meninggalkan teluk."
+      },
+      {
+        "key": "G-v19-bajak-harmoni-5",
+        "lokasi": "Dermaga Kembar",
+        "mapel": "Pancasila",
+        "konteks": "Atur dua perahu yang ingin merapat."
+      }
+    ]
+  },
+  {
+    "file": "robotika-5.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-robotika-angka-5",
+        "lokasi": "Pabrik Gerigi",
+        "mapel": "Matematika",
+        "konteks": "Lengkapi susunan roda gigi."
+      },
+      {
+        "key": "G-v19-robotika-kata-5",
+        "lokasi": "Radio Kresek",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Susun pesan darurat yang jelas."
+      },
+      {
+        "key": "G-v19-robotika-explorer-5",
+        "lokasi": "Hanggar Lebah",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Arahkan drone kuning ke tempat mendarat."
+      },
+      {
+        "key": "G-v19-robotika-sains-5",
+        "lokasi": "Inti Kilat",
+        "mapel": "Sains",
+        "konteks": "Cari penyebab lampu tidak menyala."
+      },
+      {
+        "key": "G-v19-robotika-harmoni-5",
+        "lokasi": "Bengkel Rukun",
+        "mapel": "Pancasila",
+        "konteks": "Bagi pekerjaan memperbaiki Bip."
+      }
+    ]
+  },
+  {
+    "file": "kerajaan-5.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-kerajaan-angka-5",
+        "lokasi": "Menara Dentang",
+        "mapel": "Matematika",
+        "konteks": "Cari tahu kapan pesta dimulai."
+      },
+      {
+        "key": "G-v19-kerajaan-kata-5",
+        "lokasi": "Teater Beludru",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan tokoh utama cerita boneka."
+      },
+      {
+        "key": "G-v19-kerajaan-explorer-5",
+        "lokasi": "Gerbang Naga",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami kata sandi penjaga istana."
+      },
+      {
+        "key": "G-v19-kerajaan-sains-5",
+        "lokasi": "Danau Cermin",
+        "mapel": "Sains",
+        "konteks": "Cari tahu mengapa tampak dua bulan."
+      },
+      {
+        "key": "G-v19-kerajaan-harmoni-5",
+        "lokasi": "Meja Bundar",
+        "mapel": "Pancasila",
+        "konteks": "Bantu para tamu memilih acara."
+      }
+    ]
+  },
+  {
+    "file": "transportasi-5.json",
+    "kostum": "Masinis Koko",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-transportasi-angka-5",
+        "lokasi": "Peron Uap",
+        "mapel": "Matematika",
+        "konteks": "Hitung waktu perjalanan kereta."
+      },
+      {
+        "key": "G-v19-transportasi-kata-5",
+        "lokasi": "Halte Pelangi",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pengumuman sopir bus."
+      },
+      {
+        "key": "G-v19-transportasi-explorer-5",
+        "lokasi": "Bandara Awan",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk menuju pesawat."
+      },
+      {
+        "key": "G-v19-transportasi-sains-5",
+        "lokasi": "Rel Kilat",
+        "mapel": "Sains",
+        "konteks": "Selidiki rahasia kereta magnet."
+      },
+      {
+        "key": "G-v19-transportasi-harmoni-5",
+        "lokasi": "Feri Jingga",
+        "mapel": "Pancasila",
+        "konteks": "Bantu penumpang berganti kapal."
+      }
+    ]
+  },
+  {
+    "file": "laboratorium-5.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-laboratorium-angka-5",
+        "lokasi": "Neraca Ajaib",
+        "mapel": "Matematika",
+        "konteks": "Buat kedua sisi neraca seimbang."
+      },
+      {
+        "key": "G-v19-laboratorium-kata-5",
+        "lokasi": "Mesin Catat",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Ketik hasil pengamatan yang tepat."
+      },
+      {
+        "key": "G-v19-laboratorium-explorer-5",
+        "lokasi": "Kubah Bintang",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk dari pengamat langit."
+      },
+      {
+        "key": "G-v19-laboratorium-sains-5",
+        "lokasi": "Lab Es Lumer",
+        "mapel": "Sains",
+        "konteks": "Amati es saat menerima panas."
+      },
+      {
+        "key": "G-v19-laboratorium-harmoni-5",
+        "lokasi": "Studio Warna",
+        "mapel": "Pancasila",
+        "konteks": "Sepakati cara membandingkan hasil kelompok."
+      }
+    ]
+  },
+  {
+    "file": "orbit-6.json",
+    "kostum": "Astronot Koko",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-orbit-angka-6",
+        "lokasi": "Planet Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung persediaan dan periksa jalur penerbangan Koko."
+      },
+      {
+        "key": "G-v19-orbit-kata-6",
+        "lokasi": "Planet Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca petunjuk dan pecahkan pesan di perpustakaan planet."
+      },
+      {
+        "key": "G-v19-orbit-explorer-6",
+        "lokasi": "Planet Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk menyapa teman dari galaksi lain."
+      },
+      {
+        "key": "G-v19-orbit-sains-6",
+        "lokasi": "Planet Sains",
+        "mapel": "IPAS",
+        "konteks": "Amati alam dan bantu Koko menguji dugaan di laboratorium."
+      },
+      {
+        "key": "G-v19-orbit-harmoni-6",
+        "lokasi": "Planet Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu teman satu tim membuat keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "laut-6.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-laut-angka-6",
+        "lokasi": "Karang Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung mutiara dan tentukan jalur kapal selam Koko."
+      },
+      {
+        "key": "G-v19-laut-kata-6",
+        "lokasi": "Karang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan dalam botol di antara terumbu karang."
+      },
+      {
+        "key": "G-v19-laut-explorer-6",
+        "lokasi": "Karang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu kapal selam kuning."
+      },
+      {
+        "key": "G-v19-laut-sains-6",
+        "lokasi": "Karang Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu rahasia alam di laboratorium bawah laut."
+      },
+      {
+        "key": "G-v19-laut-harmoni-6",
+        "lokasi": "Karang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu para penyelam bekerja sama menjaga terumbu karang."
+      }
+    ]
+  },
+  {
+    "file": "rimba-6.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-rimba-angka-6",
+        "lokasi": "Pohon Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung biji dan susun pola daun bersama Koko."
+      },
+      {
+        "key": "G-v19-rimba-kata-6",
+        "lokasi": "Pohon Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan cerita baru di antara dahan perpustakaan rimba."
+      },
+      {
+        "key": "G-v19-rimba-explorer-6",
+        "lokasi": "Pohon Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu penerbangan di atas hutan."
+      },
+      {
+        "key": "G-v19-rimba-sains-6",
+        "lokasi": "Pohon Sains",
+        "mapel": "IPAS",
+        "konteks": "Selidiki alam di bawah rindangnya pohon ungu."
+      },
+      {
+        "key": "G-v19-rimba-harmoni-6",
+        "lokasi": "Pohon Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Ajak teman merawat rumah bersama di tengah rimba."
+      }
+    ]
+  },
+  {
+    "file": "es-6.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-es-angka-6",
+        "lokasi": "Igloo Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung balok salju untuk membangun igloo bersama Koko."
+      },
+      {
+        "key": "G-v19-es-kata-6",
+        "lokasi": "Igloo Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan yang tersimpan di perpustakaan salju."
+      },
+      {
+        "key": "G-v19-es-explorer-6",
+        "lokasi": "Igloo Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Bantu pilot menyampaikan pesan dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-es-sains-6",
+        "lokasi": "Igloo Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu cara kerja alam di laboratorium es."
+      },
+      {
+        "key": "G-v19-es-harmoni-6",
+        "lokasi": "Igloo Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bekerja sama menyiapkan tempat berteduh bagi tim ekspedisi."
+      }
+    ]
+  },
+  {
+    "file": "nusantara-6.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-nusantara-angka-6",
+        "lokasi": "Rumah Gadang",
+        "mapel": "Matematika",
+        "konteks": "Perhatikan atap yang melengkung dan meruncing. Bagian itu disebut gonjong. Jumlah gonjong bisa berbeda pada tiap Rumah Gadang."
+      },
+      {
+        "key": "G-v19-nusantara-kata-6",
+        "lokasi": "Tongkonan",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Lihat kedua ujung atap Tongkonan yang menjulang. Lengkungnya mirip perahu. Di bawahnya, tiang-tiang kayu menopang lantai rumah."
+      },
+      {
+        "key": "G-v19-nusantara-explorer-6",
+        "lokasi": "Honai",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Honai memiliki dinding kayu yang melingkar dan atap jerami yang tebal. Bentuk rumah ini membantu penghuninya tetap hangat saat udara di luar dingin."
+      },
+      {
+        "key": "G-v19-nusantara-sains-6",
+        "lokasi": "Joglo",
+        "mapel": "Sains",
+        "konteks": "Bagian tengah atap Joglo lebih tinggi daripada tepinya. Empat tiang utama di tengah bangunan disebut saka guru. Tiang itu membantu menyangga atap."
+      },
+      {
+        "key": "G-v19-nusantara-harmoni-6",
+        "lokasi": "Rumah Betang",
+        "mapel": "Pancasila",
+        "konteks": "Rumah Betang berbentuk panjang dan berdiri di atas tiang. Beberapa keluarga bisa tinggal bersama di dalamnya. Mereka bekerja sama dan saling menghargai."
+      }
+    ]
+  },
+  {
+    "file": "surya-6.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-surya-angka-6",
+        "lokasi": "Bintang Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan teka-teki angka di istana emas Koko."
+      },
+      {
+        "key": "G-v19-surya-kata-6",
+        "lokasi": "Bintang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca kisah yang tersimpan di halaman buku zamrud."
+      },
+      {
+        "key": "G-v19-surya-explorer-6",
+        "lokasi": "Bintang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kirim pesan dalam bahasa Inggris kepada penjelajah langit."
+      },
+      {
+        "key": "G-v19-surya-sains-6",
+        "lokasi": "Bintang Sains",
+        "mapel": "IPAS",
+        "konteks": "Lakukan penyelidikan dari menara Bintang Sains."
+      },
+      {
+        "key": "G-v19-surya-harmoni-6",
+        "lokasi": "Bintang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu warga Istana Senja mengambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "prasejarah-6.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-prasejarah-angka-6",
+        "lokasi": "Sarang Bintik",
+        "mapel": "Matematika",
+        "konteks": "Hitung telur yang belum menetas."
+      },
+      {
+        "key": "G-v19-prasejarah-kata-6",
+        "lokasi": "Gua Gema",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Panggil Dino dari mulut gua."
+      },
+      {
+        "key": "G-v19-prasejarah-explorer-6",
+        "lokasi": "Air Terjun Giok",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami pesan dari seberang air."
+      },
+      {
+        "key": "G-v19-prasejarah-sains-6",
+        "lokasi": "Tapak Raksasa",
+        "mapel": "Sains",
+        "konteks": "Baca jejak di tanah liat."
+      },
+      {
+        "key": "G-v19-prasejarah-harmoni-6",
+        "lokasi": "Telaga Tanduk",
+        "mapel": "Pancasila",
+        "konteks": "Bantu dua kawanan minum bersama."
+      }
+    ]
+  },
+  {
+    "file": "pertanian-6.json",
+    "kostum": "Petani Koko",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-pertanian-angka-6",
+        "lokasi": "Kincir Emas",
+        "mapel": "Matematika",
+        "konteks": "Isi semua karung dengan hasil gilingan."
+      },
+      {
+        "key": "G-v19-pertanian-kata-6",
+        "lokasi": "Pohon Pendongeng",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan kata yang hilang dari cerita pohon apel."
+      },
+      {
+        "key": "G-v19-pertanian-explorer-6",
+        "lokasi": "Pasar Pelangi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Layani pembeli pertama hari ini."
+      },
+      {
+        "key": "G-v19-pertanian-sains-6",
+        "lokasi": "Rumah Embun",
+        "mapel": "Sains",
+        "konteks": "Selidiki titik air di kaca rumah bibit."
+      },
+      {
+        "key": "G-v19-pertanian-harmoni-6",
+        "lokasi": "Titian Bebek",
+        "mapel": "Pancasila",
+        "konteks": "Buka jalan bagi rombongan anak bebek."
+      }
+    ]
+  },
+  {
+    "file": "bajak-6.json",
+    "kostum": "Kapten Koko",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-bajak-angka-6",
+        "lokasi": "Peti Ombak",
+        "mapel": "Matematika",
+        "konteks": "Bagikan koin dari peti yang terdampar."
+      },
+      {
+        "key": "G-v19-bajak-kata-6",
+        "lokasi": "Pos Botol",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan rahasia dari dalam botol."
+      },
+      {
+        "key": "G-v19-bajak-explorer-6",
+        "lokasi": "Mercusuar Rubi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Terjemahkan aba-aba penjaga suar."
+      },
+      {
+        "key": "G-v19-bajak-sains-6",
+        "lokasi": "Layar Ungu",
+        "mapel": "Sains",
+        "konteks": "Bantu kapal meninggalkan teluk."
+      },
+      {
+        "key": "G-v19-bajak-harmoni-6",
+        "lokasi": "Dermaga Kembar",
+        "mapel": "Pancasila",
+        "konteks": "Atur dua perahu yang ingin merapat."
+      }
+    ]
+  },
+  {
+    "file": "robotika-6.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-robotika-angka-6",
+        "lokasi": "Pabrik Gerigi",
+        "mapel": "Matematika",
+        "konteks": "Lengkapi susunan roda gigi."
+      },
+      {
+        "key": "G-v19-robotika-kata-6",
+        "lokasi": "Radio Kresek",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Susun pesan darurat yang jelas."
+      },
+      {
+        "key": "G-v19-robotika-explorer-6",
+        "lokasi": "Hanggar Lebah",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Arahkan drone kuning ke tempat mendarat."
+      },
+      {
+        "key": "G-v19-robotika-sains-6",
+        "lokasi": "Inti Kilat",
+        "mapel": "Sains",
+        "konteks": "Cari penyebab lampu tidak menyala."
+      },
+      {
+        "key": "G-v19-robotika-harmoni-6",
+        "lokasi": "Bengkel Rukun",
+        "mapel": "Pancasila",
+        "konteks": "Bagi pekerjaan memperbaiki Bip."
+      }
+    ]
+  },
+  {
+    "file": "kerajaan-6.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-kerajaan-angka-6",
+        "lokasi": "Menara Dentang",
+        "mapel": "Matematika",
+        "konteks": "Cari tahu kapan pesta dimulai."
+      },
+      {
+        "key": "G-v19-kerajaan-kata-6",
+        "lokasi": "Teater Beludru",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan tokoh utama cerita boneka."
+      },
+      {
+        "key": "G-v19-kerajaan-explorer-6",
+        "lokasi": "Gerbang Naga",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami kata sandi penjaga istana."
+      },
+      {
+        "key": "G-v19-kerajaan-sains-6",
+        "lokasi": "Danau Cermin",
+        "mapel": "Sains",
+        "konteks": "Cari tahu mengapa tampak dua bulan."
+      },
+      {
+        "key": "G-v19-kerajaan-harmoni-6",
+        "lokasi": "Meja Bundar",
+        "mapel": "Pancasila",
+        "konteks": "Bantu para tamu memilih acara."
+      }
+    ]
+  },
+  {
+    "file": "transportasi-6.json",
+    "kostum": "Masinis Koko",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-transportasi-angka-6",
+        "lokasi": "Peron Uap",
+        "mapel": "Matematika",
+        "konteks": "Hitung waktu perjalanan kereta."
+      },
+      {
+        "key": "G-v19-transportasi-kata-6",
+        "lokasi": "Halte Pelangi",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pengumuman sopir bus."
+      },
+      {
+        "key": "G-v19-transportasi-explorer-6",
+        "lokasi": "Bandara Awan",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk menuju pesawat."
+      },
+      {
+        "key": "G-v19-transportasi-sains-6",
+        "lokasi": "Rel Kilat",
+        "mapel": "Sains",
+        "konteks": "Selidiki rahasia kereta magnet."
+      },
+      {
+        "key": "G-v19-transportasi-harmoni-6",
+        "lokasi": "Feri Jingga",
+        "mapel": "Pancasila",
+        "konteks": "Bantu penumpang berganti kapal."
+      }
+    ]
+  },
+  {
+    "file": "laboratorium-6.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-laboratorium-angka-6",
+        "lokasi": "Neraca Ajaib",
+        "mapel": "Matematika",
+        "konteks": "Buat kedua sisi neraca seimbang."
+      },
+      {
+        "key": "G-v19-laboratorium-kata-6",
+        "lokasi": "Mesin Catat",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Ketik hasil pengamatan yang tepat."
+      },
+      {
+        "key": "G-v19-laboratorium-explorer-6",
+        "lokasi": "Kubah Bintang",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk dari pengamat langit."
+      },
+      {
+        "key": "G-v19-laboratorium-sains-6",
+        "lokasi": "Lab Es Lumer",
+        "mapel": "Sains",
+        "konteks": "Amati es saat menerima panas."
+      },
+      {
+        "key": "G-v19-laboratorium-harmoni-6",
+        "lokasi": "Studio Warna",
+        "mapel": "Pancasila",
+        "konteks": "Sepakati cara membandingkan hasil kelompok."
+      }
+    ]
+  },
+  {
+    "file": "orbit-7.json",
+    "kostum": "Astronot Koko",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-orbit-angka-7",
+        "lokasi": "Planet Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung persediaan dan periksa jalur penerbangan Koko."
+      },
+      {
+        "key": "G-v19-orbit-kata-7",
+        "lokasi": "Planet Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca petunjuk dan pecahkan pesan di perpustakaan planet."
+      },
+      {
+        "key": "G-v19-orbit-explorer-7",
+        "lokasi": "Planet Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk menyapa teman dari galaksi lain."
+      },
+      {
+        "key": "G-v19-orbit-sains-7",
+        "lokasi": "Planet Sains",
+        "mapel": "IPAS",
+        "konteks": "Amati alam dan bantu Koko menguji dugaan di laboratorium."
+      },
+      {
+        "key": "G-v19-orbit-harmoni-7",
+        "lokasi": "Planet Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu teman satu tim membuat keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "laut-7.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-laut-angka-7",
+        "lokasi": "Karang Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung mutiara dan tentukan jalur kapal selam Koko."
+      },
+      {
+        "key": "G-v19-laut-kata-7",
+        "lokasi": "Karang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan dalam botol di antara terumbu karang."
+      },
+      {
+        "key": "G-v19-laut-explorer-7",
+        "lokasi": "Karang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu kapal selam kuning."
+      },
+      {
+        "key": "G-v19-laut-sains-7",
+        "lokasi": "Karang Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu rahasia alam di laboratorium bawah laut."
+      },
+      {
+        "key": "G-v19-laut-harmoni-7",
+        "lokasi": "Karang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu para penyelam bekerja sama menjaga terumbu karang."
+      }
+    ]
+  },
+  {
+    "file": "rimba-7.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-rimba-angka-7",
+        "lokasi": "Pohon Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung biji dan susun pola daun bersama Koko."
+      },
+      {
+        "key": "G-v19-rimba-kata-7",
+        "lokasi": "Pohon Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan cerita baru di antara dahan perpustakaan rimba."
+      },
+      {
+        "key": "G-v19-rimba-explorer-7",
+        "lokasi": "Pohon Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu penerbangan di atas hutan."
+      },
+      {
+        "key": "G-v19-rimba-sains-7",
+        "lokasi": "Pohon Sains",
+        "mapel": "IPAS",
+        "konteks": "Selidiki alam di bawah rindangnya pohon ungu."
+      },
+      {
+        "key": "G-v19-rimba-harmoni-7",
+        "lokasi": "Pohon Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Ajak teman merawat rumah bersama di tengah rimba."
+      }
+    ]
+  },
+  {
+    "file": "es-7.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-es-angka-7",
+        "lokasi": "Igloo Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung balok salju untuk membangun igloo bersama Koko."
+      },
+      {
+        "key": "G-v19-es-kata-7",
+        "lokasi": "Igloo Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan yang tersimpan di perpustakaan salju."
+      },
+      {
+        "key": "G-v19-es-explorer-7",
+        "lokasi": "Igloo Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Bantu pilot menyampaikan pesan dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-es-sains-7",
+        "lokasi": "Igloo Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu cara kerja alam di laboratorium es."
+      },
+      {
+        "key": "G-v19-es-harmoni-7",
+        "lokasi": "Igloo Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bekerja sama menyiapkan tempat berteduh bagi tim ekspedisi."
+      }
+    ]
+  },
+  {
+    "file": "nusantara-7.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-nusantara-angka-7",
+        "lokasi": "Rumah Gadang",
+        "mapel": "Matematika",
+        "konteks": "Perhatikan atap yang melengkung dan meruncing. Bagian itu disebut gonjong. Jumlah gonjong bisa berbeda pada tiap Rumah Gadang."
+      },
+      {
+        "key": "G-v19-nusantara-kata-7",
+        "lokasi": "Tongkonan",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Lihat kedua ujung atap Tongkonan yang menjulang. Lengkungnya mirip perahu. Di bawahnya, tiang-tiang kayu menopang lantai rumah."
+      },
+      {
+        "key": "G-v19-nusantara-explorer-7",
+        "lokasi": "Honai",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Honai memiliki dinding kayu yang melingkar dan atap jerami yang tebal. Bentuk rumah ini membantu penghuninya tetap hangat saat udara di luar dingin."
+      },
+      {
+        "key": "G-v19-nusantara-sains-7",
+        "lokasi": "Joglo",
+        "mapel": "Sains",
+        "konteks": "Bagian tengah atap Joglo lebih tinggi daripada tepinya. Empat tiang utama di tengah bangunan disebut saka guru. Tiang itu membantu menyangga atap."
+      },
+      {
+        "key": "G-v19-nusantara-harmoni-7",
+        "lokasi": "Rumah Betang",
+        "mapel": "Pancasila",
+        "konteks": "Rumah Betang berbentuk panjang dan berdiri di atas tiang. Beberapa keluarga bisa tinggal bersama di dalamnya. Mereka bekerja sama dan saling menghargai."
+      }
+    ]
+  },
+  {
+    "file": "surya-7.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-surya-angka-7",
+        "lokasi": "Bintang Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan teka-teki angka di istana emas Koko."
+      },
+      {
+        "key": "G-v19-surya-kata-7",
+        "lokasi": "Bintang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca kisah yang tersimpan di halaman buku zamrud."
+      },
+      {
+        "key": "G-v19-surya-explorer-7",
+        "lokasi": "Bintang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kirim pesan dalam bahasa Inggris kepada penjelajah langit."
+      },
+      {
+        "key": "G-v19-surya-sains-7",
+        "lokasi": "Bintang Sains",
+        "mapel": "IPAS",
+        "konteks": "Lakukan penyelidikan dari menara Bintang Sains."
+      },
+      {
+        "key": "G-v19-surya-harmoni-7",
+        "lokasi": "Bintang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu warga Istana Senja mengambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "prasejarah-7.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-prasejarah-angka-7",
+        "lokasi": "Sarang Bintik",
+        "mapel": "Matematika",
+        "konteks": "Hitung telur yang belum menetas."
+      },
+      {
+        "key": "G-v19-prasejarah-kata-7",
+        "lokasi": "Gua Gema",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Panggil Dino dari mulut gua."
+      },
+      {
+        "key": "G-v19-prasejarah-explorer-7",
+        "lokasi": "Air Terjun Giok",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami pesan dari seberang air."
+      },
+      {
+        "key": "G-v19-prasejarah-sains-7",
+        "lokasi": "Tapak Raksasa",
+        "mapel": "Sains",
+        "konteks": "Baca jejak di tanah liat."
+      },
+      {
+        "key": "G-v19-prasejarah-harmoni-7",
+        "lokasi": "Telaga Tanduk",
+        "mapel": "Pancasila",
+        "konteks": "Bantu dua kawanan minum bersama."
+      }
+    ]
+  },
+  {
+    "file": "pertanian-7.json",
+    "kostum": "Petani Koko",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-pertanian-angka-7",
+        "lokasi": "Kincir Emas",
+        "mapel": "Matematika",
+        "konteks": "Isi semua karung dengan hasil gilingan."
+      },
+      {
+        "key": "G-v19-pertanian-kata-7",
+        "lokasi": "Pohon Pendongeng",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan kata yang hilang dari cerita pohon apel."
+      },
+      {
+        "key": "G-v19-pertanian-explorer-7",
+        "lokasi": "Pasar Pelangi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Layani pembeli pertama hari ini."
+      },
+      {
+        "key": "G-v19-pertanian-sains-7",
+        "lokasi": "Rumah Embun",
+        "mapel": "Sains",
+        "konteks": "Selidiki titik air di kaca rumah bibit."
+      },
+      {
+        "key": "G-v19-pertanian-harmoni-7",
+        "lokasi": "Titian Bebek",
+        "mapel": "Pancasila",
+        "konteks": "Buka jalan bagi rombongan anak bebek."
+      }
+    ]
+  },
+  {
+    "file": "bajak-7.json",
+    "kostum": "Kapten Koko",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-bajak-angka-7",
+        "lokasi": "Peti Ombak",
+        "mapel": "Matematika",
+        "konteks": "Bagikan koin dari peti yang terdampar."
+      },
+      {
+        "key": "G-v19-bajak-kata-7",
+        "lokasi": "Pos Botol",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan rahasia dari dalam botol."
+      },
+      {
+        "key": "G-v19-bajak-explorer-7",
+        "lokasi": "Mercusuar Rubi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Terjemahkan aba-aba penjaga suar."
+      },
+      {
+        "key": "G-v19-bajak-sains-7",
+        "lokasi": "Layar Ungu",
+        "mapel": "Sains",
+        "konteks": "Bantu kapal meninggalkan teluk."
+      },
+      {
+        "key": "G-v19-bajak-harmoni-7",
+        "lokasi": "Dermaga Kembar",
+        "mapel": "Pancasila",
+        "konteks": "Atur dua perahu yang ingin merapat."
+      }
+    ]
+  },
+  {
+    "file": "robotika-7.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-robotika-angka-7",
+        "lokasi": "Pabrik Gerigi",
+        "mapel": "Matematika",
+        "konteks": "Lengkapi susunan roda gigi."
+      },
+      {
+        "key": "G-v19-robotika-kata-7",
+        "lokasi": "Radio Kresek",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Susun pesan darurat yang jelas."
+      },
+      {
+        "key": "G-v19-robotika-explorer-7",
+        "lokasi": "Hanggar Lebah",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Arahkan drone kuning ke tempat mendarat."
+      },
+      {
+        "key": "G-v19-robotika-sains-7",
+        "lokasi": "Inti Kilat",
+        "mapel": "Sains",
+        "konteks": "Cari penyebab lampu tidak menyala."
+      },
+      {
+        "key": "G-v19-robotika-harmoni-7",
+        "lokasi": "Bengkel Rukun",
+        "mapel": "Pancasila",
+        "konteks": "Bagi pekerjaan memperbaiki Bip."
+      }
+    ]
+  },
+  {
+    "file": "kerajaan-7.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-kerajaan-angka-7",
+        "lokasi": "Menara Dentang",
+        "mapel": "Matematika",
+        "konteks": "Cari tahu kapan pesta dimulai."
+      },
+      {
+        "key": "G-v19-kerajaan-kata-7",
+        "lokasi": "Teater Beludru",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan tokoh utama cerita boneka."
+      },
+      {
+        "key": "G-v19-kerajaan-explorer-7",
+        "lokasi": "Gerbang Naga",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami kata sandi penjaga istana."
+      },
+      {
+        "key": "G-v19-kerajaan-sains-7",
+        "lokasi": "Danau Cermin",
+        "mapel": "Sains",
+        "konteks": "Cari tahu mengapa tampak dua bulan."
+      },
+      {
+        "key": "G-v19-kerajaan-harmoni-7",
+        "lokasi": "Meja Bundar",
+        "mapel": "Pancasila",
+        "konteks": "Bantu para tamu memilih acara."
+      }
+    ]
+  },
+  {
+    "file": "transportasi-7.json",
+    "kostum": "Masinis Koko",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-transportasi-angka-7",
+        "lokasi": "Peron Uap",
+        "mapel": "Matematika",
+        "konteks": "Hitung waktu perjalanan kereta."
+      },
+      {
+        "key": "G-v19-transportasi-kata-7",
+        "lokasi": "Halte Pelangi",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pengumuman sopir bus."
+      },
+      {
+        "key": "G-v19-transportasi-explorer-7",
+        "lokasi": "Bandara Awan",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk menuju pesawat."
+      },
+      {
+        "key": "G-v19-transportasi-sains-7",
+        "lokasi": "Rel Kilat",
+        "mapel": "Sains",
+        "konteks": "Selidiki rahasia kereta magnet."
+      },
+      {
+        "key": "G-v19-transportasi-harmoni-7",
+        "lokasi": "Feri Jingga",
+        "mapel": "Pancasila",
+        "konteks": "Bantu penumpang berganti kapal."
+      }
+    ]
+  },
+  {
+    "file": "laboratorium-7.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-laboratorium-angka-7",
+        "lokasi": "Neraca Ajaib",
+        "mapel": "Matematika",
+        "konteks": "Buat kedua sisi neraca seimbang."
+      },
+      {
+        "key": "G-v19-laboratorium-kata-7",
+        "lokasi": "Mesin Catat",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Ketik hasil pengamatan yang tepat."
+      },
+      {
+        "key": "G-v19-laboratorium-explorer-7",
+        "lokasi": "Kubah Bintang",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk dari pengamat langit."
+      },
+      {
+        "key": "G-v19-laboratorium-sains-7",
+        "lokasi": "Lab Es Lumer",
+        "mapel": "Sains",
+        "konteks": "Amati es saat menerima panas."
+      },
+      {
+        "key": "G-v19-laboratorium-harmoni-7",
+        "lokasi": "Studio Warna",
+        "mapel": "Pancasila",
+        "konteks": "Sepakati cara membandingkan hasil kelompok."
+      }
+    ]
+  },
+  {
+    "file": "orbit-8.json",
+    "kostum": "Astronot Koko",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-orbit-angka-8",
+        "lokasi": "Planet Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung persediaan dan periksa jalur penerbangan Koko."
+      },
+      {
+        "key": "G-v19-orbit-kata-8",
+        "lokasi": "Planet Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca petunjuk dan pecahkan pesan di perpustakaan planet."
+      },
+      {
+        "key": "G-v19-orbit-explorer-8",
+        "lokasi": "Planet Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk menyapa teman dari galaksi lain."
+      },
+      {
+        "key": "G-v19-orbit-sains-8",
+        "lokasi": "Planet Sains",
+        "mapel": "IPAS",
+        "konteks": "Amati alam dan bantu Koko menguji dugaan di laboratorium."
+      },
+      {
+        "key": "G-v19-orbit-harmoni-8",
+        "lokasi": "Planet Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu teman satu tim membuat keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "laut-8.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-laut-angka-8",
+        "lokasi": "Karang Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung mutiara dan tentukan jalur kapal selam Koko."
+      },
+      {
+        "key": "G-v19-laut-kata-8",
+        "lokasi": "Karang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan dalam botol di antara terumbu karang."
+      },
+      {
+        "key": "G-v19-laut-explorer-8",
+        "lokasi": "Karang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu kapal selam kuning."
+      },
+      {
+        "key": "G-v19-laut-sains-8",
+        "lokasi": "Karang Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu rahasia alam di laboratorium bawah laut."
+      },
+      {
+        "key": "G-v19-laut-harmoni-8",
+        "lokasi": "Karang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu para penyelam bekerja sama menjaga terumbu karang."
+      }
+    ]
+  },
+  {
+    "file": "rimba-8.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-rimba-angka-8",
+        "lokasi": "Pohon Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung biji dan susun pola daun bersama Koko."
+      },
+      {
+        "key": "G-v19-rimba-kata-8",
+        "lokasi": "Pohon Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan cerita baru di antara dahan perpustakaan rimba."
+      },
+      {
+        "key": "G-v19-rimba-explorer-8",
+        "lokasi": "Pohon Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu penerbangan di atas hutan."
+      },
+      {
+        "key": "G-v19-rimba-sains-8",
+        "lokasi": "Pohon Sains",
+        "mapel": "IPAS",
+        "konteks": "Selidiki alam di bawah rindangnya pohon ungu."
+      },
+      {
+        "key": "G-v19-rimba-harmoni-8",
+        "lokasi": "Pohon Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Ajak teman merawat rumah bersama di tengah rimba."
+      }
+    ]
+  },
+  {
+    "file": "es-8.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-es-angka-8",
+        "lokasi": "Igloo Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung balok salju untuk membangun igloo bersama Koko."
+      },
+      {
+        "key": "G-v19-es-kata-8",
+        "lokasi": "Igloo Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan yang tersimpan di perpustakaan salju."
+      },
+      {
+        "key": "G-v19-es-explorer-8",
+        "lokasi": "Igloo Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Bantu pilot menyampaikan pesan dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-es-sains-8",
+        "lokasi": "Igloo Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu cara kerja alam di laboratorium es."
+      },
+      {
+        "key": "G-v19-es-harmoni-8",
+        "lokasi": "Igloo Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bekerja sama menyiapkan tempat berteduh bagi tim ekspedisi."
+      }
+    ]
+  },
+  {
+    "file": "nusantara-8.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-nusantara-angka-8",
+        "lokasi": "Rumah Gadang",
+        "mapel": "Matematika",
+        "konteks": "Perhatikan atap yang melengkung dan meruncing. Bagian itu disebut gonjong. Jumlah gonjong bisa berbeda pada tiap Rumah Gadang."
+      },
+      {
+        "key": "G-v19-nusantara-kata-8",
+        "lokasi": "Tongkonan",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Lihat kedua ujung atap Tongkonan yang menjulang. Lengkungnya mirip perahu. Di bawahnya, tiang-tiang kayu menopang lantai rumah."
+      },
+      {
+        "key": "G-v19-nusantara-explorer-8",
+        "lokasi": "Honai",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Honai memiliki dinding kayu yang melingkar dan atap jerami yang tebal. Bentuk rumah ini membantu penghuninya tetap hangat saat udara di luar dingin."
+      },
+      {
+        "key": "G-v19-nusantara-sains-8",
+        "lokasi": "Joglo",
+        "mapel": "Sains",
+        "konteks": "Bagian tengah atap Joglo lebih tinggi daripada tepinya. Empat tiang utama di tengah bangunan disebut saka guru. Tiang itu membantu menyangga atap."
+      },
+      {
+        "key": "G-v19-nusantara-harmoni-8",
+        "lokasi": "Rumah Betang",
+        "mapel": "Pancasila",
+        "konteks": "Rumah Betang berbentuk panjang dan berdiri di atas tiang. Beberapa keluarga bisa tinggal bersama di dalamnya. Mereka bekerja sama dan saling menghargai."
+      }
+    ]
+  },
+  {
+    "file": "surya-8.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-surya-angka-8",
+        "lokasi": "Bintang Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan teka-teki angka di istana emas Koko."
+      },
+      {
+        "key": "G-v19-surya-kata-8",
+        "lokasi": "Bintang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca kisah yang tersimpan di halaman buku zamrud."
+      },
+      {
+        "key": "G-v19-surya-explorer-8",
+        "lokasi": "Bintang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kirim pesan dalam bahasa Inggris kepada penjelajah langit."
+      },
+      {
+        "key": "G-v19-surya-sains-8",
+        "lokasi": "Bintang Sains",
+        "mapel": "IPAS",
+        "konteks": "Lakukan penyelidikan dari menara Bintang Sains."
+      },
+      {
+        "key": "G-v19-surya-harmoni-8",
+        "lokasi": "Bintang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu warga Istana Senja mengambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "prasejarah-8.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-prasejarah-angka-8",
+        "lokasi": "Sarang Bintik",
+        "mapel": "Matematika",
+        "konteks": "Hitung telur yang belum menetas."
+      },
+      {
+        "key": "G-v19-prasejarah-kata-8",
+        "lokasi": "Gua Gema",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Panggil Dino dari mulut gua."
+      },
+      {
+        "key": "G-v19-prasejarah-explorer-8",
+        "lokasi": "Air Terjun Giok",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami pesan dari seberang air."
+      },
+      {
+        "key": "G-v19-prasejarah-sains-8",
+        "lokasi": "Tapak Raksasa",
+        "mapel": "Sains",
+        "konteks": "Baca jejak di tanah liat."
+      },
+      {
+        "key": "G-v19-prasejarah-harmoni-8",
+        "lokasi": "Telaga Tanduk",
+        "mapel": "Pancasila",
+        "konteks": "Bantu dua kawanan minum bersama."
+      }
+    ]
+  },
+  {
+    "file": "pertanian-8.json",
+    "kostum": "Petani Koko",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-pertanian-angka-8",
+        "lokasi": "Kincir Emas",
+        "mapel": "Matematika",
+        "konteks": "Isi semua karung dengan hasil gilingan."
+      },
+      {
+        "key": "G-v19-pertanian-kata-8",
+        "lokasi": "Pohon Pendongeng",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan kata yang hilang dari cerita pohon apel."
+      },
+      {
+        "key": "G-v19-pertanian-explorer-8",
+        "lokasi": "Pasar Pelangi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Layani pembeli pertama hari ini."
+      },
+      {
+        "key": "G-v19-pertanian-sains-8",
+        "lokasi": "Rumah Embun",
+        "mapel": "Sains",
+        "konteks": "Selidiki titik air di kaca rumah bibit."
+      },
+      {
+        "key": "G-v19-pertanian-harmoni-8",
+        "lokasi": "Titian Bebek",
+        "mapel": "Pancasila",
+        "konteks": "Buka jalan bagi rombongan anak bebek."
+      }
+    ]
+  },
+  {
+    "file": "bajak-8.json",
+    "kostum": "Kapten Koko",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-bajak-angka-8",
+        "lokasi": "Peti Ombak",
+        "mapel": "Matematika",
+        "konteks": "Bagikan koin dari peti yang terdampar."
+      },
+      {
+        "key": "G-v19-bajak-kata-8",
+        "lokasi": "Pos Botol",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan rahasia dari dalam botol."
+      },
+      {
+        "key": "G-v19-bajak-explorer-8",
+        "lokasi": "Mercusuar Rubi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Terjemahkan aba-aba penjaga suar."
+      },
+      {
+        "key": "G-v19-bajak-sains-8",
+        "lokasi": "Layar Ungu",
+        "mapel": "Sains",
+        "konteks": "Bantu kapal meninggalkan teluk."
+      },
+      {
+        "key": "G-v19-bajak-harmoni-8",
+        "lokasi": "Dermaga Kembar",
+        "mapel": "Pancasila",
+        "konteks": "Atur dua perahu yang ingin merapat."
+      }
+    ]
+  },
+  {
+    "file": "robotika-8.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-robotika-angka-8",
+        "lokasi": "Pabrik Gerigi",
+        "mapel": "Matematika",
+        "konteks": "Lengkapi susunan roda gigi."
+      },
+      {
+        "key": "G-v19-robotika-kata-8",
+        "lokasi": "Radio Kresek",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Susun pesan darurat yang jelas."
+      },
+      {
+        "key": "G-v19-robotika-explorer-8",
+        "lokasi": "Hanggar Lebah",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Arahkan drone kuning ke tempat mendarat."
+      },
+      {
+        "key": "G-v19-robotika-sains-8",
+        "lokasi": "Inti Kilat",
+        "mapel": "Sains",
+        "konteks": "Cari penyebab lampu tidak menyala."
+      },
+      {
+        "key": "G-v19-robotika-harmoni-8",
+        "lokasi": "Bengkel Rukun",
+        "mapel": "Pancasila",
+        "konteks": "Bagi pekerjaan memperbaiki Bip."
+      }
+    ]
+  },
+  {
+    "file": "kerajaan-8.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-kerajaan-angka-8",
+        "lokasi": "Menara Dentang",
+        "mapel": "Matematika",
+        "konteks": "Cari tahu kapan pesta dimulai."
+      },
+      {
+        "key": "G-v19-kerajaan-kata-8",
+        "lokasi": "Teater Beludru",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan tokoh utama cerita boneka."
+      },
+      {
+        "key": "G-v19-kerajaan-explorer-8",
+        "lokasi": "Gerbang Naga",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami kata sandi penjaga istana."
+      },
+      {
+        "key": "G-v19-kerajaan-sains-8",
+        "lokasi": "Danau Cermin",
+        "mapel": "Sains",
+        "konteks": "Cari tahu mengapa tampak dua bulan."
+      },
+      {
+        "key": "G-v19-kerajaan-harmoni-8",
+        "lokasi": "Meja Bundar",
+        "mapel": "Pancasila",
+        "konteks": "Bantu para tamu memilih acara."
+      }
+    ]
+  },
+  {
+    "file": "transportasi-8.json",
+    "kostum": "Masinis Koko",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-transportasi-angka-8",
+        "lokasi": "Peron Uap",
+        "mapel": "Matematika",
+        "konteks": "Hitung waktu perjalanan kereta."
+      },
+      {
+        "key": "G-v19-transportasi-kata-8",
+        "lokasi": "Halte Pelangi",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pengumuman sopir bus."
+      },
+      {
+        "key": "G-v19-transportasi-explorer-8",
+        "lokasi": "Bandara Awan",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk menuju pesawat."
+      },
+      {
+        "key": "G-v19-transportasi-sains-8",
+        "lokasi": "Rel Kilat",
+        "mapel": "Sains",
+        "konteks": "Selidiki rahasia kereta magnet."
+      },
+      {
+        "key": "G-v19-transportasi-harmoni-8",
+        "lokasi": "Feri Jingga",
+        "mapel": "Pancasila",
+        "konteks": "Bantu penumpang berganti kapal."
+      }
+    ]
+  },
+  {
+    "file": "laboratorium-8.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-laboratorium-angka-8",
+        "lokasi": "Neraca Ajaib",
+        "mapel": "Matematika",
+        "konteks": "Buat kedua sisi neraca seimbang."
+      },
+      {
+        "key": "G-v19-laboratorium-kata-8",
+        "lokasi": "Mesin Catat",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Ketik hasil pengamatan yang tepat."
+      },
+      {
+        "key": "G-v19-laboratorium-explorer-8",
+        "lokasi": "Kubah Bintang",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk dari pengamat langit."
+      },
+      {
+        "key": "G-v19-laboratorium-sains-8",
+        "lokasi": "Lab Es Lumer",
+        "mapel": "Sains",
+        "konteks": "Amati es saat menerima panas."
+      },
+      {
+        "key": "G-v19-laboratorium-harmoni-8",
+        "lokasi": "Studio Warna",
+        "mapel": "Pancasila",
+        "konteks": "Sepakati cara membandingkan hasil kelompok."
+      }
+    ]
+  },
+  {
+    "file": "orbit-9.json",
+    "kostum": "Astronot Koko",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-orbit-angka-9",
+        "lokasi": "Planet Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung persediaan dan periksa jalur penerbangan Koko."
+      },
+      {
+        "key": "G-v19-orbit-kata-9",
+        "lokasi": "Planet Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca petunjuk dan pecahkan pesan di perpustakaan planet."
+      },
+      {
+        "key": "G-v19-orbit-explorer-9",
+        "lokasi": "Planet Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk menyapa teman dari galaksi lain."
+      },
+      {
+        "key": "G-v19-orbit-sains-9",
+        "lokasi": "Planet Sains",
+        "mapel": "IPAS",
+        "konteks": "Amati alam dan bantu Koko menguji dugaan di laboratorium."
+      },
+      {
+        "key": "G-v19-orbit-harmoni-9",
+        "lokasi": "Planet Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu teman satu tim membuat keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "laut-9.json",
+    "kostum": "Penyelam Karang",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-laut-angka-9",
+        "lokasi": "Karang Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung mutiara dan tentukan jalur kapal selam Koko."
+      },
+      {
+        "key": "G-v19-laut-kata-9",
+        "lokasi": "Karang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan dalam botol di antara terumbu karang."
+      },
+      {
+        "key": "G-v19-laut-explorer-9",
+        "lokasi": "Karang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu kapal selam kuning."
+      },
+      {
+        "key": "G-v19-laut-sains-9",
+        "lokasi": "Karang Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu rahasia alam di laboratorium bawah laut."
+      },
+      {
+        "key": "G-v19-laut-harmoni-9",
+        "lokasi": "Karang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu para penyelam bekerja sama menjaga terumbu karang."
+      }
+    ]
+  },
+  {
+    "file": "rimba-9.json",
+    "kostum": "Penjaga Rimba",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-rimba-angka-9",
+        "lokasi": "Pohon Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung biji dan susun pola daun bersama Koko."
+      },
+      {
+        "key": "G-v19-rimba-kata-9",
+        "lokasi": "Pohon Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan cerita baru di antara dahan perpustakaan rimba."
+      },
+      {
+        "key": "G-v19-rimba-explorer-9",
+        "lokasi": "Pohon Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan bahasa Inggris untuk memandu penerbangan di atas hutan."
+      },
+      {
+        "key": "G-v19-rimba-sains-9",
+        "lokasi": "Pohon Sains",
+        "mapel": "IPAS",
+        "konteks": "Selidiki alam di bawah rindangnya pohon ungu."
+      },
+      {
+        "key": "G-v19-rimba-harmoni-9",
+        "lokasi": "Pohon Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Ajak teman merawat rumah bersama di tengah rimba."
+      }
+    ]
+  },
+  {
+    "file": "es-9.json",
+    "kostum": "Penjelajah Es",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-es-angka-9",
+        "lokasi": "Igloo Angka",
+        "mapel": "Matematika",
+        "konteks": "Hitung balok salju untuk membangun igloo bersama Koko."
+      },
+      {
+        "key": "G-v19-es-kata-9",
+        "lokasi": "Igloo Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan yang tersimpan di perpustakaan salju."
+      },
+      {
+        "key": "G-v19-es-explorer-9",
+        "lokasi": "Igloo Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Bantu pilot menyampaikan pesan dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-es-sains-9",
+        "lokasi": "Igloo Sains",
+        "mapel": "IPAS",
+        "konteks": "Cari tahu cara kerja alam di laboratorium es."
+      },
+      {
+        "key": "G-v19-es-harmoni-9",
+        "lokasi": "Igloo Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bekerja sama menyiapkan tempat berteduh bagi tim ekspedisi."
+      }
+    ]
+  },
+  {
+    "file": "nusantara-9.json",
+    "kostum": "Penjelajah Nusantara",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-nusantara-angka-9",
+        "lokasi": "Rumah Gadang",
+        "mapel": "Matematika",
+        "konteks": "Perhatikan atap yang melengkung dan meruncing. Bagian itu disebut gonjong. Jumlah gonjong bisa berbeda pada tiap Rumah Gadang."
+      },
+      {
+        "key": "G-v19-nusantara-kata-9",
+        "lokasi": "Tongkonan",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Lihat kedua ujung atap Tongkonan yang menjulang. Lengkungnya mirip perahu. Di bawahnya, tiang-tiang kayu menopang lantai rumah."
+      },
+      {
+        "key": "G-v19-nusantara-explorer-9",
+        "lokasi": "Honai",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Honai memiliki dinding kayu yang melingkar dan atap jerami yang tebal. Bentuk rumah ini membantu penghuninya tetap hangat saat udara di luar dingin."
+      },
+      {
+        "key": "G-v19-nusantara-sains-9",
+        "lokasi": "Joglo",
+        "mapel": "Sains",
+        "konteks": "Bagian tengah atap Joglo lebih tinggi daripada tepinya. Empat tiang utama di tengah bangunan disebut saka guru. Tiang itu membantu menyangga atap."
+      },
+      {
+        "key": "G-v19-nusantara-harmoni-9",
+        "lokasi": "Rumah Betang",
+        "mapel": "Pancasila",
+        "konteks": "Rumah Betang berbentuk panjang dan berdiri di atas tiang. Beberapa keluarga bisa tinggal bersama di dalamnya. Mereka bekerja sama dan saling menghargai."
+      }
+    ]
+  },
+  {
+    "file": "surya-9.json",
+    "kostum": "Pangeran Surya",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-surya-angka-9",
+        "lokasi": "Bintang Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan teka-teki angka di istana emas Koko."
+      },
+      {
+        "key": "G-v19-surya-kata-9",
+        "lokasi": "Bintang Kata",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca kisah yang tersimpan di halaman buku zamrud."
+      },
+      {
+        "key": "G-v19-surya-explorer-9",
+        "lokasi": "Bintang Explorer",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kirim pesan dalam bahasa Inggris kepada penjelajah langit."
+      },
+      {
+        "key": "G-v19-surya-sains-9",
+        "lokasi": "Bintang Sains",
+        "mapel": "IPAS",
+        "konteks": "Lakukan penyelidikan dari menara Bintang Sains."
+      },
+      {
+        "key": "G-v19-surya-harmoni-9",
+        "lokasi": "Bintang Harmoni",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Bantu warga Istana Senja mengambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "prasejarah-9.json",
+    "kostum": "Ahli Fosil",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-prasejarah-angka-9",
+        "lokasi": "Sarang Bintik",
+        "mapel": "Matematika",
+        "konteks": "Hitung telur yang belum menetas."
+      },
+      {
+        "key": "G-v19-prasejarah-kata-9",
+        "lokasi": "Gua Gema",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Panggil Dino dari mulut gua."
+      },
+      {
+        "key": "G-v19-prasejarah-explorer-9",
+        "lokasi": "Air Terjun Giok",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami pesan dari seberang air."
+      },
+      {
+        "key": "G-v19-prasejarah-sains-9",
+        "lokasi": "Tapak Raksasa",
+        "mapel": "Sains",
+        "konteks": "Baca jejak di tanah liat."
+      },
+      {
+        "key": "G-v19-prasejarah-harmoni-9",
+        "lokasi": "Telaga Tanduk",
+        "mapel": "Pancasila",
+        "konteks": "Bantu dua kawanan minum bersama."
+      }
+    ]
+  },
+  {
+    "file": "pertanian-9.json",
+    "kostum": "Petani Koko",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-pertanian-angka-9",
+        "lokasi": "Kincir Emas",
+        "mapel": "Matematika",
+        "konteks": "Isi semua karung dengan hasil gilingan."
+      },
+      {
+        "key": "G-v19-pertanian-kata-9",
+        "lokasi": "Pohon Pendongeng",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan kata yang hilang dari cerita pohon apel."
+      },
+      {
+        "key": "G-v19-pertanian-explorer-9",
+        "lokasi": "Pasar Pelangi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Layani pembeli pertama hari ini."
+      },
+      {
+        "key": "G-v19-pertanian-sains-9",
+        "lokasi": "Rumah Embun",
+        "mapel": "Sains",
+        "konteks": "Selidiki titik air di kaca rumah bibit."
+      },
+      {
+        "key": "G-v19-pertanian-harmoni-9",
+        "lokasi": "Titian Bebek",
+        "mapel": "Pancasila",
+        "konteks": "Buka jalan bagi rombongan anak bebek."
+      }
+    ]
+  },
+  {
+    "file": "bajak-9.json",
+    "kostum": "Kapten Koko",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-bajak-angka-9",
+        "lokasi": "Peti Ombak",
+        "mapel": "Matematika",
+        "konteks": "Bagikan koin dari peti yang terdampar."
+      },
+      {
+        "key": "G-v19-bajak-kata-9",
+        "lokasi": "Pos Botol",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pesan rahasia dari dalam botol."
+      },
+      {
+        "key": "G-v19-bajak-explorer-9",
+        "lokasi": "Mercusuar Rubi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Terjemahkan aba-aba penjaga suar."
+      },
+      {
+        "key": "G-v19-bajak-sains-9",
+        "lokasi": "Layar Ungu",
+        "mapel": "Sains",
+        "konteks": "Bantu kapal meninggalkan teluk."
+      },
+      {
+        "key": "G-v19-bajak-harmoni-9",
+        "lokasi": "Dermaga Kembar",
+        "mapel": "Pancasila",
+        "konteks": "Atur dua perahu yang ingin merapat."
+      }
+    ]
+  },
+  {
+    "file": "robotika-9.json",
+    "kostum": "Teknisi Robot",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-robotika-angka-9",
+        "lokasi": "Pabrik Gerigi",
+        "mapel": "Matematika",
+        "konteks": "Lengkapi susunan roda gigi."
+      },
+      {
+        "key": "G-v19-robotika-kata-9",
+        "lokasi": "Radio Kresek",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Susun pesan darurat yang jelas."
+      },
+      {
+        "key": "G-v19-robotika-explorer-9",
+        "lokasi": "Hanggar Lebah",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Arahkan drone kuning ke tempat mendarat."
+      },
+      {
+        "key": "G-v19-robotika-sains-9",
+        "lokasi": "Inti Kilat",
+        "mapel": "Sains",
+        "konteks": "Cari penyebab lampu tidak menyala."
+      },
+      {
+        "key": "G-v19-robotika-harmoni-9",
+        "lokasi": "Bengkel Rukun",
+        "mapel": "Pancasila",
+        "konteks": "Bagi pekerjaan memperbaiki Bip."
+      }
+    ]
+  },
+  {
+    "file": "kerajaan-9.json",
+    "kostum": "Kesatria Koko",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-kerajaan-angka-9",
+        "lokasi": "Menara Dentang",
+        "mapel": "Matematika",
+        "konteks": "Cari tahu kapan pesta dimulai."
+      },
+      {
+        "key": "G-v19-kerajaan-kata-9",
+        "lokasi": "Teater Beludru",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan tokoh utama cerita boneka."
+      },
+      {
+        "key": "G-v19-kerajaan-explorer-9",
+        "lokasi": "Gerbang Naga",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pahami kata sandi penjaga istana."
+      },
+      {
+        "key": "G-v19-kerajaan-sains-9",
+        "lokasi": "Danau Cermin",
+        "mapel": "Sains",
+        "konteks": "Cari tahu mengapa tampak dua bulan."
+      },
+      {
+        "key": "G-v19-kerajaan-harmoni-9",
+        "lokasi": "Meja Bundar",
+        "mapel": "Pancasila",
+        "konteks": "Bantu para tamu memilih acara."
+      }
+    ]
+  },
+  {
+    "file": "transportasi-9.json",
+    "kostum": "Masinis Koko",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-transportasi-angka-9",
+        "lokasi": "Peron Uap",
+        "mapel": "Matematika",
+        "konteks": "Hitung waktu perjalanan kereta."
+      },
+      {
+        "key": "G-v19-transportasi-kata-9",
+        "lokasi": "Halte Pelangi",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca pengumuman sopir bus."
+      },
+      {
+        "key": "G-v19-transportasi-explorer-9",
+        "lokasi": "Bandara Awan",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk menuju pesawat."
+      },
+      {
+        "key": "G-v19-transportasi-sains-9",
+        "lokasi": "Rel Kilat",
+        "mapel": "Sains",
+        "konteks": "Selidiki rahasia kereta magnet."
+      },
+      {
+        "key": "G-v19-transportasi-harmoni-9",
+        "lokasi": "Feri Jingga",
+        "mapel": "Pancasila",
+        "konteks": "Bantu penumpang berganti kapal."
+      }
+    ]
+  },
+  {
+    "file": "laboratorium-9.json",
+    "kostum": "Ilmuwan Koko",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-laboratorium-angka-9",
+        "lokasi": "Neraca Ajaib",
+        "mapel": "Matematika",
+        "konteks": "Buat kedua sisi neraca seimbang."
+      },
+      {
+        "key": "G-v19-laboratorium-kata-9",
+        "lokasi": "Mesin Catat",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Ketik hasil pengamatan yang tepat."
+      },
+      {
+        "key": "G-v19-laboratorium-explorer-9",
+        "lokasi": "Kubah Bintang",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Baca petunjuk dari pengamat langit."
+      },
+      {
+        "key": "G-v19-laboratorium-sains-9",
+        "lokasi": "Lab Es Lumer",
+        "mapel": "Sains",
+        "konteks": "Amati es saat menerima panas."
+      },
+      {
+        "key": "G-v19-laboratorium-harmoni-9",
+        "lokasi": "Studio Warna",
+        "mapel": "Pancasila",
+        "konteks": "Sepakati cara membandingkan hasil kelompok."
+      }
+    ]
+  }
+]

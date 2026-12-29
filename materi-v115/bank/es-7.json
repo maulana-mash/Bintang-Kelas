@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-es-angka-7",
+    "soal": [
+      {
+        "tanya": "Suhu di puncak gletser turun 3°C setiap kenaikan 500 meter. Jika suhu di kaki bukit 8°C, berapa °C suhu pada ketinggian 2.500 meter?",
+        "opsi": [
+          "-7°C",
+          "-15°C",
+          "23°C"
+        ],
+        "kunci": "-7°C",
+        "hint": "2.500 : 500 = 5 kali penurunan sebesar 3°C (total turun 15°C), lalu hitung 8 - 15.",
+        "langkah": [
+          "Banyak tahap penurunan = 2.500 : 500 = 5.",
+          "Suhu akhir = 8 - (5 x 3) = 8 - 15 = -7°C."
+        ]
+      },
+      {
+        "tanya": "Untuk membangun satu igloo besar dibutuhkan 6 pekerja selama 8 jam. Jika dikerjakan oleh 4 pekerja dengan kecepatan sama, berapa jam waktu yang dibutuhkan?",
+        "opsi": [
+          "5,3 jam",
+          "12 jam",
+          "10 jam"
+        ],
+        "kunci": "12 jam",
+        "hint": "Perbandingan berbalik nilai: semakin sedikit pekerja, semakin lama waktunya (6 x 8 : 4).",
+        "langkah": [
+          "Total kerja = 6 x 8 = 48 orang-jam.",
+          "Waktu untuk 4 pekerja = 48 : 4 = 12 jam."
+        ]
+      },
+      {
+        "tanya": "Harga sehelai jaket ekspedisi Rp350.000 diberi diskon 20% saat pameran alat salju. Berapa rupiah harga jaket setelah diskon?",
+        "opsi": [
+          "Rp300.000",
+          "Rp270.000",
+          "Rp280.000"
+        ],
+        "kunci": "Rp280.000",
+        "hint": "Hitung diskon 20% x 350.000 = Rp70.000, lalu kurangkan dari Rp350.000.",
+        "langkah": [
+          "Diskon = (20/100) x 350.000 = Rp70.000.",
+          "Harga bayar = 350.000 - 70.000 = Rp280.000."
+        ]
+      },
+      {
+        "tanya": "Dua sudut penyangga rangka igloo saling berpenyiku dengan perbandingan 2 : 3. Berapa derajat besar sudut yang lebih besar?",
+        "opsi": [
+          "54 derajat",
+          "36 derajat",
+          "108 derajat"
+        ],
+        "kunci": "54 derajat",
+        "hint": "Jumlah dua sudut saling berpenyiku adalah 90 derajat; hitung 3/5 x 90.",
+        "langkah": [
+          "Total bagian = 2 + 3 = 5 bagian = 90 derajat, maka 1 bagian = 18 derajat.",
+          "Sudut terbesar = 3 x 18 = 54 derajat."
+        ]
+      },
+      {
+        "tanya": "Hasil perkalian bentuk aljabar dimensi balok salju 3(2x - 5) + 4x adalah apa?",
+        "opsi": [
+          "10x - 5",
+          "10x - 15",
+          "6x - 15"
+        ],
+        "kunci": "10x - 15",
+        "hint": "Kalikan 3 ke dalam kurung (6x - 15), lalu jumlahkan suku sejenis dengan 4x.",
+        "langkah": [
+          "3(2x - 5) = 6x - 15.",
+          "6x - 15 + 4x = 10x - 15."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-kata-7",
+    "soal": [
+      {
+        "tanya": "Bacalah gurindam dari perpustakaan salju: 'Apabila cuaca dingin menyapa, / Pakailah jaket janganlah lupa.' Ciri utama puisi rakyat tersebut adalah apa?",
+        "opsi": [
+          "Tidak memiliki pesan moral",
+          "Terdiri atas 4 baris dengan sampiran",
+          "Terdiri atas 2 baris serima a-a dengan hubungan syarat dan saran"
+        ],
+        "kunci": "Terdiri atas 2 baris serima a-a dengan hubungan syarat dan saran",
+        "hint": "Perhatikan jumlah baris dan rima akhirnya (-pa dan -pa).",
+        "langkah": [
+          "Gurindam terdiri dari dua baris utuh yang saling berkaitan sebab-akibat atau syarat-jawaban.",
+          "Kedua baris merupakan isi nasihat."
+        ]
+      },
+      {
+        "tanya": "Dalam teks berita tentang suhu ekstrem di dataran tinggi Dieng yang menghasilkan embun es (bun upas), bagian akhir berita yang hanya memuat informasi tambahan disebut apa?",
+        "opsi": [
+          "Ekor berita",
+          "Judul berita",
+          "Teras berita"
+        ],
+        "kunci": "Ekor berita",
+        "hint": "Pada struktur piramida terbalik, bagian paling bawah memuat detail yang tidak terlalu mendesak.",
+        "langkah": [
+          "Struktur piramida terbalik dari atas ke bawah: judul, teras berita (lead), tubuh berita, dan ekor berita.",
+          "Ekor berita bisa dipotong editor bila ruang cetak terbatas tanpa menghilangkan inti berita."
+        ]
+      },
+      {
+        "tanya": "Di perpustakaan salju, Koko membaca surat resmi dari kepala pos ekspedisi kepada tim penyelamat. Manakah kalimat penutup surat dinas yang baku dan efektif?",
+        "opsi": [
+          "Atas perhatiannya saya ucapkan banyak-banyak terima kasih ya.",
+          "Atas perhatian dan kerja sama Saudara, kami mengucapkan terima kasih.",
+          "Sekian dulu ya surat dinas dari kami semua."
+        ],
+        "kunci": "Atas perhatian dan kerja sama Saudara, kami mengucapkan terima kasih.",
+        "hint": "Hindari akhiran '-nya' yang kurang tegas dan kata 'banyak-banyak' pada penutup surat resmi.",
+        "langkah": [
+          "Surat dinas memakai kata ganti sapaan baku ('Saudara' atau 'Bapak/Ibu') dan kalimat lugas.",
+          "Opsi pertama sesuai kaidah surat menyurat resmi."
+        ]
+      },
+      {
+        "tanya": "Pada teks prosedur membuat minuman jahe hangat tertulis: 'Iris jahe tipis-tipis, kemudian rebus selama 10 menit hingga harum.' Kata 'kemudian' berfungsi sebagai apa?",
+        "opsi": [
+          "Kata ganti orang",
+          "Kata sifat benda",
+          "Konjungsi temporal (penghubung urutan waktu)"
+        ],
+        "kunci": "Konjungsi temporal (penghubung urutan waktu)",
+        "hint": "Menunjukkan langkah kedua dikerjakan sesudah langkah pertama selesai.",
+        "langkah": [
+          "Konjungsi temporal seperti kemudian, lalu, setelah itu, dan selanjutnya menata urutan teks prosedur.",
+          "Langkah menjadi kronologis dan mudah diikuti."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut yang ejaan penulisan kata serapan suhunya baku sesuai KBBI?",
+        "opsi": [
+          "Termometer digital mencatat suhu 2 derajat Celsius.",
+          "Termometer digital mencatat suhu 2 derajad Celcius.",
+          "Thermometer digital mencatat suhu 2 derajat Celsius."
+        ],
+        "kunci": "Termometer digital mencatat suhu 2 derajat Celsius.",
+        "hint": "Bentuk baku bahasa Indonesia adalah 'termometer' (tanpa h), 'derajat' (akhiran t), dan 'Celsius' (pakai s).",
+        "langkah": [
+          "KBBI menetapkan 'termometer' dan 'derajat' sebagai ejaan baku.",
+          "Nama ilmuwan Anders Celsius ditulis 'Celsius'."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-explorer-7",
+    "soal": [
+      {
+        "tanya": "The snow pilot says: 'Pack your warm coat, check your boots, and stay inside the tent during a snowstorm.' What is the grammatical form of 'Pack', 'check', and 'stay'?",
+        "opsi": [
+          "Past tense verbs",
+          "Imperative verbs (kalimat perintah)",
+          "Plural nouns"
+        ],
+        "kunci": "Imperative verbs (kalimat perintah)",
+        "hint": "Kata kerja bentuk dasar di awal klausa untuk memberi instruksi langsung.",
+        "langkah": [
+          "Imperative sentences tidak memerlukan subjek di depan kata kerja.",
+          "Sangat umum dipakai dalam instruksi keselamatan dan teks prosedur."
+        ]
+      },
+      {
+        "tanya": "Read Pinu's description of the polar fox: 'Its thick white fur keeps it warm and helps it hide in the snow.' What does the pronoun 'it' refer to?",
+        "opsi": [
+          "The pilot's plane",
+          "The warm snow",
+          "The polar fox (rubah kutub)"
+        ],
+        "kunci": "The polar fox (rubah kutub)",
+        "hint": "Cari hewan tunggal yang sedang dideskripsikan pada kalimat tersebut.",
+        "langkah": [
+          "'Its' (miliknya) dan 'it' merujuk pada hewan tunggal 'the polar fox'.",
+          "Memahami referensi kata ganti penting saat membaca teks deskriptif."
+        ]
+      },
+      {
+        "tanya": "Complete the dialogue: Pilot: 'How often does the supply plane arrive at Snow Base?' Koko: 'It ... arrives once a week on Fridays.'",
+        "opsi": [
+          "usually",
+          "never",
+          "yesterday"
+        ],
+        "kunci": "usually",
+        "hint": "Adverb of frequency yang berarti 'biasanya' cocok dengan jadwal rutin 'once a week'.",
+        "langkah": [
+          "'Usually arrives once a week' artinya biasanya tiba seminggu sekali.",
+          "Never (tidak pernah) bertentangan dengan 'once a week'."
+        ]
+      },
+      {
+        "tanya": "Read the public sign on the ice bridge: 'MAXIMUM WEIGHT: 3 PEOPLE AT A TIME.' What is the purpose of this sign?",
+        "opsi": [
+          "To invite ten people to jump on the bridge",
+          "To limit how many people cross the ice bridge together for safety",
+          "To close the bridge permanently"
+        ],
+        "kunci": "To limit how many people cross the ice bridge together for safety",
+        "hint": "'Maximum weight: 3 people at a time' membatasi beban jembatan paling banyak 3 orang sekaligus.",
+        "langkah": [
+          "Batas beban menjaga jembatan es tidak retak atau ambruk.",
+          "Rambu keselamatan harus dipatuhi seluruh anggota tim."
+        ]
+      },
+      {
+        "tanya": "Koko writes a short message to his sister: 'Dear Rani, it is freezing here, but our igloo is cozy! See you next month.' What does 'cozy' mean?",
+        "opsi": [
+          "Basah dan bocor",
+          "Sangat berbahaya",
+          "Nyaman dan hangat"
+        ],
+        "kunci": "Nyaman dan hangat",
+        "hint": "Perhatikan kata hubung 'but' (tetapi) yang mengontraskan 'freezing' (sangat dingin) dengan suasana dalam igloo.",
+        "langkah": [
+          "Cozy berarti terasa hangat, nyaman, dan menyenangkan.",
+          "Konteks kata 'but' membantu menebak arti kosakata baru."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-sains-7",
+    "soal": [
+      {
+        "tanya": "Di laboratorium es, termometer Celsius menunjukkan 25°C. Jika dikonversi ke skala Kelvin (satuan SI suhu), berapa Kelvin suhu tersebut?",
+        "opsi": [
+          "298 K",
+          "248 K",
+          "300 K"
+        ],
+        "kunci": "298 K",
+        "hint": "Konversi Celsius ke Kelvin menggunakan rumus T(K) = t(°C) + 273.",
+        "langkah": [
+          "25 + 273 = 298.",
+          "Jadi 25°C sama dengan 298 K (tanpa simbol derajat)."
+        ]
+      },
+      {
+        "tanya": "Suhu air hangat di panci ekspedisi adalah 40°C. Berapa derajat Reamur suhu air tersebut?",
+        "opsi": [
+          "50°R",
+          "32°R",
+          "72°R"
+        ],
+        "kunci": "32°R",
+        "hint": "Perbandingan skala C : R adalah 5 : 4, sehingga R = (4/5) x C.",
+        "langkah": [
+          "t(R) = (4/5) x 40.",
+          "40 : 5 = 8, maka 4 x 8 = 32°R."
+        ]
+      },
+      {
+        "tanya": "Koko mengamati keping bimetal (dua logam berbeda koefisien muai yang direkatkan) pada sakelar penghangat ruang igloo. Saat dipanaskan, ke arah mana keping bimetal melengkung?",
+        "opsi": [
+          "Tetap lurus tidak pernah melengkung",
+          "Ke arah logam yang koefisien muainya lebih besar",
+          "Ke arah logam yang koefisien muainya lebih kecil"
+        ],
+        "kunci": "Ke arah logam yang koefisien muainya lebih kecil",
+        "hint": "Logam yang memuai lebih panjang mendorong di sisi luar lengkungan sehingga melengkung ke arah logam yang lebih pendek.",
+        "langkah": [
+          "Saat dipanaskan, logam dengan koefisien muai besar bertambah lebih panjang sehingga melengkung ke sisi logam berkoefisien kecil.",
+          "Prinsip bimetal dipakai pada termostat setrika dan pemanas otomatis."
+        ]
+      },
+      {
+        "tanya": "Es bersuhu 0°C bermassa 2 kg dipanaskan hingga seluruhnya tepat mencair menjadi air 0°C. Jika kalor lebur es L = 336.000 J/kg, berapa Joule kalor yang diserap?",
+        "opsi": [
+          "672.000 J",
+          "168.000 J",
+          "336.000 J"
+        ],
+        "kunci": "672.000 J",
+        "hint": "Selama perubahan wujud tanpa kenaikan suhu, gunakan rumus Q = m x L.",
+        "langkah": [
+          "Q = 2 kg x 336.000 J/kg.",
+          "Hasilnya adalah 672.000 Joule."
+        ]
+      },
+      {
+        "tanya": "Saat suhu dingin ekstrem, kaca jendela pos es dapat pecah bila bingkainya dipasang terlalu rapat tanpa celah ketika suhu berubah drastis. Hal ini disebabkan sifat zat padat yang bagaimana?",
+        "opsi": [
+          "Kaca berubah menjadi cairan es",
+          "Kaca dan bingkai mengalami pemuaian serta penyusutan saat suhu berubah",
+          "Udara dingin memotong kaca memakai magnet"
+        ],
+        "kunci": "Kaca dan bingkai mengalami pemuaian serta penyusutan saat suhu berubah",
+        "hint": "Pemasangan celah kecil pada bingkai kaca memberi ruang saat kaca memuai siang hari.",
+        "langkah": [
+          "Kaca memuai saat suhu naik; jika bingkai terlalu sempit, tekanan pemuaian memecahkan kaca.",
+          "Pemahaman pemuaian penting dalam teknik bangunan dan keselamatan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-harmoni-7",
+    "soal": [
+      {
+        "tanya": "Saat menyusun tata tertib tempat berteduh tim ekspedisi, seluruh anggota berdiskusi meniru semangat sidang perumusan UUD 1945 oleh BPUPKI dan PPKI. Nilai keteladanan apa yang menonjol dari para perumus UUD 1945?",
+        "opsi": [
+          "Membuat aturan tergesa-gesa tanpa diskusi",
+          "Menolak pendapat tokoh dari luar pulau sendiri",
+          "Mengutamakan musyawarah, berjiwa besar menerima masukan, dan fokus pada persatuan bangsa"
+        ],
+        "kunci": "Mengutamakan musyawarah, berjiwa besar menerima masukan, dan fokus pada persatuan bangsa",
+        "hint": "Para pendiri bangsa berasal dari beragam latar daerah dan golongan namun bersatu merumuskan konstitusi.",
+        "langkah": [
+          "Sikap demokratis dan persatuan para pendiri bangsa melahirkan konstitusi yang mengayomi semua rakyat.",
+          "Semangat ini patut diteladani dalam setiap rapat organisasi siswa."
+        ]
+      },
+      {
+        "tanya": "Di antara empat norma dalam masyarakat, pelanggaran terhadap aturan lalu lintas atau pencurian barang ekspedisi termasuk pelanggaran norma hukum. Apa sumber utama norma hukum?",
+        "opsi": [
+          "Peraturan resmi yang dibuat oleh lembaga negara berwenang",
+          "Kebiasaan berpakaian semata",
+          "Keinginan satu orang saja"
+        ],
+        "kunci": "Peraturan resmi yang dibuat oleh lembaga negara berwenang",
+        "hint": "Berbeda dari norma kesopanan (masyarakat) dan norma kesusilaan (hati nurani).",
+        "langkah": [
+          "Norma hukum dibuat lembaga legislatif/eksekutif secara tertulis dan mengikat seluruh warga negara.",
+          "Sanksinya tegas berupa denda atau hukuman sesuai pengadilan."
+        ]
+      },
+      {
+        "tanya": "Di sebuah pos darurat bencana alam, relawan dari berbagai agama, suku, dan komunitas bekerja sama membuka dapur umum tanpa membedakan korban. Hal ini membuktikan keberagaman Indonesia adalah apa?",
+        "opsi": [
+          "Penghalang kerja sama sosial",
+          "Kekuatan pemersatu yang memperkaya solidaritas kemanusiaan",
+          "Alasan untuk saling memisahkan diri"
+        ],
+        "kunci": "Kekuatan pemersatu yang memperkaya solidaritas kemanusiaan",
+        "hint": "Saat bencana datang, gotong royong lintas SARA membuktikan kuatnya persatuan Indonesia.",
+        "langkah": [
+          "Bhinneka Tunggal Ika hidup nyata dalam solidaritas sosial masyarakat Indonesia.",
+          "Setiap warga saling membantu atas dasar kemanusiaan."
+        ]
+      },
+      {
+        "tanya": "Dalam pembagian logistik berteduh, petugas pos mencatat stok dengan jujur dan memastikan semua kelompok mendapat jatah setara. Sikap ini mencegah perilaku koruptif sejak dini dengan menjunjung norma apa?",
+        "opsi": [
+          "Sikap ceroboh",
+          "Sikap memihak kelompok sendiri",
+          "Norma kesusilaan dan keadilan sosial"
+        ],
+        "kunci": "Norma kesusilaan dan keadilan sosial",
+        "hint": "Kejujuran hati nurani dan transparansi menjaga amanah barang milik bersama.",
+        "langkah": [
+          "Integritas anti-korupsi dimulai dari hal sederhana seperti jujur mengelola uang kas atau barang kelompok.",
+          "Amanah menumbuhkan rasa percaya di masyarakat."
+        ]
+      },
+      {
+        "tanya": "Mengapa generasi muda SMP perlu memahami hak dan kewajiban dalam UUD NRI Tahun 1945 sejak dini?",
+        "opsi": [
+          "Agar tumbuh menjadi warga negara yang sadar hukum, kritis, bertanggung jawab, dan cinta tanah air",
+          "Agar hanya menuntut hak tanpa menjalankan kewajiban",
+          "Karena konstitusi hanya berguna untuk menghafal pasal"
+        ],
+        "kunci": "Agar tumbuh menjadi warga negara yang sadar hukum, kritis, bertanggung jawab, dan cinta tanah air",
+        "hint": "Konstitusi adalah pedoman hidup berbangsa dan bernegara bagi seluruh warga.",
+        "langkah": [
+          "Kesadaran konstitusional membuat pelajar taat aturan sekolah, menghargai HAM, dan aktif membangun bangsa.",
+          "Warga sadar hukum memperkuat ketahanan NKRI."
+        ]
+      }
+    ]
+  }
+]

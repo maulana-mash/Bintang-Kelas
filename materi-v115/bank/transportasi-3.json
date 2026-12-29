@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-transportasi-angka-3",
+    "soal": [
+      {
+        "tanya": "Kereta Tutu berangkat dari Peron Uap pukul 07.10 dan tiba di stasiun berikutnya pukul 07.55. Berapa menit lama perjalanan kereta tersebut?",
+        "opsi": [
+          "45 menit",
+          "35 menit",
+          "55 menit"
+        ],
+        "kunci": "45 menit",
+        "hint": "Karena jamnya sama-sama pukul 07, kurangkan saja menit 55 dengan 10.",
+        "langkah": [
+          "Selisih menit: 55 - 10 = 45.",
+          "Jadi lama perjalanan kereta adalah 45 menit."
+        ]
+      },
+      {
+        "tanya": "Kereta senja memiliki 5 gerbong penumpang. Setiap gerbong menyediakan 24 kursi. Berapa jumlah seluruh kursi penumpang di kereta itu?",
+        "opsi": [
+          "110 kursi",
+          "120 kursi",
+          "125 kursi"
+        ],
+        "kunci": "120 kursi",
+        "hint": "Hitung 5 x 20 lalu tambahkan dengan 5 x 4.",
+        "langkah": [
+          "5 x 20 = 100 dan 5 x 4 = 20.",
+          "100 + 20 = 120 kursi penumpang."
+        ]
+      },
+      {
+        "tanya": "Jarak dari Stasiun A ke Stasiun B adalah 35 kilometer, lalu dari Stasiun B ke Stasiun C adalah 48 kilometer. Berapa kilometer jarak tempuh dari A ke C?",
+        "opsi": [
+          "73 km",
+          "85 km",
+          "83 km"
+        ],
+        "kunci": "83 km",
+        "hint": "Jumlahkan 35 + 48 dengan memperhatikan simpanan 5 + 8 = 13.",
+        "langkah": [
+          "Satuan: 5 + 8 = 13 (tulis 3 simpan 1).",
+          "Puluhan: 3 + 4 + 1 = 8, sehingga total jarak 83 km."
+        ]
+      },
+      {
+        "tanya": "Sebuah bus berangkat pukul 09.40 dengan lama perjalanan 1 jam 30 menit. Pukul berapakah bus tiba di terminal tujuan?",
+        "opsi": [
+          "11.10",
+          "10.70",
+          "11.20"
+        ],
+        "kunci": "11.10",
+        "hint": "Tambahkan 1 jam menjadi 10.40, lalu tambahkan 30 menit lagi (ingat 60 menit = 1 jam).",
+        "langkah": [
+          "09.40 + 1 jam = 10.40.",
+          "10.40 + 20 menit = 11.00, sisa 10 menit menjadi pukul 11.10."
+        ]
+      },
+      {
+        "tanya": "Kereta melaju selama 55 menit dan sempat berhenti di 4 stasiun masing-masing selama 5 menit. Berapa total waktu perjalanan kereta tersebut?",
+        "opsi": [
+          "1 jam 5 menit",
+          "1 jam 15 menit",
+          "1 jam 25 menit"
+        ],
+        "kunci": "1 jam 15 menit",
+        "hint": "Hitung total waktu berhenti (4 x 5 menit), tambahkan ke 55 menit, lalu ubah ke jam dan menit.",
+        "langkah": [
+          "Waktu berhenti: 4 x 5 = 20 menit.",
+          "Total waktu: 55 + 20 = 75 menit = 1 jam 15 menit."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-kata-3",
+    "soal": [
+      {
+        "tanya": "Di Halte Pelangi, sopir bus mengumumkan: 'Penumpang tujuan Taman Kota harap naik melalui pintu depan.' Informasi penting dari pengumuman itu adalah apa?",
+        "opsi": [
+          "Daftar makanan yang dijual di halte",
+          "Harga tiket pesawat di bandara",
+          "Pintu masuk yang tepat bagi penumpang tujuan Taman Kota"
+        ],
+        "kunci": "Pintu masuk yang tepat bagi penumpang tujuan Taman Kota",
+        "hint": "Perhatikan arahan sopir tentang pintu mana yang harus dilalui penumpang.",
+        "langkah": [
+          "Pengumuman menyebutkan tujuan (Taman Kota) dan petunjuk naik (lewat pintu depan).",
+          "Membaca dan mendengar pengumuman membantu penumpang naik dengan tertib."
+        ]
+      },
+      {
+        "tanya": "Pada papan jadwal halte tertulis: 'Bus jalur biru berangkat setiap 15 menit.' Arti kata 'berangkat' adalah apa?",
+        "opsi": [
+          "Mulai berjalan meninggalkan tempat",
+          "Tiba di rumah",
+          "Berhenti lama di garasi"
+        ],
+        "kunci": "Mulai berjalan meninggalkan tempat",
+        "hint": "Lawan kata dari 'tiba' atau 'datang'.",
+        "langkah": [
+          "Berangkat berarti mulai bergerak pergi menuju tempat tujuan.",
+          "Setiap 15 menit, bus jalur biru mulai melaju dari halte."
+        ]
+      },
+      {
+        "tanya": "Bacalah imbauan di dalam bus: 'Berpeganganlah pada tiang pengaman saat bus melaju.' Mengapa kalimat ini termasuk kalimat anjuran atau perintah?",
+        "opsi": [
+          "Karena menanyakan rute perjalanan bus",
+          "Karena mengajak penumpang melakukan tindakan keselamatan",
+          "Karena menceritakan pengalaman sopir kemarin"
+        ],
+        "kunci": "Karena mengajak penumpang melakukan tindakan keselamatan",
+        "hint": "Kata kerja berakhiran -lah meminta penumpang melakukan sesuatu demi keamanan.",
+        "langkah": [
+          "Berpegangan saat bus berjalan mencegah penumpang terjatuh saat pengereman.",
+          "Bentuk kata kerja 'berpeganganlah' menandakan kalimat perintah atau anjuran."
+        ]
+      },
+      {
+        "tanya": "Penumpang membaca rambu bertuliskan 'Dilarang berdiri di depan pintu bus.' Kalimat perbaikan yang bermakna sama dalam bentuk imbauan sopan adalah yang mana?",
+        "opsi": [
+          "Silakan menaruh seluruh koper besar tepat di tangga pintu.",
+          "Semua penumpang wajib turun di tengah jalan sekarang juga.",
+          "Mohon tidak berdiri di depan pintu agar jalan naik-turun tetap lancar."
+        ],
+        "kunci": "Mohon tidak berdiri di depan pintu agar jalan naik-turun tetap lancar.",
+        "hint": "Pilih kalimat sopan yang tetap melarang menghalangi pintu masuk bus.",
+        "langkah": [
+          "Kata 'mohon' membuat larangan terdengar santun sekaligus menjelaskan alasannya.",
+          "Makna intinya tetap sama: tidak menghalangi pintu bus."
+        ]
+      },
+      {
+        "tanya": "Koko mencatat jadwal di Halte Pelangi: 'Bus pertama pukul 06.00. Bus kedua pukul 06.20. Bus ketiga pukul 06.40.' Jika Koko tiba pukul 06.25, bus mana yang paling dekat bisa dinaikinya?",
+        "opsi": [
+          "Bus ketiga pukul 06.40",
+          "Bus pertama pukul 06.00",
+          "Bus kedua pukul 06.20"
+        ],
+        "kunci": "Bus ketiga pukul 06.40",
+        "hint": "Bandingkan waktu kedatangan Koko (06.25) dengan jadwal ketiga bus.",
+        "langkah": [
+          "Pukul 06.00 dan 06.20 sudah lewat sebelum Koko tiba pukul 06.25.",
+          "Bus terdekat yang masih bisa dinaiki adalah bus ketiga pukul 06.40."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-explorer-3",
+    "soal": [
+      {
+        "tanya": "At Cloud Airport, Koko reads a bright sign: 'Gate 3: Airplane to Surabaya.' What does 'airplane' mean in Indonesian?",
+        "opsi": [
+          "Kereta api",
+          "Pesawat terbang",
+          "Kapal feri"
+        ],
+        "kunci": "Pesawat terbang",
+        "hint": "Kendaraan bersayap yang berangkat dari bandara.",
+        "langkah": [
+          "Airplane berarti pesawat terbang.",
+          "Papan petunjuk itu mengarahkan penumpang menuju pesawat ke Surabaya."
+        ]
+      },
+      {
+        "tanya": "An airport officer says to Koko, 'Show your ticket, please.' What must Koko show?",
+        "opsi": [
+          "Payung hujannya",
+          "Sepatu olahraganya",
+          "Tiket perjalanannya"
+        ],
+        "kunci": "Tiket perjalanannya",
+        "hint": "Benda wajib yang diperiksa petugas sebelum masuk ke ruang tunggu pesawat.",
+        "langkah": [
+          "Show = tunjukkan, your = milikmu, ticket = tiket.",
+          "Petugas meminta Koko menunjukkan tiketnya."
+        ]
+      },
+      {
+        "tanya": "Koko sees an arrow sign at the airport corridor: 'Turn right for Gate 5.' Which way should Koko walk?",
+        "opsi": [
+          "Belok kanan",
+          "Mundur ke pintu masuk",
+          "Belok kiri"
+        ],
+        "kunci": "Belok kanan",
+        "hint": "Kata 'right' berarti kanan.",
+        "langkah": [
+          "Turn right artinya belok kanan.",
+          "Koko harus belok kanan menuju Gate 5."
+        ]
+      },
+      {
+        "tanya": "Before the plane takes off, the flight attendant says, 'Fasten your seat belt.' Why is this instruction important?",
+        "opsi": [
+          "Untuk mematikan lampu kabin",
+          "Untuk menjaga keselamatan penumpang di kursi",
+          "Untuk membuka jendela pesawat"
+        ],
+        "kunci": "Untuk menjaga keselamatan penumpang di kursi",
+        "hint": "'Seat belt' berarti sabuk pengaman.",
+        "langkah": [
+          "Fasten your seat belt artinya kencangkan sabuk pengamanmu.",
+          "Sabuk pengaman melindungi penumpang saat lepas landas, mendarat, atau guncangan."
+        ]
+      },
+      {
+        "tanya": "Complete the airport direction sign: 'Exit is on the left, and waiting room is on the ... .'",
+        "opsi": [
+          "round",
+          "yellow",
+          "right"
+        ],
+        "kunci": "right",
+        "hint": "Pasangan arah lawan dari 'left' (kiri).",
+        "langkah": [
+          "Left berarti kiri dan pasangannya adalah right (kanan).",
+          "Tanda ini menjelaskan pintu keluar di kiri dan ruang tunggu di kanan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-sains-3",
+    "soal": [
+      {
+        "tanya": "Di Rel Kilat, Koko menguji dua magnet batang. Ketika kutub Utara didekatkan dengan kutub Utara lainnya, apa yang terjadi?",
+        "opsi": [
+          "Kedua magnet saling tolak-menolak",
+          "Kedua magnet saling menempel kuat",
+          "Kedua magnet berubah menjadi air"
+        ],
+        "kunci": "Kedua magnet saling tolak-menolak",
+        "hint": "Ingat sifat kutub magnet yang senama (sama jenis) saat didekatkan.",
+        "langkah": [
+          "Kutub magnet yang senama (Utara-Utara atau Selatan-Selatan) saling tolak-menolak.",
+          "Sebaliknya, kutub berbeda nama (Utara-Selatan) saling tarik-menarik."
+        ]
+      },
+      {
+        "tanya": "Kereta magnet cepat memanfaatkan gaya tolak magnet agar badan kereta sedikit terangkat dari rel. Apa keuntungan berkurangnya gesekan antara kereta dan rel?",
+        "opsi": [
+          "Kereta menjadi macet tidak bisa bergerak",
+          "Kereta dapat melaju lebih halus dan cepat",
+          "Rel kereta menjadi licin oleh es"
+        ],
+        "kunci": "Kereta dapat melaju lebih halus dan cepat",
+        "hint": "Gaya gesek yang besar menghambat gerak benda; jika gesekan berkurang, gerak lebih lancar.",
+        "langkah": [
+          "Gesekan antara roda dan rel biasanya memperlambat laju kendaraan.",
+          "Ketika gesekan sangat kecil berkat gaya magnet, kereta melaju lebih mulus dan cepat."
+        ]
+      },
+      {
+        "tanya": "Ketika Koko mendorong kereta mainan di lantai keramik halus dan di atas karpet tebal dengan tenaga sama, di permukaan mana kereta meluncur lebih jauh?",
+        "opsi": [
+          "Di atas karpet tebal",
+          "Sama jauhnya di semua tempat",
+          "Di atas lantai keramik halus"
+        ],
+        "kunci": "Di atas lantai keramik halus",
+        "hint": "Permukaan halus menimbulkan gaya gesek lebih kecil daripada permukaan kasar.",
+        "langkah": [
+          "Karpet tebal memiliki permukaan kasar sehingga gaya geseknya besar dan cepat menghentikan roda.",
+          "Lantai keramik halus memiliki gaya gesek kecil sehingga kereta meluncur lebih jauh."
+        ]
+      },
+      {
+        "tanya": "Jika Koko mendekatkan kutub Selatan magnet A dengan kutub Utara magnet B, gaya apakah yang bekerja antara kedua magnet itu?",
+        "opsi": [
+          "Gaya tarik-menarik",
+          "Gaya tolak-menolak",
+          "Tidak ada gaya sama sekali"
+        ],
+        "kunci": "Gaya tarik-menarik",
+        "hint": "Kutub Selatan dan kutub Utara adalah dua kutub yang berbeda nama.",
+        "langkah": [
+          "Kutub magnet tidak senama (Utara dan Selatan) selalu saling tarik-menarik.",
+          "Sifat ini digunakan pada pengait magnet dan berbagai motor listrik."
+        ]
+      },
+      {
+        "tanya": "Mengapa rem sepeda dan rem kereta justru dibuat menggunakan bantalan yang menghasilkan gaya gesek kuat saat ditekan?",
+        "opsi": [
+          "Agar kendaraan melaju dua kali lebih kencang",
+          "Untuk memperlambat dan menghentikan laju kendaraan dengan aman",
+          "Agar roda berputar lebih lama saat menurun"
+        ],
+        "kunci": "Untuk memperlambat dan menghentikan laju kendaraan dengan aman",
+        "hint": "Gaya gesek tidak selalu merugikan; pada rem, gaya gesek sangat penting bagi keselamatan.",
+        "langkah": [
+          "Gaya gesek melawan arah gerak putaran roda.",
+          "Berkat gaya gesek pada kampas rem, masinis atau pengendara dapat berhenti tepat waktu."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-harmoni-3",
+    "soal": [
+      {
+        "tanya": "Di Feri Jingga, penumpang dari kapal lama akan berpindah ke kapal lanjutan. Agar tidak berdesakan di jembatan papan, sikap tertib yang benar adalah apa?",
+        "opsi": [
+          "Berhenti di tengah jembatan untuk berfoto",
+          "Berlari saling menyalip di jembatan sempit",
+          "Berjalan berurutan satu baris mengikuti arahan petugas"
+        ],
+        "kunci": "Berjalan berurutan satu baris mengikuti arahan petugas",
+        "hint": "Jembatan kapal cukup sempit sehingga ketertiban menjaga keselamatan semua penumpang.",
+        "langkah": [
+          "Mengantre satu baris mencegah penumpang terdorong atau terpeleset.",
+          "Mematuhi petugas mempercepat proses naik-turun penumpang."
+        ]
+      },
+      {
+        "tanya": "Saat kursi di ruang tunggu kapal feri penuh, naik seorang nenek yang membawa tas belanja. Apa tindakan terpuji yang dilakukan Koko?",
+        "opsi": [
+          "Berdiri dan mempersilakan nenek duduk di kursinya dengan ramah",
+          "Pura-pura tidur agar tidak perlu berdiri",
+          "Menaruh tas di kursi kosong sebelah agar tidak diduduki"
+        ],
+        "kunci": "Berdiri dan mempersilakan nenek duduk di kursinya dengan ramah",
+        "hint": "Penumpang lanjut usia, ibu hamil, dan penyandang disabilitas berhak diprioritaskan duduk.",
+        "langkah": [
+          "Memberi tempat duduk kepada lansia adalah wujud sopan santun dan kepedulian.",
+          "Sikap ini mencerminkan sila kedua Pancasila."
+        ]
+      },
+      {
+        "tanya": "Di dalam kapal feri terdapat jaket pelampung di bawah kursi dan petunjuk keselamatan di dinding. Apa sikap bertanggung jawab setiap penumpang?",
+        "opsi": [
+          "Mengambil jaket pelampung untuk mainan lempar-lemparan",
+          "Memperhatikan petunjuk keselamatan dan tidak merusak jaket pelampung",
+          "Mencoret-coret papan petunjuk di dinding kapal"
+        ],
+        "kunci": "Memperhatikan petunjuk keselamatan dan tidak merusak jaket pelampung",
+        "hint": "Peralatan keselamatan di kendaraan umum dipakai melindungi semua orang saat darurat.",
+        "langkah": [
+          "Merawat fasilitas umum berarti menjaga keselamatan diri sendiri dan penumpang lain.",
+          "Jaket pelampung hanya digunakan sesuai instruksi awak kapal."
+        ]
+      },
+      {
+        "tanya": "Saat turun dari kapal feri, penumpang di depan berjalan agak lambat karena menuntun anak balita. Bagaimana sikap sabar yang baik?",
+        "opsi": [
+          "Mendorong punggungnya agar berjalan lebih cepat",
+          "Berteriak kesal di telinganya",
+          "Menunggu dengan sabar dan memberi ruang aman di belakangnya"
+        ],
+        "kunci": "Menunggu dengan sabar dan memberi ruang aman di belakangnya",
+        "hint": "Kesabaran dan tenggang rasa mencegah kecelakaan di tangga kapal.",
+        "langkah": [
+          "Anak kecil membutuhkan langkah lebih hati-hati saat menuruni tangga kapal.",
+          "Memberi ruang aman menunjukkan sikap ramah dan menghargai sesama."
+        ]
+      },
+      {
+        "tanya": "Ketika berada di bus, kereta, atau kapal feri, mengapa kita tidak boleh memutar musik terlalu keras tanpa earphone?",
+        "opsi": [
+          "Agar penumpang lain tetap merasa nyaman dan tidak terganggu",
+          "Agar baterai ponsel terisi penuh otomatis",
+          "Karena musik hanya boleh didengar di dalam air"
+        ],
+        "kunci": "Agar penumpang lain tetap merasa nyaman dan tidak terganggu",
+        "hint": "Kendaraan umum adalah ruang bersama; hak hiburan pribadi tidak boleh mengganggu ketenangan orang lain.",
+        "langkah": [
+          "Menjaga ketenangan di ruang publik adalah bentuk tenggang rasa.",
+          "Menggunakan earphone atau mengecilkan suara menghormati hak istirahat penumpang lain."
+        ]
+      }
+    ]
+  }
+]

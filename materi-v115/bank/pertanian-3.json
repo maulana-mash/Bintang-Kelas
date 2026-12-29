@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-pertanian-angka-3",
+    "soal": [
+      {
+        "tanya": "Di Kincir Emas, Koko mengisi 8 karung gandum. Setiap karung berisi 5 kilogram hasil gilingan. Berapa kilogram gandum seluruhnya?",
+        "opsi": [
+          "35 kg",
+          "40 kg",
+          "45 kg"
+        ],
+        "kunci": "40 kg",
+        "hint": "Kalikan banyak karung dengan berat tiap karung.",
+        "langkah": [
+          "Total berat gandum = 8 x 5 kg.",
+          "8 x 5 = 40 kg."
+        ]
+      },
+      {
+        "tanya": "Mesin kincir menggiling 126 kg beras pada pagi hari dan 148 kg beras pada siang hari. Berapa kilogram beras yang digiling hari itu?",
+        "opsi": [
+          "284 kg",
+          "264 kg",
+          "274 kg"
+        ],
+        "kunci": "274 kg",
+        "hint": "Jumlahkan satuan 6 + 8 = 14 lalu simpan 1 ke puluhan.",
+        "langkah": [
+          "Satuan: 6 + 8 = 14 (tulis 4 simpan 1).",
+          "Puluhan: 2 + 4 + 1 = 7, ratusan: 1 + 1 = 2, hasilnya 274 kg."
+        ]
+      },
+      {
+        "tanya": "Pipi memanen 48 buah apel dan memasukkannya sama rata ke dalam 6 keranjang panen. Berapa buah apel pada tiap keranjang?",
+        "opsi": [
+          "8 buah",
+          "7 buah",
+          "6 buah"
+        ],
+        "kunci": "8 buah",
+        "hint": "Cari bilangan yang bila dikalikan 6 menghasilkan 48.",
+        "langkah": [
+          "Banyak apel per keranjang adalah 48 : 6.",
+          "Karena 6 x 8 = 48, tiap keranjang berisi 8 buah apel."
+        ]
+      },
+      {
+        "tanya": "Sebuah karung tepung jagung berisi 500 gram. Jika Koko membutuhkan 2 kilogram tepung untuk festival panen, berapa karung yang harus disiapkan?",
+        "opsi": [
+          "2 karung",
+          "4 karung",
+          "5 karung"
+        ],
+        "kunci": "4 karung",
+        "hint": "Ubah 2 kg menjadi 2.000 gram terlebih dahulu, lalu bagi 500 gram.",
+        "langkah": [
+          "2 kg = 2.000 gram.",
+          "2.000 : 500 = 4 karung tepung jagung."
+        ]
+      },
+      {
+        "tanya": "Petani Koko menaruh 35 karung di gudang. Sebanyak 12 karung dikirim ke pasar dan 9 karung dibagikan ke warga desa. Berapa karung yang masih ada di gudang?",
+        "opsi": [
+          "13 karung",
+          "16 karung",
+          "14 karung"
+        ],
+        "kunci": "14 karung",
+        "hint": "Jumlahkan karung yang keluar (12 + 9), lalu kurangkan dari 35.",
+        "langkah": [
+          "Total karung keluar: 12 + 9 = 21 karung.",
+          "Sisa di gudang: 35 - 21 = 14 karung."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-kata-3",
+    "soal": [
+      {
+        "tanya": "Lengkapi cerita Pohon Pendongeng ini: 'Setiap pagi petani ... bibit sayur agar tumbuh subur.' Kata kerja yang paling tepat adalah apa?",
+        "opsi": [
+          "menyiram",
+          "memetik",
+          "menebang"
+        ],
+        "kunci": "menyiram",
+        "hint": "Tanaman membutuhkan air rutin agar bisa tumbuh subur.",
+        "langkah": [
+          "Bibit sayur masih tumbuh sehingga belum waktunya dipetik apalagi ditebang.",
+          "Kata kerja merawat dengan air adalah 'menyiram'."
+        ]
+      },
+      {
+        "tanya": "Pada buku dongeng tertulis: 'Buah apel merah itu terasa manis sekali.' Kata sifat yang menggambarkan rasa buah pada kalimat tersebut adalah apa?",
+        "opsi": [
+          "Apel",
+          "Manis",
+          "Sekali"
+        ],
+        "kunci": "Manis",
+        "hint": "Pilih kata yang menjelaskan rasa buah ketika dimakan.",
+        "langkah": [
+          "Apel adalah kata benda, sedangkan manis adalah kata sifat rasa.",
+          "Jadi kata sifat rasa pada kalimat itu adalah 'manis'."
+        ]
+      },
+      {
+        "tanya": "Bacalah penggalan dongeng: 'Pohon apel tua memberi keteduhan bagi anak-anak desa. Saat musim panen tiba, buahnya dibagikan merata.' Apa manfaat pohon apel menurut cerita?",
+        "opsi": [
+          "Membuat halaman desa menjadi gelap",
+          "Menghalangi petani melewati jalan kebun",
+          "Memberi keteduhan dan menghasilkan buah panen"
+        ],
+        "kunci": "Memberi keteduhan dan menghasilkan buah panen",
+        "hint": "Gabungkan informasi dari kalimat pertama dan kalimat kedua.",
+        "langkah": [
+          "Kalimat pertama menyebut keteduhan dan kalimat kedua menyebut buah saat panen.",
+          "Keduanya merupakan manfaat pohon apel bagi warga desa."
+        ]
+      },
+      {
+        "tanya": "Kata yang hilang dalam kalimat berikut adalah apa? 'Buah mangga itu belum matang, ... kulitnya masih berwarna hijau keras.'",
+        "opsi": [
+          "karena",
+          "padahal",
+          "atau"
+        ],
+        "kunci": "karena",
+        "hint": "Kalimat kedua menjelaskan alasan mengapa mangga disebut belum matang.",
+        "langkah": [
+          "Warna hijau keras menjadi tanda atau alasan mangga belum matang.",
+          "Kata penghubung sebab yang tepat adalah 'karena'."
+        ]
+      },
+      {
+        "tanya": "Perhatikan urutan langkah menanam biji apel yang acak: (1) Siram tanah secukupnya. (2) Masukkan biji ke lubang tanah. (3) Gali lubang kecil di tanah gembur. Urutan yang logis adalah yang mana?",
+        "opsi": [
+          "(1) - (2) - (3)",
+          "(3) - (2) - (1)",
+          "(2) - (1) - (3)"
+        ],
+        "kunci": "(3) - (2) - (1)",
+        "hint": "Lubang harus dibuat lebih dulu sebelum biji dimasukkan dan disiram.",
+        "langkah": [
+          "Langkah pertama menggali lubang kecil (3), lalu memasukkan biji (2).",
+          "Langkah terakhir menyiram tanah secukupnya (1)."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-explorer-3",
+    "soal": [
+      {
+        "tanya": "The first buyer at Rainbow Market asks Koko, 'Can I have two red apples, please?' What fruit does the buyer want?",
+        "opsi": [
+          "Pisang kuning",
+          "Jeruk manis",
+          "Apel merah"
+        ],
+        "kunci": "Apel merah",
+        "hint": "Terjemahkan 'red' dan 'apples' ke bahasa Indonesia.",
+        "langkah": [
+          "Red = merah, apples = apel.",
+          "Pembeli meminta dua buah apel merah."
+        ]
+      },
+      {
+        "tanya": "A customer arrives at Koko's vegetable stall in the morning. How should Koko greet the buyer politely?",
+        "opsi": [
+          "Good morning! May I help you?",
+          "Go home now!",
+          "I do not know."
+        ],
+        "kunci": "Good morning! May I help you?",
+        "hint": "Pilih sapaan pagi yang ramah dan menawarkan bantuan.",
+        "langkah": [
+          "'May I help you?' artinya bolehkah saya membantu Anda.",
+          "Sapaan ini sopan digunakan saat melayani pembeli pertama."
+        ]
+      },
+      {
+        "tanya": "The buyer asks, 'How many carrots are in this basket?' Koko counts 10 carrots. Which answer is correct?",
+        "opsi": [
+          "There are two carrots.",
+          "There are ten carrots.",
+          "It is a green carrot."
+        ],
+        "kunci": "There are ten carrots.",
+        "hint": "Ingat bahasa Inggris untuk bilangan 10.",
+        "langkah": [
+          "How many menanyakan jumlah benda.",
+          "Sepuluh dalam bahasa Inggris adalah 'ten', sehingga 'There are ten carrots.'."
+        ]
+      },
+      {
+        "tanya": "The customer hands Koko money and says, 'Thank you very much.' What is the best polite response from Koko?",
+        "opsi": [
+          "I am sorry.",
+          "Good night.",
+          "You are welcome."
+        ],
+        "kunci": "You are welcome.",
+        "hint": "Ungkapan bahasa Inggris untuk 'sama-sama' saat seseorang berterima kasih.",
+        "langkah": [
+          "Balasan sopan untuk 'Thank you' adalah 'You are welcome.'.",
+          "Artinya sama-sama atau terima kasih kembali."
+        ]
+      },
+      {
+        "tanya": "Complete the price sign at Rainbow Market: 'Fresh corn, sweet ..., and green spinach.'",
+        "opsi": [
+          "bananas",
+          "pencils",
+          "chairs"
+        ],
+        "kunci": "bananas",
+        "hint": "Pilih hasil pertanian yang berasa manis di antara ketiga pilihan.",
+        "langkah": [
+          "Pencils (pensil) dan chairs (kursi) bukan hasil kebun.",
+          "Bananas (pisang) adalah buah hasil pertanian yang rasanya manis."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-sains-3",
+    "soal": [
+      {
+        "tanya": "Di Rumah Embun, Koko melihat titik-titik air menempel di bagian dalam kaca rumah bibit pada pagi yang sejuk. Titik air itu terbentuk dari peristiwa apa?",
+        "opsi": [
+          "Pembekuan tanah",
+          "Pengembunan uap air",
+          "Pencairan kaca"
+        ],
+        "kunci": "Pengembunan uap air",
+        "hint": "Uap air di udara berubah menjadi tetesan air saat menyentuh kaca yang dingin.",
+        "langkah": [
+          "Udara di rumah bibit mengandung banyak uap air dari tanah dan tanaman.",
+          "Saat menyentuh kaca dingin di pagi hari, uap air mengembun menjadi titik air."
+        ]
+      },
+      {
+        "tanya": "Tanaman bibit di rumah kaca membutuhkan cahaya matahari, air, dan udara untuk membuat makanan sendiri di daun. Proses pembuatan makanan pada tumbuhan ini disebut apa?",
+        "opsi": [
+          "Pernapasan",
+          "Penguapan",
+          "Fotosintesis"
+        ],
+        "kunci": "Fotosintesis",
+        "hint": "Kata ini diawali 'foto-' yang berkaitan dengan cahaya.",
+        "langkah": [
+          "Tumbuhan hijau mengolah air dan karbon dioksida dengan bantuan cahaya matahari.",
+          "Proses tersebut disebut fotosintesis."
+        ]
+      },
+      {
+        "tanya": "Koko menanam bibit tomat dari biji. Urutan tahap pertumbuhan tanaman yang benar adalah yang mana?",
+        "opsi": [
+          "Biji, kecambah, tanaman muda, lalu tanaman dewasa berbunga",
+          "Tanaman dewasa, biji, kecambah, lalu bunga",
+          "Buah, biji, tanaman dewasa, lalu kecambah"
+        ],
+        "kunci": "Biji, kecambah, tanaman muda, lalu tanaman dewasa berbunga",
+        "hint": "Pertumbuhan dimulai dari biji yang mulai bertunas kecil lalu membesar.",
+        "langkah": [
+          "Biji yang mendapat air akan tumbuh menjadi kecambah.",
+          "Kecambah berkembang menjadi tanaman muda lalu tanaman dewasa yang berbunga dan berbuah."
+        ]
+      },
+      {
+        "tanya": "Mengapa kaca atap Rumah Embun dibuat bening, bukan ditutup seng gelap?",
+        "opsi": [
+          "Agar air hujan masuk melalui lubang atap",
+          "Agar sinar matahari tetap dapat masuk menyinari bibit tanaman",
+          "Agar suhu di dalam rumah bibit menjadi beku"
+        ],
+        "kunci": "Agar sinar matahari tetap dapat masuk menyinari bibit tanaman",
+        "hint": "Ingat kebutuhan utama daun hijau untuk melakukan fotosintesis.",
+        "langkah": [
+          "Kaca bening meneruskan cahaya matahari masuk ke dalam rumah bibit.",
+          "Cahaya sangat dibutuhkan bibit untuk tumbuh sehat dan tegak."
+        ]
+      },
+      {
+        "tanya": "Koko melihat tanah di pot bibit tampak sangat kering dan daun mulai layu pada siang hari. Tindakan sains paling tepat untuk menolong bibit itu adalah apa?",
+        "opsi": [
+          "Menutup pot dengan kain hitam selama seminggu",
+          "Memotong seluruh daun agar tanaman tidak terlihat layu",
+          "Menyiram tanah di sekitar akar secukupnya agar air diserap tumbuhan"
+        ],
+        "kunci": "Menyiram tanah di sekitar akar secukupnya agar air diserap tumbuhan",
+        "hint": "Daun layu pada tanah kering menandakan tumbuhan kekurangan air.",
+        "langkah": [
+          "Akar menyerap air dari tanah lalu menyalurkannya ke batang dan daun.",
+          "Menyiram secukupnya mengembalikan kesegaran sel-sel daun."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-harmoni-3",
+    "soal": [
+      {
+        "tanya": "Di Titian Bebek, rombongan anak bebek sedang menyeberangi jembatan kecil di saat Koko hendak lewat membawa keranjang. Sikap ramah yang sebaiknya dilakukan Koko adalah apa?",
+        "opsi": [
+          "Berhenti sebentar dan memberi jalan sampai rombongan lewat dengan aman",
+          "Berlari kencang menembus barisan anak bebek",
+          "Melempar kerikil agar anak bebek ketakutan"
+        ],
+        "kunci": "Berhenti sebentar dan memberi jalan sampai rombongan lewat dengan aman",
+        "hint": "Bersabar beberapa detik menjaga keselamatan makhluk hidup lain.",
+        "langkah": [
+          "Menyayangi hewan dan bersabar adalah wujud perilaku terpuji.",
+          "Memberi jalan membuat anak bebek menyeberang tanpa terluka."
+        ]
+      },
+      {
+        "tanya": "Saat panen raya di desa pertanian, hasil kebun cukup melimpah sedangkan tetangga lanjut usia kesulitan pergi ke pasar. Tindakan peduli yang mencerminkan sila kedua adalah apa?",
+        "opsi": [
+          "Membiarkan sayur busuk di gudang",
+          "Berbagi sebagian hasil panen segar kepada tetangga yang membutuhkan",
+          "Menjual sayur dengan harga jauh lebih mahal kepadanya"
+        ],
+        "kunci": "Berbagi sebagian hasil panen segar kepada tetangga yang membutuhkan",
+        "hint": "Kemanusiaan yang adil dan beradab tampak dari kepedulian pada sesama.",
+        "langkah": [
+          "Berbagi rezeki kepada tetangga meringankan beban mereka.",
+          "Sikap ini menumbuhkan kerukunan antarwarga desa."
+        ]
+      },
+      {
+        "tanya": "Saluran air kebun tersumbat ranting sehingga air tidak mengalir ke petak sawah teman. Apa kewajiban warga kebun saat melihat saluran bersama tersumbat?",
+        "opsi": [
+          "Mengambil semua air hanya untuk kebun sendiri",
+          "Menunggu hujan turun tahun depan",
+          "Membersihkan saluran bersama-sama agar air mengalir lancar ke semua petak"
+        ],
+        "kunci": "Membersihkan saluran bersama-sama agar air mengalir lancar ke semua petak",
+        "hint": "Saluran irigasi adalah fasilitas umum yang dinikmati seluruh petani.",
+        "langkah": [
+          "Gotong royong membersihkan saluran air memberi manfaat merata.",
+          "Kerja sama mencegah perselisihan pembagian air."
+        ]
+      },
+      {
+        "tanya": "Di Pasar Pelangi, Koko melihat pembeli menjatuhkan kantong jeruknya hingga menggelinding di jalan. Apa yang sebaiknya segera dilakukan Koko?",
+        "opsi": [
+          "Membantu memungut jeruk dan mengembalikannya",
+          "Menertawakannya dari kejauhan",
+          "Mengambil beberapa jeruk tanpa izin"
+        ],
+        "kunci": "Membantu memungut jeruk dan mengembalikannya",
+        "hint": "Menolong orang yang mengalami musibah kecil adalah kebiasaan mulia.",
+        "langkah": [
+          "Membantu memungut barang yang jatuh meringankan kesulitan orang lain.",
+          "Mengembalikan semuanya menunjukkan sikap jujur dan peduli."
+        ]
+      },
+      {
+        "tanya": "Anak-anak desa ingin merawat kebun sekolah secara bergiliran setiap minggu. Mengapa jadwal piket kebun harus disepakati bersama sebelum dijalankan?",
+        "opsi": [
+          "Agar sebagian anak bisa bebas dari piket selamanya",
+          "Agar setiap anak tahu jadwalnya dan melaksanakan tugas dengan ikhlas",
+          "Agar tanaman hanya disiram satu kali dalam setahun"
+        ],
+        "kunci": "Agar setiap anak tahu jadwalnya dan melaksanakan tugas dengan ikhlas",
+        "hint": "Kesepakatan bersama membuat pembagian tugas terasa adil dan jelas.",
+        "langkah": [
+          "Jadwal yang disepakati bersama mencegah rasa tidak adil.",
+          "Setiap anak menjadi lebih bertanggung jawab merawat kebun sekolah."
+        ]
+      }
+    ]
+  }
+]

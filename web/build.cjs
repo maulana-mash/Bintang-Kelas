@@ -1,5 +1,5 @@
 // Jalankan node build.cjs setelah menyunting modul lokal, tanpa npm install.
-// Opsi --portable menulis Bintang-Kelas.html yang sudah berisi seluruh aset.
+// Opsi --portable menulis Bintang-Kelas.html yang sudah berisi seluruh aset gambar & font.
 const fs = require('node:fs');
 const path = require('node:path');
 const read = (name) => fs.readFileSync(path.join(__dirname, name), 'utf8');
@@ -9,8 +9,13 @@ const modules = [
   'data',
   'art',
   'lab',
+  'koko_data',
+  'fx',
   'materi',
   'wallet',
+  'daily',
+  'video',
+  'parent_report',
   'bgm',
   'expeditions',
   'nusantara',
@@ -21,6 +26,17 @@ const modules = [
   'coach',
   'family',
   'transfer',
+  'bank19',
+  'routes19',
+  'profile19',
+  'studio19',
+  'kokoLive',
+  'finalGames',
+  'finales',
+  'pals114',
+  'motion114',
+  'tales114',
+  'house114',
   'app',
 ];
 // Semua modul memakai named exports, dependency lokal dan nama unik pada tingkat modul.
@@ -42,17 +58,20 @@ if (process.argv.includes('--portable')) {
   const licenses = [];
   const mime = { woff2: 'font/woff2', svg: 'image/svg+xml', webp: 'image/webp' };
   for (const f of fs.readdirSync(path.join(__dirname, 'assets'))) {
-    const type = mime[f.split('.').pop()];
+    const ext = f.split('.').pop().toLowerCase();
+    const type = mime[ext];
     if (type)
       data[f] =
         'data:' + type + ';base64,' + fs.readFileSync(path.join(__dirname, 'assets', f)).toString('base64');
     if (f.endsWith('LICENSE.txt')) licenses.push(f + '\n' + read('assets/' + f));
   }
-  const css = read('styles.css').replace(/\.\/assets\/([\w.-]+)/g, (_, file) => data[file]);
+  const css = read('styles.css').replace(/\.\/assets\/([\w.-]+)/g, (_, file) => data[file] || '');
   const js = output
     .replace(/\.\/assets\/koko\.webp/g, () => data['koko.webp'])
     .replace('./assets/${src}.webp', "${embedded[src+'.webp']}")
-    .replace('./assets/koko-${mood}.svg', "${embedded['koko-'+mood+'.svg']}");
+    .replace('./assets/koko-${mood}.svg', "${embedded['koko-'+mood+'.svg']}")
+    .replace("'./assets/' + file", "(embedded[file] || '')")
+    .replace("typeof embedded === 'object' ? embedded[file] || '' : './assets/' + file", "embedded[file] || ''");
   const illustrations = Object.fromEntries(
     Object.entries(data).filter(
       ([k]) => !k.endsWith('.woff2') && k !== 'logo-mark.svg' && !k.startsWith('langit-'),
@@ -64,17 +83,16 @@ if (process.argv.includes('--portable')) {
     ';\n' +
     js.replaceAll('</script', '<\\/script') +
     '</script>';
-  const html = read('index.html')
-    .replace('./assets/logo-mark.svg', () => data['logo-mark.svg'])
-    .replace('./assets/logo-mark.svg', () => data['logo-mark.svg'])
-    .replace('./assets/logo-mark.svg', () => data['logo-mark.svg'])
+  const html = read('index.html').replaceAll('./assets/koko-face.webp', () => data['koko-face.webp'])
+    .replaceAll('./assets/logo-mark.svg', () => data['logo-mark.svg'])
     .replace(/<link\s+rel="stylesheet"\s+href="\.\/styles\.css"\s*\/?>/, () => '<style>' + css + '</style>')
     .replace(/<script defer src="\.\/bintang\.js"><\/script>/, '')
     .replace(
       '</body>',
       () => script + '\n<!--\n' + licenses.join('\n').replaceAll('--', '- -') + '\n-->\n</body>',
     );
-  if (html.includes('./assets/') || html.includes('./bintang.js') || html.includes('./styles.css'))
+  const checkHtml = html.replace(/\.\/assets\/Hitung-bersama-Koko\.(mp4|vtt)/g, '');
+  if (checkHtml.includes('./assets/') || checkHtml.includes('./bintang.js') || checkHtml.includes('./styles.css'))
     throw Error('Periksa referensi berkas dalam versi portabel.');
   fs.writeFileSync(path.join(__dirname, 'Bintang-Kelas.html'), html);
 }

@@ -227,7 +227,7 @@ if (shots) fs.mkdirSync(shots, { recursive: true });
       }
       await p.setInputFiles('#loadBackup', inputFile);
       await pin();
-      await p.waitForSelector('dialog#profil', { state: 'hidden' });
+      await p.waitForSelector('#profil', { state: 'hidden' });
       assert.deepEqual((await family()).children[0].data.bk_galaksi_v1, before[0].data.bk_galaksi_v1);
       assert.deepEqual((await family()).children[0].data.bk_coach_v1, before[0].data.bk_coach_v1);
       assert.deepEqual((await family()).children[1], before[1]);
@@ -238,7 +238,7 @@ if (shots) fs.mkdirSync(shots, { recursive: true });
     await click('#copyPanel summary');
     await p.setInputFiles('#loadBackup', { ...inputFile, buffer: Buffer.from(JSON.stringify(legacy)) });
     await pin();
-    await p.waitForSelector('dialog#profil', { state: 'hidden' });
+    await p.waitForSelector('#profil', { state: 'hidden' });
     assert.deepEqual((await family()).children[0].data.bk_coach_v1, before[0].data.bk_coach_v1);
     console.log('Backup limited to active child, protected recovery v1 and v2, repeated import OK');
     const prev = await family();

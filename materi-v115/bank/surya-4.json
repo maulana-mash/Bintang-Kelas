@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-surya-angka-4",
+    "soal": [
+      {
+        "tanya": "Di Istana Emas, dua lonceng cahaya berbunyi teratur: lonceng timur setiap 8 menit dan lonceng barat setiap 12 menit. Jika pukul 07.00 berbunyi bersama, pukul berapa keduanya berbunyi bersama lagi?",
+        "opsi": [
+          "07.48",
+          "07.20",
+          "07.24"
+        ],
+        "kunci": "07.24",
+        "hint": "Cari kelipatan persekutuan terkecil (KPK) dari 8 dan 12, lalu tambahkan ke 07.00.",
+        "langkah": [
+          "Kelipatan 8: 8, 16, 24; kelipatan 12: 12, 24.",
+          "KPK(8, 12) = 24 menit, sehingga 07.00 + 24 menit = 07.24."
+        ]
+      },
+      {
+        "tanya": "Panel cermin surya berbentuk persegi panjang memiliki keliling 50 meter dan panjang 15 meter. Berapa meter lebar panel cermin tersebut?",
+        "opsi": [
+          "10 meter",
+          "20 meter",
+          "15 meter"
+        ],
+        "kunci": "10 meter",
+        "hint": "Setengah keliling = panjang + lebar, jadi 50 : 2 dikurangi 15.",
+        "langkah": [
+          "Panjang + lebar = 50 : 2 = 25 meter.",
+          "Lebar = 25 - 15 = 10 meter."
+        ]
+      },
+      {
+        "tanya": "Urutkan pecahan energi surya berikut dari yang paling kecil ke yang paling besar: 1/2, 3/4, dan 1/4.",
+        "opsi": [
+          "3/4, 1/2, 1/4",
+          "1/4, 1/2, 3/4",
+          "1/2, 1/4, 3/4"
+        ],
+        "kunci": "1/4, 1/2, 3/4",
+        "hint": "Samakan penyebutnya ke 4 sehingga 1/2 menjadi 2/4.",
+        "langkah": [
+          "Dengan penyebut 4, pecahannya adalah 1/4, 2/4 (1/2), dan 3/4.",
+          "Urutan naik yang benar adalah 1/4, 1/2, 3/4."
+        ]
+      },
+      {
+        "tanya": "Menara Istana Emas membutuhkan 4.500 watt daya listrik, dan panel surya sudah menghasilkan 2.875 watt. Berapa watt lagi yang perlu ditambahkan?",
+        "opsi": [
+          "1.525 watt",
+          "1.725 watt",
+          "1.625 watt"
+        ],
+        "kunci": "1.625 watt",
+        "hint": "Kurangkan bersusun 4.500 dengan 2.875 dengan teliti saat meminjam.",
+        "langkah": [
+          "4.500 - 2.000 = 2.500, lalu 2.500 - 800 = 1.700.",
+          "1.700 - 75 = 1.625 watt."
+        ]
+      },
+      {
+        "tanya": "Besar sudut yang dibentuk jarum jam dinding istana tepat pada pukul 03.00 adalah berapa derajat?",
+        "opsi": [
+          "90 derajat",
+          "60 derajat",
+          "120 derajat"
+        ],
+        "kunci": "90 derajat",
+        "hint": "Satu lingkaran jam (360 derajat) dibagi 12 jam = 30 derajat per jam; dari 12 ke 3 ada 3 bagian.",
+        "langkah": [
+          "Setiap loncatan 1 jam pada jam analog bernilai 360 : 12 = 30 derajat.",
+          "Pada pukul 03.00 terdapat 3 loncatan: 3 x 30 = 90 derajat (siku-siku)."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-kata-4",
+    "soal": [
+      {
+        "tanya": "Pada halaman buku zamrud tertulis: 'Mentari pagi memeluk bumi dengan kehangatan.' Ungkapan 'memeluk bumi' termasuk majas apa?",
+        "opsi": [
+          "Ironi",
+          "Personifikasi",
+          "Klimaks"
+        ],
+        "kunci": "Personifikasi",
+        "hint": "Matahari adalah benda langit yang digambarkan melakukan tindakan manusia 'memeluk'.",
+        "langkah": [
+          "Majas personifikasi melukiskan benda mati seakan berperilaku seperti manusia.",
+          "Penggunaan majas membuat prosa dan puisi lebih indah."
+        ]
+      },
+      {
+        "tanya": "Perhatikan kalimat ini: 'Suri menyalakan lentera emas di puncak menara.' Manakah yang berfungsi sebagai objek dalam kalimat transitif tersebut?",
+        "opsi": [
+          "Di puncak menara",
+          "Suri",
+          "Lentera emas"
+        ],
+        "kunci": "Lentera emas",
+        "hint": "Objek adalah benda yang langsung dikenai tindakan kata kerja 'menyalakan'.",
+        "langkah": [
+          "Suri = subjek, menyalakan = predikat, lentera emas = objek, di puncak menara = keterangan tempat.",
+          "Jadi objeknya adalah lentera emas."
+        ]
+      },
+      {
+        "tanya": "Kata dasar 'kirim' bila diberi awalan 'me-' akan mengalami peluluhan huruf 'k'. Bentuk baku kata berimbuhannya adalah apa?",
+        "opsi": [
+          "Mengirim",
+          "Mengkirim",
+          "Mekirim"
+        ],
+        "kunci": "Mengirim",
+        "hint": "Huruf 'k' diikuti vokal 'i' luluh saat bertemu awalan me-.",
+        "langkah": [
+          "Sesuai kaidah peluluhan K-T-S-P, me- + kirim menjadi 'mengirim'.",
+          "Bentuk 'mengkirim' tidak baku dalam EYD V."
+        ]
+      },
+      {
+        "tanya": "Bacalah kalimat dari buku zamrud: 'Pangeran Surya sangat senang bulan ini karena cahaya bulan purnama menerangi festival.' Kata 'bulan' pada kalimat tersebut merupakan contoh apa?",
+        "opsi": [
+          "Antonim",
+          "Homonim (kata sama dengan dua makna berbeda)",
+          "Akronim"
+        ],
+        "kunci": "Homonim (kata sama dengan dua makna berbeda)",
+        "hint": "'Bulan' pertama bermakna satuan waktu kalender, 'bulan' kedua bermakna satelit Bumi.",
+        "langkah": [
+          "Dua kata yang ejaan dan lafalnya sama tetapi artinya berbeda disebut homonim.",
+          "Konteks kalimat membantu pembaca memahami arti masing-masing."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Istana Senja memakai panel surya di atapnya. Energi matahari diubah menjadi listrik bersih tanpa asap sehingga biaya hemat dan udara segar.' Kesimpulan bacaan itu adalah apa?",
+        "opsi": [
+          "Istana Senja tidak membutuhkan listrik sama sekali",
+          "Panel surya menghasilkan asap tebal di atap istana",
+          "Penggunaan panel surya menghemat biaya listrik sekaligus menjaga kebersihan udara"
+        ],
+        "kunci": "Penggunaan panel surya menghemat biaya listrik sekaligus menjaga kebersihan udara",
+        "hint": "Rangkum manfaat utama yang dijelaskan pada kalimat kedua dan ketiga.",
+        "langkah": [
+          "Kesimpulan menyatukan fakta tanpa asap (udara segar) dan penghematan biaya listrik.",
+          "Dua opsi lain bertentangan dengan isi teks."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-explorer-4",
+    "soal": [
+      {
+        "tanya": "Koko sends a message to the sky explorer: 'At noon, the sun is higher than in the morning.' What does 'higher than' mean?",
+        "opsi": [
+          "Lebih tinggi daripada",
+          "Lebih rendah daripada",
+          "Lebih gelap daripada"
+        ],
+        "kunci": "Lebih tinggi daripada",
+        "hint": "'High' berarti tinggi; akhiran '-er than' bermakna lebih ... daripada.",
+        "langkah": [
+          "High = tinggi, higher than = lebih tinggi daripada.",
+          "Pada tengah hari (noon), posisi matahari tampak tinggi di langit."
+        ]
+      },
+      {
+        "tanya": "Read the sky explorer's reply: 'I usually fly my glider at half past four in the afternoon.' Pukul berapakah ia biasanya menerbangkan pesawat layangnya?",
+        "opsi": [
+          "14.30",
+          "16.30",
+          "16.15"
+        ],
+        "kunci": "16.30",
+        "hint": "Four in the afternoon = pukul 16.00; 'half past' berarti lewat 30 menit.",
+        "langkah": [
+          "Half past four = 4.30, dan 'in the afternoon' berarti sore (16.30).",
+          "Penerbangan sore menikmati langit senja yang indah."
+        ]
+      },
+      {
+        "tanya": "Complete the sky tower bulletin: 'Look! Golden birds ... circling around the sun tower.'",
+        "opsi": [
+          "does",
+          "is",
+          "are"
+        ],
+        "kunci": "are",
+        "hint": "Subjeknya jamak ('Golden birds') dan kata kerjanya berakhiran -ing ('circling').",
+        "langkah": [
+          "Subjek jamak dalam Present Continuous memakai 'are + V-ing'.",
+          "'Are circling' berarti sedang terbang melingkar."
+        ]
+      },
+      {
+        "tanya": "Suri writes: 'Solar energy is clean and never runs out easily.' What does 'clean' energy mean here?",
+        "opsi": [
+          "Energi ramah lingkungan yang tidak menimbulkan asap polusi",
+          "Energi yang harus dicuci dengan sabun",
+          "Energi yang hanya ada di malam hari"
+        ],
+        "kunci": "Energi ramah lingkungan yang tidak menimbulkan asap polusi",
+        "hint": "Dalam konteks lingkungan, 'clean energy' merujuk pada energi bersih bebas polusi.",
+        "langkah": [
+          "Energi surya (solar energy) termasuk energi bersih dan terbarukan.",
+          "Tidak menghasilkan asap pembakaran bahan bakar fosil."
+        ]
+      },
+      {
+        "tanya": "Which English question correctly asks about the sky explorer's routine?",
+        "opsi": [
+          "Do he check the weather every morning?",
+          "Does he check the weather every morning?",
+          "Is he checks the weather every morning?"
+        ],
+        "kunci": "Does he check the weather every morning?",
+        "hint": "Kalimat tanya Simple Present untuk subjek 'he' diawali 'Does' diikuti kata kerja dasar (V1).",
+        "langkah": [
+          "Pola tanya subjek he/she/it: Does + subjek + V1.",
+          "Jadi 'Does he check...?' adalah struktur yang benar."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-sains-4",
+    "soal": [
+      {
+        "tanya": "Di menara Bintang Sains, panel surya mengubah sinar matahari menjadi listrik untuk menyalakan lampu taman. Urutan perubahan energi yang terjadi adalah apa?",
+        "opsi": [
+          "Energi otot menjadi energi magnet lalu menjadi air",
+          "Energi bunyi menjadi energi gerak lalu menjadi energi es",
+          "Energi cahaya matahari menjadi energi listrik lalu menjadi energi cahaya"
+        ],
+        "kunci": "Energi cahaya matahari menjadi energi listrik lalu menjadi energi cahaya",
+        "hint": "Ikuti alurnya dari panel surya (menangkap sinar matahari) sampai lampu menyala.",
+        "langkah": [
+          "Panel surya mengubah cahaya matahari menjadi energi listrik.",
+          "Listrik tersebut mengalir ke lampu sehingga berubah menjadi energi cahaya."
+        ]
+      },
+      {
+        "tanya": "Panas matahari sampai ke Bumi melintasi ruang angkasa yang hampa udara tanpa perantara zat apa pun. Cara perpindahan panas tanpa zat perantara ini disebut apa?",
+        "opsi": [
+          "Radiasi (pancaran)",
+          "Konduksi",
+          "Konveksi"
+        ],
+        "kunci": "Radiasi (pancaran)",
+        "hint": "Konduksi lewat zat padat, konveksi lewat aliran zat cair/gas, sedangkan ini langsung memancar.",
+        "langkah": [
+          "Radiasi adalah perpindahan kalor dalam bentuk pancaran gelombang tanpa memerlukan medium.",
+          "Contoh lain adalah hangatnya api unggun yang terasa di wajah kita."
+        ]
+      },
+      {
+        "tanya": "Koko menaruh sendok baja di gelas berisi teh panas, lalu tidak lama gagang sendok ikut terasa hangat. Perpindahan panas merambat melalui zat padat tanpa memindahkan partikelnya disebut apa?",
+        "opsi": [
+          "Radiasi",
+          "Konduksi",
+          "Evaporasi"
+        ],
+        "kunci": "Konduksi",
+        "hint": "Terjadi pada benda padat penghantar panas seperti logam.",
+        "langkah": [
+          "Konduksi adalah hantaran kalor melalui benda padat (biasanya logam) tanpa perpindahan zatnya.",
+          "Karena itu gagang sendok logam terasa hangat."
+        ]
+      },
+      {
+        "tanya": "Di antara batu bara, minyak bumi, dan cahaya matahari, manakah yang termasuk sumber energi alternatif terbarukan (tidak habis dipakai)?",
+        "opsi": [
+          "Minyak bumi",
+          "Batu bara",
+          "Cahaya matahari"
+        ],
+        "kunci": "Cahaya matahari",
+        "hint": "Batu bara dan minyak bumi adalah bahan bakar fosil yang persediaannya terbatas di dalam Bumi.",
+        "langkah": [
+          "Energi matahari, angin, dan air mengalir termasuk energi terbarukan.",
+          "Penggunaannya juga jauh lebih bersih bagi atmosfer Bumi."
+        ]
+      },
+      {
+        "tanya": "Koko mengarahkan cermin datar memantulkan berkas cahaya matahari ke dinding teduh. Jika sudut datang berkas cahaya diperbesar, apa yang terjadi pada sudut pantulnya?",
+        "opsi": [
+          "Sudut pantul ikut membesar sama persis dengan sudut datang",
+          "Sudut pantul menghilang menjadi nol",
+          "Cahaya berubah menjadi es batu"
+        ],
+        "kunci": "Sudut pantul ikut membesar sama persis dengan sudut datang",
+        "hint": "Ingat hukum pemantulan cahaya pada permukaan cermin datar.",
+        "langkah": [
+          "Pada pemantulan teratur di cermin datar, besar sudut pantul selalu sama dengan sudut datang.",
+          "Sifat ini digunakan pada periskop kapal selam dan cermin spion."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-harmoni-4",
+    "soal": [
+      {
+        "tanya": "Warga Istana Senja sepakat memasang lampu tenaga surya di jalan kampung secara swadaya. Mengapa musyawarah warga perlu mendengar masukan warga dari setiap lorong?",
+        "opsi": [
+          "Agar hanya lorong depan rumah ketua yang terang",
+          "Agar titik pemasangan lampu merata di tempat paling dibutuhkan secara adil",
+          "Agar warga saling berdebat tanpa solusi"
+        ],
+        "kunci": "Agar titik pemasangan lampu merata di tempat paling dibutuhkan secara adil",
+        "hint": "Keadilan sosial terwujud saat keputusan mempertimbangkan kebutuhan semua lapisan warga.",
+        "langkah": [
+          "Setiap lorong memiliki kebutuhan penerangan yang berbeda.",
+          "Musyawarah merata mencegah ketimpangan fasilitas umum."
+        ]
+      },
+      {
+        "tanya": "Di sebuah desa, pemerintahan tingkat paling dekat dengan masyarakat dipimpin oleh kepala desa atau lurah. Apa tugas utama pemerintah desa dalam membangun lingkungan?",
+        "opsi": [
+          "Melarang warga bergotong royong",
+          "Mengatur kegiatan pribadi di dalam kamar warga",
+          "Melayani administrasi warga, mengelola pembangunan desa, dan menjaga ketertiban bersama warga"
+        ],
+        "kunci": "Melayani administrasi warga, mengelola pembangunan desa, dan menjaga ketertiban bersama warga",
+        "hint": "Pemerintah desa bekerja melayani kepentingan umum masyarakat setempat.",
+        "langkah": [
+          "Kepala desa/lurah melayani warga serta memfasilitasi pembangunan infrastruktur dan kebersihan.",
+          "Warga ikut mendukung dengan mematuhi aturan dan berpartisipasi aktif."
+        ]
+      },
+      {
+        "tanya": "Ketika melihat fasilitas lampu taman umum rusak akibat ulah iseng, apa peran warga yang bertanggung jawab?",
+        "opsi": [
+          "Melapor kepada pengurus RT atau desa agar segera diperbaiki dan bersama menjaga fasilitas umum",
+          "Ikut merusak lampu lainnya yang masih menyala",
+          "Membiarkan kabel terjuntai berbahaya tanpa melapor"
+        ],
+        "kunci": "Melapor kepada pengurus RT atau desa agar segera diperbaiki dan bersama menjaga fasilitas umum",
+        "hint": "Fasilitas umum dibangun dari uang bersama untuk dinikmati seluruh masyarakat.",
+        "langkah": [
+          "Melaporkan kerusakan mencegah bahaya listrik dan mempercepat perbaikan.",
+          "Menjaga fasilitas umum adalah kewajiban setiap warga negara."
+        ]
+      },
+      {
+        "tanya": "Menghemat listrik di rumah dan sekolah dengan memanfaatkan cahaya matahari siang hari adalah bagian dari tanggung jawab warga negara. Mengapa?",
+        "opsi": [
+          "Karena lampu dilarang menyala di malam hari",
+          "Menghemat energi menjaga ketersediaan listrik bagi warga dan kelestarian lingkungan",
+          "Karena listrik hanya boleh dipakai di sekolah"
+        ],
+        "kunci": "Menghemat energi menjaga ketersediaan listrik bagi warga dan kelestarian lingkungan",
+        "hint": "Penghematan energi mengurangi pemborosan dan polusi pembangkit listrik.",
+        "langkah": [
+          "Gaya hidup hemat energi mencerminkan sila kelima (tidak bergaya hidup boros).",
+          "Bumi pun tetap lestari bagi generasi mendatang."
+        ]
+      },
+      {
+        "tanya": "Saat lomba kebersihan antar-RT berlangsung, RT sebelah menang karena taman suryanya sangat asri. Apa sikap bijak yang sebaiknya ditunjukkan warga RT kita?",
+        "opsi": [
+          "Berhenti membersihkan kampung sendiri",
+          "Menyebar kabar buruk tentang RT pemenang",
+          "Memberi ucapan selamat dan belajar meniru cara baik mereka merawat taman"
+        ],
+        "kunci": "Memberi ucapan selamat dan belajar meniru cara baik mereka merawat taman",
+        "hint": "Persaingan sehat mendorong semua warga semakin maju bersama.",
+        "langkah": [
+          "Sikap sportif dan mau belajar dari kebaikan orang lain menjaga kerukunan antarwarga.",
+          "Tujuan utama lomba adalah lingkungan yang bersih dan sehat bagi semuanya."
+        ]
+      }
+    ]
+  }
+]

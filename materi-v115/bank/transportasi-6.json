@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-transportasi-angka-6",
+    "soal": [
+      {
+        "tanya": "Roda lokomotif Peron Uap memiliki jari-jari 70 cm. Jika roda berputar 10 kali penuh (pi = 22/7), berapa meter jarak lurus yang ditempuh roda tersebut?",
+        "opsi": [
+          "22 meter",
+          "440 meter",
+          "44 meter"
+        ],
+        "kunci": "44 meter",
+        "hint": "Cari keliling 1 putaran = 2 x (22/7) x 70 = 440 cm, kalikan 10 (4.400 cm), lalu ubah ke meter.",
+        "langkah": [
+          "Keliling 1 putaran = 2 x (22/7) x 70 = 440 cm = 4,4 m.",
+          "10 putaran = 10 x 4,4 m = 44 meter."
+        ]
+      },
+      {
+        "tanya": "Sebuah tangki bahan bakar kereta api berbentuk tabung berdiameter 2 meter dan panjang 5 meter. Dengan pi = 3,14, berapa m3 volume tangki tersebut?",
+        "opsi": [
+          "15,7 m3",
+          "31,4 m3",
+          "62,8 m3"
+        ],
+        "kunci": "15,7 m3",
+        "hint": "Jari-jari r = 2 : 2 = 1 m, lalu hitung 3,14 x 1 x 1 x 5.",
+        "langkah": [
+          "Luas alas = 3,14 x 1 x 1 = 3,14 m2.",
+          "Volume = 3,14 x 5 = 15,7 m3."
+        ]
+      },
+      {
+        "tanya": "Suhu kabin pesawat di darat 26°C, sedangkan suhu udara luar pada ketinggian jelajah mencapai -34°C. Berapa °C selisih suhu kabin dengan udara luar?",
+        "opsi": [
+          "8°C",
+          "60°C",
+          "-8°C"
+        ],
+        "kunci": "60°C",
+        "hint": "Hitung selisih 26 - (-34).",
+        "langkah": [
+          "26 - (-34) = 26 + 34.",
+          "Selisih suhunya adalah 60°C."
+        ]
+      },
+      {
+        "tanya": "Jumlah penumpang bus kota dalam 6 perjalanan pagi adalah 32, 38, 35, 40, 35, dan 36 orang. Berapa median dan modus data tersebut?",
+        "opsi": [
+          "Median 36 dan modus 40",
+          "Median 35 dan modus 36",
+          "Median 35,5 dan modus 35"
+        ],
+        "kunci": "Median 35,5 dan modus 35",
+        "hint": "Urutkan keenam angka (32, 35, 35, 36, 38, 40); cari rata-rata data ke-3 dan ke-4 serta angka terbanyak.",
+        "langkah": [
+          "Modus = 35 (muncul 2 kali).",
+          "Dua data tengah adalah 35 dan 36, sehingga median = (35 + 36) : 2 = 35,5."
+        ]
+      },
+      {
+        "tanya": "Kereta cepat memotong waktu tempuh Surabaya-Jakarta dari 10 jam menjadi 4 jam. Berapa persen penghematan waktu perjalanan tersebut?",
+        "opsi": [
+          "60%",
+          "40%",
+          "50%"
+        ],
+        "kunci": "60%",
+        "hint": "Waktu yang dihemat adalah 10 - 4 = 6 jam; hitung (6/10) x 100%.",
+        "langkah": [
+          "Penghematan = 10 - 4 = 6 jam.",
+          "Persentase hemat = (6/10) x 100% = 60%."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-kata-6",
+    "soal": [
+      {
+        "tanya": "Bacalah: 'Kereta cepat berbasis magnet melayang di atas rel berkat gaya tolak elektromagnetik sehingga nyaris tanpa gesekan. Oleh sebab itu, kecepatannya melampaui kereta rel biasa.' Jenis teks apakah kutipan itu?",
+        "opsi": [
+          "Teks fabel hewan",
+          "Teks eksplanasi teknologi",
+          "Surat izin tidak masuk sekolah"
+        ],
+        "kunci": "Teks eksplanasi teknologi",
+        "hint": "Menjelaskan cara kerja ilmiah kereta magnet dan akibatnya terhadap kecepatan.",
+        "langkah": [
+          "Teks eksplanasi tidak hanya membahas gejala alam, tetapi juga fenomena sains, teknologi, dan sosial.",
+          "Konjungsi 'sehingga' dan 'oleh sebab itu' menandai hubungan sebab-akibat."
+        ]
+      },
+      {
+        "tanya": "Manakah penulisan kalimat pengumuman bandara berikut yang seluruh ejaan katanya baku sesuai KBBI?",
+        "opsi": [
+          "Penumpang diminta ngantri dengan tertip di pintu keberangkatan.",
+          "Penumpang diminta antri dengan tertib di pintu keberangkatan.",
+          "Penumpang diminta antre dengan tertib di pintu keberangkatan."
+        ],
+        "kunci": "Penumpang diminta antre dengan tertib di pintu keberangkatan.",
+        "hint": "Bentuk baku dalam KBBI adalah 'antre' (berakhiran e) dan 'tertib' (berakhiran b).",
+        "langkah": [
+          "Antri dan ngantri merupakan bentuk tidak baku; kata bakunya 'antre' dan 'mengantre'.",
+          "Opsi pertama sesuai KBBI dan EYD V."
+        ]
+      },
+      {
+        "tanya": "Perbaiki kalimat tidak efektif ini: 'Bus antarkota itu berangkat dari terminal pada pukul 07.00 pagi hari.' Kalimat efektif yang tepat adalah apa?",
+        "opsi": [
+          "Bus antarkota itu berangkat dari terminal pukul 07.00.",
+          "Bus antarkota itu berangkat pada jam pukul 07.00 pagi.",
+          "Pagi hari pukul 07.00 bus itu berangkat pada pagi."
+        ],
+        "kunci": "Bus antarkota itu berangkat dari terminal pukul 07.00.",
+        "hint": "Format 24 jam 'pukul 07.00' sudah menunjukkan pagi hari, sehingga tidak perlu mengulang 'pagi hari'.",
+        "langkah": [
+          "Menghilangkan kata mubazir membuat jadwal dan pengumuman ringkas serta akurat.",
+          "Dalam 24 jam, 07.00 adalah pagi dan 19.00 adalah malam."
+        ]
+      },
+      {
+        "tanya": "Pada pidato keselamatan berlalu lintas di sekolah, siswa menyampaikan: 'Satu detik kecerobohan di jalan bisa merenggut masa depan. Mari patuhi rambu dan pakai helm standar setiap berkendara!' Nada pidato tersebut bersifat apa?",
+        "opsi": [
+          "Mengejek pejalan kaki",
+          "Persuasif dan menggugah kesadaran keselamatan",
+          "Menceritakan dongeng hiburan"
+        ],
+        "kunci": "Persuasif dan menggugah kesadaran keselamatan",
+        "hint": "Menggunakan kalimat tegas bermakna kuat lalu diikuti ajakan langsung.",
+        "langkah": [
+          "Pidato keselamatan bertujuan mengubah perilaku pendengar menjadi lebih disiplin.",
+          "Ajakan konkret ('patuhi rambu dan pakai helm') mudah dipraktikkan."
+        ]
+      },
+      {
+        "tanya": "Saat mengisi formulir pendaftaran kartu langganan pelajar bus kota, mengapa siswa perlu melampirkan nomor induk siswa dan alamat sekolah dengan benar?",
+        "opsi": [
+          "Agar kartu bisa dipinjamkan bebas ke orang asing",
+          "Agar bus berhenti di dalam ruang kelas",
+          "Untuk membuktikan status pelajar yang sah agar berhak menerima tarif khusus pelajar"
+        ],
+        "kunci": "Untuk membuktikan status pelajar yang sah agar berhak menerima tarif khusus pelajar",
+        "hint": "Tarif khusus pelajar diberikan bagi siswa aktif berdasarkan data resmi sekolah.",
+        "langkah": [
+          "Verifikasi data formulir memastikan bantuan atau subsidi tarif tepat sasaran.",
+          "Kejujuran data adalah tanggung jawab setiap pendaftar."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-explorer-6",
+    "soal": [
+      {
+        "tanya": "Read the Cloud Airport sign: 'Luggage is checked carefully at Security Gate before passengers enter the waiting lounge.' What is checked at Security Gate?",
+        "opsi": [
+          "Luggage (bagasi atau koper penumpang)",
+          "Airplane wings",
+          "Airport runway lights"
+        ],
+        "kunci": "Luggage (bagasi atau koper penumpang)",
+        "hint": "Subjek kalimat pasif ('is checked') adalah kata benda paling depan.",
+        "langkah": [
+          "Luggage = bagasi/koper, is checked = diperiksa.",
+          "Pemeriksaan bagasi menjamin keamanan penerbangan."
+        ]
+      },
+      {
+        "tanya": "Complete the train travel journal: 'While the train was crossing the long bridge, Koko ... photos of the green valley.'",
+        "opsi": [
+          "take",
+          "took",
+          "taking"
+        ],
+        "kunci": "took",
+        "hint": "Verb 2 (Simple Past) dari 'take' pada frasa 'take photos'.",
+        "langkah": [
+          "Take (V1) ke took (V2) ke taken (V3).",
+          "Koko mengambil foto lembah hijau selagi kereta melintasi jembatan."
+        ]
+      },
+      {
+        "tanya": "Choose the right quantifier: 'How ... time do we have before the orange ferry departs?'",
+        "opsi": [
+          "few",
+          "many",
+          "much"
+        ],
+        "kunci": "much",
+        "hint": "'Time' (waktu) adalah kata benda tak terhitung (uncountable).",
+        "langkah": [
+          "'How much time' berarti berapa banyak waktu.",
+          "Mengetahui sisa waktu mencegah penumpang terlambat naik kapal."
+        ]
+      },
+      {
+        "tanya": "Read the timetable notice: 'Due to track maintenance, Train 05 will arrive 20 minutes later than its usual 11.15 schedule.' When will Train 05 arrive today?",
+        "opsi": [
+          "11.35",
+          "10.55",
+          "11.45"
+        ],
+        "kunci": "11.35",
+        "hint": "'20 minutes later' berarti tambahkan 20 menit pada jadwal biasanya (11.15).",
+        "langkah": [
+          "11.15 + 20 menit = 11.35.",
+          "Track maintenance = perawatan jalur rel."
+        ]
+      },
+      {
+        "tanya": "Complete the eco-transport statement: 'If more citizens use electric buses and bicycles, city air ... become much healthier.'",
+        "opsi": [
+          "was",
+          "will",
+          "did"
+        ],
+        "kunci": "will",
+        "hint": "Pengandaian sebab-akibat nyata memakai pola 'If + Present, ... + will + V1'.",
+        "langkah": [
+          "'Will become much healthier' artinya akan menjadi jauh lebih sehat.",
+          "Angkutan ramah lingkungan menurunkan polusi udara perkotaan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-sains-6",
+    "soal": [
+      {
+        "tanya": "Di Rel Kilat, kereta maglev memakai superkonduktor dan elektromagnet kuat. Berbeda dengan kereta api diesel, mengapa kereta listrik dan maglev jauh lebih efisien dan bebas polusi asap di lintasan?",
+        "opsi": [
+          "Karena relnya terbuat dari kayu kering",
+          "Karena tidak memakai energi sama sekali",
+          "Mengubah listrik langsung menjadi gaya magnet dan gerak tanpa pembakaran solar di kereta"
+        ],
+        "kunci": "Mengubah listrik langsung menjadi gaya magnet dan gerak tanpa pembakaran solar di kereta",
+        "hint": "Motor listrik memiliki efisiensi tinggi dan tidak mengeluarkan asap knalpot di jalur rel.",
+        "langkah": [
+          "Tanpa mesin pembakaran internal, kebisingan dan gas buang di stasiun turun drastis.",
+          "Gaya tolak magnet juga meniadakan gesekan roda-rel pada maglev."
+        ]
+      },
+      {
+        "tanya": "Di era globalisasi, kemajuan transportasi udara seperti pesawat jet mempersingkat perjalanan antarbenua dari hitungan bulan menjadi hitungan jam. Perubahan energi utama pada mesin jet pesawat adalah apa?",
+        "opsi": [
+          "Energi kimia bahan bakar avtur menjadi energi panas dan dorongan gas gerak ke depan",
+          "Energi bunyi menjadi energi listrik surya",
+          "Energi magnet bumi menjadi air hujan"
+        ],
+        "kunci": "Energi kimia bahan bakar avtur menjadi energi panas dan dorongan gas gerak ke depan",
+        "hint": "Semburan gas panas ke belakang menghasilkan gaya reaksi mendorong pesawat melaju kencang ke depan.",
+        "langkah": [
+          "Mesin turbin jet membakar avtur dan menyemburkan gas berkecepatan tinggi ke belakang.",
+          "Prinsip aksi-reaksi menghasilkan gaya dorong (thrust) besar."
+        ]
+      },
+      {
+        "tanya": "Mengapa rel kereta api konvensional diberi celah kecil di antara sambungan batang besinya?",
+        "opsi": [
+          "Agar roda kereta berhenti di setiap sambungan",
+          "Memberi ruang pemuaian logam besi saat suhu siang panas agar rel tidak melengkung",
+          "Agar air hujan masuk ke bawah kereta"
+        ],
+        "kunci": "Memberi ruang pemuaian logam besi saat suhu siang panas agar rel tidak melengkung",
+        "hint": "Ingat sifat zat padat logam yang bertambah panjang ketika menerima panas matahari.",
+        "langkah": [
+          "Tanpa celah muai, batang besi yang memanjang akan saling mendorong dan melengkung berbahaya.",
+          "Prinsip pemuaian juga diterapkan pada sambungan jembatan baja."
+        ]
+      },
+      {
+        "tanya": "Saat bersepeda menanjak bukit, otot betis dan paha bekerja keras memutar pedal. Sistem tubuh manusia manakah yang mengedarkan oksigen dan sari makanan ke otot kaki agar tetap bertenaga?",
+        "opsi": [
+          "Tulang tengkorak kepala",
+          "Sistem indra pengecap saja",
+          "Sistem peredaran darah (jantung dan pembuluh darah) bekerja sama dengan sistem pernapasan"
+        ],
+        "kunci": "Sistem peredaran darah (jantung dan pembuluh darah) bekerja sama dengan sistem pernapasan",
+        "hint": "Oksigen dari paru-paru dan glukosa dari pencernaan diangkut darah menuju sel otot.",
+        "langkah": [
+          "Saat berolahraga seperti bersepeda, napas dan denyut jantung meningkat untuk menyuplai oksigen ke otot.",
+          "Berbagai sistem organ manusia selalu bekerja saling terkoordinasi."
+        ]
+      },
+      {
+        "tanya": "GPS (Global Positioning System) pada pesawat, kapal feri, dan peta ponsel dapat menunjukkan posisi kendaraan dengan presisi tinggi di seluruh Bumi. Perangkat ruang angkasa apakah yang memancarkan sinyal GPS tersebut?",
+        "opsi": [
+          "Satelit buatan yang mengorbit Bumi",
+          "Awan kumulonimbus",
+          "Bintang jatuh meteor"
+        ],
+        "kunci": "Satelit buatan yang mengorbit Bumi",
+        "hint": "Puluhan satelit navigasi mengitari Bumi dan terus mengirim sinyal waktu serta posisi ke penerima di darat.",
+        "langkah": [
+          "Teknologi satelit membantu navigasi darat, laut, udara, sekaligus pemantauan cuaca dan komunikasi global.",
+          "Satelit Palapa merupakan satelit komunikasi bersejarah milik Indonesia."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-transportasi-harmoni-6",
+    "soal": [
+      {
+        "tanya": "Di era globalisasi, konektivitas bandara, pelabuhan, dan kereta lintas daerah memudahkan pertukaran barang serta pelajar antarnegara ASEAN. Dampak positif utama kemajuan transportasi global bagi Indonesia adalah apa?",
+        "opsi": [
+          "Menghapuskan kebutuhan belajar bahasa Indonesia",
+          "Mempercepat pertumbuhan ekonomi, pariwisata, dan kerja sama pendidikan serta kemanusiaan",
+          "Menghambat bantuan saat bencana"
+        ],
+        "kunci": "Mempercepat pertumbuhan ekonomi, pariwisata, dan kerja sama pendidikan serta kemanusiaan",
+        "hint": "Transportasi cepat memudahkan pengiriman bantuan bencana, ekspor produk UMKM, dan pertukaran ilmu.",
+        "langkah": [
+          "Kemajuan transportasi membuka peluang besar jika diimbangi kesiapan kualitas sumber daya manusia.",
+          "Pengawasan hukum tetap diperlukan agar tidak disalahgunakan untuk penyelundupan."
+        ]
+      },
+      {
+        "tanya": "Di Feri Jingga maupun angkutan kota, budaya tertib mengantre dan menghormati penumpang prioritas masih perlu terus dibiasakan. Bagaimana cara pelajar kelas 6 menjadi teladan budaya tertib?",
+        "opsi": [
+          "Menunggu semua orang lain tertib dulu baru ikut",
+          "Hanya tertib jika sedang direkam kamera",
+          "Mulai dari diri sendiri: antre rapi, buang sampah benar, dan beri kursi prioritas"
+        ],
+        "kunci": "Mulai dari diri sendiri: antre rapi, buang sampah benar, dan beri kursi prioritas",
+        "hint": "Keteladanan nyata jauh lebih kuat pengaruhnya daripada sekadar ucapan.",
+        "langkah": [
+          "Kebiasaan baik satu orang menular menciptakan budaya publik yang beradab.",
+          "Ini mencerminkan pengamalan sila kedua dan kelima Pancasila."
+        ]
+      },
+      {
+        "tanya": "Menaati peraturan lalu lintas seperti berhenti saat lampu merah dan memakai helm adalah pelaksanaan norma hukum. Mengapa kepatuhan hukum lalu lintas melindungi hak asasi sesama pengguna jalan?",
+        "opsi": [
+          "Karena mencegah kecelakaan sehingga hak keselamatan dan keamanan semua pengguna jalan terjaga",
+          "Karena hanya untuk menghindari petugas",
+          "Karena jalan raya tidak boleh dilewati sepeda"
+        ],
+        "kunci": "Karena mencegah kecelakaan sehingga hak keselamatan dan keamanan semua pengguna jalan terjaga",
+        "hint": "Satu pelanggaran lampu merah bisa mencelakai pengendara lain yang sedang melaju benar.",
+        "langkah": [
+          "Hukum lalu lintas hadir untuk melindungi hak hidup dan keselamatan bersama.",
+          "Kesadaran hukum tumbuh dari rasa tanggung jawab moral."
+        ]
+      },
+      {
+        "tanya": "Pemerintah membangun jalan lintas pulau, tol laut, dan jembatan perintis hingga wilayah terluar Indonesia. Kebijakan pemerataan infrastruktur ini mewujudkan amanat sila keberapa Pancasila?",
+        "opsi": [
+          "Sikap memusatkan kemajuan di satu pulau saja",
+          "Sila ketiga (persatuan) dan sila kelima (keadilan sosial bagi seluruh rakyat)",
+          "Penghapusan angkutan tradisional"
+        ],
+        "kunci": "Sila ketiga (persatuan) dan sila kelima (keadilan sosial bagi seluruh rakyat)",
+        "hint": "Setiap warga di pulau besar maupun pulau kecil berhak menikmati akses transportasi yang layak.",
+        "langkah": [
+          "Pemerataan konektivitas menurunkan kesenjangan harga kebutuhan pokok antarwilayah.",
+          "Rasa keadilan memperkokoh kesetiaan terhadap NKRI."
+        ]
+      },
+      {
+        "tanya": "Ketika berada di tempat umum seperti bandara atau stasiun, Koko melihat ada pengumuman darurat latihan evakuasi. Apa sikap bijak yang harus ditunjukkan?",
+        "opsi": [
+          "Menertawakan petugas yang memberi panduan keselamatan",
+          "Berlari panik saling dorong tanpa melihat rambu",
+          "Tetap tenang, menyimak arahan petugas dengan serius, dan mengikuti jalur evakuasi secara tertib"
+        ],
+        "kunci": "Tetap tenang, menyimak arahan petugas dengan serius, dan mengikuti jalur evakuasi secara tertib",
+        "hint": "Ketenangan dan kepatuhan pada jalur evakuasi adalah kunci keselamatan saat situasi darurat sungguhan.",
+        "langkah": [
+          "Latihan evakuasi melatih kesiapsiagaan diri sendiri sekaligus membantu orang sekitar tetap tenang.",
+          "Disiplin keselamatan menyelamatkan banyak jiwa."
+        ]
+      }
+    ]
+  }
+]

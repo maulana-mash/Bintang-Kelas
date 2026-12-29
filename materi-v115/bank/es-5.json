@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-es-angka-5",
+    "soal": [
+      {
+        "tanya": "Sebuah blok es untuk dinding igloo berbentuk balok berukuran panjang 8 dm, lebar 5 dm, dan tinggi 3 dm. Berapa liter (dm3) volume 1 blok es tersebut?",
+        "opsi": [
+          "120 dm3",
+          "100 dm3",
+          "140 dm3"
+        ],
+        "kunci": "120 dm3",
+        "hint": "Kalikan panjang, lebar, dan tingginya: 8 x 5 x 3.",
+        "langkah": [
+          "8 x 5 = 40.",
+          "40 x 3 = 120 dm3 (setara 120 liter)."
+        ]
+      },
+      {
+        "tanya": "Pinu mencampur 1 1/2 liter air hangat dengan 3/4 liter susu di panci ekspedisi. Berapa liter seluruh campuran minuman hangat itu?",
+        "opsi": [
+          "1 3/4 liter",
+          "2 1/4 liter",
+          "2 1/2 liter"
+        ],
+        "kunci": "2 1/4 liter",
+        "hint": "Ubah 1/2 menjadi 2/4, lalu tambahkan 2/4 + 3/4 = 5/4 = 1 1/4.",
+        "langkah": [
+          "1 1/2 + 3/4 = 1 + 2/4 + 3/4 = 1 + 5/4.",
+          "5/4 = 1 1/4, sehingga 1 + 1 1/4 = 2 1/4 liter."
+        ]
+      },
+      {
+        "tanya": "Kereta luncur es melaju menempuh jarak 45 km dengan kecepatan rata-rata 15 km/jam. Berapa jam waktu yang dibutuhkan kereta luncur tersebut?",
+        "opsi": [
+          "2 jam",
+          "4 jam",
+          "3 jam"
+        ],
+        "kunci": "3 jam",
+        "hint": "Waktu tempuh = jarak dibagi kecepatan (45 : 15).",
+        "langkah": [
+          "t = s : v = 45 : 15.",
+          "Hasilnya adalah 3 jam."
+        ]
+      },
+      {
+        "tanya": "Suhu udara luar igloo pagi ini dicatat 20% lebih dingin dari batas normal 50 poin indeks dingin. Berapa nilai 20% dari 50?",
+        "opsi": [
+          "10",
+          "15",
+          "20"
+        ],
+        "kunci": "10",
+        "hint": "Hitung 20/100 x 50 atau seperlima (1/5) dari 50.",
+        "langkah": [
+          "20% = 20/100 = 1/5.",
+          "1/5 x 50 = 10."
+        ]
+      },
+      {
+        "tanya": "Sebuah kardus perbekalan es berbentuk kubus memiliki luas satu sisi alas sebesar 64 cm2. Berapa cm3 volume kardus kubus tersebut?",
+        "opsi": [
+          "256 cm3",
+          "512 cm3",
+          "384 cm3"
+        ],
+        "kunci": "512 cm3",
+        "hint": "Cari panjang rusuk dari akar 64 (yaitu 8 cm), lalu hitung 8 x 8 x 8.",
+        "langkah": [
+          "Luas sisi persegi = 64 cm2, maka rusuk = 8 cm.",
+          "Volume = 8 x 8 x 8 = 64 x 8 = 512 cm3."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-kata-5",
+    "soal": [
+      {
+        "tanya": "Di perpustakaan salju tertulis kalimat: 'Angin kutub menusuk tulang para penjelajah.' Ungkapan 'menusuk tulang' bermakna udara amat dingin dan termasuk majas apa?",
+        "opsi": [
+          "Akronim",
+          "Sinonim",
+          "Hiperbola"
+        ],
+        "kunci": "Hiperbola",
+        "hint": "Angin tidak benar-benar menusuk tulang; ungkapan dilebih-lebihkan agar terasa betapa dinginnya.",
+        "langkah": [
+          "Majas hiperbola melebih-lebihkan kesan rasa dingin yang sangat tajam.",
+          "Membuat deskripsi latar cerita lebih kuat."
+        ]
+      },
+      {
+        "tanya": "Pada catatan ekspedisi tertulis: 'Meskipun badai salju datang tiba-tiba, tim tetap tenang mengikuti prosedur darurat.' Konjungsi 'meskipun' menandai kalimat majemuk bertingkat hubungan apa?",
+        "opsi": [
+          "Hubungan konsesif (pertentangan keadaan)",
+          "Hubungan urutan waktu",
+          "Hubungan pilihan"
+        ],
+        "kunci": "Hubungan konsesif (pertentangan keadaan)",
+        "hint": "Keadaan tetap tenang berlawanan dengan suasana badai yang menegangkan.",
+        "langkah": [
+          "Konjungsi 'meskipun' dan 'walaupun' menandai hubungan pertentangan keadaan dalam kalimat bertingkat.",
+          "Induk kalimatnya adalah 'tim tetap tenang mengikuti prosedur darurat'."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Salju terbentuk ketika uap air di atmosfer dingin langsung mengkristal menjadi keping es halus tanpa mencair dulu. Keping es lalu menyatu dan jatuh ke bumi.' Paragraf ini tergolong teks apa?",
+        "opsi": [
+          "Teks iklan produk",
+          "Teks eksplanasi fenomena alam",
+          "Teks surat undangan"
+        ],
+        "kunci": "Teks eksplanasi fenomena alam",
+        "hint": "Menjelaskan secara ilmiah bagaimana proses terbentuknya salju di alam.",
+        "langkah": [
+          "Teks eksplanasi memaparkan proses terjadinya peristiwa alam secara objektif.",
+          "Strukturnya mencakup pernyataan umum dan deretan penjelas."
+        ]
+      },
+      {
+        "tanya": "Kata sifat 'teliti' diberi imbuhan 'ke-...-an' untuk menyatakan sifat yang dimiliki ilmuwan es. Bentuk baku katanya adalah apa?",
+        "opsi": [
+          "Petelitian",
+          "Ketelitin",
+          "Ketelitian"
+        ],
+        "kunci": "Ketelitian",
+        "hint": "Gabungkan awalan ke-, kata dasar teliti, dan akhiran -an secara utuh.",
+        "langkah": [
+          "Ke- + teliti + -an = ketelitian.",
+          "Maknanya hal atau sifat cermat dan saksama."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut yang merupakan fakta (bukan opini) pada laporan perpustakaan salju?",
+        "opsi": [
+          "Air murni membeku menjadi es pada suhu 0 derajat Celsius di tekanan normal.",
+          "Musim salju adalah musim yang paling indah dibanding musim lainnya.",
+          "Cokelat hangat buatan Pinu adalah minuman terenak di seluruh dunia."
+        ],
+        "kunci": "Air murni membeku menjadi es pada suhu 0 derajat Celsius di tekanan normal.",
+        "hint": "Fakta dapat diukur dan dibuktikan kebenarannya secara objektif oleh siapa saja.",
+        "langkah": [
+          "Titik beku air 0 derajat Celsius adalah fakta ilmiah terukur.",
+          "Kata 'paling indah' dan 'terenak' adalah penilaian selera (opini)."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-explorer-5",
+    "soal": [
+      {
+        "tanya": "The snow pilot says: 'Yesterday the plane landed smoothly on the icy runway.' Which word shows the past time?",
+        "opsi": [
+          "Smoothly",
+          "Yesterday",
+          "Runway"
+        ],
+        "kunci": "Yesterday",
+        "hint": "Cari kata keterangan waktu yang berarti kemarin.",
+        "langkah": [
+          "Yesterday = kemarin, menandai Simple Past Tense bersama kata kerja 'landed'.",
+          "Smoothly adalah keterangan cara dan runway adalah landasan pacu."
+        ]
+      },
+      {
+        "tanya": "Read the pilot's forecast: 'Antarctica is the coldest continent on Earth.' What does 'the coldest' mean?",
+        "opsi": [
+          "Agak sejuk",
+          "Lebih hangat",
+          "Yang paling dingin"
+        ],
+        "kunci": "Yang paling dingin",
+        "hint": "Superlative dari kata sifat 'cold' (dingin).",
+        "langkah": [
+          "Cold ke colder ke the coldest.",
+          "Benua Antartika adalah benua terdingin di Bumi."
+        ]
+      },
+      {
+        "tanya": "Complete the pilot's negative past sentence: 'We ... see any polar bears yesterday because they live in the Arctic.'",
+        "opsi": [
+          "did not",
+          "do not",
+          "are not"
+        ],
+        "kunci": "did not",
+        "hint": "Kalimat negatif masa lampau ('yesterday') memakai kata bantu lampau diikuti Verb 1 ('see').",
+        "langkah": [
+          "Pola negatif Simple Past Tense: subjek + did not (didn't) + V1.",
+          "Beruang kutub hidup di Arktik (Kutub Utara), sedangkan pinguin di belahan selatan."
+        ]
+      },
+      {
+        "tanya": "A crew member has a sore throat after the cold wind. Which English advice is most helpful?",
+        "opsi": [
+          "You should eat ten ice cubes outside.",
+          "You should drink warm tea and rest inside the shelter.",
+          "You should open all windows in the snowstorm."
+        ],
+        "kunci": "You should drink warm tea and rest inside the shelter.",
+        "hint": "'Sore throat' berarti sakit tenggorokan; pilih saran yang menghangatkan dan menyehatkan.",
+        "langkah": [
+          "Minum teh hangat dan istirahat di tempat teduh membantu meredakan sakit tenggorokan.",
+          "Kata 'should' memberi saran santun."
+        ]
+      },
+      {
+        "tanya": "Read the rescue notice: 'Flight 12 to Snow Base is delayed by 30 minutes due to heavy fog.' Why is the flight delayed?",
+        "opsi": [
+          "Because all passengers are late",
+          "Because the plane has no seats",
+          "Because of heavy fog (karena kabut tebal)"
+        ],
+        "kunci": "Because of heavy fog (karena kabut tebal)",
+        "hint": "'Due to' berarti disebabkan oleh, dan 'heavy fog' berarti kabut tebal.",
+        "langkah": [
+          "Delayed = tertunda, heavy fog = kabut tebal.",
+          "Kabut tebal membatasi jarak pandang pilot sehingga penerbangan ditunda demi keselamatan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-sains-5",
+    "soal": [
+      {
+        "tanya": "Di laboratorium es, Koko menyentuh dinding luar termos air panas dan terasa tetap dingin tidak panas. Mengapa termos mampu menjaga suhu air panas maupun air es tetap awet lama?",
+        "opsi": [
+          "Karena dinding termos berdinding ganda dengan ruang hampa yang menghambat perpindahan panas",
+          "Karena termos memproduksi api kecil di dalamnya",
+          "Karena termos terbuat dari kertas tipis"
+        ],
+        "kunci": "Karena dinding termos berdinding ganda dengan ruang hampa yang menghambat perpindahan panas",
+        "hint": "Ruang hampa mencegah konduksi dan konveksi, sedangkan dinding mengilap memantulkan radiasi.",
+        "langkah": [
+          "Lapisan hampa udara dan cermin perak di dalam termos menekan kehilangan atau masuknya kalor.",
+          "Akibatnya air panas tetap panas dan air dingin tetap dingin."
+        ]
+      },
+      {
+        "tanya": "Saat suhu dingin ekstrem, tubuh manusia secara alami menggigil untuk menghasilkan sedikit panas otot, dan pernapasan tetap mengeluarkan uap air. Gas sisa pernapasan utama yang dihembuskan paru-paru adalah apa?",
+        "opsi": [
+          "Oksigen murni saja",
+          "Karbon dioksida dan uap air",
+          "Gas helium"
+        ],
+        "kunci": "Karbon dioksida dan uap air",
+        "hint": "Saat udara sangat dingin, hembusan napas dari mulut tampak seperti kabut putih karena uap air mengembun.",
+        "langkah": [
+          "Paru-paru menghirup oksigen dan menghembuskan karbon dioksida serta uap air.",
+          "Di udara dingin, uap air napas langsung mengembun menjadi kabut tipis."
+        ]
+      },
+      {
+        "tanya": "Pada percobaan pemuaian, Koko memanaskan bola besi sehingga tidak lagi muat melewati cincin logamnya, lalu saat didinginkan di es, bola besi kembali lolos melewati cincin. Apa kesimpulannya?",
+        "opsi": [
+          "Cincin logam menghilang saat dingin",
+          "Bola besi berubah menjadi cair saat masuk cincin",
+          "Benda logam memuai (membesar) saat dipanaskan dan menyusut (mengecil) saat didinginkan"
+        ],
+        "kunci": "Benda logam memuai (membesar) saat dipanaskan dan menyusut (mengecil) saat didinginkan",
+        "hint": "Ingat alasan celah sambungan rel kereta api dan kabel listrik dipasang agak kendur.",
+        "langkah": [
+          "Panas menyebabkan partikel benda bergerak lebih renggang sehingga benda memuai.",
+          "Pendinginan membuat partikel merapat kembali sehingga benda menyusut."
+        ]
+      },
+      {
+        "tanya": "Mengapa di negara bersalju garam dapur sering ditaburkan di atas jalan bersalju atau berlapis es tipis?",
+        "opsi": [
+          "Karena garam menurunkan titik beku air sehingga es lebih mudah mencair dan jalan tidak licin",
+          "Karena garam membuat salju makin keras seperti baja",
+          "Karena garam mewarnai jalan menjadi kuning"
+        ],
+        "kunci": "Karena garam menurunkan titik beku air sehingga es lebih mudah mencair dan jalan tidak licin",
+        "hint": "Air garam membeku di suhu lebih rendah daripada 0 derajat Celsius.",
+        "langkah": [
+          "Penambahan garam menurunkan titik beku air sehingga lapisan es tipis mencair.",
+          "Jalan pun menjadi lebih aman dilewati kendaraan dan pejalan kaki."
+        ]
+      },
+      {
+        "tanya": "Koko mengamati gendang telinga pada model anatomi telinga di lab. Apa fungsi gendang telinga (membran timpani) saat suara pilot terdengar?",
+        "opsi": [
+          "Mencerna makanan menjadi energi",
+          "Menerima gelombang bunyi dari saluran telinga lalu bergetar meneruskannya ke tulang pendengaran",
+          "Menghasilkan cahaya di ruang gelap"
+        ],
+        "kunci": "Menerima gelombang bunyi dari saluran telinga lalu bergetar meneruskannya ke tulang pendengaran",
+        "hint": "Selaput tipis yang bergetar mirip permukaan drum saat tertimpa gelombang bunyi.",
+        "langkah": [
+          "Daun telinga menangkap bunyi, saluran telinga menyalurkannya ke gendang telinga.",
+          "Getaran gendang telinga diteruskan tulang pendengaran menuju rumah siput (koklea)."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-harmoni-5",
+    "soal": [
+      {
+        "tanya": "Tim ekspedisi menyiapkan pos berteduh bersama untuk seluruh rombongan termasuk warga lokal yang melintas. Dalam Pancasila, sikap gotong royong membantu tanpa memandang asal daerah mencerminkan persatuan dan apa?",
+        "opsi": [
+          "Sikap menutup diri",
+          "Sikap membedakan golongan",
+          "Kemanusiaan yang Adil dan Beradab"
+        ],
+        "kunci": "Kemanusiaan yang Adil dan Beradab",
+        "hint": "Menolong siapa saja yang membutuhkan perlindungan adalah nilai universal sila kedua.",
+        "langkah": [
+          "Sila kedua mengajarkan solidaritas dan penghargaan martabat setiap manusia.",
+          "Gotong royong memperkuat persatuan dalam situasi sulit."
+        ]
+      },
+      {
+        "tanya": "Dalam sejarah kemerdekaan Indonesia, para pemuda dan tokoh bangsa bekerja sama di saat situasi genting penuh tantangan. Apa pelajaran utama bagi siswa kelas 5 saat menghadapi tugas kelompok yang sulit?",
+        "opsi": [
+          "Tetap kompak, berbagi peran jelas, dan saling mendukung hingga tuntas",
+          "Menyerah begitu menemui hambatan pertama",
+          "Menyalahkan teman saat waktu hampir habis"
+        ],
+        "kunci": "Tetap kompak, berbagi peran jelas, dan saling mendukung hingga tuntas",
+        "hint": "Semangat persatuan dan pantang menyerah melahirkan keberhasilan bersama.",
+        "langkah": [
+          "Tantangan sulit lebih mudah dipecahkan ketika kelompok bersatu dan berkomunikasi baik.",
+          "Meneladani semangat juang dimulai dari tanggung jawab belajar sehari-hari."
+        ]
+      },
+      {
+        "tanya": "Di pos pengungsian cuaca ekstrem, bantuan makanan dan selimut disalurkan pertama kali kepada balita, lansia, dan warga sakit sebelum dewasa sehat. Prinsip apakah yang diterapkan?",
+        "opsi": [
+          "Ketidakadilan sosial",
+          "Keadilan proporsional yang memprioritaskan kelompok paling rentan",
+          "Pilih kasih berdasarkan kekayaan"
+        ],
+        "kunci": "Keadilan proporsional yang memprioritaskan kelompok paling rentan",
+        "hint": "Balita, lansia, dan orang sakit memiliki daya tahan tubuh lebih lemah terhadap dingin.",
+        "langkah": [
+          "Keadilan sejati memperhatikan tingkat kebutuhan mendesak setiap kelompok.",
+          "Setelah kelompok rentan aman, semua warga lain tetap menerima bagiannya."
+        ]
+      },
+      {
+        "tanya": "Ketika menerima informasi cuaca buruk dari pesan berantai yang belum jelas sumbernya, apa sikap bijak warga masyarakat sebelum menyebarkannya?",
+        "opsi": [
+          "Menambah-nambahi cerita agar makin menyeramkan",
+          "Langsung meneruskan ke semua grup tanpa membaca",
+          "Memeriksa kebenaran informasi dari sumber resmi seperti BMKG agar tidak menyebar kepanikan"
+        ],
+        "kunci": "Memeriksa kebenaran informasi dari sumber resmi seperti BMKG agar tidak menyebar kepanikan",
+        "hint": "Menyaring informasi sebelum berbagi menjaga ketenangan dan keamanan masyarakat.",
+        "langkah": [
+          "Berita bohong (hoaks) tentang bencana dapat memicu kepanikan dan merugikan banyak orang.",
+          "Sikap kritis dan jujur adalah tanggung jawab warga negara yang baik."
+        ]
+      },
+      {
+        "tanya": "Setiap anggota keluarga di rumah punya tugas masing-masing saat musim hujan agar rumah tetap sehat dan aman dari banjir kecil. Apa contoh peran anak kelas 5?",
+        "opsi": [
+          "Ikut menjaga kebersihan saluran air halaman, menata sepatu basah, dan mengingatkan hemat listrik",
+          "Membuang sampah ke got depan rumah saat hujan",
+          "Membiarkan jendela terbuka saat hujan deras masuk ke kamar"
+        ],
+        "kunci": "Ikut menjaga kebersihan saluran air halaman, menata sepatu basah, dan mengingatkan hemat listrik",
+        "hint": "Tanggung jawab menjaga rumah adalah kerja sama seluruh anggota keluarga.",
+        "langkah": [
+          "Saluran air bersih mencegah genangan masuk ke rumah.",
+          "Keterlibatan anak melatih kepedulian dan kemandirian."
+        ]
+      }
+    ]
+  }
+]

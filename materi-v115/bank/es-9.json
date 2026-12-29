@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-es-angka-9",
+    "soal": [
+      {
+        "tanya": "Kubah igloo berbentuk setengah bola memiliki jari-jari 3 m (pi = 3,14). Berapa m3 volume ruang udara di dalam setengah bola igloo itu?",
+        "opsi": [
+          "56,52 m3",
+          "113,04 m3",
+          "28,26 m3"
+        ],
+        "kunci": "56,52 m3",
+        "hint": "Volume setengah bola = 2/3 x pi x r^3 = (2/3) x 3,14 x 27.",
+        "langkah": [
+          "27 : 3 = 9, maka 2 x 9 = 18.",
+          "18 x 3,14 = 56,52 m3."
+        ]
+      },
+      {
+        "tanya": "Nilai perpangkatan negatif dari efisiensi kalor 5^(-2) dinyatakan dalam bentuk pecahan biasa adalah berapa?",
+        "opsi": [
+          "-25",
+          "1/25",
+          "-1/10"
+        ],
+        "kunci": "1/25",
+        "hint": "Ingat sifat eksponen negatif: a^(-n) = 1 / (a^n).",
+        "langkah": [
+          "5^(-2) = 1 / (5^2).",
+          "Hasilnya adalah 1/25."
+        ]
+      },
+      {
+        "tanya": "Sebuah tenda ekspedisi berbentuk kerucut memiliki jari-jari alas 6 m dan tinggi 8 m (pi = 3,14). Berapa m2 luas selimut kerucut tenda tersebut?",
+        "opsi": [
+          "301,44 m2",
+          "150,72 m2",
+          "188,4 m2"
+        ],
+        "kunci": "188,4 m2",
+        "hint": "Cari garis pelukis s = akar(6^2 + 8^2) = 10 m, lalu hitung luas selimut = pi x r x s.",
+        "langkah": [
+          "s = akar(36 + 64) = 10 m.",
+          "Luas selimut = 3,14 x 6 x 10 = 188,4 m2."
+        ]
+      },
+      {
+        "tanya": "Titik pos es K(2, 5) dirotasikan sebesar 90 derajat berlawanan arah jarum jam terhadap titik pusat O(0, 0). Di mana koordinat bayangan K'?",
+        "opsi": [
+          "(-5, 2)",
+          "(5, -2)",
+          "(-2, -5)"
+        ],
+        "kunci": "(-5, 2)",
+        "hint": "Rotasi +90 derajat pusat O(0, 0) mengubah (x, y) menjadi (-y, x).",
+        "langkah": [
+          "(2, 5) dipetakan ke (-5, 2).",
+          "Kuadran I berpindah ke Kuadran II."
+        ]
+      },
+      {
+        "tanya": "Persamaan kuadrat penurunan suhu ruang uji adalah x^2 + 2x - 15 = 0. Jumlah kedua akar (x1 + x2) persamaan tersebut adalah berapa?",
+        "opsi": [
+          "2",
+          "-2",
+          "-15"
+        ],
+        "kunci": "-2",
+        "hint": "Gunakan sifat akar persamaan kuadrat: x1 + x2 = -b/a, dengan a = 1 dan b = 2.",
+        "langkah": [
+          "x1 + x2 = -2 / 1 = -2.",
+          "Cek lewat pemfaktoran (x + 5)(x - 3) = 0 ke (-5) + 3 = -2."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-kata-9",
+    "soal": [
+      {
+        "tanya": "Di perpustakaan salju terdapat teks laporan percobaan penurunan titik beku air dengan garam. Bagian yang memaparkan jenis garam, jumlah air, gelas ukur, dan termometer diletakkan pada struktur apa?",
+        "opsi": [
+          "Argumen kontra",
+          "Simpulan akhir",
+          "Alat dan bahan"
+        ],
+        "kunci": "Alat dan bahan",
+        "hint": "Tercantum setelah judul dan tujuan percobaan sebelum langkah kerja.",
+        "langkah": [
+          "Struktur teks laporan percobaan: tujuan, alat dan bahan, langkah-langkah, hasil, dan simpulan.",
+          "Rincian alat-bahan memudahkan eksperimen diulang orang lain."
+        ]
+      },
+      {
+        "tanya": "Bacalah kalimat teks diskusi kutub: 'Eksplorasi mineral di Kutub Utara berpotensi menambah pasokan energi, namun risiko tumpahan minyak dapat menghancurkan ekosistem sensitif.' Bagian setelah kata 'namun' adalah apa?",
+        "opsi": [
+          "Argumen kontra (menentang/mengingatkan risiko)",
+          "Argumen pro",
+          "Identitas pengarang"
+        ],
+        "kunci": "Argumen kontra (menentang/mengingatkan risiko)",
+        "hint": "Menyajikan sisi keberatan berupa ancaman kerusakan lingkungan kutub.",
+        "langkah": [
+          "Teks diskusi memaparkan argumen pro dan kontra secara berimbang sebelum menyimpulkan.",
+          "Membantu pembaca berpikir kritis dan etis."
+        ]
+      },
+      {
+        "tanya": "Pada teks cerita inspiratif tentang tim penyelamat yang menembus badai salju menolong pendaki tersesat, perasaan yang paling diharapkan muncul di hati pembaca adalah apa?",
+        "opsi": [
+          "Keinginan menertawakan korban",
+          "Empati, kekaguman pada pengorbanan kemanusiaan, dan dorongan berbuat baik",
+          "Rasa malas membantu orang lain"
+        ],
+        "kunci": "Empati, kekaguman pada pengorbanan kemanusiaan, dan dorongan berbuat baik",
+        "hint": "Daya gugah emosi positif (simpati dan empati) adalah ruh cerita inspiratif.",
+        "langkah": [
+          "Cerita inspiratif menyentuh nilai kemanusiaan dan membangkitkan semangat keteladanan.",
+          "Berakhir dengan koda yang memperkuat renungan moral."
+        ]
+      },
+      {
+        "tanya": "Bacalah dua kalimat ini: 'Es di pegunungan Jayawijaya Papua terus menyusut setiap dekade. Penyusutan tersebut menjadi bukti nyata pemanasan global di wilayah tropis.' Unsur kohesi leksikal pengikat kedua kalimat adalah apa?",
+        "opsi": [
+          "Huruf kapital pada awal paragraf",
+          "Tanda seru di akhir kalimat",
+          "Pengulangan kata dasar 'menyusut' - 'Penyusutan' dan penunjuk 'tersebut'"
+        ],
+        "kunci": "Pengulangan kata dasar 'menyusut' - 'Penyusutan' dan penunjuk 'tersebut'",
+        "hint": "Repetisi kata terkait dan kata rujukan 'tersebut' mengaitkan makna kalimat pertama ke kalimat kedua.",
+        "langkah": [
+          "Kohesi gramatikal ('tersebut') dan kohesi leksikal ('menyusut' - 'penyusutan') membuat paragraf padu.",
+          "Kepaduan sangat penting dalam menulis teks eksplanasi dan ilmiah kelas 9."
+        ]
+      },
+      {
+        "tanya": "Manakah pernyataan berikut yang merupakan opini (bukan fakta) dalam artikel perubahan iklim di perpustakaan salju?",
+        "opsi": [
+          "Musim dingin tahun ini terasa jauh lebih menyedihkan dibandingkan lima tahun lalu.",
+          "Suhu rata-rata global meningkat sekitar 1,1 derajat Celsius dibanding era praindustri.",
+          "Lapisan es abadi Puncak Jaya di Papua mengalami penyusutan luas yang terekam citra satelit."
+        ],
+        "kunci": "Musim dingin tahun ini terasa jauh lebih menyedihkan dibandingkan lima tahun lalu.",
+        "hint": "Kata 'terasa jauh lebih menyedihkan' berasal dari perasaan subjektif penulis, bukan angka terukur.",
+        "langkah": [
+          "Membedakan fakta objektif, opini subjektif, dan asumsi adalah keterampilan kritis kelas 9.",
+          "Dua opsi lain dapat diverifikasi melalui catatan suhu dan citra satelit."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-explorer-9",
+    "soal": [
+      {
+        "tanya": "Read this report text: 'Polar bears are large marine mammals adapted to Arctic sea ice. Their transparent hollow fur reflects light, making them appear white against the snow.' Why do polar bears appear white?",
+        "opsi": [
+          "Because they swim in white paint",
+          "Because their transparent hollow fur reflects light",
+          "Because they eat only snow"
+        ],
+        "kunci": "Because their transparent hollow fur reflects light",
+        "hint": "Baca kalimat kedua tentang sifat bulu berongga transparan beruang kutub.",
+        "langkah": [
+          "Reflects light = memantulkan cahaya, hollow = berongga (memerangkap udara hangat).",
+          "Report text menyajikan fakta ilmiah mengejutkan secara objektif."
+        ]
+      },
+      {
+        "tanya": "Complete the Present Perfect sentence: 'Scientists ... observed rapid melting of mountain glaciers in Papua since the 1980s.'",
+        "opsi": [
+          "did",
+          "has",
+          "have"
+        ],
+        "kunci": "have",
+        "hint": "Subjek jamak ('Scientists') + 'since the 1980s' memakai Present Perfect (have + V3).",
+        "langkah": [
+          "Have observed = telah mengamati (dan masih terus berlanjut hingga kini).",
+          "Rapid melting = pencairan cepat."
+        ]
+      },
+      {
+        "tanya": "The pilot says, 'If the runway were free of ice right now, we ... take off immediately.' Complete this Second Conditional sentence.",
+        "opsi": [
+          "would",
+          "will",
+          "had"
+        ],
+        "kunci": "would",
+        "hint": "Kenyataannya landasan masih ber-es ('If the runway were...'), sehingga memakai pola Conditional Type 2.",
+        "langkah": [
+          "Dalam Conditional Type 2, 'were' digunakan untuk semua subjek di klausa pengandaian, diikuti 'would + V1'.",
+          "Menunjukkan situasi yang berlawanan dengan fakta sekarang."
+        ]
+      },
+      {
+        "tanya": "Read the rescue camp note: 'By the time the rescue helicopter arrived, the team had already built a sturdy snow shelter.' Which action finished FIRST?",
+        "opsi": [
+          "The rescue helicopter arriving",
+          "Building the sturdy snow shelter",
+          "Flying back to the city"
+        ],
+        "kunci": "Building the sturdy snow shelter",
+        "hint": "Perhatikan klausa Past Perfect ('had already built') yang tuntas lebih awal sebelum helikopter tiba.",
+        "langkah": [
+          "By the time = pada saat; 'had already built' terjadi sebelum 'arrived'.",
+          "Sturdy = kokoh/kuat."
+        ]
+      },
+      {
+        "tanya": "Choose the right passive sentence for a winter safety manual: 'The expedition crew checks the emergency radio every six hours.'",
+        "opsi": [
+          "The emergency radio checked every six hours.",
+          "The emergency radio are checked every six hours.",
+          "The emergency radio is checked every six hours by the expedition crew."
+        ],
+        "kunci": "The emergency radio is checked every six hours by the expedition crew.",
+        "hint": "Objek tunggal ('The emergency radio') menjadi subjek pasif + 'is' + Verb 3 ('checked').",
+        "langkah": [
+          "Simple Present Passive: subjek tunggal + is + V3.",
+          "Manual keselamatan sering memakai kalimat pasif agar fokus pada tindakan dan alatnya."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-sains-9",
+    "soal": [
+      {
+        "tanya": "Di laboratorium es, sebuah pemanas listrik berdaya 500 Watt dinyalakan selama 4 jam untuk menghangatkan ruang pos. Berapa kWh (kilowatt-jam) energi listrik yang terpakai?",
+        "opsi": [
+          "2 kWh",
+          "2.000 kWh",
+          "1,25 kWh"
+        ],
+        "kunci": "2 kWh",
+        "hint": "Ubah 500 Watt menjadi 0,5 kW, lalu kalikan dengan 4 jam (W = P x t).",
+        "langkah": [
+          "P = 500 W = 0,5 kW.",
+          "Energi = 0,5 kW x 4 jam = 2 kWh."
+        ]
+      },
+      {
+        "tanya": "Sepatu salju khusus (snowshoe) dirancang berpenampang sangat lebar dibanding sepatu biasa. Menurut rumus tekanan zat padat (P = F/A), mengapa penampang lebar mencegah kaki terperosok ke dalam salju lunak?",
+        "opsi": [
+          "Mengurangi massa tubuh pemakainya menjadi setengah",
+          "Memperbesar luas bidang tekan (A) sehingga tekanan (P) pada permukaan salju jauh lebih kecil",
+          "Membuat salju membeku menjadi baja"
+        ],
+        "kunci": "Memperbesar luas bidang tekan (A) sehingga tekanan (P) pada permukaan salju jauh lebih kecil",
+        "hint": "Tekanan berbanding terbalik dengan luas permukaan sentuh (A).",
+        "langkah": [
+          "Dengan gaya berat F yang sama, memperluas A memperkecil tekanan P yang diterima salju.",
+          "Prinsip yang sama juga dimiliki kaki bebek yang berselaput lebar di lumpur."
+        ]
+      },
+      {
+        "tanya": "Sebuah dongkrak hidrolik di bengkel salju memakai Hukum Pascal: pengisap kecil berluas 10 cm2 ditekan gaya 50 N, sedangkan pengisap besar berluas 200 cm2. Berapa Newton gaya angkat pada pengisap besar?",
+        "opsi": [
+          "500 N",
+          "250 N",
+          "1.000 N"
+        ],
+        "kunci": "1.000 N",
+        "hint": "Gunakan F1 / A1 = F2 / A2: 50 / 10 = F2 / 200.",
+        "langkah": [
+          "50 : 10 = 5 N/cm2.",
+          "F2 = 5 x 200 = 1.000 Newton."
+        ]
+      },
+      {
+        "tanya": "Saat udara dingin ekstrem, reseptor kulit mengirim sinyal ke otak lalu tubuh menggigil menghasilkan panas dan pembuluh darah kulit menyempit. Sistem apakah yang mengoordinasikan respons ini?",
+        "opsi": [
+          "Sistem saraf dan sistem hormon (koordinasi homeostasis)",
+          "Sistem pencernaan saja",
+          "Rangka tulang pasif"
+        ],
+        "kunci": "Sistem saraf dan sistem hormon (koordinasi homeostasis)",
+        "hint": "Penyempitan pembuluh darah tepi mengurangi hilangnya panas tubuh ke udara dingin.",
+        "langkah": [
+          "Sistem saraf merespons cepat lewat impuls listrik, sedangkan sistem endokrin (hormon) mengatur metabolisme jangka lebih panjang.",
+          "Keduanya menjaga suhu inti tubuh tetap aman."
+        ]
+      },
+      {
+        "tanya": "Di laboratorium kimia es, Koko mencampur larutan asam kuat (HCl) dengan basa kuat (NaOH) tepat seimbang hingga terbentuk garam dapur (NaCl) dan air (H2O). Reaksi asam dengan basa menghasilkan garam dan air ini disebut reaksi apa?",
+        "opsi": [
+          "Reaksi pembakaran",
+          "Reaksi netralisasi",
+          "Reaksi fotosintesis"
+        ],
+        "kunci": "Reaksi netralisasi",
+        "hint": "Asam (pH di bawah 7) dan basa (pH di atas 7) saling meniadakan sifatnya menjadi netral (pH 7).",
+        "langkah": [
+          "HCl + NaOH menghasilkan NaCl + H2O (netralisasi).",
+          "Contoh sehari-hari adalah obat maag (basa lemah) menetralkan kelebihan asam lambung."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-es-harmoni-9",
+    "soal": [
+      {
+        "tanya": "Pokok Pikiran keempat Pembukaan UUD NRI 1945 menegaskan negara berdasar atas Ketuhanan Yang Maha Esa menurut dasar kemanusiaan yang adil dan beradab. Apa kewajiban negara dan warga dari pokok pikiran ini?",
+        "opsi": [
+          "Mengabaikan nilai kemanusiaan demi keuntungan",
+          "Memaksakan satu tradisi kepada semua golongan",
+          "Memelihara budi pekerti luhur, menjunjung HAM, dan melindungi kebebasan beribadah seluruh warga"
+        ],
+        "kunci": "Memelihara budi pekerti luhur, menjunjung HAM, dan melindungi kebebasan beribadah seluruh warga",
+        "hint": "Menyatukan nilai ketuhanan (sila 1) dan kemanusiaan (sila 2) sebagai fondasi moral bangsa.",
+        "langkah": [
+          "Negara menjamin kemerdekaan beragama sekaligus perlindungan martabat manusia.",
+          "Nilai ini menjadi pedoman penyelenggara negara maupun pelajar."
+        ]
+      },
+      {
+        "tanya": "Dalam pelaksanaan hak dan kewajiban warga negara saat kondisi darurat bencana cuaca ekstrem, pemerintah wajib menyalurkan bantuan logistik secara adil dan bebas korupsi. Lembaga negara apa yang mengawasi anggaran serta kinerja eksekutif?",
+        "opsi": [
+          "DPR (fungsi pengawasan dan anggaran) serta BPK (pemeriksaan keuangan)",
+          "Klub olahraga sekolah",
+          "Pengurus kelas"
+        ],
+        "kunci": "DPR (fungsi pengawasan dan anggaran) serta BPK (pemeriksaan keuangan)",
+        "hint": "Sistem checks and balances memastikan dana darurat benar-benar sampai kepada rakyat.",
+        "langkah": [
+          "DPR memiliki fungsi legislasi, anggaran, dan pengawasan terhadap pemerintah.",
+          "BPK memeriksa laporan keuangan negara secara independen."
+        ]
+      },
+      {
+        "tanya": "Bela negara tidak hanya dilakukan saat perang fisik, tetapi juga dalam menghadapi ancaman nonmiliter seperti krisis iklim, bencana alam, dan disinformasi digital. Apa contoh bela negara pelajar kelas 9 menghadapi ancaman nonmiliter?",
+        "opsi": [
+          "Menyebarkan kepanikan saat terjadi gempa",
+          "Aktif dalam kesiapsiagaan bencana sekolah (PMR/Pramuka), hemat energi, dan melawan hoaks",
+          "Membuang sampah ke saluran air"
+        ],
+        "kunci": "Aktif dalam kesiapsiagaan bencana sekolah (PMR/Pramuka), hemat energi, dan melawan hoaks",
+        "hint": "Ancaman nonmiliter dihadapi dengan ketangguhan sosial, ilmu pengetahuan, dan kepedulian warga.",
+        "langkah": [
+          "PMR dan Pramuka melatih pertolongan pertama, kepemimpinan, serta tanggap bencana.",
+          "Ini merupakan wujud nyata cinta tanah air generasi muda."
+        ]
+      },
+      {
+        "tanya": "Hak Asasi Manusia (HAM) dijamin dalam Pasal 28A sampai 28J UUD NRI 1945. Salah satu kewajiban asasi setiap warga negara dalam Pasal 28J ayat (1) adalah apa?",
+        "opsi": [
+          "Menghapus semua kewajiban warga negara",
+          "Mengutamakan hak pribadi meski melanggar hak orang lain",
+          "Menghormati hak asasi manusia orang lain dalam tertib kehidupan bermasyarakat dan bernegara"
+        ],
+        "kunci": "Menghormati hak asasi manusia orang lain dalam tertib kehidupan bermasyarakat dan bernegara",
+        "hint": "Tidak ada hak yang bersifat mutlak tanpa batas menghormati hak sesama manusia.",
+        "langkah": [
+          "Penghormatan timbal balik atas HAM menciptakan masyarakat damai dan berkeadilan.",
+          "Pelaksanaan HAM di Indonesia selalu berlandaskan nilai Pancasila."
+        ]
+      },
+      {
+        "tanya": "Dalam kerja sama internasional menghadapi perubahan iklim (seperti Perjanjian Paris di bawah PBB), mengapa Indonesia ikut berkomitmen menurunkan emisi karbon sekaligus menjaga hutan tropisnya?",
+        "opsi": [
+          "Menjaga bumi adalah tanggung jawab bersama sekaligus melindungi rakyat dari dampak iklim",
+          "Karena Indonesia tidak memiliki hutan",
+          "Karena dipaksa meninggalkan pembangunan ekonomi"
+        ],
+        "kunci": "Menjaga bumi adalah tanggung jawab bersama sekaligus melindungi rakyat dari dampak iklim",
+        "hint": "Sebagai negara kepulauan, Indonesia berkepentingan langsung mencegah kenaikan permukaan laut global.",
+        "langkah": [
+          "Diplomasi iklim Indonesia memperjuangkan pembangunan berkelanjutan yang adil bagi negara berkembang.",
+          "Mencerminkan kontribusi aktif Indonesia bagi dunia."
+        ]
+      }
+    ]
+  }
+]

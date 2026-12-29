@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-laboratorium-angka-3",
+    "soal": [
+      {
+        "tanya": "Di Neraca Ajaib, piringan kiri berisi beban 250 gram dan 150 gram. Berapa gram beban yang harus ditaruh di piringan kanan agar neraca seimbang?",
+        "opsi": [
+          "400 gram",
+          "350 gram",
+          "450 gram"
+        ],
+        "kunci": "400 gram",
+        "hint": "Agar seimbang, berat piringan kanan harus sama dengan jumlah berat piringan kiri.",
+        "langkah": [
+          "Total berat di kiri: 250 + 150 = 400 gram.",
+          "Jadi piringan kanan membutuhkan beban tepat 400 gram."
+        ]
+      },
+      {
+        "tanya": "Piringan kiri neraca memuat benda seberat 1 kilogram. Piringan kanan sudah terisi 650 gram. Berapa gram lagi yang perlu ditambahkan ke piringan kanan?",
+        "opsi": [
+          "450 gram",
+          "350 gram",
+          "250 gram"
+        ],
+        "kunci": "350 gram",
+        "hint": "Ubah 1 kilogram menjadi 1.000 gram dahulu, lalu kurangi 650 gram.",
+        "langkah": [
+          "1 kg = 1.000 gram.",
+          "1.000 - 650 = 350 gram."
+        ]
+      },
+      {
+        "tanya": "Di sisi kiri neraca ada 3 anak timbangan masing-masing 200 gram. Di sisi kanan akan diletakkan 2 balok yang beratnya sama persis agar seimbang. Berapa gram berat tiap balok?",
+        "opsi": [
+          "200 gram",
+          "250 gram",
+          "300 gram"
+        ],
+        "kunci": "300 gram",
+        "hint": "Hitung berat total sisi kiri (3 x 200), lalu bagi 2.",
+        "langkah": [
+          "Berat sisi kiri: 3 x 200 = 600 gram.",
+          "Berat tiap balok di kanan: 600 : 2 = 300 gram."
+        ]
+      },
+      {
+        "tanya": "Gelas ukur laboratorium mula-mula berisi 750 mililiter air. Koko menuangkan 285 mililiter ke tabung reaksi. Berapa mililiter air yang tersisa di gelas ukur?",
+        "opsi": [
+          "465 ml",
+          "475 ml",
+          "455 ml"
+        ],
+        "kunci": "465 ml",
+        "hint": "Hitung pengurangan 750 - 285 dengan teliti.",
+        "langkah": [
+          "750 - 200 = 550, lalu 550 - 80 = 470.",
+          "470 - 5 = 465 mililiter."
+        ]
+      },
+      {
+        "tanya": "Piringan kiri neraca menampung satu wadah seberat 1 kg 200 gram. Piringan kanan seimbang saat diisi 4 batu koral yang beratnya sama. Berapa gram berat satu batu koral?",
+        "opsi": [
+          "400 gram",
+          "300 gram",
+          "250 gram"
+        ],
+        "kunci": "300 gram",
+        "hint": "Ubah 1 kg 200 gram menjadi 1.200 gram lalu bagi dengan 4.",
+        "langkah": [
+          "1 kg 200 gram = 1.200 gram.",
+          "1.200 : 4 = 300 gram per batu koral."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-kata-3",
+    "soal": [
+      {
+        "tanya": "Di Mesin Catat, Koko mengetik laporan hasil percobaan. Manakah kalimat yang berisi fakta hasil pengamatan nyata, bukan sekadar dugaan?",
+        "opsi": [
+          "Air ini pasti ingin menjadi awan sore nanti.",
+          "Es batu mungkin merasa sedih karena berada di meja.",
+          "Es batu mencair dalam waktu 8 menit di suhu ruang."
+        ],
+        "kunci": "Es batu mencair dalam waktu 8 menit di suhu ruang.",
+        "hint": "Fakta pengamatan dapat dilihat, diukur, dan dibuktikan langsung.",
+        "langkah": [
+          "Waktu 8 menit adalah data terukur dari hasil pengamatan langsung.",
+          "Perasaan atau keinginan benda mati bukan fakta ilmiah."
+        ]
+      },
+      {
+        "tanya": "Pilih penulisan kata baku yang tepat untuk laporan laboratorium Koko: 'Setelah diaduk, garam ... di dalam air hangat.'",
+        "opsi": [
+          "larut",
+          "luntur",
+          "lentur"
+        ],
+        "kunci": "larut",
+        "hint": "Istilah untuk zat padat seperti gula atau garam yang bercampur merata dalam air.",
+        "langkah": [
+          "Luntur dipakai untuk warna kain, dan lentur berarti mudah dibengkokkan.",
+          "Garam yang tercampur rata dalam air disebut larut."
+        ]
+      },
+      {
+        "tanya": "Bacalah catatan Titik: 'Daun tanaman A yang terkena matahari berwarna hijau segar. Daun tanaman B yang disimpan di lemari gelap tampak pucat.' Apa perbedaan kedua tanaman tersebut?",
+        "opsi": [
+          "Bentuk potnya berbeda ukuran",
+          "Tanaman A hijau segar, sedangkan tanaman B tampak pucat",
+          "Kedua tanaman sama-sama layu"
+        ],
+        "kunci": "Tanaman A hijau segar, sedangkan tanaman B tampak pucat",
+        "hint": "Bandingkan warna daun pada kalimat pertama dan kalimat kedua.",
+        "langkah": [
+          "Catatan membandingkan hasil pengamatan warna daun tanaman A dan B.",
+          "Perbedaan utamanya adalah hijau segar berbanding pucat."
+        ]
+      },
+      {
+        "tanya": "Pada judul laporan 'Mengamati Bayangan Pensil di Halaman', mengapa kata 'di' ditulis dengan huruf kecil?",
+        "opsi": [
+          "Karena semua kata judul harus huruf kecil",
+          "Karena 'di' adalah nama tempat",
+          "Karena 'di' adalah kata depan di tengah judul"
+        ],
+        "kunci": "Karena 'di' adalah kata depan di tengah judul",
+        "hint": "Dalam aturan penulisan judul EYD V, kata tugas pendek di tengah judul tidak memakai kapital.",
+        "langkah": [
+          "Kata utama pada judul diawali huruf kapital.",
+          "Kata depan seperti 'di', 'ke', dan 'dari' yang tidak berada di awal judul ditulis huruf kecil."
+        ]
+      },
+      {
+        "tanya": "Mengapa laporan pengamatan di Mesin Catat perlu menuliskan alat, langkah kerja, dan hasil yang sebenarnya tanpa dikarang?",
+        "opsi": [
+          "Agar laporan jujur dan percobaan bisa diulang serta diperiksa orang lain",
+          "Agar jumlah halaman catatan menjadi sangat tebal",
+          "Agar teman lain tidak tahu hasil percobaan"
+        ],
+        "kunci": "Agar laporan jujur dan percobaan bisa diulang serta diperiksa orang lain",
+        "hint": "Ilmu pengetahuan bertumpu pada kejujuran data dan keterbukaan pembuktian.",
+        "langkah": [
+          "Catatan yang jujur dan rinci memungkinkan orang lain menguji ulang langkah yang sama.",
+          "Data yang dikarang membuat kesimpulan ilmiah menjadi salah."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-explorer-3",
+    "soal": [
+      {
+        "tanya": "In the Star Dome, the astronomer gives Koko a note: 'Look through the telescope at night.' When should Koko observe the sky?",
+        "opsi": [
+          "Pada siang hari",
+          "Pada malam hari",
+          "Pada pagi hari"
+        ],
+        "kunci": "Pada malam hari",
+        "hint": "Terjemahkan frasa 'at night' dalam bahasa Inggris.",
+        "langkah": [
+          "Night berarti malam hari.",
+          "Bintang-bintang paling jelas diamati melalui teleskop pada malam hari."
+        ]
+      },
+      {
+        "tanya": "The sky observer asks Koko, 'What do you see in the sky?' Koko sees a bright full moon. Which answer is correct?",
+        "opsi": [
+          "I wear the bright moon.",
+          "I eat the bright moon.",
+          "I see the bright moon."
+        ],
+        "kunci": "I see the bright moon.",
+        "hint": "Kata kerja bahasa Inggris untuk 'melihat' adalah 'see'.",
+        "langkah": [
+          "Eat berarti makan dan wear berarti memakai.",
+          "'I see the bright moon' artinya saya melihat bulan yang terang."
+        ]
+      },
+      {
+        "tanya": "Read this lab label: 'Handle the glass carefully!' What does 'glass' mean in Indonesian?",
+        "opsi": [
+          "Kaca",
+          "Kain",
+          "Kertas"
+        ],
+        "kunci": "Kaca",
+        "hint": "Bahan bening mudah pecah yang dipakai untuk lensa dan tabung percobaan.",
+        "langkah": [
+          "Glass berarti kaca, dan carefully berarti dengan hati-hati.",
+          "Peringatan itu meminta kita memegang benda kaca dengan hati-hati."
+        ]
+      },
+      {
+        "tanya": "The astronomer counts stars with Koko: 'Count from eleven to fifteen.' Which number comes right after twelve?",
+        "opsi": [
+          "Ten",
+          "Thirteen",
+          "Fifteen"
+        ],
+        "kunci": "Thirteen",
+        "hint": "Twelve adalah 12; angka setelah 12 adalah 13.",
+        "langkah": [
+          "Urutan bilangan: eleven (11), twelve (12), thirteen (13), fourteen (14), fifteen (15).",
+          "Jadi setelah twelve adalah thirteen."
+        ]
+      },
+      {
+        "tanya": "Complete the dome observation checklist: 'Write your notes in the ... before leaving the lab.'",
+        "opsi": [
+          "pillow",
+          "banana",
+          "notebook"
+        ],
+        "kunci": "notebook",
+        "hint": "Pilih nama benda bahasa Inggris tempat menulis catatan.",
+        "langkah": [
+          "Notebook berarti buku catatan.",
+          "Banana (pisang) dan pillow (bantal) bukan alat untuk mencatat hasil lab."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-sains-3",
+    "soal": [
+      {
+        "tanya": "Di Lab Es Lumer, Koko menaruh balok es di cawan lalu mendekatkannya ke lampu hangat. Balok es berubah menjadi air karena menerima apa?",
+        "opsi": [
+          "Energi panas (kalor)",
+          "Energi bunyi",
+          "Gaya magnet"
+        ],
+        "kunci": "Energi panas (kalor)",
+        "hint": "Suhu es naik saat menyerap panas dari lingkungan yang lebih hangat.",
+        "langkah": [
+          "Es berwujud padat mencair menjadi air ketika menyerap energi panas (kalor).",
+          "Proses ini disebut mencair."
+        ]
+      },
+      {
+        "tanya": "Koko memanaskan air di ketel kaca bersama guru hingga air mendidih dan keluar uap air ke udara. Perubahan dari air cair menjadi uap gas disebut apa?",
+        "opsi": [
+          "Membeku",
+          "Menguap",
+          "Mengembun"
+        ],
+        "kunci": "Menguap",
+        "hint": "Perhatikan perubahan dari wujud cair menjadi uap (gas).",
+        "langkah": [
+          "Air yang terus menerima panas berubah wujud dari cair menjadi gas (uap air).",
+          "Peristiwa perubahan cair menjadi gas disebut menguap."
+        ]
+      },
+      {
+        "tanya": "Koko menaruh es batu ukuran sama di dua wadah: gelas terbuka di bawah matahari dan kotak termos tertutup. Di mana es lebih awet tidak cepat mencair?",
+        "opsi": [
+          "Keduanya mencair dalam 1 detik",
+          "Di gelas terbuka di bawah matahari",
+          "Di dalam kotak termos tertutup"
+        ],
+        "kunci": "Di dalam kotak termos tertutup",
+        "hint": "Termos dirancang untuk menghambat perpindahan panas dari luar masuk ke dalam.",
+        "langkah": [
+          "Dinding termos menghambat masuknya panas dari udara luar.",
+          "Karena panas masuk lebih lambat, es di dalam termos mencair jauh lebih lama."
+        ]
+      },
+      {
+        "tanya": "Koko membandingkan es batu utuh sebesar kepalan tangan dengan es bermassa sama yang dipecah menjadi potongan kecil. Mana yang lebih cepat mencair di piring?",
+        "opsi": [
+          "Potongan-potongan es kecil",
+          "Es batu utuh yang besar",
+          "Keduanya tidak bisa mencair"
+        ],
+        "kunci": "Potongan-potongan es kecil",
+        "hint": "Potongan kecil memiliki bidang permukaan lebih luas yang langsung bersentuhan dengan udara hangat.",
+        "langkah": [
+          "Semakin luas permukaan es yang menyentuh udara hangat, semakin cepat panas diserap.",
+          "Oleh sebab itu, pecahan es kecil mencair lebih cepat daripada balok es utuh."
+        ]
+      },
+      {
+        "tanya": "Setelah es di cawan mencair seluruhnya menjadi air, lalu Koko memasukkannya kembali ke ruang pembeku, air menjadi es lagi. Kesimpulan yang tepat adalah apa?",
+        "opsi": [
+          "Air yang sudah mencair tidak akan pernah bisa membeku lagi",
+          "Perubahan wujud air antara padat dan cair bersifat dapat kembali (reversibel)",
+          "Es berubah menjadi batu permanen"
+        ],
+        "kunci": "Perubahan wujud air antara padat dan cair bersifat dapat kembali (reversibel)",
+        "hint": "Wujud es menjadi air dan kembali menjadi es hanya berubah bentuk fisiknya, bukan jenis zatnya.",
+        "langkah": [
+          "Mencair dan membeku adalah perubahan fisika yang dapat dibalik dengan mengatur suhu.",
+          "Zat penyusunnya tetap sama, yaitu air."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-harmoni-3",
+    "soal": [
+      {
+        "tanya": "Di Studio Warna, dua kelompok mendapatkan hasil pencampuran warna yang sedikit berbeda. Cara ilmiah dan rukun untuk membandingkan hasilnya adalah apa?",
+        "opsi": [
+          "Menyembunyikan catatan agar tidak dilihat siapa pun",
+          "Mencoret hasil kelompok lain karena dianggap pasti salah",
+          "Membandingkan catatan takaran masing-masing dengan tenang dan saling menghargai"
+        ],
+        "kunci": "Membandingkan catatan takaran masing-masing dengan tenang dan saling menghargai",
+        "hint": "Perbedaan hasil percobaan adalah kesempatan belajar bersama, bukan alasan bertengkar.",
+        "langkah": [
+          "Memeriksa takaran dan langkah kerja secara terbuka membantu menemukan penyebab perbedaan.",
+          "Diskusi sopan melatih sikap objektif dan kerukunan."
+        ]
+      },
+      {
+        "tanya": "Sebelum mulai membandingkan warna di kelompok, mengapa semua anggota perlu menyepakati aturan pemakaian kuas dan cat bersama?",
+        "opsi": [
+          "Agar alat tetap bersih, tidak tertukar, dan semua anggota dapat giliran",
+          "Agar hanya satu anak yang boleh menyentuh kuas",
+          "Agar cat cepat tumpah di meja"
+        ],
+        "kunci": "Agar alat tetap bersih, tidak tertukar, dan semua anggota dapat giliran",
+        "hint": "Kesepakatan awal mencegah perebutan alat saat kegiatan kelompok berlangsung.",
+        "langkah": [
+          "Aturan bersama menjaga kebersihan alat lab dan keadilan pemakaian.",
+          "Setiap anggota jadi lebih nyaman bekerja sama."
+        ]
+      },
+      {
+        "tanya": "Saat presentasi kelompok di Studio Warna, seorang teman gugup dan sempat salah menyebut nama warna. Apa sikap suportif yang tepat dari penonton?",
+        "opsi": [
+          "Menertawakannya keras-keras",
+          "Mendengarkan dengan tenang lalu memberi masukan dengan sopan setelah selesai",
+          "Langsung pergi meninggalkan ruangan"
+        ],
+        "kunci": "Mendengarkan dengan tenang lalu memberi masukan dengan sopan setelah selesai",
+        "hint": "Menghargai teman yang berani tampil membantu menumbuhkan rasa percaya dirinya.",
+        "langkah": [
+          "Setiap orang yang belajar bisa sesekali keliru saat berbicara di depan kelas.",
+          "Memberi masukan secara santun mencerminkan sikap saling menghormati."
+        ]
+      },
+      {
+        "tanya": "Sebuah kelompok tergoda mengubah angka catatan agar sama persis dengan kelompok lain padahal hasil percobaannya berbeda. Mengapa hal itu tidak boleh dilakukan?",
+        "opsi": [
+          "Karena warna tidak bisa dibandingkan",
+          "Karena kertas catatan tidak boleh diisi angka",
+          "Karena melanggar kejujuran dan menghilangkan manfaat belajar dari percobaan nyata"
+        ],
+        "kunci": "Karena melanggar kejujuran dan menghilangkan manfaat belajar dari percobaan nyata",
+        "hint": "Kejujuran adalah nilai utama baik dalam Pancasila maupun dalam ilmu pengetahuan.",
+        "langkah": [
+          "Hasil berbeda justru membantu kita mengetahui faktor apa yang memengaruhi percobaan.",
+          "Bersikap jujur lebih berharga daripada sekadar menyamakan jawaban."
+        ]
+      },
+      {
+        "tanya": "Setelah percobaan di Studio Warna selesai, meja masih basah dan kuas perlu dicuci. Bagaimana sikap adil anggota kelompok sebelum meninggalkan ruangan?",
+        "opsi": [
+          "Bekerja sama membersihkan meja, mencuci kuas, dan mengembalikan alat ke raknya",
+          "Menyuruh anggota terakhir saja yang membereskan semuanya",
+          "Membiarkan meja kotor untuk kelompok berikutnya"
+        ],
+        "kunci": "Bekerja sama membersihkan meja, mencuci kuas, dan mengembalikan alat ke raknya",
+        "hint": "Ruang belajar bersama harus ditinggalkan bersih melalui kerja sama seluruh kelompok.",
+        "langkah": [
+          "Gotong royong membereskan alat menunjukkan tanggung jawab bersama.",
+          "Kelompok berikutnya pun dapat belajar dengan nyaman di studio yang bersih."
+        ]
+      }
+    ]
+  }
+]

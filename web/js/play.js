@@ -273,7 +273,7 @@ function welcomeKoko() {
   document.body.append(box);
   const dismiss = () => box.remove();
   box.onclick = dismiss;
-  setTimeout(dismiss, 2100);
+  setTimeout(dismiss, 1380);
 }
 function sceneChange(id) {
   if (calm()) return;
@@ -288,7 +288,14 @@ function sceneChange(id) {
     nusantara: 'house',
     orbit: 'star',
     laut: 'bubble',
-  }[id];
+    prasejarah: 'fossil',
+    pertanian: 'sprout',
+    bajak: 'compass',
+    robotika: 'cpu',
+    kerajaan: 'crown',
+    transportasi: 'train',
+    laboratorium: 'flask-conical',
+  }[id] || 'star';
   wave.innerHTML = Array.from(
     { length: 18 },
     (_, i) =>
@@ -297,49 +304,20 @@ function sceneChange(id) {
   document.body.append(wave);
   setTimeout(() => wave.remove(), 1340);
 }
-function kokoFace(feel, size = 53) {
-  const eyes = {
-    happy: 'M31 45q5-9 10 0M59 45q5-9 10 0',
-    curious: 'M29 35l9-4m21 1 9 1',
-    think: 'M30 33l10 3m19 0 10-3',
-    support: 'M30 36q4-5 10-4m19 0q5-1 10 4',
-    proud: 'M31 46q5-10 10 0M59 46q5-10 10 0',
-  };
-  const open = feel !== 'proud' && feel !== 'happy';
-  const tip = feel === 'curious' ? '?' : feel === 'think' ? '…' : '';
-  const mouth =
-    feel === 'curious'
-      ? 'M47 68q3-6 6 0q-3 6-6 0'
-      : feel === 'think'
-        ? 'M45 69l9-2'
-        : feel === 'support'
-          ? 'M42 65Q50 74 58 65'
-          : 'M40 64Q50 68 60 64Q51 84 40 64';
-  return `<svg class="kokoFace ${feel}" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 100 100">
-    <circle fill="var(--sky-face,#ceddff)" cx="50" cy="53" r="44"/>
-    <g fill="#c7bed1" stroke="#897b99" stroke-width="1.5"><circle cx="19" cy="42" r="18"/><circle cx="81" cy="42" r="18"/></g>
-    <g fill="#ffbdad"><circle cx="19" cy="42" r="11"/><circle cx="81" cy="42" r="11"/></g>
-    <path d="M18 52Q18 25 44 21l-2-7 10 5 6-6 1 8Q82 26 82 52C85 94 15 94 18 52" fill="#c6c0cf" stroke="#92869d" stroke-width="1.2"/>
-    <path d="M24 58Q33 47 50 55Q68 46 76 60C70 88 30 88 24 58" fill="#fff8e9"/>
-    <g fill="#ff978d"><ellipse cx="30" cy="56" rx="5" ry="3"/><ellipse cx="70" cy="56" rx="5" ry="3"/></g>
-    <g stroke="#423047" stroke-width="3.1" stroke-linecap="round" fill="none"><path d="${eyes[feel]}"/></g>
-    ${open ? [36, 64].map((x) => `<g class="blink"><ellipse cx="${x}" cy="46" rx="5" ry="6.5" fill="#35263c"/><circle cx="${x + (feel === 'think' ? 1 : -1)}" cy="43" r="2" fill="#fff"/></g>`).join('') : ''}
-    <rect x="43" y="46" width="14" height="15" rx="7" fill="#3e3042"/><ellipse cx="48" cy="49" rx="3" ry="1.6" fill="#a08eaa"/>
-    <path d="${mouth}" stroke="#4d2e43" stroke-width="2.4" stroke-linecap="round" fill="${open ? 'none' : '#ec6467'}"/>
-    ${tip ? `<text x="83" y="27" fill="#483397" stroke="white" stroke-width="4" paint-order="stroke" font-size="31" font-weight="900" text-anchor="middle">${tip}</text>` : ''}
-    ${feel === 'proud' ? '<path d="M33 22L28 6l13 6L50 1l9 11 13-6-5 16z" fill="#ffda43" stroke="#dd8113" stroke-width="2"/>' : ''}</svg>`;
+function kokoFace(feel,size=53){
+  return liveKoko(wallet().active.id,feel,size);
 }
 function mobileDock() {
   const nav = $('#dock');
   const current = location.hash.slice(2).split('/')[0];
-  const map = ['', 'galaksi', 'planet', 'misi', 'adat', 'jelajah'].includes(current);
+  const map = ['', 'galaksi', 'planet', 'misi', 'adat', 'jelajah', 'tujuan', 'ekspedisi','final','medali'].includes(current);
   const key = map
     ? ''
     : ['bab', 'main', 'kuis', 'ujian', 'latih', 'progres'].includes(current)
       ? 'kelas'
       : current === 'pratinjau'
         ? 'kostum'
-        : current === 'urutan'
+        : ['urutan','studio','irama','audio-latih'].includes(current)
           ? 'lab'
           : current;
   nav.innerHTML =
@@ -354,5 +332,164 @@ function mobileDock() {
           `<a href="#/${k}" ${key === k ? 'aria-current="page"' : ''}>${ico(icon, 23)}${name}</a>`,
       )
       .join('') + `<button id="dockProfile">${ico('user-round', 23)}Profil</button>`;
+  if(current==='profil')$('#dockProfile').setAttribute('aria-current','page');
   $('#dockProfile').onclick = openProfile;
+}
+
+export function rhythmGame() {
+  const patterns = [
+    [0, 1, 0, 2],
+    [1, 0, 2, 1],
+    [2, 1, 0, 2, 0],
+  ];
+  let level = 0,
+    step = 0,
+    holding = false,
+    ready = false,
+    muted = false,
+    slow = false,
+    firstTryWins = 0,
+    missed = false,
+    runId = 0;
+
+  page(
+    'Ikuti Irama Koko',
+    'Amati angka yang menyala dan dengarkan ketukannya, lalu ulangi polanya.',
+    `<article id="rhythmPanel" class="sheet workspace"></article>`,
+    back('lab', 'Lab interaktif'),
+    'narrow',
+  );
+  const el = $('#rhythmPanel');
+
+  function render() {
+    const seq = patterns[level];
+    el.innerHTML = `<div class="task">
+      <div class="row"><strong>Pola ${level + 1} dari ${patterns.length}</strong>
+        <label class="rhythmOpt"><input type="checkbox" id="rSlow" ${slow ? 'checked' : ''}> Tempo lambat</label>
+        <label class="rhythmOpt"><input type="checkbox" id="rMute" ${muted ? 'checked' : ''}> Mode senyap</label>
+      </div>
+      ${meter(level, patterns.length)}
+      <h2 tabindex="-1">Ulangi ${seq.length} ketukan ini</h2>
+      <div class="rhythmPads"><button type="button" data-pad="0">1</button><button type="button" data-pad="1">2</button><button type="button" data-pad="2">3</button></div>
+      <div id="rhythmStatus" class="feedbackBox" role="status">Tekan Contoh untuk melihat urutan angka.</div>
+      <div class="actions"><button type="button" class="btn primary" id="rPlay">${ico('play', 18)} Contoh</button></div>
+    </div>`;
+    const status = $('#rhythmStatus', el);
+    const pads = $$('[data-pad]', el);
+    $('#rSlow', el).onchange = (e) => (slow = e.target.checked);
+    $('#rMute', el).onchange = (e) => (muted = e.target.checked);
+
+    const strike = (n) => {
+      if (!muted && typeof window.kokoTapBeat === 'function') window.kokoTapBeat(n);
+      else if (!muted) beep(true);
+    };
+
+    $('#rPlay', el).onclick = () => {
+      if (holding) return;
+      const myRun = ++runId;
+      holding = true;
+      ready = false;
+      step = 0;
+      $('#rPlay', el).disabled = true;
+      status.textContent = '';
+      if (!muted) window.kokoSpeakClip?.('irama', false);
+      const gap = slow ? 950 : 650;
+      seq.forEach((n, j) => {
+        setTimeout(() => {
+          if (myRun !== runId || !el.isConnected) return;
+          strike(n);
+          status.textContent += (j ? ' · ' : '') + (n + 1);
+          pads[n].classList.add('lit');
+          setTimeout(() => pads[n]?.classList.remove('lit'), Math.round(gap * 0.65));
+        }, j * gap);
+      });
+      setTimeout(() => {
+        if (myRun !== runId || !el.isConnected) return;
+        holding = false;
+        ready = true;
+        if ($('#rPlay', el)) $('#rPlay', el).disabled = false;
+        status.textContent = 'Sekarang giliranmu! Ketuk tombol 1, 2, atau 3.';
+      }, seq.length * gap + 120);
+    };
+
+    pads.forEach((p, n) => {
+      p.onclick = () => {
+        if (!ready || holding) return;
+        strike(n);
+        p.classList.add('lit');
+        setTimeout(() => p.classList.remove('lit'), 180);
+        if (n !== seq[step]) {
+          missed = true;
+          step = 0;
+          status.textContent = 'Belum pas, coba ulangi dari awal atau tekan Contoh.';
+          window.kokoSpeakClip?.('coba');
+          return;
+        }
+        step++;
+        status.textContent = `${step} dari ${seq.length} ketukan tepat!`;
+        if (step === seq.length) {
+          ready = false;
+          if (!missed) firstTryWins++;
+          missed = false;
+          window.kokoSpeakClip?.('tepat');
+          burst(el);
+          if (level + 1 < patterns.length) {
+            level++;
+            setTimeout(render, 650);
+          } else {
+            const st = earn('irama', 'Ikuti Irama Koko', 'irama', Math.max(1, firstTryWins), patterns.length);
+            if (typeof recordDailyActivity === 'function') recordDailyActivity('irama');
+            el.innerHTML = `<div class="result">${kokoFace('proud', 84)}<h2 tabindex="-1">Irama Selesai!</h2>${stars(st.stars)}<p>Kamu berhasil menuntaskan semua ${patterns.length} pola irama!</p>${rewardSummary(st.added)}<div class="actions"><button type="button" class="btn soft" id="rAgain">Main lagi</button>${link('', 'Kembali ke peta', 'orbit')}</div></div>`;
+            $('#rAgain', el).onclick = rhythmGame;
+            focusEl($('h2', el));
+            window.kokoSpeakClip?.('bintang', true);
+          }
+        }
+      };
+    });
+  }
+  render();
+}
+
+export function audioPractice(worldFilter = '') {
+  const worlds = ['orbit', 'laut', 'rimba', 'es', 'surya', 'nusantara'];
+  const activeW = worlds.includes(worldFilter) ? worldFilter : 'orbit';
+  const list = [
+    ...CODEX_AUDIO_QUIZ.filter((q) => q.tema === activeW),
+    ...CODEX_MAP_QUIZ.filter((q) => q.tema === activeW),
+  ];
+  const decorated = list.map((q) => {
+    if (!q.stimulus) return q;
+    const { objek, awal, tambah } = q.stimulus;
+    const total = awal + tambah;
+    const art = `<div class="objects" aria-label="${awal} ${objek} ditambah ${tambah} ${objek}">${Array.from(
+      { length: total },
+      (_, idx) => `<button type="button" class="buah" aria-pressed="false" aria-label="${objek} ${idx + 1}">${idx < awal ? '★' : '✦'}</button>`,
+    ).join('')}<small>${awal} + ${tambah} ${objek}</small></div>`;
+    return { ...q, art };
+  });
+  const meta = {
+    key: 'audio-' + activeW,
+    href: 'audio-latih/' + activeW,
+    title: 'Latihan Dunia ' + activeW[0].toUpperCase() + activeW.slice(1),
+  };
+  page(
+    meta.title,
+    '18 latihan berjenjang & 30 soal peta Koko. Ketuk bintang untuk menghitung satu per satu.',
+    `<div class="tabs">${worlds.map((w) => `<a class="btn ${w === activeW ? 'primary' : 'soft'}" href="#/audio-latih/${w}">${w[0].toUpperCase() + w.slice(1)}</a>`).join('')}</div>
+    <article id="audioPracticePanel" class="sheet workspace"></article>`,
+    back('', 'Beranda'),
+    'narrow',
+  );
+  const el = $('#audioPracticePanel');
+  const run = () => {
+    const st = session();
+    training(el, decorated, meta, st, () => {
+      if (typeof recordDailyActivity === 'function') recordDailyActivity('audio-' + activeW);
+      el.innerHTML = `<div class="result">${kokoFace('proud', 84)}<h2 tabindex="-1">Latihan Selesai!</h2>${stars(st.result.stars)}<p>${st.result.benar} dari ${st.result.total} tepat di pilihan pertama.</p>${rewardSummary(st.result.added)}<div class="actions"><button type="button" class="btn soft" id="apAgain">Ulangi</button>${link('progres', 'Lihat progres', 'trophy')}</div></div>`;
+      $('#apAgain', el).onclick = run;
+      focusEl($('h2', el));
+    });
+  };
+  run();
 }

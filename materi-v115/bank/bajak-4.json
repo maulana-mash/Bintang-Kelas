@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-bajak-angka-4",
+    "soal": [
+      {
+        "tanya": "Di Peti Ombak terdapat 144 koin kuno yang dibagikan sama rata kepada 12 awak kapal penjelajah. Berapa koin yang diterima setiap awak?",
+        "opsi": [
+          "11 koin",
+          "14 koin",
+          "12 koin"
+        ],
+        "kunci": "12 koin",
+        "hint": "Cari bilangan yang jika dikalikan 12 hasilnya 144.",
+        "langkah": [
+          "12 x 12 = 144.",
+          "Jadi 144 : 12 = 12 koin per awak."
+        ]
+      },
+      {
+        "tanya": "Kapal Koko membawa 5/6 ton bekal air tawar. Selama berlayar ke pulau selatan terpakai 2/6 ton. Berapa bagian paling sederhana sisa air tawar di kapal?",
+        "opsi": [
+          "1/2 ton",
+          "3/12 ton",
+          "2/3 ton"
+        ],
+        "kunci": "1/2 ton",
+        "hint": "Kurangkan pembilangnya dulu (5/6 - 2/6 = 3/6), lalu sederhanakan.",
+        "langkah": [
+          "5/6 - 2/6 = 3/6.",
+          "3/6 dibagi 3 pembilang dan penyebutnya menjadi 1/2 ton."
+        ]
+      },
+      {
+        "tanya": "Layar utama kapal berbentuk segitiga dengan alas 10 meter dan tinggi 12 meter. Berapa meter persegi luas kain layar utama tersebut?",
+        "opsi": [
+          "120 m2",
+          "60 m2",
+          "22 m2"
+        ],
+        "kunci": "60 m2",
+        "hint": "Gunakan rumus luas segitiga: 1/2 x alas x tinggi.",
+        "langkah": [
+          "Luas = 1/2 x 10 x 12.",
+          "5 x 12 = 60 m2."
+        ]
+      },
+      {
+        "tanya": "Dua mercusuar di teluk berkedip teratur: mercusuar Rubi setiap 5 detik dan mercusuar Zamrud setiap 8 detik. Berapa detik sekali kedua lampu berkedip bersamaan?",
+        "opsi": [
+          "20 detik",
+          "13 detik",
+          "40 detik"
+        ],
+        "kunci": "40 detik",
+        "hint": "Cari kelipatan persekutuan terkecil (KPK) dari 5 dan 8.",
+        "langkah": [
+          "Karena 5 dan 8 tidak punya faktor sekutu selain 1, KPK = 5 x 8.",
+          "Hasilnya adalah 40 detik."
+        ]
+      },
+      {
+        "tanya": "Pada peti harta pertama ada 1.850 koin tembaga dan di peti kedua ada 2.475 koin tembaga. Jika 1.325 koin diserahkan ke museum maritim, berapa koin yang tersisa?",
+        "opsi": [
+          "3.000 koin",
+          "2.900 koin",
+          "3.100 koin"
+        ],
+        "kunci": "3.000 koin",
+        "hint": "Jumlahkan 1.850 + 2.475 dahulu, lalu kurangkan 1.325.",
+        "langkah": [
+          "Total awal: 1.850 + 2.475 = 4.325 koin.",
+          "Sisa: 4.325 - 1.325 = 3.000 koin."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-kata-4",
+    "soal": [
+      {
+        "tanya": "Di Pos Botol ditemukan pesan: 'Kapten mengarahkan kemudi ke arah utara.' Kata kerja 'mengarahkan' memiliki kata dasar apa?",
+        "opsi": [
+          "Garah",
+          "Arah",
+          "Arahkan"
+        ],
+        "kunci": "Arah",
+        "hint": "Lepaskan awalan 'meng-' dan akhiran '-kan' dari kata tersebut.",
+        "langkah": [
+          "Meng- + arah + -kan membentuk kata 'mengarahkan'.",
+          "Jadi kata dasarnya adalah 'arah'."
+        ]
+      },
+      {
+        "tanya": "Bacalah kalimat dari catatan pelaut: 'Ombak tinggi menggulung perlahan lalu membelai lambung kapal.' Majas apakah yang membuat ombak seolah dapat 'membelai'?",
+        "opsi": [
+          "Metafora",
+          "Hiperbola",
+          "Personifikasi"
+        ],
+        "kunci": "Personifikasi",
+        "hint": "Membelai adalah perbuatan lembut yang biasa dilakukan manusia.",
+        "langkah": [
+          "Majas personifikasi meminjamkan sifat manusia kepada ombak laut.",
+          "Kalimat terasa lebih puitis dan imajinatif."
+        ]
+      },
+      {
+        "tanya": "Perhatikan dua kalimat pesan botol: (1) 'Kapal merapat di dermaga timur.' (2) 'Mereka rapat di ruang nakhoda.' Kata 'rapat' pada kedua kalimat tersebut termasuk contoh apa?",
+        "opsi": [
+          "Homonim (kata sama dengan makna berbeda)",
+          "Kata baku dan tidak baku",
+          "Sinonim mutlak"
+        ],
+        "kunci": "Homonim (kata sama dengan makna berbeda)",
+        "hint": "Merapat berarti mendekat ke tepi, sedangkan rapat kedua berarti pertemuan musyawarah.",
+        "langkah": [
+          "Kata 'rapat' punya lebih dari satu makna berbeda meski ejaannya sama persis.",
+          "Dalam bahasa Indonesia fenomena ini disebut homonim."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Kapal Pinisi dari Sulawesi Selatan tangguh melintasi samudra. Rangkanya dirakit dari kayu pilihan tanpa banyak paku besi. Seni pembuatannya diakui UNESCO sebagai warisan dunia.' Ide pokok paragraf itu adalah apa?",
+        "opsi": [
+          "Daftar pelabuhan ikan terbesar di Eropa",
+          "Ketangguhan dan pengakuan dunia atas kapal Pinisi dari Sulawesi Selatan",
+          "Cara menangkap cumi-cumi malam hari"
+        ],
+        "kunci": "Ketangguhan dan pengakuan dunia atas kapal Pinisi dari Sulawesi Selatan",
+        "hint": "Perhatikan fokus utama pada kalimat pertama hingga ketiga.",
+        "langkah": [
+          "Teks menyoroti keunggulan pembuatan kapal Pinisi dan pengakuan UNESCO.",
+          "Pinisi adalah kebanggaan maritim Nusantara."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut yang merupakan kalimat intransitif (tidak memiliki objek) pada catatan kapal Koko?",
+        "opsi": [
+          "Kapten Koko mengangkat peti kayu.",
+          "Ara membaca peta pulau karang.",
+          "Layar ungu berkibar di tengah teluk."
+        ],
+        "kunci": "Layar ungu berkibar di tengah teluk.",
+        "hint": "Predikat 'berkibar' tidak membutuhkan benda sasaran (objek), hanya keterangan tempat.",
+        "langkah": [
+          "'Berkibar' adalah kata kerja intransitif diikuti keterangan tempat 'di tengah teluk'.",
+          "Dua opsi lainnya memiliki objek (peta pulau karang, peti kayu)."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-explorer-4",
+    "soal": [
+      {
+        "tanya": "At Ruby Lighthouse, the keeper signals: 'The east channel is deeper than the west channel.' What does 'deeper than' mean?",
+        "opsi": [
+          "Lebih dalam daripada",
+          "Lebih dangkal daripada",
+          "Lebih sempit daripada"
+        ],
+        "kunci": "Lebih dalam daripada",
+        "hint": "Kata 'deep' berarti dalam; akhiran '-er than' menunjukkan perbandingan lebih.",
+        "langkah": [
+          "East channel = jalur timur, deeper than = lebih dalam daripada.",
+          "Kapal besar lebih aman melewati jalur air yang lebih dalam."
+        ]
+      },
+      {
+        "tanya": "Read the lighthouse log: 'The keeper is cleaning the big glass lens right now.' What is the keeper doing?",
+        "opsi": [
+          "Sedang mengecat dinding batu",
+          "Sedang membersihkan lensa kaca besar mercusuar",
+          "Sedang memancing di dermaga"
+        ],
+        "kunci": "Sedang membersihkan lensa kaca besar mercusuar",
+        "hint": "'Is cleaning' = sedang membersihkan, 'glass lens' = lensa kaca.",
+        "langkah": [
+          "Lensa mercusuar perlu rutin dibersihkan agar sorot cahaya tetap terang.",
+          "Kalimat memakai Present Continuous Tense."
+        ]
+      },
+      {
+        "tanya": "The keeper warns Koko: 'You must follow the buoy markers to leave the bay safely.' What does 'safely' mean?",
+        "opsi": [
+          "Dengan berisik",
+          "Dengan tergesa-gesa",
+          "Dengan aman dan selamat"
+        ],
+        "kunci": "Dengan aman dan selamat",
+        "hint": "Kata keterangan cara yang dibentuk dari kata sifat 'safe' (aman).",
+        "langkah": [
+          "Safe = aman, safely = dengan aman.",
+          "Mengikuti pelampung penanda membantu kapal keluar teluk tanpa kandas."
+        ]
+      },
+      {
+        "tanya": "Complete the sailor's schedule: 'The harbor ferry usually ... at half past six every morning.'",
+        "opsi": [
+          "leaves",
+          "leaving",
+          "left"
+        ],
+        "kunci": "leaves",
+        "hint": "Jadwal rutin ('usually', 'every morning') dengan subjek tunggal ('The harbor ferry') memakai V1 + -s.",
+        "langkah": [
+          "Leave = berangkat; untuk subjek tunggal menjadi 'leaves'.",
+          "Half past six berarti pukul 06.30."
+        ]
+      },
+      {
+        "tanya": "Read the compass riddle: 'If your ship faces North, which direction is on your right hand?'",
+        "opsi": [
+          "West (Barat)",
+          "East (Timur)",
+          "South (Selatan)"
+        ],
+        "kunci": "East (Timur)",
+        "hint": "Bayangkan menghadap Utara di peta: kanan adalah Timur dan kiri adalah Barat.",
+        "langkah": [
+          "Urutan arah searah jarum jam: North (Utara), East (Timur), South (Selatan), West (Barat).",
+          "Maka di sebelah kanan Utara adalah East (Timur)."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-sains-4",
+    "soal": [
+      {
+        "tanya": "Di Layar Ungu, Koko mengamati kapal layar bergerak cepat keluar teluk saat angin bertiup dari belakang. Gaya apakah yang dihasilkan tiupan angin pada kain layar?",
+        "opsi": [
+          "Gaya pegas",
+          "Gaya magnet",
+          "Gaya dorong udara"
+        ],
+        "kunci": "Gaya dorong udara",
+        "hint": "Udara yang bergerak menekan permukaan layar ke depan.",
+        "langkah": [
+          "Angin memberikan gaya dorong pada bidang layar sehingga kapal bergerak maju.",
+          "Semakin kencang angin searah tujuan, semakin besar gaya dorongnya."
+        ]
+      },
+      {
+        "tanya": "Saat berlayar di siang hari, Koko merasakan angin laut bertiup dari laut menuju daratan. Mengapa pada siang hari daratan lebih cepat panas daripada air laut sehingga memicu angin laut?",
+        "opsi": [
+          "Daratan cepat panas sehingga udara hangat naik, lalu udara sejuk dari laut mengalir ke darat",
+          "Karena air laut mendidih setiap siang",
+          "Karena angin laut berasal dari bawah pasir"
+        ],
+        "kunci": "Daratan cepat panas sehingga udara hangat naik, lalu udara sejuk dari laut mengalir ke darat",
+        "hint": "Ingat perpindahan udara secara konveksi akibat perbedaan suhu darat dan laut.",
+        "langkah": [
+          "Udara di atas daratan yang cepat panas menjadi ringan lalu naik.",
+          "Udara yang lebih dingin di atas laut mengalir menuju darat membentuk angin laut."
+        ]
+      },
+      {
+        "tanya": "Kompas di anjungan kapal memakai jarum magnet. Apa yang terjadi jika Koko meletakkan magnet batang kuat tepat di samping kompas?",
+        "opsi": [
+          "Jarum kompas langsung mencair",
+          "Arah jarum kompas menyimpang karena terpengaruh medan magnet batang di dekatnya",
+          "Kompas tetap menunjuk persis tanpa terpengaruh sama sekali"
+        ],
+        "kunci": "Arah jarum kompas menyimpang karena terpengaruh medan magnet batang di dekatnya",
+        "hint": "Medan magnet benda di dekat kompas lebih kuat menarik jarum dibanding medan magnet Bumi.",
+        "langkah": [
+          "Gaya tarik dan tolak magnet di dekat kompas mengganggu pembacaan arah mata angin.",
+          "Oleh sebab itu kompas kapal dijauhkan dari benda bermagnet kuat atau besi besar."
+        ]
+      },
+      {
+        "tanya": "Kapal nelayan dapat melaju dengan mesin motor atau layar. Jika memakai mesin motor berbahan bakar solar, transformasi energi utamanya adalah apa?",
+        "opsi": [
+          "Energi bunyi menjadi energi kimia",
+          "Energi cahaya menjadi energi listrik surya",
+          "Energi kimia bahan bakar menjadi energi panas dan energi gerak baling-baling"
+        ],
+        "kunci": "Energi kimia bahan bakar menjadi energi panas dan energi gerak baling-baling",
+        "hint": "Bahan bakar seperti solar dan bensin menyimpan energi kimia.",
+        "langkah": [
+          "Pembakaran bahan bakar di dalam mesin mengubah energi kimia menjadi energi panas lalu gerak putar baling-baling.",
+          "Putaran baling-baling mendorong air ke belakang agar kapal maju."
+        ]
+      },
+      {
+        "tanya": "Lampu mercusuar menggunakan lensa kaca khusus berbentuk cincin (lensa Fresnel) di sekeliling lampu. Apa fungsi lensa tersebut terhadap berkas cahaya?",
+        "opsi": [
+          "Memfokuskan dan mengarahkan berkas cahaya agar sorotannya menjangkau sangat jauh di laut",
+          "Menghalangi cahaya agar tidak keluar menara",
+          "Mengubah cahaya menjadi suara sirine"
+        ],
+        "kunci": "Memfokuskan dan mengarahkan berkas cahaya agar sorotannya menjangkau sangat jauh di laut",
+        "hint": "Cahaya dapat dibiaskan oleh lensa kaca untuk memusatkan arah sorotannya.",
+        "langkah": [
+          "Sifat cahaya dapat dibiaskan dimanfaatkan lensa mercusuar untuk memusatkan sinar secara horizontal.",
+          "Hasilnya cahaya terlihat oleh kapal hingga puluhan kilometer jauhnya."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-bajak-harmoni-4",
+    "soal": [
+      {
+        "tanya": "Di Dermaga Kembar, petugas menerapkan aturan pelabuhan resmi: setiap kapal wajib membawa jaket pelampung sesuai jumlah penumpang. Mengapa pelanggaran aturan ini dikenai sanksi tegas?",
+        "opsi": [
+          "Karena pelampung hanya hiasan kapal",
+          "Karena merupakan norma hukum keselamatan pelayaran untuk melindungi nyawa manusia",
+          "Karena petugas ingin melarang orang berlayar"
+        ],
+        "kunci": "Karena merupakan norma hukum keselamatan pelayaran untuk melindungi nyawa manusia",
+        "hint": "Aturan keselamatan transportasi dibuat negara demi mencegah korban jiwa.",
+        "langkah": [
+          "Norma hukum pelayaran wajib dipatuhi seluruh nakhoda dan penumpang.",
+          "Kepatuhan pada aturan keselamatan melindungi setiap warga."
+        ]
+      },
+      {
+        "tanya": "Saat dua perahu nelayan ingin merapat bersamaan di dermaga sempit, keduanya saling memberi ruang dengan isyarat ramah. Sikap ini mencerminkan pengamalan norma apa?",
+        "opsi": [
+          "Pelanggaran tata tertib",
+          "Sikap egois di ruang umum",
+          "Norma kesopanan dan semangat kerukunan"
+        ],
+        "kunci": "Norma kesopanan dan semangat kerukunan",
+        "hint": "Saling mengalah dan memberi isyarat ramah adalah etika pergaulan yang baik.",
+        "langkah": [
+          "Sopan santun dan tenggang rasa mencegah pertengkaran di fasilitas bersama.",
+          "Aktivitas bongkar muat nelayan pun berjalan aman."
+        ]
+      },
+      {
+        "tanya": "Dalam sejarah Nusantara, para pelaut dari berbagai suku bangsa saling berdagang dengan jujur melintasi pulau-pulau Indonesia. Pelajaran persatuan apa yang kita warisi dari budaya bahari tersebut?",
+        "opsi": [
+          "Keterbukaan, kejujuran, dan kerja sama antarpulau memperkuat persatuan bangsa Indonesia",
+          "Setiap pulau sebaiknya menutup diri dari pulau lain",
+          "Perdagangan tidak membutuhkan kejujuran"
+        ],
+        "kunci": "Keterbukaan, kejujuran, dan kerja sama antarpulau memperkuat persatuan bangsa Indonesia",
+        "hint": "Interaksi dagang dan budaya antarpulau sejak dulu menumbuhkan semangat persatuan Nusantara.",
+        "langkah": [
+          "Kejujuran dan sikap saling menghormati antardaerah adalah fondasi NKRI.",
+          "Budaya maritim mengajarkan keberanian sekaligus kerja sama."
+        ]
+      },
+      {
+        "tanya": "Jika terjadi cuaca buruk mendadak di pelabuhan dan petugas mengumumkan penundaan keberangkatan kapal demi keselamatan, apa sikap penumpang yang bijak?",
+        "opsi": [
+          "Memaksa nakhoda tetap berangkat menerjang badai",
+          "Mematuhi keputusan petugas dengan tenang dan menunggu cuaca aman",
+          "Marah-marah dan merusak kursi ruang tunggu"
+        ],
+        "kunci": "Mematuhi keputusan petugas dengan tenang dan menunggu cuaca aman",
+        "hint": "Penundaan keberangkatan dilakukan petugas berdasarkan prakiraan keselamatan pelayaran.",
+        "langkah": [
+          "Keselamatan nyawa jauh lebih penting daripada tiba lebih cepat.",
+          "Bersabar mengikuti arahan petugas adalah sikap warga yang taat aturan."
+        ]
+      },
+      {
+        "tanya": "Setelah menurunkan hasil tangkapan di pelabuhan ikan, para awak kapal bergotong royong membilas lantai dermaga agar tidak licin dan bau. Apa dampak baik sikap bertanggung jawab tersebut?",
+        "opsi": [
+          "Dermaga tidak bisa dipakai besok",
+          "Ikan menjadi tidak laku dijual",
+          "Dermaga tetap bersih, aman bagi pengguna lain, dan menjaga kesehatan lingkungan pesisir"
+        ],
+        "kunci": "Dermaga tetap bersih, aman bagi pengguna lain, dan menjaga kesehatan lingkungan pesisir",
+        "hint": "Kebersihan fasilitas umum terjaga ketika semua penggunanya ikut merawat.",
+        "langkah": [
+          "Membersihkan area setelah dipakai adalah tanggung jawab sosial bersama.",
+          "Lingkungan pelabuhan yang higienis juga menjaga mutu hasil perikanan."
+        ]
+      }
+    ]
+  }
+]

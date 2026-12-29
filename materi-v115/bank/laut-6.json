@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-laut-angka-6",
+    "soal": [
+      {
+        "tanya": "Kapal selam Koko berada di kedalaman -35 meter di bawah permukaan laut, lalu naik setinggi 12 meter. Di posisi kedalaman berapa meter kapal selam sekarang?",
+        "opsi": [
+          "-47 meter",
+          "-23 meter",
+          "23 meter"
+        ],
+        "kunci": "-23 meter",
+        "hint": "Naik berarti bertambah positif: hitung -35 + 12.",
+        "langkah": [
+          "-35 + 12 = -(35 - 12).",
+          "Hasilnya adalah -23 meter (23 meter di bawah permukaan laut)."
+        ]
+      },
+      {
+        "tanya": "Kolam bundar penangkaran penyu di Karang Angka berdiameter 20 meter. Dengan pi = 3,14, berapa meter persegi luas kolam tersebut?",
+        "opsi": [
+          "1.256 m2",
+          "62,8 m2",
+          "314 m2"
+        ],
+        "kunci": "314 m2",
+        "hint": "Cari jari-jari r = 20 : 2 = 10 m, lalu hitung luas = pi x r x r.",
+        "langkah": [
+          "r = 10 m.",
+          "Luas = 3,14 x 10 x 10 = 3,14 x 100 = 314 m2."
+        ]
+      },
+      {
+        "tanya": "Data jumlah mutiara yang ditemukan pada 9 kerang adalah 4, 6, 5, 6, 7, 6, 5, 4, 6. Berapa modus (nilai yang paling sering muncul) data tersebut?",
+        "opsi": [
+          "6",
+          "5",
+          "4"
+        ],
+        "kunci": "6",
+        "hint": "Hitung frekuensi kemunculan tiap angka pada daftar tersebut.",
+        "langkah": [
+          "Angka 4 muncul 2 kali, 5 muncul 2 kali, 6 muncul 4 kali, 7 muncul 1 kali.",
+          "Jadi modusnya adalah 6."
+        ]
+      },
+      {
+        "tanya": "Wadah sampel air berbentuk prisma segitiga memiliki luas alas 25 cm2 dan tinggi prisma 12 cm. Berapa cm3 volume wadah tersebut?",
+        "opsi": [
+          "150 cm3",
+          "300 cm3",
+          "370 cm3"
+        ],
+        "kunci": "300 cm3",
+        "hint": "Volume prisma = luas alas x tinggi prisma (25 x 12).",
+        "langkah": [
+          "V = 25 x 12.",
+          "25 x 4 = 100, sehingga 25 x 12 = 300 cm3."
+        ]
+      },
+      {
+        "tanya": "Hitung hasil operasi campuran bilangan bulat: (-6) x 4 + 30.",
+        "opsi": [
+          "54",
+          "-6",
+          "6"
+        ],
+        "kunci": "6",
+        "hint": "Kerjakan perkalian (-6) x 4 = -24 lebih dahulu, lalu tambahkan 30.",
+        "langkah": [
+          "(-6) x 4 = -24.",
+          "-24 + 30 = 6."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-kata-6",
+    "soal": [
+      {
+        "tanya": "Di dalam botol karang terdapat laporan: 'Hasil Pengamatan Terumbu Karang Pantai Timur: 15 spesies ikan karang terdata pada suhu air 28°C.' Ciri utama teks laporan hasil pengamatan adalah apa?",
+        "opsi": [
+          "Disusun objektif berdasarkan fakta nyata hasil observasi langsung",
+          "Ditulis berdasarkan khayalan tokoh dongeng",
+          "Hanya berisi pendapat pribadi tanpa data"
+        ],
+        "kunci": "Disusun objektif berdasarkan fakta nyata hasil observasi langsung",
+        "hint": "Laporan pengamatan memuat objek, waktu, lokasi, dan hasil pengamatan yang dapat dibuktikan.",
+        "langkah": [
+          "Objektivitas dan data faktual membedakan teks laporan pengamatan dari teks fiksi.",
+          "Bahasa yang dipakai juga lugas dan baku."
+        ]
+      },
+      {
+        "tanya": "Bacalah penggalan pidato penjaga laut: 'Oleh karena itu, mari kita kurangi plastik sekali pakai mulai hari ini demi laut biru generasi mendatang!' Tujuan utama bagian pidato tersebut adalah apa?",
+        "opsi": [
+          "Mengumumkan daftar harga ikan",
+          "Mengajak (mempersuasi) pendengar melakukan tindakan nyata menjaga laut",
+          "Memperkenalkan nama pembawa acara"
+        ],
+        "kunci": "Mengajak (mempersuasi) pendengar melakukan tindakan nyata menjaga laut",
+        "hint": "Perhatikan kata ajakan 'mari kita...' yang khas pada pidato persuasif.",
+        "langkah": [
+          "Pidato persuasif bertujuan meyakinkan dan menggerakkan pendengar berbuat baik.",
+          "Ajakan konkret membuat pesan pidato mudah dilaksanakan."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat berikut yang menggunakan ejaan kata baku paling tepat untuk teks ilmiah kelautan?",
+        "opsi": [
+          "Penyelam meng-analisa kualitas air laut secara berkala.",
+          "Penyelam menganalisa kwalitas air laut secara berkala.",
+          "Penyelam menganalisis kualitas air laut secara berkala."
+        ],
+        "kunci": "Penyelam menganalisis kualitas air laut secara berkala.",
+        "hint": "Bentuk baku KBBI adalah 'analisis' (bukan analisa) dan 'kualitas' (bukan kwalitas).",
+        "langkah": [
+          "Me- + analisis menjadi 'menganalisis', dan 'kualitas' memakai huruf u.",
+          "Opsi pertama sesuai kaidah EYD V dan KBBI."
+        ]
+      },
+      {
+        "tanya": "Perhatikan kalimat: 'Hutan bakau di pesisir itu tidak hanya menahan abrasi, tetapi juga menjadi tempat hidup ikan kecil.' Kata hubung berpasangan pada kalimat itu adalah apa?",
+        "opsi": [
+          "Tidak hanya ... tetapi juga ...",
+          "Karena ... sehingga ...",
+          "Jika ... maka ..."
+        ],
+        "kunci": "Tidak hanya ... tetapi juga ...",
+        "hint": "Konjungsi korelatif yang menguatkan dua manfaat sekaligus dalam satu kalimat.",
+        "langkah": [
+          "Pasangan baku adalah 'tidak hanya ..., tetapi juga ...' (atau 'bukan hanya ..., melainkan juga ...').",
+          "Kalimat menjadi efektif dan terstruktur."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Sampah mikroplastik berukuran kurang dari 5 mm sering tertelan ikan kecil lalu masuk ke rantai makanan manusia.' Simpulan kritis yang dapat ditarik dari kalimat itu adalah apa?",
+        "opsi": [
+          "Mikroplastik adalah makanan bergizi bagi ikan karang",
+          "Pencemaran plastik di laut pada akhirnya dapat membahayakan kesehatan manusia sendiri",
+          "Plastik di laut langsung hilang tanpa dampak"
+        ],
+        "kunci": "Pencemaran plastik di laut pada akhirnya dapat membahayakan kesehatan manusia sendiri",
+        "hint": "Ikuti alur sebab-akibat dari plastik di laut ke ikan ke manusia.",
+        "langkah": [
+          "Polutan yang masuk ke rantai makanan akan kembali berdampak pada konsumen puncak termasuk manusia.",
+          "Simpulan kritis menyingkap makna tersirat dari fakta ilmiah."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-explorer-6",
+    "soal": [
+      {
+        "tanya": "Read Koko's diving report: 'The coral garden was very colorful, and there were dozens of clownfish swimming around it.' Why is 'were' used in 'there were dozens of clownfish'?",
+        "opsi": [
+          "Because the action happens tomorrow",
+          "Because there was only one fish",
+          "Because 'dozens of clownfish' is plural in the past tense"
+        ],
+        "kunci": "Because 'dozens of clownfish' is plural in the past tense",
+        "hint": "'There was' untuk tunggal lampau, sedangkan 'There were' untuk jamak lampau.",
+        "langkah": [
+          "Dozens berarti puluhan (jamak), sehingga to be lampaunya adalah 'were'.",
+          "Kalimat menggambarkan kondisi terumbu karang saat penyelaman kemarin."
+        ]
+      },
+      {
+        "tanya": "Choose the right quantifier: 'There is not ... trash left on the beach after the cleanup.'",
+        "opsi": [
+          "any",
+          "many",
+          "several"
+        ],
+        "kunci": "any",
+        "hint": "Pada kalimat negatif ('is not') dengan kata benda tak terhitung ('trash'), gunakan quantifier ini.",
+        "langkah": [
+          "'Any' dipakai pada kalimat negatif dan tanya untuk countable maupun uncountable nouns.",
+          "'Not any trash left' artinya tidak ada sampah tersisa."
+        ]
+      },
+      {
+        "tanya": "Read the marine park brochure: 'Glass-Bottom Boat Tour: Departures every hour from 09.00 to 15.00. Life jackets are provided free.' What is provided free for passengers?",
+        "opsi": [
+          "Lunch boxes",
+          "Life jackets (rompi pelampung)",
+          "Diving cameras"
+        ],
+        "kunci": "Life jackets (rompi pelampung)",
+        "hint": "Cari kalimat terakhir brosur yang memuat kata 'provided free'.",
+        "langkah": [
+          "'Are provided free' (kalimat pasif) berarti disediakan secara gratis.",
+          "Rompi pelampung diberikan gratis demi keamanan wisata laut."
+        ]
+      },
+      {
+        "tanya": "Complete the sentence about coastal protection: 'If people stop throwing plastic into rivers, our oceans ... become much cleaner.'",
+        "opsi": [
+          "was",
+          "did",
+          "will"
+        ],
+        "kunci": "will",
+        "hint": "Kalimat pengandaian kemungkinan nyata (If + Present, ... + Future) memakai 'will'.",
+        "langkah": [
+          "Pola If-clause tipe 1: If + Simple Present, subjek + will + V1.",
+          "Menggambarkan hasil positif yang akan terjadi jika sungai bersih."
+        ]
+      },
+      {
+        "tanya": "Buih asks Koko, 'Could you help me measure the water salinity?' What is Buih doing with the phrase 'Could you...'?",
+        "opsi": [
+          "Meminta bantuan secara sopan",
+          "Memberi larangan keras",
+          "Menolak tawaran teman"
+        ],
+        "kunci": "Meminta bantuan secara sopan",
+        "hint": "'Could you...?' adalah bentuk permohonan sopan dalam bahasa Inggris.",
+        "langkah": [
+          "Measure = mengukur, water salinity = kadar garam air.",
+          "Buih meminta bantuan Koko dengan ramah."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-sains-6",
+    "soal": [
+      {
+        "tanya": "Di laboratorium bawah laut, Koko mengamati cumi-cumi menyemprotkan cairan tinta hitam saat dikejar pemangsa agar bisa melarikan diri. Bentuk adaptasi apakah yang dilakukan cumi-cumi?",
+        "opsi": [
+          "Adaptasi akar tunjang",
+          "Adaptasi tingkah laku",
+          "Perkembangbiakan vegetatif"
+        ],
+        "kunci": "Adaptasi tingkah laku",
+        "hint": "Bedakan adaptasi bentuk tubuh (morfologi), fungsi organ dalam (fisiologi), dan tindakan saat terancam (tingkah laku).",
+        "langkah": [
+          "Menyemprotkan tinta untuk mengelabui musuh adalah respons perilaku (adaptasi tingkah laku).",
+          "Contoh lain: cicak memutuskan ekor (autotomi) dan bunglon mengubah warna kulit."
+        ]
+      },
+      {
+        "tanya": "Beberapa jenis hiu dan ikan pari menyimpan telur di dalam tubuh induk hingga menetas, lalu mengeluarkan anaknya yang sudah utuh. Cara perkembangbiakan hewan bertelur-melahirkan ini disebut apa?",
+        "opsi": [
+          "Vivipar",
+          "Ovipar",
+          "Ovovivipar"
+        ],
+        "kunci": "Ovovivipar",
+        "hint": "Ovipar = bertelur, vivipar = melahirkan, gabungan keduanya disebut apa?",
+        "langkah": [
+          "Ovovivipar menggabungkan pembuahan di dalam telur yang menetas di tubuh induk sebelum dilahirkan.",
+          "Contohnya sebagian jenis hiu, ikan pari, dan ular boa."
+        ]
+      },
+      {
+        "tanya": "Di pesisir tropis, tumbuhan bakau memiliki akar napas yang menjulang ke atas permukaan lumpur. Apa fungsi adaptasi morfologi akar napas pada pohon bakau?",
+        "opsi": [
+          "Mengambil oksigen dari udara karena tanah lumpur pantai miskin oksigen",
+          "Menyimpan garam dapur agar daun menjadi asin",
+          "Membuat pohon bakau berpindah tempat"
+        ],
+        "kunci": "Mengambil oksigen dari udara karena tanah lumpur pantai miskin oksigen",
+        "hint": "Lumpur tergenang air pasang hampir tidak memiliki rongga udara bagi akar biasa.",
+        "langkah": [
+          "Akar napas (pneumatofor) menyerap oksigen langsung dari udara sekaligus mengokohkan pohon dari ombak.",
+          "Ini contoh nyata adaptasi morfologi tumbuhan."
+        ]
+      },
+      {
+        "tanya": "Pasang naik dan pasang surut air laut setiap hari yang diamati Koko di dermaga terutama dipengaruhi oleh gaya gravitasi benda langit apa?",
+        "opsi": [
+          "Planet Mars",
+          "Bulan (dan sebagian oleh Matahari)",
+          "Bintang kejora saja"
+        ],
+        "kunci": "Bulan (dan sebagian oleh Matahari)",
+        "hint": "Meskipun jauh lebih kecil dari Matahari, jarak satelit alami Bumi ini amat dekat sehingga tarikan pasang surutnya paling kuat.",
+        "langkah": [
+          "Gaya gravitasi Bulan menarik massa air laut menimbulkan pasang naik di sisi yang menghadap dan membelakangi Bulan.",
+          "Pasang purnama (tertinggi) terjadi saat Matahari, Bumi, dan Bulan segaris."
+        ]
+      },
+      {
+        "tanya": "Kenaikan suhu laut global akibat perubahan iklim menyebabkan terumbu karang kehilangan alga simbiotiknya dan memutih (coral bleaching). Upaya manusia apa yang membantu menekan pemanasan global?",
+        "opsi": [
+          "Menyalakan pendingin ruangan terus-menerus dengan jendela terbuka",
+          "Membakar plastik dan menebang hutan pantai",
+          "Menghemat energi fosil, menanam pohon, mengurangi sampah plastik, dan memakai energi terbarukan"
+        ],
+        "kunci": "Menghemat energi fosil, menanam pohon, mengurangi sampah plastik, dan memakai energi terbarukan",
+        "hint": "Pemanasan global dipicu peningkatan gas rumah kaca dari pembakaran bahan bakar fosil dan kerusakan hutan.",
+        "langkah": [
+          "Efisiensi energi, penghijauan, dan energi bersih mengurangi emisi karbon di atmosfer.",
+          "Langkah harian dari rumah ikut melindungi terumbu karang dunia."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laut-harmoni-6",
+    "soal": [
+      {
+        "tanya": "Indonesia bersama negara-negara ASEAN bekerja sama menanggulangi pencemaran sampah plastik lintas batas di perairan Asia Tenggara. Kerja sama antarnegara ASEAN ini mencerminkan peran Indonesia dalam apa?",
+        "opsi": [
+          "Menjaga kelestarian lingkungan kawasan dan perdamaian kerja sama regional",
+          "Menutup pelayaran internasional seluruhnya",
+          "Mengambil wilayah laut negara tetangga"
+        ],
+        "kunci": "Menjaga kelestarian lingkungan kawasan dan perdamaian kerja sama regional",
+        "hint": "Laut dan arus samudra saling terhubung antarnegara sehingga masalah laut butuh kolaborasi regional.",
+        "langkah": [
+          "Indonesia berperan aktif dalam kerja sama maritim dan lingkungan hidup ASEAN.",
+          "Ini selaras dengan amanat Pembukaan UUD 1945 ikut melaksanakan ketertiban dunia."
+        ]
+      },
+      {
+        "tanya": "Menurut Pasal 33 ayat (3) UUD 1945, bumi, air, dan kekayaan alam di dalamnya dikuasai negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat. Apa contoh penerapan pasal ini di sektor kelautan?",
+        "opsi": [
+          "Membiarkan satu perusahaan merusak seluruh terumbu karang",
+          "Pengelolaan perikanan berkelanjutan yang melindungi nelayan kecil sekaligus kelestarian laut",
+          "Menutup akses melaut bagi seluruh nelayan tradisional"
+        ],
+        "kunci": "Pengelolaan perikanan berkelanjutan yang melindungi nelayan kecil sekaligus kelestarian laut",
+        "hint": "Kekayaan laut tidak boleh hanya menguntungkan segelintir pihak atau merusak masa depan rakyat.",
+        "langkah": [
+          "Pasal 33 UUD 1945 merupakan penjabaran sila kelima Pancasila dalam bidang ekonomi dan sumber daya alam.",
+          "Nelayan kecil berhak memperoleh perlindungan dan akses adil."
+        ]
+      },
+      {
+        "tanya": "Seorang tokoh penyelam di Karang Harmoni selalu mendengarkan masukan penyelam muda sebelum menyusun jadwal patroli karang. Sikap kepemimpinan tersebut sesuai nilai sila keberapa?",
+        "opsi": [
+          "Sikap mengabaikan regenerasi",
+          "Sikap otoriter sepihak",
+          "Sila keempat tentang kerakyatan yang dipimpin kebijaksanaan dalam permusyawaratan"
+        ],
+        "kunci": "Sila keempat tentang kerakyatan yang dipimpin kebijaksanaan dalam permusyawaratan",
+        "hint": "Pemimpin yang bijak menghargai aspirasi anggotanya dari berbagai usia.",
+        "langkah": [
+          "Musyawarah terbuka menghasilkan keputusan yang kuat dan didukung seluruh anggota.",
+          "Penyelam muda juga merasa dipercaya dan bersemangat."
+        ]
+      },
+      {
+        "tanya": "Di era globalisasi, produk perikanan dan kerajinan laut Indonesia diekspor ke mancanegara. Bagaimana cara menjaga nama baik bangsa Indonesia di pasar internasional?",
+        "opsi": [
+          "Menjaga mutu produk, jujur dalam timbangan serta label, dan menerapkan cara tangkap ramah lingkungan",
+          "Mengurangi kualitas barang saat pembeli tidak melihat",
+          "Menangkap satwa laut yang dilarang hukum internasional"
+        ],
+        "kunci": "Menjaga mutu produk, jujur dalam timbangan serta label, dan menerapkan cara tangkap ramah lingkungan",
+        "hint": "Kepercayaan dunia dibangun dari kejujuran mutu dan kepatuhan pada standar keberlanjutan.",
+        "langkah": [
+          "Produk bermutu tinggi mengangkat martabat ekonomi bangsa Indonesia di dunia.",
+          "Kejujuran dan ramah lingkungan membuat perdagangan berkelanjutan."
+        ]
+      },
+      {
+        "tanya": "Setiap siswa kelas 6 dapat menyebarkan kampanye kepedulian laut melalui poster digital atau mading sekolah. Prinsip etika digital apa yang harus dijaga saat membuat konten edukasi?",
+        "opsi": [
+          "Menyebar informasi menakut-nakuti tanpa dasar fakta",
+          "Menggunakan data benar, bahasa santun, dan mencantumkan sumber gambar atau referensi",
+          "Mengambil karya orang lain lalu menghapus nama pembuatnya"
+        ],
+        "kunci": "Menggunakan data benar, bahasa santun, dan mencantumkan sumber gambar atau referensi",
+        "hint": "Etika bermedia mencerminkan kejujuran dan penghormatan hak cipta.",
+        "langkah": [
+          "Konten faktual dan santun lebih dipercaya serta memberi dampak positif nyata.",
+          "Menghargai hak cipta adalah bagian dari taat hukum."
+        ]
+      }
+    ]
+  }
+]

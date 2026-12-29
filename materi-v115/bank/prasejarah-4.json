@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-prasejarah-angka-4",
+    "soal": [
+      {
+        "tanya": "Di Sarang Bintik ada 48 butir telur. Sebanyak 3/8 bagian sudah menetas pagi ini. Berapa butir telur yang sudah menetas?",
+        "opsi": [
+          "18 butir",
+          "16 butir",
+          "24 butir"
+        ],
+        "kunci": "18 butir",
+        "hint": "Bagi 48 dengan 8 lebih dahulu untuk tahu nilai 1/8, lalu kalikan 3.",
+        "langkah": [
+          "1/8 dari 48 = 48 : 8 = 6 butir.",
+          "3/8 dari 48 = 3 x 6 = 18 butir telur."
+        ]
+      },
+      {
+        "tanya": "Tiga sarang dinosaurus berisi telur dengan jumlah berbeda: sarang A 145 butir, sarang B 182 butir, dan sarang C 163 butir. Jika 210 butir menetas sepanjang minggu, berapa butir telur yang belum menetas?",
+        "opsi": [
+          "290 butir",
+          "280 butir",
+          "270 butir"
+        ],
+        "kunci": "280 butir",
+        "hint": "Jumlahkan ketiga sarang lebih dulu (145 + 182 + 163), lalu kurangi 210.",
+        "langkah": [
+          "Total awal: 145 + 182 = 327, lalu 327 + 163 = 490 butir.",
+          "Belum menetas: 490 - 210 = 280 butir."
+        ]
+      },
+      {
+        "tanya": "Koko menemukan fosil jejak kaki dinosaurus di lempeng batu berbentuk persegi panjang berukuran panjang 35 cm dan lebar 20 cm. Berapa cm2 luas lempeng batu tersebut?",
+        "opsi": [
+          "650 cm2",
+          "110 cm2",
+          "700 cm2"
+        ],
+        "kunci": "700 cm2",
+        "hint": "Hitung 35 x 20 dengan mengalikan 35 x 2 lalu tambah nol di belakangnya.",
+        "langkah": [
+          "35 x 2 = 70.",
+          "Jadi 35 x 20 = 700 cm2."
+        ]
+      },
+      {
+        "tanya": "Dua kawanan hewan minum di Telaga Tanduk secara berkala: kawanan A tiap 6 jam dan kawanan B tiap 9 jam. Jika bertemu pukul 06.00, berapa jam lagi keduanya bertemu bersama?",
+        "opsi": [
+          "18 jam",
+          "15 jam",
+          "36 jam"
+        ],
+        "kunci": "18 jam",
+        "hint": "Cari kelipatan persekutuan terkecil (KPK) dari 6 dan 9.",
+        "langkah": [
+          "Kelipatan 6: 6, 12, 18; kelipatan 9: 9, 18.",
+          "KPK(6, 9) = 18 jam."
+        ]
+      },
+      {
+        "tanya": "Panjang jejak kaki pertama adalah 42,5 cm dan jejak kedua adalah 38,2 cm. Berapa sentimeter selisih panjang kedua jejak tersebut?",
+        "opsi": [
+          "4,7 cm",
+          "4,3 cm",
+          "3,3 cm"
+        ],
+        "kunci": "4,3 cm",
+        "hint": "Sejajarkan tanda koma saat mengurangkan 42,5 - 38,2.",
+        "langkah": [
+          "Persepuluhan: 5 - 2 = 3.",
+          "Satuan/puluhan: 42 - 38 = 4, sehingga hasilnya 4,3 cm."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-kata-4",
+    "soal": [
+      {
+        "tanya": "Bacalah kalimat dari Gua Gema: 'Koko memanggil Dino dengan lantang di mulut gua.' Manakah fungsi kata 'dengan lantang' pada kalimat itu?",
+        "opsi": [
+          "Subjek",
+          "Objek",
+          "Keterangan cara"
+        ],
+        "kunci": "Keterangan cara",
+        "hint": "Frasa tersebut menjelaskan bagaimana cara Koko memanggil Dino.",
+        "langkah": [
+          "Koko = subjek, memanggil = predikat, Dino = objek, dengan lantang = keterangan cara.",
+          "'Di mulut gua' berfungsi sebagai keterangan tempat."
+        ]
+      },
+      {
+        "tanya": "Pada kata dasar 'panggil' yang diberi awalan 'me-', huruf 'p' luluh menjadi 'm'. Maka bentuk kata berimbuhan yang baku adalah apa?",
+        "opsi": [
+          "Memanggil",
+          "Mempanggil",
+          "Mepanggil"
+        ],
+        "kunci": "Memanggil",
+        "hint": "Ingat kaidah peluluhan K-T-S-P saat bertemu awalan me-.",
+        "langkah": [
+          "Me- + panggil meluluhkan huruf p menjadi 'memanggil'.",
+          "Bentuk 'mempanggil' tidak baku."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Fosil tidak hanya berupa tulang purba. Jejak kaki di lumpur yang membatu jutaan tahun juga disebut fosil jejak. Dari jejak itu, peneliti menebak cara hewan berjalan.' Ide pokok bacaan adalah apa?",
+        "opsi": [
+          "Cara membuat mainan dari tanah liat basah",
+          "Pengertian dan manfaat fosil jejak bagi peneliti purba",
+          "Daftar nama gua wisata di Indonesia"
+        ],
+        "kunci": "Pengertian dan manfaat fosil jejak bagi peneliti purba",
+        "hint": "Lihat jenis fosil yang dibahas mendalam pada kalimat kedua dan ketiga.",
+        "langkah": [
+          "Paragraf menekankan bahwa jejak kaki membatu adalah fosil jejak yang berguna mengetahui cara berjalan hewan purba.",
+          "Dua opsi lain di luar topik bacaan."
+        ]
+      },
+      {
+        "tanya": "Kalimat 'Gua batu itu mengaum membalas teriakan Koko.' menggunakan gaya bahasa apa?",
+        "opsi": [
+          "Sinekdoke",
+          "Eufemisme",
+          "Personifikasi"
+        ],
+        "kunci": "Personifikasi",
+        "hint": "Gua batu adalah benda mati yang digambarkan bisa 'mengaum membalas'.",
+        "langkah": [
+          "Majas personifikasi menghidupkan suasana gua yang memantulkan gema suara.",
+          "Gaya bahasa ini sering digunakan dalam cerita petualangan."
+        ]
+      },
+      {
+        "tanya": "Perhatikan kalimat ini: 'Dino segera keluar dari gua setelah mendengar suara Koko.' Kata penghubung 'setelah' menunjukkan hubungan makna apa?",
+        "opsi": [
+          "Urutan waktu",
+          "Pertentangan",
+          "Perbandingan"
+        ],
+        "kunci": "Urutan waktu",
+        "hint": "Peristiwa mendengar suara terjadi lebih dulu, baru diikuti tindakan keluar dari gua.",
+        "langkah": [
+          "Konjungsi 'setelah', 'sebelum', dan 'ketika' menandai keterangan hubungan waktu.",
+          "Kalimat menjelaskan urutan dua kejadian secara kronologis."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-explorer-4",
+    "soal": [
+      {
+        "tanya": "Across the Jade Waterfall, Dino shouts: 'The waterfall is louder than my voice!' What does 'louder than' mean?",
+        "opsi": [
+          "Lebih pelan daripada",
+          "Lebih keras atau nyaring daripada",
+          "Lebih tinggi daripada"
+        ],
+        "kunci": "Lebih keras atau nyaring daripada",
+        "hint": "'Loud' berarti keras atau nyaring (suara).",
+        "langkah": [
+          "Loud = nyaring, louder than = lebih nyaring daripada.",
+          "Suara air terjun lebih keras daripada suara Dino."
+        ]
+      },
+      {
+        "tanya": "Read Koko's adventure diary: 'Dino is standing across the stream and holding a green branch.' Where is Dino standing?",
+        "opsi": [
+          "Di atas menara es",
+          "Di dalam perahu besar",
+          "Di seberang sungai kecil"
+        ],
+        "kunci": "Di seberang sungai kecil",
+        "hint": "'Across' berarti di seberang dan 'stream' berarti aliran air atau sungai kecil.",
+        "langkah": [
+          "Across the stream = di seberang sungai kecil.",
+          "Holding a green branch = memegang dahan hijau."
+        ]
+      },
+      {
+        "tanya": "Complete the sentence using the right verb form: 'Every afternoon, the herd of dinosaurs ... water at Horn Lake.'",
+        "opsi": [
+          "drinks",
+          "drinking",
+          "drank"
+        ],
+        "kunci": "drinks",
+        "hint": "'Every afternoon' menunjukkan kebiasaan rutin (Simple Present); 'the herd' adalah kata benda kumpulan tunggal.",
+        "langkah": [
+          "Subjek tunggal (the herd) memakai kata kerja ditambah -s pada Simple Present.",
+          "Drink menjadi 'drinks'."
+        ]
+      },
+      {
+        "tanya": "Choose the right word to complete the clue from across the water: 'Walk ... the bridge carefully so you do not slip.'",
+        "opsi": [
+          "inside",
+          "across",
+          "between"
+        ],
+        "kunci": "across",
+        "hint": "Kata depan bahasa Inggris untuk menyeberangi jembatan dari satu sisi ke sisi lain.",
+        "langkah": [
+          "'Walk across the bridge' artinya berjalan menyeberangi jembatan.",
+          "Inside berarti di dalam dan between berarti di antara."
+        ]
+      },
+      {
+        "tanya": "Koko reads a fossil museum card: 'This dinosaur lived millions of years ago and ate only plants.' What kind of eater was this dinosaur?",
+        "opsi": [
+          "A fish-eater only",
+          "A meat-eater (carnivore)",
+          "A plant-eater (herbivore)"
+        ],
+        "kunci": "A plant-eater (herbivore)",
+        "hint": "'Ate only plants' berarti hanya memakan tumbuhan.",
+        "langkah": [
+          "Hewan pemakan tumbuhan disebut plant-eater atau herbivore.",
+          "Carnivore adalah pemakan daging."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-sains-4",
+    "soal": [
+      {
+        "tanya": "Di Gua Gema, Koko mendengar suaranya terpantul jelas setelah ia selesai berteriak. Selain gema, ada bunyi pantul di ruang sempit yang terdengar hampir bersamaan dengan bunyi asli sehingga suara kurang jelas. Bunyi pantul pengganggu itu disebut apa?",
+        "opsi": [
+          "Gaung (kerdam)",
+          "Gema jernih",
+          "Hampa bunyi"
+        ],
+        "kunci": "Gaung (kerdam)",
+        "hint": "Itulah mengapa studio musik dan bioskop melapisi dindingnya dengan busa atau karpet peredam.",
+        "langkah": [
+          "Gaung adalah bunyi pantul yang datang sebelum bunyi asli selesai diucapkan sehingga tumpang tindih.",
+          "Gema terdengar utuh sesudah bunyi asli selesai karena dinding pantul jauh."
+        ]
+      },
+      {
+        "tanya": "Di Tapak Raksasa, Koko melihat batu sedimen berlapis-lapis yang menyimpan fosil daun purba. Mengapa fosil lebih banyak ditemukan pada batuan sedimen (endapan) dibanding lava gunung berapi cair?",
+        "opsi": [
+          "Karena lava cair sangat dingin seperti es",
+          "Karena lapisan lumpur dan pasir mengubur sisa makhluk hidup perlahan tanpa menghanguskannya",
+          "Karena batuan sedimen selalu mengapung di udara"
+        ],
+        "kunci": "Karena lapisan lumpur dan pasir mengubur sisa makhluk hidup perlahan tanpa menghanguskannya",
+        "hint": "Suhu lava gunung api sangat panas hingga melelehkan sisa tulang atau daun.",
+        "langkah": [
+          "Endapan lumpur, tanah liat, dan pasir melindungi cetakan jejak atau tulang lalu membatu seiring waktu.",
+          "Karena itu fosil banyak terawetkan di batuan sedimen."
+        ]
+      },
+      {
+        "tanya": "Air terjun yang jatuh dari tebing tinggi di Air Terjun Giok memiliki energi gerak besar. Di kehidupan nyata, energi gerak aliran air terjun dimanfaatkan manusia pada PLTA untuk menghasilkan energi apa?",
+        "opsi": [
+          "Energi kimia bensin",
+          "Energi kapur barus",
+          "Energi listrik"
+        ],
+        "kunci": "Energi listrik",
+        "hint": "PLTA adalah singkatan dari Pembangkit Listrik Tenaga Air.",
+        "langkah": [
+          "Aliran air deras memutar turbin yang terhubung generator sehingga menghasilkan listrik.",
+          "PLTA termasuk sumber energi terbarukan ramah lingkungan."
+        ]
+      },
+      {
+        "tanya": "Koko menekan tanah liat basah dengan cetakan kaki mainan sehingga bentuk tanah liat berubah cekung. Pengaruh gaya yang terlihat pada percobaan itu adalah apa?",
+        "opsi": [
+          "Gaya dapat mengubah bentuk benda",
+          "Gaya membuat benda menghilang",
+          "Gaya mengubah warna tanah menjadi biru"
+        ],
+        "kunci": "Gaya dapat mengubah bentuk benda",
+        "hint": "Selain menggerakkan atau menghentikan benda, tekanan pada benda lunak menghasilkan perubahan ini.",
+        "langkah": [
+          "Gaya otot yang menekan tanah liat atau plastisin mengubah bentuk permukaannya.",
+          "Sifat ini digunakan dalam seni gerabah dan cetakan fosil."
+        ]
+      },
+      {
+        "tanya": "Mengapa telinga manusia tidak dapat mendengar bunyi di ruang hampa udara luar angkasa, tetapi sangat jelas mendengar suara air terjun di Bumi?",
+        "opsi": [
+          "Karena air terjun memancarkan cahaya lampu",
+          "Karena bunyi memerlukan zat perantara (seperti udara, air, atau benda padat) untuk merambat",
+          "Karena telinga tidak bekerja di ruang gelap"
+        ],
+        "kunci": "Karena bunyi memerlukan zat perantara (seperti udara, air, atau benda padat) untuk merambat",
+        "hint": "Berbeda dengan cahaya yang bisa melewati ruang hampa, gelombang bunyi butuh medium.",
+        "langkah": [
+          "Bunyi merambat melalui getaran partikel medium padat, cair, atau gas.",
+          "Di ruang hampa tanpa udara, tidak ada partikel penghantar getaran bunyi."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-harmoni-4",
+    "soal": [
+      {
+        "tanya": "Di Telaga Tanduk, dua kawanan besar menyepakati jadwal minum bergiliran saat kemarau panjang. Apa pelajaran hidup bermasyarakat yang bisa dipetik anak kelas 4?",
+        "opsi": [
+          "Aturan bersama hanya berlaku saat air berlimpah",
+          "Pihak paling kuat berhak menguasai seluruh sumber air",
+          "Sumber daya alam yang terbatas harus dikelola bersama secara adil agar semua pihak tercukupi"
+        ],
+        "kunci": "Sumber daya alam yang terbatas harus dikelola bersama secara adil agar semua pihak tercukupi",
+        "hint": "Pengelolaan adil mencerminkan sila kelima Pancasila.",
+        "langkah": [
+          "Berbagi secara adil saat kondisi sulit mencegah konflik dan menjaga kelangsungan bersama.",
+          "Nilai ini berlaku pula dalam pengelolaan air bersih di masyarakat."
+        ]
+      },
+      {
+        "tanya": "Situs fosil manusia purba seperti Sangiran di Indonesia adalah cagar budaya dunia yang dilindungi undang-undang. Apa kewajiban kita jika berkunjung ke museum atau situs purba?",
+        "opsi": [
+          "Mematuhi aturan museum, tidak menyentuh koleksi terlarang, dan menjaga kebersihan",
+          "Mengambil potongan batu situs untuk dibawa pulang",
+          "Mencoret-coret dinding monumen sebagai kenangan"
+        ],
+        "kunci": "Mematuhi aturan museum, tidak menyentuh koleksi terlarang, dan menjaga kebersihan",
+        "hint": "Cagar budaya adalah warisan ilmu pengetahuan bagi seluruh bangsa dan dunia.",
+        "langkah": [
+          "Merusak atau mengambil benda cagar budaya melanggar norma hukum dan merugikan ilmu pengetahuan.",
+          "Menjaganya adalah wujud cinta tanah air."
+        ]
+      },
+      {
+        "tanya": "Saat diskusi kelompok membahas hasil kunjungan museum, dua teman bersikeras mempertahankan pendapat masing-masing dengan nada tinggi. Apa langkah bijak sebagai moderator kelompok?",
+        "opsi": [
+          "Memihak teman yang paling dekat saja",
+          "Menengahi dengan tenang, memberi waktu bicara bergantian, dan mencari titik temu berdasarkan fakta",
+          "Membiarkan mereka terus berdebat sampai jam pelajaran habis"
+        ],
+        "kunci": "Menengahi dengan tenang, memberi waktu bicara bergantian, dan mencari titik temu berdasarkan fakta",
+        "hint": "Moderator bersikap netral, santun, dan berpegang pada data.",
+        "langkah": [
+          "Sikap adil dan tenang meredakan ketegangan diskusi.",
+          "Keputusan berdasarkan fakta mudah diterima semua pihak."
+        ]
+      },
+      {
+        "tanya": "Di sekolah ada teman penyandang disabilitas yang menggunakan kursi roda saat berjalan menuju perpustakaan. Bagaimana sikap adil dan beradab siswa kelas 4?",
+        "opsi": [
+          "Menjauhinya karena berbeda",
+          "Memenuhi jalur kursi roda dengan tas sekolah",
+          "Memberi ruang akses jalur landai, menghormati haknya, dan menawarkan bantuan jika ia membutuhkan"
+        ],
+        "kunci": "Memberi ruang akses jalur landai, menghormati haknya, dan menawarkan bantuan jika ia membutuhkan",
+        "hint": "Semua siswa memiliki hak belajar dan bergerak yang setara di lingkungan sekolah.",
+        "langkah": [
+          "Menghormati aksesibilitas dan berteman tanpa diskriminasi mengamalkan sila kedua dan kelima.",
+          "Sekolah inklusif nyaman untuk setiap anak."
+        ]
+      },
+      {
+        "tanya": "Mengapa menjaga kejujuran meskipun tidak diawasi guru atau orang tua termasuk wujud tertinggi pelaksanaan norma kesusilaan?",
+        "opsi": [
+          "Karena dorongan berbuat benar muncul dari kesadaran hati nurani sendiri, bukan sekadar takut hukuman",
+          "Karena tidak ada aturan tertulis di sekolah",
+          "Karena kejujuran hanya diperlukan saat ujian saja"
+        ],
+        "kunci": "Karena dorongan berbuat benar muncul dari kesadaran hati nurani sendiri, bukan sekadar takut hukuman",
+        "hint": "Integritas adalah melakukan hal benar bahkan ketika tidak ada orang yang melihat.",
+        "langkah": [
+          "Norma kesusilaan bersumber dari hati nurani manusia.",
+          "Membiasakan jujur sejak kecil membangun karakter warga negara yang dapat dipercaya."
+        ]
+      }
+    ]
+  }
+]

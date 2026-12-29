@@ -6,19 +6,20 @@
     <title>Petualangan Galaksi Koko • Bintang Kelas</title>
     <meta
       name="description"
-      content="Jelajahi enam dunia belajar dari PAUD sampai SMP, selesaikan misi dan tukar bintang dengan kostum Koko."
+      content="Jelajahi 13 dunia belajar dari PAUD sampai SMP, selesaikan misi dan tukar bintang dengan kostum Koko."
     />
     <meta name="theme-color" content="#211958" />
-    <link rel="icon" type="image/svg+xml" href="./assets/logo-mark.svg" />
+    <link rel="icon" type="image/webp" href="./assets/koko-face.webp" />
     <link rel="stylesheet" href="./styles.css" />
     <script defer src="./bintang.js"></script>
   </head>
   <body>
+    <div id="launch19" role="status" aria-label="Menyiapkan petualangan"><img alt="Koko" src="./assets/koko-face.webp"></div>
     <a class="skip" href="#app">Lewati menu</a>
     <header id="header">
       <div class="wrap top">
         <a class="brand" href="#/" aria-label="Bintang Kelas, kembali ke beranda"
-          ><img width="51" height="49" src="./assets/logo-mark.svg" alt="" />Bintang<span>Kelas</span></a
+          ><img width="51" height="49" src="./assets/koko-face.webp" alt="" />Bintang<span>Kelas</span></a
         >
         <nav aria-label="Menu utama" id="nav"></nav>
         <div class="controls" id="controls"></div>
@@ -31,7 +32,7 @@
     <footer>
       <div class="wrap end">
         <a class="brand" href="#/"
-          ><img width="37" height="36" src="./assets/logo-mark.svg" alt="" />Bintang<span>Kelas</span></a
+          ><img width="37" height="36" src="./assets/koko-face.webp" alt="" />Bintang<span>Kelas</span></a
         >
         <nav aria-label="Informasi">
           <a href="#/fitur">Panduan</a><a href="#/akses">Akses terbuka</a><a href="#/bantuan">Bantuan</a
@@ -40,32 +41,35 @@
         </nav>
       </div>
     </footer>
-    <dialog id="profil" aria-labelledby="profileTitle">
+    <section id="profil" class="wrap page" aria-labelledby="profileTitle" hidden>
+      <div class="row profileStickyHead">
+        <a class="back" href="#/">‹ Peta</a>
+        <div class="profileStickyMeta" id="profileStickyMeta" aria-hidden="true"></div>
+        <button class="btn soft" id="chooseChild" type="button">Ganti profil</button>
+      </div>
+      <div id="activeKid"></div>
+      <div class="menuDuo"><button type="button" id="kidHome" class="textBtn">Lihat progres</button>
+        <button type="button" id="openParent" class="textBtn">Area Orang Tua</button></div>
       <form id="profileForm">
-        <div class="row">
-          <h2 id="profileTitle">Profil belajar</h2>
-          <button class="round" type="button" data-close aria-label="Tutup"></button>
-        </div>
-        <div class="profileStrip">
-          <div id="activeKid"></div>
-          <button class="btn soft" id="chooseChild" type="button">Ganti profil</button>
-        </div>
-        <div class="menuDuo">
-          <button type="button" id="kidHome" class="textBtn">Lihat progres</button
-          ><button type="button" id="openParent" class="textBtn">Area Orang Tua</button>
-        </div>
-        <label
-          >Nama panggilan<input id="name" maxlength="24" placeholder="Misalnya, Rani" autocomplete="off"
+        <section class="sheet form19"><h2>Profil belajar</h2>
+        <label>Nama panggilan<input id="name" maxlength="24" placeholder="Misalnya, Rani" autocomplete="off"
         /></label>
         <label>Kelas pilihan<select id="grade"></select></label>
         <label>Tingkat latihan Koko<select id="difficulty"></select></label>
-        <label class="switch"
-          ><input type="checkbox" id="bgMusic" /><span
-            >Musik &amp; suara dunia<small>Suasana alam dan lagu petualangan yang berubah sesuai kostum Koko.</small></span
+        </section>
+        <section class="sheet sound19"><h2>Suara petualangan</h2>
+        <label class="switch"><input type="checkbox" id="soundFx"><span>Efek suara</span></label>
+        <label class="switch"><input type="checkbox" id="bgMusic" /><span
+            >Musik &amp; suara dunia<small>Lagu petualangan yang berubah sesuai 13 kostum Koko.</small></span
           ></label
         >
         <label class="switch"
-          ><input type="checkbox" id="vibrate" /><span
+          ><input type="checkbox" id="kokoVoice" /><span
+            >Suara karakter Koko<small>Ucapan sapaan, pujian, dan penyemangat Koko.</small></span
+          ></label
+        >
+        <div id="mixer19"></div><small>Volume dan sakelar suara langsung tersimpan untuk profil ini.</small></section>
+        <section class="sheet form19"><h2>Tampilan & sentuhan</h2><label class="switch"><input type="checkbox" id="vibrate" /><span
             >Getaran lembut<small>Saat jawaban benar dan misi selesai, jika HP mendukung.</small></span
           ></label
         >
@@ -84,7 +88,7 @@
             >Kurangi gerakan<small>Ikuti juga pengaturan gerak perangkat.</small></span
           ></label
         >
-        <button type="submit" class="btn primary">Simpan profil</button>
+        </section><button type="submit" class="btn primary">Simpan profil</button>
       </form>
       <details class="copyPanel" id="copyPanel">
         <summary>Cadangkan atau pulihkan progres</summary>
@@ -99,7 +103,7 @@
         <input hidden type="file" accept=".json,application/json" id="loadBackup" />
         <p id="backupResult" role="status"></p>
       </details>
-    </dialog>
+    </section>
     <dialog id="menu" aria-labelledby="menuTitle">
       <div class="row">
         <h2 id="menuTitle">Menu</h2>

@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-orbit-angka-0",
+    "soal": [
+      {
+        "tanya": "Koko melihat 3 bintang di kiri dan 1 bintang di kanan. Berapa bintang semuanya?",
+        "opsi": [
+          "4",
+          "3",
+          "5"
+        ],
+        "kunci": "4",
+        "hint": "Hitung maju satu langkah setelah angka tiga.",
+        "langkah": [
+          "Tiga ditambah satu menjadi empat.",
+          "Jadi ada 4 bintang semuanya."
+        ]
+      },
+      {
+        "tanya": "Di meja roket ada 2 apel merah dan 3 apel hijau. Mana yang lebih banyak?",
+        "opsi": [
+          "Apel merah",
+          "Apel hijau",
+          "Sama banyak"
+        ],
+        "kunci": "Apel hijau",
+        "hint": "Bandingkan jumlah dua dan tiga dengan jarimu.",
+        "langkah": [
+          "Tiga lebih banyak daripada dua.",
+          "Jadi apel hijau lebih banyak."
+        ]
+      },
+      {
+        "tanya": "Jendela roket Koko berbentuk bulat seperti bola. Benda mana yang bentuknya juga bulat?",
+        "opsi": [
+          "Pintu kamar",
+          "Buku tulis",
+          "Roda sepeda"
+        ],
+        "kunci": "Roda sepeda",
+        "hint": "Cari benda yang melingkar dan tidak punya sudut tajam.",
+        "langkah": [
+          "Roda sepeda berbentuk bulat seperti jendela roket.",
+          "Buku dan pintu berbentuk persegi panjang."
+        ]
+      },
+      {
+        "tanya": "Lampu jalur terbang menyala bergantian: kuning, biru, kuning, biru, lalu warna apa lagi?",
+        "opsi": [
+          "Kuning",
+          "Merah",
+          "Hijau"
+        ],
+        "kunci": "Kuning",
+        "hint": "Lihat dua warna yang selalu bergantian satu per satu.",
+        "langkah": [
+          "Polanya selalu kuning lalu biru.",
+          "Setelah biru, giliran warna kuning."
+        ]
+      },
+      {
+        "tanya": "Koko membawa 5 kue bintang lalu memakan 2 kue. Berapa kue yang tersisa?",
+        "opsi": [
+          "2 kue",
+          "3 kue",
+          "4 kue"
+        ],
+        "kunci": "3 kue",
+        "hint": "Angkat 5 jari lalu lipat 2 jari.",
+        "langkah": [
+          "Dari 5 kue diambil 2 kue.",
+          "5 dikurangi 2 sisanya 3 kue."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-kata-0",
+    "soal": [
+      {
+        "tanya": "Kata 'roket' dimulai dengan bunyi huruf apa?",
+        "opsi": [
+          "M",
+          "B",
+          "R"
+        ],
+        "kunci": "R",
+        "hint": "Dengarkan bunyi paling depan saat menyebut ro-ket.",
+        "langkah": [
+          "Kata roket diawali huruf R.",
+          "Bunyinya terdengar jelas di awal kata."
+        ]
+      },
+      {
+        "tanya": "Di perpustakaan planet ada buku, pensil, dan topi. Benda mana yang dipakai untuk membaca cerita?",
+        "opsi": [
+          "Buku",
+          "Topi",
+          "Sendok"
+        ],
+        "kunci": "Buku",
+        "hint": "Benda ini punya banyak halaman bergambar.",
+        "langkah": [
+          "Kita membaca cerita dan melihat gambar di dalam buku.",
+          "Topi dipakai di kepala dan sendok untuk makan."
+        ]
+      },
+      {
+        "tanya": "Piko menyapa Koko sebelum tidur malam. Ucapan mana yang paling tepat?",
+        "opsi": [
+          "Selamat pagi",
+          "Selamat malam",
+          "Selamat siang"
+        ],
+        "kunci": "Selamat malam",
+        "hint": "Ingat waktu ketika bintang muncul dan kita bersiap tidur.",
+        "langkah": [
+          "Saat hari gelap menjelang tidur, kita ucapkan selamat malam.",
+          "Ucapan ramah membuat teman merasa senang."
+        ]
+      },
+      {
+        "tanya": "Dengarkan bunyi kata 'bintang'. Berapa tepukan suku kata pada bin-tang?",
+        "opsi": [
+          "4 tepukan",
+          "1 tepukan",
+          "2 tepukan"
+        ],
+        "kunci": "2 tepukan",
+        "hint": "Tepuk tangan pelan sambil mengucapkan bin lalu tang.",
+        "langkah": [
+          "Bin adalah tepukan pertama, tang adalah tepukan kedua.",
+          "Jadi kata bintang punya 2 suku kata."
+        ]
+      },
+      {
+        "tanya": "Koko bilang: 'Bulan bersinar di langit malam.' Di mana bulan berada?",
+        "opsi": [
+          "Di langit malam",
+          "Di dalam tas",
+          "Di bawah meja"
+        ],
+        "kunci": "Di langit malam",
+        "hint": "Dengarkan ulang bagian akhir kalimat Koko.",
+        "langkah": [
+          "Kalimat Koko menyebut bulan bersinar di langit malam.",
+          "Kita dapat melihat bulan dengan menengadah ke atas."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-explorer-0",
+    "soal": [
+      {
+        "tanya": "Teman dari planet lain melambai dan berkata 'Hello!'. Apa arti kata 'Hello'?",
+        "opsi": [
+          "Tidur",
+          "Halo",
+          "Makan"
+        ],
+        "kunci": "Halo",
+        "hint": "Ini adalah sapaan paling sederhana saat bertemu teman baru.",
+        "langkah": [
+          "Hello berarti halo dalam bahasa Indonesia.",
+          "Kita bisa membalasnya dengan senyum dan berkata Hello juga."
+        ]
+      },
+      {
+        "tanya": "Koko menunjuk satu bintang lalu menghitung dalam bahasa Inggris: 'One!' Angka berapa 'One'?",
+        "opsi": [
+          "Dua",
+          "Tiga",
+          "Satu"
+        ],
+        "kunci": "Satu",
+        "hint": "Ini angka pertama saat mulai berhitung: one, two, three.",
+        "langkah": [
+          "One berarti satu.",
+          "Two berarti dua dan three berarti tiga."
+        ]
+      },
+      {
+        "tanya": "Teman galaksi menunjuk jaket warna biru dan berkata 'Blue'. Warna apa itu?",
+        "opsi": [
+          "Biru",
+          "Merah",
+          "Kuning"
+        ],
+        "kunci": "Biru",
+        "hint": "Warnanya sama seperti langit cerah dan laut.",
+        "langkah": [
+          "Blue dalam bahasa Inggris berarti biru.",
+          "Red berarti merah dan yellow berarti kuning."
+        ]
+      },
+      {
+        "tanya": "Sebelum berpisah dengan teman baru di Planet Explorer, ucapan pamit bahasa Inggris adalah apa?",
+        "opsi": [
+          "Sit down",
+          "Bye-bye",
+          "Jump up"
+        ],
+        "kunci": "Bye-bye",
+        "hint": "Ucapan sambil melambaikan tangan saat hendak pulang.",
+        "langkah": [
+          "Bye-bye atau goodbye artinya sampai jumpa.",
+          "Sit down berarti duduk dan jump up berarti melompat."
+        ]
+      },
+      {
+        "tanya": "Koko melihat bintang kuning di langit. Dalam bahasa Inggris, bintang disebut apa?",
+        "opsi": [
+          "Cat",
+          "Cup",
+          "Star"
+        ],
+        "kunci": "Star",
+        "hint": "Ingat lagu anak Twinkle, Twinkle, Little ...",
+        "langkah": [
+          "Star berarti bintang.",
+          "Cat berarti kucing dan cup berarti cangkir."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-sains-0",
+    "soal": [
+      {
+        "tanya": "Saat siang hari langit tampak terang. Benda langit apa yang menerangi siang hari?",
+        "opsi": [
+          "Matahari",
+          "Lilin kecil",
+          "Batu kali"
+        ],
+        "kunci": "Matahari",
+        "hint": "Benda bundar terang dan hangat di langit siang.",
+        "langkah": [
+          "Matahari bersinar terang pada siang hari.",
+          "Cahayanya membantu kita melihat sekeliling."
+        ]
+      },
+      {
+        "tanya": "Koko menyentuh kapas lembut dan batu keras di laboratorium. Benda mana yang terasa lembut?",
+        "opsi": [
+          "Batu",
+          "Kapas",
+          "Kunci besi"
+        ],
+        "kunci": "Kapas",
+        "hint": "Bayangkan benda putih empuk yang ringan saat disentuh jari.",
+        "langkah": [
+          "Kapas terasa lembut dan empuk di tangan.",
+          "Batu dan kunci besi terasa keras."
+        ]
+      },
+      {
+        "tanya": "Bagian tubuh mana yang Koko pakai untuk melihat bintang berkelip di malam hari?",
+        "opsi": [
+          "Telinga",
+          "Hidung",
+          "Mata"
+        ],
+        "kunci": "Mata",
+        "hint": "Indra penglihatan yang ada di wajah kita.",
+        "langkah": [
+          "Mata digunakan untuk melihat warna, bentuk, dan cahaya.",
+          "Telinga untuk mendengar dan hidung untuk mencium bau."
+        ]
+      },
+      {
+        "tanya": "Koko meniup gelembung sabun di taman lab lalu gelembung melayang di udara. Apa yang mendorong gelembung bergerak?",
+        "opsi": [
+          "Angin atau udara tiupan",
+          "Pasir pantai",
+          "Batu besar"
+        ],
+        "kunci": "Angin atau udara tiupan",
+        "hint": "Udara yang bergerak keluar dari mulut saat kita meniup.",
+        "langkah": [
+          "Tiupan udara membuat gelembung ringan melayang.",
+          "Angin juga bisa membawa gelembung bergerak."
+        ]
+      },
+      {
+        "tanya": "Di meja ada bunga mawar hidup dan boneka roket mainan. Mana yang termasuk makhluk hidup yang bisa tumbuh?",
+        "opsi": [
+          "Boneka roket",
+          "Bunga mawar",
+          "Sendok plastik"
+        ],
+        "kunci": "Bunga mawar",
+        "hint": "Makhluk hidup butuh air dan bisa tumbuh semakin besar.",
+        "langkah": [
+          "Bunga mawar adalah tumbuhan hidup yang tumbuh jika disiram.",
+          "Boneka dan sendok adalah benda mati."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-orbit-harmoni-0",
+    "soal": [
+      {
+        "tanya": "Teman Koko meminjamkan krayon warna ungu. Kata sopan apa yang harus Koko ucapkan?",
+        "opsi": [
+          "Pergi sana",
+          "Diam saja",
+          "Terima kasih"
+        ],
+        "kunci": "Terima kasih",
+        "hint": "Ucapan baik ketika menerima bantuan atau pinjaman.",
+        "langkah": [
+          "Mengucapkan terima kasih membuat teman merasa dihargai.",
+          "Kebiasaan sopan menjaga persahabatan tetap rukun."
+        ]
+      },
+      {
+        "tanya": "Koko tidak sengaja menyenggol menara balok milik teman hingga roboh. Apa yang harus Koko lakukan?",
+        "opsi": [
+          "Minta maaf dan bantu susun lagi",
+          "Lari bersembunyi",
+          "Menertawakan teman"
+        ],
+        "kunci": "Minta maaf dan bantu susun lagi",
+        "hint": "Kalau berbuat salah tanpa sengaja, kita bersikap jujur dan peduli.",
+        "langkah": [
+          "Meminta maaf dengan tulus menunjukkan sikap anak baik.",
+          "Membantu menyusun kembali membuat teman kembali senang."
+        ]
+      },
+      {
+        "tanya": "Ada satu ayunan di taman roket, dan dua anak ingin naik. Cara bermain yang rukun adalah apa?",
+        "opsi": [
+          "Berebut sambil menangis",
+          "Bergantian main dengan sabar",
+          "Mendorong teman turun"
+        ],
+        "kunci": "Bergantian main dengan sabar",
+        "hint": "Satu anak main sebentar, lalu gantian teman berikutnya.",
+        "langkah": [
+          "Bergantian membuat kedua anak sama-sama senang bermain.",
+          "Tidak perlu berebut atau bertengkar."
+        ]
+      },
+      {
+        "tanya": "Setelah selesai bermain balok bintang bersama, mainan berserakan di karpet. Apa yang sebaiknya dilakukan bersama?",
+        "opsi": [
+          "Menendang balok ke bawah kursi",
+          "Membiarkannya di lantai",
+          "Merapikan mainan ke kotak bersama"
+        ],
+        "kunci": "Merapikan mainan ke kotak bersama",
+        "hint": "Bekerja sama membereskan mainan membuat kamar rapi lagi.",
+        "langkah": [
+          "Merapikan mainan bersama cepat selesai dan melatih tanggung jawab.",
+          "Lantai jadi aman dan tidak membuat orang tersandung."
+        ]
+      },
+      {
+        "tanya": "Teman baru di Planet Harmoni malu-malu berdiri sendirian di sudut ruangan. Sikap ramah Koko adalah apa?",
+        "opsi": [
+          "Menghampirinya dan mengajaknya bermain bersama",
+          "Membiarkannya sendirian terus",
+          "Menutup pintu di depannya"
+        ],
+        "kunci": "Menghampirinya dan mengajaknya bermain bersama",
+        "hint": "Teman baru akan senang jika disapa dengan senyum.",
+        "langkah": [
+          "Mengajak bermain menunjukkan kasih sayang dan persahabatan.",
+          "Semua anak merasa senang bila diterima bersama."
+        ]
+      }
+    ]
+  }
+]

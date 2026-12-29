@@ -1,0 +1,376 @@
+[
+  {
+    "key": "G-v19-kerajaan-angka-1",
+    "soal": [
+      {
+        "tanya": "Jam di Menara Dentang menunjuk pukul 09.00. Pesta kerajaan dimulai 2 jam kemudian. Pukul berapa pesta dimulai?",
+        "opsi": [
+          "Pukul 10.00",
+          "Pukul 11.00",
+          "Pukul 12.00"
+        ],
+        "kunci": "Pukul 11.00",
+        "hint": "Tambahkan 2 jam pada angka 9.",
+        "langkah": [
+          "9 + 2 = 11.",
+          "Jadi pesta dimulai pada pukul 11.00."
+        ]
+      },
+      {
+        "tanya": "Di aula istana ada 12 kursi tamu di sisi kiri dan 6 kursi di sisi kanan. Berapa jumlah seluruh kursi tamu?",
+        "opsi": [
+          "19 kursi",
+          "16 kursi",
+          "18 kursi"
+        ],
+        "kunci": "18 kursi",
+        "hint": "Tambahkan satuan 2 + 6 = 8, lalu gabungkan dengan 10.",
+        "langkah": [
+          "12 + 6 = 10 + (2 + 6).",
+          "10 + 8 = 18 kursi."
+        ]
+      },
+      {
+        "tanya": "Penjaga menyiapkan 17 gelas jus buah, lalu 7 gelas sudah disajikan ke meja tamu. Berapa gelas yang belum disajikan?",
+        "opsi": [
+          "10 gelas",
+          "9 gelas",
+          "11 gelas"
+        ],
+        "kunci": "10 gelas",
+        "hint": "Kurangkan 17 dengan 7.",
+        "langkah": [
+          "17 - 7 = 10.",
+          "Masih ada 10 gelas jus yang belum disajikan."
+        ]
+      },
+      {
+        "tanya": "Meja Bundar di ruang pertemuan kerajaan berbentuk lingkaran. Benda manakah di istana yang juga berbentuk lingkaran?",
+        "opsi": [
+          "Pintu gerbang kotak",
+          "Piring kue bundar",
+          "Karpet persegi panjang"
+        ],
+        "kunci": "Piring kue bundar",
+        "hint": "Lingkaran memiliki tepi melengkung utuh tanpa sudut.",
+        "langkah": [
+          "Piring kue bundar berbentuk lingkaran seperti Meja Bundar.",
+          "Pintu dan karpet berbentuk persegi panjang."
+        ]
+      },
+      {
+        "tanya": "Pesta boneka selesai pukul 16.00. Jika pertunjukan berlangsung selama 1 jam, pukul berapa pertunjukan mulai?",
+        "opsi": [
+          "Pukul 14.00",
+          "Pukul 17.00",
+          "Pukul 15.00"
+        ],
+        "kunci": "Pukul 15.00",
+        "hint": "Hitung mundur 1 jam dari pukul 16.00.",
+        "langkah": [
+          "16 - 1 = 15.",
+          "Jadi pertunjukan dimulai pukul 15.00."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-kata-1",
+    "soal": [
+      {
+        "tanya": "Bacalah penggalan cerita Teater Beludru: 'Burung hantu Lumi mencari kunci emas di taman istana.' Siapa nama tokoh dalam kalimat itu?",
+        "opsi": [
+          "Lumi",
+          "Kunci emas",
+          "Taman istana"
+        ],
+        "kunci": "Lumi",
+        "hint": "Tokoh adalah pelaku hidup yang melakukan tindakan dalam cerita.",
+        "langkah": [
+          "Lumi adalah burung hantu yang mencari kunci emas.",
+          "Kunci emas adalah benda dan taman istana adalah tempat."
+        ]
+      },
+      {
+        "tanya": "Susun kata berikut menjadi kalimat benar: 'bermain - boneka - anak-anak - panggung - di'.",
+        "opsi": [
+          "Panggung bermain anak-anak di boneka.",
+          "Anak-anak bermain boneka di panggung.",
+          "Boneka di panggung bermain anak-anak."
+        ],
+        "kunci": "Anak-anak bermain boneka di panggung.",
+        "hint": "Mulai dengan pelaku ('Anak-anak') lalu kegiatannya ('bermain boneka').",
+        "langkah": [
+          "Susunan subjek-predikat-objek-tempat yang tepat adalah 'Anak-anak bermain boneka di panggung.'."
+        ]
+      },
+      {
+        "tanya": "Pada akhir cerita boneka, seluruh warga bersorak gembira. Persamaan kata dari 'gembira' adalah apa?",
+        "opsi": [
+          "Takut",
+          "Sedih",
+          "Senang"
+        ],
+        "kunci": "Senang",
+        "hint": "Perasaan ceria saat acara berjalan sukses.",
+        "langkah": [
+          "Gembira bersinonim dengan senang atau riang.",
+          "Sedih adalah lawan katanya."
+        ]
+      },
+      {
+        "tanya": "Pemenggalan suku kata yang benar untuk kata 'pesta' adalah yang mana?",
+        "opsi": [
+          "pes-ta",
+          "pe-sta",
+          "p-esta"
+        ],
+        "kunci": "pes-ta",
+        "hint": "Dua huruf konsonan berbeda (s dan t) di tengah kata dipisahkan.",
+        "langkah": [
+          "Kata pesta dipenggal menjadi pes-ta.",
+          "Terdiri atas 2 suku kata."
+        ]
+      },
+      {
+        "tanya": "Bacalah kalimat ini: 'Ratu menyapa semua tamu dengan senyum ramah.' Bagaimana sifat Ratu berdasarkan kalimat itu?",
+        "opsi": [
+          "Pemarah",
+          "Ramah dan sopan",
+          "Sombong"
+        ],
+        "kunci": "Ramah dan sopan",
+        "hint": "Perhatikan kata sifat yang tertulis di akhir kalimat.",
+        "langkah": [
+          "Menyapa dengan senyum ramah menunjukkan budi pekerti yang santun.",
+          "Tamu pun merasa dihargai."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-explorer-1",
+    "soal": [
+      {
+        "tanya": "Penjaga Gerbang Naga meminta kata sandi bahasa Inggris untuk kata 'ratu'. Kata apakah itu?",
+        "opsi": [
+          "Star",
+          "King",
+          "Queen"
+        ],
+        "kunci": "Queen",
+        "hint": "King adalah raja, sedangkan pasangannya adalah ...",
+        "langkah": [
+          "Queen berarti ratu dan king berarti raja.",
+          "Kata sandi penjaga terjawab tepat."
+        ]
+      },
+      {
+        "tanya": "Penjaga menunjukkan pintu gerbang besar lalu berkata: 'Come in, please!' Apa artinya?",
+        "opsi": [
+          "Silakan masuk",
+          "Silakan keluar",
+          "Berhenti di sini"
+        ],
+        "kunci": "Silakan masuk",
+        "hint": "'In' berarti ke dalam.",
+        "langkah": [
+          "Come in berarti masuklah.",
+          "Tambahan 'please' membuatnya sangat sopan."
+        ]
+      },
+      {
+        "tanya": "Lengkapi kata sandi penjaga: 'One, two, three, ... , five.' Angka bahasa Inggris yang hilang adalah apa?",
+        "opsi": [
+          "eight",
+          "four",
+          "ten"
+        ],
+        "kunci": "four",
+        "hint": "Angka setelah tiga (three) dan sebelum lima (five).",
+        "langkah": [
+          "Urutannya: one (1), two (2), three (3), four (4), five (5).",
+          "Jadi kata yang hilang adalah 'four'."
+        ]
+      },
+      {
+        "tanya": "Koko melihat mahkota berkilau di atas bantal merah. Apa bahasa Inggris untuk mahkota?",
+        "opsi": [
+          "Cup",
+          "Chair",
+          "Crown"
+        ],
+        "kunci": "Crown",
+        "hint": "Hiasan kepala raja atau ratu yang dibaca 'kraun'.",
+        "langkah": [
+          "Crown berarti mahkota.",
+          "Chair berarti kursi dan cup berarti cangkir."
+        ]
+      },
+      {
+        "tanya": "Saat berpamitan pulang dari pesta malam istana, ucapan sopan bahasa Inggris yang tepat adalah apa?",
+        "opsi": [
+          "Good night, thank you!",
+          "Good morning!",
+          "Open the door!"
+        ],
+        "kunci": "Good night, thank you!",
+        "hint": "Diucapkan saat berpisah pada malam hari sambil berterima kasih.",
+        "langkah": [
+          "Good night dipakai saat berpamitan malam hari.",
+          "Thank you menyampaikan terima kasih atas jamuan pesta."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-sains-1",
+    "soal": [
+      {
+        "tanya": "Di tepi Danau Cermin yang airnya tenang, Koko melihat bulan di atas langit sekaligus pantulannya di air. Berapa jumlah bulan yang sebenarnya ada di langit?",
+        "opsi": [
+          "Ada 2 bulan kembar",
+          "Hanya 1 bulan, yang di air adalah pantulan cahayanya",
+          "Ada 10 bulan di dalam air"
+        ],
+        "kunci": "Hanya 1 bulan, yang di air adalah pantulan cahayanya",
+        "hint": "Air tenang bekerja seperti cermin kaca yang memantulkan gambar benda.",
+        "langkah": [
+          "Bumi hanya memiliki 1 bulan alami.",
+          "Yang terlihat di permukaan danau hanyalah bayangan pantulan cahaya bulan."
+        ]
+      },
+      {
+        "tanya": "Benda manakah di rumah yang juga dapat memantulkan bayangan wajah kita dengan jelas seperti permukaan air tenang?",
+        "opsi": [
+          "Buku tulis",
+          "Bantal kapas",
+          "Cermin kaca"
+        ],
+        "kunci": "Cermin kaca",
+        "hint": "Permukaannya sangat rata, licin, dan mengilap.",
+        "langkah": [
+          "Cermin memantulkan cahaya secara teratur sehingga wajah terlihat jelas.",
+          "Bantal dan buku tidak memantulkan bayangan wajah."
+        ]
+      },
+      {
+        "tanya": "Saat Koko meniup permukaan air di mangkuk hingga beriak, pantulan lampu di air menjadi goyang dan buram. Mengapa?",
+        "opsi": [
+          "Karena permukaan air bergerak tidak rata lagi",
+          "Karena lampunya rusak",
+          "Karena air berubah jadi batu"
+        ],
+        "kunci": "Karena permukaan air bergerak tidak rata lagi",
+        "hint": "Pantulan paling jelas hanya muncul saat permukaan air tenang rata.",
+        "langkah": [
+          "Riak gelombang membuat permukaan air bergelombang.",
+          "Pantulan cahaya pun ikut bergoyang dan tampak kabur."
+        ]
+      },
+      {
+        "tanya": "Di ruang istana, Koko memukul gong kecil hingga bergetar dan terdengar bunyi 'goooong'. Sumber bunyi berasal dari benda yang sedang apa?",
+        "opsi": [
+          "Membeku",
+          "Bergetar",
+          "Tidur"
+        ],
+        "kunci": "Bergetar",
+        "hint": "Jika kamu sentuh pelan gong setelah dipukul, terasa getaran halus di jari.",
+        "langkah": [
+          "Setiap bunyi dihasilkan oleh benda yang bergetar.",
+          "Jika getaran dihentikan, bunyi pun berhenti."
+        ]
+      },
+      {
+        "tanya": "Mengapa jendela kaca bening di istana membuat ruang aula terang di siang hari tanpa menyalakan lampu?",
+        "opsi": [
+          "Karena dinding istana hilang",
+          "Karena kaca menghasilkan api",
+          "Karena cahaya matahari dapat menembus kaca bening"
+        ],
+        "kunci": "Karena cahaya matahari dapat menembus kaca bening",
+        "hint": "Ingat sifat benda bening terhadap cahaya.",
+        "langkah": [
+          "Kaca bening meneruskan sinar matahari masuk ke dalam ruangan.",
+          "Hal ini juga menghemat pemakaian lampu di siang hari."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-harmoni-1",
+    "soal": [
+      {
+        "tanya": "Di Meja Bundar, para tamu berbeda pendapat soal urutan acara: menyanyi dulu atau teater dulu. Bagaimana cara memilih yang sesuai sila keempat Pancasila?",
+        "opsi": [
+          "Bermusyawarah dengan tenang sampai mencapai kesepakatan bersama",
+          "Bertengkar sampai meja terbalik",
+          "Menyuruh tamu lain pulang"
+        ],
+        "kunci": "Bermusyawarah dengan tenang sampai mencapai kesepakatan bersama",
+        "hint": "Sila keempat mengajarkan penyelesaian masalah melalui musyawarah.",
+        "langkah": [
+          "Musyawarah menghargai pendapat setiap tamu yang hadir.",
+          "Keputusan bersama membuat acara berjalan lancar dan gembira."
+        ]
+      },
+      {
+        "tanya": "Ketika giliran seorang teman menyampaikan pendapatnya di rapat kelas, apa yang sebaiknya kita lakukan?",
+        "opsi": [
+          "Berbicara keras menimpa suaranya",
+          "Menyimak dengan sopan dan tidak memotong pembicaraannya",
+          "Bermain sendiri tanpa peduli"
+        ],
+        "kunci": "Menyimak dengan sopan dan tidak memotong pembicaraannya",
+        "hint": "Tunggu sampai teman selesai bicara baru angkat tangan memberi pendapat.",
+        "langkah": [
+          "Mendengarkan sampai selesai adalah wujud saling menghormati.",
+          "Diskusi menjadi tertib dan mudah dipahami."
+        ]
+      },
+      {
+        "tanya": "Jika kita ingin mengajukan usul dalam diskusi kelompok, cara yang paling sopan adalah apa?",
+        "opsi": [
+          "Berteriak sambil berdiri di kursi",
+          "Memukul meja keras-keras",
+          "Mengangkat tangan dan berbicara dengan suara ramah"
+        ],
+        "kunci": "Mengangkat tangan dan berbicara dengan suara ramah",
+        "hint": "Kebiasaan tertib saat ingin bicara di dalam kelas.",
+        "langkah": [
+          "Mengangkat tangan memberi tanda sopan meminta giliran bicara.",
+          "Suara yang ramah membuat usul kita mudah didengar."
+        ]
+      },
+      {
+        "tanya": "Dalam jamuan makan di istana, kita mengambil makanan dari meja prasmanan. Bagaimana sikap tertib yang baik?",
+        "opsi": [
+          "Mengantre rapi dan mengambil makanan secukupnya saja",
+          "Menerobos barisan lalu mengambil menumpuk sampai jatuh",
+          "Menyentuh semua kue dengan tangan lalu tidak diambil"
+        ],
+        "kunci": "Mengantre rapi dan mengambil makanan secukupnya saja",
+        "hint": "Mengambil secukupnya memastikan semua tamu juga kebagian makanan.",
+        "langkah": [
+          "Tertib mengantre dan mengambil secukupnya mencerminkan keadilan dan kesopanan.",
+          "Tidak ada makanan yang terbuang percuma."
+        ]
+      },
+      {
+        "tanya": "Setelah hasil musyawarah acara disepakati bersama, apa tanggung jawab seluruh peserta rapat?",
+        "opsi": [
+          "Melanggar keputusan secara diam-diam",
+          "Melaksanakan keputusan bersama dengan senang hati",
+          "Mengeluh sepanjang acara"
+        ],
+        "kunci": "Melaksanakan keputusan bersama dengan senang hati",
+        "hint": "Kesepakatan bersama berlaku untuk semua peserta rapat.",
+        "langkah": [
+          "Menerima dan menjalankan hasil mufakat menjaga persatuan.",
+          "Acara bersama pun terlaksana dengan sukses."
+        ]
+      }
+    ]
+  }
+]

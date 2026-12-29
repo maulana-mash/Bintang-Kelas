@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-prasejarah-angka-1",
+    "soal": [
+      {
+        "tanya": "Di Sarang Bintik ada 13 telur lalu 4 telur menetas pagi ini. Berapa telur yang belum menetas?",
+        "opsi": [
+          "9 telur",
+          "8 telur",
+          "10 telur"
+        ],
+        "kunci": "9 telur",
+        "hint": "Hitung mundur 4 langkah dari 13.",
+        "langkah": [
+          "13 - 4 = 9.",
+          "Masih ada 9 telur yang belum menetas."
+        ]
+      },
+      {
+        "tanya": "Koko menemukan 6 telur di sarang utara dan 8 telur di sarang selatan. Berapa jumlah semua telur yang ditemukan?",
+        "opsi": [
+          "13 telur",
+          "14 telur",
+          "15 telur"
+        ],
+        "kunci": "14 telur",
+        "hint": "Tambahkan 2 dari 6 ke 8 supaya jadi 10, lalu tambah 4.",
+        "langkah": [
+          "8 + 2 = 10, sisa 4 dari angka 6.",
+          "10 + 4 = 14 telur."
+        ]
+      },
+      {
+        "tanya": "Di antara bilangan 17, 11, dan 19, bilangan manakah yang nilainya paling besar?",
+        "opsi": [
+          "11",
+          "17",
+          "19"
+        ],
+        "kunci": "19",
+        "hint": "Semua memiliki 1 puluhan, jadi bandingkan angka satuannya (7, 1, dan 9).",
+        "langkah": [
+          "Angka satuan 9 lebih besar daripada 7 dan 1.",
+          "Jadi 19 adalah bilangan paling besar."
+        ]
+      },
+      {
+        "tanya": "Dino berjalan menyusuri batu bernomor: 10, 12, 14, 16. Nomor batu berikutnya jika selalu ditambah 2 adalah berapa?",
+        "opsi": [
+          "18",
+          "17",
+          "20"
+        ],
+        "kunci": "18",
+        "hint": "Tambahkan 2 pada angka 16.",
+        "langkah": [
+          "Pola naik loncat 2: 10, 12, 14, 16.",
+          "16 + 2 = 18."
+        ]
+      },
+      {
+        "tanya": "Sarang besar muat 15 telur. Saat ini sudah ada 9 telur di dalam sarang. Berapa telur lagi agar sarang penuh?",
+        "opsi": [
+          "5 telur",
+          "6 telur",
+          "7 telur"
+        ],
+        "kunci": "6 telur",
+        "hint": "Hitung berapa langkah dari 9 menuju 15.",
+        "langkah": [
+          "15 - 9 = 6.",
+          "Cek kembali: 9 + 6 = 15 telur."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-kata-1",
+    "soal": [
+      {
+        "tanya": "Di mulut Gua Gema, Koko berteriak memanggil sahabatnya: 'Dino, mari keluar!' Tanda seru (!) dipakai untuk kalimat jenis apa?",
+        "opsi": [
+          "Daftar belanja",
+          "Kalimat pertanyaan",
+          "Kalimat seruan atau ajakan"
+        ],
+        "kunci": "Kalimat seruan atau ajakan",
+        "hint": "Kata 'mari' mengajak Dino keluar dari gua.",
+        "langkah": [
+          "Kalimat ajakan yang diserukan diakhiri tanda seru (!).",
+          "Kalimat tanya memakai tanda tanya (?)."
+        ]
+      },
+      {
+        "tanya": "Susun kata acak berikut menjadi kalimat pendek yang benar: 'gua - keluar - dari - Dino'.",
+        "opsi": [
+          "Dino keluar dari gua.",
+          "Gua keluar dari Dino.",
+          "Dari gua Dino keluar."
+        ],
+        "kunci": "Dino keluar dari gua.",
+        "hint": "Nama tokoh ('Dino') diletakkan di awal kalimat.",
+        "langkah": [
+          "Subjeknya Dino, predikatnya keluar, keterangannya dari gua.",
+          "Kalimat bakunya 'Dino keluar dari gua.'."
+        ]
+      },
+      {
+        "tanya": "Suara di luar gua terdengar nyaring, sedangkan bisikan terdengar pelan. Lawan kata dari 'nyaring' adalah apa?",
+        "opsi": [
+          "Keras sekali",
+          "Pelan atau lirih",
+          "Tinggi"
+        ],
+        "kunci": "Pelan atau lirih",
+        "hint": "Nyaring berarti terdengar keras dan jelas.",
+        "langkah": [
+          "Lawan kata nyaring adalah pelan atau lirih.",
+          "Keras sekali justru bermakna mirip dengan nyaring."
+        ]
+      },
+      {
+        "tanya": "Bacalah kalimat ini: 'Di dalam gua batu ada sarang kelelawar.' Hewan apa yang bersarang di dalam gua?",
+        "opsi": [
+          "Ikan badut",
+          "Pinguin",
+          "Kelelawar"
+        ],
+        "kunci": "Kelelawar",
+        "hint": "Lihat kata terakhir pada kalimat bacaan.",
+        "langkah": [
+          "Kalimat menyebut ada sarang kelelawar di dalam gua batu.",
+          "Kelelawar memang suka beristirahat di tempat gelap."
+        ]
+      },
+      {
+        "tanya": "Pemenggalan suku kata yang benar untuk kata 'jejak' adalah yang mana?",
+        "opsi": [
+          "je-jak",
+          "jej-ak",
+          "j-ejak"
+        ],
+        "kunci": "je-jak",
+        "hint": "Ucapkan perlahan menjadi dua bagian bunyi.",
+        "langkah": [
+          "Kata jejak terdiri atas 2 suku kata: je dan jak.",
+          "Pemenggalan bakunya adalah je-jak."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-explorer-1",
+    "soal": [
+      {
+        "tanya": "Dari seberang Air Terjun Giok, Dino melambai sambil berkata: 'Hello, Koko! See the water!' Apa yang diminta Dino untuk dilihat?",
+        "opsi": [
+          "Api",
+          "Air",
+          "Batu"
+        ],
+        "kunci": "Air",
+        "hint": "Ingat arti kata 'water' dalam bahasa Inggris.",
+        "langkah": [
+          "See = lihat, water = air.",
+          "Dino mengajak Koko melihat air terjun."
+        ]
+      },
+      {
+        "tanya": "Koko membalas pesan dari seberang sungai: 'Wait for me!' Apa arti 'Wait'?",
+        "opsi": [
+          "Tidur",
+          "Lompat",
+          "Tunggu"
+        ],
+        "kunci": "Tunggu",
+        "hint": "Koko meminta Dino berhenti sebentar menunggunya menyeberang.",
+        "langkah": [
+          "Wait berarti tunggu.",
+          "'Wait for me!' artinya tunggu aku."
+        ]
+      },
+      {
+        "tanya": "Batu di pinggir air terjun berwarna hijau giok. Lengkapi kalimat: 'The stone is ... .'",
+        "opsi": [
+          "green",
+          "run",
+          "sing"
+        ],
+        "kunci": "green",
+        "hint": "Isi dengan kata warna hijau dalam bahasa Inggris.",
+        "langkah": [
+          "Green adalah kata warna hijau.",
+          "Run (lari) dan sing (bernyanyi) bukan nama warna."
+        ]
+      },
+      {
+        "tanya": "Dino menunjuk dua jejak kaki besar dan berkata: 'Two big footprints.' Apa arti 'big'?",
+        "opsi": [
+          "Kecil",
+          "Besar",
+          "Tipis"
+        ],
+        "kunci": "Besar",
+        "hint": "Ukuran jejak raksasa yang jauh lebih luas dari kaki Koko.",
+        "langkah": [
+          "Big berarti besar.",
+          "Two big footprints artinya dua jejak kaki besar."
+        ]
+      },
+      {
+        "tanya": "Saat Dino berhasil menyeberang jembatan dengan aman, Koko berkata: 'I am happy!' Bagaimana perasaan Koko?",
+        "opsi": [
+          "Takut",
+          "Marah",
+          "Senang"
+        ],
+        "kunci": "Senang",
+        "hint": "Perasaan gembira saat sahabat selamat.",
+        "langkah": [
+          "Happy berarti senang atau gembira.",
+          "'I am happy!' artinya saya senang."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-sains-1",
+    "soal": [
+      {
+        "tanya": "Di Tapak Raksasa, Koko menginjak tanah liat basah lalu melihat bentuk telapak sepatunya tercetak jelas. Mengapa tanah liat bisa mencetak bentuk kaki?",
+        "opsi": [
+          "Karena tanah liat basah lunak dan mudah mengikuti tekanan",
+          "Karena tanah liat sangat keras seperti besi",
+          "Karena tanah liat bisa terbang"
+        ],
+        "kunci": "Karena tanah liat basah lunak dan mudah mengikuti tekanan",
+        "hint": "Sifatnya mirip plastisin atau adonan kue yang empuk.",
+        "langkah": [
+          "Benda lunak mudah berubah bentuk ketika ditekan.",
+          "Jejak kaki pun tercetak sesuai bentuk telapaknya."
+        ]
+      },
+      {
+        "tanya": "Koko menemukan cetakan jejak berjari tiga yang lancip seperti kaki burung besar. Hewan modern manakah yang juga bertelur dan berkaki cakar seperti itu?",
+        "opsi": [
+          "Kucing dan kelinci",
+          "Ayam dan burung",
+          "Ikan dan lumba-lumba"
+        ],
+        "kunci": "Ayam dan burung",
+        "hint": "Hewan berkaki dua yang bertelur di sarang.",
+        "langkah": [
+          "Ayam dan burung berkembang biak dengan bertelur serta memiliki jari kaki bercakar.",
+          "Kucing dan kelinci melahirkan anaknya."
+        ]
+      },
+      {
+        "tanya": "Di dekat Gua Gema, Koko mendengar suara pantulan ketika berteriak. Indra manakah yang menangkap suara gema?",
+        "opsi": [
+          "Lidah",
+          "Hidung",
+          "Telinga"
+        ],
+        "kunci": "Telinga",
+        "hint": "Bagian tubuh yang berfungsi sebagai indra pendengaran.",
+        "langkah": [
+          "Telinga menangkap getaran bunyi sehingga kita mendengar suara dan gema.",
+          "Menjaga telinga dilakukan dengan menghindari suara terlalu bising."
+        ]
+      },
+      {
+        "tanya": "Air terjun mengalir deras membasahi batu di bawahnya. Benda mana yang permukaannya lebih licin saat basah: batu berlumut atau keset sabut kasar?",
+        "opsi": [
+          "Batu berlumut",
+          "Keset sabut kasar",
+          "Karpet tebal kering"
+        ],
+        "kunci": "Batu berlumut",
+        "hint": "Lumut yang basah membuat kaki mudah tergelincir.",
+        "langkah": [
+          "Permukaan batu berlumut basah sangat licin.",
+          "Karena itu kita harus berjalan hati-hati di tepi sungai atau air terjun."
+        ]
+      },
+      {
+        "tanya": "Mengapa daun pakis purba yang tumbuh di dekat air terjun tampak hijau segar, sedangkan rumput di batu kering tampak kecokelatan?",
+        "opsi": [
+          "Karena batu kering terlalu dingin",
+          "Karena tumbuhan dekat air terjun mendapat cukup air untuk tumbuh",
+          "Karena pakis tidak butuh air"
+        ],
+        "kunci": "Karena tumbuhan dekat air terjun mendapat cukup air untuk tumbuh",
+        "hint": "Air merupakan kebutuhan pokok setiap tumbuhan.",
+        "langkah": [
+          "Air membantu tumbuhan tetap segar dan melakukan pertumbuhan.",
+          "Kekurangan air membuat daun kering dan berubah kecokelatan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-prasejarah-harmoni-1",
+    "soal": [
+      {
+        "tanya": "Di Telaga Tanduk, dua kawanan hewan tiba saat kemarau. Mengapa berbagi air telaga dengan tertib jauh lebih baik daripada berebut?",
+        "opsi": [
+          "Karena telaga akan ditutup",
+          "Karena air jadi cepat habis",
+          "Karena semua kawanan bisa minum dengan aman tanpa ada yang terluka"
+        ],
+        "kunci": "Karena semua kawanan bisa minum dengan aman tanpa ada yang terluka",
+        "hint": "Berebut bisa membuat teman terjatuh atau bertengkar.",
+        "langkah": [
+          "Berbagi dengan tertib mewujudkan keadilan dan kedamaian.",
+          "Semua pihak mendapatkan kebutuhan airnya."
+        ]
+      },
+      {
+        "tanya": "Di sekolah, teman Koko lupa membawa botol minum saat jam olahraga padahal ia sangat haus. Apa tindakan peduli Koko?",
+        "opsi": [
+          "Berbagi air minum yang bersih atau menemaninya mengambil air di galon kelas",
+          "Menertawakannya karena lupa",
+          "Menghabiskan air di depannya sambil mengejek"
+        ],
+        "kunci": "Berbagi air minum yang bersih atau menemaninya mengambil air di galon kelas",
+        "hint": "Membantu teman yang membutuhkan adalah pengamalan nilai kemanusiaan.",
+        "langkah": [
+          "Peduli terhadap teman yang kehausan menumbuhkan rasa persaudaraan.",
+          "Berbagi kebaikan membuat suasana sekolah hangat."
+        ]
+      },
+      {
+        "tanya": "Ketika bermain peran jadi penjelajah dinosaurus bersama 4 teman, semua ingin jadi pemimpin rombongan. Bagaimana cara adil mengaturnya?",
+        "opsi": [
+          "Membatalkan permainan sambil marah",
+          "Bergantian menjadi pemimpin pada tiap putaran permainan",
+          "Hanya anak paling tinggi yang jadi pemimpin selamanya"
+        ],
+        "kunci": "Bergantian menjadi pemimpin pada tiap putaran permainan",
+        "hint": "Bergiliran memberi kesempatan yang sama bagi semua anak.",
+        "langkah": [
+          "Semua teman mendapat pengalaman memimpin dan mengikuti.",
+          "Permainan berjalan adil dan menyenangkan."
+        ]
+      },
+      {
+        "tanya": "Saat mengunjungi museum fosil bersama guru, ada garis pembatas di depan kerangka dinosaurus. Mengapa pengunjung tidak boleh melewati garis itu?",
+        "opsi": [
+          "Karena lantai di dalam garis basah",
+          "Agar tidak ada orang yang melihat fosil",
+          "Agar fosil berharga tidak rusak dan pengunjung tetap aman"
+        ],
+        "kunci": "Agar fosil berharga tidak rusak dan pengunjung tetap aman",
+        "hint": "Aturan museum melindungi benda sejarah agar bisa dilihat banyak orang.",
+        "langkah": [
+          "Fosil sangat rapuh dan berharga bagi ilmu pengetahuan.",
+          "Mematuhi garis pembatas adalah sikap tertib di tempat umum."
+        ]
+      },
+      {
+        "tanya": "Koko dan Dino berjanji merapikan koleksi batu fosil sebelum makan sore. Jika waktunya hampir habis, apa sikap menepati janji?",
+        "opsi": [
+          "Menyelesaikan merapikan batu bersama sesuai janji",
+          "Pergi main lagi tanpa merapikan",
+          "Menyuruh Dino merapikan sendirian"
+        ],
+        "kunci": "Menyelesaikan merapikan batu bersama sesuai janji",
+        "hint": "Menepati janji membuat teman dan orang tua percaya kepada kita.",
+        "langkah": [
+          "Anak bertanggung jawab menyelesaikan tugas yang sudah disepakati.",
+          "Bekerja sama membuat koleksi batu cepat rapi."
+        ]
+      }
+    ]
+  }
+]

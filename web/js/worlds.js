@@ -1,6 +1,7 @@
 import { wallet } from './wallet.js';
 import { planets } from './expeditions.js';
 import { houses } from './nusantara.js';
+import { NEW_WORLDS } from './koko_data.js';
 
 // Peta berubah menurut kostum. ID tujuan tetap sama sehingga rapor lama masih bisa dibuka.
 const scenery = {
@@ -55,8 +56,38 @@ const scenery = {
   },
   nusantara: { noun: 'Rumah adat', name: 'Nusantara', icon: 'house' },
 };
+
 export function journey(id = wallet().active.id) {
-  const theme = scenery[id],
+  const newWorld = NEW_WORLDS.find((w) => w.id === id);
+  if (newWorld) {
+    const stops = newWorld.stops.map((s, i) => ({
+      ...planets[i],
+      ...s,
+      id: s.id,
+      title: s.judul,
+      short: s.judul,
+      art: s.aset.replace(/\.webp$/, ''),
+      route: `ekspedisi/${newWorld.id}/${i}`,
+      story: s.misi,
+      discipline: s.mapel,
+      temuan: s.temuan,
+      latihan: s.latihan,
+    }));
+    return {
+      id: newWorld.id,
+      name: newWorld.name,
+      noun: newWorld.wilayah,
+      word: newWorld.wilayah.toLowerCase(),
+      icon: newWorld.icon,
+      culture: false,
+      isExpedition: true,
+      meta: newWorld,
+      stops,
+      heading: newWorld.name,
+      highlight: newWorld.wilayah,
+    };
+  }
+  const theme = scenery[id] || scenery.orbit,
     culture = id === 'nusantara';
   const stops = planets.map((p, i) => {
     const house = culture ? houses[p.id] : null;
@@ -75,19 +106,24 @@ export function journey(id = wallet().active.id) {
   });
   return {
     ...theme,
-    id,
+    id: id in scenery ? id : 'orbit',
     culture,
+    isExpedition: false,
     stops,
     word: theme.noun.toLowerCase(),
     heading: culture ? 'Koko Menjelajah' : 'Petualangan',
     highlight: culture ? 'Nusantara' : theme.name + ' Koko',
   };
 }
+
 // Tautan dari rapor selalu membuka jenis materi yang menghasilkan nilai itu.
 export function lessonWorld(culture) {
   const id = wallet().active.id;
-  return journey(culture ? 'nusantara' : id === 'nusantara' ? 'orbit' : id);
+  if (culture) return journey('nusantara');
+  if (id === 'nusantara' || NEW_WORLDS.some((w) => w.id === id)) return journey('orbit');
+  return journey(id);
 }
+
 export function scoreTitle(href, title) {
   const m = /^(misi|jelajah)\/([a-z]+)\/[012]\/[0-9]$/.exec(href);
   if (!m || !title?.includes(' · ')) return title;

@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-kerajaan-angka-3",
+    "soal": [
+      {
+        "tanya": "Di Menara Dentang, jam menunjukkan pukul 13.15 dan pesta jamuan kerajaan dimulai pukul 14.00. Berapa menit lagi pesta akan dimulai?",
+        "opsi": [
+          "35 menit",
+          "55 menit",
+          "45 menit"
+        ],
+        "kunci": "45 menit",
+        "hint": "Ingat 1 jam = 60 menit; hitung selisih dari 15 menit menuju 60 menit.",
+        "langkah": [
+          "Dari pukul 13.15 ke pukul 14.00 dibutuhkan 60 - 15 menit.",
+          "60 - 15 = 45 menit."
+        ]
+      },
+      {
+        "tanya": "Para pemusik kerajaan berlatih selama 1 jam 20 menit sebelum acara dibuka. Berapa menit lama latihan mereka seluruhnya?",
+        "opsi": [
+          "80 menit",
+          "70 menit",
+          "90 menit"
+        ],
+        "kunci": "80 menit",
+        "hint": "Ubah 1 jam menjadi 60 menit lalu tambahkan 20 menit.",
+        "langkah": [
+          "1 jam = 60 menit.",
+          "60 + 20 = 80 menit."
+        ]
+      },
+      {
+        "tanya": "Lonceng Menara Dentang berbunyi setiap 30 menit dimulai pukul 09.00 sebagai dentang pertama. Pukul berapa dentang keempat berbunyi?",
+        "opsi": [
+          "10.00",
+          "10.30",
+          "11.00"
+        ],
+        "kunci": "10.30",
+        "hint": "Urutkan dari dentang 1 (09.00), dentang 2 (09.30), dan seterusnya.",
+        "langkah": [
+          "Dentang 1: 09.00, dentang 2: 09.30, dentang 3: 10.00.",
+          "Dentang 4 berbunyi 30 menit setelah 10.00, yaitu pukul 10.30."
+        ]
+      },
+      {
+        "tanya": "Panggung pesta bulan perak berbentuk persegi dengan panjang sisi 8 meter. Berapa meter keliling panggung tersebut?",
+        "opsi": [
+          "16 meter",
+          "64 meter",
+          "32 meter"
+        ],
+        "kunci": "32 meter",
+        "hint": "Persegi memiliki 4 sisi sama panjang, jadi kelilingnya 4 x sisi.",
+        "langkah": [
+          "Keliling persegi = 4 x panjang sisi.",
+          "4 x 8 = 32 meter."
+        ]
+      },
+      {
+        "tanya": "Jamuan kerajaan berlangsung dari pukul 18.30 sampai pukul 20.15. Berapa lama jamuan tersebut berlangsung?",
+        "opsi": [
+          "1 jam 45 menit",
+          "2 jam 15 menit",
+          "1 jam 15 menit"
+        ],
+        "kunci": "1 jam 45 menit",
+        "hint": "Dari 18.30 ke 19.30 adalah 1 jam, lalu hitung sisa menit dari 19.30 ke 20.15.",
+        "langkah": [
+          "18.30 ke 19.30 = 1 jam.",
+          "19.30 ke 20.00 = 30 menit, ditambah 15 menit ke 20.15 menjadi 45 menit; total 1 jam 45 menit."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-kata-3",
+    "soal": [
+      {
+        "tanya": "Di Teater Beludru, pementasan bercerita tentang seekor burung hantu bernama Lumi yang memimpin pencarian permata hilang. Siapakah tokoh utama cerita tersebut?",
+        "opsi": [
+          "Penonton teater",
+          "Lumi",
+          "Tirai beludru"
+        ],
+        "kunci": "Lumi",
+        "hint": "Tokoh utama adalah pelaku yang paling banyak diceritakan dan menjadi pusat kisah.",
+        "langkah": [
+          "Seluruh peristiwa pencarian permata berpusat pada Lumi.",
+          "Jadi Lumi adalah tokoh utama pementasan boneka itu."
+        ]
+      },
+      {
+        "tanya": "Bacalah dialog boneka ini: 'Jangan takut, aku akan menemanimu melewati jembatan gelap.' Berdasarkan ucapannya, bagaimana watak tokoh tersebut?",
+        "opsi": [
+          "Penakut",
+          "Egois",
+          "Setia kawan dan berani"
+        ],
+        "kunci": "Setia kawan dan berani",
+        "hint": "Perhatikan kesediaannya menemani sahabat di saat sulit.",
+        "langkah": [
+          "Ucapan menenangkan dan menemani teman menunjukkan sikap berani serta setia kawan.",
+          "Watak tokoh tercermin jelas dari dialognya."
+        ]
+      },
+      {
+        "tanya": "Ketika tirai merah teater dibuka, tampak lukisan istana megah dan langit berbintang di panggung. Unsur cerita yang ditunjukkan oleh tempat dan waktu itu disebut apa?",
+        "opsi": [
+          "Latar",
+          "Alur",
+          "Judul"
+        ],
+        "kunci": "Latar",
+        "hint": "Unsur cerita yang menerangkan di mana dan kapan peristiwa terjadi.",
+        "langkah": [
+          "Istana megah adalah latar tempat, sedangkan langit berbintang menandai latar waktu malam.",
+          "Keduanya disebut latar cerita."
+        ]
+      },
+      {
+        "tanya": "Lawan kata dari 'megah' saat menggambarkan ruang panggung teater yang besar dan indah adalah apa?",
+        "opsi": [
+          "Mewah",
+          "Sederhana atau kecil",
+          "Gemilang"
+        ],
+        "kunci": "Sederhana atau kecil",
+        "hint": "Mewah dan gemilang justru memiliki makna yang mirip dengan megah.",
+        "langkah": [
+          "Megah berarti tampak besar, indah, dan mengagumkan.",
+          "Lawan katanya adalah sederhana atau kecil."
+        ]
+      },
+      {
+        "tanya": "Dalam cerita boneka, seorang kesatria mengakui secara jujur bahwa ia lupa mengunci gerbang gudang lalu segera membantu merapikannya. Pesan yang dapat dipetik penonton adalah apa?",
+        "opsi": [
+          "Kita tidak perlu mengunci pintu apa pun",
+          "Kita sebaiknya menyembunyikan kesalahan agar tidak dimarahi",
+          "Kita harus berani mengakui kesalahan dan bertanggung jawab memperbaikinya"
+        ],
+        "kunci": "Kita harus berani mengakui kesalahan dan bertanggung jawab memperbaikinya",
+        "hint": "Lihat teladan baik dari sikap jujur dan tanggung jawab kesatria itu.",
+        "langkah": [
+          "Mengakui kesalahan dengan jujur lalu memperbaikinya adalah sikap kesatria sejati.",
+          "Pesan cerita mengajak anak bersikap jujur dan bertanggung jawab."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-explorer-3",
+    "soal": [
+      {
+        "tanya": "At Dragon Gate, the palace guard asks for the password: 'Say the English word for bintang.' Which word should Koko say?",
+        "opsi": [
+          "Star",
+          "Moon",
+          "Crown"
+        ],
+        "kunci": "Star",
+        "hint": "Moon berarti bulan dan crown berarti mahkota.",
+        "langkah": [
+          "Bahasa Inggris untuk bintang adalah 'star'.",
+          "Dengan menyebut 'Star', Koko menjawab kata sandi penjaga dengan tepat."
+        ]
+      },
+      {
+        "tanya": "The guard gives Koko a sign reading: 'Open the big gate.' What does 'open' mean in Indonesian?",
+        "opsi": [
+          "Tutup",
+          "Buka",
+          "Kunci"
+        ],
+        "kunci": "Buka",
+        "hint": "Kebalikan dari 'close' (tutup).",
+        "langkah": [
+          "Open berarti buka, big berarti besar, dan gate berarti gerbang.",
+          "Kalimat itu berarti buka gerbang besar."
+        ]
+      },
+      {
+        "tanya": "The guard asks politely, 'Who are you?' Which English answer is correct for Koko?",
+        "opsi": [
+          "I have two apples.",
+          "It is seven o'clock.",
+          "I am Koko the Knight."
+        ],
+        "kunci": "I am Koko the Knight.",
+        "hint": "Pertanyaan 'Who are you?' menanyakan siapa dirimu.",
+        "langkah": [
+          "'Who' berarti siapa.",
+          "Jawaban yang menjelaskan identitas diri adalah 'I am Koko the Knight.'."
+        ]
+      },
+      {
+        "tanya": "To enter the silver hall, Koko must name the opposite of 'small'. Which English word should he say?",
+        "opsi": [
+          "Big",
+          "Short",
+          "Thin"
+        ],
+        "kunci": "Big",
+        "hint": "'Small' berarti kecil, jadi lawan katanya adalah besar.",
+        "langkah": [
+          "Small = kecil, big = besar.",
+          "Short (pendek) dan thin (tipis) bukan lawan kata dari small."
+        ]
+      },
+      {
+        "tanya": "The guard smiles and says, 'Welcome to the Silver Palace!' How should Koko reply politely?",
+        "opsi": [
+          "Go away!",
+          "Thank you, sir!",
+          "Never mind!"
+        ],
+        "kunci": "Thank you, sir!",
+        "hint": "Saat disambut hangat di sebuah tempat, balas dengan ucapan terima kasih.",
+        "langkah": [
+          "'Welcome' berarti selamat datang.",
+          "Balasan santun ketika disambut adalah 'Thank you, sir!'."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-sains-3",
+    "soal": [
+      {
+        "tanya": "Di tepi Danau Cermin, Koko melihat bulan di langit dan juga melihat bayangan bulan di permukaan air yang tenang. Peristiwa ini terjadi karena sifat cahaya apa?",
+        "opsi": [
+          "Air danau menyala sendiri seperti lampu",
+          "Bulan jatuh masuk ke dalam danau",
+          "Cahaya dipantulkan oleh permukaan air yang tenang"
+        ],
+        "kunci": "Cahaya dipantulkan oleh permukaan air yang tenang",
+        "hint": "Permukaan air yang sangat tenang bekerja mirip seperti cermin datar.",
+        "langkah": [
+          "Cahaya bulan mengenai permukaan air danau yang rata lalu dipantulkan ke mata kita.",
+          "Itulah sebabnya seolah-olah tampak dua bulan: satu di langit dan satu pantulannya di air."
+        ]
+      },
+      {
+        "tanya": "Ketika Lumi melempar kerikil kecil ke Danau Cermin, air bergelombang sehingga pantulan bulan terlihat pecah dan kabur. Mengapa hal itu terjadi?",
+        "opsi": [
+          "Karena permukaan air tidak rata sehingga pemantulan cahaya menyebar",
+          "Karena bulan tiba-tiba menghilang dari langit",
+          "Karena air danau langsung menguap habis"
+        ],
+        "kunci": "Karena permukaan air tidak rata sehingga pemantulan cahaya menyebar",
+        "hint": "Bandingkan pantulan pada cermin rata dengan permukaan air yang beriak.",
+        "langkah": [
+          "Permukaan rata menghasilkan pemantulan teratur yang jelas.",
+          "Riak gelombang membuat permukaan tidak rata sehingga arah pantulan cahaya menjadi baur."
+        ]
+      },
+      {
+        "tanya": "Di ruang pamer istana, Koko melihat pelangi kecil muncul saat sinar matahari melewati prisma kaca bening. Mengapa warna pelangi bisa muncul?",
+        "opsi": [
+          "Karena prisma kaca diwarnai cat air di dalamnya",
+          "Karena cahaya putih matahari dapat diuraikan menjadi beberapa warna",
+          "Karena matahari berubah menjadi ungu"
+        ],
+        "kunci": "Karena cahaya putih matahari dapat diuraikan menjadi beberapa warna",
+        "hint": "Sifat cahaya ini juga membentuk pelangi di langit sesudah hujan.",
+        "langkah": [
+          "Cahaya putih sebenarnya tersusun atas spektrum berbagai warna.",
+          "Saat melewati prisma atau titik hujan, cahaya dibiaskan dan terurai menjadi warna pelangi."
+        ]
+      },
+      {
+        "tanya": "Koko melipat kertas berbentuk mahkota menjadi dua bagian yang saling menutupi tepat sama persis. Garis lipatan di tengah kertas itu disebut apa?",
+        "opsi": [
+          "Garis lengkung",
+          "Garis diagonal acak",
+          "Sumbu simetri"
+        ],
+        "kunci": "Sumbu simetri",
+        "hint": "Istilah matematika dan desain untuk garis lipat yang membagi bangun jadi dua bagian sama persis.",
+        "langkah": [
+          "Bangun yang dapat dilipat saling menutupi tepat disebut simetris.",
+          "Garis lipatannya dinamakan sumbu simetri."
+        ]
+      },
+      {
+        "tanya": "Koko menaruh sedotan di dalam gelas bening berisi air di tepi danau lalu sedotan tampak seperti patah di batas air. Peristiwa cahaya ini disebut apa?",
+        "opsi": [
+          "Pembiasan cahaya",
+          "Pembekuan cahaya",
+          "Penguapan air"
+        ],
+        "kunci": "Pembiasan cahaya",
+        "hint": "Cahaya berbelok arah ketika berpindah dari udara ke air.",
+        "langkah": [
+          "Cahaya merambat dengan kecepatan berbeda di udara dan di dalam air.",
+          "Pembelokan arah cahaya saat melewati dua medium bening berbeda disebut pembiasan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-harmoni-3",
+    "soal": [
+      {
+        "tanya": "Di Meja Bundar, para tamu ingin memilih satu acara utama: pertunjukan musik atau teater boneka. Cara bermusyawarah yang tepat adalah apa?",
+        "opsi": [
+          "Membiarkan tamu yang duduk paling dekat pintu memilih sendiri",
+          "Mendengarkan alasan tiap usulan lalu mencari kesepakatan bersama",
+          "Bertengkar sampai acara dibatalkan"
+        ],
+        "kunci": "Mendengarkan alasan tiap usulan lalu mencari kesepakatan bersama",
+        "hint": "Meja bundar melambangkan kesetaraan hak berpendapat bagi setiap peserta rapat.",
+        "langkah": [
+          "Dalam musyawarah, semua peserta memiliki kedudukan setara untuk menyampaikan pendapat.",
+          "Kesepakatan dicari bersama demi kepuasan semua tamu."
+        ]
+      },
+      {
+        "tanya": "Mengapa meja musyawarah di istana dibuat berbentuk bundar, bukan satu kursi sangat tinggi untuk memaksakan kehendak?",
+        "opsi": [
+          "Karena kayu bundar lebih murah daripada kayu lurus",
+          "Agar peserta tidak bisa saling melihat wajah",
+          "Sebagai lambang bahwa setiap peserta rapat memiliki hak yang sama untuk didengar"
+        ],
+        "kunci": "Sebagai lambang bahwa setiap peserta rapat memiliki hak yang sama untuk didengar",
+        "hint": "Pada bentuk bundar, tidak ada sudut yang lebih tinggi atau diutamakan.",
+        "langkah": [
+          "Kesetaraan dalam diskusi mendorong peserta berani menyampaikan gagasan dengan sopan.",
+          "Hal ini sejalan dengan sila keempat Pancasila."
+        ]
+      },
+      {
+        "tanya": "Seorang pemimpin rapat di Meja Bundar melihat tamu pemalu belum sempat berbicara padahal ingin memberi usul. Apa sikap pemimpin yang adil?",
+        "opsi": [
+          "Mempersilakannya menyampaikan pendapat dengan ramah",
+          "Menyuruhnya diam karena belum terbiasa berbicara",
+          "Melewatkannya saja agar rapat cepat selesai"
+        ],
+        "kunci": "Mempersilakannya menyampaikan pendapat dengan ramah",
+        "hint": "Pemimpin yang adil memastikan suara anggota yang pendiam juga mendapat ruang.",
+        "langkah": [
+          "Setiap peserta musyawarah memiliki hak bicara yang setara.",
+          "Memberi kesempatan secara ramah membuat keputusan lebih bijaksana."
+        ]
+      },
+      {
+        "tanya": "Para tamu akhirnya sepakat mengadakan teater boneka lebih dulu, lalu dilanjutkan musik ringan di akhir acara. Sikap semua tamu terhadap hasil kesepakatan itu adalah apa?",
+        "opsi": [
+          "Protes keras saat pertunjukan berlangsung",
+          "Menghormati dan mengikuti susunan acara dengan gembira",
+          "Mengubah jadwal tanpa memberi tahu panitia"
+        ],
+        "kunci": "Menghormati dan mengikuti susunan acara dengan gembira",
+        "hint": "Jalan tengah mengakomodasi kedua keinginan secara adil.",
+        "langkah": [
+          "Hasil musyawarah adalah keputusan bersama yang mengikat semua peserta.",
+          "Menjalankannya dengan lapang dada membuat pesta berjalan meriah dan rukun."
+        ]
+      },
+      {
+        "tanya": "Dalam pesta kerajaan hadir tamu dari berbagai negeri dengan pakaian adat berbeda-beda. Bagaimana cara menunjukkan sikap hormat kepada seluruh tamu?",
+        "opsi": [
+          "Menertawakan motif baju tamu dari negeri lain",
+          "Hanya menyapa tamu yang pakaiannya sama dengan kita",
+          "Menyambut semua tamu dengan senyum ramah tanpa membeda-bedakan"
+        ],
+        "kunci": "Menyambut semua tamu dengan senyum ramah tanpa membeda-bedakan",
+        "hint": "Menghargai keberagaman adalah wujud persatuan dan sopan santun.",
+        "langkah": [
+          "Setiap tamu berhak diperlakukan sama ramah dan terhormat.",
+          "Menghormati perbedaan mempererat persahabatan antarwarga."
+        ]
+      }
+    ]
+  }
+]

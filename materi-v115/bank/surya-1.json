@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-surya-angka-1",
+    "soal": [
+      {
+        "tanya": "Di Istana Emas, Koko menghitung 16 lentera emas. Angka 6 pada bilangan 16 menempati nilai tempat apa?",
+        "opsi": [
+          "Ratusan",
+          "Puluhan",
+          "Satuan"
+        ],
+        "kunci": "Satuan",
+        "hint": "Angka paling kanan pada bilangan dua angka menunjukkan nilai ini.",
+        "langkah": [
+          "16 terdiri atas 1 puluhan (10) dan 6 satuan.",
+          "Jadi angka 6 menempati nilai tempat satuan."
+        ]
+      },
+      {
+        "tanya": "Suri menyalakan 8 lampu di menara kiri dan 9 lampu di menara kanan. Berapa lampu yang menyala semuanya?",
+        "opsi": [
+          "17 lampu",
+          "16 lampu",
+          "18 lampu"
+        ],
+        "kunci": "17 lampu",
+        "hint": "Ingat 8 + 8 = 16, maka 8 + 9 bertambah satu lagi.",
+        "langkah": [
+          "8 + 8 = 16.",
+          "Karena ditambah 9, hasilnya 16 + 1 = 17 lampu."
+        ]
+      },
+      {
+        "tanya": "Pangeran Surya memiliki 19 keping cermin kecil lalu 8 keping dipasang di gerbang. Berapa keping cermin yang belum dipasang?",
+        "opsi": [
+          "12 keping",
+          "11 keping",
+          "10 keping"
+        ],
+        "kunci": "11 keping",
+        "hint": "Kurangkan satuan 9 dengan 8 lalu gabungkan dengan 10.",
+        "langkah": [
+          "9 - 8 = 1.",
+          "10 + 1 = 11 keping cermin."
+        ]
+      },
+      {
+        "tanya": "Upacara matahari pagi dimulai tepat pukul 08.00. Di angka berapakah jarum pendek jam dinding saat pukul 08.00?",
+        "opsi": [
+          "Angka 6",
+          "Angka 12",
+          "Angka 8"
+        ],
+        "kunci": "Angka 8",
+        "hint": "Jarum pendek selalu menunjuk jam, sedangkan jarum panjang menunjuk 12 untuk jam tepat.",
+        "langkah": [
+          "Pada pukul 08.00, jarum pendek menunjuk angka 8.",
+          "Jarum panjang menunjuk angka 12."
+        ]
+      },
+      {
+        "tanya": "Teka-teki angka istana: bilangan berapakah yang jika ditambah 5 hasilnya menjadi 14?",
+        "opsi": [
+          "9",
+          "8",
+          "10"
+        ],
+        "kunci": "9",
+        "hint": "Cari selisih antara 14 dan 5 dengan menghitung mundur.",
+        "langkah": [
+          "14 - 5 = 9.",
+          "Cek kembali: 9 + 5 = 14."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-kata-1",
+    "soal": [
+      {
+        "tanya": "Bacalah kalimat dari buku zamrud: 'Cahaya pagi masuk lewat jendela kamar.' Lewat mana cahaya pagi masuk?",
+        "opsi": [
+          "Lewat bawah lantai",
+          "Lewat jendela kamar",
+          "Lewat dalam lemari"
+        ],
+        "kunci": "Lewat jendela kamar",
+        "hint": "Perhatikan dua kata terakhir dalam kalimat tersebut.",
+        "langkah": [
+          "Kalimat menyatakan cahaya pagi masuk lewat jendela kamar.",
+          "Membuka jendela pagi hari membuat kamar terang dan sehat."
+        ]
+      },
+      {
+        "tanya": "Susun kata acak berikut menjadi kalimat pendek yang benar: 'terbit - pagi - matahari - hari'.",
+        "opsi": [
+          "Terbit hari pagi matahari.",
+          "Pagi matahari hari terbit.",
+          "Matahari terbit pagi hari."
+        ],
+        "kunci": "Matahari terbit pagi hari.",
+        "hint": "Mulai dengan benda langitnya, lalu kata kerja 'terbit'.",
+        "langkah": [
+          "Subjeknya Matahari, predikatnya terbit, waktunya pagi hari.",
+          "Kalimat yang tepat adalah 'Matahari terbit pagi hari.'."
+        ]
+      },
+      {
+        "tanya": "Matahari terbit di pagi hari dan terbenam di sore hari. Lawan kata dari 'terbit' adalah apa?",
+        "opsi": [
+          "Terbenam",
+          "Terbang",
+          "Terang"
+        ],
+        "kunci": "Terbenam",
+        "hint": "Peristiwa saat matahari turun di ufuk barat menjelang malam.",
+        "langkah": [
+          "Terbit berarti muncul naik di timur.",
+          "Lawan katanya adalah terbenam saat turun di barat."
+        ]
+      },
+      {
+        "tanya": "Pemenggalan suku kata yang tepat untuk kata 'cahaya' adalah yang mana?",
+        "opsi": [
+          "cah-a-ya",
+          "ca-ha-ya",
+          "ca-hay-a"
+        ],
+        "kunci": "ca-ha-ya",
+        "hint": "Ucapkan perlahan menjadi tiga bunyi berurutan.",
+        "langkah": [
+          "Kata cahaya terdiri atas 3 suku kata: ca, ha, dan ya.",
+          "Pemenggalan bakunya adalah ca-ha-ya."
+        ]
+      },
+      {
+        "tanya": "Di buku zamrud tertulis: 'Buka jendela supaya udara segar masuk.' Kata 'supaya' memiliki arti yang sama dengan kata apa?",
+        "opsi": [
+          "Atau",
+          "Tetapi",
+          "Agar"
+        ],
+        "kunci": "Agar",
+        "hint": "Kata penghubung tujuan yang sering dipakai bergantian dengan supaya.",
+        "langkah": [
+          "Kata 'supaya' dan 'agar' sama-sama menyatakan tujuan.",
+          "Tetapi menyatakan pertentangan dan atau menyatakan pilihan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-explorer-1",
+    "soal": [
+      {
+        "tanya": "Koko mengirim pesan ke penjelajah langit: 'Look at the bright sun!' Apa arti kata 'bright'?",
+        "opsi": [
+          "Terang",
+          "Gelap",
+          "Dingin"
+        ],
+        "kunci": "Terang",
+        "hint": "Ciri sinar matahari yang bersinar cerah di siang hari.",
+        "langkah": [
+          "Bright berarti terang atau bercahaya cerah.",
+          "Sun berarti matahari."
+        ]
+      },
+      {
+        "tanya": "Penjelajah langit menunjuk langit jingga saat senja. Kata bahasa Inggris untuk warna jingga adalah apa?",
+        "opsi": [
+          "Green",
+          "Orange",
+          "Black"
+        ],
+        "kunci": "Orange",
+        "hint": "Namanya sama dengan buah jeruk dalam bahasa Inggris.",
+        "langkah": [
+          "Orange berarti warna jingga atau oranye.",
+          "Green berarti hijau dan black berarti hitam."
+        ]
+      },
+      {
+        "tanya": "Koko menyapa penjelajah langit pada siang hari pukul 13.00. Sapaan bahasa Inggris yang tepat adalah apa?",
+        "opsi": [
+          "Good night!",
+          "Good morning!",
+          "Good afternoon!"
+        ],
+        "kunci": "Good afternoon!",
+        "hint": "Morning untuk pagi dan night untuk malam sebelum tidur.",
+        "langkah": [
+          "Good afternoon dipakai menyapa pada siang hingga sore hari.",
+          "Pukul 13.00 termasuk waktu siang (afternoon)."
+        ]
+      },
+      {
+        "tanya": "Lengkapi pesan pendek Koko: 'The ... is shining in the sky.' Kata bahasa Inggris untuk matahari adalah apa?",
+        "opsi": [
+          "sun",
+          "bag",
+          "pen"
+        ],
+        "kunci": "sun",
+        "hint": "Benda langit yang bersinar (shining) di langit.",
+        "langkah": [
+          "Sun berarti matahari.",
+          "'The sun is shining in the sky' artinya matahari bersinar di langit."
+        ]
+      },
+      {
+        "tanya": "Penjelajah langit bertanya, 'What color is the cloud?' Jika awannya putih, jawaban yang tepat adalah yang mana?",
+        "opsi": [
+          "It is five.",
+          "It is white.",
+          "It is a book."
+        ],
+        "kunci": "It is white.",
+        "hint": "Jawab pertanyaan warna memakai bahasa Inggris untuk putih.",
+        "langkah": [
+          "Cloud berarti awan dan white berarti putih.",
+          "Jawaban yang sesuai adalah 'It is white.'."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-sains-1",
+    "soal": [
+      {
+        "tanya": "Dari menara Bintang Sains, Koko melihat matahari pagi muncul di satu arah mata angin. Di sebelah manakah matahari terbit setiap pagi?",
+        "opsi": [
+          "Sebelah utara",
+          "Sebelah barat",
+          "Sebelah timur"
+        ],
+        "kunci": "Sebelah timur",
+        "hint": "Matahari terbit di timur dan tenggelam di barat.",
+        "langkah": [
+          "Setiap pagi matahari selalu tampak terbit dari arah timur.",
+          "Pada sore hari matahari terbenam di arah barat."
+        ]
+      },
+      {
+        "tanya": "Koko meletakkan boneka di depan lampu senter yang menyala sehingga muncul bayangan di dinding. Apa yang terjadi jika senter dimatikan?",
+        "opsi": [
+          "Bayangan ikut menghilang karena tidak ada cahaya",
+          "Bayangan menjadi lebih besar",
+          "Bayangan berubah warna merah"
+        ],
+        "kunci": "Bayangan ikut menghilang karena tidak ada cahaya",
+        "hint": "Bayangan hanya terbentuk jika ada sumber cahaya yang terhalang benda.",
+        "langkah": [
+          "Tanpa cahaya senter, tidak ada berkas cahaya yang dihalangi boneka.",
+          "Maka bayangan di dinding langsung hilang."
+        ]
+      },
+      {
+        "tanya": "Manakah kegiatan di rumah yang memanfaatkan energi panas sinar matahari secara langsung?",
+        "opsi": [
+          "Menyimpan es batu di kulkas",
+          "Menjemur pakaian dan kerupuk di halaman",
+          "Menyalakan kipas angin di kamar"
+        ],
+        "kunci": "Menjemur pakaian dan kerupuk di halaman",
+        "hint": "Panas matahari membantu mengeringkan benda yang basah.",
+        "langkah": [
+          "Menjemur baju dan bahan makanan memanfaatkan panas alami matahari.",
+          "Kulkas dan kipas angin memakai energi listrik."
+        ]
+      },
+      {
+        "tanya": "Mengapa kita tidak boleh menatap matahari langsung dengan mata telanjang terlalu lama?",
+        "opsi": [
+          "Karena mata menjadi berwarna kuning",
+          "Karena matahari bisa padam",
+          "Karena sinar matahari sangat menyilaukan dan bisa merusak mata"
+        ],
+        "kunci": "Karena sinar matahari sangat menyilaukan dan bisa merusak mata",
+        "hint": "Cahaya matahari amat kuat bagi indra penglihatan kita.",
+        "langkah": [
+          "Menatap langsung sinar matahari berbahaya bagi kesehatan mata.",
+          "Lindungi mata dengan topi atau tidak menatap matahari langsung."
+        ]
+      },
+      {
+        "tanya": "Koko membandingkan dua piring berisi sedikit air: piring A ditaruh di bawah terik matahari, piring B di dalam kamar sejuk. Piring mana yang airnya lebih cepat habis mengering?",
+        "opsi": [
+          "Piring A di bawah terik matahari",
+          "Piring B di dalam kamar sejuk",
+          "Air di kedua piring bertambah banyak"
+        ],
+        "kunci": "Piring A di bawah terik matahari",
+        "hint": "Panas matahari mempercepat penguapan air.",
+        "langkah": [
+          "Panas matahari membuat air lebih cepat berubah menjadi uap.",
+          "Jadi air pada piring A lebih cepat kering."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-harmoni-1",
+    "soal": [
+      {
+        "tanya": "Warga Istana Senja sedang memilih warna cat pagar taman bersama. Agar keputusan adil, apa yang harus dilakukan?",
+        "opsi": [
+          "Membiarkan satu orang memaksa semua warga",
+          "Bermusyawarah mendengarkan pendapat warga",
+          "Mengecat pagar tanpa izin"
+        ],
+        "kunci": "Bermusyawarah mendengarkan pendapat warga",
+        "hint": "Keputusan bersama dibicarakan bersama agar semua merasa dihargai.",
+        "langkah": [
+          "Musyawarah adalah cara adil menentukan pilihan bersama.",
+          "Ini merupakan pengamalan sila keempat Pancasila."
+        ]
+      },
+      {
+        "tanya": "Ibu memberi Koko 6 kue untuk dibagikan rata kepada 3 teman bermain. Berapa kue yang diterima tiap teman agar adil?",
+        "opsi": [
+          "1 kue lalu sisanya dibuang",
+          "4 kue untuk satu teman saja",
+          "2 kue tiap teman"
+        ],
+        "kunci": "2 kue tiap teman",
+        "hint": "Bagi 6 kue sama banyak untuk 3 orang teman.",
+        "langkah": [
+          "2 + 2 + 2 = 6 kue.",
+          "Setiap teman mendapat 2 kue secara adil tanpa pilih kasih."
+        ]
+      },
+      {
+        "tanya": "Saat bangun pagi yang cerah, apa aturan baik di rumah yang melatih kemandirian anak kelas 1?",
+        "opsi": [
+          "Merapikan selimut dan bantal di tempat tidur sendiri",
+          "Membiarkan selimut jatuh ke lantai",
+          "Menunggu orang lain membereskan semuanya"
+        ],
+        "kunci": "Merapikan selimut dan bantal di tempat tidur sendiri",
+        "hint": "Tugas ringan tiap pagi yang mudah dilakukan sendiri.",
+        "langkah": [
+          "Merapikan tempat tidur sendiri membantu orang tua dan melatih disiplin.",
+          "Kamar pun terlihat rapi sepanjang hari."
+        ]
+      },
+      {
+        "tanya": "Di taman bermain Istana Senja, ada teman yang baru belajar main perosotan dan masih ragu. Apa sikap baik Koko?",
+        "opsi": [
+          "Mendorongnya cepat-cepat agar turun",
+          "Memberinya semangat dan tidak mendorong dari belakang",
+          "Mengejeknya karena lama"
+        ],
+        "kunci": "Memberinya semangat dan tidak mendorong dari belakang",
+        "hint": "Mendorong di tangga perosotan sangat berbahaya.",
+        "langkah": [
+          "Bersabar dan menyemangati teman menjaga keselamatan serta persahabatan.",
+          "Teman pun jadi berani mencoba dengan aman."
+        ]
+      },
+      {
+        "tanya": "Saat melihat keran air di taman lupa dimatikan padahal bak sudah penuh, apa tindakan bertanggung jawab Koko?",
+        "opsi": [
+          "Menyiramkan air ke dinding",
+          "Membiarkan air terus meluber",
+          "Segera menutup keran air agar air bersih tidak terbuang"
+        ],
+        "kunci": "Segera menutup keran air agar air bersih tidak terbuang",
+        "hint": "Air bersih sangat berharga dan harus dihemat bersama.",
+        "langkah": [
+          "Menutup keran menghemat air bersih dan mencegah lantai licin.",
+          "Kebiasaan hemat membantu semua warga."
+        ]
+      }
+    ]
+  }
+]

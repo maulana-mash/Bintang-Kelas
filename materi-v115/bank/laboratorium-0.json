@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-laboratorium-angka-0",
+    "soal": [
+      {
+        "tanya": "Di Neraca Ajaib, piringan kiri berisi 2 balok kayu. Agar neraca rata seimbang, berapa balok sama yang harus ditaruh di piringan kanan?",
+        "opsi": [
+          "2 balok",
+          "1 balok",
+          "4 balok"
+        ],
+        "kunci": "2 balok",
+        "hint": "Jumlah balok kanan harus sama persis dengan kiri.",
+        "langkah": [
+          "Kiri ada 2 balok, maka kanan juga butuh 2 balok yang sama.",
+          "Saat sama berat, neraca berdiri rata seimbang."
+        ]
+      },
+      {
+        "tanya": "Koko menimbang 1 bola kapas dan 1 batu di neraca. Piringan mana yang turun ke bawah karena lebih berat?",
+        "opsi": [
+          "Piringan kapas",
+          "Piringan batu",
+          "Keduanya terbang"
+        ],
+        "kunci": "Piringan batu",
+        "hint": "Benda yang lebih berat menekan piringan neraca ke bawah.",
+        "langkah": [
+          "Batu jauh lebih berat daripada kapas.",
+          "Jadi sisi batu turun dan sisi kapas naik."
+        ]
+      },
+      {
+        "tanya": "Di rak lab ada 3 gelas kaca kecil dan 4 gelas plastik. Berapa jumlah semua gelas di rak?",
+        "opsi": [
+          "6 gelas",
+          "8 gelas",
+          "7 gelas"
+        ],
+        "kunci": "7 gelas",
+        "hint": "Hitung 3 ditambah 4 dengan jarimu.",
+        "langkah": [
+          "3 ditambah 4 sama dengan 7.",
+          "Ada 7 gelas semuanya."
+        ]
+      },
+      {
+        "tanya": "Titik menata tabung warna berpola: biru, kuning, merah, biru, kuning, lalu warna apa lagi?",
+        "opsi": [
+          "Merah",
+          "Hitam",
+          "Putih"
+        ],
+        "kunci": "Merah",
+        "hint": "Ulangi tiga warna secara urut: biru, kuning, merah.",
+        "langkah": [
+          "Urutan tiga warna adalah biru, kuning, merah.",
+          "Sesudah kuning, warna berikutnya adalah merah."
+        ]
+      },
+      {
+        "tanya": "Koko punya 8 kelereng di mangkuk lalu memindahkan 3 kelereng ke gelas ukur. Berapa kelereng tersisa di mangkuk?",
+        "opsi": [
+          "4 kelereng",
+          "5 kelereng",
+          "6 kelereng"
+        ],
+        "kunci": "5 kelereng",
+        "hint": "Angkat 8 jari lalu lipat 3 jari.",
+        "langkah": [
+          "8 dikurangi 3 sama dengan 5.",
+          "Tersisa 5 kelereng di mangkuk."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-kata-0",
+    "soal": [
+      {
+        "tanya": "Di Mesin Catat, Koko menuliskan nama alat kaca bening tempat air. Kata 'gelas' dimulai dengan huruf apa?",
+        "opsi": [
+          "L",
+          "S",
+          "G"
+        ],
+        "kunci": "G",
+        "hint": "Dengarkan bunyi paling awal saat menyebut ge-las.",
+        "langkah": [
+          "Kata gelas diawali huruf G.",
+          "Gelas dipakai menampung air saat percobaan."
+        ]
+      },
+      {
+        "tanya": "Gelas pertama penuh air, sedangkan gelas kedua tidak ada airnya sama sekali. Lawan kata dari 'penuh' adalah apa?",
+        "opsi": [
+          "Kosong",
+          "Berat",
+          "Tinggi"
+        ],
+        "kunci": "Kosong",
+        "hint": "Keadaan gelas saat air di dalamnya sudah habis.",
+        "langkah": [
+          "Lawan kata penuh adalah kosong.",
+          "Gelas tanpa isi disebut gelas kosong."
+        ]
+      },
+      {
+        "tanya": "Dengarkan catatan pengamatan Koko: 'Air di gelas berubah menjadi biru.' Warna air sekarang adalah apa?",
+        "opsi": [
+          "Merah",
+          "Biru",
+          "Kuning"
+        ],
+        "kunci": "Biru",
+        "hint": "Ingat kata terakhir dalam catatan Koko.",
+        "langkah": [
+          "Catatan Koko menyebut air berubah menjadi biru.",
+          "Mencatat yang benar sesuai kenyataan adalah sikap ilmuwan cilik."
+        ]
+      },
+      {
+        "tanya": "Berapa tepukan suku kata pada kata 'war-na'?",
+        "opsi": [
+          "3 tepukan",
+          "1 tepukan",
+          "2 tepukan"
+        ],
+        "kunci": "2 tepukan",
+        "hint": "Tepuk pelan: war lalu na.",
+        "langkah": [
+          "War-na terdiri atas 2 suku kata.",
+          "Jadi kita bertepuk 2 kali."
+        ]
+      },
+      {
+        "tanya": "Jika Koko melihat es batu berubah menjadi air, catatan jujur yang harus ditulis adalah yang mana?",
+        "opsi": [
+          "Es batu mencair menjadi air",
+          "Es batu berubah jadi ayam",
+          "Es batu terbang ke langit"
+        ],
+        "kunci": "Es batu mencair menjadi air",
+        "hint": "Ilmuwan selalu mencatat apa yang benar-benar terlihat oleh mata.",
+        "langkah": [
+          "Catatan pengamatan harus jujur sesuai fakta.",
+          "Es batu yang terkena panas mencair menjadi air."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-explorer-0",
+    "soal": [
+      {
+        "tanya": "Di Kubah Bintang, pengamat langit menyapa saat hari gelap: 'Good night!'. Kapan ucapan itu dipakai?",
+        "opsi": [
+          "Pagi hari",
+          "Malam hari",
+          "Siang hari"
+        ],
+        "kunci": "Malam hari",
+        "hint": "Night berarti malam.",
+        "langkah": [
+          "Good night artinya selamat malam atau selamat tidur.",
+          "Diucapkan saat malam hari menjelang istirahat."
+        ]
+      },
+      {
+        "tanya": "Pengamat langit menunjuk sebuah buku catatan dan berkata 'Book!'. Benda apakah 'Book'?",
+        "opsi": [
+          "Gelas",
+          "Pensil",
+          "Buku"
+        ],
+        "kunci": "Buku",
+        "hint": "Tempat membaca dan menulis catatan percobaan.",
+        "langkah": [
+          "Book berarti buku.",
+          "Pencil berarti pensil dan glass berarti gelas."
+        ]
+      },
+      {
+        "tanya": "Koko melihat bintang sangat terang berwarna kuning dan berkata 'Bright!'. Apa arti 'Bright'?",
+        "opsi": [
+          "Terang atau cerah",
+          "Gelap gulita",
+          "Basah kuyup"
+        ],
+        "kunci": "Terang atau cerah",
+        "hint": "Sifat cahaya bintang dan matahari yang bersinar kuat.",
+        "langkah": [
+          "Bright berarti terang atau bercahaya cerah.",
+          "Bintang yang terang indah dilihat dari kubah."
+        ]
+      },
+      {
+        "tanya": "Koko memegang krayon merah, biru, dan kuning lalu berkata 'Colors!'. Apa arti 'Colors'?",
+        "opsi": [
+          "Angka-angka",
+          "Warna-warna",
+          "Suara-suara"
+        ],
+        "kunci": "Warna-warna",
+        "hint": "Merah, kuning, biru, dan hijau termasuk jenis ini.",
+        "langkah": [
+          "Color berarti warna, dan colors berarti warna-warna.",
+          "Di Studio Warna kita bermain mencampur colors."
+        ]
+      },
+      {
+        "tanya": "Pengamat langit berkata 'See you!' saat Koko selesai berkunjung. Apa artinya?",
+        "opsi": [
+          "Ayo makan",
+          "Duduklah",
+          "Sampai jumpa"
+        ],
+        "kunci": "Sampai jumpa",
+        "hint": "Ucapan ramah ketika berpisah dan akan bertemu lagi.",
+        "langkah": [
+          "See you berarti sampai jumpa lagi.",
+          "Kita bisa membalasnya dengan senyum dan lambaian tangan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-sains-0",
+    "soal": [
+      {
+        "tanya": "Di Lab Es Lumer, Koko menaruh es batu di bawah lampu hangat. Apa yang terjadi pada es batu?",
+        "opsi": [
+          "Es batu mencair menjadi air",
+          "Es batu tumbuh jadi pohon",
+          "Es batu berubah jadi roti"
+        ],
+        "kunci": "Es batu mencair menjadi air",
+        "hint": "Panas membuat es padat berubah bentuk menjadi cair.",
+        "langkah": [
+          "Saat menerima panas, es batu perlahan meleleh atau mencair.",
+          "Wujudnya berubah dari padat menjadi air."
+        ]
+      },
+      {
+        "tanya": "Di Studio Warna, Koko mencampur cat kuning dengan cat biru. Warna baru apa yang muncul?",
+        "opsi": [
+          "Hitam",
+          "Hijau",
+          "Putih"
+        ],
+        "kunci": "Hijau",
+        "hint": "Warnanya sama dengan warna daun segar di pohon.",
+        "langkah": [
+          "Campuran warna kuning dan biru menghasilkan warna hijau.",
+          "Mencampur warna dasar membuat warna baru yang indah."
+        ]
+      },
+      {
+        "tanya": "Jika cat merah dicampur dengan cat kuning di palet Studio Warna, warna apa yang terbentuk?",
+        "opsi": [
+          "Abu-abu",
+          "Biru tua",
+          "Jingga atau oranye"
+        ],
+        "kunci": "Jingga atau oranye",
+        "hint": "Warnanya sama seperti kulit buah jeruk matang.",
+        "langkah": [
+          "Merah dicampur kuning menghasilkan warna jingga atau oranye.",
+          "Ini salah satu percobaan warna yang seru dan aman."
+        ]
+      },
+      {
+        "tanya": "Koko mengaduk satu sendok gula di dalam segelas air hangat. Lama-lama butiran gula tidak terlihat lagi karena apa?",
+        "opsi": [
+          "Gula larut menyatu dengan air",
+          "Gula melompat keluar gelas",
+          "Airnya berubah jadi batu"
+        ],
+        "kunci": "Gula larut menyatu dengan air",
+        "hint": "Airnya pun berubah terasa manis saat dicicipi.",
+        "langkah": [
+          "Gula mudah larut saat diaduk di dalam air.",
+          "Meski tidak terlihat butirannya, rasa manisnya tetap ada."
+        ]
+      },
+      {
+        "tanya": "Koko meneteskan air ke atas tisu kertas dan ke atas tutup plastik. Benda mana yang menyerap air?",
+        "opsi": [
+          "Tutup plastik",
+          "Tisu kertas",
+          "Sendok besi"
+        ],
+        "kunci": "Tisu kertas",
+        "hint": "Benda yang sering kita pakai untuk mengelap air tumpah di meja.",
+        "langkah": [
+          "Tisu kertas memiliki pori-pori halus yang menyerap air.",
+          "Plastik dan besi menahan air sehingga tidak meresap."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-harmoni-0",
+    "soal": [
+      {
+        "tanya": "Di Studio Warna, kelompok Koko hanya punya satu kotak cat air untuk dipakai bertiga. Bagaimana cara memakainya dengan rukun?",
+        "opsi": [
+          "Menumpahkan air ke gambar teman",
+          "Memeluk kotak cat sendiri",
+          "Meletakkan cat di tengah meja agar semua bisa bergantian mencelup kuas"
+        ],
+        "kunci": "Meletakkan cat di tengah meja agar semua bisa bergantian mencelup kuas",
+        "hint": "Posisi di tengah membuat semua teman mudah menjangkau.",
+        "langkah": [
+          "Berbagi alat kelompok melatih kerja sama dan keadilan.",
+          "Semua anak bisa mewarnai gambarnya dengan gembira."
+        ]
+      },
+      {
+        "tanya": "Hasil gambar warna teman berbeda dari gambar kita. Apa ucapan baik yang bisa kita berikan?",
+        "opsi": [
+          "Wah, gambarmu bagus dan unik!",
+          "Gambarmu jelek sekali!",
+          "Hapus gambarmu sekarang!"
+        ],
+        "kunci": "Wah, gambarmu bagus dan unik!",
+        "hint": "Memuji karya teman membuat teman merasa dihargai dan percaya diri.",
+        "langkah": [
+          "Setiap karya anak memiliki keindahannya masing-masing.",
+          "Kata-kata baik menumbuhkan suasana kelas yang ramah."
+        ]
+      },
+      {
+        "tanya": "Saat mencampur cat, air di gelas tumpah sedikit ke meja. Apa tindakan bertanggung jawab Koko?",
+        "opsi": [
+          "Lari meninggalkan meja basah",
+          "Segera mengelap meja bersama teman memakai lap bersih",
+          "Menyalahkan teman di sebelah"
+        ],
+        "kunci": "Segera mengelap meja bersama teman memakai lap bersih",
+        "hint": "Kalau terjadi tumpahan, kita segera membersihkannya agar meja tetap rapi.",
+        "langkah": [
+          "Membersihkan tumpahan menjaga kertas gambar tidak basah.",
+          "Tanggung jawab kecil sejak dini adalah kebiasaan hebat."
+        ]
+      },
+      {
+        "tanya": "Sebelum mulai percobaan sederhana di lab bersama guru, mengapa kita harus mendengarkan petunjuk guru dulu?",
+        "opsi": [
+          "Supaya semua alat disembunyikan",
+          "Supaya percobaan tidak jadi dimulai",
+          "Supaya kegiatan aman dan kita tahu langkah yang benar"
+        ],
+        "kunci": "Supaya kegiatan aman dan kita tahu langkah yang benar",
+        "hint": "Petunjuk guru membantu kita belajar dengan selamat.",
+        "langkah": [
+          "Mendengarkan guru mencegah kesalahan atau bahaya kecil.",
+          "Percobaan pun berjalan seru dan berhasil."
+        ]
+      },
+      {
+        "tanya": "Setelah selesai melukis di Studio Warna, kuas masih penuh cat. Apa yang dilakukan bersama sebelum pulang?",
+        "opsi": [
+          "Mencuci kuas, merapikan meja, dan mencuci tangan dengan sabun",
+          "Membiarkan kuas kotor di lantai",
+          "Mengelap cat ke dinding kelas"
+        ],
+        "kunci": "Mencuci kuas, merapikan meja, dan mencuci tangan dengan sabun",
+        "hint": "Alat bersih awet dipakai lagi, dan tangan bersih menjaga kesehatan.",
+        "langkah": [
+          "Merapikan alat bersama dan mencuci tangan adalah penutup kegiatan yang baik.",
+          "Studio pun tetap bersih untuk teman lain."
+        ]
+      }
+    ]
+  }
+]

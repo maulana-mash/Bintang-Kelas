@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-surya-angka-5",
+    "soal": [
+      {
+        "tanya": "Di Istana Emas, Koko mengisi kolam pantul surya bervolume 360 liter memakai pipa berdebit 12 liter/menit. Berapa menit waktu hingga kolam penuh?",
+        "opsi": [
+          "40 menit",
+          "24 menit",
+          "30 menit"
+        ],
+        "kunci": "30 menit",
+        "hint": "Waktu pengisian = volume dibagi debit (360 : 12).",
+        "langkah": [
+          "t = V : Q = 360 : 12.",
+          "Karena 36 : 12 = 3, maka 360 : 12 = 30 menit."
+        ]
+      },
+      {
+        "tanya": "Pangeran Surya menyalakan 3/5 bagian lampu menara timur dan 1/2 bagian dari jumlah lampu itu berwarna emas. Berapa bagian lampu emas terhadap seluruh lampu menara?",
+        "opsi": [
+          "3/10 bagian",
+          "4/7 bagian",
+          "2/5 bagian"
+        ],
+        "kunci": "3/10 bagian",
+        "hint": "Kalikan pembilang dengan pembilang dan penyebut dengan penyebut: 1/2 x 3/5.",
+        "langkah": [
+          "1/2 x 3/5 = (1 x 3) / (2 x 5).",
+          "Hasilnya adalah 3/10 bagian."
+        ]
+      },
+      {
+        "tanya": "Skala denah Istana Emas adalah 1 : 400. Jika panjang aula pada denah 6 cm, berapa meter panjang aula sebenarnya?",
+        "opsi": [
+          "240 meter",
+          "24 meter",
+          "2,4 meter"
+        ],
+        "kunci": "24 meter",
+        "hint": "Kalikan 6 cm x 400 = 2.400 cm, lalu bagi 100 untuk mengubah ke meter.",
+        "langkah": [
+          "Panjang sebenarnya = 6 x 400 = 2.400 cm.",
+          "2.400 cm : 100 = 24 meter."
+        ]
+      },
+      {
+        "tanya": "Sebuah kotak penyimpanan panel cermin berbentuk balok mempunyai volume 480 cm3, panjang 12 cm, dan lebar 8 cm. Berapa sentimeter tinggi kotak tersebut?",
+        "opsi": [
+          "4 cm",
+          "6 cm",
+          "5 cm"
+        ],
+        "kunci": "5 cm",
+        "hint": "Hitung luas alas dulu (12 x 8 = 96), lalu bagi 480 dengan 96.",
+        "langkah": [
+          "Luas alas = 12 x 8 = 96 cm2.",
+          "Tinggi = 480 : 96 = 5 cm."
+        ]
+      },
+      {
+        "tanya": "Menara surya menyimpan 1,6 kWh listrik di pagi hari dan 2,75 kWh di siang hari. Berapa kWh total listrik yang tersimpan?",
+        "opsi": [
+          "4,35 kWh",
+          "3,91 kWh",
+          "4,25 kWh"
+        ],
+        "kunci": "4,35 kWh",
+        "hint": "Sejajarkan tanda koma dengan menulis 1,60 + 2,75.",
+        "langkah": [
+          "1,60 + 2,75: perseratusan 5, persepuluhan 6+7=13 (tulis 3 simpan 1).",
+          "Satuan 1+2+1=4, hasilnya 4,35 kWh."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-kata-5",
+    "soal": [
+      {
+        "tanya": "Pada buku zamrud tertulis: 'Cahaya senja melukis langit dengan goresan jingga dan emas.' Kalimat tersebut menggunakan gaya bahasa apa?",
+        "opsi": [
+          "Litotes",
+          "Personifikasi",
+          "Akronim"
+        ],
+        "kunci": "Personifikasi",
+        "hint": "Cahaya senja digambarkan seperti pelukis yang melukis langit.",
+        "langkah": [
+          "Personifikasi menghidupkan benda alam seolah memiliki tindakan manusia.",
+          "Ungkapan ini memperindah lukisan latar senja."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Warga Istana Senja rajin menabung energi surya setiap siang agar malam hari desa tetap terang.' Kata hubung 'agar' membentuk kalimat majemuk bertingkat hubungan apa?",
+        "opsi": [
+          "Hubungan perlawanan",
+          "Hubungan sebab",
+          "Hubungan tujuan"
+        ],
+        "kunci": "Hubungan tujuan",
+        "hint": "Menunjukkan maksud yang ingin dicapai pada malam hari.",
+        "langkah": [
+          "Konjungsi 'agar' menyatakan maksud atau tujuan tindakan pada induk kalimat.",
+          "Tujuannya supaya desa tetap terang di malam hari."
+        ]
+      },
+      {
+        "tanya": "Di buku zamrud terdapat singkatan 'PLTS' (Pembangkit Listrik Tenaga Surya). Cara penulisan singkatan nama lembaga atau istilah resmi yang terdiri atas huruf awal setiap kata adalah bagaimana?",
+        "opsi": [
+          "Ditulis dengan huruf kapital semua tanpa tanda titik",
+          "Ditulis huruf kecil semua dengan koma",
+          "Hanya huruf terakhir yang kapital"
+        ],
+        "kunci": "Ditulis dengan huruf kapital semua tanpa tanda titik",
+        "hint": "Sama seperti penulisan NKRI, PPKI, dan BMKG dalam EYD V.",
+        "langkah": [
+          "Singkatan dari huruf awal kata seperti PLTS, PLTA, dan BPUPKI ditulis kapital seluruhnya tanpa titik.",
+          "Kaidah ini diatur dalam EYD Edisi Kelima."
+        ]
+      },
+      {
+        "tanya": "Sinonim kata 'berkilau' dalam kalimat 'Kubah Istana Emas berkilau tertimpa sinar pagi' adalah apa?",
+        "opsi": [
+          "Redup kusam",
+          "Bercahaya gemerlap",
+          "Gelap gulita"
+        ],
+        "kunci": "Bercahaya gemerlap",
+        "hint": "Kesan memantulkan cahaya terang mengilap.",
+        "langkah": [
+          "Berkilau bersinonim dengan bercahaya gemerlap atau berbinar.",
+          "Redup kusam adalah lawan katanya."
+        ]
+      },
+      {
+        "tanya": "Bacalah paragraf dari buku zamrud: 'Pangeran Surya selalu menepati janjinya kepada warga. Ia juga mendengar keluhan petani sebelum mengambil keputusan. Karena itu, warga sangat menghormatinya.' Watak tokoh Pangeran Surya adalah apa?",
+        "opsi": [
+          "Sombong serta enggan mendengar",
+          "Pemarah dan keras kepala",
+          "Amanah, bijaksana, dan peduli terhadap warga"
+        ],
+        "kunci": "Amanah, bijaksana, dan peduli terhadap warga",
+        "hint": "Simpulkan sifat tokoh dari tindakannya menepati janji dan mendengarkan keluhan.",
+        "langkah": [
+          "Menepati janji menunjukkan amanah, sedangkan mendengarkan warga menunjukkan kebijaksanaan.",
+          "Tindakan tokoh dalam cerita menggambarkan wataknya secara jelas."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-explorer-5",
+    "soal": [
+      {
+        "tanya": "Koko sends a message to the sky explorer: 'Yesterday we built a small solar oven and warmed some bread.' What is the base form (Verb 1) of 'built'?",
+        "opsi": [
+          "Build",
+          "Buy",
+          "Bring"
+        ],
+        "kunci": "Build",
+        "hint": "Kata kerja yang berarti membangun atau membuat.",
+        "langkah": [
+          "Build (V1) ke built (V2); buy ke bought; bring ke brought.",
+          "Kalimat menyatakan kegiatan kemarin membuat oven surya."
+        ]
+      },
+      {
+        "tanya": "Read the sky explorer's note: 'The sun is the brightest object in our daytime sky.' What does 'the brightest' mean?",
+        "opsi": [
+          "Yang paling redup",
+          "Yang paling terang",
+          "Lebih kecil sedikit"
+        ],
+        "kunci": "Yang paling terang",
+        "hint": "Bentuk superlative dari kata sifat 'bright' (terang).",
+        "langkah": [
+          "Bright ke brighter ke the brightest.",
+          "Matahari adalah objek paling terang di langit siang."
+        ]
+      },
+      {
+        "tanya": "Complete the sky tower schedule: 'Tomorrow at ten o'clock, our team ... test the new solar glider.'",
+        "opsi": [
+          "were",
+          "did",
+          "will"
+        ],
+        "kunci": "will",
+        "hint": "Keterangan waktu 'Tomorrow' menunjukkan rencana masa depan.",
+        "langkah": [
+          "Will + V1 ('will test') berarti akan menguji.",
+          "Cocok untuk jadwal kegiatan besok."
+        ]
+      },
+      {
+        "tanya": "Read this short notice at Golden Palace: 'Solar Tower Tour: Open Tuesday to Sunday, 09.00 - 16.00. Closed on Monday.' On which day can visitors NOT enter the tower?",
+        "opsi": [
+          "Monday (Senin)",
+          "Sunday (Minggu)",
+          "Friday (Jumat)"
+        ],
+        "kunci": "Monday (Senin)",
+        "hint": "Cari kata 'Closed on...' pada pengumuman tersebut.",
+        "langkah": [
+          "'Closed on Monday' berarti tutup pada hari Senin.",
+          "Selasa hingga Minggu menara buka bagi pengunjung."
+        ]
+      },
+      {
+        "tanya": "Suri feels dizzy after playing too long under the hot midday sun. Which English advice is best?",
+        "opsi": [
+          "You should run faster under the sun.",
+          "You should move to the shade and drink plenty of water.",
+          "You should wear a heavy winter coat."
+        ],
+        "kunci": "You should move to the shade and drink plenty of water.",
+        "hint": "'Shade' berarti tempat teduh dan 'plenty of water' berarti banyak air minum.",
+        "langkah": [
+          "Berteduh dan minum air putih membantu tubuh pulih dari panas terik.",
+          "Kalimat memakai 'should' untuk memberi saran yang peduli."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-sains-5",
+    "soal": [
+      {
+        "tanya": "Dari menara Bintang Sains, Koko melihat cahaya matahari melewati tetesan air hujan membentuk pelangi. Urutan tiga warna paling luar (atas) pelangi adalah apa?",
+        "opsi": [
+          "Hijau, biru, ungu",
+          "Ungu, nila, biru",
+          "Merah, jingga, kuning"
+        ],
+        "kunci": "Merah, jingga, kuning",
+        "hint": "Ingat singkatan warna pelangi dari luar ke dalam: Mejikuhibiniu.",
+        "langkah": [
+          "Urutan spektrum pelangi adalah merah, jingga, kuning, hijau, biru, nila, ungu.",
+          "Merah paling sedikit dibiaskan sehingga berada di lengkung paling atas."
+        ]
+      },
+      {
+        "tanya": "Saat meneliti sifat cermin di menara surya, Koko menggunakan cermin cekung untuk memfokuskan sinar matahari ke satu titik agar memanaskan ketel air. Mengapa cermin cekung bisa memusatkan sinar?",
+        "opsi": [
+          "Karena sifat cermin cekung mengumpulkan (konvergen) berkas cahaya sejajar ke titik fokus",
+          "Karena cermin cekung menyerap seluruh cahaya menjadi gelap",
+          "Karena cermin cekung selalu menyebarkan cahaya ke luar"
+        ],
+        "kunci": "Karena sifat cermin cekung mengumpulkan (konvergen) berkas cahaya sejajar ke titik fokus",
+        "hint": "Kompor tenaga surya berbentuk parabola cekung memanfaatkan prinsip pemusatan sinar ini.",
+        "langkah": [
+          "Cermin cekung bersifat konvergen (mengumpulkan cahaya) sehingga energi panas terkonsentrasi di titik fokus.",
+          "Sebaliknya cermin cembung bersifat divergen (menyebarkan cahaya)."
+        ]
+      },
+      {
+        "tanya": "Di dalam laboratorium surya, Koko menguji gangguan mata: seseorang tidak dapat melihat jelas benda jauh karena bayangan jatuh di depan retina. Kelainan mata ini disebut apa?",
+        "opsi": [
+          "Rabun dekat (hipermetropi)",
+          "Rabun jauh (miopi)",
+          "Buta warna"
+        ],
+        "kunci": "Rabun jauh (miopi)",
+        "hint": "Dapat dibantu dengan kacamata berlensa cekung (negatif).",
+        "langkah": [
+          "Miopi atau rabun jauh membuat benda jauh tampak buram, dibantu lensa cekung.",
+          "Rabun dekat (hipermetropi) dibantu lensa cembung."
+        ]
+      },
+      {
+        "tanya": "Pada ekosistem padang rumput yang disinari matahari, energi matahari pertama kali ditangkap oleh rumput hijau lalu berpindah ke belalang dan burung pemakan serangga. Aliran energi dalam ekosistem selalu berasal dari mana?",
+        "opsi": [
+          "Hewan puncak rantai makanan",
+          "Batu kerikil di dasar tanah",
+          "Matahari sebagai sumber energi utama bagi produsen"
+        ],
+        "kunci": "Matahari sebagai sumber energi utama bagi produsen",
+        "hint": "Tumbuhan mengubah energi cahaya menjadi energi kimia makanan bagi seluruh konsumen.",
+        "langkah": [
+          "Energi mengalir satu arah dari matahari ke produsen lalu ke konsumen tingkat I, II, dan seterusnya.",
+          "Tanpa energi matahari, rantai makanan darat tidak dapat berlangsung."
+        ]
+      },
+      {
+        "tanya": "Manakah kebiasaan harian yang membantu menjaga kesehatan indra penglihatan anak usia sekolah?",
+        "opsi": [
+          "Membaca di ruang cukup terang, menjaga jarak buku dan layar, serta istirahat mata berkala",
+          "Membaca sambil tiduran di kamar gelap",
+          "Menatap layar gawai sangat dekat berjam-jam tanpa jeda"
+        ],
+        "kunci": "Membaca di ruang cukup terang, menjaga jarak buku dan layar, serta istirahat mata berkala",
+        "hint": "Pencahayaan baik dan jeda istirahat mengurangi kelelahan otot mata.",
+        "langkah": [
+          "Jarak baca sekitar 30 cm di ruangan terang menjaga lensa mata tidak bekerja terlalu keras.",
+          "Makan sayur dan buah kaya vitamin A seperti wortel juga menyehatkan mata."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-surya-harmoni-5",
+    "soal": [
+      {
+        "tanya": "Warga Istana Senja mendirikan koperasi desa untuk menjual hasil panen dan energi surya secara bersama. Asas utama koperasi Indonesia sesuai semangat Pancasila adalah apa?",
+        "opsi": [
+          "Asas persaingan mematikan usaha kecil",
+          "Asas kekeluargaan dan gotong royong",
+          "Asas keuntungan untuk satu pemilik saja"
+        ],
+        "kunci": "Asas kekeluargaan dan gotong royong",
+        "hint": "Koperasi dibangun dari, oleh, dan untuk kesejahteraan bersama anggotanya.",
+        "langkah": [
+          "Koperasi merupakan wujud nyata demokrasi ekonomi berdasarkan asas kekeluargaan.",
+          "Nilai ini selaras dengan sila kelima Pancasila."
+        ]
+      },
+      {
+        "tanya": "Dalam rapat RW Istana Senja, warga menyusun aturan jam belajar masyarakat pukul 18.00 sampai 20.00 agar anak-anak fokus belajar tanpa suara bising. Apa manfaat menaati kesepakatan warga itu?",
+        "opsi": [
+          "Menghapus waktu istirahat keluarga",
+          "Melarang warga saling menyapa di siang hari",
+          "Menciptakan lingkungan kondusif bagi pendidikan anak dan saling menghormati antarwarga"
+        ],
+        "kunci": "Menciptakan lingkungan kondusif bagi pendidikan anak dan saling menghormati antarwarga",
+        "hint": "Aturan lingkungan lahir dari kepedulian bersama terhadap masa depan anak-anak.",
+        "langkah": [
+          "Lingkungan tenang di jam belajar membantu prestasi siswa sekaligus menumbuhkan tenggang rasa.",
+          "Kepatuhan sukarela warga menunjukkan kesadaran berbangsa."
+        ]
+      },
+      {
+        "tanya": "Ketika berdiskusi tentang pembagian tugas lomba kebersihan kampung, ada warga baru yang belum dikenal banyak orang. Apa sikap inklusif yang patut ditunjukkan?",
+        "opsi": [
+          "Menyambutnya ramah, mengenalkan agenda rapat, dan mengundangnya berpendapat",
+          "Mengabaikannya sepanjang rapat",
+          "Melarangnya ikut kegiatan warga"
+        ],
+        "kunci": "Menyambutnya ramah, mengenalkan agenda rapat, dan mengundangnya berpendapat",
+        "hint": "Setiap warga memiliki hak yang sama untuk terlibat dalam kehidupan bermasyarakat.",
+        "langkah": [
+          "Keramahan membuat warga baru cepat merasa menjadi bagian keluarga besar kampung.",
+          "Persatuan lingkungan pun semakin erat."
+        ]
+      },
+      {
+        "tanya": "Seorang tokoh masyarakat menyampaikan gagasan dengan data jelas dan santun, lalu tokoh lain menambahkan perbaikan agar lebih hemat biaya. Budaya musyawarah semacam ini menghasilkan apa?",
+        "opsi": [
+          "Perpecahan di tengah warga",
+          "Keputusan bersama yang lebih matang, adil, dan diterima seluruh pihak",
+          "Keputusan sepihak yang merugikan"
+        ],
+        "kunci": "Keputusan bersama yang lebih matang, adil, dan diterima seluruh pihak",
+        "hint": "Dua kepala atau lebih yang berdiskusi sehat sering menghasilkan solusi terbaik.",
+        "langkah": [
+          "Saling melengkapi gagasan secara santun adalah inti musyawarah mufakat.",
+          "Program desa pun berjalan lebih efektif dan hemat."
+        ]
+      },
+      {
+        "tanya": "Sebagai pelajar Indonesia, bagaimana cara kita mengisi kemerdekaan yang telah diperjuangkan para pahlawan?",
+        "opsi": [
+          "Mengabaikan tata tertib sekolah",
+          "Menunggu dewasa dulu baru mau bersikap disiplin",
+          "Belajar sungguh-sungguh, berakhlak mulia, menjaga persatuan, dan peduli lingkungan"
+        ],
+        "kunci": "Belajar sungguh-sungguh, berakhlak mulia, menjaga persatuan, dan peduli lingkungan",
+        "hint": "Perjuangan pelajar masa kini adalah membangun kualitas diri dan karakter positif.",
+        "langkah": [
+          "Generasi terdidik dan berkarakter Pancasila akan membawa Indonesia makin maju.",
+          "Semuanya dimulai dari kedisiplinan sehari-hari."
+        ]
+      }
+    ]
+  }
+]

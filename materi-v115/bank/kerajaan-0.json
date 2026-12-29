@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-kerajaan-angka-0",
+    "soal": [
+      {
+        "tanya": "Lonceng Menara Dentang berbunyi: teng, teng, teng! Ada berapa kali bunyi lonceng itu?",
+        "opsi": [
+          "2 kali",
+          "3 kali",
+          "4 kali"
+        ],
+        "kunci": "3 kali",
+        "hint": "Hitung satu per satu bunyi teng yang disebutkan.",
+        "langkah": [
+          "Teng (1), teng (2), teng (3).",
+          "Lonceng berbunyi sebanyak 3 kali."
+        ]
+      },
+      {
+        "tanya": "Di meja pesta kerajaan ada 5 gelas jus jeruk dan 1 gelas jus apel. Berapa gelas semuanya?",
+        "opsi": [
+          "5 gelas",
+          "7 gelas",
+          "6 gelas"
+        ],
+        "kunci": "6 gelas",
+        "hint": "Tambahkan 1 pada angka 5.",
+        "langkah": [
+          "5 ditambah 1 sama dengan 6.",
+          "Ada 6 gelas di meja pesta."
+        ]
+      },
+      {
+        "tanya": "Mahkota kerajaan punya hiasan berbentuk segitiga di puncaknya. Berapa jumlah sisi pada satu segitiga?",
+        "opsi": [
+          "3 sisi",
+          "4 sisi",
+          "2 sisi"
+        ],
+        "kunci": "3 sisi",
+        "hint": "Sesuai namanya: segi-tiga.",
+        "langkah": [
+          "Segitiga selalu memiliki 3 sisi lurus dan 3 sudut.",
+          "Segi empat memiliki 4 sisi."
+        ]
+      },
+      {
+        "tanya": "Lumi membawa 4 balon perak lalu 1 balon terbang ke langit. Berapa balon yang masih dipegang Lumi?",
+        "opsi": [
+          "2 balon",
+          "3 balon",
+          "5 balon"
+        ],
+        "kunci": "3 balon",
+        "hint": "Dari 4 jari, lipat 1 jari.",
+        "langkah": [
+          "4 dikurangi 1 sama dengan 3.",
+          "Balon Lumi tersisa 3."
+        ]
+      },
+      {
+        "tanya": "Di depan gerbang ada 2 penjaga di kiri dan 2 penjaga di kanan. Mana yang lebih banyak: sisi kiri atau sisi kanan?",
+        "opsi": [
+          "Sisi kiri",
+          "Sisi kanan",
+          "Sama banyak"
+        ],
+        "kunci": "Sama banyak",
+        "hint": "Bandingkan jumlah 2 dan 2.",
+        "langkah": [
+          "Sisi kiri ada 2 penjaga dan sisi kanan juga 2 penjaga.",
+          "Keduanya sama banyak."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-kata-0",
+    "soal": [
+      {
+        "tanya": "Di Teater Beludru ada panggung boneka tentang burung hantu bijak bernama Lumi. Hewan apakah Lumi?",
+        "opsi": [
+          "Burung hantu",
+          "Kuda poni",
+          "Ikan pari"
+        ],
+        "kunci": "Burung hantu",
+        "hint": "Ingat kalimat pertama pertanyaan tadi.",
+        "langkah": [
+          "Lumi adalah burung hantu bijak sahabat Koko di Dunia Kerajaan.",
+          "Ia tampil dalam cerita panggung boneka."
+        ]
+      },
+      {
+        "tanya": "Kata 'raja' dimulai dengan bunyi huruf apa?",
+        "opsi": [
+          "J",
+          "R",
+          "A"
+        ],
+        "kunci": "R",
+        "hint": "Dengarkan bunyi paling awal saat mengucapkan ra-ja.",
+        "langkah": [
+          "Kata raja diawali huruf R.",
+          "Suku katanya ra-ja."
+        ]
+      },
+      {
+        "tanya": "Sebelum panggung boneka mulai, tirai masih tertutup. Saat pertunjukan dimulai, tirai pun menjadi apa?",
+        "opsi": [
+          "Basah",
+          "Hilang",
+          "Terbuka"
+        ],
+        "kunci": "Terbuka",
+        "hint": "Lawan kata dari tertutup.",
+        "langkah": [
+          "Tirai terbuka agar penonton bisa melihat boneka di panggung.",
+          "Terbuka adalah lawan kata tertutup."
+        ]
+      },
+      {
+        "tanya": "Dengarkan cerita singkat: 'Kesatria Koko membawa perisai biru.' Apa warna perisai Koko?",
+        "opsi": [
+          "Biru",
+          "Merah",
+          "Hitam"
+        ],
+        "kunci": "Biru",
+        "hint": "Ingat warna yang disebut di akhir kalimat.",
+        "langkah": [
+          "Perisai Koko berwarna biru.",
+          "Menyimak dengan tenang membantu kita menjawab tepat."
+        ]
+      },
+      {
+        "tanya": "Berapa tepukan suku kata pada kata 'is-ta-na'?",
+        "opsi": [
+          "2 tepukan",
+          "3 tepukan",
+          "4 tepukan"
+        ],
+        "kunci": "3 tepukan",
+        "hint": "Tepuk pelan: is - ta - na.",
+        "langkah": [
+          "Is (1), ta (2), na (3).",
+          "Jadi ada 3 tepukan suku kata."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-explorer-0",
+    "soal": [
+      {
+        "tanya": "Penjaga Gerbang Naga menunjuk bulan purnama dan berkata 'Moon!'. Apa arti 'Moon'?",
+        "opsi": [
+          "Bunga",
+          "Awan",
+          "Bulan"
+        ],
+        "kunci": "Bulan",
+        "hint": "Benda langit bulat terang yang muncul malam hari.",
+        "langkah": [
+          "Moon dalam bahasa Inggris berarti bulan.",
+          "Star berarti bintang dan sun berarti matahari."
+        ]
+      },
+      {
+        "tanya": "Penjaga bertanya kata sandi warna ungu. Apa bahasa Inggris untuk warna ungu?",
+        "opsi": [
+          "Purple",
+          "White",
+          "Yellow"
+        ],
+        "kunci": "Purple",
+        "hint": "Warna tirai beludru dan galaksi Koko.",
+        "langkah": [
+          "Purple berarti ungu.",
+          "White berarti putih dan yellow berarti kuning."
+        ]
+      },
+      {
+        "tanya": "Saat gerbang dibuka, penjaga berkata 'Open!'. Apa arti kata 'Open'?",
+        "opsi": [
+          "Tutup",
+          "Buka",
+          "Duduk"
+        ],
+        "kunci": "Buka",
+        "hint": "Kebalikan dari close (tutup).",
+        "langkah": [
+          "Open berarti buka.",
+          "Close berarti tutup."
+        ]
+      },
+      {
+        "tanya": "Raja tersenyum di gerbang istana. Dalam bahasa Inggris, raja disebut apa?",
+        "opsi": [
+          "Book",
+          "Fish",
+          "King"
+        ],
+        "kunci": "King",
+        "hint": "Kata pendek empat huruf yang berbunyi 'king'.",
+        "langkah": [
+          "King berarti raja dan queen berarti ratu.",
+          "Fish berarti ikan dan book berarti buku."
+        ]
+      },
+      {
+        "tanya": "Penjaga meminta Koko tersenyum sebelum masuk dengan berkata 'Smile!'. Apa arti 'Smile'?",
+        "opsi": [
+          "Tersenyum",
+          "Menangis",
+          "Tidur"
+        ],
+        "kunci": "Tersenyum",
+        "hint": "Ekspresi wajah ceria saat berfoto atau menyapa teman.",
+        "langkah": [
+          "Smile berarti tersenyum.",
+          "Senyum ramah membuat semua orang senang."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-sains-0",
+    "soal": [
+      {
+        "tanya": "Di tepi Danau Cermin yang airnya sangat tenang, Koko melihat ada bayangan bulan di permukaan air. Mengapa bulan tampak di air?",
+        "opsi": [
+          "Bulan jatuh tercebur ke danau",
+          "Air tenang memantulkan cahaya bulan seperti cermin",
+          "Ikan memegang bulan di air"
+        ],
+        "kunci": "Air tenang memantulkan cahaya bulan seperti cermin",
+        "hint": "Saat melihat ke air tenang, wajah kita sendiri juga bisa tampak di sana.",
+        "langkah": [
+          "Permukaan air yang tenang dapat memantulkan bayangan benda di atasnya.",
+          "Bulan tetap berada tinggi di langit."
+        ]
+      },
+      {
+        "tanya": "Ketika malam tiba di istana, langit berubah gelap. Benda langit apa yang tampak berkelip banyak di malam cerah?",
+        "opsi": [
+          "Matahari terik",
+          "Pelangi siang",
+          "Bintang-bintang"
+        ],
+        "kunci": "Bintang-bintang",
+        "hint": "Titik-titik cahaya mungil yang bertaburan di langit malam.",
+        "langkah": [
+          "Pada malam cerah kita dapat melihat bulan dan banyak bintang.",
+          "Matahari tampak pada siang hari."
+        ]
+      },
+      {
+        "tanya": "Saat Koko melempar batu kecil ke permukaan danau yang tenang, apa yang langsung muncul di air?",
+        "opsi": [
+          "Lingkaran riak gelombang air",
+          "Bunga mawar",
+          "Es batu tebal"
+        ],
+        "kunci": "Lingkaran riak gelombang air",
+        "hint": "Air bergerak membentuk lingkaran melebar dari tempat batu jatuh.",
+        "langkah": [
+          "Batu yang jatuh mendorong air sehingga timbul riak lingkaran.",
+          "Riak membuat pantulan di air bergoyang."
+        ]
+      },
+      {
+        "tanya": "Burung hantu Lumi paling aktif mencari makan dan terbang pada waktu kapan?",
+        "opsi": [
+          "Siang bolong terik",
+          "Malam hari",
+          "Di dalam air laut"
+        ],
+        "kunci": "Malam hari",
+        "hint": "Hewan ini memiliki mata besar yang tajam melihat saat gelap.",
+        "langkah": [
+          "Burung hantu adalah hewan malam yang terjaga saat hari gelap.",
+          "Pada siang hari ia lebih banyak beristirahat."
+        ]
+      },
+      {
+        "tanya": "Lilin di meja jamuan menyala terang dan terasa hangat. Bagaimana sikap aman anak di dekat api lilin?",
+        "opsi": [
+          "Mendekatkan kertas ke api",
+          "Memegang nyala api dengan jari",
+          "Menjaga jarak aman dan tidak menyentuh api"
+        ],
+        "kunci": "Menjaga jarak aman dan tidak menyentuh api",
+        "hint": "Api itu panas dan bisa melukai kulit jika disentuh.",
+        "langkah": [
+          "Api sangat panas sehingga tidak boleh dimainkan anak-anak.",
+          "Cukup nikmati cahayanya dari jarak aman."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-harmoni-0",
+    "soal": [
+      {
+        "tanya": "Para tamu di Meja Bundar ingin memilih permainan pesta. Bagaimana cara memilih agar semua tamu merasa dihargai?",
+        "opsi": [
+          "Mendengarkan usul semua teman dengan ramah",
+          "Menyuruh semua teman diam",
+          "Memilih tanpa bertanya pada siapa pun"
+        ],
+        "kunci": "Mendengarkan usul semua teman dengan ramah",
+        "hint": "Berbicara dan mendengarkan bergantian membuat diskusi rukun.",
+        "langkah": [
+          "Mendengarkan teman menunjukkan sikap saling menghormati.",
+          "Keputusan bersama membuat pesta makin seru."
+        ]
+      },
+      {
+        "tanya": "Saat pertunjukan boneka di Teater Beludru berlangsung, sikap penonton yang sopan adalah apa?",
+        "opsi": [
+          "Berlari naik ke atas panggung",
+          "Duduk rapi dan tidak berisik",
+          "Berteriak menutupi suara cerita"
+        ],
+        "kunci": "Duduk rapi dan tidak berisik",
+        "hint": "Penonton lain juga ingin mendengar cerita boneka dengan jelas.",
+        "langkah": [
+          "Duduk tenang membuat semua penonton menikmati pertunjukan.",
+          "Setelah selesai, kita boleh bertepuk tangan gembira."
+        ]
+      },
+      {
+        "tanya": "Ketika jamuan makan bersama selesai, seorang teman mengajak bertepuk tangan untuk juru masak. Mengapa kita menghargai orang yang memasak?",
+        "opsi": [
+          "Karena kita mau pulang cepat",
+          "Karena piringnya kosong",
+          "Karena mereka sudah bekerja keras menyiapkan makanan lezat"
+        ],
+        "kunci": "Karena mereka sudah bekerja keras menyiapkan makanan lezat",
+        "hint": "Berterima kasih adalah cara baik menghargai jasa orang lain.",
+        "langkah": [
+          "Menghargai jasa orang lain melatih rasa syukur dan santun.",
+          "Ucapan terima kasih membuat semua orang bahagia."
+        ]
+      },
+      {
+        "tanya": "Di pesta kerajaan, tamu yang baru tiba tampak bingung mencari kursi kosong. Apa yang dilakukan Koko?",
+        "opsi": [
+          "Menunjukkan kursi kosong dengan senyum ramah",
+          "Menaruh tas di semua kursi kosong",
+          "Pura-pura tidak melihat"
+        ],
+        "kunci": "Menunjukkan kursi kosong dengan senyum ramah",
+        "hint": "Menyambut tamu dengan baik adalah budi pekerti mulia.",
+        "langkah": [
+          "Menolong tamu mencari tempat duduk menunjukkan keramahan.",
+          "Tamu pun merasa diterima dengan hangat."
+        ]
+      },
+      {
+        "tanya": "Bila kita tidak jadi memilih permainan kesukaan kita karena teman lain memilih permainan berbeda, bagaimana sikap lapang dada?",
+        "opsi": [
+          "Ngambek lalu merusak mainan",
+          "Tetap ikut bermain bersama dengan hati senang",
+          "Pulang sambil marah-marah"
+        ],
+        "kunci": "Tetap ikut bermain bersama dengan hati senang",
+        "hint": "Lain waktu giliran permainan kesukaan kita yang dimainkan.",
+        "langkah": [
+          "Menerima kesepakatan bersama menjaga persahabatan tetap hangat.",
+          "Bermain bersama teman tetap menyenangkan."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-nusantara-angka-0",
+    "soal": [
+      {
+        "tanya": "Koko melihat atap Rumah Gadang yang runcing melengkung. Ada 2 gonjong di kiri dan 2 gonjong di kanan. Berapa gonjong semuanya?",
+        "opsi": [
+          "3",
+          "4",
+          "5"
+        ],
+        "kunci": "4",
+        "hint": "Hitung 2 jari kiri ditambah 2 jari kanan.",
+        "langkah": [
+          "2 ditambah 2 sama dengan 4.",
+          "Ada 4 gonjong pada atap Rumah Gadang itu."
+        ]
+      },
+      {
+        "tanya": "Di gambar pertama ada Rumah Gadang dengan 4 gonjong, dan di gambar kedua ada 6 gonjong. Mana yang gonjongnya lebih banyak?",
+        "opsi": [
+          "Sama banyak",
+          "Yang punya 4 gonjong",
+          "Yang punya 6 gonjong"
+        ],
+        "kunci": "Yang punya 6 gonjong",
+        "hint": "Bandingkan bilangan 4 dan 6.",
+        "langkah": [
+          "6 lebih banyak daripada 4.",
+          "Jumlah gonjong bisa berbeda pada tiap Rumah Gadang."
+        ]
+      },
+      {
+        "tanya": "Ujung gonjong pada atap Rumah Gadang tampak meruncing ke atas. Bentuk ujung runcing mirip bangun apa?",
+        "opsi": [
+          "Segitiga",
+          "Lingkaran",
+          "Bola"
+        ],
+        "kunci": "Segitiga",
+        "hint": "Bangun yang punya sudut lancip di bagian ujung atasnya.",
+        "langkah": [
+          "Ujung yang meruncing mirip bagian atas bentuk segitiga.",
+          "Lingkaran dan bola tidak punya sudut runcing."
+        ]
+      },
+      {
+        "tanya": "Di tangga Rumah Gadang ada 5 anak tangga. Koko sudah naik 2 anak tangga. Berapa anak tangga lagi sampai atas?",
+        "opsi": [
+          "2 anak tangga",
+          "3 anak tangga",
+          "4 anak tangga"
+        ],
+        "kunci": "3 anak tangga",
+        "hint": "Dari 5 langkah, sudah dilewati 2 langkah.",
+        "langkah": [
+          "5 dikurangi 2 sama dengan 3.",
+          "Masih ada 3 anak tangga lagi."
+        ]
+      },
+      {
+        "tanya": "Koko menata kain songket berpola: merah, emas, merah, emas. Kain berikutnya warna apa?",
+        "opsi": [
+          "Biru",
+          "Hijau",
+          "Merah"
+        ],
+        "kunci": "Merah",
+        "hint": "Lihat dua warna yang selalu bergantian rapi.",
+        "langkah": [
+          "Polanya merah lalu emas berulang.",
+          "Setelah emas, giliran warna merah."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-kata-0",
+    "soal": [
+      {
+        "tanya": "Atap rumah adat Tongkonan melengkung di kedua ujungnya. Bentuk lengkung itu mirip apa?",
+        "opsi": [
+          "Perahu",
+          "Sepeda",
+          "Bola"
+        ],
+        "kunci": "Perahu",
+        "hint": "Benda yang biasa berlayar di atas air dengan dua ujung naik ke atas.",
+        "langkah": [
+          "Kedua ujung atap Tongkonan menjulang mirip bentuk perahu.",
+          "Ini adalah ciri khas indah rumah adat Toraja."
+        ]
+      },
+      {
+        "tanya": "Di bawah lantai rumah Tongkonan terdapat tiang-tiang kayu. Kata 'kayu' dimulai dengan huruf apa?",
+        "opsi": [
+          "M",
+          "K",
+          "S"
+        ],
+        "kunci": "K",
+        "hint": "Dengarkan bunyi paling depan saat menyebut ka-yu.",
+        "langkah": [
+          "Kata kayu diawali huruf K.",
+          "Tiang kayu menopang lantai Tongkonan agar kokoh."
+        ]
+      },
+      {
+        "tanya": "Ujung atap Tongkonan menjulang tinggi. Lawan kata dari 'tinggi' adalah apa?",
+        "opsi": [
+          "Lebar",
+          "Cerah",
+          "Rendah"
+        ],
+        "kunci": "Rendah",
+        "hint": "Kebalikan dari sesuatu yang berada jauh di atas.",
+        "langkah": [
+          "Lawan kata tinggi adalah rendah atau pendek.",
+          "Atap Tongkonan menjulang tinggi ke atas."
+        ]
+      },
+      {
+        "tanya": "Dengarkan kalimat ini: 'Tiang kayu menopang lantai rumah.' Bagian rumah apa yang ditopang tiang kayu?",
+        "opsi": [
+          "Lantai rumah",
+          "Awan langit",
+          "Jalan raya"
+        ],
+        "kunci": "Lantai rumah",
+        "hint": "Dengarkan kata tepat setelah 'menopang'.",
+        "langkah": [
+          "Tiang-tiang kayu berdiri di bawah untuk menopang lantai rumah.",
+          "Karena itu lantainya terangkat dari tanah."
+        ]
+      },
+      {
+        "tanya": "Ada berapa tepukan suku kata saat mengucapkan nama 'Tong-ko-nan'?",
+        "opsi": [
+          "2 tepukan",
+          "3 tepukan",
+          "1 tepukan"
+        ],
+        "kunci": "3 tepukan",
+        "hint": "Tepuk pelan: Tong - ko - nan.",
+        "langkah": [
+          "Tong (1), ko (2), nan (3).",
+          "Jadi kata Tongkonan memiliki 3 suku kata."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-explorer-0",
+    "soal": [
+      {
+        "tanya": "Honai adalah rumah tradisional dari Papua. Dalam bahasa Inggris, rumah disebut apa?",
+        "opsi": [
+          "Ball",
+          "Book",
+          "House"
+        ],
+        "kunci": "House",
+        "hint": "Tempat tinggal keluarga yang dalam bahasa Inggris berbunyi hau-s.",
+        "langkah": [
+          "House berarti rumah.",
+          "Book berarti buku dan ball berarti bola."
+        ]
+      },
+      {
+        "tanya": "Dinding Honai berbentuk melingkar atau bulat. Kata bahasa Inggris untuk bentuk bulat adalah apa?",
+        "opsi": [
+          "Round",
+          "Square",
+          "Tall"
+        ],
+        "kunci": "Round",
+        "hint": "Bentuknya melingkar seperti bola atau lingkaran.",
+        "langkah": [
+          "Round berarti bulat atau melingkar.",
+          "Dinding kayu Honai berbentuk round (melingkar)."
+        ]
+      },
+      {
+        "tanya": "Atap jerami Honai yang tebal membuat udara di dalam tetap hangat. Apa bahasa Inggris untuk hangat?",
+        "opsi": [
+          "Wet",
+          "Warm",
+          "Sad"
+        ],
+        "kunci": "Warm",
+        "hint": "Rasa nyaman saat udara luar pegunungan terasa dingin.",
+        "langkah": [
+          "Warm berarti hangat.",
+          "Wet berarti basah dan sad berarti sedih."
+        ]
+      },
+      {
+        "tanya": "Dinding Honai dibuat dari kayu yang berwarna cokelat. Warna cokelat dalam bahasa Inggris adalah apa?",
+        "opsi": [
+          "Pink",
+          "Blue",
+          "Brown"
+        ],
+        "kunci": "Brown",
+        "hint": "Warnanya sama dengan batang pohon dan tanah.",
+        "langkah": [
+          "Brown berarti cokelat.",
+          "Kayu dinding Honai umumnya berwarna cokelat."
+        ]
+      },
+      {
+        "tanya": "Saat Koko berkunjung ke Honai bersama teman, teman menyapa 'Welcome!'. Apa arti 'Welcome'?",
+        "opsi": [
+          "Selamat datang",
+          "Sampai jumpa",
+          "Selamat tidur"
+        ],
+        "kunci": "Selamat datang",
+        "hint": "Ucapan hangat ketika tamu tiba di rumah kita.",
+        "langkah": [
+          "Welcome berarti selamat datang.",
+          "Menyambut tamu dengan ramah adalah budaya baik."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-sains-0",
+    "soal": [
+      {
+        "tanya": "Di tengah rumah adat Joglo ada tiang utama yang menyangga atap. Berapa jumlah tiang utama (saka guru) di tengah Joglo?",
+        "opsi": [
+          "1 tiang",
+          "4 tiang",
+          "2 tiang"
+        ],
+        "kunci": "4 tiang",
+        "hint": "Jumlahnya sama dengan jumlah kaki meja persegi.",
+        "langkah": [
+          "Ada 4 tiang utama di tengah Joglo yang disebut saka guru.",
+          "Keempat tiang itu menyangga atap tengah yang tinggi."
+        ]
+      },
+      {
+        "tanya": "Bagian atap rumah Joglo mana yang letaknya paling tinggi?",
+        "opsi": [
+          "Bagian tangga",
+          "Bagian lantai",
+          "Bagian tengah atap"
+        ],
+        "kunci": "Bagian tengah atap",
+        "hint": "Atap Joglo naik tinggi di bagian tengah dibandingkan tepinya.",
+        "langkah": [
+          "Bagian tengah atap Joglo lebih tinggi daripada tepinya.",
+          "Bentuk ini membuat ruangan di bawahnya terasa lega."
+        ]
+      },
+      {
+        "tanya": "Tiang penyangga rumah Joglo dibuat dari kayu yang kuat. Dari mana asal bahan kayu?",
+        "opsi": [
+          "Dari batang pohon",
+          "Dari air laut",
+          "Dari awan putih"
+        ],
+        "kunci": "Dari batang pohon",
+        "hint": "Tumbuhan besar yang tumbuh di hutan atau kebun.",
+        "langkah": [
+          "Kayu berasal dari batang pohon yang keras dan kuat.",
+          "Karena itu kita harus ikut menanam pohon kembali."
+        ]
+      },
+      {
+        "tanya": "Saat hujan turun mengenai atap Joglo yang miring, ke mana air hujan mengalir?",
+        "opsi": [
+          "Naik terbang ke langit",
+          "Turun ke bawah menuju tanah",
+          "Diam membeku di atap"
+        ],
+        "kunci": "Turun ke bawah menuju tanah",
+        "hint": "Air selalu mengalir dari tempat tinggi ke tempat rendah.",
+        "langkah": [
+          "Bentuk atap miring membuat air hujan cepat mengalir turun.",
+          "Rumah di bawah atap pun tetap kering."
+        ]
+      },
+      {
+        "tanya": "Di pendopo Joglo yang luas dan terbuka, angin bertiup masuk pelan. Apa yang kita rasakan?",
+        "opsi": [
+          "Lantai menjadi basah semua",
+          "Ruangan jadi gelap sekali",
+          "Udara terasa sejuk"
+        ],
+        "kunci": "Udara terasa sejuk",
+        "hint": "Bayangkan saat angin sepoi-sepoi melewati teras rumah.",
+        "langkah": [
+          "Angin yang mengalir lancar membuat ruangan terasa sejuk dan segar.",
+          "Pendopo pun nyaman dipakai berkumpul bersama keluarga."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-nusantara-harmoni-0",
+    "soal": [
+      {
+        "tanya": "Di Rumah Betang yang panjang, beberapa keluarga tinggal bersama. Bagaimana cara mereka hidup rukun?",
+        "opsi": [
+          "Bekerja sama dan saling menghargai",
+          "Saling bertengkar tiap hari",
+          "Tidak mau menyapa tetangga"
+        ],
+        "kunci": "Bekerja sama dan saling menghargai",
+        "hint": "Sikap baik yang membuat rumah terasa damai dan nyaman.",
+        "langkah": [
+          "Tinggal bersama membutuhkan kerja sama dan saling menghormati.",
+          "Dengan rukun, semua keluarga merasa bahagia."
+        ]
+      },
+      {
+        "tanya": "Saat berpapasan dengan tetangga yang lebih tua di serambi Rumah Betang, apa yang sebaiknya anak lakukan?",
+        "opsi": [
+          "Berlari sambil menabrak",
+          "Tersenyum dan menyapa dengan sopan",
+          "Membuang muka"
+        ],
+        "kunci": "Tersenyum dan menyapa dengan sopan",
+        "hint": "Tanda hormat kepada orang yang lebih tua.",
+        "langkah": [
+          "Menyapa dengan senyum menunjukkan sopan santun.",
+          "Orang tua dan tetangga pun senang melihat anak ramah."
+        ]
+      },
+      {
+        "tanya": "Anak-anak di Rumah Betang bermain bersama di serambi. Setelah bermain, apa tugas mereka bersama?",
+        "opsi": [
+          "Menyembunyikan sandal teman",
+          "Meninggalkan mainan di depan pintu",
+          "Membereskan mainan agar serambi rapi"
+        ],
+        "kunci": "Membereskan mainan agar serambi rapi",
+        "hint": "Serambi dipakai berjalan banyak keluarga.",
+        "langkah": [
+          "Serambi yang rapi membuat semua penghuni berjalan aman.",
+          "Membereskan bersama melatih rasa tanggung jawab."
+        ]
+      },
+      {
+        "tanya": "Teman kita berasal dari daerah berbeda dan punya makanan khas berbeda. Sikap baik kita adalah apa?",
+        "opsi": [
+          "Menghormati dan menghargai budayanya",
+          "Mengejek makanannya",
+          "Tidak mau berteman dengannya"
+        ],
+        "kunci": "Menghormati dan menghargai budayanya",
+        "hint": "Indonesia indah karena beragam suku dan budayanya.",
+        "langkah": [
+          "Setiap daerah punya budaya yang unik dan patut dihargai.",
+          "Menghormati teman membuat kita punya banyak sahabat."
+        ]
+      },
+      {
+        "tanya": "Ketika warga Rumah Betang sedang membersihkan teras bersama, apa yang bisa dilakukan anak kecil?",
+        "opsi": [
+          "Menumpahkan air di lantai yang baru disapu",
+          "Membantu membuang sampah kertas ke keranjang sampah",
+          "Berteriak mengganggu orang bekerja"
+        ],
+        "kunci": "Membantu membuang sampah kertas ke keranjang sampah",
+        "hint": "Pilih bantuan ringan yang aman dilakukan anak usia dini.",
+        "langkah": [
+          "Memungut sampah ringan ikut meringankan kerja bakti.",
+          "Kebiasaan membantu melatih kepedulian sejak dini."
+        ]
+      }
+    ]
+  }
+]

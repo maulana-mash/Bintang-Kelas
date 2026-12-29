@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-kerajaan-angka-4",
+    "soal": [
+      {
+        "tanya": "Di Menara Dentang, lonceng kecil berdentang tiap 15 menit dan lonceng besar tiap 20 menit. Jika pukul 10.00 berdentang bersama, pukul berapakah keduanya berdentang bersama berikutnya?",
+        "opsi": [
+          "10.35",
+          "11.00",
+          "10.45"
+        ],
+        "kunci": "11.00",
+        "hint": "Cari KPK dari 15 dan 20 (dalam menit), lalu ubah ke jam.",
+        "langkah": [
+          "Kelipatan 15: 15, 30, 45, 60; kelipatan 20: 20, 40, 60.",
+          "KPK(15, 20) = 60 menit = 1 jam, sehingga 10.00 + 1 jam = 11.00."
+        ]
+      },
+      {
+        "tanya": "Karpet beludru di aula kerajaan berbentuk persegi panjang dengan luas 96 m2 dan lebar 8 meter. Berapa meter keliling karpet tersebut?",
+        "opsi": [
+          "48 meter",
+          "20 meter",
+          "40 meter"
+        ],
+        "kunci": "40 meter",
+        "hint": "Cari panjangnya dulu (96 : 8), baru hitung keliling = 2 x (panjang + lebar).",
+        "langkah": [
+          "Panjang = 96 : 8 = 12 meter.",
+          "Keliling = 2 x (12 + 8) = 2 x 20 = 40 meter."
+        ]
+      },
+      {
+        "tanya": "Koki istana menyiapkan 36 kue sus dan 54 kue lapis untuk dibungkus sama rata ke dalam bingkisan tamu. Berapa jumlah bingkisan paling banyak yang bisa dibuat?",
+        "opsi": [
+          "18 bingkisan",
+          "9 bingkisan",
+          "6 bingkisan"
+        ],
+        "kunci": "18 bingkisan",
+        "hint": "Cari faktor persekutuan terbesar (FPB) dari 36 dan 54.",
+        "langkah": [
+          "36 = 18 x 2 dan 54 = 18 x 3.",
+          "FPB(36, 54) = 18 bingkisan (tiap bingkisan berisi 2 kue sus dan 3 kue lapis)."
+        ]
+      },
+      {
+        "tanya": "Dari 100 undangan pesta kerajaan, sebanyak 7/10 bagian telah dikonfirmasi hadir. Berapa banyak tamu yang sudah mengonfirmasi hadir?",
+        "opsi": [
+          "7 tamu",
+          "70 tamu",
+          "30 tamu"
+        ],
+        "kunci": "70 tamu",
+        "hint": "Hitung 7/10 x 100 dengan membagi 100 oleh 10 dulu lalu kali 7.",
+        "langkah": [
+          "100 : 10 = 10.",
+          "7 x 10 = 70 tamu."
+        ]
+      },
+      {
+        "tanya": "Jam Menara Dentang menunjukkan pukul 04.00 tepat. Berapa derajat besar sudut tumpul yang dibentuk oleh kedua jarum jam?",
+        "opsi": [
+          "150 derajat",
+          "90 derajat",
+          "120 derajat"
+        ],
+        "kunci": "120 derajat",
+        "hint": "Setiap selisih 1 jam = 30 derajat; dari angka 12 ke angka 4 ada 4 bagian.",
+        "langkah": [
+          "4 bagian x 30 derajat = 120 derajat.",
+          "Karena lebih dari 90 derajat, sudut ini termasuk sudut tumpul."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-kata-4",
+    "soal": [
+      {
+        "tanya": "Di Teater Beludru, tokoh boneka Lumi digambarkan cermat dan sabar menghadapi masalah, sedangkan tokoh Gagak suka terburu-buru tanpa berpikir. Unsur cerita yang menggambarkan sifat tokoh itu disebut apa?",
+        "opsi": [
+          "Penokohan (watak)",
+          "Judul cerita",
+          "Daftar isi"
+        ],
+        "kunci": "Penokohan (watak)",
+        "hint": "Unsur intrinsik cerita yang menunjukkan karakter atau sifat para tokohnya.",
+        "langkah": [
+          "Penokohan menggambarkan sifat dan watak setiap tokoh dalam cerita.",
+          "Perbedaan watak Lumi dan Gagak menghidupkan alur cerita."
+        ]
+      },
+      {
+        "tanya": "Bacalah naskah panggung boneka: 'Penjaga istana mengunci gerbang perak sebelum matahari tenggelam.' Kata 'mengunci' berasal dari kata dasar apa?",
+        "opsi": [
+          "Gunci",
+          "Kunci",
+          "Unci"
+        ],
+        "kunci": "Kunci",
+        "hint": "Huruf 'k' diikuti vokal 'u' luluh ketika diberi awalan me-.",
+        "langkah": [
+          "Me- + kunci mengalami peluluhan huruf k menjadi 'mengunci'.",
+          "Kata dasarnya adalah 'kunci'."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat naskah teater yang menggunakan tanda petik ganda untuk kalimat langsung secara tepat?",
+        "opsi": [
+          "\"Lumi berseru,\" Mari kita cari petunjuk di tepi Danau Cermin!",
+          "Lumi berseru, Mari kita cari petunjuk di tepi Danau Cermin!",
+          "Lumi berseru, \"Mari kita cari petunjuk di tepi Danau Cermin!\""
+        ],
+        "kunci": "Lumi berseru, \"Mari kita cari petunjuk di tepi Danau Cermin!\"",
+        "hint": "Hanya ucapan langsung sang tokoh yang berada di dalam tanda petik ganda.",
+        "langkah": [
+          "Kalimat pengiring 'Lumi berseru,' berada di luar tanda petik, diikuti kutipan ucapan di dalam tanda petik.",
+          "Opsi pertama sesuai kaidah EYD V."
+        ]
+      },
+      {
+        "tanya": "Bacalah penggalan drama: 'Panggung teater itu sunyi senyap sebelum musik seruling menyapa telinga penonton.' Kata 'menyapa telinga' merupakan contoh majas apa?",
+        "opsi": [
+          "Personifikasi",
+          "Antitesis",
+          "Metafora"
+        ],
+        "kunci": "Personifikasi",
+        "hint": "Musik seruling diperlakukan seolah manusia yang bisa menyapa.",
+        "langkah": [
+          "Majas personifikasi menggambarkan bunyi musik seakan menyapa ramah penonton.",
+          "Hal ini menambah keindahan bahasa cerita."
+        ]
+      },
+      {
+        "tanya": "Pada cerita Teater Beludru, kesatria muda memilih mengembalikan mahkota emas yang ditemukannya di hutan daripada menyembunyikannya. Amanat tersirat cerita itu adalah apa?",
+        "opsi": [
+          "Hutan kerajaan sangat gelap di malam hari",
+          "Kejujuran lebih berharga daripada harta benda",
+          "Mahkota emas terbuat dari logam berat"
+        ],
+        "kunci": "Kejujuran lebih berharga daripada harta benda",
+        "hint": "Amanat tersirat adalah pelajaran moral yang kita simpulkan dari tindakan tokoh.",
+        "langkah": [
+          "Tindakan mengembalikan mahkota menunjukkan keluhuran sifat jujur.",
+          "Pesan moralnya mengajak pembaca selalu mengutamakan kejujuran."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-explorer-4",
+    "soal": [
+      {
+        "tanya": "At Dragon Gate, the guard tests Koko: 'The silver tower is taller than the gate, and the dragon tower is the tallest of all.' Which tower is the highest?",
+        "opsi": [
+          "The gate",
+          "The silver tower",
+          "The dragon tower"
+        ],
+        "kunci": "The dragon tower",
+        "hint": "Perhatikan bentuk superlatif '-est' ('the tallest of all' = paling tinggi dari semuanya).",
+        "langkah": [
+          "Tallest berarti paling tinggi.",
+          "Jadi menara naga (dragon tower) adalah yang paling tinggi."
+        ]
+      },
+      {
+        "tanya": "Read the palace invitation: 'The puppet show begins at a quarter past seven in the evening.' Pukul berapakah pertunjukan boneka dimulai?",
+        "opsi": [
+          "19.15",
+          "19.45",
+          "07.30"
+        ],
+        "kunci": "19.15",
+        "hint": "Seven in the evening = pukul 19.00; 'a quarter past' = lewat 15 menit.",
+        "langkah": [
+          "7.15 malam ditulis 19.15 dalam format 24 jam.",
+          "Quarter past berarti lewat seperempat jam."
+        ]
+      },
+      {
+        "tanya": "Complete the royal guard's description: 'The musicians ... playing soft flutes in the velvet theater now.'",
+        "opsi": [
+          "is",
+          "are",
+          "does"
+        ],
+        "kunci": "are",
+        "hint": "Subjeknya jamak ('The musicians') dan kegiatan sedang berlangsung ('playing ... now').",
+        "langkah": [
+          "Subjek jamak memakai 'are' pada Present Continuous Tense.",
+          "'Are playing' artinya sedang memainkan."
+        ]
+      },
+      {
+        "tanya": "The guard asks Koko for the opposite of 'noisy' to keep the theater peaceful. Which English word means 'tenang atau hening'?",
+        "opsi": [
+          "Warm",
+          "Quick",
+          "Quiet"
+        ],
+        "kunci": "Quiet",
+        "hint": "Noisy berarti berisik; kebalikannya dipakai saat meminta penonton tenang.",
+        "langkah": [
+          "Quiet berarti tenang atau sunyi.",
+          "Quick berarti cepat dan warm berarti hangat."
+        ]
+      },
+      {
+        "tanya": "Choose the polite English question to ask the guard for directions to the Round Table hall.",
+        "opsi": [
+          "Excuse me, could you tell me the way to the Round Table hall?",
+          "Show me the hall right now!",
+          "Why is the table round?"
+        ],
+        "kunci": "Excuse me, could you tell me the way to the Round Table hall?",
+        "hint": "Awali dengan 'Excuse me' dan gunakan 'could you...' agar sopan.",
+        "langkah": [
+          "'Excuse me, could you tell me the way to...?' adalah ungkapan baku menanyakan arah secara santun.",
+          "Penjaga gerbang akan menjawab dengan ramah."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-sains-4",
+    "soal": [
+      {
+        "tanya": "Di Danau Cermin, pantulan bulan tampak utuh saat air diam dan menjadi kabur saat air bergelombang. Apa nama kedua jenis pemantulan cahaya tersebut berturut-turut?",
+        "opsi": [
+          "Pembiasan dan penguapan",
+          "Pemantulan teratur dan pemantulan baur (difus)",
+          "Konduksi dan radiasi"
+        ],
+        "kunci": "Pemantulan teratur dan pemantulan baur (difus)",
+        "hint": "Permukaan rata menghasilkan pantulan teratur, sedangkan permukaan bergelombang menyebarkan pantulan.",
+        "langkah": [
+          "Permukaan air tenang dan cermin datar menghasilkan pemantulan teratur (bayangan jelas).",
+          "Permukaan beriak menghasilkan pemantulan baur karena arah berkas pantul menyebar."
+        ]
+      },
+      {
+        "tanya": "Di aula istana terdapat cermin datar, cermin cekung pada lampu sorot panggung, dan cermin cembung di tikungan halaman. Cermin manakah yang biasa dipasang di tikungan jalan atau spion agar pandangan lebih luas?",
+        "opsi": [
+          "Kaca buram",
+          "Cermin datar tipis",
+          "Cermin cembung"
+        ],
+        "kunci": "Cermin cembung",
+        "hint": "Sifat bayangannya maya, tegak, dan diperkecil sehingga area tangkapan pandangnya luas.",
+        "langkah": [
+          "Cermin cembung menyebarkan cahaya sehingga memperluas bidang pandang pengemudi.",
+          "Cermin cekung justru memusatkan cahaya seperti pada senter dan lampu sorot."
+        ]
+      },
+      {
+        "tanya": "Koko melihat dasar kolam dangkal Danau Cermin tampak lebih dangkal daripada kedalaman aslinya. Sifat cahaya apakah yang menyebabkan kesan optik itu?",
+        "opsi": [
+          "Pembiasan cahaya saat berpindah antara air dan udara",
+          "Penguraian warna pelangi",
+          "Cahaya berhenti bergerak di air"
+        ],
+        "kunci": "Pembiasan cahaya saat berpindah antara air dan udara",
+        "hint": "Sifat cahaya yang sama yang membuat pensil di gelas air tampak bengkok.",
+        "langkah": [
+          "Perbedaan kerapatan optik air dan udara membelokkan arah rambat cahaya (pembiasan).",
+          "Akibatnya dasar kolam jernih terlihat lebih dangkal dari sebenarnya."
+        ]
+      },
+      {
+        "tanya": "Pemusik istana memainkan gitar petik dan seruling tiup. Apa perbedaan sumber getaran bunyi pada kedua alat musik itu?",
+        "opsi": [
+          "Keduanya menghasilkan bunyi dari getaran air",
+          "Gitar menghasilkan bunyi dari getaran senar, sedangkan seruling dari getaran kolom udara",
+          "Gitar ditiup dan seruling dipukul"
+        ],
+        "kunci": "Gitar menghasilkan bunyi dari getaran senar, sedangkan seruling dari getaran kolom udara",
+        "hint": "Perhatikan bagian yang bergetar saat gitar dipetik dibandingkan saat seruling ditiup.",
+        "langkah": [
+          "Alat musik dawai (gitar) berbunyi karena senar bergetar.",
+          "Alat musik tiup (seruling) berbunyi karena kolom udara di dalam pipa bergetar."
+        ]
+      },
+      {
+        "tanya": "Pada pertunjukan wayang atau boneka bayangan di Teater Beludru, cahaya lampu membentuk bayangan tajam di layar. Sifat benda boneka apakah yang diperlukan agar bayangan tampak gelap tegas?",
+        "opsi": [
+          "Gas tidak berwarna",
+          "Benda bening transparan",
+          "Benda gelap (tidak tembus cahaya)"
+        ],
+        "kunci": "Benda gelap (tidak tembus cahaya)",
+        "hint": "Kaca bening meneruskan cahaya sehingga tidak membentuk bayangan pekat.",
+        "langkah": [
+          "Benda gelap (opak) seperti kulit atau karton tebal menghalangi seluruh berkas cahaya.",
+          "Bagian belakang benda gelap yang tidak terkena cahaya membentuk bayangan tajam."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-harmoni-4",
+    "soal": [
+      {
+        "tanya": "Di Meja Bundar, para tamu sepakat memilih susunan acara dengan mufakat. Apa arti istilah 'mufakat' dalam sila keempat Pancasila?",
+        "opsi": [
+          "Kesepakatan bersama yang dicapai melalui musyawarah secara sukarela",
+          "Keputusan sepihak dari orang paling kuat",
+          "Pertengkaran pendapat tanpa akhir"
+        ],
+        "kunci": "Kesepakatan bersama yang dicapai melalui musyawarah secara sukarela",
+        "hint": "Mufakat adalah tujuan utama bermusyawarah.",
+        "langkah": [
+          "Musyawarah untuk mufakat mengutamakan kesepahaman bersama dibanding sekadar menang-kalah.",
+          "Jika mufakat belum tercapai setelah dialog, barulah ditempuh pemungutan suara secara adil."
+        ]
+      },
+      {
+        "tanya": "Indonesia memiliki banyak kerajaan bersejarah seperti Kutai, Sriwijaya, Majapahit, Samudra Pasai, hingga Mataram yang mewariskan situs sejarah. Apa peran siswa kelas 4 dalam menghargai peninggalan sejarah tersebut?",
+        "opsi": [
+          "Menganggap sejarah masa lalu tidak ada gunanya",
+          "Mempelajari kisah teladannya dan ikut menjaga kelestarian situs sejarah saat berkunjung",
+          "Mencoret batu candi sebagai tanda kunjungan"
+        ],
+        "kunci": "Mempelajari kisah teladannya dan ikut menjaga kelestarian situs sejarah saat berkunjung",
+        "hint": "Peninggalan sejarah adalah bukti peradaban luhur bangsa kita.",
+        "langkah": [
+          "Menghargai sejarah menumbuhkan rasa bangga dan cinta tanah air.",
+          "Menjaga kebersihan dan keutuhan situs adalah kewajiban setiap pengunjung."
+        ]
+      },
+      {
+        "tanya": "Semboyan 'Bhinneka Tunggal Ika' diambil dari kitab Sutasoma karya Mpu Tantular pada masa Kerajaan Majapahit. Apa pesan utama semboyan tersebut bagi kehidupan berbangsa hari ini?",
+        "opsi": [
+          "Hanya satu budaya yang boleh ditampilkan di sekolah",
+          "Semua daerah harus menghapus bahasa daerahnya",
+          "Meski berbeda suku, agama, bahasa, dan budaya, seluruh rakyat Indonesia tetap satu kesatuan bangsa"
+        ],
+        "kunci": "Meski berbeda suku, agama, bahasa, dan budaya, seluruh rakyat Indonesia tetap satu kesatuan bangsa",
+        "hint": "Semboyan ini tertera pada pita yang dicengkeram Garuda Pancasila.",
+        "langkah": [
+          "Keberagaman adalah anugerah yang justru memperkaya kekuatan bangsa.",
+          "Persatuan terjaga melalui sikap toleransi dan saling menghargai."
+        ]
+      },
+      {
+        "tanya": "Dalam musyawarah pemilihan acara pentas seni sekolah, kelompok kecil mengajukan ide pentas musik daerah yang belum populer. Bagaimana sikap demokratis ketua rapat?",
+        "opsi": [
+          "Tetap mencatat dan membahas ide kelompok kecil secara setara dengan ide kelompok besar",
+          "Langsung mencoret ide mereka karena anggotanya sedikit",
+          "Menertawakan ide musik daerah di depan rapat"
+        ],
+        "kunci": "Tetap mencatat dan membahas ide kelompok kecil secara setara dengan ide kelompok besar",
+        "hint": "Demokrasi Pancasila menjamin suara minoritas tetap dihargai dan didengarkan.",
+        "langkah": [
+          "Setiap peserta musyawarah memiliki hak bicara dan penghargaan yang sama.",
+          "Ide unik justru sering memperkaya acara pentas seni sekolah."
+        ]
+      },
+      {
+        "tanya": "Ketika menghadiri acara adat atau perayaan hari besar agama teman yang berbeda keyakinan, sikap toleransi yang tepat adalah apa?",
+        "opsi": [
+          "Mengganggu jalannya acara dengan suara bising",
+          "Menghormati pelaksanaan acara mereka dengan tertib dan menjaga kerukunan bertetangga",
+          "Mengejek tradisi yang berbeda dari kebiasaan kita"
+        ],
+        "kunci": "Menghormati pelaksanaan acara mereka dengan tertib dan menjaga kerukunan bertetangga",
+        "hint": "Toleransi adalah menghormati perbedaan tanpa merendahkan siapa pun.",
+        "langkah": [
+          "Saling menghormati antarumat beragama dan antarsuku mengamalkan sila pertama dan ketiga.",
+          "Lingkungan masyarakat pun damai dan sejahtera."
+        ]
+      }
+    ]
+  }
+]

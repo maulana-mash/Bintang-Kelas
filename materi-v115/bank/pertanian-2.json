@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-pertanian-angka-2",
+    "soal": [
+      {
+        "tanya": "Di Kincir Emas, Koko mengisi 5 karung beras. Berat setiap karung adalah 3 kilogram. Berapa kilogram berat seluruh beras itu?",
+        "opsi": [
+          "12 kg",
+          "15 kg",
+          "18 kg"
+        ],
+        "kunci": "15 kg",
+        "hint": "Hitung 5 x 3 dengan menjumlahkan 3 sebanyak lima kali.",
+        "langkah": [
+          "5 x 3 = 3 + 3 + 3 + 3 + 3.",
+          "Hasilnya adalah 15 kilogram."
+        ]
+      },
+      {
+        "tanya": "Petani memanen 48 buah jeruk di kebun barat dan 35 buah jeruk di kebun timur. Berapa jumlah semua buah jeruk yang dipanen?",
+        "opsi": [
+          "73 buah",
+          "81 buah",
+          "83 buah"
+        ],
+        "kunci": "83 buah",
+        "hint": "Jumlahkan satuan 8 + 5 = 13 lalu simpan 1 puluhan.",
+        "langkah": [
+          "Satuan: 8 + 5 = 13 (tulis 3 simpan 1).",
+          "Puluhan: 4 + 3 + 1 = 8, jadi 83 buah jeruk."
+        ]
+      },
+      {
+        "tanya": "Pipi membawa 36 tomat segar yang akan dimasukkan sama banyak ke dalam 6 keranjang kecil. Berapa tomat di setiap keranjang?",
+        "opsi": [
+          "6 tomat",
+          "5 tomat",
+          "7 tomat"
+        ],
+        "kunci": "6 tomat",
+        "hint": "Cari bilangan yang jika dikalikan 6 hasilnya tepat 36.",
+        "langkah": [
+          "36 : 6 = 6.",
+          "Tiap keranjang berisi 6 tomat segar."
+        ]
+      },
+      {
+        "tanya": "Berat 1 kilogram wortel sama dengan berapa ons (hektogram)?",
+        "opsi": [
+          "100 ons",
+          "10 ons",
+          "5 ons"
+        ],
+        "kunci": "10 ons",
+        "hint": "Pada timbangan pasar tradisional, 1 kg setara sepuluh satuan ons.",
+        "langkah": [
+          "1 kg = 1.000 gram, dan 1 ons = 100 gram.",
+          "Jadi 1 kg = 10 ons."
+        ]
+      },
+      {
+        "tanya": "Di Pasar Pelangi, harga 1 ikat bayam Rp2.500 dan 1 ikat kangkung Rp2.500. Jika Koko membayar dengan selembar uang Rp10.000, berapa uang kembaliannya?",
+        "opsi": [
+          "Rp6.000",
+          "Rp4.000",
+          "Rp5.000"
+        ],
+        "kunci": "Rp5.000",
+        "hint": "Jumlahkan harga kedua ikat sayur dulu (Rp2.500 + Rp2.500), lalu kurangkan dari Rp10.000.",
+        "langkah": [
+          "Total belanja: Rp2.500 + Rp2.500 = Rp5.000.",
+          "Kembalian: Rp10.000 - Rp5.000 = Rp5.000."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-kata-2",
+    "soal": [
+      {
+        "tanya": "Lengkapi kalimat cerita Pohon Pendongeng: 'Daun pohon apel itu bergoyang ... tertiup angin sore.' Kata keterangan cara yang tepat adalah apa?",
+        "opsi": [
+          "pelan-pelan",
+          "berwarna biru",
+          "sepuluh buah"
+        ],
+        "kunci": "pelan-pelan",
+        "hint": "Pilih kata yang menggambarkan bagaimana gerakan daun saat angin sepoi-sepoi.",
+        "langkah": [
+          "'Bergoyang pelan-pelan' menjelaskan cara gerak daun tertiup angin sore.",
+          "Dua pilihan lain menjelaskan warna dan jumlah."
+        ]
+      },
+      {
+        "tanya": "Bacalah teks singkat ini: 'Setiap pagi kakek menyiangi rumput liar di kebun cabai. Setelah bersih, kakek memberi pupuk kompos.' Apa pekerjaan kakek sesudah menyiangi rumput?",
+        "opsi": [
+          "Memanen padi di sawah",
+          "Memberi pupuk kompos",
+          "Membuat layang-layang"
+        ],
+        "kunci": "Memberi pupuk kompos",
+        "hint": "Lihat kegiatan yang disebutkan di kalimat kedua.",
+        "langkah": [
+          "Kalimat kedua menyebut setelah bersih, kakek memberi pupuk kompos.",
+          "Pupuk kompos membantu menyuburkan tanah kebun."
+        ]
+      },
+      {
+        "tanya": "Pada kalimat 'Petani memanen padi di sawah.', kata 'sawah' merupakan keterangan apa?",
+        "opsi": [
+          "Kata sifat",
+          "Keterangan waktu",
+          "Keterangan tempat"
+        ],
+        "kunci": "Keterangan tempat",
+        "hint": "Frasa 'di sawah' menjawab pertanyaan 'di mana'.",
+        "langkah": [
+          "Sawah menunjukkan lokasi tempat petani memanen padi.",
+          "Oleh karena itu 'di sawah' adalah keterangan tempat."
+        ]
+      },
+      {
+        "tanya": "Tanah yang gembur dan kaya zat makanan membuat tanaman tumbuh subur. Lawan kata dari 'subur' pada tanah adalah apa?",
+        "opsi": [
+          "Gersang atau tandus",
+          "Basah",
+          "Hijau"
+        ],
+        "kunci": "Gersang atau tandus",
+        "hint": "Keadaan tanah kering yang sulit ditumbuhi tanaman.",
+        "langkah": [
+          "Subur berarti mudah ditumbuhi tanaman dengan baik.",
+          "Lawan katanya adalah gersang atau tandus."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat petunjuk merawat tanaman di pot yang paling jelas dan berurutan?",
+        "opsi": [
+          "Tutup pot rapat dengan kardus gelap lalu siram setiap lima menit.",
+          "Siram tanah secukupnya setiap pagi dan letakkan pot di tempat bercahaya matahari.",
+          "Cabut akarnya setiap hari agar mudah dilihat."
+        ],
+        "kunci": "Siram tanah secukupnya setiap pagi dan letakkan pot di tempat bercahaya matahari.",
+        "hint": "Pilih petunjuk yang benar secara bahasa maupun fakta perawatan tanaman.",
+        "langkah": [
+          "Tanaman butuh air secukupnya dan sinar matahari agar sehat.",
+          "Kalimat pertama jelas, singkat, dan langsung bisa dipraktikkan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-explorer-2",
+    "soal": [
+      {
+        "tanya": "At Rainbow Market, the first buyer asks: 'How much is one melon?' What does 'How much' ask about here?",
+        "opsi": [
+          "Bentuk daun melon",
+          "Warna kulit melon",
+          "Harga satu buah melon"
+        ],
+        "kunci": "Harga satu buah melon",
+        "hint": "Pertanyaan yang sering diucapkan pembeli di pasar sebelum membayar.",
+        "langkah": [
+          "'How much is ...?' dipakai untuk menanyakan harga sebuah barang.",
+          "Pembeli ingin tahu harga satu buah melon."
+        ]
+      },
+      {
+        "tanya": "Koko arranges 19 fresh tomatoes in a basket. How do you say 19 in English?",
+        "opsi": [
+          "Nineteen",
+          "Ninety",
+          "Nine"
+        ],
+        "kunci": "Nineteen",
+        "hint": "Nine (9) ditambah akhiran belasan (-teen).",
+        "langkah": [
+          "Nine = 9, nineteen = 19, ninety = 90.",
+          "Jadi 19 tomat segar adalah nineteen fresh tomatoes."
+        ]
+      },
+      {
+        "tanya": "Read the market dialogue: Buyer: 'I want two bananas and one papaya.' How many fruits does the buyer want in total?",
+        "opsi": [
+          "Two fruits",
+          "Three fruits",
+          "Four fruits"
+        ],
+        "kunci": "Three fruits",
+        "hint": "Tambahkan jumlah pisang (two) dengan jumlah pepaya (one).",
+        "langkah": [
+          "Two (2) + one (1) = three (3).",
+          "Total pembeli ingin 3 buah (three fruits)."
+        ]
+      },
+      {
+        "tanya": "The buyer smiles and says: 'These mangoes are very fresh!' What does 'fresh' mean in Indonesian?",
+        "opsi": [
+          "Asin",
+          "Layu",
+          "Segar"
+        ],
+        "kunci": "Segar",
+        "hint": "Ciri buah dan sayur yang baru dipetik dari kebun.",
+        "langkah": [
+          "Fresh berarti segar.",
+          "Buah segar baik untuk kesehatan tubuh."
+        ]
+      },
+      {
+        "tanya": "Complete Koko's polite farewell to the buyer after shopping: 'Thank you! Please ... again!'",
+        "opsi": [
+          "come",
+          "chair",
+          "yellow"
+        ],
+        "kunci": "come",
+        "hint": "Kata kerja bahasa Inggris yang berarti datang.",
+        "langkah": [
+          "'Please come again!' artinya silakan datang kembali.",
+          "Ucapan ini ramah dipakai saat melayani pembeli."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-sains-2",
+    "soal": [
+      {
+        "tanya": "Di Rumah Embun, Koko melihat titik-titik air terbentuk di permukaan dalam kaca rumah bibit pada pagi yang sejuk. Perubahan wujud dari uap gas menjadi titik air cair itu disebut apa?",
+        "opsi": [
+          "Membeku",
+          "Mengembun",
+          "Mencair"
+        ],
+        "kunci": "Mengembun",
+        "hint": "Uap air di udara berubah menjadi tetesan embun saat menyentuh kaca dingin.",
+        "langkah": [
+          "Mengembun adalah perubahan wujud dari gas menjadi cair.",
+          "Contoh lainnya adalah titik air di luar gelas berisi es."
+        ]
+      },
+      {
+        "tanya": "Koko mengamati kincir angin di ladang berputar kencang saat angin sore bertiup. Energi alam apakah yang menggerakkan baling-baling Kincir Emas?",
+        "opsi": [
+          "Energi listrik baterai",
+          "Energi bunyi",
+          "Energi angin"
+        ],
+        "kunci": "Energi angin",
+        "hint": "Udara yang bergerak mendorong sudu-sudu kincir hingga berputar.",
+        "langkah": [
+          "Kincir angin memanfaatkan energi gerak dari tiupan angin.",
+          "Putaran kincir membantu menggiling biji-bijian."
+        ]
+      },
+      {
+        "tanya": "Petani membuat pupuk kompos dari daun-daun gugur dan sisa sayur kebun. Apa manfaat pupuk kompos bagi tanaman?",
+        "opsi": [
+          "Menyuburkan tanah dan menambah zat hara alami",
+          "Membuat tanah menjadi keras seperti batu",
+          "Menghilangkan air dari dalam tanah"
+        ],
+        "kunci": "Menyuburkan tanah dan menambah zat hara alami",
+        "hint": "Pupuk organik adalah makanan tambahan yang menyehatkan tanah kebun.",
+        "langkah": [
+          "Kompos mengembalikan unsur hara ke dalam tanah.",
+          "Pengolahan daun gugur jadi kompos juga mengurangi sampah."
+        ]
+      },
+      {
+        "tanya": "Tanaman sayur seperti bayam dan kangkung menghasilkan daun segar, sedangkan singkong dan kentang menyimpan cadangan makanannya di dalam tanah. Bagian apakah yang kita makan dari bayam?",
+        "opsi": [
+          "Akar kayunya yang keras",
+          "Daun dan batang mudanya",
+          "Kulit bijinya"
+        ],
+        "kunci": "Daun dan batang mudanya",
+        "hint": "Ingat bentuk sayur bening bayam yang biasa dimasak di rumah.",
+        "langkah": [
+          "Bayam dan kangkung adalah sayuran yang dimanfaatkan daun serta batang mudanya.",
+          "Sayuran hijau kaya vitamin dan mineral."
+        ]
+      },
+      {
+        "tanya": "Mengapa petani membuat parit atau saluran kecil di antara bedengan tanaman sayur saat musim hujan?",
+        "opsi": [
+          "Agar jalan kebun tidak bisa dilewati",
+          "Agar seluruh tanaman terendam air dalam",
+          "Agar kelebihan air hujan dapat mengalir keluar dan akar tidak busuk tergenang"
+        ],
+        "kunci": "Agar kelebihan air hujan dapat mengalir keluar dan akar tidak busuk tergenang",
+        "hint": "Tanaman butuh air cukup, tetapi genangan terlalu lama merusak akar.",
+        "langkah": [
+          "Saluran air mengatur aliran hujan agar tanah tetap lembap tanpa becek berlebihan.",
+          "Akar tanaman pun tetap sehat bernapas."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-pertanian-harmoni-2",
+    "soal": [
+      {
+        "tanya": "Di Titian Bebek, Koko membuka jalan agar rombongan induk dan anak bebek bisa lewat dengan selamat. Sikap menyayangi hewan di sekitar kita sesuai dengan nilai sila keberapa?",
+        "opsi": [
+          "Sila kedua tentang kemanusiaan dan kasih sayang",
+          "Sikap acuh tak acuh",
+          "Sikap tergesa-gesa"
+        ],
+        "kunci": "Sila kedua tentang kemanusiaan dan kasih sayang",
+        "hint": "Menyayangi sesama makhluk ciptaan Tuhan mencerminkan adab yang mulia.",
+        "langkah": [
+          "Sila kedua mengajarkan kita bersikap adil, beradab, dan penuh kasih sayang.",
+          "Melindungi hewan kecil adalah contoh nyata perilaku beradab."
+        ]
+      },
+      {
+        "tanya": "Di Pasar Pelangi ada pedagang sayur, pedagang buah, dan pembeli dari berbagai kampung. Bagaimana sikap sopan saat berbelanja bersama orang tua?",
+        "opsi": [
+          "Meremas-remas buah matang lalu meninggalkannya",
+          "Menyapa ramah, tidak menyentuh buah dengan kasar, dan mengantre saat membayar",
+          "Berlari kencang di lorong pasar yang sempit"
+        ],
+        "kunci": "Menyapa ramah, tidak menyentuh buah dengan kasar, dan mengantre saat membayar",
+        "hint": "Buah yang ditekan kasar cepat memar dan merugikan pedagang.",
+        "langkah": [
+          "Sopan santun di pasar menghargai jerih payah pedagang.",
+          "Mengantre saat membayar menjaga ketertiban bersama."
+        ]
+      },
+      {
+        "tanya": "Saat piket menyiram kebun sekolah, seorang teman merasa kelelahan karena membawa ember yang terlalu penuh. Apa bantuan yang tepat dilakukan Koko?",
+        "opsi": [
+          "Menambahkan air lagi ke embernya",
+          "Menertawakannya karena tidak kuat",
+          "Membagi air ke dua ember kecil lalu mengangkatnya bersama-sama"
+        ],
+        "kunci": "Membagi air ke dua ember kecil lalu mengangkatnya bersama-sama",
+        "hint": "Meringankan beban teman membuat pekerjaan aman dan cepat selesai.",
+        "langkah": [
+          "Saling tolong-menolong mencegah kelelahan dan air tumpah.",
+          "Kebun sekolah tetap tersiram dengan gembira."
+        ]
+      },
+      {
+        "tanya": "Di desa pertanian, hasil panen warga dikumpulkan sebagian untuk membantu tetangga yang terkena musibah banjir. Nilai luhur apakah yang tampak pada kegiatan itu?",
+        "opsi": [
+          "Kepedulian sosial dan gotong royong",
+          "Sikap iri hati",
+          "Persaingan antarwarga"
+        ],
+        "kunci": "Kepedulian sosial dan gotong royong",
+        "hint": "Membantu sesama yang tertimpa musibah mempererat persaudaraan.",
+        "langkah": [
+          "Berbagi kepada warga yang membutuhkan adalah wujud nyata solidaritas.",
+          "Musibah terasa lebih ringan saat dihadapi bersama."
+        ]
+      },
+      {
+        "tanya": "Setelah ikut membantu orang tua berkebun di halaman rumah, mengapa kita perlu mengembalikan sekop kecil dan mencuci tangan dengan sabun?",
+        "opsi": [
+          "Agar tidak usah membantu berkebun lagi",
+          "Agar alat tetap awet rapi dan tangan bersih dari kuman tanah",
+          "Agar tanah di halaman hilang"
+        ],
+        "kunci": "Agar alat tetap awet rapi dan tangan bersih dari kuman tanah",
+        "hint": "Tanggung jawab pada alat dan kebersihan diri sama pentingnya.",
+        "langkah": [
+          "Merapikan alat selesai dipakai adalah sikap disiplin.",
+          "Mencuci tangan menjaga tubuh tetap sehat."
+        ]
+      }
+    ]
+  }
+]

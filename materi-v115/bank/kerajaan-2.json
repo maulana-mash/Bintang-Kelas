@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-kerajaan-angka-2",
+    "soal": [
+      {
+        "tanya": "Di Menara Dentang, lonceng persiapan pesta berbunyi pukul 15.00 dan pesta dimulai pukul 15.30. Berapa menit jarak waktu antara lonceng persiapan dan dimulainya pesta?",
+        "opsi": [
+          "15 menit",
+          "30 menit",
+          "60 menit"
+        ],
+        "kunci": "30 menit",
+        "hint": "Lihat angka menit pada pukul 15.30.",
+        "langkah": [
+          "Dari pukul 15.00 ke pukul 15.30 selisihnya adalah 30 menit (setengah jam).",
+          "Pada pukul 15.30 jarum panjang menunjuk angka 6."
+        ]
+      },
+      {
+        "tanya": "Pesta kerajaan berlangsung selama 2 jam dimulai pukul 16.00. Pukul berapakah pesta itu selesai?",
+        "opsi": [
+          "Pukul 19.00",
+          "Pukul 17.00",
+          "Pukul 18.00"
+        ],
+        "kunci": "Pukul 18.00",
+        "hint": "Tambahkan 2 jam pada angka 16.",
+        "langkah": [
+          "16 + 2 = 18.",
+          "Jadi pesta kerajaan selesai pada pukul 18.00."
+        ]
+      },
+      {
+        "tanya": "Di aula istana disiapkan 6 meja bundar. Setiap meja dikelilingi 6 kursi tamu. Berapa jumlah seluruh kursi di aula?",
+        "opsi": [
+          "36 kursi",
+          "30 kursi",
+          "42 kursi"
+        ],
+        "kunci": "36 kursi",
+        "hint": "Hitung perkalian 6 x 6.",
+        "langkah": [
+          "6 x 5 = 30, lalu tambah 6 lagi menjadi 36.",
+          "Total ada 36 kursi tamu."
+        ]
+      },
+      {
+        "tanya": "Sebanyak 25 mahkota kertas dibagikan sama rata kepada 5 kelompok anak tamu kerajaan. Berapa mahkota kertas yang diterima tiap kelompok?",
+        "opsi": [
+          "4 mahkota",
+          "5 mahkota",
+          "6 mahkota"
+        ],
+        "kunci": "5 mahkota",
+        "hint": "Cari bilangan yang jika dikalikan 5 hasilnya 25.",
+        "langkah": [
+          "25 : 5 = 5.",
+          "Setiap kelompok menerima 5 mahkota kertas."
+        ]
+      },
+      {
+        "tanya": "Di taman istana ada 64 bunga mawar putih dan 28 bunga mawar merah. Berapa jumlah semua bunga mawar di taman itu?",
+        "opsi": [
+          "82 bunga",
+          "94 bunga",
+          "92 bunga"
+        ],
+        "kunci": "92 bunga",
+        "hint": "Jumlahkan satuan 4 + 8 = 12 lalu simpan 1 ke puluhan.",
+        "langkah": [
+          "Satuan: 4 + 8 = 12 (tulis 2 simpan 1).",
+          "Puluhan: 6 + 2 + 1 = 9, hasilnya 92 bunga mawar."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-kata-2",
+    "soal": [
+      {
+        "tanya": "Di Teater Beludru, pementasan bercerita tentang seekor burung hantu Lumi yang rajin membaca peta untuk menolong kelinci tersesat. Siapakah tokoh yang ditolong Lumi?",
+        "opsi": [
+          "Kelinci yang tersesat",
+          "Penjaga gerbang",
+          "Koki istana"
+        ],
+        "kunci": "Kelinci yang tersesat",
+        "hint": "Baca bagian akhir kalimat pertama dengan cermat.",
+        "langkah": [
+          "Lumi adalah tokoh penolong dan kelinci tersesat adalah tokoh yang ditolong.",
+          "Keduanya adalah tokoh penting dalam pementasan."
+        ]
+      },
+      {
+        "tanya": "Bacalah kalimat dialog panggung boneka: 'Terima kasih, Lumi! Berkat bantuanmu aku bisa pulang.' Ungkapan apakah yang diucapkan kelinci?",
+        "opsi": [
+          "Ungkapan permintaan maaf",
+          "Ungkapan terima kasih",
+          "Kalimat larangan"
+        ],
+        "kunci": "Ungkapan terima kasih",
+        "hint": "Lihat dua kata pertama pada dialog tersebut.",
+        "langkah": [
+          "Kelinci mengucapkan terima kasih sebagai rasa syukur atas pertolongan Lumi.",
+          "Membiasakan terima kasih adalah sopan santun yang baik."
+        ]
+      },
+      {
+        "tanya": "Pada papan pengumuman Teater Beludru tertulis: 'Pertunjukan boneka dimulai pada hari Minggu pukul sepuluh pagi.' Kapan pertunjukan itu dimulai?",
+        "opsi": [
+          "Hari Minggu pukul 08.00",
+          "Hari Sabtu pukul 10.00",
+          "Hari Minggu pukul 10.00"
+        ],
+        "kunci": "Hari Minggu pukul 10.00",
+        "hint": "Cocokkan nama hari dan jam yang tertulis pada papan.",
+        "langkah": [
+          "Pengumuman menyebutkan hari Minggu pukul sepuluh pagi (10.00).",
+          "Membaca teliti mencegah kita salah datang."
+        ]
+      },
+      {
+        "tanya": "Lumi dikenal sebagai burung hantu yang bijak. Persamaan arti (sinonim) dari kata 'bijak' adalah apa?",
+        "opsi": [
+          "Pandai dan arif mengambil keputusan",
+          "Ceroboh dan terburu-buru",
+          "Pemalas"
+        ],
+        "kunci": "Pandai dan arif mengambil keputusan",
+        "hint": "Orang bijak selalu berpikir tenang sebelum bertindak.",
+        "langkah": [
+          "Bijak berarti arif, pandai, dan hati-hati dalam mengambil keputusan.",
+          "Ceroboh adalah lawan katanya."
+        ]
+      },
+      {
+        "tanya": "Susun kata acak berikut menjadi kalimat yang baik: 'bertepuk tangan - penonton - selesai - setelah - cerita'.",
+        "opsi": [
+          "Cerita bertepuk tangan setelah penonton selesai.",
+          "Penonton bertepuk tangan setelah cerita selesai.",
+          "Selesai penonton cerita bertepuk tangan setelah."
+        ],
+        "kunci": "Penonton bertepuk tangan setelah cerita selesai.",
+        "hint": "Pelaku yang bisa bertepuk tangan adalah 'Penonton'.",
+        "langkah": [
+          "Subjek adalah Penonton, kegiatannya bertepuk tangan, waktunya setelah cerita selesai.",
+          "Susunan bakunya: Penonton bertepuk tangan setelah cerita selesai."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-explorer-2",
+    "soal": [
+      {
+        "tanya": "At Dragon Gate, the guard asks for a password: 'What is the English word for istana?' Which word should Koko say?",
+        "opsi": [
+          "School",
+          "Market",
+          "Palace"
+        ],
+        "kunci": "Palace",
+        "hint": "Market berarti pasar dan school berarti sekolah.",
+        "langkah": [
+          "Palace dalam bahasa Inggris berarti istana.",
+          "Silver Palace artinya Istana Perak."
+        ]
+      },
+      {
+        "tanya": "The guard gives Koko a riddle: 'I shine in the night sky and look round when full. What am I?'",
+        "opsi": [
+          "The moon",
+          "The chair",
+          "The shoe"
+        ],
+        "kunci": "The moon",
+        "hint": "Benda langit malam yang tampak bulat saat purnama.",
+        "langkah": [
+          "Night sky = langit malam, round when full = bulat saat penuh.",
+          "Jawabannya adalah the moon (bulan)."
+        ]
+      },
+      {
+        "tanya": "The palace hall has 16 silver lamps. How do you read 16 in English?",
+        "opsi": [
+          "Sixty",
+          "Sixteen",
+          "Six"
+        ],
+        "kunci": "Sixteen",
+        "hint": "Six (6) ditambah akhiran belasan (-teen).",
+        "langkah": [
+          "Six = 6, sixteen = 16, sixty = 60.",
+          "Jadi 16 lampu perak adalah sixteen silver lamps."
+        ]
+      },
+      {
+        "tanya": "The guard says, 'Excuse me, may I check your invitation?' Koko answers politely. Which reply is best?",
+        "opsi": [
+          "It is a dog.",
+          "Go away now.",
+          "Yes, here it is."
+        ],
+        "kunci": "Yes, here it is.",
+        "hint": "Ungkapan sopan saat menyerahkan kartu undangan kepada penjaga.",
+        "langkah": [
+          "'Yes, here it is.' artinya ya, ini dia.",
+          "Balasan ini santun dan sesuai situasi."
+        ]
+      },
+      {
+        "tanya": "Complete the royal welcome banner: 'Happy ... , dear guests!' saat menyambut tamu di malam hari.",
+        "opsi": [
+          "evening",
+          "pencil",
+          "bread"
+        ],
+        "kunci": "evening",
+        "hint": "Pilih kata waktu bahasa Inggris untuk sore atau malam.",
+        "langkah": [
+          "Evening berarti petang atau malam hari.",
+          "Pencil dan bread bukan kata waktu."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-sains-2",
+    "soal": [
+      {
+        "tanya": "Di tepi Danau Cermin yang tenang, Koko melihat bayangan pohon dan bulan tampak jelas di air. Mengapa permukaan air tenang bisa memantulkan bayangan mirip cermin?",
+        "opsi": [
+          "Karena pohon tumbuh terbalik di bawah air",
+          "Karena permukaan air yang rata memantulkan cahaya secara teratur",
+          "Karena air danau berubah menjadi kaca padat"
+        ],
+        "kunci": "Karena permukaan air yang rata memantulkan cahaya secara teratur",
+        "hint": "Bandingkan permukaan rata yang licin dengan permukaan bergelombang.",
+        "langkah": [
+          "Permukaan rata dan tenang memantulkan berkas cahaya ke arah teratur menuju mata kita.",
+          "Inilah alasan danau tenang tampak seperti cermin."
+        ]
+      },
+      {
+        "tanya": "Benda manakah di istana yang berbentuk bangun ruang tabung (silinder) seperti menara bundar dan kaleng biskuit?",
+        "opsi": [
+          "Kertas tipis datar",
+          "Dadu kubus",
+          "Gelas silinder dan kaleng susu"
+        ],
+        "kunci": "Gelas silinder dan kaleng susu",
+        "hint": "Bangun ruang tabung memiliki alas dan tutup berbentuk lingkaran.",
+        "langkah": [
+          "Tabung memiliki sisi lengkung serta alas dan tutup lingkaran.",
+          "Dadu berbentuk kubus dan kertas adalah bidang datar."
+        ]
+      },
+      {
+        "tanya": "Di panggung Teater Beludru, lampu sorot menyorot boneka tangan hingga bayangannya tampak di layar putih. Apa yang terjadi jika layar digeser lebih jauh dari boneka?",
+        "opsi": [
+          "Bayangan pada layar tampak semakin besar",
+          "Bayangan berubah menjadi warna hijau",
+          "Lampu sorot langsung mati"
+        ],
+        "kunci": "Bayangan pada layar tampak semakin besar",
+        "hint": "Cahaya menyebar lurus dari lampu melewati tepi boneka menuju layar.",
+        "langkah": [
+          "Semakin jauh layar dari benda yang disorot lampu titik, bayangan makin melebar.",
+          "Prinsip ini juga dipakai pada pertunjukan wayang kulit Nusantara."
+        ]
+      },
+      {
+        "tanya": "Di taman kerajaan, Koko mendengar lonceng Menara Dentang berbunyi lebih pelan ketika Koko berjalan makin jauh dari menara. Mengapa?",
+        "opsi": [
+          "Karena lonceng berhenti bergetar saat kita berjalan",
+          "Karena suara terdengar makin lemah seiring bertambahnya jarak dari sumber bunyi",
+          "Karena telinga hilang saat jauh"
+        ],
+        "kunci": "Karena suara terdengar makin lemah seiring bertambahnya jarak dari sumber bunyi",
+        "hint": "Bandingkan suara bel sekolah saat berdiri di dekat bel dan saat di ujung lapangan.",
+        "langkah": [
+          "Energi bunyi menyebar ke segala arah saat merambat di udara.",
+          "Semakin jauh jaraknya, bunyi terdengar semakin pelan."
+        ]
+      },
+      {
+        "tanya": "Pada malam hari di Danau Cermin, air danau terasa sejuk dan banyak katak bersuara di tepi air. Katak termasuk hewan yang dapat hidup di dua alam, yaitu di mana saja?",
+        "opsi": [
+          "Hanya di atas awan",
+          "Di udara dan di api",
+          "Di darat dan di air"
+        ],
+        "kunci": "Di darat dan di air",
+        "hint": "Kecebong hidup di air, sedangkan katak dewasa melompat di darat dan berenang di air.",
+        "langkah": [
+          "Katak adalah hewan amfibi yang hidup di air dan di darat.",
+          "Daur hidup katak dimulai dari telur, berudu (kecebong), katak muda, hingga katak dewasa."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-kerajaan-harmoni-2",
+    "soal": [
+      {
+        "tanya": "Di Meja Bundar, para tamu memilih permainan kelompok dengan cara bermusyawarah. Mengapa keputusan musyawarah lebih baik daripada paksaan satu orang?",
+        "opsi": [
+          "Karena semua suara didengar sehingga keputusan terasa adil dan disepakati bersama",
+          "Karena rapat jadi berlangsung tiga hari",
+          "Karena hanya pemimpin yang boleh senang"
+        ],
+        "kunci": "Karena semua suara didengar sehingga keputusan terasa adil dan disepakati bersama",
+        "hint": "Musyawarah mufakat adalah nilai luhur sila keempat Pancasila.",
+        "langkah": [
+          "Keputusan yang melibatkan pendapat bersama lebih mudah diterima semua pihak.",
+          "Persatuan dan kerukunan pun tetap terjaga."
+        ]
+      },
+      {
+        "tanya": "Dalam permainan tebak peran di istana, kelompok Koko kalah tipis dari kelompok lain. Bagaimana sikap sportif yang patut diteladani?",
+        "opsi": [
+          "Menuduh pemenang curang tanpa bukti",
+          "Mengucapkan selamat kepada kelompok pemenang dengan senyum",
+          "Langsung meninggalkan aula sambil marah"
+        ],
+        "kunci": "Mengucapkan selamat kepada kelompok pemenang dengan senyum",
+        "hint": "Sportif berarti berjiwa besar baik saat menang maupun saat kalah.",
+        "langkah": [
+          "Mengucapkan selamat menunjukkan kerendahan hati dan persahabatan.",
+          "Kekalahan menjadi semangat untuk berlatih lebih baik lagi."
+        ]
+      },
+      {
+        "tanya": "Sebaliknya, saat kelompok Koko berhasil menang lomba cerita boneka, sikap rendah hati yang tepat adalah apa?",
+        "opsi": [
+          "Mengaku menang karena hebat sendirian",
+          "Menertawakan kelompok lain keras-keras",
+          "Bersyukur, berterima kasih, dan tidak mengejek kelompok yang kalah"
+        ],
+        "kunci": "Bersyukur, berterima kasih, dan tidak mengejek kelompok yang kalah",
+        "hint": "Pemenang sejati tetap santun dan menghormati peserta lain.",
+        "langkah": [
+          "Tidak sombong saat menang membuat teman-teman tetap menyukai kita.",
+          "Persahabatan lebih berharga daripada piala."
+        ]
+      },
+      {
+        "tanya": "Saat pertunjukan Teater Beludru dimulai, ada anak yang duduk di barisan belakang dan terhalang topi tinggi penonton di depannya. Apa tindakan sopan pemilik topi itu saat menyadari hal tersebut?",
+        "opsi": [
+          "Melepas topinya sebentar agar anak di belakang bisa melihat panggung",
+          "Memakai topi lebih tinggi lagi",
+          "Menyuruh anak di belakang pindah ke luar"
+        ],
+        "kunci": "Melepas topinya sebentar agar anak di belakang bisa melihat panggung",
+        "hint": "Tenggang rasa berarti peduli pada kenyamanan orang di sekitar kita.",
+        "langkah": [
+          "Melepas topi membantu penonton di belakang menikmati pertunjukan dengan jelas.",
+          "Tindakan kecil penuh kepedulian membuat suasana aula hangat."
+        ]
+      },
+      {
+        "tanya": "Di aula istana hadir tamu dengan keyakinan agama berbeda-beda. Sebelum makan jamuan, setiap tamu berdoa menurut agama masing-masing. Bagaimana sikap toleransi yang benar?",
+        "opsi": [
+          "Mengganggu teman yang sedang berdoa",
+          "Menghormati setiap tamu yang sedang berdoa dengan tenang",
+          "Menertawakan cara berdoa orang lain"
+        ],
+        "kunci": "Menghormati setiap tamu yang sedang berdoa dengan tenang",
+        "hint": "Toleransi beragama adalah pengamalan sila pertama Pancasila.",
+        "langkah": [
+          "Setiap warga berhak beribadah sesuai agama dan kepercayaannya.",
+          "Saling menghormati saat berdoa menumbuhkan kedamaian."
+        ]
+      }
+    ]
+  }
+]

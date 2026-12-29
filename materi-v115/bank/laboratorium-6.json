@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-laboratorium-angka-6",
+    "soal": [
+      {
+        "tanya": "Di Neraca Ajaib, sebuah tabung ukur berjari-jari 7 cm berisi cairan setinggi 10 cm. Jika ditambah 308 cm3 cairan lagi (pi = 22/7), berapa cm tinggi cairan sekarang?",
+        "opsi": [
+          "12 cm",
+          "14 cm",
+          "11 cm"
+        ],
+        "kunci": "12 cm",
+        "hint": "Luas alas tabung = (22/7) x 7 x 7 = 154 cm2; tambahan tinggi = 308 : 154 = 2 cm.",
+        "langkah": [
+          "Tambahan tinggi = 308 : 154 = 2 cm.",
+          "Tinggi akhir = 10 + 2 = 12 cm."
+        ]
+      },
+      {
+        "tanya": "Suhu cairan kimia dalam gelas pendingin diturunkan 4°C setiap menit dari suhu awal 10°C. Berapa °C suhu cairan setelah 6 menit?",
+        "opsi": [
+          "-24°C",
+          "-14°C",
+          "14°C"
+        ],
+        "kunci": "-14°C",
+        "hint": "Penurunan total = 6 x 4 = 24°C, lalu hitung 10 - 24.",
+        "langkah": [
+          "Penurunan suhu = 6 x 4 = 24°C.",
+          "Suhu akhir = 10 - 24 = -14°C."
+        ]
+      },
+      {
+        "tanya": "Cakram putar Studio Warna berbentuk lingkaran berjari-jari 10 cm dibagi menjadi 4 juring sama besar. Dengan pi = 3,14, berapa cm2 luas 1 juring seperempat lingkaran itu?",
+        "opsi": [
+          "157 cm2",
+          "314 cm2",
+          "78,5 cm2"
+        ],
+        "kunci": "78,5 cm2",
+        "hint": "Luas lingkaran penuh = 3,14 x 10 x 10 = 314 cm2, lalu bagi dengan 4.",
+        "langkah": [
+          "Luas penuh = 314 cm2.",
+          "Luas 1/4 lingkaran = 314 : 4 = 78,5 cm2."
+        ]
+      },
+      {
+        "tanya": "Catatan massa 5 sampel mineral (dalam gram) di Mesin Catat adalah 120, 135, 125, 140, dan 130. Berapa gram rata-rata (mean) dan median massa sampel itu?",
+        "opsi": [
+          "Mean 130 g dan median 130 g",
+          "Mean 125 g dan median 135 g",
+          "Mean 132 g dan median 130 g"
+        ],
+        "kunci": "Mean 130 g dan median 130 g",
+        "hint": "Urutkan kelima bilangan untuk data ke-3, dan bagi jumlah total (650) oleh 5.",
+        "langkah": [
+          "Urutan naik: 120, 125, 130, 135, 140 ke median = 130 g.",
+          "Total = 650 g, mean = 650 : 5 = 130 g."
+        ]
+      },
+      {
+        "tanya": "Hitung hasil operasi campuran takaran larutan: 1 1/4 + 0,75 x 4 - 2.",
+        "opsi": [
+          "6",
+          "2,25",
+          "3,25"
+        ],
+        "kunci": "2,25",
+        "hint": "Kerjakan 0,75 x 4 = 3 lebih dahulu, ubah 1 1/4 menjadi 1,25, lalu hitung 1,25 + 3 - 2.",
+        "langkah": [
+          "0,75 x 4 = 3 dan 1 1/4 = 1,25.",
+          "1,25 + 3 - 2 = 4,25 - 2 = 2,25."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-kata-6",
+    "soal": [
+      {
+        "tanya": "Di Mesin Catat, Koko menyusun laporan ilmiah: 'Berdasarkan tiga kali pengujian, larutan garam menghantarkan listrik sedangkan larutan gula tidak.' Bagian laporan apakah kalimat tersebut?",
+        "opsi": [
+          "Ucapan terima kasih",
+          "Daftar alat dan bahan",
+          "Kesimpulan hasil percobaan"
+        ],
+        "kunci": "Kesimpulan hasil percobaan",
+        "hint": "Frasa 'Berdasarkan tiga kali pengujian...' merangkum temuan utama eksperimen.",
+        "langkah": [
+          "Kesimpulan menjawab tujuan percobaan secara ringkas berdasarkan bukti eksperimen.",
+          "Disusun di bagian akhir teks laporan hasil pengamatan."
+        ]
+      },
+      {
+        "tanya": "Di Mesin Catat laboratorium, susunan kalimat prosedur praktikum manakah yang ejaannya sudah tepat seluruhnya?",
+        "opsi": [
+          "Praktik percobaan dilakukan dengan teknik pengukuran yang presisi.",
+          "Praktek percobaan dilakukan dengan tehnik pengukuran yang presisi.",
+          "Praktik percobaan dilakukan dengan tehnik pengukuran yang persisi."
+        ],
+        "kunci": "Praktik percobaan dilakukan dengan teknik pengukuran yang presisi.",
+        "hint": "Bentuk baku dalam KBBI adalah 'praktik' (memakai i) dan 'teknik' (tanpa h).",
+        "langkah": [
+          "Praktek dan tehnik adalah ejaan tidak baku.",
+          "Opsi pertama sudah baku sepenuhnya."
+        ]
+      },
+      {
+        "tanya": "Perbaiki kalimat tidak efektif ini: 'Suhu air itu naik ke atas ketika dipanaskan.' Bentuk kalimat efektif yang benar adalah apa?",
+        "opsi": [
+          "Suhu air naik ke atas tinggi saat dipanaskan.",
+          "Suhu air itu naik ketika dipanaskan.",
+          "Ketika dipanaskan suhu air naik ke atas."
+        ],
+        "kunci": "Suhu air itu naik ketika dipanaskan.",
+        "hint": "Kata 'naik' sudah bermakna menuju ke atas sehingga frasa 'ke atas' mubazir.",
+        "langkah": [
+          "Menghapus 'ke atas' menghilangkan pleonasme (pengulangan makna).",
+          "Sama seperti 'turun ke bawah' cukup ditulis 'turun'."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Gerhana Matahari terjadi ketika Bulan berada tepat di antara Matahari dan Bumi sehingga bayangan Bulan jatuh ke permukaan Bumi.' Dalam teks eksplanasi, kalimat definisi awal ini termasuk struktur apa?",
+        "opsi": [
+          "Daftar pustaka",
+          "Interpretasi akhir",
+          "Pernyataan umum"
+        ],
+        "kunci": "Pernyataan umum",
+        "hint": "Bagian pembuka teks eksplanasi yang mengenalkan gambaran umum fenomena yang akan dibahas.",
+        "langkah": [
+          "Pernyataan umum menjelaskan apa peristiwa yang dibahas secara ringkas sebelum dirinci pada deretan penjelas.",
+          "Memudahkan pembaca menangkap topik sejak paragraf pertama."
+        ]
+      },
+      {
+        "tanya": "Dalam pidato penutupan pameran sains sekolah, Koko mengajak adik kelas gemar bereksperimen. Kalimat persuasif manakah yang paling inspiratif dan santun?",
+        "opsi": [
+          "Mari terus tumbuhkan rasa ingin tahu dan berani mencoba eksperimen ilmiah dengan jujur!",
+          "Kalian harus jadi ilmuwan atau tidak akan punya teman.",
+          "Demikian daftar alat kaca yang pecah minggu lalu."
+        ],
+        "kunci": "Mari terus tumbuhkan rasa ingin tahu dan berani mencoba eksperimen ilmiah dengan jujur!",
+        "hint": "Ajakan positif membangkitkan semangat belajar tanpa memaksa.",
+        "langkah": [
+          "Pidato persuasif yang baik memotivasi pendengar melalui nilai positif dan bahasa ramah.",
+          "Rasa ingin tahu dan kejujuran adalah modal utama ilmuwan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-explorer-6",
+    "soal": [
+      {
+        "tanya": "In the Star Dome, Koko reads a display: 'The giant mirror inside the observatory is polished carefully every year.' What does 'is polished' mean?",
+        "opsi": [
+          "Memoles sendiri",
+          "Dipoles atau digosok mengilap",
+          "Dipecahkan"
+        ],
+        "kunci": "Dipoles atau digosok mengilap",
+        "hint": "Kalimat pasif Present Tense ('is + Verb 3') dari 'polish' (memoles).",
+        "langkah": [
+          "Is polished = dipoles, observatory = observatorium pengamatan bintang.",
+          "Cermin teleskop perlu dijaga bersih agar gambar bintang tajam."
+        ]
+      },
+      {
+        "tanya": "Complete Koko's lab report: 'While Titik was recording the melting time, the ice cube finally ... into water.'",
+        "opsi": [
+          "turns",
+          "turning",
+          "turned"
+        ],
+        "kunci": "turned",
+        "hint": "Kejadian tuntas pada masa lampau ('was recording') memakai Verb 2 dari 'turn' (berubah menjadi).",
+        "langkah": [
+          "Turn into = berubah menjadi; Verb 2-nya adalah 'turned'.",
+          "Es batu akhirnya berubah menjadi air saat Titik mencatat waktu."
+        ]
+      },
+      {
+        "tanya": "Choose the right quantifier: 'Add only a ... drops of blue dye so the mixture does not get too dark.'",
+        "opsi": [
+          "few",
+          "little",
+          "much"
+        ],
+        "kunci": "few",
+        "hint": "'Drops' (tetesan-tetesan) adalah benda dapat dihitung jamak.",
+        "langkah": [
+          "'A few drops' berarti beberapa tetes.",
+          "'A little' dan 'much' tidak dipakai sebelum kata benda jamak 'drops'."
+        ]
+      },
+      {
+        "tanya": "Read Koko's science conclusion: 'If you heat solid wax, it will melt into a liquid; if you cool it down, it will harden again.' What happens when liquid wax cools down?",
+        "opsi": [
+          "It disappears into iron",
+          "It hardens (mengeras atau membeku kembali menjadi padat)",
+          "It turns into green glass"
+        ],
+        "kunci": "It hardens (mengeras atau membeku kembali menjadi padat)",
+        "hint": "Perhatikan klausa terakhir 'it will harden again'.",
+        "langkah": [
+          "Wax = lilin, melt = meleleh, harden = mengeras kembali.",
+          "Ini menunjukkan perubahan fisika yang dapat kembali ke wujud semula (reversibel)."
+        ]
+      },
+      {
+        "tanya": "The astronomer sends an email: 'Would you like to join our stargazing session this Friday night?' What is the astronomer doing?",
+        "opsi": [
+          "Menutup kubah bintang selamanya",
+          "Memarahi Koko karena terlambat",
+          "Mengundang Koko dengan sopan ke acara pengamatan bintang"
+        ],
+        "kunci": "Mengundang Koko dengan sopan ke acara pengamatan bintang",
+        "hint": "Ungkapan 'Would you like to...?' adalah cara ramah mengundang atau menawarkan sesuatu.",
+        "langkah": [
+          "Stargazing = mengamati bintang di langit malam.",
+          "Koko dapat membalas sopan: 'Yes, I would love to!'."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-sains-6",
+    "soal": [
+      {
+        "tanya": "Di Lab Es Lumer, es mencair menjadi air lalu dapat dibekukan kembali menjadi es tanpa menghasilkan zat baru. Perubahan seperti ini disebut perubahan fisika. Manakah contoh perubahan kimia (menghasilkan zat baru)?",
+        "opsi": [
+          "Kertas dibakar menjadi abu dan besi berkarat",
+          "Es batu meleleh di piring",
+          "Gula dilarutkan dalam air hangat"
+        ],
+        "kunci": "Kertas dibakar menjadi abu dan besi berkarat",
+        "hint": "Perubahan kimia bersifat permanen dan membentuk zat baru yang sifatnya berbeda dari bahan awal.",
+        "langkah": [
+          "Abu tidak bisa dikembalikan menjadi kertas utuh, begitu pula karat besi adalah zat baru (oksida besi).",
+          "Mencair dan melarut adalah perubahan fisika."
+        ]
+      },
+      {
+        "tanya": "Di Kubah Bintang, Koko mengamati bahwa Matahari terbit lebih pagi di Papua (WIT) daripada di Surabaya (WIB) dengan selisih 2 jam. Mengapa Indonesia terbagi menjadi 3 zona waktu (WIB, WITA, WIT)?",
+        "opsi": [
+          "Karena setiap provinsi memilih jam bebas sendiri",
+          "Indonesia membentang sekitar 46 derajat bujur dan Bumi berotasi dari barat ke timur",
+          "Karena jarak Papua ke Bulan lebih dekat"
+        ],
+        "kunci": "Indonesia membentang sekitar 46 derajat bujur dan Bumi berotasi dari barat ke timur",
+        "hint": "Setiap 15 derajat bujur setara perbedaan waktu 1 jam akibat rotasi Bumi 360 derajat per 24 jam.",
+        "langkah": [
+          "Wilayah timur lebih dulu menghadap Matahari sehingga WIT lebih cepat 1 jam dari WITA dan 2 jam dari WIB.",
+          "Pembagian zona waktu memudahkan jadwal nasional."
+        ]
+      },
+      {
+        "tanya": "Di Studio Warna, Koko memutar cakram kertas bergambar tujuh warna pelangi (cakram Newton) sangat cepat dengan motor kecil, lalu cakram tampak berwarna hampir putih. Apa yang dibuktikan percobaan ini?",
+        "opsi": [
+          "Motor listrik mengeluarkan cat putih",
+          "Warna pelangi hilang saat berputar",
+          "Gabungan seluruh warna spektrum pelangi membentuk cahaya putih"
+        ],
+        "kunci": "Gabungan seluruh warna spektrum pelangi membentuk cahaya putih",
+        "hint": "Kebalikan dari percobaan prisma yang menguraikan cahaya putih menjadi tujuh warna.",
+        "langkah": [
+          "Cakram Newton membuktikan cahaya putih bersifat polikromatik (tersusun dari spektrum warna).",
+          "Putaran cepat membuat mata menangkap perpaduan seluruh warna secara serempak."
+        ]
+      },
+      {
+        "tanya": "Pada percobaan pelarutan dan penguapan di lab, Koko memanaskan air garam hingga seluruh airnya menguap dan menyisakan kristal garam putih di dasar cawan. Metode pemisahan campuran ini disebut apa?",
+        "opsi": [
+          "Evaporasi (penguapan) atau kristalisasi",
+          "Filtrasi dengan kertas saring",
+          "Pembekuan total"
+        ],
+        "kunci": "Evaporasi (penguapan) atau kristalisasi",
+        "hint": "Cara yang sama digunakan petani garam laut di pesisir Madura dan Jawa.",
+        "langkah": [
+          "Garam larut lolos melalui kertas saring biasa sehingga tidak bisa dipisah lewat filtrasi.",
+          "Dengan menguapkan air pelarutnya, kristal garam murni kembali diperoleh."
+        ]
+      },
+      {
+        "tanya": "Mengapa seorang ilmuwan wajib mengulangi percobaan beberapa kali dan mencatat rata-rata hasilnya sebelum mengumumkan kesimpulan ilmiah?",
+        "opsi": [
+          "Agar alat laboratorium cepat rusak",
+          "Untuk mengurangi kesalahan acak pengukuran dan memastikan hasil dapat dipercaya secara objektif",
+          "Agar jumlah kertas laporan makin berat"
+        ],
+        "kunci": "Untuk mengurangi kesalahan acak pengukuran dan memastikan hasil dapat dipercaya secara objektif",
+        "hint": "Satu kali pengukuran kadang meleset karena faktor kecil; pengulangan menguji konsistensi data.",
+        "langkah": [
+          "Pengulangan (replikasi) adalah pilar metode ilmiah agar temuan sahih dan akurat.",
+          "Sikap teliti dan jujur menghasilkan sains yang bermanfaat."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-laboratorium-harmoni-6",
+    "soal": [
+      {
+        "tanya": "Di Studio Warna, seluruh kelompok menyepakati rubrik perbandingan hasil eksperimen secara musyawarah sebelum pameran dimulai. Nilai Pancasila apakah yang diwujudkan melalui aturan main yang adil dan disepakati bersama ini?",
+        "opsi": [
+          "Sikap memihak kelompok favorit",
+          "Sikap curang mengubah aturan di tengah lomba",
+          "Sila keempat (musyawarah mufakat) dan sila kelima (keadilan sosial)"
+        ],
+        "kunci": "Sila keempat (musyawarah mufakat) dan sila kelima (keadilan sosial)",
+        "hint": "Kesepakatan terbuka di awal memastikan setiap peserta dinilai pada standar yang setara.",
+        "langkah": [
+          "Musyawarah melahirkan aturan adil yang diterima sukarela seluruh kelompok.",
+          "Pameran sains pun berlangsung sportif dan menyenangkan."
+        ]
+      },
+      {
+        "tanya": "B.J. Habibie dan banyak ilmuwan Indonesia lainnya berkarya di bidang sains dan teknologi hingga diakui dunia namun tetap mengabdi untuk kemajuan bangsa. Apa teladan utama mereka bagi siswa kelas 6?",
+        "opsi": [
+          "Rasa ingin tahu tinggi, kerja keras, jujur pada ilmu, dan cinta tanah air untuk memajukan Indonesia",
+          "Belajar hanya saat menjelang ujian saja",
+          "Menggunakan ilmu semata-mata untuk menyombongkan diri"
+        ],
+        "kunci": "Rasa ingin tahu tinggi, kerja keras, jujur pada ilmu, dan cinta tanah air untuk memajukan Indonesia",
+        "hint": "Ilmu pengetahuan yang diiringi akhlak mulia dan cinta bangsa membawa manfaat luas.",
+        "langkah": [
+          "Meneladani ilmuwan bangsa memotivasi siswa mencintai matematika, sains, dan teknologi sejak SD.",
+          "Prestasi akademik terbaik selalu berpadu dengan karakter Pancasila."
+        ]
+      },
+      {
+        "tanya": "Ketika menerima hasil penilaian pameran sains kelas 6, kelompok Koko mendapat saran perbaikan metode pengukuran dari juri. Bagaimana sikap bijak menghadapi masukan tersebut?",
+        "opsi": [
+          "Memprotes kasar tanpa mau mendengarkan penjelasan juri",
+          "Menerima masukan lapang dada, mencatat perbaikannya, dan menerapkannya pada uji berikut",
+          "Berhenti menyukai pelajaran sains selamanya"
+        ],
+        "kunci": "Menerima masukan lapang dada, mencatat perbaikannya, dan menerapkannya pada uji berikut",
+        "hint": "Saran konstruktif adalah hadiah berharga untuk bertumbuh makin cerdas.",
+        "langkah": [
+          "Sikap terbuka pada evaluasi melatih mental tangguh dan rendah hati.",
+          "Karya berikutnya akan jauh lebih akurat."
+        ]
+      },
+      {
+        "tanya": "Di era informasi global, banyak klaim kesehatan atau sains palsu beredar di media sosial. Bagaimana cara siswa kelas 6 menerapkan sikap kritis dan jujur menghadapi kabar semacam itu?",
+        "opsi": [
+          "Menyebarkan berita belum pasti agar jadi yang pertama tahu",
+          "Langsung mempercayai setiap pesan yang memakai huruf besar semua",
+          "Memeriksa fakta lewat buku pelajaran, guru, atau lembaga ilmiah resmi sebelum percaya dan membagikan"
+        ],
+        "kunci": "Memeriksa fakta lewat buku pelajaran, guru, atau lembaga ilmiah resmi sebelum percaya dan membagikan",
+        "hint": "Berpikir ilmiah (berbasis bukti) melindungi diri sendiri dan masyarakat dari hoaks.",
+        "langkah": [
+          "Verifikasi fakta mencerminkan kejujuran dan tanggung jawab sosial sebagai warga digital.",
+          "Masyarakat pun terhindar dari informasi menyesatkan."
+        ]
+      },
+      {
+        "tanya": "Sebagai siswa kelas 6 yang segera lulus menuju jenjang SMP, bagaimana cara menjaga persatuan dan kenangan baik bersama seluruh teman seangkatan?",
+        "opsi": [
+          "Saling memaafkan, mendukung persiapan belajar, dan menjaga persahabatan tanpa pilih kasih",
+          "Bersaing secara tidak sehat demi peringkat",
+          "Melupakan jasa guru dan teman setelah ujian selesai"
+        ],
+        "kunci": "Saling memaafkan, mendukung persiapan belajar, dan menjaga persahabatan tanpa pilih kasih",
+        "hint": "Kebersamaan dan saling mendukung membuat masa akhir SD penuh makna.",
+        "langkah": [
+          "Persahabatan tulus dan rasa hormat kepada guru adalah bekal karakter berharga memasuki SMP.",
+          "Nilai Pancasila terus hidup dalam setiap jenjang pendidikan."
+        ]
+      }
+    ]
+  }
+]

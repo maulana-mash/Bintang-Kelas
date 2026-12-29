@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-rimba-angka-7",
+    "soal": [
+      {
+        "tanya": "Di Pohon Angka, jumlah biji pada dua keranjang adalah 48 butir. Keranjang A berisi 6 butir lebih banyak dari keranjang B. Berapa banyak biji di keranjang B?",
+        "opsi": [
+          "24 butir",
+          "27 butir",
+          "21 butir"
+        ],
+        "kunci": "21 butir",
+        "hint": "Misalkan keranjang B = x, maka x + (x + 6) = 48.",
+        "langkah": [
+          "2x + 6 = 48, maka 2x = 42.",
+          "x = 42 : 2 = 21 butir."
+        ]
+      },
+      {
+        "tanya": "Sebuah peta rimba berskala 1 : 400.000 menunjukkan jarak dua pos jaga 7,5 cm. Berapa km jarak sebenarnya kedua pos tersebut?",
+        "opsi": [
+          "30 km",
+          "3 km",
+          "300 km"
+        ],
+        "kunci": "30 km",
+        "hint": "Kalikan 7,5 x 400.000 = 3.000.000 cm, lalu bagi 100.000.",
+        "langkah": [
+          "Jarak sebenarnya = 7,5 x 400.000 = 3.000.000 cm.",
+          "3.000.000 : 100.000 = 30 km."
+        ]
+      },
+      {
+        "tanya": "Diketahui himpunan A = {2, 4, 6, 8} dan B = {4, 6, 9, 10}. Himpunan irisan A dan B adalah yang mana?",
+        "opsi": [
+          "{2, 8, 9, 10}",
+          "{4, 6}",
+          "{2, 4, 6, 8, 9, 10}"
+        ],
+        "kunci": "{4, 6}",
+        "hint": "Irisan dua himpunan berisi anggota yang dimiliki oleh A dan juga dimiliki oleh B.",
+        "langkah": [
+          "Anggota yang muncul di kedua himpunan adalah 4 dan 6.",
+          "Jadi irisan A dan B adalah {4, 6}."
+        ]
+      },
+      {
+        "tanya": "Sebuah petak pembibitan berbentuk trapesium memiliki sisi sejajar 10 m dan 14 m, serta tinggi 8 m. Berapa m2 luas petak trapesium tersebut?",
+        "opsi": [
+          "112 m2",
+          "192 m2",
+          "96 m2"
+        ],
+        "kunci": "96 m2",
+        "hint": "Luas trapesium = 1/2 x (jumlah sisi sejajar) x tinggi.",
+        "langkah": [
+          "Jumlah sisi sejajar = 10 + 14 = 24 m.",
+          "Luas = 1/2 x 24 x 8 = 12 x 8 = 96 m2."
+        ]
+      },
+      {
+        "tanya": "Koko menabung Rp400.000 di koperasi rimba dengan bunga tunggal 6% per tahun. Berapa rupiah bunga yang diterima Koko setelah 6 bulan?",
+        "opsi": [
+          "Rp12.000",
+          "Rp24.000",
+          "Rp6.000"
+        ],
+        "kunci": "Rp12.000",
+        "hint": "6 bulan = 1/2 tahun; hitung bunga 1 tahun (6% x 400.000 = 24.000) lalu bagi 2.",
+        "langkah": [
+          "Bunga 1 tahun = (6/100) x 400.000 = Rp24.000.",
+          "Bunga 6 bulan = 6/12 x 24.000 = Rp12.000."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-kata-7",
+    "soal": [
+      {
+        "tanya": "Di perpustakaan rimba terdapat syair empat baris yang seluruh barisnya adalah isi dan bersajak a-a-a-a. Perbedaan utama syair dibanding pantun adalah apa?",
+        "opsi": [
+          "Syair hanya terdiri atas dua baris",
+          "Syair tidak memiliki sampiran karena keempat barisnya merupakan isi berkesinambungan",
+          "Syair tidak memiliki rima akhir"
+        ],
+        "kunci": "Syair tidak memiliki sampiran karena keempat barisnya merupakan isi berkesinambungan",
+        "hint": "Pantun bersajak a-b-a-b dengan 2 sampiran + 2 isi, sedangkan syair bersajak a-a-a-a seluruhnya isi.",
+        "langkah": [
+          "Syair biasa digunakan untuk menyampaikan nasihat atau kisah panjang bersambung antarbait.",
+          "Keduanya termasuk warisan puisi rakyat Nusantara."
+        ]
+      },
+      {
+        "tanya": "Bacalah teks prosedur rimba: 'Masukkan bibit secara tegak, timbun dengan tanah gembur, lalu padatkan perlahan.' Mengapa kata kerja perintah dan keterangan cara penting pada teks prosedur?",
+        "opsi": [
+          "Agar teks menjadi lebih panjang tanpa arah",
+          "Agar cerita terasa menegangkan",
+          "Agar langkah kerja jelas, tepat dilakukan, dan tidak merusak akar bibit"
+        ],
+        "kunci": "Agar langkah kerja jelas, tepat dilakukan, dan tidak merusak akar bibit",
+        "hint": "Keterangan cara ('secara tegak', 'perlahan') membuat hasil praktik rapi dan aman.",
+        "langkah": [
+          "Kaidah kebahasaan teks prosedur mencakup kalimat imperatif, konjungsi urutan, dan keterangan cara/alat.",
+          "Pembaca mudah mempraktikkannya dengan benar."
+        ]
+      },
+      {
+        "tanya": "Dalam berita tentang penanaman 5.000 pohon bakau dan mahoni, wartawan mengutip ucapan ketua kelompok tani secara langsung. Apa fungsi kutipan langsung narasumber dalam teks berita?",
+        "opsi": [
+          "Memperkuat keaslian fakta dan menunjukkan sudut pandang pihak yang terlibat langsung",
+          "Mengubah berita menjadi dongeng fantasi",
+          "Menggantikan judul berita"
+        ],
+        "kunci": "Memperkuat keaslian fakta dan menunjukkan sudut pandang pihak yang terlibat langsung",
+        "hint": "Kutipan langsung diapit tanda petik ganda dan bersumber dari narasumber nyata.",
+        "langkah": [
+          "Kehadiran narasumber kredibel meningkatkan kepercayaan pembaca terhadap berita.",
+          "Kutipan ditulis jujur sesuai ucapan narasumber."
+        ]
+      },
+      {
+        "tanya": "Pada teks deskripsi hutan hujan tertulis: 'Embun pagi menggantung bagai mutiara bening di ujung daun pakis.' Kata 'bagai' menandai penggunaan majas apa?",
+        "opsi": [
+          "Hiperbola",
+          "Simile (perbandingan eksplisit)",
+          "Litotes"
+        ],
+        "kunci": "Simile (perbandingan eksplisit)",
+        "hint": "Majas perbandingan yang memakai kata penghubung seperti, bagai, bak, atau laksana.",
+        "langkah": [
+          "Embun bening dibandingkan dengan mutiara menggunakan kata 'bagai'.",
+          "Majas simile memperindah deskripsi visual."
+        ]
+      },
+      {
+        "tanya": "Manakah kata serapan baku sesuai KBBI dalam kalimat teks LHO hutan: 'Spesies anggrek hutan ini memiliki ... kelopak yang sangat unik.'",
+        "opsi": [
+          "varyasi",
+          "fariasi",
+          "variasi"
+        ],
+        "kunci": "variasi",
+        "hint": "Ditulis memakai huruf 'v' dan 'i', sama seperti kata 'inovasi' dan 'observasi'.",
+        "langkah": [
+          "Bentuk baku KBBI adalah 'variasi'.",
+          "Ketepatan ejaan menjaga mutu teks ilmiah."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-explorer-7",
+    "soal": [
+      {
+        "tanya": "Read Koko's flight note over the forest: 'Tuni is brave and helpful. She has curly black hair and always wears a green cap.' Which words describe Tuni's personality?",
+        "opsi": [
+          "Brave and helpful",
+          "Curly and black",
+          "Green cap"
+        ],
+        "kunci": "Brave and helpful",
+        "hint": "Personality berarti sifat/kepribadian, sedangkan curly black hair adalah penampilan fisik.",
+        "langkah": [
+          "Brave (berani) dan helpful (suka menolong) adalah sifat kepribadian.",
+          "Membedakan physical appearance dan personality penting saat mendeskripsikan orang."
+        ]
+      },
+      {
+        "tanya": "Complete the procedure for planting a tree: 'First, dig a hole. ..., place the seedling gently in the center.'",
+        "opsi": [
+          "Yesterday",
+          "Second",
+          "Rarely"
+        ],
+        "kunci": "Second",
+        "hint": "Kata penghubung urutan langkah kedua sesudah 'First'.",
+        "langkah": [
+          "Sequence markers pada teks prosedur: First, Second, Next, Then, Finally.",
+          "'Second' cocok melanjutkan langkah pertama."
+        ]
+      },
+      {
+        "tanya": "Read the forest park timetable: 'Guided Canopy Walk: Every Saturday and Sunday at 07.30 and 15.00.' How many times a day does the walk run on weekends?",
+        "opsi": [
+          "Four times a day",
+          "Once a week",
+          "Twice a day (dua kali sehari)"
+        ],
+        "kunci": "Twice a day (dua kali sehari)",
+        "hint": "Lihat dua jadwal jam pada hari Sabtu dan Minggu: 07.30 dan 15.00.",
+        "langkah": [
+          "07.30 dan 15.00 berarti ada 2 sesi setiap hari akhir pekan (twice a day).",
+          "Weekend mencakup Saturday dan Sunday."
+        ]
+      },
+      {
+        "tanya": "A forest ranger asks Koko, 'Does the purple tree lose its leaves in dry season?' Choose the correct short negative answer.",
+        "opsi": [
+          "No, it doesn't.",
+          "No, it don't.",
+          "No, it isn't."
+        ],
+        "kunci": "No, it doesn't.",
+        "hint": "Pertanyaan diawali 'Does' dengan subjek benda tunggal ('the purple tree' = it).",
+        "langkah": [
+          "Jawaban singkat negatif untuk 'Does it...?' adalah 'No, it doesn't.'.",
+          "Konsisten dengan kata kerja bantu 'Does'."
+        ]
+      },
+      {
+        "tanya": "Read the forest notice: 'NO CAMPFIRES ALLOWED DURING DRY SEASON.' Why is this notice placed in the forest?",
+        "opsi": [
+          "To tell hikers where to cook dinner",
+          "To prevent forest fires when leaves are very dry",
+          "To invite people to burn dry branches"
+        ],
+        "kunci": "To prevent forest fires when leaves are very dry",
+        "hint": "'Campfires' = api unggun, 'dry season' = musim kemarau.",
+        "langkah": [
+          "Saat musim kemarau daun kering sangat mudah tersulut api dan memicu kebakaran hutan.",
+          "Larangan api unggun melindungi ekosistem rimba."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-sains-7",
+    "soal": [
+      {
+        "tanya": "Di bawah pohon ungu, Koko mengelompokkan tumbuhan menggunakan kunci dikotomi. Mengapa kunci determinasi/dikotomi selalu menyajikan dua ciri yang saling berlawanan di setiap langkah?",
+        "opsi": [
+          "Agar pengamatan dilakukan secara acak",
+          "Agar semua tumbuhan digabung jadi satu nama",
+          "Agar pengamat dapat menyaring dan mengidentifikasi nama kelompok makhluk hidup secara sistematis"
+        ],
+        "kunci": "Agar pengamat dapat menyaring dan mengidentifikasi nama kelompok makhluk hidup secara sistematis",
+        "hint": "Kata 'dikotomi' berarti bercabang dua (misalnya: berakar tunggang vs berakar serabut).",
+        "langkah": [
+          "Kunci dikotomi memudahkan klasifikasi organisme secara runtut dari ciri umum ke khusus.",
+          "Sistem tata nama ilmiah binomial nomenklatur diperkenalkan Carolus Linnaeus."
+        ]
+      },
+      {
+        "tanya": "Dalam tata nama ilmiah (binomial nomenklatur), nama ilmiah pohon mangga ditulis 'Mangifera indica'. Kata pertama 'Mangifera' menunjukkan tingkatan takson apa?",
+        "opsi": [
+          "Genus (marga)",
+          "Spesies (jenis) saja",
+          "Kingdom (kerajaan)"
+        ],
+        "kunci": "Genus (marga)",
+        "hint": "Kata pertama diawali huruf kapital menunjukkan marga, kata kedua huruf kecil penunjuk jenis.",
+        "langkah": [
+          "Urutan takson dari tinggi ke rendah: Kingdom, Filum/Divisi, Kelas, Ordo, Famili, Genus, Spesies.",
+          "Nama ilmiah selalu terdiri dari dua kata: Genus + penunjuk spesies, dicetak miring atau digarisbawahi."
+        ]
+      },
+      {
+        "tanya": "Indonesia memiliki persebaran fauna tipe Asiatis (barat), Peralihan (tengah), dan Australis (timur) yang dibatasi garis khayal Wallace dan Weber. Contoh fauna endemik tipe Peralihan (Wallacea) adalah apa?",
+        "opsi": [
+          "Gajah sumatra dan badak jawa",
+          "Komodo, anoa, dan babirusa",
+          "Kanguru pohon dan cenderawasih"
+        ],
+        "kunci": "Komodo, anoa, dan babirusa",
+        "hint": "Wilayah Peralihan meliputi Sulawesi, Nusa Tenggara, dan sekitarnya.",
+        "langkah": [
+          "Fauna Asiatis di barat (gajah, harimau, badak); Peralihan di tengah (komodo, anoa, maleo, babirusa); Australis di timur (cenderawasih, kasuari, kuskus).",
+          "Kekayaan ini menjadikan Indonesia negara megabiodiversitas."
+        ]
+      },
+      {
+        "tanya": "Jika pada suatu ekosistem rimba populasi produsen jauh lebih banyak daripada konsumen I, dan konsumen I lebih banyak daripada konsumen II, bentuk piramida biomassa normalnya adalah bagaimana?",
+        "opsi": [
+          "Berbentuk kubus rata sama lebar",
+          "Terbalik lebar di puncak dan runcing di bawah",
+          "Lebar di dasar (produsen) dan makin mengerucut ke puncak (konsumen puncak)"
+        ],
+        "kunci": "Lebar di dasar (produsen) dan makin mengerucut ke puncak (konsumen puncak)",
+        "hint": "Sebagian energi hilang sebagai panas di setiap perpindahan tingkat trofik sehingga jumlah energi makin sedikit ke atas.",
+        "langkah": [
+          "Hanya sekitar 10% energi yang berpindah ke tingkat trofik berikutnya.",
+          "Karena itu dasar piramida produsen harus luas agar ekosistem stabil."
+        ]
+      },
+      {
+        "tanya": "Manakah contoh interaksi kompetisi (persaingan) antarorganisme di lantai hutan rimba?",
+        "opsi": [
+          "Dua jenis pohon muda tumbuh berdekatan memperebutkan cahaya matahari dan unsur hara tanah",
+          "Lebah mengisap nektar bunga sambil membantu penyerbukan",
+          "Anggrek menempel di kulit batang pohon tinggi"
+        ],
+        "kunci": "Dua jenis pohon muda tumbuh berdekatan memperebutkan cahaya matahari dan unsur hara tanah",
+        "hint": "Kompetisi terjadi saat dua organisme memperebutkan sumber daya terbatas yang sama.",
+        "langkah": [
+          "Cahaya matahari, air, dan mineral terbatas sehingga tumbuhan berdekatan saling bersaing.",
+          "Lebah-bunga adalah mutualisme dan anggrek-pohon adalah komensalisme."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-rimba-harmoni-7",
+    "soal": [
+      {
+        "tanya": "Kearifan lokal masyarakat adat menjaga hutan larangan di berbagai provinsi Indonesia memperkuat karakteristik daerah dalam NKRI. Apa dampak positif melestarikan hutan adat bagi persatuan nasional?",
+        "opsi": [
+          "Menimbulkan kecemburuan antarprovinsi",
+          "Menjaga keberlanjutan alam Nusantara dan menumbuhkan rasa bangga pada kekayaan daerah",
+          "Menghambat program penghijauan nasional"
+        ],
+        "kunci": "Menjaga keberlanjutan alam Nusantara dan menumbuhkan rasa bangga pada kekayaan daerah",
+        "hint": "Keberhasilan tiap daerah menjaga lingkungannya menjadi kekuatan bersama Indonesia.",
+        "langkah": [
+          "Karakteristik kearifan daerah adalah aset bangsa dalam bingkai Bhinneka Tunggal Ika.",
+          "Kelestarian hutan menjaga sumber air dan udara bersih bersama."
+        ]
+      },
+      {
+        "tanya": "Kerja sama dalam bidang kehidupan sosial-budaya di sekolah dapat diwujudkan saat kerja bakti penghijauan antar-OSIS dan ekskul pecinta alam. Apa landasan hukum kerja sama kekeluargaan bangsa Indonesia?",
+        "opsi": [
+          "Kebiasaan bekerja sendiri-sendiri",
+          "Aturan persaingan bebas tanpa batas",
+          "Sila ketiga Pancasila dan semangat gotong royong dalam Pembukaan UUD 1945"
+        ],
+        "kunci": "Sila ketiga Pancasila dan semangat gotong royong dalam Pembukaan UUD 1945",
+        "hint": "Gotong royong adalah bentuk nyata persatuan dan kebersamaan warga negara.",
+        "langkah": [
+          "Kerja sama antarwarga sekolah melatih kepemimpinan, empati, dan tanggung jawab sosial.",
+          "Lingkungan sekolah pun menjadi rindang dan nyaman."
+        ]
+      },
+      {
+        "tanya": "Dalam keberagaman antargolongan di masyarakat terdapat kelompok petani, peneliti hutan, pelajar, dan relawan lingkungan. Bagaimana cara membangun harmoni antargolongan tersebut?",
+        "opsi": [
+          "Saling bersinergi sesuai keahlian masing-masing tanpa memandang golongan sendiri paling berjasa",
+          "Menganggap hanya golongan tertentu yang boleh mengelola lingkungan",
+          "Menolak kerja sama lintas profesi"
+        ],
+        "kunci": "Saling bersinergi sesuai keahlian masing-masing tanpa memandang golongan sendiri paling berjasa",
+        "hint": "Keberagaman profesi dan golongan justru saling melengkapi jika bersatu.",
+        "langkah": [
+          "Petani membawa pengalaman lapangan, peneliti membawa ilmu, dan pelajar membawa semangat edukasi.",
+          "Sinergi lintas golongan mempercepat pelestarian alam."
+        ]
+      },
+      {
+        "tanya": "Dalam norma hukum lingkungan di Indonesia, penebangan hutan secara liar (illegal logging) dilarang keras karena menimbulkan banjir dan kerugian negara. Mengapa sanksi hukum harus ditegakkan tegas?",
+        "opsi": [
+          "Agar hutan tidak boleh dikunjungi peneliti",
+          "Untuk memberi efek jera, menegakkan keadilan, dan melindungi hak hidup aman masyarakat",
+          "Karena norma hukum bersifat sukarela"
+        ],
+        "kunci": "Untuk memberi efek jera, menegakkan keadilan, dan melindungi hak hidup aman masyarakat",
+        "hint": "Ciri khas norma hukum adalah sifatnya memaksa dan memiliki sanksi tegas dari aparat berwenang.",
+        "langkah": [
+          "Penegakan hukum yang adil melindungi kepentingan orang banyak dari keserakahan segelintir pihak.",
+          "Warga ikut mendukung dengan mematuhi aturan dan berani melapor bila ada pelanggaran."
+        ]
+      },
+      {
+        "tanya": "Saat musyawarah pemilihan tanaman untuk taman kelas SMP, terdapat perbedaan usul antara tanaman hias berbunga dan tanaman obat keluarga (toga). Solusi mufakat yang inklusif adalah apa?",
+        "opsi": [
+          "Hanya menerima usul bendahara kelas",
+          "Menghapus program taman kelas",
+          "Menata kedua jenis tanaman secara berdampingan pada dua sisi taman kelas"
+        ],
+        "kunci": "Menata kedua jenis tanaman secara berdampingan pada dua sisi taman kelas",
+        "hint": "Solusi kompromi mengakomodasi keindahan bunga sekaligus manfaat kesehatan tanaman obat.",
+        "langkah": [
+          "Mufakat kreatif menggabungkan kelebihan beberapa gagasan sehingga semua anggota puas.",
+          "Kebersamaan kelas pun makin solid."
+        ]
+      }
+    ]
+  }
+]
