@@ -9,9 +9,9 @@ function labGallery200(){
  const levels={paud:'PAUD & TK',sd:'SD Kelas 1–6',smp:'SMP Kelas 7–9'};
  const show=key=>{
    const labs=labPlan.labs[key];
-   $('.levels200').innerHTML=Object.keys(levels).map(k=>`<button type="button" data-level="${k}" aria-pressed="${k===key}">${levels[k]} (${labPlan.labs[k].length})</button>`).join('');
+   $('.levels200').innerHTML=Object.keys(levels).map(k=>`<button type="button" data-level="${k}" aria-pressed="${k===key}"><span>${levels[k]}</span><small class="lvlCount201">· ${labPlan.labs[k].length} lab</small></button>`).join('');
    $$('.levels200 button').forEach(b=>b.onclick=()=>show(b.dataset.level));
-   $('.labChooser').innerHTML=labs.map(l=>`<a href="#/lab/${legacyLab200[l.id]||l.id}" data-lab="${l.id}">${img(labArt200[allLabs200.indexOf(l)],'labSymbol')}<span>${esc(l.judul.replace(/^Lab /,''))}<small>${esc(l.mapel)}</small></span>${ico('chevron-right',18)}</a>`).join('');
+   $('.labChooser').innerHTML=labs.map(l=>`<a href="#/lab/${legacyLab200[l.id]||l.id}" data-lab="${l.id}">${img(labArt200[allLabs200.indexOf(l)],'labSymbol')}<span><b>${esc(l.judul)}</b><small>${esc(l.ringkas||l.mapel)}</small></span>${ico('chevron-right',18)}</a>`).join('');
  };
  show(labLevel200(selectedGrade()));
 }

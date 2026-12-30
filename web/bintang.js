@@ -4,8 +4,8 @@
 const upgradeWorlds=[{"id":"dokter","name":"Dokter","costume":"Koko Dokter","title":"Detak Sehat","desc":"Alunan harpa lembut, detak ritmis hangat, dan lonceng tenang di klinik ceria.","light":"#9ef2e4","dark":"#0f424a","accent":"#18b59b","buddy":"Dugi","buddySpecies":"Kelinci perawat bertopi palang bintang","cost":16,"release":"1.17","wilayah":"Klinik Bintang","pengantar":"Dugi menyiapkan klinik pagi ini, tetapi lima pos kesehatan butuh bantuanmu!","penutup":"Semua pos Klinik Bintang kembali siap! Dugi dan Koko merayakan hari sehat bersama.","lencana":"Stetoskop Bintang","warnaJalur":"#5eead4","tinggiJalur":[34,64,30,62,38],"routeKind":"pulse","icon":"heart-pulse","stops":[{"id":"angka","judul":"Pos Gizi Seimbang","aset":"dokter-angka.webp","latihan":"BK-JELAJAH-DOKTER-ANGKA","mapel":"Matematika","misi":"Hitung porsi gizi, takaran air, dan jadwal sehat.","temuan":"Piring Gizi"},{"id":"kata","judul":"Ruang Detak Jantung","aset":"dokter-kata.webp","latihan":"BK-JELAJAH-DOKTER-KATA","mapel":"Bahasa Indonesia","misi":"Baca poster kesehatan dan petunjuk perawatan dengan cermat.","temuan":"Kartu Sehat"},{"id":"explorer","judul":"Taman Panca Indera","aset":"dokter-explorer.webp","latihan":"BK-JELAJAH-DOKTER-EXPLORER","mapel":"Bahasa Inggris","misi":"Kenali kosakata tubuh, perasaan, dan saran sehat dalam bahasa Inggris.","temuan":"Cermin Indera"},{"id":"sains","judul":"Lab Imun & Kuman","aset":"dokter-sains.webp","latihan":"BK-JELAJAH-DOKTER-SAINS","mapel":"IPAS","misi":"Pelajari organ tubuh, kebiasaan bersih, dan pertahanan imun.","temuan":"Lensa Imun"},{"id":"harmoni","judul":"Klinik P3K","aset":"dokter-harmoni.webp","latihan":"BK-JELAJAH-DOKTER-HARMONI","mapel":"Pendidikan Pancasila","misi":"Tunjukkan empati, antre tertib, dan kepedulian kepada teman yang sakit.","temuan":"Kotak P3K"}],"finale":{"judul":"Misi Darurat Klinik Bintang","mekanik":"Triase ceria 3 pasien anak: pilih pertolongan pertama tepat (kompres hangat, perban bersih, air minum & istirahat) lalu cocokkan ritme detak jantung tenang bersama Dugi.","penutup":"Semua pasien tersenyum sehat! Dugi memasangkan medali Stetoskop Bintang untukmu."},"cerita7Bab":{"judul":"Klinik yang Kembali Ceria","simbolLangit":"✚","kenangan":"Stetoskop Bintang","bab":["Pagi cerah di Klinik Bintang, tetapi kotak gizi dan catatan jadwal sehat Dugi tertiup angin taman!","Di Pos Gizi Seimbang, Koko dan Dugi menyusun kembali kartu buah, sayur, dan air putih.","Di Ruang Detak Jantung, sebuah poster cara menjaga tubuh kembali terbaca rapi.","Di Taman Panca Indera, burung-burung menyapa dengan kosakata baru yang membuat pasien tersenyum.","Di Lab Imun & Kuman, Koko menyalakan mikroskop cahaya untuk melihat pasukan pelindung tubuh.","Kotak P3K di ruang utama kini terisi lengkap. Tinggal satu langkah membantu pasien terakhir bersama Dugi!","Semua pasien pulih dan ceria! Klinik Bintang berkilau hangat berkat ketelitianmu bersama Koko dan Dugi."]}},{"id":"arsitek","name":"Arsitek","costume":"Koko Arsitek","title":"Menara Impian","desc":"Ketukan kayu rapi, marimba cerah, dan harmoni modern penuh semangat membangun.","light":"#ffe08a","dark":"#25304f","accent":"#e0911f","buddy":"Kubi","buddySpecies":"Burung pelatuk bertopi proyek kuning","cost":18,"release":"1.17","wilayah":"Kota Menara","pengantar":"Kubi ingin merancang kota ramah anak yang kokoh dan hemat energi. Ayo bantu menggambar denahnya!","penutup":"Jembatan dan menara Kota Menara berdiri kokoh! Kubi menari bangga di puncak menara.","lencana":"Kompas Arsitek","warnaJalur":"#facc15","tinggiJalur":[42,28,64,32,58],"routeKind":"blueprint","icon":"drafting-compass","stops":[{"id":"angka","judul":"Jembatan Lengkung","aset":"arsitek-angka.webp","latihan":"BK-JELAJAH-ARSITEK-ANGKA","mapel":"Matematika","misi":"Ukur panjang, sudut, luas, skala, dan volume bangun ruang.","temuan":"Penggaris Emas"},{"id":"kata","judul":"Menara Bangun Ruang","aset":"arsitek-kata.webp","latihan":"BK-JELAJAH-ARSITEK-KATA","mapel":"Bahasa Indonesia","misi":"Pahami petunjuk denah, deskripsi bangunan, dan usulan kota hijau.","temuan":"Gulungan Denah"},{"id":"explorer","judul":"Taman Simetri","aset":"arsitek-explorer.webp","latihan":"BK-JELAJAH-ARSITEK-EXPLORER","mapel":"Bahasa Inggris","misi":"Gunakan kosakata bentuk, ruang, arah, dan desain hijau dalam bahasa Inggris.","temuan":"Ubin Simetri"},{"id":"sains","judul":"Studio Denah & Skala","aset":"arsitek-sains.webp","latihan":"BK-JELAJAH-ARSITEK-SAINS","mapel":"IPAS","misi":"Uji kekuatan bahan, keseimbangan jembatan, dan cahaya hemat energi.","temuan":"Panel Surya Mini"},{"id":"harmoni","judul":"Rumah Hemat Energi","aset":"arsitek-harmoni.webp","latihan":"BK-JELAJAH-ARSITEK-HARMONI","mapel":"Pendidikan Pancasila","misi":"Rancang fasilitas umum yang ramah difabel, aman, dan adil bagi semua warga.","temuan":"Kunci Kota Hijau"}],"finale":{"judul":"Bangun Jembatan Kota Menara","mekanik":"Susun 4 segmen jembatan lengkung & panel surya sesuai keseimbangan beban dan simetri bersama Kubi agar kereta kota dapat melintas aman.","penutup":"Jembatan Kota Menara berdiri kokoh dan seluruh lampu taman menyala hemat energi!"},"cerita7Bab":{"judul":"Denah Kota Ramah Anak","simbolLangit":"△","kenangan":"Kompas Arsitek","bab":["Kubi membawa gulungan cetak biru besar, tetapi potongan denah jembatan dan taman hilang tersebar di Kota Menara!","Di Jembatan Lengkung, Koko menghitung ulang panjang tiang penyangga agar jembatan tidak miring.","Di Menara Bangun Ruang, Kubi menemukan catatan deskripsi ruang baca yang terang dan sejuk.","Di Taman Simetri, pola ubin kanan dan kiri akhirnya tersusun serasi tanpa celah.","Di Studio Denah & Skala, Koko memilih bahan kuat dan atap panel surya untuk menghemat listrik.","Rumah Hemat Energi kini punya jalur landai yang ramah semua warga. Ayo rangkai jembatan terakhir bersama Kubi!","Kota Menara kini terang, kokoh, dan ramah untuk semua anak! Kubi memberi hormat arsitek untukmu."]}},{"id":"koki","name":"Koki","costume":"Koko Koki","title":"Aroma Nusantara","desc":"Petikan akustik hangat, gendang ringan, dan ritme ceria dapur festival kuliner.","light":"#ffb58a","dark":"#4d1f1c","accent":"#e85d2a","buddy":"Cici","buddySpecies":"Kucing kecil bercelemek dan topi chef putih","cost":18,"release":"1.17","wilayah":"Dapur Nusantara","pengantar":"Cici menyiapkan festival makanan sehat Nusantara, tetapi resep dan takarannya perlu diperiksa!","penutup":"Hidangan Dapur Nusantara harum dan bergizi! Cici mengajak semua sahabat makan bersama.","lencana":"Sendok Emas","warnaJalur":"#fb923c","tinggiJalur":[58,32,62,28,46],"routeKind":"spice","icon":"chef-hat","stops":[{"id":"angka","judul":"Pasar Takaran & Pecahan","aset":"koki-angka.webp","latihan":"BK-JELAJAH-KOKI-ANGKA","mapel":"Matematika","misi":"Hitung takaran gram, pecahan adonan, perbandingan resep, dan anggaran belanja.","temuan":"Gelas Takar"},{"id":"kata","judul":"Kebun Rempah","aset":"koki-kata.webp","latihan":"BK-JELAJAH-KOKI-KATA","mapel":"Bahasa Indonesia","misi":"Pahami teks prosedur resep, asal rempah Nusantara, dan label kemasan pangan.","temuan":"Buku Resep"},{"id":"explorer","judul":"Dapur Fermentasi","aset":"koki-explorer.webp","latihan":"BK-JELAJAH-KOKI-EXPLORER","mapel":"Bahasa Inggris","misi":"Pelajari kosakata bahan makanan, rasa, dan langkah memasak dalam bahasa Inggris.","temuan":"Toples Ragi"},{"id":"sains","judul":"Oven Perubahan Wujud","aset":"koki-sains.webp","latihan":"BK-JELAJAH-KOKI-SAINS","mapel":"IPAS","misi":"Amati mencair, menguap, perpindahan kalor, dan fermentasi pangan sehat.","temuan":"Termometer Dapur"},{"id":"harmoni","judul":"Meja Pesta Gizi","aset":"koki-harmoni.webp","latihan":"BK-JELAJAH-KOKI-HARMONI","mapel":"Pendidikan Pancasila","misi":"Biasakan tidak membuang makanan, menghargai petani, dan menghormati selera teman.","temuan":"Serbet Batik"}],"finale":{"judul":"Pesta Masak Sehat Nusantara","mekanik":"Rakit 3 hidangan sehat sesuai takaran pecahan & urutan langkah resep bersama Cici sebelum bel festival berbunyi.","penutup":"Aroma harum memenuhi Dapur Nusantara! Semua tamu menikmati hidangan sehat tanpa sisa terbuang."},"cerita7Bab":{"judul":"Resep Rahasia Pesta Gizi","simbolLangit":"✿","kenangan":"Sendok Emas","bab":["Festival Dapur Nusantara tinggal sebentar lagi, tetapi halaman buku resep sehat Cici tertukar!","Di Pasar Takaran & Pecahan, Koko menimbang tepung dan buah dengan takaran yang pas.","Di Kebun Rempah, harum kunyit, jahe, dan kayu manis menuntun Cici menemukan halaman prosedur.","Di Dapur Fermentasi, Cici melihat adonan roti dan tempe mengembang alami berkat mikroba baik.","Di Oven Perubahan Wujud, Koko mengatur panas agar mentega meleleh lembut tanpa gosong.","Meja Pesta Gizi sudah tertata rapi untuk semua teman. Ayo selesaikan masakan puncak bersama Cici!","Ting! Hidangan sehat Nusantara siap dinikmati bersama. Cici menghadiahkan Sendok Emas untukmu!"]}},{"id":"detektif","name":"Detektif","costume":"Koko Detektif","title":"Jejak Misteri","desc":"Pizzicato ringan penuh rasa ingin tahu, bass hangat, dan denting kaca pembesar.","light":"#c8b8ff","dark":"#1f193e","accent":"#7c5cff","buddy":"Lupi","buddySpecies":"Burung hantu kecil berkacamata pembesar dan syal kotak","cost":20,"release":"1.17","wilayah":"Kota Misteri","pengantar":"Lima teka-teki seru muncul di Kota Misteri! Amati setiap petunjuk bersama Lupi untuk menemukan jawabannya.","penutup":"Semua teka-teki Kota Misteri terpecahkan berkat pengamatan cermatmu bersama Lupi!","lencana":"Kaca Pembesar Emas","warnaJalur":"#a78bfa","tinggiJalur":[30,60,34,66,36],"routeKind":"clue","icon":"search","specialMode":"detective-clues","stops":[{"id":"angka","judul":"Kasus Jejak Angka","aset":"detektif-angka.webp","latihan":"BK-JELAJAH-DETEKTIF-ANGKA","mapel":"Matematika","misi":"Pecahkan kode bilangan, pola angka, dan deduksi waktu kejadian.","temuan":"Sandi Angka"},{"id":"kata","judul":"Misteri Pesan Rahasia","aset":"detektif-kata.webp","latihan":"BK-JELAJAH-DETEKTIF-KATA","mapel":"Bahasa Indonesia","misi":"Temukan petunjuk tersembunyi dan cocokkan kesaksian dalam catatan kasus.","temuan":"Surat Rahasia"},{"id":"explorer","judul":"Ruang Sidik Benda","aset":"detektif-explorer.webp","latihan":"BK-JELAJAH-DETEKTIF-EXPLORER","mapel":"Bahasa Inggris","misi":"Tebak benda dan pelaku dari teka-teki singkat berbahasa Inggris.","temuan":"Kartu Sidik"},{"id":"sains","judul":"Teka-Teki Jam Hilang","aset":"detektif-sains.webp","latihan":"BK-JELAJAH-DETEKTIF-SAINS","mapel":"IPAS","misi":"Selidiki bukti sains seperti bayangan, magnet, lakmus, dan jejak bahan.","temuan":"Lampu UV Mini"},{"id":"harmoni","judul":"Brankas Logika","aset":"detektif-harmoni.webp","latihan":"BK-JELAJAH-DETEKTIF-HARMONI","mapel":"Pendidikan Pancasila","misi":"Periksa fakta sebelum menuduh, jaga kejujuran, dan ambil keputusan yang adil.","temuan":"Lencana Adil"}],"finale":{"judul":"Buka Brankas Kota Misteri","mekanik":"Papan Kasus Besar: eliminasi 3 tersangka/benda berdasarkan 3 kartu bukti (waktu jam, sifat bahan, dan pola kode) untuk membuka brankas piala kota yang hilang bersama Lupi.","penutup":"Klik! Brankas terbuka dan piala festival sekolah kembali aman! Lupi menobatkanmu Detektif Bintang."},"cerita7Bab":{"judul":"Misteri Piala Festival yang Hilang","simbolLangit":"◈","kenangan":"Kaca Pembesar Emas","bab":["Lupi terbang membawa kabar: Piala Festival Kota Misteri lenyap, menyisakan lima kartu petunjuk berkilau!","Di Kasus Jejak Angka, Koko memecahkan urutan nomor loker tempat petunjuk pertama disimpan.","Di Misteri Pesan Rahasia, sebuah catatan saksi menyingkap arah langkah menuju taman kota.","Di Ruang Sidik Benda, Lupi menerjemahkan teka-teki berbahasa Inggris di balik label kotak.","Di Teka-Teki Jam Hilang, bukti panjang bayangan dan serpihan logam mengarah tepat ke menara jam.","Semua bukti dari Brankas Logika sudah diverifikasi adil tanpa prasangka. Ayo buka brankas terakhir bersama Lupi!","Aha! Piala Festival ternyata diamankan di brankas agar tidak kehujanan! Kota Misteri bersorak untuk ketelitianmu."]}}];
 const detectiveCases={"G-v19-detektif-angka-0#1":{"judulKasus":"Loker Bintang Hilang","petunjuk":["Nomor loker ada sesudah 4.","Nomor loker ada sebelum 6."]},"G-v19-detektif-angka-0#2":{"judulKasus":"Jejak Kaki di Taman","petunjuk":["Ada 2 jejak sepatu di dekat pintu.","Ada 3 jejak lagi di dekat bangku."]},"G-v19-detektif-angka-0#3":{"judulKasus":"Kue Misteri Lupi","petunjuk":["Awalnya ada 6 kue di piring.","Sekarang tersisa 4 kue saja."]},"G-v19-detektif-angka-0#4":{"judulKasus":"Kode Balok Warna","petunjuk":["Pola kartu: merah, kuning, merah, kuning.","Satu kartu terakhir hilang."],"labTerkait":"paud-bentuk"},"G-v19-detektif-angka-0#5":{"judulKasus":"Topi yang Paling Banyak","petunjuk":["Rak A berisi 3 topi.","Rak B berisi 7 topi."]},"G-v19-detektif-kata-0#1":{"judulKasus":"Hewan Berbelalai Panjang","petunjuk":["Aku bertubuh sangat besar.","Aku punya belalai panjang dan telinga lebar."]},"G-v19-detektif-kata-0#2":{"judulKasus":"Benda Penunjuk Waktu","petunjuk":["Aku menempel di dinding kelas.","Aku punya dua jarum yang berputar."],"labTerkait":"paud-jam"},"G-v19-detektif-kata-0#3":{"judulKasus":"Huruf Awal Misteri","petunjuk":["Bendanya dipakai saat hujan.","Namanya adalah PAYUNG."]},"G-v19-detektif-kata-0#4":{"judulKasus":"Siapa yang Menolong?","petunjuk":["Rara meminjamkan pensil pada Budi.","Budi tersenyum lalu berterima kasih."]},"G-v19-detektif-kata-0#5":{"judulKasus":"Buah Berkupas Kuning","petunjuk":["Kulitku kuning cerah.","Rasaku manis dan bentukku melengkung."]},"G-v19-detektif-explorer-0#1":{"judulKasus":"Mystery Pet","petunjuk":["I say 'Meow!'.","I have soft fur and whiskers."]},"G-v19-detektif-explorer-0#2":{"judulKasus":"Sky Clue","petunjuk":["I shine bright in the daytime.","I am hot and yellow."]},"G-v19-detektif-explorer-0#3":{"judulKasus":"Color Mystery","petunjuk":["I am the color of grass.","Leaves on trees also have my color."],"labTerkait":"paud-warna"},"G-v19-detektif-explorer-0#4":{"judulKasus":"Round Toy","petunjuk":["You can bounce or kick me.","My shape is round like a circle."],"labTerkait":"paud-bentuk"},"G-v19-detektif-explorer-0#5":{"judulKasus":"Sweet Red Fruit","petunjuk":["I am red and crunchy.","My name starts with letter A."]},"G-v19-detektif-sains-0#1":{"judulKasus":"Benda yang Menempel","petunjuk":["Lupi mendekatkan magnet ke 3 benda.","Hanya benda dari besi yang langsung menempel."],"labTerkait":"paud-magnet"},"G-v19-detektif-sains-0#2":{"judulKasus":"Jejak Basah Misterius","petunjuk":["Di atas meja ada genangan air dingin.","Tadi pagi di situ ditaruh segelas es batu."]},"G-v19-detektif-sains-0#3":{"judulKasus":"Bayangan di Lapangan","petunjuk":["Saat senter menyala di belakang mainan, muncul bentuk gelap di dinding.","Saat senter mati, bentuk gelap ikut hilang."]},"G-v19-detektif-sains-0#4":{"judulKasus":"Benda Mengapung di Baskom","petunjuk":["Kelereng kaca tenggelam ke dasar.","Bebek plastik tetap di atas permukaan air."]},"G-v19-detektif-sains-0#5":{"judulKasus":"Suara Ketukan Pintu","petunjuk":["Mata Koko tertutup kain.","Koko tahu ada teman datang dari bunyi 'tok-tok'."]},"G-v19-detektif-harmoni-0#1":{"judulKasus":"Penghapus yang Ditemukan","petunjuk":["Koko menemukan penghapus biru di kolong meja.","Bukan milik Koko."]},"G-v19-detektif-harmoni-0#2":{"judulKasus":"Siapa yang Menjatuhkan Buku?","petunjuk":["Ada buku jatuh di lantai.","Jangan langsung menuduh teman tanpa bukti."]},"G-v19-detektif-harmoni-0#3":{"judulKasus":"Giliran Memakai Kaca Pembesar","petunjuk":["Hanya ada satu kaca pembesar mainan.","Koko dan Lupi sama-sama ingin mencobanya."]},"G-v19-detektif-harmoni-0#4":{"judulKasus":"Mengaku Saat Keliru","petunjuk":["Saat bermain bola, gelas plastik terjatuh karena tersenggol.","Ibu bertanya apa yang terjadi."]},"G-v19-detektif-harmoni-0#5":{"judulKasus":"Menjaga Rahasia Baik","petunjuk":["Kelas sedang menyiapkan kartu kejutan ulang tahun guru.","Semua anak sepakat bekerja sama rapi."]},"G-v19-detektif-angka-1#1":{"judulKasus":"Kode Pintu Rahasia","petunjuk":["Angkanya lebih besar dari 12.","Angkanya lebih kecil dari 15 dan merupakan bilangan genap."]},"G-v19-detektif-angka-1#2":{"judulKasus":"Sandi Kelereng Hilang","petunjuk":["Di kotak ada 15 kelereng.","Setelah dipinjam Dito, tersisa 8 kelereng."]},"G-v19-detektif-angka-1#3":{"judulKasus":"Jejak Lompatan Kelinci","petunjuk":["Pola angka jejak: 2, 4, 6, 8, ...","Setiap lompatan bertambah 2."]},"G-v19-detektif-angka-1#4":{"judulKasus":"Tebak Usia Kucing","petunjuk":["Usia Kiki 3 tahun lebih tua dari 5 tahun.","Hitung penjumlahannya."]},"G-v19-detektif-angka-1#5":{"judulKasus":"Dua Kantong Koin","petunjuk":["Jumlah koin di dua kantong adalah 12.","Kantong kiri berisi 5 koin."]},"G-v19-detektif-kata-1#1":{"judulKasus":"Teka-Teki Benda Kelas","petunjuk":["Aku dipakai menghapus tulisan pensil.","Tubuhku terbuat dari karet lentur."]},"G-v19-detektif-kata-1#2":{"judulKasus":"Siapa Pemilik Topi Merah?","petunjuk":["Ani memakai topi biru.","Budi tidak memakai topi merah.","Tersisa Caca."]},"G-v19-detektif-kata-1#3":{"judulKasus":"Pesan Terbalik Singkat","petunjuk":["Bacalah huruf dari belakang ke depan: U - K - U - B.","Bendanya penuh halaman bacaan."]},"G-v19-detektif-kata-1#4":{"judulKasus":"Teka-Teki Hewan Malam","petunjuk":["Aku burung bermata besar.","Aku sering terjaga di malam hari dan berbunyi 'huu'."]},"G-v19-detektif-kata-1#5":{"judulKasus":"Kata Tersembunyi di Kalimat","petunjuk":["Lihat huruf pertama tiap kata: 'Pagi - Ini - Nenek - Tulis - Ulang'.","Rangkai 5 huruf awalnya."]},"G-v19-detektif-explorer-1#1":{"judulKasus":"Who Am I? — School Tool","petunjuk":["I have sharp graphite inside wood.","You write and draw with me."]},"G-v19-detektif-explorer-1#2":{"judulKasus":"Who Am I? — Big Animal","petunjuk":["I am very tall with a very long neck.","I eat leaves from tall trees."]},"G-v19-detektif-explorer-1#3":{"judulKasus":"Missing Item in the Bag","petunjuk":["It is not a book.","You use it to drink water when thirsty."]},"G-v19-detektif-explorer-1#4":{"judulKasus":"Time of Day Riddle","petunjuk":["The moon and stars are in the dark sky.","Children go to sleep."],"labTerkait":"paud-jam"},"G-v19-detektif-explorer-1#5":{"judulKasus":"Find the Odd One Out","petunjuk":["Look at three words: Apple, Banana, Chair.","Two are fruits, one is furniture."]},"G-v19-detektif-sains-1#1":{"judulKasus":"Misteri Daun Basah Pagi","petunjuk":["Semalam tidak turun hujan deras.","Pagi hari rumput penuh titik air bening dingin."]},"G-v19-detektif-sains-1#2":{"judulKasus":"Kunci di Dalam Kotak Tertutup","petunjuk":["Koko menempelkan magnet di luar kotak kertas.","Benda di dalam ikut bergeser mengikuti magnet."],"labTerkait":"sd-magnet"},"G-v19-detektif-sains-1#3":{"judulKasus":"Jejak Waktu dari Matahari","petunjuk":["Matahari tepat berada di atas kepala.","Bayangan tiang bendera sangat pendek."]},"G-v19-detektif-sains-1#4":{"judulKasus":"Cairan Bening Rahasia","petunjuk":["Cairan itu bening seperti air.","Saat dicicipi setetes oleh koki, rasanya sangat asin."]},"G-v19-detektif-sains-1#5":{"judulKasus":"Kenapa Tanaman Layu?","petunjuk":["Pot bunga ditaruh di lemari gelap tertutup seminggu.","Tanahnya juga kering tanpa air."]},"G-v19-detektif-harmoni-1#1":{"judulKasus":"Cek Fakta Sebelum Menuduh","petunjuk":["Pensil Roni hilang.","Tiba-tiba Roni menuduh Edo tanpa memeriksa tasnya sendiri dulu."]},"G-v19-detektif-harmoni-1#2":{"judulKasus":"Saksi yang Jujur","petunjuk":["Kaca kelas retak karena bola mengenai jendela.","Lina melihat kejadian sebenarnya."]},"G-v19-detektif-harmoni-1#3":{"judulKasus":"Menjaga Rahasia Pribadi","petunjuk":["Orang asing di jalan menanyakan alamat rumah dan nomor HP orang tua.","Anak sedang menunggu jemputan sekolah."]},"G-v19-detektif-harmoni-1#4":{"judulKasus":"Pembagian Hadiah Adil","petunjuk":["Tim detektif berisi 3 anak berhasil memecahkan kasus.","Mereka mendapat 6 stiker bintang."]},"G-v19-detektif-harmoni-1#5":{"judulKasus":"Mendengar Dua Sisi","petunjuk":["Dito dan Sari bertengkar soal aturan permainan.","Koko diminta membantu menengahi."]},"G-v19-detektif-angka-2#1":{"judulKasus":"Kode Gembok 2 Digit","petunjuk":["Jumlah kedua angkanya adalah 9.","Angka puluhannya adalah 4."]},"G-v19-detektif-angka-2#2":{"judulKasus":"Misteri Jam Hilang","petunjuk":["Piala masih ada pukul 08.00.","Piala hilang 2 jam 30 menit kemudian."],"labTerkait":"sd-jam"},"G-v19-detektif-angka-2#3":{"judulKasus":"Pola Loker Rahasia","petunjuk":["Nomor loker berpetunjuk: 5, 10, 15, 20, ...","Setiap langkah naik 5."]},"G-v19-detektif-angka-2#4":{"judulKasus":"Tiga Kotak Sama Berat","petunjuk":["Tiga kotak identik berat totalnya 18 kg.","Hitung berat satu kotak."]},"G-v19-detektif-angka-2#5":{"judulKasus":"Bilangan Misteri Genap","petunjuk":["Bilanganku lebih dari 25 dan kurang dari 30.","Aku habis dibagi 4."]},"G-v19-detektif-kata-2#1":{"judulKasus":"Teka-Teki Benda Hujan","petunjuk":["Aku mekar seperti bunga saat hujan turun.","Saat cerah, aku dilipat ramping."]},"G-v19-detektif-kata-2#2":{"judulKasus":"Siapa yang Datang Paling Awal?","petunjuk":["Bima tiba sebelum Rara.","Tono tiba sesudah Rara."]},"G-v19-detektif-kata-2#3":{"judulKasus":"Sandi Huruf Depan","petunjuk":["Kalimat saksi: 'Taman - Ada - Mawar - Asri - Nyaman'.","Gabungkan huruf pertama tiap kata."]},"G-v19-detektif-kata-2#4":{"judulKasus":"Temukan Kalimat yang Aneh","petunjuk":["Saksi berkata: 'Aku melihat pelangi cerah di tengah malam yang gelap gulita.'","Pelangi butuh sinar matahari."]},"G-v19-detektif-kata-2#5":{"judulKasus":"Teka-Teki Tempat Belajar","petunjuk":["Di dalamku berjajar ribuan buku.","Pengunjung membaca dengan tenang tanpa ribut."]},"G-v19-detektif-explorer-2#1":{"judulKasus":"Mystery Location","petunjuk":["You can borrow books here.","People must be quiet inside."]},"G-v19-detektif-explorer-2#2":{"judulKasus":"Who Is the Witness?","petunjuk":["Dina is taller than Edo.","Sari is shorter than Edo."]},"G-v19-detektif-explorer-2#3":{"judulKasus":"Object Riddle","petunjuk":["I have hands, but I cannot clap.","I tell you the time every day."],"labTerkait":"sd-jam"},"G-v19-detektif-explorer-2#4":{"judulKasus":"Secret Code Word","petunjuk":["Look at the first letters: 'Big - Owl - Xylophone'.","It holds the missing trophy."]},"G-v19-detektif-explorer-2#5":{"judulKasus":"Weather Witness","petunjuk":["Rani carried an umbrella and wore a raincoat.","The ground was wet with puddles."]},"G-v19-detektif-sains-2#1":{"judulKasus":"Jejak Logam Non-Magnetis","petunjuk":["Lupi menguji 2 benda logam dengan magnet.","Klip baja menempel, kawat tembaga tidak menempel."],"labTerkait":"sd-magnet"},"G-v19-detektif-sains-2#2":{"judulKasus":"Teka-Teki Lampu Mati","petunjuk":["Di rangkaian seri 2 lampu, Lampu 1 dilepas.","Lampu 2 ikut padam seketika."],"labTerkait":"sd-listrik"},"G-v19-detektif-sains-2#3":{"judulKasus":"Misteri Jejak Basah di Luar Gelas","petunjuk":["Gelas berisi air es dingin dan tertutup rapat.","Permukaan luar gelas menjadi basah berembun."]},"G-v19-detektif-sains-2#4":{"judulKasus":"Teka-Teki Cermin","petunjuk":["Koko melihat tulisan pada kaus saksi di cermin tampak terbalik kiri-kanan.","Sifat cahaya apa yang terjadi?"]},"G-v19-detektif-sains-2#5":{"judulKasus":"Tebak Bahan dari Sifatnya","petunjuk":["Benda itu bening tembus pandang.","Jika jatuh keras ke lantai keramik, mudah pecah berkeping."]},"G-v19-detektif-harmoni-2#1":{"judulKasus":"Verifikasi Rumor Kelas","petunjuk":["Beredar kabar burung bahwa acara pentas dibatalkan.","Guru belum mengumumkan apa pun."]},"G-v19-detektif-harmoni-2#2":{"judulKasus":"Tanggung Jawab Kelompok","petunjuk":["Kunci lemari alat hilang setelah jadwal piket.","Semua anggota piket bersama-sama mencarinya."]},"G-v19-detektif-harmoni-2#3":{"judulKasus":"Menjaga Amanah","petunjuk":["Teman menitipkan buku catatannya padamu sebentar.","Buku harus kembali utuh dan rapi."]},"G-v19-detektif-harmoni-2#4":{"judulKasus":"Keadilan di Permainan","petunjuk":["Dalam lomba tebak teka-teki, ada tim yang mengintip jawaban tim lain.","Apakah itu dibenarkan?"]},"G-v19-detektif-harmoni-2#5":{"judulKasus":"Peduli Barang Teman","petunjuk":["Kamu melihat kotak pensil teman tertinggal di bangku taman sekolah.","Bel pulang baru berbunyi."]},"G-v19-detektif-angka-3#1":{"judulKasus":"Sandi Jam Menara","petunjuk":["Piala terlihat pukul 09.15.","Jarum menit maju 45 menit saat lampu padam."],"labTerkait":"sd-jam"},"G-v19-detektif-angka-3#2":{"judulKasus":"Pola Kode Brankas","petunjuk":["Deret angka brankas: 3, 6, 12, 24, ...","Tiap angka dikali dua."]},"G-v19-detektif-angka-3#3":{"judulKasus":"Tiga Kunci Berbeda","petunjuk":["Jumlah nilai 3 angka kode adalah 20.","Dua angka pertama adalah 7 dan 5."]},"G-v19-detektif-angka-3#4":{"judulKasus":"Pecahan Peta Robek","petunjuk":["Peta harta terbagi 4 bagian sama besar.","Koko sudah menemukan 3 bagian."],"labTerkait":"sd-pecahan-dapur"},"G-v19-detektif-angka-3#5":{"judulKasus":"Jumlah Roda Kendaraan","petunjuk":["Di tempat parkir ada 4 sepeda (masing-masing 2 roda) dan 1 mobil (4 roda).","Hitung total rodanya."]},"G-v19-detektif-kata-3#1":{"judulKasus":"Deduksi 3 Ruangan","petunjuk":["Piala tidak ada di dapur.","Piala tidak ada di taman.","Ruangan tersisa: aula."]},"G-v19-detektif-kata-3#2":{"judulKasus":"Teka-Teki Benda Sekolah","petunjuk":["Aku punya banyak lembar namun bukan pohon.","Aku menyimpan cerita dan ilmu di dalamku."]},"G-v19-detektif-kata-3#3":{"judulKasus":"Sandi Geser 1 Huruf","petunjuk":["Setiap huruf digeser mundur 1 langkah: B → A, C → B.","Pecahkan kode: K - P - L - P."]},"G-v19-detektif-kata-3#4":{"judulKasus":"Menemukan Keterangan Tempat","petunjuk":["Catatan saksi: 'Topi biru ditemukan di bawah bangku perpustakaan pagi tadi.'","Cari bagian penunjuk lokasi."]},"G-v19-detektif-kata-3#5":{"judulKasus":"Pernyataan Bertentangan","petunjuk":["Saksi A: 'Saat itu hujan deras sekali.'","Saksi B: 'Jalanan kering berdebu dan matahari terik.'"]},"G-v19-detektif-explorer-3#1":{"judulKasus":"Case of the Missing Hat","petunjuk":["Lina's hat is green.","Edo's hat is blue.","A yellow hat was found."]},"G-v19-detektif-explorer-3#2":{"judulKasus":"Animal Footprint Riddle","petunjuk":["I have four legs and a long tail.","I bark 'Woof!' and guard the house."]},"G-v19-detektif-explorer-3#3":{"judulKasus":"Hidden Room Clue","petunjuk":["Look at the clue: 'It is NOT upstairs. It has a big stove and pans.'","Which room is it?"]},"G-v19-detektif-explorer-3#4":{"judulKasus":"Clock Alibi","petunjuk":["The bell rang at half past eight.","Write that time in digital numbers."],"labTerkait":"sd-jam"},"G-v19-detektif-explorer-3#5":{"judulKasus":"Opposite Code","petunjuk":["To unlock the box, give the opposite of 'OPEN'.","Choose the correct English word."]},"G-v19-detektif-sains-3#1":{"judulKasus":"Uji Magnet 3 Kunci","petunjuk":["Kunci A (besi), Kunci B (tembaga), Kunci C (plastik).","Hanya Kunci A yang menempel magnet."],"labTerkait":"sd-magnet"},"G-v19-detektif-sains-3#2":{"judulKasus":"Arah Matahari & Bayangan","petunjuk":["Pagi hari matahari terbit di timur.","Bayangan benda jatuh ke arah berlawanan."]},"G-v19-detektif-sains-3#3":{"judulKasus":"Misteri Es di Dua Gelas","petunjuk":["Gelas logam terasa dingin sekali di luar.","Gelas kayu tebal terasa kurang dingin."]},"G-v19-detektif-sains-3#4":{"judulKasus":"Jejak Bunyi di Lorong","petunjuk":["Teriakan Koko di ruang kosong memantul jelas setelah selesai bicara.","Bunyi pantul itu disebut apa?"]},"G-v19-detektif-sains-3#5":{"judulKasus":"Identifikasi Benda dari Wujud","petunjuk":["Zat ini mengisi penuh seluruh botol dan bentuknya berubah mengikuti wadah.","Volumenya tetap saat dipindahkan."]},"G-v19-detektif-harmoni-3#1":{"judulKasus":"Asas Praduga Tak Bersalah","petunjuk":["Sebuah buku perpustakaan sobek.","Ada anak lewat di dekat rak, tetapi belum tentu ia pelakunya."]},"G-v19-detektif-harmoni-3#2":{"judulKasus":"Jujur Meski Tidak Dilihat","petunjuk":["Lupi melihat uang Rp5.000 terjatuh di koridor sepi.","Tidak ada orang lain di sana."]},"G-v19-detektif-harmoni-3#3":{"judulKasus":"Menghargai Perbedaan Cara Berpikir","petunjuk":["Koko memecahkan teka-teki dengan menggambar tabel, sedangkan Lupi memakai garis bilangan.","Keduanya menemukan jawaban benar."]},"G-v19-detektif-harmoni-3#4":{"judulKasus":"Berani Melapor Perundungan","petunjuk":["Di sudut lapangan, seorang adik kelas dikerjai dan bukunya disembunyikan.","Kamu menyaksikannya."]},"G-v19-detektif-harmoni-3#5":{"judulKasus":"Bekerja Sama Mengurai Masalah","petunjuk":["Teka-teki besar terdiri dari 5 petunjuk berbeda.","Setiap anggota regu memegang 1 petunjuk."]},"G-v19-detektif-angka-4#1":{"judulKasus":"Sandi Dua Bilangan","petunjuk":["Jumlah dua bilangan adalah 30.","Selisih kedua bilangan adalah 6."]},"G-v19-detektif-angka-4#2":{"judulKasus":"Deduksi Alibi Jam","petunjuk":["Kereta berangkat pukul 13.45.","Perjalanan ke stasiun butuh 35 menit."],"labTerkait":"sd-jam"},"G-v19-detektif-angka-4#3":{"judulKasus":"Keliling Taman Rahasia","petunjuk":["Taman berbentuk persegi punya keliling 36 meter.","Hitung luas taman tersebut."],"labTerkait":"sd-bangun-ruang"},"G-v19-detektif-angka-4#4":{"judulKasus":"Pola Angka Fibonacci Mini","petunjuk":["Kode berurutan: 2, 3, 5, 8, 13, ...","Tiap angka adalah jumlah dua angka sebelumnya."]},"G-v19-detektif-angka-4#5":{"judulKasus":"Tebak Jumlah Kaki Hewan","petunjuk":["Di kandang ada 5 ekor ayam dan kucing.","Jumlah seluruh kaki hewan adalah 14."]},"G-v19-detektif-kata-4#1":{"judulKasus":"Deduksi 3 Anak & 3 Hobi","petunjuk":["Rani tidak suka melukis dan tidak suka catur.","Bima suka catur.","Hobi tersisa: musik, melukis, catur."]},"G-v19-detektif-kata-4#2":{"judulKasus":"Menemukan Makna Tersirat","petunjuk":["Catatan: 'Jejak sepatu berlumpur berhenti tepat di depan rak buku basah, sementara jendela di atasnya terbuka lebar.'","Apa dugaan paling masuk akal?"]},"G-v19-detektif-kata-4#3":{"judulKasus":"Sandi Kata Tersembunyi","petunjuk":["Temukan nama hewan di dalam kalimat: 'Sore ini rUSAk benar pagar taman.'","Perhatikan huruf berurutan di tengah kata."]},"G-v19-detektif-kata-4#4":{"judulKasus":"Membedakan Fakta dan Dugaan","petunjuk":["Kalimat 1: 'Ada serpihan kapur putih di dekat papan tulis.'","Kalimat 2: 'Pasti Edo yang melakukannya.'"]},"G-v19-detektif-kata-4#5":{"judulKasus":"Teka-Teki Profesi","petunjuk":["Aku merancang jembatan dan gedung di atas kertas denah.","Aku memakai penggaris skala dan helm proyek."]},"G-v19-detektif-explorer-4#1":{"judulKasus":"Case of the Three Boxes","petunjuk":["The key is NOT in the red box.","The blue box is completely empty.","Boxes: red, blue, green."]},"G-v19-detektif-explorer-4#2":{"judulKasus":"Quarter Past Alibi","petunjuk":["The witness said: 'I arrived at a quarter past nine.'","Match to digital time."],"labTerkait":"sd-jam"},"G-v19-detektif-explorer-4#3":{"judulKasus":"Riddle of the Map","petunjuk":["I have cities, rivers, and roads, but no real cars or water.","Travelers fold me and read me."]},"G-v19-detektif-explorer-4#4":{"judulKasus":"Spot the Contradiction","petunjuk":["Clue 1: 'Budi was in Surabaya at 08:00.'","Clue 2: 'The cookie disappeared in Bandung at 08:00.'"]},"G-v19-detektif-explorer-4#5":{"judulKasus":"Science Object Clue","petunjuk":["It attracts iron nails.","It has North (N) and South (S) poles."],"labTerkait":"sd-magnet"},"G-v19-detektif-sains-4#1":{"judulKasus":"Uji Kutub Magnet Rahasia","petunjuk":["Ujung X magnet misteri menolak kutub Utara (U) magnet Koko.","Kutub sejenis selalu tolak-menolak."],"labTerkait":"sd-magnet"},"G-v19-detektif-sains-4#2":{"judulKasus":"Teka-Teki Lampu Paralel","petunjuk":["Pada rangkaian paralel, L1 dilepas tetapi L2 tetap menyala.","Sakelar utama tertutup."],"labTerkait":"sd-listrik"},"G-v19-detektif-sains-4#3":{"judulKasus":"Jejak Garam dan Pasir","petunjuk":["Bukti berupa campuran garam dan pasir halus.","Lupi ingin memisahkan garam dari pasir."]},"G-v19-detektif-sains-4#4":{"judulKasus":"Bukti Pelangi Buatan","petunjuk":["Cahaya putih senter dilewatkan kaca prisma segitiga.","Muncul pita warna merah sampai ungu di dinding."],"labTerkait":"paud-warna"},"G-v19-detektif-sains-4#5":{"judulKasus":"Teka-Teki Rantai Makanan","petunjuk":["Di taman kota, populasi ular berkurang drastis.","Akibatnya jumlah tikus melonjak cepat."],"labTerkait":"sd-alam-ekosistem"},"G-v19-detektif-harmoni-4#1":{"judulKasus":"Menolak Menyebar Fitnah","petunjuk":["Ada catatan anonim menjelekkan seorang siswa di mading.","Tidak ada bukti sama sekali."]},"G-v19-detektif-harmoni-4#2":{"judulKasus":"Kejujuran dalam Mengakui Ide","petunjuk":["Lupi memberi ide penting untuk memecahkan kasus.","Saat presentasi, Koko menyebut kontribusi Lupi."]},"G-v19-detektif-harmoni-4#3":{"judulKasus":"Menghargai Bukti dalam Musyawarah","petunjuk":["Dua regu punya usul berbeda soal rute lomba kebersihan.","Regu A membawa peta jarak aman."]},"G-v19-detektif-harmoni-4#4":{"judulKasus":"Menjaga Keamanan Data Diri","petunjuk":["Sebuah kuis daring tidak dikenal meminta nama lengkap, alamat rumah, dan foto kartu keluarga.","Apakah aman diisi?"]},"G-v19-detektif-harmoni-4#5":{"judulKasus":"Keadilan Saat Menilai","petunjuk":["Kamu ditunjuk menjadi juri lomba poster kebersihan.","Salah satu peserta adalah sahabat dekatmu."]},"G-v19-detektif-angka-5#1":{"judulKasus":"Kode 3 Digit Brankas","petunjuk":["Digit pertama adalah 2 kali digit ketiga.","Digit kedua adalah 0, dan jumlah ketiga digit = 9."]},"G-v19-detektif-angka-5#2":{"judulKasus":"Jejak Kecepatan Pelari","petunjuk":["Jarak gerbang ke menara jam adalah 600 meter.","Saksi menempuhnya dalam 4 menit."]},"G-v19-detektif-angka-5#3":{"judulKasus":"Misteri Pecahan Kue","petunjuk":["Awalnya ada 1 loyang kue utuh.","A mengambil 1/3 dan B mengambil 1/6."],"labTerkait":"sd-pecahan-dapur"},"G-v19-detektif-angka-5#4":{"judulKasus":"Volume Kotak Bukti","petunjuk":["Kotak bukti kubus punya luas alas 36 cm².","Cari panjang rusuk lalu volumenya."],"labTerkait":"sd-bangun-ruang"},"G-v19-detektif-angka-5#5":{"judulKasus":"Teka-Teki Tanggal Pertemuan","petunjuk":["Lupi patroli setiap 4 hari sekali.","Koko patroli setiap 6 hari sekali; hari ini mereka bertemu."]},"G-v19-detektif-kata-5#1":{"judulKasus":"Deduksi Urutan Duduk","petunjuk":["4 kursi berderet dari kiri (1) ke kanan (4): Koko di ujung kiri (1).","Lupi tepat di sebelah kanan Koko, Cici di ujung kanan (4)."]},"G-v19-detektif-kata-5#2":{"judulKasus":"Menyingkap Makna Ungkapan","petunjuk":["Laporan detektif: 'Saksi itu akhirnya angkat bicara setelah melihat bukti foto.'","Apa arti ungkapan 'angkat bicara'?"]},"G-v19-detektif-kata-5#3":{"judulKasus":"Menilai Keandalan Informasi","petunjuk":["Pesan A: 'Katanya ada monster di gudang.'","Pesan B: 'Petugas memeriksa gudang pukul 09.00 dan menemukan kucing liar.'"]},"G-v19-detektif-kata-5#4":{"judulKasus":"Teka-Teki Antonim Berpasangan","petunjuk":["Jika kode 'TERANG' membuka pintu dengan lawannya 'GELAP'.","Maka kode 'SEMPIT' dibuka dengan kata apa?"]},"G-v19-detektif-kata-5#5":{"judulKasus":"Mencari Kalimat Utama Laporan","petunjuk":["Paragraf: 'Sidik jari setiap manusia memiliki pola lengkung dan pusaran yang unik. Tidak ada dua orang yang memiliki sidik jari identik persis, bahkan anak kembar sekalipun.'","Apa gagasan utamanya?"]},"G-v19-detektif-explorer-5#1":{"judulKasus":"Three Suspects Riddle","petunjuk":["Only one child touched the trophy: Alex, Beni, or Cara.","Alex has clean hands; Cara was in the library the whole time."]},"G-v19-detektif-explorer-5#2":{"judulKasus":"Time Difference Mystery","petunjuk":["The alarm rang at 10:15.","Lupi arrived 25 minutes later."],"labTerkait":"sd-jam"},"G-v19-detektif-explorer-5#3":{"judulKasus":"Riddle of the Shadow","petunjuk":["I follow you everywhere in the sunlight.","I disappear completely in a pitch-dark room."]},"G-v19-detektif-explorer-5#4":{"judulKasus":"Decoding a Clue Sentence","petunjuk":["Read: 'Look beneath the tallest bookshelf near the east window.'","What does 'beneath' mean?"]},"G-v19-detektif-explorer-5#5":{"judulKasus":"Find the Logical Fact","petunjuk":["Statement: 'If it rained heavily all night, the playground soil would be muddy this morning.'","The soil is dry and dusty."]},"G-v19-detektif-sains-5#1":{"judulKasus":"Uji Lakmus Noda Cairan","petunjuk":["Noda cairan bening di meja bukti diuji kertas lakmus.","Lakmus merah tetap merah, lakmus biru berubah menjadi merah."],"labTerkait":"smp-asam-basa"},"G-v19-detektif-sains-5#2":{"judulKasus":"Misteri Kertas Pesan Rahasia","petunjuk":["Pesan ditulis memakai sari lemon di kertas putih lalu kering tak terlihat.","Saat dipanaskan lembut dekat lampu hangat, tulisan cokelat muncul."]},"G-v19-detektif-sains-5#3":{"judulKasus":"Kasus Perahu Tenggelam","petunjuk":["Plastisin berbentuk bola padat tenggelam di air.","Saat dibentuk cekung seperti mangkuk/perahu, plastisin yang sama mengapung."]},"G-v19-detektif-sains-5#4":{"judulKasus":"Teka-Teki Suara Gelas Air","petunjuk":["Tiga gelas kaca identik diisi air berbeda: Gelas A hampir penuh, Gelas C hampir kosong.","Ketiganya dipukul pelan dengan sendok."]},"G-v19-detektif-sains-5#5":{"judulKasus":"Bukti Pelapukan Besi","petunjuk":["Gembok besi di gudang lembap penuh lapisan cokelat kemerahan rapuh.","Gembok di lemari kering tetap mengilap."]},"G-v19-detektif-harmoni-5#1":{"judulKasus":"Menjaga Privasi Saksi","petunjuk":["Seorang siswa melaporkan perundungan secara jujur kepada guru BK.","Ia takut dibalas jika namanya disebar."]},"G-v19-detektif-harmoni-5#2":{"judulKasus":"Menghindari Prasangka (Stereotip)","petunjuk":["Barang kelas hilang dan seseorang langsung menuduh siswa baru hanya karena ia pendiam.","Apakah sikap itu adil?"]},"G-v19-detektif-harmoni-5#3":{"judulKasus":"Mengklarifikasi Kesalahpahaman","petunjuk":["Dua teman salah paham karena membaca potongan pesan singkat yang terpotong.","Mereka mulai saling marah."]},"G-v19-detektif-harmoni-5#4":{"judulKasus":"Tanggung Jawab Atas Keputusan","petunjuk":["Dalam permainan investigasi, timmu salah menebak pintu pertama.","Masih ada kesempatan memeriksa ulang petunjuk."]},"G-v19-detektif-harmoni-5#5":{"judulKasus":"Keadilan Akses Informasi","petunjuk":["Pengumuman perubahan jadwal ujian hanya ditempel di satu sudut tersembunyi.","Sebagian siswa jadi tidak tahu."]},"G-v19-detektif-angka-6#1":{"judulKasus":"Brankas Bilangan Prima","petunjuk":["Kode terdiri dari hasil kali dua bilangan prima berbeda.","Hasil kalinya adalah 35."]},"G-v19-detektif-angka-6#2":{"judulKasus":"Jejak Skala Peta Kota","petunjuk":["Jarak 2 pos di peta berskala 1 : 50.000 adalah 4 cm.","Berapa km jarak sebenarnya?"],"labTerkait":"smp-geometri-skala"},"G-v19-detektif-angka-6#3":{"judulKasus":"Teka-Teki Sudut Jarum Jam","petunjuk":["Piala hilang tepat pukul 03.00.","Berapa derajat sudut terkecil antara jarum jam dan jarum menit?"],"labTerkait":"sd-jam"},"G-v19-detektif-angka-6#4":{"judulKasus":"Misteri Rata-Rata Nilai","petunjuk":["Rata-rata 4 kode angka adalah 15.","Tiga angkanya adalah 12, 18, dan 14."]},"G-v19-detektif-angka-6#5":{"judulKasus":"Peluang Kartu Petunjuk","petunjuk":["Ada 10 kartu bernomor 1 sampai 10 di amplop.","Diambil 1 kartu secara acak; cari peluang terambil bilangan kelipatan 3."]},"G-v19-detektif-kata-6#1":{"judulKasus":"Teka-Teki Pernyataan Jujur & Bohong","petunjuk":["Kotak Emas bertulis: 'Piala ada di Kotak Perak.'","Diketahui semua tulisan di kedua kotak SALAH."]},"G-v19-detektif-kata-6#2":{"judulKasus":"Menemukan Kalimat Ambigu","petunjuk":["Saksi menulis: 'Saya melihat anak memakai kacamata dari jendela.'","Maknanya bisa ganda."]},"G-v19-detektif-kata-6#3":{"judulKasus":"Sandi Akrostik Puisi","petunjuk":["Baris 1–2: 'Bintang bersinar...' / 'Angin berembus...'","Baris 3–4: 'Taman senyap' / 'Untuk kita jaga'"]},"G-v19-detektif-kata-6#4":{"judulKasus":"Mengevaluasi Kelogisan Alasan","petunjuk":["Klaim: 'Lampu taman mati karena cat bangku baru diganti biru.'","Apakah alasan ini relevan?"]},"G-v19-detektif-kata-6#5":{"judulKasus":"Sinonim Kosakata Investigasi","petunjuk":["Kata 'investigasi' dalam laporan Kota Misteri.","Cari padanan kata bahasa Indonesianya."]},"G-v19-detektif-explorer-6#1":{"judulKasus":"Alibi Timeline","petunjuk":["The trophy was moved between 14:00 and 14:30.","Dito's bus ticket proves he was on a bus from 13:45 to 14:40."]},"G-v19-detektif-explorer-6#2":{"judulKasus":"Who Am I? — Invisible Force","petunjuk":["You cannot see me, but I pull apples down to the ground.","I am weaker on the Moon than on Earth."],"labTerkait":"sd-alam-ekosistem"},"G-v19-detektif-explorer-6#3":{"judulKasus":"Clue Vocabulary","petunjuk":["Evidence showed muddy footprints leading toward the north gate.","What does 'evidence' mean?"]},"G-v19-detektif-explorer-6#4":{"judulKasus":"Elimination Puzzle","petunjuk":["Three lockers: A, B, C. The diary is NOT in A.","Locker C holds only sports balls."]},"G-v19-detektif-explorer-6#5":{"judulKasus":"Passive Clue Sentence","petunjuk":["A hidden letter was found yesterday under a wooden bench.","Choose the accurate singular past passive sentence."]},"G-v19-detektif-sains-6#1":{"judulKasus":"Jejak Gerhana di Foto","petunjuk":["Foto langit siang hari memperlihatkan piringan Matahari tertutup penuh oleh Bulan sehingga tampak korona.","Peristiwa apakah itu?"],"labTerkait":"sd-alam-ekosistem"},"G-v19-detektif-sains-6#2":{"judulKasus":"Teka-Teki Kabel Putus","petunjuk":["Di rangkaian paralel dua lampu (L1 dan L2) dan 1 sakelar utama, kedua lampu mati padahal kedua bohlam utuh.","Komponen mana yang terbuka/bermasalah?"],"labTerkait":"sd-listrik"},"G-v19-detektif-sains-6#3":{"judulKasus":"Misteri Berat di Bulan","petunjuk":["Sebuah batu bukti bermassa 6 kg di Bumi (g ≈ 9,8 m/s²).","Jika dibawa ke Bulan (g ≈ 1,6 m/s²), bagaimana massa dan beratnya?"],"labTerkait":"sd-alam-ekosistem"},"G-v19-detektif-sains-6#4":{"judulKasus":"Uji Massa Jenis Logam","petunjuk":["Koin bukti bermassa 54 g dan volumenya 20 cm³.","Massa jenis aluminium = 2,7 g/cm³; emas = 19,3 g/cm³."],"labTerkait":"smp-forensik-detektif"},"G-v19-detektif-sains-6#5":{"judulKasus":"Bukti Konduktor Listrik","petunjuk":["Untuk menyambungkan bel brankas yang putus, Lupi punya 3 bahan: kawat tembaga, pita karet, dan batang kaca.","Bahan mana yang menghantarkan arus?"],"labTerkait":"sd-listrik"},"G-v19-detektif-harmoni-6#1":{"judulKasus":"Etika Berinternet (Anti-Hoaks)","petunjuk":["Beredar video singkat yang dipotong sepotong sehingga kesannya seseorang bersalah.","Bagaimana sikap warga digital cerdas?"]},"G-v19-detektif-harmoni-6#2":{"judulKasus":"Keadilan Prosedural di Sekolah","petunjuk":["Seorang siswa dituduh melanggar tata tertib.","Ia diberi kesempatan menjelaskan versinya di depan guru."]},"G-v19-detektif-harmoni-6#3":{"judulKasus":"Kejujuran Akademik","petunjuk":["Saat lomba esai, seorang peserta tergoda menyalin tulisan orang lain dari internet lalu mengakuinya sebagai karya sendiri.","Apa nama pelanggaran etika itu?"]},"G-v19-detektif-harmoni-6#4":{"judulKasus":"Menjaga Fasilitas Umum","petunjuk":["Di Kota Misteri ditemukan tembok museum dicoret vandal.","Warga muda berinisiatif mengecat ulang bersama pengurus."]},"G-v19-detektif-harmoni-6#5":{"judulKasus":"Keberanian Berkata Benar","petunjuk":["Teman akrabmu keliru mencatat skor pertandingan sehingga timmu tampak menang padahal seri.","Kamu mengetahui skor aslinya."]},"G-v19-detektif-angka-7#1":{"judulKasus":"Aljabar Umur Saksi","petunjuk":["Umur Kakak 3 kali umur Adik.","Selisih umur mereka adalah 12 tahun."]},"G-v19-detektif-angka-7#2":{"judulKasus":"Sandi Himpunan Klub","petunjuk":["Dari 32 siswa, 20 ikut klub Sains, 18 ikut klub Detektif, dan 8 ikut keduanya.","Cari yang tidak ikut keduanya."]},"G-v19-detektif-angka-7#3":{"judulKasus":"Perbandingan Waktu Alibi","petunjuk":["Jarak rumah ke museum 15 km.","Dengan kecepatan sepeda 20 km/jam, berapa menit perjalanan itu?"],"labTerkait":"smp-forensik-detektif"},"G-v19-detektif-angka-7#4":{"judulKasus":"Persamaan Kode Brankas","petunjuk":["Nilai x memenuhi persamaan 4x − 7 = 2x + 11.","Masukkan nilai x untuk membuka brankas."]},"G-v19-detektif-angka-7#5":{"judulKasus":"Teka-Teki Suhu Ruang","petunjuk":["Suhu ruangan bukti turun seragam 2 °C tiap 15 menit dari 24 °C.","Kini termometer menunjukkan 16 °C; berapa menit AC menyala?"]},"G-v19-detektif-kata-7#1":{"judulKasus":"Silogisme Kasus","petunjuk":["Premis 1: Semua kunci brankas terbuat dari baja.","Premis 2: Benda Z terbuat dari kayu."]},"G-v19-detektif-kata-7#2":{"judulKasus":"Analisis Kesaksian Kontradiktif","petunjuk":["Saksi X: 'Saya melihat bayangan pelaku di sisi timur pukul 07.00 pagi.'","Matahari pukul 07.00 berada di timur."]},"G-v19-detektif-kata-7#3":{"judulKasus":"Sandi Kata Berpola","petunjuk":["Pasangan contoh: KOTA → ATOK dan BUKU → UKUB.","Terapkan pola pembalikan yang sama untuk kata PETA."]},"G-v19-detektif-kata-7#4":{"judulKasus":"Membedakan Fakta, Opini, dan Inferensi","petunjuk":["Kalimat: 'Karena lantai dekat dispenser basah dan ada gelas terguling, kemungkinan seseorang baru saja menumpahkan air.'","Termasuk jenis apakah kalimat itu?"]},"G-v19-detektif-kata-7#5":{"judulKasus":"Menyunting Laporan Investigasi","petunjuk":["Kalimat: 'Setelah di periksa dengan teliti, ternyata kunci itu tertinggal di dalam laci.'","Temukan kesalahan ejaannya."]},"G-v19-detektif-explorer-7#1":{"judulKasus":"Deduction of Four Lockers","petunjuk":["Lockers 1–4 hold a map, key, lens, and badge.","The key is in Locker 2; the map is in an odd-numbered locker greater than 1."]},"G-v19-detektif-explorer-7#2":{"judulKasus":"Identifying Suspect by Clue","petunjuk":["Witness: 'The person who borrowed the lens was wearing glasses and carrying a blue notebook.'","Only Nanda fits both traits."]},"G-v19-detektif-explorer-7#3":{"judulKasus":"Meaning in Context","petunjuk":["'Detective Koko scrutinized the fingerprint under a bright magnifier.'","Guess the meaning of 'scrutinized'."]},"G-v19-detektif-explorer-7#4":{"judulKasus":"Conditional Case Check","petunjuk":["Soil near the gate was wet and muddy.","Test the Type 2 conditional hypothesis about muddy shoes."]},"G-v19-detektif-explorer-7#5":{"judulKasus":"Short Scientific Mystery","petunjuk":["'The unknown liquid turned blue litmus paper red and tasted like lemon.'","What kind of substance is it?"],"labTerkait":"smp-asam-basa"},"G-v19-detektif-sains-7#1":{"judulKasus":"Forensik Massa Jenis Logam","petunjuk":["Batang bukti bermassa 158 g dicelup ke gelas ukur: air naik dari 40 ml menjadi 60 ml.","Tentukan jenis logamnya (Al 2,7; Fe 7,9; Cu 8,9 g/cm³)."],"labTerkait":"smp-forensik-detektif"},"G-v19-detektif-sains-7#2":{"judulKasus":"Identifikasi Larutan pH","petunjuk":["Tiga botol tak berlabel: cuka (pH 3), air murni (pH 7), air sabun (pH 10).","Sampel X tidak mengubah warna lakmus merah maupun biru."],"labTerkait":"smp-asam-basa"},"G-v19-detektif-sains-7#3":{"judulKasus":"Kromatografi Tinta Surat","petunjuk":["Tinta spidol hitam dari surat rahasia diuji pada kertas saring dicelup sedikit air.","Muncul pita warna biru, kuning, dan merah terpisah."]},"G-v19-detektif-sains-7#4":{"judulKasus":"Teka-Teki Kalor & Es","petunjuk":["Dua balok es identik ditaruh di piring logam dan piring kayu pada suhu ruang sama.","Es di piring logam mencair jauh lebih cepat."]},"G-v19-detektif-sains-7#5":{"judulKasus":"Jejak Fotosintesis Daun","petunjuk":["Sebagian permukaan daun ditutup kertas aluminium seharian lalu diuji iodin.","Bagian tertutup tidak berubah biru kehitaman."]},"G-v19-detektif-harmoni-7#1":{"judulKasus":"Etika Verifikasi Sumber","petunjuk":["Sebelum menerbitkan artikel investigasi di majalah dinding sekolah, tim redaksi mengecek kebenaran 2 narasumber berbeda.","Mengapa penting?"]},"G-v19-detektif-harmoni-7#2":{"judulKasus":"Kejujuran Data Percobaan","petunjuk":["Hasil eksperimen lab ternyata berbeda dari dugaan awal kelompok.","Apakah angka hasil boleh diubah agar sesuai dugaan?"]},"G-v19-detektif-harmoni-7#3":{"judulKasus":"Menjaga Ruang Digital Aman","petunjuk":["Seorang teman mengajak meretas akun media sosial siswa lain sebagai 'candaan'.","Bagaimana sikap tegas warga negara patuh hukum?"]},"G-v19-detektif-harmoni-7#4":{"judulKasus":"Keadilan Hukum untuk Semua","petunjuk":["Aturan tata tertib berlaku sama bagi pengurus OSIS maupun siswa biasa.","Prinsip negara hukum apa yang tercermin?"]},"G-v19-detektif-harmoni-7#5":{"judulKasus":"Menyelesaikan Konflik Tanpa Kekerasan","petunjuk":["Dua kelompok suporter lomba sekolah mulai bersitegang akibat keputusan wasit.","Bagaimana peran detektif pendamai?"]},"G-v19-detektif-angka-8#1":{"judulKasus":"Jejak Pythagoras di Denah","petunjuk":["Pelaku berjalan 9 meter ke utara lalu 12 meter ke timur dari tiang bendera.","Hitung jarak garis lurus terpendeknya."],"labTerkait":"smp-geometri-skala"},"G-v19-detektif-angka-8#2":{"judulKasus":"Sandi Sistem Persamaan","petunjuk":["Harga 2 kaca pembesar + 1 senter = Rp85.000.","Harga 1 kaca pembesar + 1 senter = Rp55.000."]},"G-v19-detektif-angka-8#3":{"judulKasus":"Pola Sandi Aritmetika","petunjuk":["Nomor seri kartu petunjuk: 7, 11, 15, 19, ...","Cari nomor kartu ke-10."]},"G-v19-detektif-angka-8#4":{"judulKasus":"Peluang Kunci Ganda","petunjuk":["Sebuah koin dan sebuah dadu 6 sisi dilempar sekali dalam uji peluang.","Cari peluang muncul Angka (A) dan mata dadu genap."]},"G-v19-detektif-angka-8#5":{"judulKasus":"Statistika Tinggi Saksi","petunjuk":["Tinggi 5 orang saksi (cm): 155, 160, 158, 162, 165.","Tentukan jangkauan (range) dan mediannya."]},"G-v19-detektif-kata-8#1":{"judulKasus":"Mendeteksi Sesat Pikir (Fallacy)","petunjuk":["Klaim: 'Setiap kali saya memakai kaus hijau, tim sekolah menang. Jadi kaus hijau pasti membuat tim menang.'","Kesalahan logika apakah ini?"]},"G-v19-detektif-kata-8#2":{"judulKasus":"Analisis Alibi Tertulis","petunjuk":["Catatan: 'Pukul 19.30 listrik seluruh gedung padam, namun saksi mengaku membaca buku cetak di ruang gelap tanpa lampu maupun senter.'","Di mana kejanggalannya?"]},"G-v19-detektif-kata-8#3":{"judulKasus":"Membedakan Sumber Primer & Sekunder","petunjuk":["Sumber 1: Rekaman catatan asli petugas jaga saat kejadian.","Sumber 2: Cerita ulang dari teman yang mendengar dari orang lain."]},"G-v19-detektif-kata-8#4":{"judulKasus":"Sandi Kata Bertingkat","petunjuk":["Setiap huruf vokal (A,I,U,E,O) diganti angka 1,2,3,4,5.","Pecahkan pesan: 'K3NC2 B5L1'."]},"G-v19-detektif-kata-8#5":{"judulKasus":"Kalimat Simpulan Deduktif","petunjuk":["Semua cairan pH di bawah 7 bersifat asam. Sampel K memiliki pH 3,5.","Tarik simpulan deduktifnya."],"labTerkait":"smp-asam-basa"},"G-v19-detektif-explorer-8#1":{"judulKasus":"Forensic Density Case","petunjuk":["Evidence: mass = 44.5 g, volume = 5 cm³.","Copper density = 8.9 g/cm³; Iron = 7.9 g/cm³."],"labTerkait":"smp-forensik-detektif"},"G-v19-detektif-explorer-8#2":{"judulKasus":"Spotting the Lie","petunjuk":["Only ONE of three statements is true: A says 'B did it'; B says 'C did it'; C says 'B is lying.'","Test each assumption carefully!"]},"G-v19-detektif-explorer-8#3":{"judulKasus":"Inference from Reading","petunjuk":["'Despite the locked windows, fine garden soil was found near the back door, whose latch was slightly bent.'","Where did entry likely happen?"]},"G-v19-detektif-explorer-8#4":{"judulKasus":"Grammar in Case Reports","petunjuk":["Event 1: Someone turned off the lights.","Event 2: Detective Koko reached the room afterward."]},"G-v19-detektif-explorer-8#5":{"judulKasus":"Understanding 'Alibi'","petunjuk":["Suspect shows a timestamped ticket from another city.","Identify what this investigative term means."]},"G-v19-detektif-sains-8#1":{"judulKasus":"Uji pH Noda Forensik","petunjuk":["Noda cair pada kain bukti menaikkan warna indikator universal menjadi biru tua (pH 10).","Tiga tersangka memegang: jus jeruk (pH 3), air mineral (pH 7), detergen cair (pH 10)."],"labTerkait":"smp-asam-basa"},"G-v19-detektif-sains-8#2":{"judulKasus":"Analisis Tuas Pintu Brankas","petunjuk":["Tuas pembuka brankas punya panjang lengan kuasa 80 cm dan lengan beban 20 cm.","Hitung keuntungan mekanisnya."],"labTerkait":"smp-fisika-kuantitatif"},"G-v19-detektif-sains-8#3":{"judulKasus":"Forensik Tekanan Jejak Kaki","petunjuk":["Dua orang bermassa sama (50 kg) berjalan di tanah lunak: Orang A bersepatu hak runcing kecil, Orang B bersepatu kets alas lebar.","Jejak siapa lebih dalam?"]},"G-v19-detektif-sains-8#4":{"judulKasus":"Misteri Cermin Cembung Lorong","petunjuk":["Di tikungan koridor museum dipasang cermin cembung agar penjaga melihat area luas.","Bagaimana sifat bayangan pada cermin cembung?"]},"G-v19-detektif-sains-8#5":{"judulKasus":"Kasus Gema Sonar","petunjuk":["Alat pengukur jarak ultrasonik di terowongan mengirim sinyal bunyi (v = 340 m/s) dan menerima pantulan setelah 0,5 detik.","Berapa jarak dinding terowongan?"]},"G-v19-detektif-harmoni-8#1":{"judulKasus":"Etika Pengumpulan Bukti","petunjuk":["Seorang siswa ingin membuktikan temannya mencontek dengan diam-diam membuka tas dan ponsel pribadi temannya tanpa izin.","Apakah cara itu dibenarkan?"]},"G-v19-detektif-harmoni-8#2":{"judulKasus":"Menolak Main Hakim Sendiri","petunjuk":["Sekelompok anak memarahi dan menyudutkan seorang terduga sebelum guru memeriksa fakta.","Mengapa main hakim sendiri berbahaya?"]},"G-v19-detektif-harmoni-8#3":{"judulKasus":"Kritis Terhadap Disinformasi","petunjuk":["Sebuah berita daring memakai judul provokatif, tidak mencantumkan nama penulis, dan meminta segera disebarkan.","Ciri apakah itu?"]},"G-v19-detektif-harmoni-8#4":{"judulKasus":"Transparansi Hasil Musyawarah","petunjuk":["Panitia lomba menuliskan rincian kriteria penilaian di papan pengumuman sebelum lomba dimulai.","Apa manfaat transparansi ini?"]},"G-v19-detektif-harmoni-8#5":{"judulKasus":"Integritas Saat Diberi Wewenang","petunjuk":["Sebagai petugas pengawas ketertiban kelas, kamu mencatat keterlambatan secara objektif termasuk jika teman akrabmu terlambat.","Nilai apa yang kamu pegang?"]},"G-v19-detektif-angka-9#1":{"judulKasus":"Kode Fungsi Kuadrat","petunjuk":["Brankas terbuka oleh dua akar persamaan kuadrat x² − 9x + 20 = 0.","Cari kedua nilai x."]},"G-v19-detektif-angka-9#2":{"judulKasus":"Deduksi Bayangan Kesebangunan","petunjuk":["Foto bukti: Tiang 2 m berbayangan 1,5 m; di sampingnya sosok pelaku berbayangan 1,2 m.","Hitung tinggi pelaku."],"labTerkait":"smp-forensik-detektif"},"G-v19-detektif-angka-9#3":{"judulKasus":"Kombinasi Pin Rahasia","petunjuk":["Pin 2 huruf diambil dari 4 huruf berbeda {K, O, L, P} tanpa pengulangan.","Berapa banyak susunan pin berbeda yang mungkin?"]},"G-v19-detektif-angka-9#4":{"judulKasus":"Peluang Ganda di Kasus","petunjuk":["Di kotak ada 3 kunci emas dan 2 kunci perak.","Diambil 1 kunci lalu dikembalikan, kemudian diambil lagi; berapa peluang keduanya emas?"]},"G-v19-detektif-angka-9#5":{"judulKasus":"Rata-Rata Kecepatan Pulang-Pergi","petunjuk":["Mobil bukti melaju 60 km ke kota tetangga dengan kecepatan 60 km/jam (1 jam), lalu pulang 60 km dengan kecepatan 30 km/jam (2 jam).","Hitung kecepatan rata-rata total!"]},"G-v19-detektif-kata-9#1":{"judulKasus":"Evaluasi Argumen Toulmin","petunjuk":["Klaim: 'Tersangka B tidak mungkin memanjat pagar.' Data: 'Ketinggian pagar 3 meter dan kaki B sedang digips.'","Apa unsur penjelasnya?"]},"G-v19-detektif-kata-9#2":{"judulKasus":"Mendeteksi Generalisasi Tergesa-gesa","petunjuk":["Klaim: 'Dua siswa kelas 9 lupa mengembalikan buku, jadi seluruh siswa kelas 9 tidak disiplin.'","Kesalahan penalaran apakah itu?"]},"G-v19-detektif-kata-9#3":{"judulKasus":"Analisis Koherensi Bukti Teks","petunjuk":["Dokumen A ditulis tanggal 30 Februari 2026.","Mengapa dokumen ini langsung dicurigai palsu?"]},"G-v19-detektif-kata-9#4":{"judulKasus":"Membedakan Korelasi dan Kausalitas","petunjuk":["Data kota: 'Penjualan es krim dan jumlah pengunjung kolam renang sama-sama naik tajam di bulan kemarau.'","Apakah makan es krim menyebabkan orang berenang?"]},"G-v19-detektif-kata-9#5":{"judulKasus":"Struktur Laporan Investigasi Objektif","petunjuk":["Laporan harus dimulai dari konteks kasus dan bukti terukur.","Simpulan hanya ditarik setelah analisis fakta."]},"G-v19-detektif-explorer-9#1":{"judulKasus":"Classic 3-Box Label Puzzle","petunjuk":["Three sealed boxes are ALL mislabeled: 'Apples', 'Oranges', 'Mixed'.","You draw 1 fruit from the box labeled 'Mixed' and get an Apple."]},"G-v19-detektif-explorer-9#2":{"judulKasus":"Critical Reading: Correlation","petunjuk":["'Although ice cream sales and sunburns rise together in summer, ice cream does not cause sunburn.'","What is the writer warning against?"]},"G-v19-detektif-explorer-9#3":{"judulKasus":"Forensic pH & Circuit Clue","petunjuk":["'The alarm failed because the main fuse melted when current exceeded 5 A.'","What caused the fuse to melt?"],"labTerkait":"smp-fisika-kuantitatif"},"G-v19-detektif-explorer-9#4":{"judulKasus":"Grammar: Inversion & Deduction","petunjuk":["The safe lock shows zero scratch marks.","Express strong past certainty using 'must have + V3'."]},"G-v19-detektif-explorer-9#5":{"judulKasus":"Evaluating Source Credibility","petunjuk":["A viral claim has no author or references.","Compare it with official peer-reviewed science sources."]},"G-v19-detektif-sains-9#1":{"judulKasus":"Forensik Rangkaian & Hukum Ohm","petunjuk":["Sebuah bel alarm berhambatan 6 Ω dipasang pada baterai 12 V.","Sekering putus jika arus melebihi 3 A; apakah sekering putus?"],"labTerkait":"smp-fisika-kuantitatif"},"G-v19-detektif-sains-9#2":{"judulKasus":"Forensik DNA Sederhana","petunjuk":["Dalam biologi modern, analisis profil DNA digunakan untuk mencocokkan sampel biologis secara sangat akurat.","Di bagian sel mana DNA utama tersimpan?"]},"G-v19-detektif-sains-9#3":{"judulKasus":"Identifikasi Gas Tak Berwarna","petunjuk":["Gas hasil reaksi di tabung bukti dialirkan ke air kapur jernih (Ca(OH)₂).","Air kapur langsung berubah keruh putih."],"labTerkait":"smp-asam-basa"},"G-v19-detektif-sains-9#4":{"judulKasus":"Uji Elektromagnetik","petunjuk":["Lilitan kawat berarus listrik yang dililitkan pada paku besi mampu menarik klip baja.","Jika arus baterai diputus, sifat kemagnetannya hilang."],"labTerkait":"sd-magnet"},"G-v19-detektif-sains-9#5":{"judulKasus":"Reaksi Netralisasi Tumpahan","petunjuk":["Tumpahan cuka asam (pH 3) di lantai laboratorium dinetralkan dengan larutan basa lemah baking soda.","Hasil utama reaksi asam + basa adalah apa?"],"labTerkait":"smp-asam-basa"},"G-v19-detektif-harmoni-9#1":{"judulKasus":"Etika Kecerdasan Buatan & Deepfake","petunjuk":["Saat ini foto dan suara seseorang bisa direkayasa AI (deepfake) seolah berkata hal yang tidak pernah diucapkan.","Apa sikap warga digital kritis?"]},"G-v19-detektif-harmoni-9#2":{"judulKasus":"Integritas & Antikorupsi Sejak Dini","petunjuk":["Bendahara panitia menemukan kelebihan uang kembalian Rp50.000 dari nota belanja kegiatan sekolah.","Apa tindakan berintegritas yang benar?"]},"G-v19-detektif-harmoni-9#3":{"judulKasus":"Hak Privasi & Perlindungan Data Pribadi","petunjuk":["Undang-Undang Perlindungan Data Pribadi melindungi data warga negara.","Mengapa menyebarkan alamat rumah dan nomor HP orang lain (doxing) adalah pelanggaran serius?"]},"G-v19-detektif-harmoni-9#4":{"judulKasus":"Menjunjung Kebenaran Ilmiah","petunjuk":["Dalam debat publik sekolah, satu pihak memakai data resmi BPS dan jurnal, pihak lain hanya menyerang pribadi lawan bicara (ad hominem).","Mengapa argumen berbasis data lebih bermartabat?"]},"G-v19-detektif-harmoni-9#5":{"judulKasus":"Tanggung Jawab Kolektif Penegakan Keadilan","petunjuk":["Koko dan Lupi menutup kasus Kota Misteri bukan untuk mempermalukan siapa pun, melainkan memulihkan keamanan piala dan edukasi bersama.","Apa makna keadilan restoratif di sekolah?"]}};
 const voices200={"versi":"1.17.0-audio","strategiAudio":{"bgm":"MP3 (96-128 kbps) untuk 17 dunia (termasuk 6/6 MP3 Nusantara wajib)","voicelineDanPaud":"M4A/AAC (32-48 kbps mono, 24kHz) dihasilkan via Gemini TTS menggunakan process.env.GEMINI_API_KEY lokal (konversi dari WAV sementara, nol file WAV di APK)","soalSdSmp":"Neural TTS On-Device Offline (Sherpa-ONNX / Piper model Bahasa Indonesia) di Android Capacitor agar 3.825 soal SD-SMP bebas Google Voice lama dan ukuran 1 APK tetap ~85-95 MB"},"kokoVoiceProfile":{"id":"koko","geminiVoice":"Puck","arahanGaya":"Suara maskot anak ceria, hangat, artikulasi Bahasa Indonesia jelas, penuh semangat petualangan, ramah untuk anak usia 4-15 tahun."},"kokoLoadingLines":[{"id":"load-umum-1","file":"suara-load-1.m4a","teks":"Halo, Penjelajah! Koko sudah siap bertualang hari ini!"},{"id":"load-umum-2","file":"suara-load-2.m4a","teks":"Hai, teman hebat! Ayo buka peta dan kumpulkan bintang!"},{"id":"load-umum-3","file":"suara-load-3.m4a","teks":"Selamat datang kembali! Koko melambai menyambutmu!"}],"kokoMapVariations":[{"id":"peta-1","file":"suara-peta-1.m4a","teks":"Hai! Tos dulu sama Koko sebelum mulai misi!","mood":"wave"},{"id":"peta-2","file":"suara-peta-2.m4a","teks":"Wah, peta hari ini berkilau! Tujuan mana yang mau kamu buka?","mood":"curious"},{"id":"peta-3","file":"suara-peta-3.m4a","teks":"Setiap jawaban tepat bikin bintang kita makin bersinar!","mood":"happy"},{"id":"peta-4","file":"suara-peta-4.m4a","teks":"Kalau penasaran, coba mampir ke Lab Interaktif bersama Koko!","mood":"curious"},{"id":"peta-5","file":"suara-peta-5.m4a","teks":"Bintangmu bisa ditukar dengan kostum baru di Stasiun Koko, lho!","mood":"proud"},{"id":"peta-6","file":"suara-peta-6.m4a","teks":"Pelan-pelan saja, Koko selalu menemanimu belajar sampai paham!","mood":"happy"},{"id":"peta-7","file":"suara-peta-7.m4a","teks":"Ayo cek buku cerita di peta, sahabat kita sedang menunggu!","mood":"wave"},{"id":"peta-8","file":"suara-peta-8.m4a","teks":"Hore! Kamu makin hebat setiap hari, lanjutkan petualangannya!","mood":"proud"}],"kokoReactions":[{"id":"reaksi-tepat-1","file":"suara-tepat-1.m4a","teks":"Hebat! Jawabanmu tepat sekali!"},{"id":"reaksi-tepat-2","file":"suara-tepat-2.m4a","teks":"Keren! Otakmu encer banget hari ini!"},{"id":"reaksi-coba-1","file":"suara-coba-1.m4a","teks":"Hampir pas! Yuk baca petunjuk Koko lalu coba sekali lagi."},{"id":"reaksi-coba-2","file":"suara-coba-2.m4a","teks":"Tidak apa-apa keliru, dari sini kita jadi makin paham!"},{"id":"reaksi-bintang","file":"suara-bintang-v2.m4a","teks":"Yeay! Bintang baru berhasil kamu raih!"},{"id":"reaksi-kostum","file":"suara-kostum-v2.m4a","teks":"Wah, kostum baruku keren banget! Ayo keliling dunia baru!"},{"id":"reaksi-uji","file":"suara-uji.m4a","teks":"Ayo buktikan langsung di meja eksperimen!"}],"companions17":[{"id":"orbit","nama":"Piko","geminiVoice":"Fenrir","arahanGaya":"Enerjik, ritmis seperti roket cilik siap meluncur, nada cerah.","sfxPrefix":"Wuuush!","lines":[{"file":"pal-orbit-1.m4a","teks":"Hitung mundur bersamaku! Tiga, dua, satu, meluncur!"},{"file":"pal-orbit-2.m4a","teks":"Mesinku sudah hangat, ayo terbang melewati bintang!"}]},{"id":"laut","nama":"Buih","geminiVoice":"Leda","arahanGaya":"Lembut, mengalir riang seperti ikan kecil di karang.","sfxPrefix":"Blub-blub!","lines":[{"file":"pal-laut-1.m4a","teks":"Aku membuat cincin gelembung berkilau khusus untukmu!"},{"file":"pal-laut-2.m4a","teks":"Lihat, di sela terumbu karang ada petunjuk baru!"}]},{"id":"rimba","nama":"Tuni","geminiVoice":"Aoede","arahanGaya":"Tenang, alami, ramah seperti penjaga hutan yang hangat.","sfxPrefix":"Ssshh-klip!","lines":[{"file":"pal-rimba-1.m4a","teks":"Aku menyimpan setetes embun pagi untuk tunas belajarmu."},{"file":"pal-rimba-2.m4a","teks":"Ikuti kelip cahaya kunang-kunang di antara dedaunan!"}]},{"id":"es","nama":"Pinu","geminiVoice":"Zephyr","arahanGaya":"Mungil, berani, ceria di udara dingin bersalju.","sfxPrefix":"Ciap-tap!","lines":[{"file":"pal-es-1.m4a","teks":"Langkah kecilku bisa melintasi hamparan es yang luas!"},{"file":"pal-es-2.m4a","teks":"Kakiku kecil, bantu aku menyeberang jembatan es, ya!"}]},{"id":"nusantara","nama":"Rangga","geminiVoice":"Charon","arahanGaya":"Berwibawa hangat, ramah khas pendongeng Nusantara.","sfxPrefix":"Krak-kepak!","lines":[{"file":"pal-nusantara-1.m4a","teks":"Dari atas awan, aku melihat atap-atap rumah adat yang indah."},{"file":"pal-nusantara-2.m4a","teks":"Aku siap terbang mengantar undangan festival Nusantara!"}]},{"id":"surya","nama":"Suri","geminiVoice":"Kore","arahanGaya":"Anggun, berkilau optimis seperti penari cahaya senja.","sfxPrefix":"Tring!","lines":[{"file":"pal-surya-1.m4a","teks":"Ikuti ekorku, kita lukis langit senja dengan warna emas!"},{"file":"pal-surya-2.m4a","teks":"Sayapku memantulkan cahaya menuju menara istana!"}]},{"id":"prasejarah","nama":"Dino","geminiVoice":"Orus","arahanGaya":"Rendah bersahabat, pelan, menggemaskan seperti anak dinosaurus.","sfxPrefix":"Grr-bum!","lines":[{"file":"pal-prasejarah-1.m4a","teks":"Tapak kakiku besar, tapi aku suka melangkah pelan dan hati-hati."},{"file":"pal-prasejarah-2.m4a","teks":"Aku kenal jejak di lumpur ini, ayo ikut aku ke telaga!"}]},{"id":"pertanian","nama":"Pipi","geminiVoice":"Leda","arahanGaya":"Sangat ceria, lincah, penuh semangat pagi di kebun.","sfxPrefix":"Cit-cit!","lines":[{"file":"pal-pertanian-1.m4a","teks":"Pagi-pagi aku memeriksa setiap biji jagung dan tunas kebun!"},{"file":"pal-pertanian-2.m4a","teks":"Aku bawa keranjangnya, ayo panen hasil kebun bersama!"}]},{"id":"bajak","nama":"Ara","geminiVoice":"Puck","arahanGaya":"Bersemangat, petualang laut jenaka khas burung kakaktua.","sfxPrefix":"Ahoy!","lines":[{"file":"pal-bajak-1.m4a","teks":"Ahoy, Kapten! Ada kilau peta rahasia di balik ombak!"},{"file":"pal-bajak-2.m4a","teks":"Dari atas tiang layar aku bisa melihat jalur pulau berikutnya!"}]},{"id":"robotika","nama":"Bip","geminiVoice":"Umbriel","arahanGaya":"Stakato ceria sedikit robotik namun tetap ramah anak.","sfxPrefix":"Bip-bop!","lines":[{"file":"pal-robotika-1.m4a","teks":"Bip! Antenaku menangkap sinyal persahabatan dan ide pintar!"},{"file":"pal-robotika-2.m4a","teks":"Bip-bip! Satu sakelar yang tepat bisa menyalakan seluruh kota!"}]},{"id":"kerajaan","nama":"Lumi","geminiVoice":"Aoede","arahanGaya":"Lembut, sopan, hangat seperti sahabat istana bulan perak.","sfxPrefix":"Kling!","lines":[{"file":"pal-kerajaan-1.m4a","teks":"Aku punya satu kursi istimewa di meja jamuan khusus untukmu!"},{"file":"pal-kerajaan-2.m4a","teks":"Kulihat pantulan permata berkilau di permukaan danau tenang!"}]},{"id":"transportasi","nama":"Tutu","geminiVoice":"Fenrir","arahanGaya":"Mantap, ritmis, ceria khas masinis kereta kecil.","sfxPrefix":"Tuut-tuut!","lines":[{"file":"pal-transportasi-1.m4a","teks":"Tuut, tuut! Semua penumpang sudah mendapat tempat duduk yang aman!"},{"file":"pal-transportasi-2.m4a","teks":"Tiket siap, tinggal menyambung rel menuju stasiun senja!"}]},{"id":"laboratorium","nama":"Titik","geminiVoice":"Zephyr","arahanGaya":"Penasaran, cerdas, antusias saat menemukan hal baru di lab.","sfxPrefix":"Pop-ting!","lines":[{"file":"pal-laboratorium-1.m4a","teks":"Lihat, gelembung kecilku memantulkan warna pelangi!"},{"file":"pal-laboratorium-2.m4a","teks":"Ayo campurkan tiga cahaya dan catat hasil pengamatanmu!"}]},{"id":"dokter","nama":"Dugi","geminiVoice":"Kore","arahanGaya":"Hangat, menenangkan, penuh empati seperti perawat kelinci penyayang.","sfxPrefix":"Dug-dug!","lines":[{"file":"pal-dokter-1.m4a","teks":"Tarik napas pelan, ya! Detak jantung sehat terdengar sangat teratur."},{"file":"pal-dokter-2.m4a","teks":"Minum air putih dan makan sayur bikin tubuh kuat melawan kuman!"}]},{"id":"arsitek","nama":"Kubi","geminiVoice":"Orus","arahanGaya":"Antusias, terukur, rapi seperti burung pelatuk perancang menara.","sfxPrefix":"Tok-tok!","lines":[{"file":"pal-arsitek-1.m4a","teks":"Tok-tok! Ukuran tepat dan simetri bikin jembatan berdiri super kokoh!"},{"file":"pal-arsitek-2.m4a","teks":"Ayo gambar denah kota yang terang, hijau, dan ramah semua anak!"}]},{"id":"koki","nama":"Cici","geminiVoice":"Leda","arahanGaya":"Ceria, ramah, mengundang selera seperti kucing chef Nusantara.","sfxPrefix":"Ting-sreng!","lines":[{"file":"pal-koki-1.m4a","teks":"Meong-ting! Aroma rempah Nusantara sudah harum di dapur kita!"},{"file":"pal-koki-2.m4a","teks":"Takaran pas bikin kue lembut dan semua makanan habis tanpa sisa!"}]},{"id":"detektif","nama":"Lupi","geminiVoice":"Charon","arahanGaya":"Penasaran, tajam, misterius ramah seperti burung hantu detektif.","sfxPrefix":"Huu-aha!","lines":[{"file":"pal-detektif-1.m4a","teks":"Huu... perhatikan setiap kartu petunjuk sebelum menyimpulkan, ya!"},{"file":"pal-detektif-2.m4a","teks":"Aha! Satu petunjuk kecil bisa membuka rahasia seluruh kasus ini!"}]}]};
-const labPlan={"versi":"1.17.0-labs","prinsipNavigasi":{"tabJenjang":["paud","sd","smp"],"autoTabDariProfil":"kelas === 0 -> paud; kelas 1..6 -> sd; kelas 7..9 -> smp","aksesBebas":"Anak dapat membuka tab jenjang lain secara bebas untuk rasa ingin tahu, namun default langsung sesuai jenjang profil aktif."},"labs":{"paud":[{"id":"paud-warna","judul":"Campur Warna Ceria","basisMesin":"studio-cahaya-adaptasi","mapel":"Sains & Seni","targetUsia":"PAUD & TK","interaksi":"3 tombol cat/lampu besar (Merah, Hijau, Biru) dengan ikon ceria; gabungkan 2 warna untuk melihat warna baru + suara Koko.","tantangan":[{"id":"w1","instruksi":"Buat warna kuning cerah dari dua lampu.","preset":{"merah":100,"hijau":100,"biru":0}},{"id":"w2","instruksi":"Buat cahaya putih dari tiga warna bersama.","preset":{"merah":100,"hijau":100,"biru":100}}]},{"id":"paud-bentuk","judul":"Sortir Bentuk & Pola","basisMesin":"baru","mapel":"Matematika & Logika","targetUsia":"PAUD & TK","interaksi":"Seret/ketuk 6 keping warna-warni (lingkaran, segitiga, persegi; besar & kecil) ke keranjang yang cocok, lalu lanjutkan pola ABAB / AABB.","tantangan":[{"id":"b1","instruksi":"Masukkan semua keping lingkaran ke keranjang bundar."},{"id":"b2","instruksi":"Lengkapi pola: Merah, Biru, Merah, ..."}]},{"id":"paud-timbang","judul":"Timbang Berat & Ringan","basisMesin":"studio-tuas-adaptasi","mapel":"Matematika & Sains","targetUsia":"PAUD & TK","interaksi":"Letakkan benda akrab (semangka, apel, bulu, buku, bantal) di kiri & kanan jungkat-jungkit untuk melihat sisi mana yang turun (lebih berat) atau seimbang.","tantangan":[{"id":"t1","instruksi":"Bandingkan semangka dan apel: mana yang membuat jungkat-jungkit turun?"},{"id":"t2","instruksi":"Seimbangkan 2 apel di kiri dengan buah yang pas di kanan."}]},{"id":"paud-jam","judul":"Jam Pagi–Siang–Malam","basisMesin":"lab-jam-adaptasi","mapel":"Matematika & Rutinitas","targetUsia":"PAUD & TK","interaksi":"Jam tepat per jam (:00) dengan latar langit berubah (matahari terbit pukul 06:00, siang 12:00, sore 16:00, malam 20:00).","tantangan":[{"id":"j1","instruksi":"Putar jarum ke pukul 07:00 saat sarapan pagi.","target":"07:00"},{"id":"j2","instruksi":"Putar jarum ke pukul 12:00 saat makan siang.","target":"12:00"}]},{"id":"paud-magnet","judul":"Tebak Benda Menempel","basisMesin":"lab-magnet-adaptasi","mapel":"Sains","targetUsia":"PAUD & TK","interaksi":"4 benda besar berkontras tinggi (paku besi, klip baja, penggaris kayu, penghapus karet) tanpa istilah teknis rumit; anak tebak lalu geser magnet besar.","tantangan":[{"id":"m1","instruksi":"Coba dekatkan magnet ke 4 benda dan temukan 2 benda yang menempel."}]}],"sd":[{"id":"sd-magnet","judul":"Lab Magnet 9 Benda & 2 Kutub","basisMesin":"eksisting-dipertahankan","mapel":"IPAS","targetUsia":"SD Kelas 1–6","interaksi":"9 benda nyata (termasuk Gulungan kawat tembaga non-magnetis), touch drag tanpa scroll, prediksi, catatan percobaan, dan mode 2 magnet U/S."},{"id":"sd-jam","judul":"Lab Jam & Waktu 2 Bahasa","basisMesin":"eksisting-dipertahankan","mapel":"Matematika & Bahasa Inggris","targetUsia":"SD Kelas 1–6","interaksi":"Putar kedua jarum (rollover 12 maju/mundur), susunan vertikal terkunci, bacaan Bahasa Indonesia & Inggris."},{"id":"sd-listrik","judul":"Lab Listrik Seri & Paralel","basisMesin":"eksisting-dipertahankan","mapel":"IPAS","targetUsia":"SD Kelas 4–6","interaksi":"Rangkaian seri & paralel, lepas/pasang L1 & L2, buka/tutup sakelar, animasi aliran arus."},{"id":"sd-pecahan-dapur","judul":"Lab Pecahan & Takaran Dapur","basisMesin":"upgrade-lab-pecahan","mapel":"Matematika (Koki)","targetUsia":"SD Kelas 2–6","interaksi":"Mode batang pecahan + mode baru Gelas Ukur & Potong Kue (1/2, 1/3, 1/4, 3/4, pecahan senilai, hingga konversi liter/mililiter untuk resep Cici)."},{"id":"sd-bangun-ruang","judul":"Lab Balok Nilai Tempat & Jaring Kubus/Balok 2.5D","basisMesin":"upgrade-lab-blok","mapel":"Matematika (Arsitek)","targetUsia":"SD Kelas 1–6","interaksi":"Tab Nilai Tempat (eksisting) + Tab baru Jaring-Jaring 2.5D: geser slider lipat 0%–100% untuk membuka/melipat kubus & balok, lihat jumlah sisi, rusuk, dan titik sudut."},{"id":"sd-alam-ekosistem","judul":"Lab Gerhana, Gravitasi & Rantai Makanan","basisMesin":"upgrade-gerhana-gravitasi-plus-baru","mapel":"IPAS","targetUsia":"SD Kelas 3–6","interaksi":"Memuat simulasi Gerhana & Jatuh Bebas + tab baru Rantai Makanan (geser populasi Rumput–Kelinci–Ular–Elang dan amati keseimbangan ekosistem selama 4 musim)."},{"id":"sd-gizi-indera","judul":"Lab Piring Gizi & Panca Indera","basisMesin":"baru","mapel":"IPAS (Dokter)","targetUsia":"SD Kelas 1–6","interaksi":"Susun piring 'Isi Piringku' (makanan pokok, lauk protein, sayur, buah, air putih) hingga skor gizi seimbang 100%, plus kuis pencocokan rangsang ke 5 panca indera."}],"smp":[{"id":"smp-asam-basa","judul":"Lab Asam-Basa, Lakmus & Skala pH","basisMesin":"baru","mapel":"IPA (Kimia SMP)","targetUsia":"SMP Kelas 7–9","interaksi":"Celup kertas lakmus merah & biru serta indikator universal ke 7 larutan (air jeruk pH 3, cuka pH 3, kopi pH 5, air murni pH 7, baking soda pH 9, air sabun pH 10, obat maag pH 9); catat tabel pengamatan dan jawab uji identifikasi larutan misterius."},{"id":"smp-geometri-skala","judul":"Lab Geometri 2.5D & Skala Denah","basisMesin":"baru","mapel":"Matematika (Arsitek SMP)","targetUsia":"SMP Kelas 7–9","interaksi":"Buka-lipat & ubah dimensi (r, t, p, l) tabung, kerucut, prisma segitiga, serta pengukur denah berskala (1:100, 1:250, 1:500) yang menghitung otomatis luas permukaan, volume, dan ukuran sebenarnya."},{"id":"smp-jantung-kalori","judul":"Lab Detak Jantung & Kalori","basisMesin":"baru","mapel":"IPA Biologi (Dokter SMP)","targetUsia":"SMP Kelas 7–9","interaksi":"Simulasi grafik denyut nadi (BPM) dan kebutuhan oksigen saat tidur, duduk belajar, jalan cepat, dan lari; plus kalkulator keseimbangan energi masuk (kalori menu) vs aktivitas harian."},{"id":"smp-fisika-kuantitatif","judul":"Lab Tuas, Gaya & Rangkaian Kuantitatif","basisMesin":"upgrade-tuas-listrik","mapel":"IPA Fisika SMP","targetUsia":"SMP Kelas 7–9","interaksi":"Mode Tuas kuantitatif (hitung Keuntungan Mekanis KM = L_k / L_b, F × L_k = W × L_b dalam Newton) + Mode Hukum Ohm (V = I × R pada rangkaian seri/paralel dengan voltmeter & amperemeter virtual)."},{"id":"smp-forensik-detektif","judul":"Lab Forensik Detektif","basisMesin":"baru","mapel":"IPA & Penalaran Deduktif (Detektif SMP)","targetUsia":"SMP Kelas 7–9","interaksi":"Papan Investigasi 3 Alat Uji: (1) Ukur Massa Jenis (m/V) untuk kenali logam bukti, (2) Uji pH noda cairan, (3) Analisis waktu alibi & bayangan matahari — lalu eliminasi tersangka secara logis."}]},"eksperimenKontekstualMisi":{"aturanTombolUji":"Pada halaman soal & pembahasan misi, bila topik soal cocok dengan salah satu pola berikut (atau terdaftar eksplisit pada peta misi), tampilkan tombol 'Uji / Coba Eksperimen' di samping petunjuk/pembahasan untuk membuka dialog Lab Mini dengan parameter awal dari soal tersebut tanpa kehilangan progres kuis.","pemetaanOtomatis":[{"labId":"sd-magnet","paudFallback":"paud-magnet","kataKunci":["magnet","kutub","menempel","besi","baja","tembaga"]},{"labId":"sd-jam","paudFallback":"paud-jam","kataKunci":["pukul","jam ","menit","o’clock","quarter","half past","jarum"]},{"labId":"sd-listrik","smpUpgrade":"smp-fisika-kuantitatif","kataKunci":["seri","paralel","sakelar","lampu","arus","ohm","volt","ampere"]},{"labId":"sd-pecahan-dapur","kataKunci":["pecahan","takaran","1/2","1/4","3/4","2/3","resep","gram","liter"]},{"labId":"sd-bangun-ruang","smpUpgrade":"smp-geometri-skala","kataKunci":["kubus","balok","jaring","tabung","kerucut","prisma","skala","denah","volume"]},{"labId":"sd-gizi-indera","smpUpgrade":"smp-jantung-kalori","kataKunci":["gizi","kalori","detak","jantung","nadi","panca indera","protein","vitamin"]},{"labId":"smp-asam-basa","kataKunci":["lakmus","asam","basa","ph ","netral","cuka","sabun"]},{"labId":"sd-alam-ekosistem","kataKunci":["rantai makanan","ekosistem","gerhana","gravitasi","konsumen","produsen"]},{"labId":"paud-bentuk","kataKunci":["pola","lingkaran","segitiga","persegi","bentuk"]},{"labId":"smp-forensik-detektif","kataKunci":["massa jenis","alibi","petunjuk","tersangka","sidik","brankas"]}]}};
-const voiceFiles200={"cerita-arsitek-0.m4a":"piper-cerita-arsitek-0.m4a","cerita-arsitek-6.m4a":"piper-cerita-arsitek-6.m4a","cerita-bajak-0.m4a":"piper-cerita-bajak-0.m4a","cerita-bajak-6.m4a":"piper-cerita-bajak-6.m4a","cerita-detektif-0.m4a":"piper-cerita-detektif-0.m4a","cerita-detektif-6.m4a":"piper-cerita-detektif-6.m4a","cerita-dokter-0.m4a":"piper-cerita-dokter-0.m4a","cerita-dokter-6.m4a":"piper-cerita-dokter-6.m4a","cerita-es-0.m4a":"piper-cerita-es-0.m4a","cerita-es-6.m4a":"piper-cerita-es-6.m4a","cerita-kerajaan-0.m4a":"piper-cerita-kerajaan-0.m4a","cerita-kerajaan-6.m4a":"piper-cerita-kerajaan-6.m4a","cerita-koki-0.m4a":"piper-cerita-koki-0.m4a","cerita-koki-6.m4a":"piper-cerita-koki-6.m4a","cerita-laboratorium-0.m4a":"piper-cerita-laboratorium-0.m4a","cerita-laboratorium-6.m4a":"piper-cerita-laboratorium-6.m4a","cerita-laut-0.m4a":"piper-cerita-laut-0.m4a","cerita-laut-6.m4a":"piper-cerita-laut-6.m4a","cerita-nusantara-0.m4a":"piper-cerita-nusantara-0.m4a","cerita-nusantara-6.m4a":"piper-cerita-nusantara-6.m4a","cerita-orbit-0.m4a":"piper-cerita-orbit-0.m4a","cerita-orbit-6.m4a":"piper-cerita-orbit-6.m4a","cerita-pertanian-0.m4a":"piper-cerita-pertanian-0.m4a","cerita-pertanian-6.m4a":"piper-cerita-pertanian-6.m4a","cerita-prasejarah-0.m4a":"piper-cerita-prasejarah-0.m4a","cerita-prasejarah-6.m4a":"piper-cerita-prasejarah-6.m4a","cerita-rimba-0.m4a":"piper-cerita-rimba-0.m4a","cerita-rimba-6.m4a":"piper-cerita-rimba-6.m4a","cerita-robotika-0.m4a":"piper-cerita-robotika-0.m4a","cerita-robotika-6.m4a":"piper-cerita-robotika-6.m4a","cerita-surya-0.m4a":"piper-cerita-surya-0.m4a","cerita-surya-6.m4a":"piper-cerita-surya-6.m4a","cerita-transportasi-0.m4a":"piper-cerita-transportasi-0.m4a","cerita-transportasi-6.m4a":"piper-cerita-transportasi-6.m4a","pal-arsitek-1.m4a":"piper-pal-arsitek-1.m4a","pal-arsitek-2.m4a":"piper-pal-arsitek-2.m4a","pal-bajak-1.m4a":"piper-pal-bajak-1.m4a","pal-bajak-2.m4a":"piper-pal-bajak-2.m4a","pal-detektif-1.m4a":"piper-pal-detektif-1.m4a","pal-detektif-2.m4a":"piper-pal-detektif-2.m4a","pal-dokter-1.m4a":"piper-pal-dokter-1.m4a","pal-dokter-2.m4a":"piper-pal-dokter-2.m4a","pal-es-1.m4a":"piper-pal-es-1.m4a","pal-es-2.m4a":"piper-pal-es-2.m4a","pal-kerajaan-1.m4a":"piper-pal-kerajaan-1.m4a","pal-kerajaan-2.m4a":"piper-pal-kerajaan-2.m4a","pal-koki-1.m4a":"piper-pal-koki-1.m4a","pal-koki-2.m4a":"piper-pal-koki-2.m4a","pal-laboratorium-1.m4a":"piper-pal-laboratorium-1.m4a","pal-laboratorium-2.m4a":"piper-pal-laboratorium-2.m4a","pal-laut-1.m4a":"piper-pal-laut-1.m4a","pal-laut-2.m4a":"piper-pal-laut-2.m4a","pal-nusantara-1.m4a":"piper-pal-nusantara-1.m4a","pal-nusantara-2.m4a":"piper-pal-nusantara-2.m4a","pal-orbit-1.m4a":"piper-pal-orbit-1.m4a","pal-orbit-2.m4a":"piper-pal-orbit-2.m4a","pal-pertanian-1.m4a":"piper-pal-pertanian-1.m4a","pal-pertanian-2.m4a":"piper-pal-pertanian-2.m4a","pal-prasejarah-1.m4a":"piper-pal-prasejarah-1.m4a","pal-prasejarah-2.m4a":"piper-pal-prasejarah-2.m4a","pal-rimba-1.m4a":"piper-pal-rimba-1.m4a","pal-rimba-2.m4a":"piper-pal-rimba-2.m4a","pal-robotika-1.m4a":"piper-pal-robotika-1.m4a","pal-robotika-2.m4a":"piper-pal-robotika-2.m4a","pal-surya-1.m4a":"piper-pal-surya-1.m4a","pal-surya-2.m4a":"piper-pal-surya-2.m4a","pal-transportasi-1.m4a":"piper-pal-transportasi-1.m4a","pal-transportasi-2.m4a":"piper-pal-transportasi-2.m4a","paud-G-v19-arsitek-angka-0-1.m4a":"piper-paud-G-v19-arsitek-angka-0-1.m4a","paud-G-v19-arsitek-angka-0-2.m4a":"piper-paud-G-v19-arsitek-angka-0-2.m4a","paud-G-v19-arsitek-angka-0-3.m4a":"piper-paud-G-v19-arsitek-angka-0-3.m4a","paud-G-v19-arsitek-angka-0-4.m4a":"piper-paud-G-v19-arsitek-angka-0-4.m4a","paud-G-v19-arsitek-angka-0-5.m4a":"piper-paud-G-v19-arsitek-angka-0-5.m4a","paud-G-v19-arsitek-explorer-0-1.m4a":"piper-paud-G-v19-arsitek-explorer-0-1.m4a","paud-G-v19-arsitek-explorer-0-2.m4a":"piper-paud-G-v19-arsitek-explorer-0-2.m4a","paud-G-v19-arsitek-explorer-0-3.m4a":"piper-paud-G-v19-arsitek-explorer-0-3.m4a","paud-G-v19-arsitek-explorer-0-4.m4a":"piper-paud-G-v19-arsitek-explorer-0-4.m4a","paud-G-v19-arsitek-explorer-0-5.m4a":"piper-paud-G-v19-arsitek-explorer-0-5.m4a","paud-G-v19-arsitek-harmoni-0-1.m4a":"piper-paud-G-v19-arsitek-harmoni-0-1.m4a","paud-G-v19-arsitek-harmoni-0-2.m4a":"piper-paud-G-v19-arsitek-harmoni-0-2.m4a","paud-G-v19-arsitek-harmoni-0-3.m4a":"piper-paud-G-v19-arsitek-harmoni-0-3.m4a","paud-G-v19-arsitek-harmoni-0-4.m4a":"piper-paud-G-v19-arsitek-harmoni-0-4.m4a","paud-G-v19-arsitek-harmoni-0-5.m4a":"piper-paud-G-v19-arsitek-harmoni-0-5.m4a","paud-G-v19-arsitek-kata-0-1.m4a":"piper-paud-G-v19-arsitek-kata-0-1.m4a","paud-G-v19-arsitek-kata-0-2.m4a":"piper-paud-G-v19-arsitek-kata-0-2.m4a","paud-G-v19-arsitek-kata-0-3.m4a":"piper-paud-G-v19-arsitek-kata-0-3.m4a","paud-G-v19-arsitek-kata-0-4.m4a":"piper-paud-G-v19-arsitek-kata-0-4.m4a","paud-G-v19-arsitek-kata-0-5.m4a":"piper-paud-G-v19-arsitek-kata-0-5.m4a","paud-G-v19-arsitek-sains-0-1.m4a":"piper-paud-G-v19-arsitek-sains-0-1.m4a","paud-G-v19-arsitek-sains-0-2.m4a":"piper-paud-G-v19-arsitek-sains-0-2.m4a","paud-G-v19-arsitek-sains-0-3.m4a":"piper-paud-G-v19-arsitek-sains-0-3.m4a","paud-G-v19-arsitek-sains-0-4.m4a":"piper-paud-G-v19-arsitek-sains-0-4.m4a","paud-G-v19-arsitek-sains-0-5.m4a":"piper-paud-G-v19-arsitek-sains-0-5.m4a","paud-G-v19-bajak-angka-0-1.m4a":"piper-paud-G-v19-bajak-angka-0-1.m4a","paud-G-v19-bajak-angka-0-2.m4a":"piper-paud-G-v19-bajak-angka-0-2.m4a","paud-G-v19-bajak-angka-0-3.m4a":"piper-paud-G-v19-bajak-angka-0-3.m4a","paud-G-v19-bajak-angka-0-4.m4a":"piper-paud-G-v19-bajak-angka-0-4.m4a","paud-G-v19-bajak-angka-0-5.m4a":"piper-paud-G-v19-bajak-angka-0-5.m4a","paud-G-v19-bajak-explorer-0-1.m4a":"piper-paud-G-v19-bajak-explorer-0-1.m4a","paud-G-v19-bajak-explorer-0-2.m4a":"piper-paud-G-v19-bajak-explorer-0-2.m4a","paud-G-v19-bajak-explorer-0-3.m4a":"piper-paud-G-v19-bajak-explorer-0-3.m4a","paud-G-v19-bajak-explorer-0-4.m4a":"piper-paud-G-v19-bajak-explorer-0-4.m4a","paud-G-v19-bajak-explorer-0-5.m4a":"piper-paud-G-v19-bajak-explorer-0-5.m4a","paud-G-v19-bajak-harmoni-0-1.m4a":"piper-paud-G-v19-bajak-harmoni-0-1.m4a","paud-G-v19-bajak-harmoni-0-2.m4a":"piper-paud-G-v19-bajak-harmoni-0-2.m4a","paud-G-v19-bajak-harmoni-0-3.m4a":"piper-paud-G-v19-bajak-harmoni-0-3.m4a","paud-G-v19-bajak-harmoni-0-4.m4a":"piper-paud-G-v19-bajak-harmoni-0-4.m4a","paud-G-v19-bajak-harmoni-0-5.m4a":"piper-paud-G-v19-bajak-harmoni-0-5.m4a","paud-G-v19-bajak-kata-0-1.m4a":"piper-paud-G-v19-bajak-kata-0-1.m4a","paud-G-v19-bajak-kata-0-2.m4a":"piper-paud-G-v19-bajak-kata-0-2.m4a","paud-G-v19-bajak-kata-0-3.m4a":"piper-paud-G-v19-bajak-kata-0-3.m4a","paud-G-v19-bajak-kata-0-4.m4a":"piper-paud-G-v19-bajak-kata-0-4.m4a","paud-G-v19-bajak-kata-0-5.m4a":"piper-paud-G-v19-bajak-kata-0-5.m4a","paud-G-v19-bajak-sains-0-1.m4a":"piper-paud-G-v19-bajak-sains-0-1.m4a","paud-G-v19-bajak-sains-0-2.m4a":"piper-paud-G-v19-bajak-sains-0-2.m4a","paud-G-v19-bajak-sains-0-3.m4a":"piper-paud-G-v19-bajak-sains-0-3.m4a","paud-G-v19-bajak-sains-0-4.m4a":"piper-paud-G-v19-bajak-sains-0-4.m4a","paud-G-v19-bajak-sains-0-5.m4a":"piper-paud-G-v19-bajak-sains-0-5.m4a","paud-G-v19-detektif-angka-0-1.m4a":"piper-paud-G-v19-detektif-angka-0-1.m4a","paud-G-v19-detektif-angka-0-2.m4a":"piper-paud-G-v19-detektif-angka-0-2.m4a","paud-G-v19-detektif-angka-0-3.m4a":"piper-paud-G-v19-detektif-angka-0-3.m4a","paud-G-v19-detektif-angka-0-4.m4a":"piper-paud-G-v19-detektif-angka-0-4.m4a","paud-G-v19-detektif-angka-0-5.m4a":"piper-paud-G-v19-detektif-angka-0-5.m4a","paud-G-v19-detektif-explorer-0-1.m4a":"piper-paud-G-v19-detektif-explorer-0-1.m4a","paud-G-v19-detektif-explorer-0-2.m4a":"piper-paud-G-v19-detektif-explorer-0-2.m4a","paud-G-v19-detektif-explorer-0-3.m4a":"piper-paud-G-v19-detektif-explorer-0-3.m4a","paud-G-v19-detektif-explorer-0-4.m4a":"piper-paud-G-v19-detektif-explorer-0-4.m4a","paud-G-v19-detektif-explorer-0-5.m4a":"piper-paud-G-v19-detektif-explorer-0-5.m4a","paud-G-v19-detektif-harmoni-0-1.m4a":"piper-paud-G-v19-detektif-harmoni-0-1.m4a","paud-G-v19-detektif-harmoni-0-2.m4a":"piper-paud-G-v19-detektif-harmoni-0-2.m4a","paud-G-v19-detektif-harmoni-0-3.m4a":"piper-paud-G-v19-detektif-harmoni-0-3.m4a","paud-G-v19-detektif-harmoni-0-4.m4a":"piper-paud-G-v19-detektif-harmoni-0-4.m4a","paud-G-v19-detektif-harmoni-0-5.m4a":"piper-paud-G-v19-detektif-harmoni-0-5.m4a","paud-G-v19-detektif-kata-0-1.m4a":"piper-paud-G-v19-detektif-kata-0-1.m4a","paud-G-v19-detektif-kata-0-2.m4a":"piper-paud-G-v19-detektif-kata-0-2.m4a","paud-G-v19-detektif-kata-0-3.m4a":"piper-paud-G-v19-detektif-kata-0-3.m4a","paud-G-v19-detektif-kata-0-4.m4a":"piper-paud-G-v19-detektif-kata-0-4.m4a","paud-G-v19-detektif-kata-0-5.m4a":"piper-paud-G-v19-detektif-kata-0-5.m4a","paud-G-v19-detektif-sains-0-1.m4a":"piper-paud-G-v19-detektif-sains-0-1.m4a","paud-G-v19-detektif-sains-0-2.m4a":"piper-paud-G-v19-detektif-sains-0-2.m4a","paud-G-v19-detektif-sains-0-3.m4a":"piper-paud-G-v19-detektif-sains-0-3.m4a","paud-G-v19-detektif-sains-0-4.m4a":"piper-paud-G-v19-detektif-sains-0-4.m4a","paud-G-v19-detektif-sains-0-5.m4a":"piper-paud-G-v19-detektif-sains-0-5.m4a","paud-G-v19-dokter-angka-0-1.m4a":"piper-paud-G-v19-dokter-angka-0-1.m4a","paud-G-v19-dokter-angka-0-2.m4a":"piper-paud-G-v19-dokter-angka-0-2.m4a","paud-G-v19-dokter-angka-0-3.m4a":"piper-paud-G-v19-dokter-angka-0-3.m4a","paud-G-v19-dokter-angka-0-4.m4a":"piper-paud-G-v19-dokter-angka-0-4.m4a","paud-G-v19-dokter-angka-0-5.m4a":"piper-paud-G-v19-dokter-angka-0-5.m4a","paud-G-v19-dokter-explorer-0-1.m4a":"piper-paud-G-v19-dokter-explorer-0-1.m4a","paud-G-v19-dokter-explorer-0-2.m4a":"piper-paud-G-v19-dokter-explorer-0-2.m4a","paud-G-v19-dokter-explorer-0-3.m4a":"piper-paud-G-v19-dokter-explorer-0-3.m4a","paud-G-v19-dokter-explorer-0-4.m4a":"piper-paud-G-v19-dokter-explorer-0-4.m4a","paud-G-v19-dokter-explorer-0-5.m4a":"piper-paud-G-v19-dokter-explorer-0-5.m4a","paud-G-v19-dokter-harmoni-0-1.m4a":"piper-paud-G-v19-dokter-harmoni-0-1.m4a","paud-G-v19-dokter-harmoni-0-2.m4a":"piper-paud-G-v19-dokter-harmoni-0-2.m4a","paud-G-v19-dokter-harmoni-0-3.m4a":"piper-paud-G-v19-dokter-harmoni-0-3.m4a","paud-G-v19-dokter-harmoni-0-4.m4a":"piper-paud-G-v19-dokter-harmoni-0-4.m4a","paud-G-v19-dokter-harmoni-0-5.m4a":"piper-paud-G-v19-dokter-harmoni-0-5.m4a","paud-G-v19-dokter-kata-0-1.m4a":"piper-paud-G-v19-dokter-kata-0-1.m4a","paud-G-v19-dokter-kata-0-2.m4a":"piper-paud-G-v19-dokter-kata-0-2.m4a","paud-G-v19-dokter-kata-0-3.m4a":"piper-paud-G-v19-dokter-kata-0-3.m4a","paud-G-v19-dokter-kata-0-4.m4a":"piper-paud-G-v19-dokter-kata-0-4.m4a","paud-G-v19-dokter-kata-0-5.m4a":"piper-paud-G-v19-dokter-kata-0-5.m4a","paud-G-v19-dokter-sains-0-1.m4a":"piper-paud-G-v19-dokter-sains-0-1.m4a","paud-G-v19-dokter-sains-0-2.m4a":"piper-paud-G-v19-dokter-sains-0-2.m4a","paud-G-v19-dokter-sains-0-3.m4a":"piper-paud-G-v19-dokter-sains-0-3.m4a","paud-G-v19-dokter-sains-0-4.m4a":"piper-paud-G-v19-dokter-sains-0-4.m4a","paud-G-v19-dokter-sains-0-5.m4a":"piper-paud-G-v19-dokter-sains-0-5.m4a","paud-G-v19-es-angka-0-1.m4a":"piper-paud-G-v19-es-angka-0-1.m4a","paud-G-v19-es-angka-0-2.m4a":"piper-paud-G-v19-es-angka-0-2.m4a","paud-G-v19-es-angka-0-3.m4a":"piper-paud-G-v19-es-angka-0-3.m4a","paud-G-v19-es-angka-0-4.m4a":"piper-paud-G-v19-es-angka-0-4.m4a","paud-G-v19-es-angka-0-5.m4a":"piper-paud-G-v19-es-angka-0-5.m4a","paud-G-v19-es-explorer-0-1.m4a":"piper-paud-G-v19-es-explorer-0-1.m4a","paud-G-v19-es-explorer-0-2.m4a":"piper-paud-G-v19-es-explorer-0-2.m4a","paud-G-v19-es-explorer-0-3.m4a":"piper-paud-G-v19-es-explorer-0-3.m4a","paud-G-v19-es-explorer-0-4.m4a":"piper-paud-G-v19-es-explorer-0-4.m4a","paud-G-v19-es-explorer-0-5.m4a":"piper-paud-G-v19-es-explorer-0-5.m4a","paud-G-v19-es-harmoni-0-1.m4a":"piper-paud-G-v19-es-harmoni-0-1.m4a","paud-G-v19-es-harmoni-0-2.m4a":"piper-paud-G-v19-es-harmoni-0-2.m4a","paud-G-v19-es-harmoni-0-3.m4a":"piper-paud-G-v19-es-harmoni-0-3.m4a","paud-G-v19-es-harmoni-0-4.m4a":"piper-paud-G-v19-es-harmoni-0-4.m4a","paud-G-v19-es-harmoni-0-5.m4a":"piper-paud-G-v19-es-harmoni-0-5.m4a","paud-G-v19-es-kata-0-1.m4a":"piper-paud-G-v19-es-kata-0-1.m4a","paud-G-v19-es-kata-0-2.m4a":"piper-paud-G-v19-es-kata-0-2.m4a","paud-G-v19-es-kata-0-3.m4a":"piper-paud-G-v19-es-kata-0-3.m4a","paud-G-v19-es-kata-0-4.m4a":"piper-paud-G-v19-es-kata-0-4.m4a","paud-G-v19-es-kata-0-5.m4a":"piper-paud-G-v19-es-kata-0-5.m4a","paud-G-v19-es-sains-0-1.m4a":"piper-paud-G-v19-es-sains-0-1.m4a","paud-G-v19-es-sains-0-2.m4a":"piper-paud-G-v19-es-sains-0-2.m4a","paud-G-v19-es-sains-0-3.m4a":"piper-paud-G-v19-es-sains-0-3.m4a","paud-G-v19-es-sains-0-4.m4a":"piper-paud-G-v19-es-sains-0-4.m4a","paud-G-v19-es-sains-0-5.m4a":"piper-paud-G-v19-es-sains-0-5.m4a","paud-G-v19-kerajaan-angka-0-1.m4a":"piper-paud-G-v19-kerajaan-angka-0-1.m4a","paud-G-v19-kerajaan-angka-0-2.m4a":"piper-paud-G-v19-kerajaan-angka-0-2.m4a","paud-G-v19-kerajaan-angka-0-3.m4a":"piper-paud-G-v19-kerajaan-angka-0-3.m4a","paud-G-v19-kerajaan-angka-0-4.m4a":"piper-paud-G-v19-kerajaan-angka-0-4.m4a","paud-G-v19-kerajaan-angka-0-5.m4a":"piper-paud-G-v19-kerajaan-angka-0-5.m4a","paud-G-v19-kerajaan-explorer-0-1.m4a":"piper-paud-G-v19-kerajaan-explorer-0-1.m4a","paud-G-v19-kerajaan-explorer-0-2.m4a":"piper-paud-G-v19-kerajaan-explorer-0-2.m4a","paud-G-v19-kerajaan-explorer-0-3.m4a":"piper-paud-G-v19-kerajaan-explorer-0-3.m4a","paud-G-v19-kerajaan-explorer-0-4.m4a":"piper-paud-G-v19-kerajaan-explorer-0-4.m4a","paud-G-v19-kerajaan-explorer-0-5.m4a":"piper-paud-G-v19-kerajaan-explorer-0-5.m4a","paud-G-v19-kerajaan-harmoni-0-1.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-1.m4a","paud-G-v19-kerajaan-harmoni-0-2.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-2.m4a","paud-G-v19-kerajaan-harmoni-0-3.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-3.m4a","paud-G-v19-kerajaan-harmoni-0-4.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-4.m4a","paud-G-v19-kerajaan-harmoni-0-5.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-5.m4a","paud-G-v19-kerajaan-kata-0-1.m4a":"piper-paud-G-v19-kerajaan-kata-0-1.m4a","paud-G-v19-kerajaan-kata-0-2.m4a":"piper-paud-G-v19-kerajaan-kata-0-2.m4a","paud-G-v19-kerajaan-kata-0-3.m4a":"piper-paud-G-v19-kerajaan-kata-0-3.m4a","paud-G-v19-kerajaan-kata-0-4.m4a":"piper-paud-G-v19-kerajaan-kata-0-4.m4a","paud-G-v19-kerajaan-kata-0-5.m4a":"piper-paud-G-v19-kerajaan-kata-0-5.m4a","paud-G-v19-kerajaan-sains-0-1.m4a":"piper-paud-G-v19-kerajaan-sains-0-1.m4a","paud-G-v19-kerajaan-sains-0-2.m4a":"piper-paud-G-v19-kerajaan-sains-0-2.m4a","paud-G-v19-kerajaan-sains-0-3.m4a":"piper-paud-G-v19-kerajaan-sains-0-3.m4a","paud-G-v19-kerajaan-sains-0-4.m4a":"piper-paud-G-v19-kerajaan-sains-0-4.m4a","paud-G-v19-kerajaan-sains-0-5.m4a":"piper-paud-G-v19-kerajaan-sains-0-5.m4a","paud-G-v19-koki-angka-0-1.m4a":"piper-paud-G-v19-koki-angka-0-1.m4a","paud-G-v19-koki-angka-0-2.m4a":"piper-paud-G-v19-koki-angka-0-2.m4a","paud-G-v19-koki-angka-0-3.m4a":"piper-paud-G-v19-koki-angka-0-3.m4a","paud-G-v19-koki-angka-0-4.m4a":"piper-paud-G-v19-koki-angka-0-4.m4a","paud-G-v19-koki-angka-0-5.m4a":"piper-paud-G-v19-koki-angka-0-5.m4a","paud-G-v19-koki-explorer-0-1.m4a":"piper-paud-G-v19-koki-explorer-0-1.m4a","paud-G-v19-koki-explorer-0-2.m4a":"piper-paud-G-v19-koki-explorer-0-2.m4a","paud-G-v19-koki-explorer-0-3.m4a":"piper-paud-G-v19-koki-explorer-0-3.m4a","paud-G-v19-koki-explorer-0-4.m4a":"piper-paud-G-v19-koki-explorer-0-4.m4a","paud-G-v19-koki-explorer-0-5.m4a":"piper-paud-G-v19-koki-explorer-0-5.m4a","paud-G-v19-koki-harmoni-0-1.m4a":"piper-paud-G-v19-koki-harmoni-0-1.m4a","paud-G-v19-koki-harmoni-0-2.m4a":"piper-paud-G-v19-koki-harmoni-0-2.m4a","paud-G-v19-koki-harmoni-0-3.m4a":"piper-paud-G-v19-koki-harmoni-0-3.m4a","paud-G-v19-koki-harmoni-0-4.m4a":"piper-paud-G-v19-koki-harmoni-0-4.m4a","paud-G-v19-koki-harmoni-0-5.m4a":"piper-paud-G-v19-koki-harmoni-0-5.m4a","paud-G-v19-koki-kata-0-1.m4a":"piper-paud-G-v19-koki-kata-0-1.m4a","paud-G-v19-koki-kata-0-2.m4a":"piper-paud-G-v19-koki-kata-0-2.m4a","paud-G-v19-koki-kata-0-3.m4a":"piper-paud-G-v19-koki-kata-0-3.m4a","paud-G-v19-koki-kata-0-4.m4a":"piper-paud-G-v19-koki-kata-0-4.m4a","paud-G-v19-koki-kata-0-5.m4a":"piper-paud-G-v19-koki-kata-0-5.m4a","paud-G-v19-koki-sains-0-1.m4a":"piper-paud-G-v19-koki-sains-0-1.m4a","paud-G-v19-koki-sains-0-2.m4a":"piper-paud-G-v19-koki-sains-0-2.m4a","paud-G-v19-koki-sains-0-3.m4a":"piper-paud-G-v19-koki-sains-0-3.m4a","paud-G-v19-koki-sains-0-4.m4a":"piper-paud-G-v19-koki-sains-0-4.m4a","paud-G-v19-koki-sains-0-5.m4a":"piper-paud-G-v19-koki-sains-0-5.m4a","paud-G-v19-laboratorium-angka-0-1.m4a":"piper-paud-G-v19-laboratorium-angka-0-1.m4a","paud-G-v19-laboratorium-angka-0-2.m4a":"piper-paud-G-v19-laboratorium-angka-0-2.m4a","paud-G-v19-laboratorium-angka-0-3.m4a":"piper-paud-G-v19-laboratorium-angka-0-3.m4a","paud-G-v19-laboratorium-angka-0-4.m4a":"piper-paud-G-v19-laboratorium-angka-0-4.m4a","paud-G-v19-laboratorium-angka-0-5.m4a":"piper-paud-G-v19-laboratorium-angka-0-5.m4a","paud-G-v19-laboratorium-explorer-0-1.m4a":"piper-paud-G-v19-laboratorium-explorer-0-1.m4a","paud-G-v19-laboratorium-explorer-0-2.m4a":"piper-paud-G-v19-laboratorium-explorer-0-2.m4a","paud-G-v19-laboratorium-explorer-0-3.m4a":"piper-paud-G-v19-laboratorium-explorer-0-3.m4a","paud-G-v19-laboratorium-explorer-0-4.m4a":"piper-paud-G-v19-laboratorium-explorer-0-4.m4a","paud-G-v19-laboratorium-explorer-0-5.m4a":"piper-paud-G-v19-laboratorium-explorer-0-5.m4a","paud-G-v19-laboratorium-harmoni-0-1.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-1.m4a","paud-G-v19-laboratorium-harmoni-0-2.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-2.m4a","paud-G-v19-laboratorium-harmoni-0-3.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-3.m4a","paud-G-v19-laboratorium-harmoni-0-4.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-4.m4a","paud-G-v19-laboratorium-harmoni-0-5.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-5.m4a","paud-G-v19-laboratorium-kata-0-1.m4a":"piper-paud-G-v19-laboratorium-kata-0-1.m4a","paud-G-v19-laboratorium-kata-0-2.m4a":"piper-paud-G-v19-laboratorium-kata-0-2.m4a","paud-G-v19-laboratorium-kata-0-3.m4a":"piper-paud-G-v19-laboratorium-kata-0-3.m4a","paud-G-v19-laboratorium-kata-0-4.m4a":"piper-paud-G-v19-laboratorium-kata-0-4.m4a","paud-G-v19-laboratorium-kata-0-5.m4a":"piper-paud-G-v19-laboratorium-kata-0-5.m4a","paud-G-v19-laboratorium-sains-0-1.m4a":"piper-paud-G-v19-laboratorium-sains-0-1.m4a","paud-G-v19-laboratorium-sains-0-2.m4a":"piper-paud-G-v19-laboratorium-sains-0-2.m4a","paud-G-v19-laboratorium-sains-0-3.m4a":"piper-paud-G-v19-laboratorium-sains-0-3.m4a","paud-G-v19-laboratorium-sains-0-4.m4a":"piper-paud-G-v19-laboratorium-sains-0-4.m4a","paud-G-v19-laboratorium-sains-0-5.m4a":"piper-paud-G-v19-laboratorium-sains-0-5.m4a","paud-G-v19-laut-angka-0-1.m4a":"piper-paud-G-v19-laut-angka-0-1.m4a","paud-G-v19-laut-angka-0-2.m4a":"piper-paud-G-v19-laut-angka-0-2.m4a","paud-G-v19-laut-angka-0-3.m4a":"piper-paud-G-v19-laut-angka-0-3.m4a","paud-G-v19-laut-angka-0-4.m4a":"piper-paud-G-v19-laut-angka-0-4.m4a","paud-G-v19-laut-angka-0-5.m4a":"piper-paud-G-v19-laut-angka-0-5.m4a","paud-G-v19-laut-explorer-0-1.m4a":"piper-paud-G-v19-laut-explorer-0-1.m4a","paud-G-v19-laut-explorer-0-2.m4a":"piper-paud-G-v19-laut-explorer-0-2.m4a","paud-G-v19-laut-explorer-0-3.m4a":"piper-paud-G-v19-laut-explorer-0-3.m4a","paud-G-v19-laut-explorer-0-4.m4a":"piper-paud-G-v19-laut-explorer-0-4.m4a","paud-G-v19-laut-explorer-0-5.m4a":"piper-paud-G-v19-laut-explorer-0-5.m4a","paud-G-v19-laut-harmoni-0-1.m4a":"piper-paud-G-v19-laut-harmoni-0-1.m4a","paud-G-v19-laut-harmoni-0-2.m4a":"piper-paud-G-v19-laut-harmoni-0-2.m4a","paud-G-v19-laut-harmoni-0-3.m4a":"piper-paud-G-v19-laut-harmoni-0-3.m4a","paud-G-v19-laut-harmoni-0-4.m4a":"piper-paud-G-v19-laut-harmoni-0-4.m4a","paud-G-v19-laut-harmoni-0-5.m4a":"piper-paud-G-v19-laut-harmoni-0-5.m4a","paud-G-v19-laut-kata-0-1.m4a":"piper-paud-G-v19-laut-kata-0-1.m4a","paud-G-v19-laut-kata-0-2.m4a":"piper-paud-G-v19-laut-kata-0-2.m4a","paud-G-v19-laut-kata-0-3.m4a":"piper-paud-G-v19-laut-kata-0-3.m4a","paud-G-v19-laut-kata-0-4.m4a":"piper-paud-G-v19-laut-kata-0-4.m4a","paud-G-v19-laut-kata-0-5.m4a":"piper-paud-G-v19-laut-kata-0-5.m4a","paud-G-v19-laut-sains-0-1.m4a":"piper-paud-G-v19-laut-sains-0-1.m4a","paud-G-v19-laut-sains-0-2.m4a":"piper-paud-G-v19-laut-sains-0-2.m4a","paud-G-v19-laut-sains-0-3.m4a":"piper-paud-G-v19-laut-sains-0-3.m4a","paud-G-v19-laut-sains-0-4.m4a":"piper-paud-G-v19-laut-sains-0-4.m4a","paud-G-v19-laut-sains-0-5.m4a":"piper-paud-G-v19-laut-sains-0-5.m4a","paud-G-v19-nusantara-angka-0-1.m4a":"piper-paud-G-v19-nusantara-angka-0-1.m4a","paud-G-v19-nusantara-angka-0-2.m4a":"piper-paud-G-v19-nusantara-angka-0-2.m4a","paud-G-v19-nusantara-angka-0-3.m4a":"piper-paud-G-v19-nusantara-angka-0-3.m4a","paud-G-v19-nusantara-angka-0-4.m4a":"piper-paud-G-v19-nusantara-angka-0-4.m4a","paud-G-v19-nusantara-angka-0-5.m4a":"piper-paud-G-v19-nusantara-angka-0-5.m4a","paud-G-v19-nusantara-explorer-0-1.m4a":"piper-paud-G-v19-nusantara-explorer-0-1.m4a","paud-G-v19-nusantara-explorer-0-2.m4a":"piper-paud-G-v19-nusantara-explorer-0-2.m4a","paud-G-v19-nusantara-explorer-0-3.m4a":"piper-paud-G-v19-nusantara-explorer-0-3.m4a","paud-G-v19-nusantara-explorer-0-4.m4a":"piper-paud-G-v19-nusantara-explorer-0-4.m4a","paud-G-v19-nusantara-explorer-0-5.m4a":"piper-paud-G-v19-nusantara-explorer-0-5.m4a","paud-G-v19-nusantara-harmoni-0-1.m4a":"piper-paud-G-v19-nusantara-harmoni-0-1.m4a","paud-G-v19-nusantara-harmoni-0-2.m4a":"piper-paud-G-v19-nusantara-harmoni-0-2.m4a","paud-G-v19-nusantara-harmoni-0-3.m4a":"piper-paud-G-v19-nusantara-harmoni-0-3.m4a","paud-G-v19-nusantara-harmoni-0-4.m4a":"piper-paud-G-v19-nusantara-harmoni-0-4.m4a","paud-G-v19-nusantara-harmoni-0-5.m4a":"piper-paud-G-v19-nusantara-harmoni-0-5.m4a","paud-G-v19-nusantara-kata-0-1.m4a":"piper-paud-G-v19-nusantara-kata-0-1.m4a","paud-G-v19-nusantara-kata-0-2.m4a":"piper-paud-G-v19-nusantara-kata-0-2.m4a","paud-G-v19-nusantara-kata-0-3.m4a":"piper-paud-G-v19-nusantara-kata-0-3.m4a","paud-G-v19-nusantara-kata-0-4.m4a":"piper-paud-G-v19-nusantara-kata-0-4.m4a","paud-G-v19-nusantara-kata-0-5.m4a":"piper-paud-G-v19-nusantara-kata-0-5.m4a","paud-G-v19-nusantara-sains-0-1.m4a":"piper-paud-G-v19-nusantara-sains-0-1.m4a","paud-G-v19-nusantara-sains-0-2.m4a":"piper-paud-G-v19-nusantara-sains-0-2.m4a","paud-G-v19-nusantara-sains-0-3.m4a":"piper-paud-G-v19-nusantara-sains-0-3.m4a","paud-G-v19-nusantara-sains-0-4.m4a":"piper-paud-G-v19-nusantara-sains-0-4.m4a","paud-G-v19-nusantara-sains-0-5.m4a":"piper-paud-G-v19-nusantara-sains-0-5.m4a","paud-G-v19-orbit-angka-0-1.m4a":"piper-paud-G-v19-orbit-angka-0-1.m4a","paud-G-v19-orbit-angka-0-2.m4a":"piper-paud-G-v19-orbit-angka-0-2.m4a","paud-G-v19-orbit-angka-0-3.m4a":"piper-paud-G-v19-orbit-angka-0-3.m4a","paud-G-v19-orbit-angka-0-4.m4a":"piper-paud-G-v19-orbit-angka-0-4.m4a","paud-G-v19-orbit-angka-0-5.m4a":"piper-paud-G-v19-orbit-angka-0-5.m4a","paud-G-v19-orbit-explorer-0-1.m4a":"piper-paud-G-v19-orbit-explorer-0-1.m4a","paud-G-v19-orbit-explorer-0-2.m4a":"piper-paud-G-v19-orbit-explorer-0-2.m4a","paud-G-v19-orbit-explorer-0-3.m4a":"piper-paud-G-v19-orbit-explorer-0-3.m4a","paud-G-v19-orbit-explorer-0-4.m4a":"piper-paud-G-v19-orbit-explorer-0-4.m4a","paud-G-v19-orbit-explorer-0-5.m4a":"piper-paud-G-v19-orbit-explorer-0-5.m4a","paud-G-v19-orbit-harmoni-0-1.m4a":"piper-paud-G-v19-orbit-harmoni-0-1.m4a","paud-G-v19-orbit-harmoni-0-2.m4a":"piper-paud-G-v19-orbit-harmoni-0-2.m4a","paud-G-v19-orbit-harmoni-0-3.m4a":"piper-paud-G-v19-orbit-harmoni-0-3.m4a","paud-G-v19-orbit-harmoni-0-4.m4a":"piper-paud-G-v19-orbit-harmoni-0-4.m4a","paud-G-v19-orbit-harmoni-0-5.m4a":"piper-paud-G-v19-orbit-harmoni-0-5.m4a","paud-G-v19-orbit-kata-0-1.m4a":"piper-paud-G-v19-orbit-kata-0-1.m4a","paud-G-v19-orbit-kata-0-2.m4a":"piper-paud-G-v19-orbit-kata-0-2.m4a","paud-G-v19-orbit-kata-0-3.m4a":"piper-paud-G-v19-orbit-kata-0-3.m4a","paud-G-v19-orbit-kata-0-4.m4a":"piper-paud-G-v19-orbit-kata-0-4.m4a","paud-G-v19-orbit-kata-0-5.m4a":"piper-paud-G-v19-orbit-kata-0-5.m4a","paud-G-v19-orbit-sains-0-1.m4a":"piper-paud-G-v19-orbit-sains-0-1.m4a","paud-G-v19-orbit-sains-0-2.m4a":"piper-paud-G-v19-orbit-sains-0-2.m4a","paud-G-v19-orbit-sains-0-3.m4a":"piper-paud-G-v19-orbit-sains-0-3.m4a","paud-G-v19-orbit-sains-0-4.m4a":"piper-paud-G-v19-orbit-sains-0-4.m4a","paud-G-v19-orbit-sains-0-5.m4a":"piper-paud-G-v19-orbit-sains-0-5.m4a","paud-G-v19-pertanian-angka-0-1.m4a":"piper-paud-G-v19-pertanian-angka-0-1.m4a","paud-G-v19-pertanian-angka-0-2.m4a":"piper-paud-G-v19-pertanian-angka-0-2.m4a","paud-G-v19-pertanian-angka-0-3.m4a":"piper-paud-G-v19-pertanian-angka-0-3.m4a","paud-G-v19-pertanian-angka-0-4.m4a":"piper-paud-G-v19-pertanian-angka-0-4.m4a","paud-G-v19-pertanian-angka-0-5.m4a":"piper-paud-G-v19-pertanian-angka-0-5.m4a","paud-G-v19-pertanian-explorer-0-1.m4a":"piper-paud-G-v19-pertanian-explorer-0-1.m4a","paud-G-v19-pertanian-explorer-0-2.m4a":"piper-paud-G-v19-pertanian-explorer-0-2.m4a","paud-G-v19-pertanian-explorer-0-3.m4a":"piper-paud-G-v19-pertanian-explorer-0-3.m4a","paud-G-v19-pertanian-explorer-0-4.m4a":"piper-paud-G-v19-pertanian-explorer-0-4.m4a","paud-G-v19-pertanian-explorer-0-5.m4a":"piper-paud-G-v19-pertanian-explorer-0-5.m4a","paud-G-v19-pertanian-harmoni-0-1.m4a":"piper-paud-G-v19-pertanian-harmoni-0-1.m4a","paud-G-v19-pertanian-harmoni-0-2.m4a":"piper-paud-G-v19-pertanian-harmoni-0-2.m4a","paud-G-v19-pertanian-harmoni-0-3.m4a":"piper-paud-G-v19-pertanian-harmoni-0-3.m4a","paud-G-v19-pertanian-harmoni-0-4.m4a":"piper-paud-G-v19-pertanian-harmoni-0-4.m4a","paud-G-v19-pertanian-harmoni-0-5.m4a":"piper-paud-G-v19-pertanian-harmoni-0-5.m4a","paud-G-v19-pertanian-kata-0-1.m4a":"piper-paud-G-v19-pertanian-kata-0-1.m4a","paud-G-v19-pertanian-kata-0-2.m4a":"piper-paud-G-v19-pertanian-kata-0-2.m4a","paud-G-v19-pertanian-kata-0-3.m4a":"piper-paud-G-v19-pertanian-kata-0-3.m4a","paud-G-v19-pertanian-kata-0-4.m4a":"piper-paud-G-v19-pertanian-kata-0-4.m4a","paud-G-v19-pertanian-kata-0-5.m4a":"piper-paud-G-v19-pertanian-kata-0-5.m4a","paud-G-v19-pertanian-sains-0-1.m4a":"piper-paud-G-v19-pertanian-sains-0-1.m4a","paud-G-v19-pertanian-sains-0-2.m4a":"piper-paud-G-v19-pertanian-sains-0-2.m4a","paud-G-v19-pertanian-sains-0-3.m4a":"piper-paud-G-v19-pertanian-sains-0-3.m4a","paud-G-v19-pertanian-sains-0-4.m4a":"piper-paud-G-v19-pertanian-sains-0-4.m4a","paud-G-v19-pertanian-sains-0-5.m4a":"piper-paud-G-v19-pertanian-sains-0-5.m4a","paud-G-v19-prasejarah-angka-0-1.m4a":"piper-paud-G-v19-prasejarah-angka-0-1.m4a","paud-G-v19-prasejarah-angka-0-2.m4a":"piper-paud-G-v19-prasejarah-angka-0-2.m4a","paud-G-v19-prasejarah-angka-0-3.m4a":"piper-paud-G-v19-prasejarah-angka-0-3.m4a","paud-G-v19-prasejarah-angka-0-4.m4a":"piper-paud-G-v19-prasejarah-angka-0-4.m4a","paud-G-v19-prasejarah-angka-0-5.m4a":"piper-paud-G-v19-prasejarah-angka-0-5.m4a","paud-G-v19-prasejarah-explorer-0-1.m4a":"piper-paud-G-v19-prasejarah-explorer-0-1.m4a","paud-G-v19-prasejarah-explorer-0-2.m4a":"piper-paud-G-v19-prasejarah-explorer-0-2.m4a","paud-G-v19-prasejarah-explorer-0-3.m4a":"piper-paud-G-v19-prasejarah-explorer-0-3.m4a","paud-G-v19-prasejarah-explorer-0-4.m4a":"piper-paud-G-v19-prasejarah-explorer-0-4.m4a","paud-G-v19-prasejarah-explorer-0-5.m4a":"piper-paud-G-v19-prasejarah-explorer-0-5.m4a","paud-G-v19-prasejarah-harmoni-0-1.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-1.m4a","paud-G-v19-prasejarah-harmoni-0-2.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-2.m4a","paud-G-v19-prasejarah-harmoni-0-3.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-3.m4a","paud-G-v19-prasejarah-harmoni-0-4.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-4.m4a","paud-G-v19-prasejarah-harmoni-0-5.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-5.m4a","paud-G-v19-prasejarah-kata-0-1.m4a":"piper-paud-G-v19-prasejarah-kata-0-1.m4a","paud-G-v19-prasejarah-kata-0-2.m4a":"piper-paud-G-v19-prasejarah-kata-0-2.m4a","paud-G-v19-prasejarah-kata-0-3.m4a":"piper-paud-G-v19-prasejarah-kata-0-3.m4a","paud-G-v19-prasejarah-kata-0-4.m4a":"piper-paud-G-v19-prasejarah-kata-0-4.m4a","paud-G-v19-prasejarah-kata-0-5.m4a":"piper-paud-G-v19-prasejarah-kata-0-5.m4a","paud-G-v19-prasejarah-sains-0-1.m4a":"piper-paud-G-v19-prasejarah-sains-0-1.m4a","paud-G-v19-prasejarah-sains-0-2.m4a":"piper-paud-G-v19-prasejarah-sains-0-2.m4a","paud-G-v19-prasejarah-sains-0-3.m4a":"piper-paud-G-v19-prasejarah-sains-0-3.m4a","paud-G-v19-prasejarah-sains-0-4.m4a":"piper-paud-G-v19-prasejarah-sains-0-4.m4a","paud-G-v19-prasejarah-sains-0-5.m4a":"piper-paud-G-v19-prasejarah-sains-0-5.m4a","paud-G-v19-rimba-angka-0-1.m4a":"piper-paud-G-v19-rimba-angka-0-1.m4a","paud-G-v19-rimba-angka-0-2.m4a":"piper-paud-G-v19-rimba-angka-0-2.m4a","paud-G-v19-rimba-angka-0-3.m4a":"piper-paud-G-v19-rimba-angka-0-3.m4a","paud-G-v19-rimba-angka-0-4.m4a":"piper-paud-G-v19-rimba-angka-0-4.m4a","paud-G-v19-rimba-angka-0-5.m4a":"piper-paud-G-v19-rimba-angka-0-5.m4a","paud-G-v19-rimba-explorer-0-1.m4a":"piper-paud-G-v19-rimba-explorer-0-1.m4a","paud-G-v19-rimba-explorer-0-2.m4a":"piper-paud-G-v19-rimba-explorer-0-2.m4a","paud-G-v19-rimba-explorer-0-3.m4a":"piper-paud-G-v19-rimba-explorer-0-3.m4a","paud-G-v19-rimba-explorer-0-4.m4a":"piper-paud-G-v19-rimba-explorer-0-4.m4a","paud-G-v19-rimba-explorer-0-5.m4a":"piper-paud-G-v19-rimba-explorer-0-5.m4a","paud-G-v19-rimba-harmoni-0-1.m4a":"piper-paud-G-v19-rimba-harmoni-0-1.m4a","paud-G-v19-rimba-harmoni-0-2.m4a":"piper-paud-G-v19-rimba-harmoni-0-2.m4a","paud-G-v19-rimba-harmoni-0-3.m4a":"piper-paud-G-v19-rimba-harmoni-0-3.m4a","paud-G-v19-rimba-harmoni-0-4.m4a":"piper-paud-G-v19-rimba-harmoni-0-4.m4a","paud-G-v19-rimba-harmoni-0-5.m4a":"piper-paud-G-v19-rimba-harmoni-0-5.m4a","paud-G-v19-rimba-kata-0-1.m4a":"piper-paud-G-v19-rimba-kata-0-1.m4a","paud-G-v19-rimba-kata-0-2.m4a":"piper-paud-G-v19-rimba-kata-0-2.m4a","paud-G-v19-rimba-kata-0-3.m4a":"piper-paud-G-v19-rimba-kata-0-3.m4a","paud-G-v19-rimba-kata-0-4.m4a":"piper-paud-G-v19-rimba-kata-0-4.m4a","paud-G-v19-rimba-kata-0-5.m4a":"piper-paud-G-v19-rimba-kata-0-5.m4a","paud-G-v19-rimba-sains-0-1.m4a":"piper-paud-G-v19-rimba-sains-0-1.m4a","paud-G-v19-rimba-sains-0-2.m4a":"piper-paud-G-v19-rimba-sains-0-2.m4a","paud-G-v19-rimba-sains-0-3.m4a":"piper-paud-G-v19-rimba-sains-0-3.m4a","paud-G-v19-rimba-sains-0-4.m4a":"piper-paud-G-v19-rimba-sains-0-4.m4a","paud-G-v19-rimba-sains-0-5.m4a":"piper-paud-G-v19-rimba-sains-0-5.m4a","paud-G-v19-robotika-angka-0-1.m4a":"piper-paud-G-v19-robotika-angka-0-1.m4a","paud-G-v19-robotika-angka-0-2.m4a":"piper-paud-G-v19-robotika-angka-0-2.m4a","paud-G-v19-robotika-angka-0-3.m4a":"piper-paud-G-v19-robotika-angka-0-3.m4a","paud-G-v19-robotika-angka-0-4.m4a":"piper-paud-G-v19-robotika-angka-0-4.m4a","paud-G-v19-robotika-angka-0-5.m4a":"piper-paud-G-v19-robotika-angka-0-5.m4a","paud-G-v19-robotika-explorer-0-1.m4a":"piper-paud-G-v19-robotika-explorer-0-1.m4a","paud-G-v19-robotika-explorer-0-2.m4a":"piper-paud-G-v19-robotika-explorer-0-2.m4a","paud-G-v19-robotika-explorer-0-3.m4a":"piper-paud-G-v19-robotika-explorer-0-3.m4a","paud-G-v19-robotika-explorer-0-4.m4a":"piper-paud-G-v19-robotika-explorer-0-4.m4a","paud-G-v19-robotika-explorer-0-5.m4a":"piper-paud-G-v19-robotika-explorer-0-5.m4a","paud-G-v19-robotika-harmoni-0-1.m4a":"piper-paud-G-v19-robotika-harmoni-0-1.m4a","paud-G-v19-robotika-harmoni-0-2.m4a":"piper-paud-G-v19-robotika-harmoni-0-2.m4a","paud-G-v19-robotika-harmoni-0-3.m4a":"piper-paud-G-v19-robotika-harmoni-0-3.m4a","paud-G-v19-robotika-harmoni-0-4.m4a":"piper-paud-G-v19-robotika-harmoni-0-4.m4a","paud-G-v19-robotika-harmoni-0-5.m4a":"piper-paud-G-v19-robotika-harmoni-0-5.m4a","paud-G-v19-robotika-kata-0-1.m4a":"piper-paud-G-v19-robotika-kata-0-1.m4a","paud-G-v19-robotika-kata-0-2.m4a":"piper-paud-G-v19-robotika-kata-0-2.m4a","paud-G-v19-robotika-kata-0-3.m4a":"piper-paud-G-v19-robotika-kata-0-3.m4a","paud-G-v19-robotika-kata-0-4.m4a":"piper-paud-G-v19-robotika-kata-0-4.m4a","paud-G-v19-robotika-kata-0-5.m4a":"piper-paud-G-v19-robotika-kata-0-5.m4a","paud-G-v19-robotika-sains-0-1.m4a":"piper-paud-G-v19-robotika-sains-0-1.m4a","paud-G-v19-robotika-sains-0-2.m4a":"piper-paud-G-v19-robotika-sains-0-2.m4a","paud-G-v19-robotika-sains-0-3.m4a":"piper-paud-G-v19-robotika-sains-0-3.m4a","paud-G-v19-robotika-sains-0-4.m4a":"piper-paud-G-v19-robotika-sains-0-4.m4a","paud-G-v19-robotika-sains-0-5.m4a":"piper-paud-G-v19-robotika-sains-0-5.m4a","paud-G-v19-surya-angka-0-1.m4a":"piper-paud-G-v19-surya-angka-0-1.m4a","paud-G-v19-surya-angka-0-2.m4a":"piper-paud-G-v19-surya-angka-0-2.m4a","paud-G-v19-surya-angka-0-3.m4a":"piper-paud-G-v19-surya-angka-0-3.m4a","paud-G-v19-surya-angka-0-4.m4a":"piper-paud-G-v19-surya-angka-0-4.m4a","paud-G-v19-surya-angka-0-5.m4a":"piper-paud-G-v19-surya-angka-0-5.m4a","paud-G-v19-surya-explorer-0-1.m4a":"piper-paud-G-v19-surya-explorer-0-1.m4a","paud-G-v19-surya-explorer-0-2.m4a":"piper-paud-G-v19-surya-explorer-0-2.m4a","paud-G-v19-surya-explorer-0-3.m4a":"piper-paud-G-v19-surya-explorer-0-3.m4a","paud-G-v19-surya-explorer-0-4.m4a":"piper-paud-G-v19-surya-explorer-0-4.m4a","paud-G-v19-surya-explorer-0-5.m4a":"piper-paud-G-v19-surya-explorer-0-5.m4a","paud-G-v19-surya-harmoni-0-1.m4a":"piper-paud-G-v19-surya-harmoni-0-1.m4a","paud-G-v19-surya-harmoni-0-2.m4a":"piper-paud-G-v19-surya-harmoni-0-2.m4a","paud-G-v19-surya-harmoni-0-3.m4a":"piper-paud-G-v19-surya-harmoni-0-3.m4a","paud-G-v19-surya-harmoni-0-4.m4a":"piper-paud-G-v19-surya-harmoni-0-4.m4a","paud-G-v19-surya-harmoni-0-5.m4a":"piper-paud-G-v19-surya-harmoni-0-5.m4a","paud-G-v19-surya-kata-0-1.m4a":"piper-paud-G-v19-surya-kata-0-1.m4a","paud-G-v19-surya-kata-0-2.m4a":"piper-paud-G-v19-surya-kata-0-2.m4a","paud-G-v19-surya-kata-0-3.m4a":"piper-paud-G-v19-surya-kata-0-3.m4a","paud-G-v19-surya-kata-0-4.m4a":"piper-paud-G-v19-surya-kata-0-4.m4a","paud-G-v19-surya-kata-0-5.m4a":"piper-paud-G-v19-surya-kata-0-5.m4a","paud-G-v19-surya-sains-0-1.m4a":"piper-paud-G-v19-surya-sains-0-1.m4a","paud-G-v19-surya-sains-0-2.m4a":"piper-paud-G-v19-surya-sains-0-2.m4a","paud-G-v19-surya-sains-0-3.m4a":"piper-paud-G-v19-surya-sains-0-3.m4a","paud-G-v19-surya-sains-0-4.m4a":"piper-paud-G-v19-surya-sains-0-4.m4a","paud-G-v19-surya-sains-0-5.m4a":"piper-paud-G-v19-surya-sains-0-5.m4a","paud-G-v19-transportasi-angka-0-1.m4a":"piper-paud-G-v19-transportasi-angka-0-1.m4a","paud-G-v19-transportasi-angka-0-2.m4a":"piper-paud-G-v19-transportasi-angka-0-2.m4a","paud-G-v19-transportasi-angka-0-3.m4a":"piper-paud-G-v19-transportasi-angka-0-3.m4a","paud-G-v19-transportasi-angka-0-4.m4a":"piper-paud-G-v19-transportasi-angka-0-4.m4a","paud-G-v19-transportasi-angka-0-5.m4a":"piper-paud-G-v19-transportasi-angka-0-5.m4a","paud-G-v19-transportasi-explorer-0-1.m4a":"piper-paud-G-v19-transportasi-explorer-0-1.m4a","paud-G-v19-transportasi-explorer-0-2.m4a":"piper-paud-G-v19-transportasi-explorer-0-2.m4a","paud-G-v19-transportasi-explorer-0-3.m4a":"piper-paud-G-v19-transportasi-explorer-0-3.m4a","paud-G-v19-transportasi-explorer-0-4.m4a":"piper-paud-G-v19-transportasi-explorer-0-4.m4a","paud-G-v19-transportasi-explorer-0-5.m4a":"piper-paud-G-v19-transportasi-explorer-0-5.m4a","paud-G-v19-transportasi-harmoni-0-1.m4a":"piper-paud-G-v19-transportasi-harmoni-0-1.m4a","paud-G-v19-transportasi-harmoni-0-2.m4a":"piper-paud-G-v19-transportasi-harmoni-0-2.m4a","paud-G-v19-transportasi-harmoni-0-3.m4a":"piper-paud-G-v19-transportasi-harmoni-0-3.m4a","paud-G-v19-transportasi-harmoni-0-4.m4a":"piper-paud-G-v19-transportasi-harmoni-0-4.m4a","paud-G-v19-transportasi-harmoni-0-5.m4a":"piper-paud-G-v19-transportasi-harmoni-0-5.m4a","paud-G-v19-transportasi-kata-0-1.m4a":"piper-paud-G-v19-transportasi-kata-0-1.m4a","paud-G-v19-transportasi-kata-0-2.m4a":"piper-paud-G-v19-transportasi-kata-0-2.m4a","paud-G-v19-transportasi-kata-0-3.m4a":"piper-paud-G-v19-transportasi-kata-0-3.m4a","paud-G-v19-transportasi-kata-0-4.m4a":"piper-paud-G-v19-transportasi-kata-0-4.m4a","paud-G-v19-transportasi-kata-0-5.m4a":"piper-paud-G-v19-transportasi-kata-0-5.m4a","paud-G-v19-transportasi-sains-0-1.m4a":"piper-paud-G-v19-transportasi-sains-0-1.m4a","paud-G-v19-transportasi-sains-0-2.m4a":"piper-paud-G-v19-transportasi-sains-0-2.m4a","paud-G-v19-transportasi-sains-0-3.m4a":"piper-paud-G-v19-transportasi-sains-0-3.m4a","paud-G-v19-transportasi-sains-0-4.m4a":"piper-paud-G-v19-transportasi-sains-0-4.m4a","paud-G-v19-transportasi-sains-0-5.m4a":"piper-paud-G-v19-transportasi-sains-0-5.m4a","suara-bintang-v2.m4a":"piper-suara-bintang-v2.m4a","suara-coba-1.m4a":"piper-suara-coba-1.m4a","suara-coba-2.m4a":"piper-suara-coba-2.m4a","suara-kostum-v2.m4a":"piper-suara-kostum-v2.m4a","suara-tepat-2.m4a":"piper-suara-tepat-2.m4a","suara-uji.m4a":"piper-suara-uji.m4a","suara-load-1.m4a":"suara-load-1.m4a","suara-load-2.m4a":"suara-load-2.m4a","suara-load-3.m4a":"suara-load-3.m4a","suara-peta-1.m4a":"suara-peta-1.m4a","suara-peta-2.m4a":"suara-peta-2.m4a","suara-peta-3.m4a":"suara-peta-3.m4a","suara-peta-4.m4a":"suara-peta-4.m4a","suara-peta-5.m4a":"suara-peta-5.m4a","suara-peta-6.m4a":"suara-peta-6.m4a","suara-peta-7.m4a":"suara-peta-7.m4a","suara-peta-8.m4a":"suara-peta-8.m4a","suara-tepat-1.m4a":"suara-tepat-1.m4a"};
+const labPlan={"versi":"2.0.1-labs","prinsipNavigasi":{"tabJenjang":["paud","sd","smp"],"autoTabDariProfil":"kelas === 0 -> paud; kelas 1..6 -> sd; kelas 7..9 -> smp","aksesBebas":"Anak dapat membuka tab jenjang lain secara bebas untuk rasa ingin tahu, namun default langsung sesuai jenjang profil aktif."},"labs":{"paud":[{"id":"paud-warna","judul":"Campur Warna","ringkas":"Gabungkan 3 cahaya warna jadi warna baru","basisMesin":"studio-cahaya-adaptasi","mapel":"Sains & Seni","targetUsia":"PAUD & TK","interaksi":"3 tombol cat/lampu besar Merah, Hijau, Biru dengan ikon ceria; gabungkan 2 warna untuk melihat warna baru dan suara Koko.","tantangan":[{"id":"w1","instruksi":"Buat warna kuning cerah dari dua lampu.","preset":{"merah":100,"hijau":100,"biru":0}},{"id":"w2","instruksi":"Buat cahaya putih dari tiga warna bersama.","preset":{"merah":100,"hijau":100,"biru":100}}]},{"id":"paud-bentuk","judul":"Bentuk & Pola","ringkas":"Sortir bentuk lalu lanjutkan pola warna","basisMesin":"baru","mapel":"Matematika & Logika","targetUsia":"PAUD & TK","interaksi":"Seret atau ketuk 6 keping warna-warni ke keranjang yang cocok, lalu lanjutkan pola ABAB dan AABB.","tantangan":[{"id":"b1","instruksi":"Masukkan semua keping lingkaran ke keranjang bundar."},{"id":"b2","instruksi":"Lengkapi pola: Merah, Biru, Merah, ..."}]},{"id":"paud-timbang","judul":"Timbang Benda","ringkas":"Bandingkan benda berat dan ringan","basisMesin":"studio-tuas-adaptasi","mapel":"Matematika & Sains","targetUsia":"PAUD & TK","interaksi":"Letakkan benda akrab di kiri dan kanan jungkat-jungkit untuk melihat sisi mana yang lebih berat atau seimbang.","tantangan":[{"id":"t1","instruksi":"Bandingkan semangka dan apel: mana yang membuat jungkat-jungkit turun?"},{"id":"t2","instruksi":"Seimbangkan 2 apel di kiri dengan buah yang pas di kanan."}]},{"id":"paud-jam","judul":"Jam Harian","ringkas":"Kenali waktu pagi, siang, sore, dan malam","basisMesin":"lab-jam-adaptasi","mapel":"Matematika & Rutinitas","targetUsia":"PAUD & TK","interaksi":"Jam tepat per jam dengan latar langit berubah dari pagi pukul 06:00, siang 12:00, sore 16:00, hingga malam 20:00.","tantangan":[{"id":"j1","instruksi":"Putar jarum ke pukul 07:00 saat sarapan pagi.","target":"07:00"},{"id":"j2","instruksi":"Putar jarum ke pukul 12:00 saat makan siang.","target":"12:00"}]},{"id":"paud-magnet","judul":"Coba Magnet","ringkas":"Tebak benda yang menempel di magnet","basisMesin":"lab-magnet-adaptasi","mapel":"Sains","targetUsia":"PAUD & TK","interaksi":"4 benda besar berkontras tinggi tanpa istilah teknis rumit; anak tebak lalu geser magnet besar.","tantangan":[{"id":"m1","instruksi":"Coba dekatkan magnet ke 4 benda dan temukan 2 benda yang menempel."}]}],"sd":[{"id":"sd-magnet","judul":"Lab Magnet","ringkas":"Uji 9 benda nyata dan 2 kutub U/S","basisMesin":"eksisting-dipertahankan","mapel":"IPAS","targetUsia":"SD Kelas 1–6","interaksi":"9 benda nyata termasuk gulungan kawat tembaga non-magnetis, touch drag tanpa scroll, prediksi, catatan percobaan, dan mode 2 magnet U/S."},{"id":"sd-jam","judul":"Lab Jam","ringkas":"Putar jarum jam dan baca waktu 2 bahasa","basisMesin":"eksisting-dipertahankan","mapel":"Matematika & Bahasa Inggris","targetUsia":"SD Kelas 1–6","interaksi":"Putar kedua jarum dengan rollover 12 maju dan mundur, susunan vertikal terkunci, bacaan Bahasa Indonesia dan Inggris."},{"id":"sd-listrik","judul":"Lab Listrik","ringkas":"Bandingkan rangkaian seri dan paralel","basisMesin":"eksisting-dipertahankan","mapel":"IPAS","targetUsia":"SD Kelas 4–6","interaksi":"Rangkaian seri dan paralel, lepas-pasang L1 dan L2, buka-tutup sakelar, animasi aliran arus."},{"id":"sd-pecahan-dapur","judul":"Lab Pecahan","ringkas":"Batang pecahan, gelas ukur, dan potong kue","basisMesin":"upgrade-lab-pecahan","mapel":"Matematika · Koki","targetUsia":"SD Kelas 2–6","interaksi":"Mode batang pecahan ditambah mode Gelas Ukur dan Potong Kue untuk pecahan senilai dan takaran liter atau mililiter."},{"id":"sd-bangun-ruang","judul":"Lab Bangun","ringkas":"Nilai tempat dan jaring kubus balok","basisMesin":"upgrade-lab-blok","mapel":"Matematika · Arsitek","targetUsia":"SD Kelas 1–6","interaksi":"Tab Nilai Tempat ditambah Tab Jaring-Jaring 2.5D: geser lipat 0%–100% untuk membuka dan melipat kubus serta balok."},{"id":"sd-alam-ekosistem","judul":"Lab Alam","ringkas":"Gerhana, gravitasi, dan rantai makanan","basisMesin":"upgrade-gerhana-gravitasi-plus-baru","mapel":"IPAS","targetUsia":"SD Kelas 3–6","interaksi":"Simulasi Gerhana, Jatuh Bebas, dan Rantai Makanan 4 musim antara Rumput, Kelinci, Ular, dan Elang."},{"id":"sd-gizi-indera","judul":"Lab Gizi","ringkas":"Susun Isi Piringku dan panca indera","basisMesin":"baru","mapel":"IPAS · Dokter","targetUsia":"SD Kelas 1–6","interaksi":"Susun piring Isi Piringku hingga skor gizi seimbang 100%, ditambah kuis pencocokan rangsang ke 5 panca indera."}],"smp":[{"id":"smp-asam-basa","judul":"Asam & Basa","ringkas":"Uji kertas lakmus dan skala pH cairan","basisMesin":"baru","mapel":"IPA · Kimia SMP","targetUsia":"SMP Kelas 7–9","interaksi":"Celup kertas lakmus merah, biru, dan indikator universal ke 7 larutan lalu pecahkan larutan misterius."},{"id":"smp-geometri-skala","judul":"Skala Denah","ringkas":"Jaring tabung, kerucut, prisma, dan denah","basisMesin":"baru","mapel":"Matematika · Arsitek","targetUsia":"SMP Kelas 7–9","interaksi":"Ubah dimensi tabung, kerucut, dan prisma segitiga, serta hitung luas dan ukuran asli denah berskala 1:100, 1:250, dan 1:500."},{"id":"smp-jantung-kalori","judul":"Detak Jantung","ringkas":"Grafik denyut nadi dan neraca energi","basisMesin":"baru","mapel":"IPA · Biologi SMP","targetUsia":"SMP Kelas 7–9","interaksi":"Simulasi grafik denyut nadi saat tidur, duduk belajar, jalan cepat, dan lari ditambah neraca energi harian."},{"id":"smp-fisika-kuantitatif","judul":"Gaya & Tuas","ringkas":"Momen tuas dan Hukum Ohm V = I × R","basisMesin":"upgrade-tuas-listrik","mapel":"IPA · Fisika SMP","targetUsia":"SMP Kelas 7–9","interaksi":"Mode Tuas kuantitatif menghitung Keuntungan Mekanis dan momen gaya, serta Mode Hukum Ohm pada rangkaian seri dan paralel."},{"id":"smp-forensik-detektif","judul":"Lab Detektif","ringkas":"Massa jenis, pH noda, dan waktu alibi","basisMesin":"baru","mapel":"IPA & Logika · Detektif","targetUsia":"SMP Kelas 7–9","interaksi":"Papan Investigasi 3 alat uji: massa jenis logam bukti, uji pH noda cairan, serta analisis waktu alibi dan bayangan matahari."}]},"eksperimenKontekstualMisi":{"aturanTombolUji":"Pada halaman soal & pembahasan misi, bila topik soal cocok dengan salah satu pola berikut atau terdaftar eksplisit pada peta misi, tampilkan tombol Uji / Coba Eksperimen untuk membuka Lab Mini tanpa kehilangan progres kuis.","pemetaanOtomatis":[{"labId":"sd-magnet","paudFallback":"paud-magnet","kataKunci":["magnet","kutub","menempel","besi","baja","tembaga"]},{"labId":"sd-jam","paudFallback":"paud-jam","kataKunci":["pukul","jam ","menit","o’clock","quarter","half past","jarum"]},{"labId":"sd-listrik","smpUpgrade":"smp-fisika-kuantitatif","kataKunci":["seri","paralel","sakelar","lampu","arus","ohm","volt","ampere"]},{"labId":"sd-pecahan-dapur","kataKunci":["pecahan","takaran","1/2","1/4","3/4","2/3","resep","gram","liter"]},{"labId":"sd-bangun-ruang","smpUpgrade":"smp-geometri-skala","kataKunci":["kubus","balok","jaring","tabung","kerucut","prisma","skala","denah","volume"]},{"labId":"sd-gizi-indera","smpUpgrade":"smp-jantung-kalori","kataKunci":["gizi","kalori","detak","jantung","nadi","panca indera","protein","vitamin"]},{"labId":"smp-asam-basa","kataKunci":["lakmus","asam","basa","ph ","netral","cuka","sabun"]},{"labId":"sd-alam-ekosistem","kataKunci":["rantai makanan","ekosistem","gerhana","gravitasi","konsumen","produsen"]},{"labId":"paud-bentuk","kataKunci":["pola","lingkaran","segitiga","persegi","bentuk"]},{"labId":"smp-forensik-detektif","kataKunci":["massa jenis","alibi","petunjuk","tersangka","sidik","brankas"]}]}};
+const voiceFiles200={"cerita-arsitek-0.m4a":"cerita-arsitek-0.m4a","cerita-arsitek-6.m4a":"cerita-arsitek-6.m4a","cerita-bajak-0.m4a":"cerita-bajak-0.m4a","cerita-bajak-6.m4a":"cerita-bajak-6.m4a","cerita-detektif-0.m4a":"cerita-detektif-0.m4a","cerita-detektif-6.m4a":"cerita-detektif-6.m4a","cerita-dokter-0.m4a":"cerita-dokter-0.m4a","cerita-dokter-6.m4a":"cerita-dokter-6.m4a","cerita-es-0.m4a":"cerita-es-0.m4a","cerita-es-6.m4a":"cerita-es-6.m4a","cerita-kerajaan-0.m4a":"cerita-kerajaan-0.m4a","cerita-kerajaan-6.m4a":"cerita-kerajaan-6.m4a","cerita-koki-0.m4a":"cerita-koki-0.m4a","cerita-koki-6.m4a":"cerita-koki-6.m4a","cerita-laboratorium-0.m4a":"cerita-laboratorium-0.m4a","cerita-laboratorium-6.m4a":"cerita-laboratorium-6.m4a","cerita-laut-0.m4a":"cerita-laut-0.m4a","cerita-laut-6.m4a":"cerita-laut-6.m4a","cerita-nusantara-0.m4a":"cerita-nusantara-0.m4a","cerita-nusantara-6.m4a":"cerita-nusantara-6.m4a","cerita-orbit-0.m4a":"cerita-orbit-0.m4a","cerita-orbit-6.m4a":"cerita-orbit-6.m4a","cerita-pertanian-0.m4a":"cerita-pertanian-0.m4a","cerita-pertanian-6.m4a":"cerita-pertanian-6.m4a","cerita-prasejarah-0.m4a":"cerita-prasejarah-0.m4a","cerita-prasejarah-6.m4a":"cerita-prasejarah-6.m4a","cerita-rimba-0.m4a":"cerita-rimba-0.m4a","cerita-rimba-6.m4a":"cerita-rimba-6.m4a","cerita-robotika-0.m4a":"cerita-robotika-0.m4a","cerita-robotika-6.m4a":"cerita-robotika-6.m4a","cerita-surya-0.m4a":"cerita-surya-0.m4a","cerita-surya-6.m4a":"cerita-surya-6.m4a","cerita-transportasi-0.m4a":"cerita-transportasi-0.m4a","cerita-transportasi-6.m4a":"cerita-transportasi-6.m4a","pal-arsitek-1.m4a":"pal-arsitek-1.m4a","pal-arsitek-2.m4a":"pal-arsitek-2.m4a","pal-bajak-1.m4a":"pal-bajak-1.m4a","pal-bajak-2.m4a":"pal-bajak-2.m4a","pal-detektif-1.m4a":"pal-detektif-1.m4a","pal-detektif-2.m4a":"pal-detektif-2.m4a","pal-dokter-1.m4a":"pal-dokter-1.m4a","pal-dokter-2.m4a":"pal-dokter-2.m4a","pal-es-1.m4a":"pal-es-1.m4a","pal-es-2.m4a":"pal-es-2.m4a","pal-kerajaan-1.m4a":"pal-kerajaan-1.m4a","pal-kerajaan-2.m4a":"pal-kerajaan-2.m4a","pal-koki-1.m4a":"pal-koki-1.m4a","pal-koki-2.m4a":"pal-koki-2.m4a","pal-laboratorium-1.m4a":"pal-laboratorium-1.m4a","pal-laboratorium-2.m4a":"pal-laboratorium-2.m4a","pal-laut-1.m4a":"pal-laut-1.m4a","pal-laut-2.m4a":"pal-laut-2.m4a","pal-nusantara-1.m4a":"pal-nusantara-1.m4a","pal-nusantara-2.m4a":"pal-nusantara-2.m4a","pal-orbit-1.m4a":"pal-orbit-1.m4a","pal-orbit-2.m4a":"pal-orbit-2.m4a","pal-pertanian-1.m4a":"pal-pertanian-1.m4a","pal-pertanian-2.m4a":"pal-pertanian-2.m4a","pal-prasejarah-1.m4a":"pal-prasejarah-1.m4a","pal-prasejarah-2.m4a":"pal-prasejarah-2.m4a","pal-rimba-1.m4a":"pal-rimba-1.m4a","pal-rimba-2.m4a":"pal-rimba-2.m4a","pal-robotika-1.m4a":"pal-robotika-1.m4a","pal-robotika-2.m4a":"pal-robotika-2.m4a","pal-surya-1.m4a":"pal-surya-1.m4a","pal-surya-2.m4a":"pal-surya-2.m4a","pal-transportasi-1.m4a":"pal-transportasi-1.m4a","pal-transportasi-2.m4a":"pal-transportasi-2.m4a","paud-G-v19-arsitek-angka-0-1.m4a":"piper-paud-G-v19-arsitek-angka-0-1.m4a","paud-G-v19-arsitek-angka-0-2.m4a":"piper-paud-G-v19-arsitek-angka-0-2.m4a","paud-G-v19-arsitek-angka-0-3.m4a":"piper-paud-G-v19-arsitek-angka-0-3.m4a","paud-G-v19-arsitek-angka-0-4.m4a":"piper-paud-G-v19-arsitek-angka-0-4.m4a","paud-G-v19-arsitek-angka-0-5.m4a":"piper-paud-G-v19-arsitek-angka-0-5.m4a","paud-G-v19-arsitek-explorer-0-1.m4a":"piper-paud-G-v19-arsitek-explorer-0-1.m4a","paud-G-v19-arsitek-explorer-0-2.m4a":"piper-paud-G-v19-arsitek-explorer-0-2.m4a","paud-G-v19-arsitek-explorer-0-3.m4a":"piper-paud-G-v19-arsitek-explorer-0-3.m4a","paud-G-v19-arsitek-explorer-0-4.m4a":"piper-paud-G-v19-arsitek-explorer-0-4.m4a","paud-G-v19-arsitek-explorer-0-5.m4a":"piper-paud-G-v19-arsitek-explorer-0-5.m4a","paud-G-v19-arsitek-harmoni-0-1.m4a":"piper-paud-G-v19-arsitek-harmoni-0-1.m4a","paud-G-v19-arsitek-harmoni-0-2.m4a":"piper-paud-G-v19-arsitek-harmoni-0-2.m4a","paud-G-v19-arsitek-harmoni-0-3.m4a":"piper-paud-G-v19-arsitek-harmoni-0-3.m4a","paud-G-v19-arsitek-harmoni-0-4.m4a":"piper-paud-G-v19-arsitek-harmoni-0-4.m4a","paud-G-v19-arsitek-harmoni-0-5.m4a":"piper-paud-G-v19-arsitek-harmoni-0-5.m4a","paud-G-v19-arsitek-kata-0-1.m4a":"piper-paud-G-v19-arsitek-kata-0-1.m4a","paud-G-v19-arsitek-kata-0-2.m4a":"piper-paud-G-v19-arsitek-kata-0-2.m4a","paud-G-v19-arsitek-kata-0-3.m4a":"piper-paud-G-v19-arsitek-kata-0-3.m4a","paud-G-v19-arsitek-kata-0-4.m4a":"piper-paud-G-v19-arsitek-kata-0-4.m4a","paud-G-v19-arsitek-kata-0-5.m4a":"piper-paud-G-v19-arsitek-kata-0-5.m4a","paud-G-v19-arsitek-sains-0-1.m4a":"piper-paud-G-v19-arsitek-sains-0-1.m4a","paud-G-v19-arsitek-sains-0-2.m4a":"piper-paud-G-v19-arsitek-sains-0-2.m4a","paud-G-v19-arsitek-sains-0-3.m4a":"piper-paud-G-v19-arsitek-sains-0-3.m4a","paud-G-v19-arsitek-sains-0-4.m4a":"piper-paud-G-v19-arsitek-sains-0-4.m4a","paud-G-v19-arsitek-sains-0-5.m4a":"piper-paud-G-v19-arsitek-sains-0-5.m4a","paud-G-v19-bajak-angka-0-1.m4a":"piper-paud-G-v19-bajak-angka-0-1.m4a","paud-G-v19-bajak-angka-0-2.m4a":"piper-paud-G-v19-bajak-angka-0-2.m4a","paud-G-v19-bajak-angka-0-3.m4a":"piper-paud-G-v19-bajak-angka-0-3.m4a","paud-G-v19-bajak-angka-0-4.m4a":"piper-paud-G-v19-bajak-angka-0-4.m4a","paud-G-v19-bajak-angka-0-5.m4a":"piper-paud-G-v19-bajak-angka-0-5.m4a","paud-G-v19-bajak-explorer-0-1.m4a":"piper-paud-G-v19-bajak-explorer-0-1.m4a","paud-G-v19-bajak-explorer-0-2.m4a":"piper-paud-G-v19-bajak-explorer-0-2.m4a","paud-G-v19-bajak-explorer-0-3.m4a":"piper-paud-G-v19-bajak-explorer-0-3.m4a","paud-G-v19-bajak-explorer-0-4.m4a":"piper-paud-G-v19-bajak-explorer-0-4.m4a","paud-G-v19-bajak-explorer-0-5.m4a":"piper-paud-G-v19-bajak-explorer-0-5.m4a","paud-G-v19-bajak-harmoni-0-1.m4a":"piper-paud-G-v19-bajak-harmoni-0-1.m4a","paud-G-v19-bajak-harmoni-0-2.m4a":"piper-paud-G-v19-bajak-harmoni-0-2.m4a","paud-G-v19-bajak-harmoni-0-3.m4a":"piper-paud-G-v19-bajak-harmoni-0-3.m4a","paud-G-v19-bajak-harmoni-0-4.m4a":"piper-paud-G-v19-bajak-harmoni-0-4.m4a","paud-G-v19-bajak-harmoni-0-5.m4a":"piper-paud-G-v19-bajak-harmoni-0-5.m4a","paud-G-v19-bajak-kata-0-1.m4a":"piper-paud-G-v19-bajak-kata-0-1.m4a","paud-G-v19-bajak-kata-0-2.m4a":"piper-paud-G-v19-bajak-kata-0-2.m4a","paud-G-v19-bajak-kata-0-3.m4a":"piper-paud-G-v19-bajak-kata-0-3.m4a","paud-G-v19-bajak-kata-0-4.m4a":"piper-paud-G-v19-bajak-kata-0-4.m4a","paud-G-v19-bajak-kata-0-5.m4a":"piper-paud-G-v19-bajak-kata-0-5.m4a","paud-G-v19-bajak-sains-0-1.m4a":"piper-paud-G-v19-bajak-sains-0-1.m4a","paud-G-v19-bajak-sains-0-2.m4a":"piper-paud-G-v19-bajak-sains-0-2.m4a","paud-G-v19-bajak-sains-0-3.m4a":"piper-paud-G-v19-bajak-sains-0-3.m4a","paud-G-v19-bajak-sains-0-4.m4a":"piper-paud-G-v19-bajak-sains-0-4.m4a","paud-G-v19-bajak-sains-0-5.m4a":"piper-paud-G-v19-bajak-sains-0-5.m4a","paud-G-v19-detektif-angka-0-1.m4a":"piper-paud-G-v19-detektif-angka-0-1.m4a","paud-G-v19-detektif-angka-0-2.m4a":"piper-paud-G-v19-detektif-angka-0-2.m4a","paud-G-v19-detektif-angka-0-3.m4a":"piper-paud-G-v19-detektif-angka-0-3.m4a","paud-G-v19-detektif-angka-0-4.m4a":"piper-paud-G-v19-detektif-angka-0-4.m4a","paud-G-v19-detektif-angka-0-5.m4a":"piper-paud-G-v19-detektif-angka-0-5.m4a","paud-G-v19-detektif-explorer-0-1.m4a":"piper-paud-G-v19-detektif-explorer-0-1.m4a","paud-G-v19-detektif-explorer-0-2.m4a":"piper-paud-G-v19-detektif-explorer-0-2.m4a","paud-G-v19-detektif-explorer-0-3.m4a":"piper-paud-G-v19-detektif-explorer-0-3.m4a","paud-G-v19-detektif-explorer-0-4.m4a":"piper-paud-G-v19-detektif-explorer-0-4.m4a","paud-G-v19-detektif-explorer-0-5.m4a":"piper-paud-G-v19-detektif-explorer-0-5.m4a","paud-G-v19-detektif-harmoni-0-1.m4a":"piper-paud-G-v19-detektif-harmoni-0-1.m4a","paud-G-v19-detektif-harmoni-0-2.m4a":"piper-paud-G-v19-detektif-harmoni-0-2.m4a","paud-G-v19-detektif-harmoni-0-3.m4a":"piper-paud-G-v19-detektif-harmoni-0-3.m4a","paud-G-v19-detektif-harmoni-0-4.m4a":"piper-paud-G-v19-detektif-harmoni-0-4.m4a","paud-G-v19-detektif-harmoni-0-5.m4a":"piper-paud-G-v19-detektif-harmoni-0-5.m4a","paud-G-v19-detektif-kata-0-1.m4a":"piper-paud-G-v19-detektif-kata-0-1.m4a","paud-G-v19-detektif-kata-0-2.m4a":"piper-paud-G-v19-detektif-kata-0-2.m4a","paud-G-v19-detektif-kata-0-3.m4a":"piper-paud-G-v19-detektif-kata-0-3.m4a","paud-G-v19-detektif-kata-0-4.m4a":"piper-paud-G-v19-detektif-kata-0-4.m4a","paud-G-v19-detektif-kata-0-5.m4a":"piper-paud-G-v19-detektif-kata-0-5.m4a","paud-G-v19-detektif-sains-0-1.m4a":"piper-paud-G-v19-detektif-sains-0-1.m4a","paud-G-v19-detektif-sains-0-2.m4a":"piper-paud-G-v19-detektif-sains-0-2.m4a","paud-G-v19-detektif-sains-0-3.m4a":"piper-paud-G-v19-detektif-sains-0-3.m4a","paud-G-v19-detektif-sains-0-4.m4a":"piper-paud-G-v19-detektif-sains-0-4.m4a","paud-G-v19-detektif-sains-0-5.m4a":"piper-paud-G-v19-detektif-sains-0-5.m4a","paud-G-v19-dokter-angka-0-1.m4a":"piper-paud-G-v19-dokter-angka-0-1.m4a","paud-G-v19-dokter-angka-0-2.m4a":"piper-paud-G-v19-dokter-angka-0-2.m4a","paud-G-v19-dokter-angka-0-3.m4a":"piper-paud-G-v19-dokter-angka-0-3.m4a","paud-G-v19-dokter-angka-0-4.m4a":"piper-paud-G-v19-dokter-angka-0-4.m4a","paud-G-v19-dokter-angka-0-5.m4a":"piper-paud-G-v19-dokter-angka-0-5.m4a","paud-G-v19-dokter-explorer-0-1.m4a":"piper-paud-G-v19-dokter-explorer-0-1.m4a","paud-G-v19-dokter-explorer-0-2.m4a":"piper-paud-G-v19-dokter-explorer-0-2.m4a","paud-G-v19-dokter-explorer-0-3.m4a":"piper-paud-G-v19-dokter-explorer-0-3.m4a","paud-G-v19-dokter-explorer-0-4.m4a":"piper-paud-G-v19-dokter-explorer-0-4.m4a","paud-G-v19-dokter-explorer-0-5.m4a":"piper-paud-G-v19-dokter-explorer-0-5.m4a","paud-G-v19-dokter-harmoni-0-1.m4a":"piper-paud-G-v19-dokter-harmoni-0-1.m4a","paud-G-v19-dokter-harmoni-0-2.m4a":"piper-paud-G-v19-dokter-harmoni-0-2.m4a","paud-G-v19-dokter-harmoni-0-3.m4a":"piper-paud-G-v19-dokter-harmoni-0-3.m4a","paud-G-v19-dokter-harmoni-0-4.m4a":"piper-paud-G-v19-dokter-harmoni-0-4.m4a","paud-G-v19-dokter-harmoni-0-5.m4a":"piper-paud-G-v19-dokter-harmoni-0-5.m4a","paud-G-v19-dokter-kata-0-1.m4a":"piper-paud-G-v19-dokter-kata-0-1.m4a","paud-G-v19-dokter-kata-0-2.m4a":"piper-paud-G-v19-dokter-kata-0-2.m4a","paud-G-v19-dokter-kata-0-3.m4a":"piper-paud-G-v19-dokter-kata-0-3.m4a","paud-G-v19-dokter-kata-0-4.m4a":"piper-paud-G-v19-dokter-kata-0-4.m4a","paud-G-v19-dokter-kata-0-5.m4a":"piper-paud-G-v19-dokter-kata-0-5.m4a","paud-G-v19-dokter-sains-0-1.m4a":"piper-paud-G-v19-dokter-sains-0-1.m4a","paud-G-v19-dokter-sains-0-2.m4a":"piper-paud-G-v19-dokter-sains-0-2.m4a","paud-G-v19-dokter-sains-0-3.m4a":"piper-paud-G-v19-dokter-sains-0-3.m4a","paud-G-v19-dokter-sains-0-4.m4a":"piper-paud-G-v19-dokter-sains-0-4.m4a","paud-G-v19-dokter-sains-0-5.m4a":"piper-paud-G-v19-dokter-sains-0-5.m4a","paud-G-v19-es-angka-0-1.m4a":"piper-paud-G-v19-es-angka-0-1.m4a","paud-G-v19-es-angka-0-2.m4a":"piper-paud-G-v19-es-angka-0-2.m4a","paud-G-v19-es-angka-0-3.m4a":"piper-paud-G-v19-es-angka-0-3.m4a","paud-G-v19-es-angka-0-4.m4a":"piper-paud-G-v19-es-angka-0-4.m4a","paud-G-v19-es-angka-0-5.m4a":"piper-paud-G-v19-es-angka-0-5.m4a","paud-G-v19-es-explorer-0-1.m4a":"piper-paud-G-v19-es-explorer-0-1.m4a","paud-G-v19-es-explorer-0-2.m4a":"piper-paud-G-v19-es-explorer-0-2.m4a","paud-G-v19-es-explorer-0-3.m4a":"piper-paud-G-v19-es-explorer-0-3.m4a","paud-G-v19-es-explorer-0-4.m4a":"piper-paud-G-v19-es-explorer-0-4.m4a","paud-G-v19-es-explorer-0-5.m4a":"piper-paud-G-v19-es-explorer-0-5.m4a","paud-G-v19-es-harmoni-0-1.m4a":"piper-paud-G-v19-es-harmoni-0-1.m4a","paud-G-v19-es-harmoni-0-2.m4a":"piper-paud-G-v19-es-harmoni-0-2.m4a","paud-G-v19-es-harmoni-0-3.m4a":"piper-paud-G-v19-es-harmoni-0-3.m4a","paud-G-v19-es-harmoni-0-4.m4a":"piper-paud-G-v19-es-harmoni-0-4.m4a","paud-G-v19-es-harmoni-0-5.m4a":"piper-paud-G-v19-es-harmoni-0-5.m4a","paud-G-v19-es-kata-0-1.m4a":"piper-paud-G-v19-es-kata-0-1.m4a","paud-G-v19-es-kata-0-2.m4a":"piper-paud-G-v19-es-kata-0-2.m4a","paud-G-v19-es-kata-0-3.m4a":"piper-paud-G-v19-es-kata-0-3.m4a","paud-G-v19-es-kata-0-4.m4a":"piper-paud-G-v19-es-kata-0-4.m4a","paud-G-v19-es-kata-0-5.m4a":"piper-paud-G-v19-es-kata-0-5.m4a","paud-G-v19-es-sains-0-1.m4a":"piper-paud-G-v19-es-sains-0-1.m4a","paud-G-v19-es-sains-0-2.m4a":"piper-paud-G-v19-es-sains-0-2.m4a","paud-G-v19-es-sains-0-3.m4a":"piper-paud-G-v19-es-sains-0-3.m4a","paud-G-v19-es-sains-0-4.m4a":"piper-paud-G-v19-es-sains-0-4.m4a","paud-G-v19-es-sains-0-5.m4a":"piper-paud-G-v19-es-sains-0-5.m4a","paud-G-v19-kerajaan-angka-0-1.m4a":"piper-paud-G-v19-kerajaan-angka-0-1.m4a","paud-G-v19-kerajaan-angka-0-2.m4a":"piper-paud-G-v19-kerajaan-angka-0-2.m4a","paud-G-v19-kerajaan-angka-0-3.m4a":"piper-paud-G-v19-kerajaan-angka-0-3.m4a","paud-G-v19-kerajaan-angka-0-4.m4a":"piper-paud-G-v19-kerajaan-angka-0-4.m4a","paud-G-v19-kerajaan-angka-0-5.m4a":"piper-paud-G-v19-kerajaan-angka-0-5.m4a","paud-G-v19-kerajaan-explorer-0-1.m4a":"piper-paud-G-v19-kerajaan-explorer-0-1.m4a","paud-G-v19-kerajaan-explorer-0-2.m4a":"piper-paud-G-v19-kerajaan-explorer-0-2.m4a","paud-G-v19-kerajaan-explorer-0-3.m4a":"piper-paud-G-v19-kerajaan-explorer-0-3.m4a","paud-G-v19-kerajaan-explorer-0-4.m4a":"piper-paud-G-v19-kerajaan-explorer-0-4.m4a","paud-G-v19-kerajaan-explorer-0-5.m4a":"piper-paud-G-v19-kerajaan-explorer-0-5.m4a","paud-G-v19-kerajaan-harmoni-0-1.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-1.m4a","paud-G-v19-kerajaan-harmoni-0-2.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-2.m4a","paud-G-v19-kerajaan-harmoni-0-3.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-3.m4a","paud-G-v19-kerajaan-harmoni-0-4.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-4.m4a","paud-G-v19-kerajaan-harmoni-0-5.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-5.m4a","paud-G-v19-kerajaan-kata-0-1.m4a":"piper-paud-G-v19-kerajaan-kata-0-1.m4a","paud-G-v19-kerajaan-kata-0-2.m4a":"piper-paud-G-v19-kerajaan-kata-0-2.m4a","paud-G-v19-kerajaan-kata-0-3.m4a":"piper-paud-G-v19-kerajaan-kata-0-3.m4a","paud-G-v19-kerajaan-kata-0-4.m4a":"piper-paud-G-v19-kerajaan-kata-0-4.m4a","paud-G-v19-kerajaan-kata-0-5.m4a":"piper-paud-G-v19-kerajaan-kata-0-5.m4a","paud-G-v19-kerajaan-sains-0-1.m4a":"piper-paud-G-v19-kerajaan-sains-0-1.m4a","paud-G-v19-kerajaan-sains-0-2.m4a":"piper-paud-G-v19-kerajaan-sains-0-2.m4a","paud-G-v19-kerajaan-sains-0-3.m4a":"piper-paud-G-v19-kerajaan-sains-0-3.m4a","paud-G-v19-kerajaan-sains-0-4.m4a":"piper-paud-G-v19-kerajaan-sains-0-4.m4a","paud-G-v19-kerajaan-sains-0-5.m4a":"piper-paud-G-v19-kerajaan-sains-0-5.m4a","paud-G-v19-koki-angka-0-1.m4a":"piper-paud-G-v19-koki-angka-0-1.m4a","paud-G-v19-koki-angka-0-2.m4a":"piper-paud-G-v19-koki-angka-0-2.m4a","paud-G-v19-koki-angka-0-3.m4a":"piper-paud-G-v19-koki-angka-0-3.m4a","paud-G-v19-koki-angka-0-4.m4a":"piper-paud-G-v19-koki-angka-0-4.m4a","paud-G-v19-koki-angka-0-5.m4a":"piper-paud-G-v19-koki-angka-0-5.m4a","paud-G-v19-koki-explorer-0-1.m4a":"piper-paud-G-v19-koki-explorer-0-1.m4a","paud-G-v19-koki-explorer-0-2.m4a":"piper-paud-G-v19-koki-explorer-0-2.m4a","paud-G-v19-koki-explorer-0-3.m4a":"piper-paud-G-v19-koki-explorer-0-3.m4a","paud-G-v19-koki-explorer-0-4.m4a":"piper-paud-G-v19-koki-explorer-0-4.m4a","paud-G-v19-koki-explorer-0-5.m4a":"piper-paud-G-v19-koki-explorer-0-5.m4a","paud-G-v19-koki-harmoni-0-1.m4a":"piper-paud-G-v19-koki-harmoni-0-1.m4a","paud-G-v19-koki-harmoni-0-2.m4a":"piper-paud-G-v19-koki-harmoni-0-2.m4a","paud-G-v19-koki-harmoni-0-3.m4a":"piper-paud-G-v19-koki-harmoni-0-3.m4a","paud-G-v19-koki-harmoni-0-4.m4a":"piper-paud-G-v19-koki-harmoni-0-4.m4a","paud-G-v19-koki-harmoni-0-5.m4a":"piper-paud-G-v19-koki-harmoni-0-5.m4a","paud-G-v19-koki-kata-0-1.m4a":"piper-paud-G-v19-koki-kata-0-1.m4a","paud-G-v19-koki-kata-0-2.m4a":"piper-paud-G-v19-koki-kata-0-2.m4a","paud-G-v19-koki-kata-0-3.m4a":"piper-paud-G-v19-koki-kata-0-3.m4a","paud-G-v19-koki-kata-0-4.m4a":"piper-paud-G-v19-koki-kata-0-4.m4a","paud-G-v19-koki-kata-0-5.m4a":"piper-paud-G-v19-koki-kata-0-5.m4a","paud-G-v19-koki-sains-0-1.m4a":"piper-paud-G-v19-koki-sains-0-1.m4a","paud-G-v19-koki-sains-0-2.m4a":"piper-paud-G-v19-koki-sains-0-2.m4a","paud-G-v19-koki-sains-0-3.m4a":"piper-paud-G-v19-koki-sains-0-3.m4a","paud-G-v19-koki-sains-0-4.m4a":"piper-paud-G-v19-koki-sains-0-4.m4a","paud-G-v19-koki-sains-0-5.m4a":"piper-paud-G-v19-koki-sains-0-5.m4a","paud-G-v19-laboratorium-angka-0-1.m4a":"piper-paud-G-v19-laboratorium-angka-0-1.m4a","paud-G-v19-laboratorium-angka-0-2.m4a":"piper-paud-G-v19-laboratorium-angka-0-2.m4a","paud-G-v19-laboratorium-angka-0-3.m4a":"piper-paud-G-v19-laboratorium-angka-0-3.m4a","paud-G-v19-laboratorium-angka-0-4.m4a":"piper-paud-G-v19-laboratorium-angka-0-4.m4a","paud-G-v19-laboratorium-angka-0-5.m4a":"piper-paud-G-v19-laboratorium-angka-0-5.m4a","paud-G-v19-laboratorium-explorer-0-1.m4a":"piper-paud-G-v19-laboratorium-explorer-0-1.m4a","paud-G-v19-laboratorium-explorer-0-2.m4a":"piper-paud-G-v19-laboratorium-explorer-0-2.m4a","paud-G-v19-laboratorium-explorer-0-3.m4a":"piper-paud-G-v19-laboratorium-explorer-0-3.m4a","paud-G-v19-laboratorium-explorer-0-4.m4a":"piper-paud-G-v19-laboratorium-explorer-0-4.m4a","paud-G-v19-laboratorium-explorer-0-5.m4a":"piper-paud-G-v19-laboratorium-explorer-0-5.m4a","paud-G-v19-laboratorium-harmoni-0-1.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-1.m4a","paud-G-v19-laboratorium-harmoni-0-2.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-2.m4a","paud-G-v19-laboratorium-harmoni-0-3.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-3.m4a","paud-G-v19-laboratorium-harmoni-0-4.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-4.m4a","paud-G-v19-laboratorium-harmoni-0-5.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-5.m4a","paud-G-v19-laboratorium-kata-0-1.m4a":"piper-paud-G-v19-laboratorium-kata-0-1.m4a","paud-G-v19-laboratorium-kata-0-2.m4a":"piper-paud-G-v19-laboratorium-kata-0-2.m4a","paud-G-v19-laboratorium-kata-0-3.m4a":"piper-paud-G-v19-laboratorium-kata-0-3.m4a","paud-G-v19-laboratorium-kata-0-4.m4a":"piper-paud-G-v19-laboratorium-kata-0-4.m4a","paud-G-v19-laboratorium-kata-0-5.m4a":"piper-paud-G-v19-laboratorium-kata-0-5.m4a","paud-G-v19-laboratorium-sains-0-1.m4a":"piper-paud-G-v19-laboratorium-sains-0-1.m4a","paud-G-v19-laboratorium-sains-0-2.m4a":"piper-paud-G-v19-laboratorium-sains-0-2.m4a","paud-G-v19-laboratorium-sains-0-3.m4a":"piper-paud-G-v19-laboratorium-sains-0-3.m4a","paud-G-v19-laboratorium-sains-0-4.m4a":"piper-paud-G-v19-laboratorium-sains-0-4.m4a","paud-G-v19-laboratorium-sains-0-5.m4a":"piper-paud-G-v19-laboratorium-sains-0-5.m4a","paud-G-v19-laut-angka-0-1.m4a":"piper-paud-G-v19-laut-angka-0-1.m4a","paud-G-v19-laut-angka-0-2.m4a":"piper-paud-G-v19-laut-angka-0-2.m4a","paud-G-v19-laut-angka-0-3.m4a":"piper-paud-G-v19-laut-angka-0-3.m4a","paud-G-v19-laut-angka-0-4.m4a":"piper-paud-G-v19-laut-angka-0-4.m4a","paud-G-v19-laut-angka-0-5.m4a":"piper-paud-G-v19-laut-angka-0-5.m4a","paud-G-v19-laut-explorer-0-1.m4a":"piper-paud-G-v19-laut-explorer-0-1.m4a","paud-G-v19-laut-explorer-0-2.m4a":"piper-paud-G-v19-laut-explorer-0-2.m4a","paud-G-v19-laut-explorer-0-3.m4a":"piper-paud-G-v19-laut-explorer-0-3.m4a","paud-G-v19-laut-explorer-0-4.m4a":"piper-paud-G-v19-laut-explorer-0-4.m4a","paud-G-v19-laut-explorer-0-5.m4a":"piper-paud-G-v19-laut-explorer-0-5.m4a","paud-G-v19-laut-harmoni-0-1.m4a":"piper-paud-G-v19-laut-harmoni-0-1.m4a","paud-G-v19-laut-harmoni-0-2.m4a":"piper-paud-G-v19-laut-harmoni-0-2.m4a","paud-G-v19-laut-harmoni-0-3.m4a":"piper-paud-G-v19-laut-harmoni-0-3.m4a","paud-G-v19-laut-harmoni-0-4.m4a":"piper-paud-G-v19-laut-harmoni-0-4.m4a","paud-G-v19-laut-harmoni-0-5.m4a":"piper-paud-G-v19-laut-harmoni-0-5.m4a","paud-G-v19-laut-kata-0-1.m4a":"piper-paud-G-v19-laut-kata-0-1.m4a","paud-G-v19-laut-kata-0-2.m4a":"piper-paud-G-v19-laut-kata-0-2.m4a","paud-G-v19-laut-kata-0-3.m4a":"piper-paud-G-v19-laut-kata-0-3.m4a","paud-G-v19-laut-kata-0-4.m4a":"piper-paud-G-v19-laut-kata-0-4.m4a","paud-G-v19-laut-kata-0-5.m4a":"piper-paud-G-v19-laut-kata-0-5.m4a","paud-G-v19-laut-sains-0-1.m4a":"piper-paud-G-v19-laut-sains-0-1.m4a","paud-G-v19-laut-sains-0-2.m4a":"piper-paud-G-v19-laut-sains-0-2.m4a","paud-G-v19-laut-sains-0-3.m4a":"piper-paud-G-v19-laut-sains-0-3.m4a","paud-G-v19-laut-sains-0-4.m4a":"piper-paud-G-v19-laut-sains-0-4.m4a","paud-G-v19-laut-sains-0-5.m4a":"piper-paud-G-v19-laut-sains-0-5.m4a","paud-G-v19-nusantara-angka-0-1.m4a":"piper-paud-G-v19-nusantara-angka-0-1.m4a","paud-G-v19-nusantara-angka-0-2.m4a":"piper-paud-G-v19-nusantara-angka-0-2.m4a","paud-G-v19-nusantara-angka-0-3.m4a":"piper-paud-G-v19-nusantara-angka-0-3.m4a","paud-G-v19-nusantara-angka-0-4.m4a":"piper-paud-G-v19-nusantara-angka-0-4.m4a","paud-G-v19-nusantara-angka-0-5.m4a":"piper-paud-G-v19-nusantara-angka-0-5.m4a","paud-G-v19-nusantara-explorer-0-1.m4a":"piper-paud-G-v19-nusantara-explorer-0-1.m4a","paud-G-v19-nusantara-explorer-0-2.m4a":"piper-paud-G-v19-nusantara-explorer-0-2.m4a","paud-G-v19-nusantara-explorer-0-3.m4a":"piper-paud-G-v19-nusantara-explorer-0-3.m4a","paud-G-v19-nusantara-explorer-0-4.m4a":"piper-paud-G-v19-nusantara-explorer-0-4.m4a","paud-G-v19-nusantara-explorer-0-5.m4a":"piper-paud-G-v19-nusantara-explorer-0-5.m4a","paud-G-v19-nusantara-harmoni-0-1.m4a":"piper-paud-G-v19-nusantara-harmoni-0-1.m4a","paud-G-v19-nusantara-harmoni-0-2.m4a":"piper-paud-G-v19-nusantara-harmoni-0-2.m4a","paud-G-v19-nusantara-harmoni-0-3.m4a":"piper-paud-G-v19-nusantara-harmoni-0-3.m4a","paud-G-v19-nusantara-harmoni-0-4.m4a":"piper-paud-G-v19-nusantara-harmoni-0-4.m4a","paud-G-v19-nusantara-harmoni-0-5.m4a":"piper-paud-G-v19-nusantara-harmoni-0-5.m4a","paud-G-v19-nusantara-kata-0-1.m4a":"piper-paud-G-v19-nusantara-kata-0-1.m4a","paud-G-v19-nusantara-kata-0-2.m4a":"piper-paud-G-v19-nusantara-kata-0-2.m4a","paud-G-v19-nusantara-kata-0-3.m4a":"piper-paud-G-v19-nusantara-kata-0-3.m4a","paud-G-v19-nusantara-kata-0-4.m4a":"piper-paud-G-v19-nusantara-kata-0-4.m4a","paud-G-v19-nusantara-kata-0-5.m4a":"piper-paud-G-v19-nusantara-kata-0-5.m4a","paud-G-v19-nusantara-sains-0-1.m4a":"piper-paud-G-v19-nusantara-sains-0-1.m4a","paud-G-v19-nusantara-sains-0-2.m4a":"piper-paud-G-v19-nusantara-sains-0-2.m4a","paud-G-v19-nusantara-sains-0-3.m4a":"piper-paud-G-v19-nusantara-sains-0-3.m4a","paud-G-v19-nusantara-sains-0-4.m4a":"piper-paud-G-v19-nusantara-sains-0-4.m4a","paud-G-v19-nusantara-sains-0-5.m4a":"piper-paud-G-v19-nusantara-sains-0-5.m4a","paud-G-v19-orbit-angka-0-1.m4a":"piper-paud-G-v19-orbit-angka-0-1.m4a","paud-G-v19-orbit-angka-0-2.m4a":"piper-paud-G-v19-orbit-angka-0-2.m4a","paud-G-v19-orbit-angka-0-3.m4a":"piper-paud-G-v19-orbit-angka-0-3.m4a","paud-G-v19-orbit-angka-0-4.m4a":"piper-paud-G-v19-orbit-angka-0-4.m4a","paud-G-v19-orbit-angka-0-5.m4a":"piper-paud-G-v19-orbit-angka-0-5.m4a","paud-G-v19-orbit-explorer-0-1.m4a":"piper-paud-G-v19-orbit-explorer-0-1.m4a","paud-G-v19-orbit-explorer-0-2.m4a":"piper-paud-G-v19-orbit-explorer-0-2.m4a","paud-G-v19-orbit-explorer-0-3.m4a":"piper-paud-G-v19-orbit-explorer-0-3.m4a","paud-G-v19-orbit-explorer-0-4.m4a":"piper-paud-G-v19-orbit-explorer-0-4.m4a","paud-G-v19-orbit-explorer-0-5.m4a":"piper-paud-G-v19-orbit-explorer-0-5.m4a","paud-G-v19-orbit-harmoni-0-1.m4a":"piper-paud-G-v19-orbit-harmoni-0-1.m4a","paud-G-v19-orbit-harmoni-0-2.m4a":"piper-paud-G-v19-orbit-harmoni-0-2.m4a","paud-G-v19-orbit-harmoni-0-3.m4a":"piper-paud-G-v19-orbit-harmoni-0-3.m4a","paud-G-v19-orbit-harmoni-0-4.m4a":"piper-paud-G-v19-orbit-harmoni-0-4.m4a","paud-G-v19-orbit-harmoni-0-5.m4a":"piper-paud-G-v19-orbit-harmoni-0-5.m4a","paud-G-v19-orbit-kata-0-1.m4a":"piper-paud-G-v19-orbit-kata-0-1.m4a","paud-G-v19-orbit-kata-0-2.m4a":"piper-paud-G-v19-orbit-kata-0-2.m4a","paud-G-v19-orbit-kata-0-3.m4a":"piper-paud-G-v19-orbit-kata-0-3.m4a","paud-G-v19-orbit-kata-0-4.m4a":"piper-paud-G-v19-orbit-kata-0-4.m4a","paud-G-v19-orbit-kata-0-5.m4a":"piper-paud-G-v19-orbit-kata-0-5.m4a","paud-G-v19-orbit-sains-0-1.m4a":"piper-paud-G-v19-orbit-sains-0-1.m4a","paud-G-v19-orbit-sains-0-2.m4a":"piper-paud-G-v19-orbit-sains-0-2.m4a","paud-G-v19-orbit-sains-0-3.m4a":"piper-paud-G-v19-orbit-sains-0-3.m4a","paud-G-v19-orbit-sains-0-4.m4a":"piper-paud-G-v19-orbit-sains-0-4.m4a","paud-G-v19-orbit-sains-0-5.m4a":"piper-paud-G-v19-orbit-sains-0-5.m4a","paud-G-v19-pertanian-angka-0-1.m4a":"piper-paud-G-v19-pertanian-angka-0-1.m4a","paud-G-v19-pertanian-angka-0-2.m4a":"piper-paud-G-v19-pertanian-angka-0-2.m4a","paud-G-v19-pertanian-angka-0-3.m4a":"piper-paud-G-v19-pertanian-angka-0-3.m4a","paud-G-v19-pertanian-angka-0-4.m4a":"piper-paud-G-v19-pertanian-angka-0-4.m4a","paud-G-v19-pertanian-angka-0-5.m4a":"piper-paud-G-v19-pertanian-angka-0-5.m4a","paud-G-v19-pertanian-explorer-0-1.m4a":"piper-paud-G-v19-pertanian-explorer-0-1.m4a","paud-G-v19-pertanian-explorer-0-2.m4a":"piper-paud-G-v19-pertanian-explorer-0-2.m4a","paud-G-v19-pertanian-explorer-0-3.m4a":"piper-paud-G-v19-pertanian-explorer-0-3.m4a","paud-G-v19-pertanian-explorer-0-4.m4a":"piper-paud-G-v19-pertanian-explorer-0-4.m4a","paud-G-v19-pertanian-explorer-0-5.m4a":"piper-paud-G-v19-pertanian-explorer-0-5.m4a","paud-G-v19-pertanian-harmoni-0-1.m4a":"piper-paud-G-v19-pertanian-harmoni-0-1.m4a","paud-G-v19-pertanian-harmoni-0-2.m4a":"piper-paud-G-v19-pertanian-harmoni-0-2.m4a","paud-G-v19-pertanian-harmoni-0-3.m4a":"piper-paud-G-v19-pertanian-harmoni-0-3.m4a","paud-G-v19-pertanian-harmoni-0-4.m4a":"piper-paud-G-v19-pertanian-harmoni-0-4.m4a","paud-G-v19-pertanian-harmoni-0-5.m4a":"piper-paud-G-v19-pertanian-harmoni-0-5.m4a","paud-G-v19-pertanian-kata-0-1.m4a":"piper-paud-G-v19-pertanian-kata-0-1.m4a","paud-G-v19-pertanian-kata-0-2.m4a":"piper-paud-G-v19-pertanian-kata-0-2.m4a","paud-G-v19-pertanian-kata-0-3.m4a":"piper-paud-G-v19-pertanian-kata-0-3.m4a","paud-G-v19-pertanian-kata-0-4.m4a":"piper-paud-G-v19-pertanian-kata-0-4.m4a","paud-G-v19-pertanian-kata-0-5.m4a":"piper-paud-G-v19-pertanian-kata-0-5.m4a","paud-G-v19-pertanian-sains-0-1.m4a":"piper-paud-G-v19-pertanian-sains-0-1.m4a","paud-G-v19-pertanian-sains-0-2.m4a":"piper-paud-G-v19-pertanian-sains-0-2.m4a","paud-G-v19-pertanian-sains-0-3.m4a":"piper-paud-G-v19-pertanian-sains-0-3.m4a","paud-G-v19-pertanian-sains-0-4.m4a":"piper-paud-G-v19-pertanian-sains-0-4.m4a","paud-G-v19-pertanian-sains-0-5.m4a":"piper-paud-G-v19-pertanian-sains-0-5.m4a","paud-G-v19-prasejarah-angka-0-1.m4a":"piper-paud-G-v19-prasejarah-angka-0-1.m4a","paud-G-v19-prasejarah-angka-0-2.m4a":"piper-paud-G-v19-prasejarah-angka-0-2.m4a","paud-G-v19-prasejarah-angka-0-3.m4a":"piper-paud-G-v19-prasejarah-angka-0-3.m4a","paud-G-v19-prasejarah-angka-0-4.m4a":"piper-paud-G-v19-prasejarah-angka-0-4.m4a","paud-G-v19-prasejarah-angka-0-5.m4a":"piper-paud-G-v19-prasejarah-angka-0-5.m4a","paud-G-v19-prasejarah-explorer-0-1.m4a":"piper-paud-G-v19-prasejarah-explorer-0-1.m4a","paud-G-v19-prasejarah-explorer-0-2.m4a":"piper-paud-G-v19-prasejarah-explorer-0-2.m4a","paud-G-v19-prasejarah-explorer-0-3.m4a":"piper-paud-G-v19-prasejarah-explorer-0-3.m4a","paud-G-v19-prasejarah-explorer-0-4.m4a":"piper-paud-G-v19-prasejarah-explorer-0-4.m4a","paud-G-v19-prasejarah-explorer-0-5.m4a":"piper-paud-G-v19-prasejarah-explorer-0-5.m4a","paud-G-v19-prasejarah-harmoni-0-1.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-1.m4a","paud-G-v19-prasejarah-harmoni-0-2.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-2.m4a","paud-G-v19-prasejarah-harmoni-0-3.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-3.m4a","paud-G-v19-prasejarah-harmoni-0-4.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-4.m4a","paud-G-v19-prasejarah-harmoni-0-5.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-5.m4a","paud-G-v19-prasejarah-kata-0-1.m4a":"piper-paud-G-v19-prasejarah-kata-0-1.m4a","paud-G-v19-prasejarah-kata-0-2.m4a":"piper-paud-G-v19-prasejarah-kata-0-2.m4a","paud-G-v19-prasejarah-kata-0-3.m4a":"piper-paud-G-v19-prasejarah-kata-0-3.m4a","paud-G-v19-prasejarah-kata-0-4.m4a":"piper-paud-G-v19-prasejarah-kata-0-4.m4a","paud-G-v19-prasejarah-kata-0-5.m4a":"piper-paud-G-v19-prasejarah-kata-0-5.m4a","paud-G-v19-prasejarah-sains-0-1.m4a":"piper-paud-G-v19-prasejarah-sains-0-1.m4a","paud-G-v19-prasejarah-sains-0-2.m4a":"piper-paud-G-v19-prasejarah-sains-0-2.m4a","paud-G-v19-prasejarah-sains-0-3.m4a":"piper-paud-G-v19-prasejarah-sains-0-3.m4a","paud-G-v19-prasejarah-sains-0-4.m4a":"piper-paud-G-v19-prasejarah-sains-0-4.m4a","paud-G-v19-prasejarah-sains-0-5.m4a":"piper-paud-G-v19-prasejarah-sains-0-5.m4a","paud-G-v19-rimba-angka-0-1.m4a":"piper-paud-G-v19-rimba-angka-0-1.m4a","paud-G-v19-rimba-angka-0-2.m4a":"piper-paud-G-v19-rimba-angka-0-2.m4a","paud-G-v19-rimba-angka-0-3.m4a":"piper-paud-G-v19-rimba-angka-0-3.m4a","paud-G-v19-rimba-angka-0-4.m4a":"piper-paud-G-v19-rimba-angka-0-4.m4a","paud-G-v19-rimba-angka-0-5.m4a":"piper-paud-G-v19-rimba-angka-0-5.m4a","paud-G-v19-rimba-explorer-0-1.m4a":"piper-paud-G-v19-rimba-explorer-0-1.m4a","paud-G-v19-rimba-explorer-0-2.m4a":"piper-paud-G-v19-rimba-explorer-0-2.m4a","paud-G-v19-rimba-explorer-0-3.m4a":"piper-paud-G-v19-rimba-explorer-0-3.m4a","paud-G-v19-rimba-explorer-0-4.m4a":"piper-paud-G-v19-rimba-explorer-0-4.m4a","paud-G-v19-rimba-explorer-0-5.m4a":"piper-paud-G-v19-rimba-explorer-0-5.m4a","paud-G-v19-rimba-harmoni-0-1.m4a":"piper-paud-G-v19-rimba-harmoni-0-1.m4a","paud-G-v19-rimba-harmoni-0-2.m4a":"piper-paud-G-v19-rimba-harmoni-0-2.m4a","paud-G-v19-rimba-harmoni-0-3.m4a":"piper-paud-G-v19-rimba-harmoni-0-3.m4a","paud-G-v19-rimba-harmoni-0-4.m4a":"piper-paud-G-v19-rimba-harmoni-0-4.m4a","paud-G-v19-rimba-harmoni-0-5.m4a":"piper-paud-G-v19-rimba-harmoni-0-5.m4a","paud-G-v19-rimba-kata-0-1.m4a":"piper-paud-G-v19-rimba-kata-0-1.m4a","paud-G-v19-rimba-kata-0-2.m4a":"piper-paud-G-v19-rimba-kata-0-2.m4a","paud-G-v19-rimba-kata-0-3.m4a":"piper-paud-G-v19-rimba-kata-0-3.m4a","paud-G-v19-rimba-kata-0-4.m4a":"piper-paud-G-v19-rimba-kata-0-4.m4a","paud-G-v19-rimba-kata-0-5.m4a":"piper-paud-G-v19-rimba-kata-0-5.m4a","paud-G-v19-rimba-sains-0-1.m4a":"piper-paud-G-v19-rimba-sains-0-1.m4a","paud-G-v19-rimba-sains-0-2.m4a":"piper-paud-G-v19-rimba-sains-0-2.m4a","paud-G-v19-rimba-sains-0-3.m4a":"piper-paud-G-v19-rimba-sains-0-3.m4a","paud-G-v19-rimba-sains-0-4.m4a":"piper-paud-G-v19-rimba-sains-0-4.m4a","paud-G-v19-rimba-sains-0-5.m4a":"piper-paud-G-v19-rimba-sains-0-5.m4a","paud-G-v19-robotika-angka-0-1.m4a":"piper-paud-G-v19-robotika-angka-0-1.m4a","paud-G-v19-robotika-angka-0-2.m4a":"piper-paud-G-v19-robotika-angka-0-2.m4a","paud-G-v19-robotika-angka-0-3.m4a":"piper-paud-G-v19-robotika-angka-0-3.m4a","paud-G-v19-robotika-angka-0-4.m4a":"piper-paud-G-v19-robotika-angka-0-4.m4a","paud-G-v19-robotika-angka-0-5.m4a":"piper-paud-G-v19-robotika-angka-0-5.m4a","paud-G-v19-robotika-explorer-0-1.m4a":"piper-paud-G-v19-robotika-explorer-0-1.m4a","paud-G-v19-robotika-explorer-0-2.m4a":"piper-paud-G-v19-robotika-explorer-0-2.m4a","paud-G-v19-robotika-explorer-0-3.m4a":"piper-paud-G-v19-robotika-explorer-0-3.m4a","paud-G-v19-robotika-explorer-0-4.m4a":"piper-paud-G-v19-robotika-explorer-0-4.m4a","paud-G-v19-robotika-explorer-0-5.m4a":"piper-paud-G-v19-robotika-explorer-0-5.m4a","paud-G-v19-robotika-harmoni-0-1.m4a":"piper-paud-G-v19-robotika-harmoni-0-1.m4a","paud-G-v19-robotika-harmoni-0-2.m4a":"piper-paud-G-v19-robotika-harmoni-0-2.m4a","paud-G-v19-robotika-harmoni-0-3.m4a":"piper-paud-G-v19-robotika-harmoni-0-3.m4a","paud-G-v19-robotika-harmoni-0-4.m4a":"piper-paud-G-v19-robotika-harmoni-0-4.m4a","paud-G-v19-robotika-harmoni-0-5.m4a":"piper-paud-G-v19-robotika-harmoni-0-5.m4a","paud-G-v19-robotika-kata-0-1.m4a":"piper-paud-G-v19-robotika-kata-0-1.m4a","paud-G-v19-robotika-kata-0-2.m4a":"piper-paud-G-v19-robotika-kata-0-2.m4a","paud-G-v19-robotika-kata-0-3.m4a":"piper-paud-G-v19-robotika-kata-0-3.m4a","paud-G-v19-robotika-kata-0-4.m4a":"piper-paud-G-v19-robotika-kata-0-4.m4a","paud-G-v19-robotika-kata-0-5.m4a":"piper-paud-G-v19-robotika-kata-0-5.m4a","paud-G-v19-robotika-sains-0-1.m4a":"piper-paud-G-v19-robotika-sains-0-1.m4a","paud-G-v19-robotika-sains-0-2.m4a":"piper-paud-G-v19-robotika-sains-0-2.m4a","paud-G-v19-robotika-sains-0-3.m4a":"piper-paud-G-v19-robotika-sains-0-3.m4a","paud-G-v19-robotika-sains-0-4.m4a":"piper-paud-G-v19-robotika-sains-0-4.m4a","paud-G-v19-robotika-sains-0-5.m4a":"piper-paud-G-v19-robotika-sains-0-5.m4a","paud-G-v19-surya-angka-0-1.m4a":"piper-paud-G-v19-surya-angka-0-1.m4a","paud-G-v19-surya-angka-0-2.m4a":"piper-paud-G-v19-surya-angka-0-2.m4a","paud-G-v19-surya-angka-0-3.m4a":"piper-paud-G-v19-surya-angka-0-3.m4a","paud-G-v19-surya-angka-0-4.m4a":"piper-paud-G-v19-surya-angka-0-4.m4a","paud-G-v19-surya-angka-0-5.m4a":"piper-paud-G-v19-surya-angka-0-5.m4a","paud-G-v19-surya-explorer-0-1.m4a":"piper-paud-G-v19-surya-explorer-0-1.m4a","paud-G-v19-surya-explorer-0-2.m4a":"piper-paud-G-v19-surya-explorer-0-2.m4a","paud-G-v19-surya-explorer-0-3.m4a":"piper-paud-G-v19-surya-explorer-0-3.m4a","paud-G-v19-surya-explorer-0-4.m4a":"piper-paud-G-v19-surya-explorer-0-4.m4a","paud-G-v19-surya-explorer-0-5.m4a":"piper-paud-G-v19-surya-explorer-0-5.m4a","paud-G-v19-surya-harmoni-0-1.m4a":"piper-paud-G-v19-surya-harmoni-0-1.m4a","paud-G-v19-surya-harmoni-0-2.m4a":"piper-paud-G-v19-surya-harmoni-0-2.m4a","paud-G-v19-surya-harmoni-0-3.m4a":"piper-paud-G-v19-surya-harmoni-0-3.m4a","paud-G-v19-surya-harmoni-0-4.m4a":"piper-paud-G-v19-surya-harmoni-0-4.m4a","paud-G-v19-surya-harmoni-0-5.m4a":"piper-paud-G-v19-surya-harmoni-0-5.m4a","paud-G-v19-surya-kata-0-1.m4a":"piper-paud-G-v19-surya-kata-0-1.m4a","paud-G-v19-surya-kata-0-2.m4a":"piper-paud-G-v19-surya-kata-0-2.m4a","paud-G-v19-surya-kata-0-3.m4a":"piper-paud-G-v19-surya-kata-0-3.m4a","paud-G-v19-surya-kata-0-4.m4a":"piper-paud-G-v19-surya-kata-0-4.m4a","paud-G-v19-surya-kata-0-5.m4a":"piper-paud-G-v19-surya-kata-0-5.m4a","paud-G-v19-surya-sains-0-1.m4a":"piper-paud-G-v19-surya-sains-0-1.m4a","paud-G-v19-surya-sains-0-2.m4a":"piper-paud-G-v19-surya-sains-0-2.m4a","paud-G-v19-surya-sains-0-3.m4a":"piper-paud-G-v19-surya-sains-0-3.m4a","paud-G-v19-surya-sains-0-4.m4a":"piper-paud-G-v19-surya-sains-0-4.m4a","paud-G-v19-surya-sains-0-5.m4a":"piper-paud-G-v19-surya-sains-0-5.m4a","paud-G-v19-transportasi-angka-0-1.m4a":"piper-paud-G-v19-transportasi-angka-0-1.m4a","paud-G-v19-transportasi-angka-0-2.m4a":"piper-paud-G-v19-transportasi-angka-0-2.m4a","paud-G-v19-transportasi-angka-0-3.m4a":"piper-paud-G-v19-transportasi-angka-0-3.m4a","paud-G-v19-transportasi-angka-0-4.m4a":"piper-paud-G-v19-transportasi-angka-0-4.m4a","paud-G-v19-transportasi-angka-0-5.m4a":"piper-paud-G-v19-transportasi-angka-0-5.m4a","paud-G-v19-transportasi-explorer-0-1.m4a":"piper-paud-G-v19-transportasi-explorer-0-1.m4a","paud-G-v19-transportasi-explorer-0-2.m4a":"piper-paud-G-v19-transportasi-explorer-0-2.m4a","paud-G-v19-transportasi-explorer-0-3.m4a":"piper-paud-G-v19-transportasi-explorer-0-3.m4a","paud-G-v19-transportasi-explorer-0-4.m4a":"piper-paud-G-v19-transportasi-explorer-0-4.m4a","paud-G-v19-transportasi-explorer-0-5.m4a":"piper-paud-G-v19-transportasi-explorer-0-5.m4a","paud-G-v19-transportasi-harmoni-0-1.m4a":"piper-paud-G-v19-transportasi-harmoni-0-1.m4a","paud-G-v19-transportasi-harmoni-0-2.m4a":"piper-paud-G-v19-transportasi-harmoni-0-2.m4a","paud-G-v19-transportasi-harmoni-0-3.m4a":"piper-paud-G-v19-transportasi-harmoni-0-3.m4a","paud-G-v19-transportasi-harmoni-0-4.m4a":"piper-paud-G-v19-transportasi-harmoni-0-4.m4a","paud-G-v19-transportasi-harmoni-0-5.m4a":"piper-paud-G-v19-transportasi-harmoni-0-5.m4a","paud-G-v19-transportasi-kata-0-1.m4a":"piper-paud-G-v19-transportasi-kata-0-1.m4a","paud-G-v19-transportasi-kata-0-2.m4a":"piper-paud-G-v19-transportasi-kata-0-2.m4a","paud-G-v19-transportasi-kata-0-3.m4a":"piper-paud-G-v19-transportasi-kata-0-3.m4a","paud-G-v19-transportasi-kata-0-4.m4a":"piper-paud-G-v19-transportasi-kata-0-4.m4a","paud-G-v19-transportasi-kata-0-5.m4a":"piper-paud-G-v19-transportasi-kata-0-5.m4a","paud-G-v19-transportasi-sains-0-1.m4a":"piper-paud-G-v19-transportasi-sains-0-1.m4a","paud-G-v19-transportasi-sains-0-2.m4a":"piper-paud-G-v19-transportasi-sains-0-2.m4a","paud-G-v19-transportasi-sains-0-3.m4a":"piper-paud-G-v19-transportasi-sains-0-3.m4a","paud-G-v19-transportasi-sains-0-4.m4a":"piper-paud-G-v19-transportasi-sains-0-4.m4a","paud-G-v19-transportasi-sains-0-5.m4a":"piper-paud-G-v19-transportasi-sains-0-5.m4a","suara-bintang-v2.m4a":"suara-bintang-v2.m4a","suara-coba-1.m4a":"suara-coba-1.m4a","suara-coba-2.m4a":"suara-coba-2.m4a","suara-kostum-v2.m4a":"suara-kostum-v2.m4a","suara-load-1.m4a":"suara-load-1.m4a","suara-load-2.m4a":"suara-load-2.m4a","suara-load-3.m4a":"suara-load-3.m4a","suara-peta-1.m4a":"suara-peta-1.m4a","suara-peta-2.m4a":"suara-peta-2.m4a","suara-peta-3.m4a":"suara-peta-3.m4a","suara-peta-4.m4a":"suara-peta-4.m4a","suara-peta-5.m4a":"suara-peta-5.m4a","suara-peta-6.m4a":"suara-peta-6.m4a","suara-peta-7.m4a":"suara-peta-7.m4a","suara-peta-8.m4a":"suara-peta-8.m4a","suara-tepat-1.m4a":"suara-tepat-1.m4a","suara-tepat-2.m4a":"suara-tepat-2.m4a","suara-uji.m4a":"suara-uji.m4a"};
 // js/icons.js
 // Lucide. Lisensi ada di assets/lucide-LICENSE.txt
 const paths = {
@@ -443,9 +443,9 @@ const KELAS_TK = [
 ];
 
 const KELAS_SMP = [
-  { kelas: 7, label: '7', warna: 'laut', art: 'satelit', mapel: ['Matematika', 'Bahasa Indonesia', 'Bahasa Inggris', 'IPAS'] },
-  { kelas: 8, label: '8', warna: 'mawar', art: 'rover', mapel: ['Matematika', 'Bahasa Indonesia', 'Bahasa Inggris', 'IPAS'] },
-  { kelas: 9, label: '9', warna: 'senja', art: 'teleskop', mapel: ['Matematika', 'Bahasa Indonesia'] },
+  { kelas: 7, label: '7', warna: 'laut', art: 'satelit', mapel: ['Matematika', 'IPAS', 'Bahasa Indonesia', 'Bahasa Inggris', 'Pendidikan Pancasila'] },
+  { kelas: 8, label: '8', warna: 'mawar', art: 'rover', mapel: ['Matematika', 'IPAS', 'Bahasa Indonesia', 'Bahasa Inggris', 'Pendidikan Pancasila'] },
+  { kelas: 9, label: '9', warna: 'senja', art: 'teleskop', mapel: ['Matematika', 'IPAS', 'Bahasa Indonesia', 'Bahasa Inggris', 'Pendidikan Pancasila'] },
 ];
 
 // Konten lengkap tiap mata pelajaran (standar PPA 2025, 17 Kaidah Puspendik, dan EYD Edisi V)
@@ -1372,6 +1372,90 @@ const MAPEL_MODUL = {
           },
         ],
       },
+      {
+        judul: 'Bangun Datar, Pola & Waktu Dasar',
+        minKelas: 1,
+        maxKelas: 2,
+        ringkas: [
+          'Lingkaran memiliki satu sisi lengkung tanpa sudut, segitiga memiliki 3 sisi, dan segiempat memiliki 4 sisi.',
+          'Pola berulang seperti merah–kuning–merah–kuning mudah ditebak dengan melihat urutan sebelumnya.',
+          'Jarum pendek jam menunjukkan angka jam, sedangkan jarum panjang di angka 12 menandakan waktu tepat.',
+        ],
+        tips: 'Hitung sisi bangun satu per satu dengan jarimu agar tidak salah membedakan segitiga dan segiempat.',
+        lab: 'jam',
+        soal: [
+          {
+            tanya: 'Roda sepeda memiliki bentuk bangun datar yang tidak memiliki titik sudut, yaitu ....',
+            opsi: ['Lingkaran', 'Segitiga', 'Persegi', 'Persegi panjang'],
+            kunci: 'Lingkaran',
+            jebakan: {
+              Segitiga: 'Segitiga memiliki 3 sudut runcing, tidak bulat seperti roda.',
+              Persegi: 'Persegi memiliki 4 sudut siku-siku.',
+              'Persegi panjang': 'Persegi panjang juga memiliki 4 sisi lurus dan 4 sudut.',
+            },
+            langkah: [
+              'Roda berbentuk bulat penuh dan sisi luarnya melengkung mulus.',
+              'Bangun datar tanpa sudut tersebut adalah <b>Lingkaran</b>.',
+            ],
+          },
+          {
+            tanya: 'Lanjutan pola bilangan loncat dua berikut: 2, 4, 6, 8, .... adalah ....',
+            opsi: ['9', '10', '11', '12'],
+            kunci: '10',
+            jebakan: {
+              '9': 'Dari 8 ke 9 hanya bertambah 1, bukan loncat 2.',
+              '11': 'Dari 8 ke 11 bertambah 3.',
+              '12': 'Bilangan 12 muncul setelah 10.',
+            },
+            langkah: [
+              'Setiap langkah bertambah 2: 2 + 2 = 4, 4 + 2 = 6, 6 + 2 = 8.',
+              'Maka 8 + 2 = <b>10</b>.',
+            ],
+          },
+          {
+            tanya: 'Jarum pendek jam menunjuk angka 7 dan jarum panjang tepat di angka 12. Jam menunjukkan pukul ....',
+            opsi: ['05.00', '06.00', '07.00', '12.00'],
+            kunci: '07.00',
+            jebakan: {
+              '05.00': 'Jarum pendek tidak menunjuk angka 5.',
+              '06.00': 'Pukul 06.00 berarti jarum pendek di angka 6.',
+              '12.00': 'Angka 12 ditunjuk jarum panjang yang menandakan menit 00.',
+            },
+            langkah: [
+              'Jarum pendek di angka 7 dan jarum panjang di 12 menandakan waktu tepat.',
+              'Jam tersebut menunjukkan pukul <b>07.00</b>.',
+            ],
+          },
+          {
+            tanya: 'Sebuah buku tulis memiliki 4 sisi lurus dengan dua pasang sisi berhadapan sama panjang. Bentuk permukaannya adalah ....',
+            opsi: ['Segitiga', 'Lingkaran', 'Trapesium', 'Persegi panjang'],
+            kunci: 'Persegi panjang',
+            jebakan: {
+              Segitiga: 'Segitiga hanya memiliki 3 sisi.',
+              Lingkaran: 'Lingkaran tidak memiliki sisi lurus.',
+              Trapesium: 'Trapesium hanya punya sepasang sisi sejajar.',
+            },
+            langkah: [
+              'Buku tulis punya 4 sudut siku-siku serta sisi panjang dan sisi lebar berbeda.',
+              'Bentuk tersebut adalah <b>Persegi panjang</b>.',
+            ],
+          },
+          {
+            tanya: 'Pita merah panjangnya 14 jengkal dan pita biru 9 jengkal. Selisih panjang kedua pita adalah ....',
+            opsi: ['4 jengkal', '5 jengkal', '6 jengkal', '23 jengkal'],
+            kunci: '5 jengkal',
+            jebakan: {
+              '4 jengkal': 'Hitung ulang pengurangan 14 − 9.',
+              '6 jengkal': '9 + 6 menghasilkan 15, bukan 14.',
+              '23 jengkal': 'Itu hasil penjumlahan, padahal yang ditanyakan selisih.',
+            },
+            langkah: [
+              'Selisih dicari dengan mengurangi ukuran yang lebih panjang dengan yang lebih pendek.',
+              '14 − 9 = <b>5 jengkal</b>.',
+            ],
+          },
+        ],
+      },
     ],
   },
   ipas: {
@@ -2144,6 +2228,249 @@ const MAPEL_MODUL = {
             },
             langkah: [
               'Indonesia diapit Benua Asia–Australia serta <b>Samudra Hindia dan Samudra Pasifik</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Zat, Asam-Basa, Massa Jenis & Suhu Kalor',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Massa jenis benda dihitung dari perbandingan massa terhadap volume: ρ = m / V.',
+          'Larutan asam memiliki pH kurang dari 7 dan memerahkan lakmus biru; larutan basa memiliki pH lebih dari 7 dan membirukan lakmus merah.',
+          'Kalor berpindah melalui konduksi pada zat padat, konveksi pada fluida, dan radiasi tanpa medium perantara.',
+        ],
+        tips: 'Pastikan satuan massa dan volume seragam (gram dengan cm³, atau kg dengan m³) sebelum membagi.',
+        soal: [
+          {
+            tanya: 'Sebuah kubus logam bermassa 135 gram dan bervolume 50 cm³. Berapakah massa jenis logam tersebut?',
+            opsi: ['2,7 g/cm³', '1,8 g/cm³', '3,5 g/cm³', '6,75 g/cm³'],
+            kunci: '2,7 g/cm³',
+            jebakan: {
+              '1,8 g/cm³': 'Periksa kembali pembagian 135 dibagi 50.',
+              '3,5 g/cm³': '50 × 3,5 = 175 gram, terlalu besar.',
+              '6,75 g/cm³': 'Jangan mengalikan 135 dengan 0,05 tanpa membagi 2.',
+            },
+            langkah: [
+              'Gunakan rumus massa jenis ρ = m / V.',
+              'ρ = 135 g ÷ 50 cm³ = <b>2,7 g/cm³</b> (karakteristik aluminium).',
+            ],
+          },
+          {
+            tanya: 'Sebuah larutan mengubah kertas lakmus merah menjadi biru dan memiliki nilai pH 10. Sifat larutan tersebut adalah ....',
+            opsi: ['Asam kuat', 'Basa', 'Netral', 'Asam lemah'],
+            kunci: 'Basa',
+            jebakan: {
+              'Asam kuat': 'Larutan asam justru memerahkan lakmus biru dan punya pH di bawah 7.',
+              Netral: 'Larutan netral bernilai pH 7 dan tidak mengubah warna kedua lakmus.',
+              'Asam lemah': 'Asam lemah tetap memiliki pH kurang dari 7.',
+            },
+            langkah: [
+              'Skala pH lebih dari 7 serta perubahan lakmus merah menjadi biru menandakan larutan bersifat <b>Basa</b>.',
+            ],
+          },
+          {
+            tanya: 'Peristiwa panci aluminium menjadi panas sampai ke gagang logamnya saat diletakkan di atas kompor merupakan contoh perpindahan kalor secara ....',
+            opsi: ['Radiasi', 'Konveksi', 'Konduksi', 'Sublimasi'],
+            kunci: 'Konduksi',
+            jebakan: {
+              Radiasi: 'Radiasi adalah pancaran panas tanpa zat perantara.',
+              Konveksi: 'Konveksi terjadi melalui aliran partikel zat cair atau gas.',
+              Sublimasi: 'Sublimasi adalah perubahan wujud padat langsung menjadi gas.',
+            },
+            langkah: [
+              'Panas merambat melalui partikel logam padat tanpa partikelnya ikut berpindah tempat.',
+              'Mekanisme ini disebut <b>Konduksi</b>.',
+            ],
+          },
+          {
+            tanya: 'Perubahan berikut yang tergolong perubahan kimia karena menghasilkan zat baru adalah ....',
+            opsi: ['Es batu mencair di gelas', 'Kertas dipotong menjadi dua', 'Garam dilarutkan dalam air', 'Besi pagar berkarat terkena hujan'],
+            kunci: 'Besi pagar berkarat terkena hujan',
+            jebakan: {
+              'Es batu mencair di gelas': 'Mencair hanya perubahan wujud (fisika), zatnya tetap air.',
+              'Kertas dipotong menjadi dua': 'Memotong hanya mengubah ukuran (fisika).',
+              'Garam dilarutkan dalam air': 'Garam masih bisa diperoleh kembali lewat penguapan (fisika).',
+            },
+            langkah: [
+              'Perkaratan besi membentuk senyawa baru oksida besi yang tidak bisa balik seperti semula.',
+              'Jadi contoh perubahan kimia adalah <b>Besi pagar berkarat terkena hujan</b>.',
+            ],
+          },
+          {
+            tanya: 'Air bermassa 2 kg dipanaskan sehingga suhunya naik 10 °C. Jika kalor jenis air 4.200 J/(kg·°C), kalor yang diserap adalah ....',
+            opsi: ['8.400 J', '42.000 J', '84.000 J', '420.000 J'],
+            kunci: '84.000 J',
+            jebakan: {
+              '8.400 J': 'Belum dikalikan kenaikan suhu 10 °C.',
+              '42.000 J': 'Massa 2 kg belum ikut dikalikan.',
+              '420.000 J': 'Kelebihan faktor kali 5.',
+            },
+            langkah: [
+              'Gunakan persamaan kalor Q = m × c × ΔT.',
+              'Q = 2 × 4.200 × 10 = <b>84.000 J</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Gaya, Usaha, Pesawat Sederhana & Hukum Ohm',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Usaha mekanik dirumuskan W = F × s dengan F adalah gaya searah perpindahan dan s adalah jarak perpindahan.',
+          'Pada tuas setimbang berlaku F × Lk = W × Lb, dengan keuntungan mekanis KM = Lk / Lb.',
+          'Hukum Ohm menyatakan hubungan tegangan, arus, dan hambatan: V = I × R.',
+        ],
+        tips: 'Gambar dulu arah gaya atau cabang rangkaian seri/paralel sebelum memasukkan angka ke rumus.',
+        lab: 'listrik',
+        soal: [
+          {
+            tanya: 'Seseorang mendorong kotak dengan gaya konstan 25 N sejauh 6 meter searah dorongan. Besar usaha yang dilakukan adalah ....',
+            opsi: ['31 J', '120 J', '150 J', '175 J'],
+            kunci: '150 J',
+            jebakan: {
+              '31 J': 'Usaha dicari dengan mengalikan F dan s, bukan menjumlahkannya.',
+              '120 J': '25 × 6 bukan 120.',
+              '175 J': '25 × 7 = 175, sedangkan jaraknya 6 m.',
+            },
+            langkah: [
+              'W = F × s = 25 N × 6 m.',
+              'Besar usahanya adalah <b>150 J</b>.',
+            ],
+          },
+          {
+            tanya: 'Sebuah pengungkit memiliki lengan kuasa 120 cm dan lengan beban 40 cm. Keuntungan mekanis pengungkit tersebut adalah ....',
+            opsi: ['2', '3', '4', '8'],
+            kunci: '3',
+            jebakan: {
+              '2': '120 dibagi 40 lebih besar dari 2.',
+              '4': '40 × 4 = 160, bukan 120.',
+              '8': 'Jangan mengurangi 12 − 4.',
+            },
+            langkah: [
+              'KM = Lk / Lb = 120 cm ÷ 40 cm = <b>3</b>.',
+            ],
+          },
+          {
+            tanya: 'Sebuah resistor 6 Ω dihubungkan ke sumber tegangan 18 V. Berapakah kuat arus listrik yang mengalir?',
+            opsi: ['0,33 A', '3 A', '12 A', '108 A'],
+            kunci: '3 A',
+            jebakan: {
+              '0,33 A': 'Terbalik membagi R dengan V.',
+              '12 A': 'Jangan mengurangi V dengan R.',
+              '108 A': 'Arus dihitung dari V ÷ R, bukan V × R.',
+            },
+            langkah: [
+              'Dari Hukum Ohm V = I × R diperoleh I = V / R.',
+              'I = 18 V ÷ 6 Ω = <b>3 A</b>.',
+            ],
+          },
+          {
+            tanya: 'Dua hambatan masing-masing 4 Ω dan 4 Ω disusun secara paralel. Hambatan pengganti rangkaian paralel tersebut adalah ....',
+            opsi: ['2 Ω', '4 Ω', '8 Ω', '16 Ω'],
+            kunci: '2 Ω',
+            jebakan: {
+              '4 Ω': 'Hambatan pengganti paralel selalu lebih kecil daripada tiap cabang.',
+              '8 Ω': '8 Ω adalah hasil susunan seri (4 + 4).',
+              '16 Ω': 'Bukan hasil perkalian langsung 4 × 4.',
+            },
+            langkah: [
+              '1/Rp = 1/4 + 1/4 = 2/4.',
+              'Maka Rp = 4/2 = <b>2 Ω</b>.',
+            ],
+          },
+          {
+            tanya: 'Benda bermassa 4 kg bergerak dengan percepatan 3 m/s². Berdasarkan Hukum II Newton, resultan gaya yang bekerja adalah ....',
+            opsi: ['7 N', '12 N', '1,33 N', '24 N'],
+            kunci: '12 N',
+            jebakan: {
+              '7 N': 'Massa dan percepatan dikalikan, bukan dijumlahkan.',
+              '1,33 N': 'Rumus gaya adalah F = m × a, bukan m ÷ a.',
+              '24 N': '4 × 3 adalah 12, bukan 24.',
+            },
+            langkah: [
+              'Hukum II Newton: F = m × a = 4 kg × 3 m/s² = <b>12 N</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Sel, Sistem Organ, Ekosistem & Bioteknologi',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Sel tumbuhan memiliki dinding sel dan kloroplas untuk fotosintesis yang tidak dimiliki sel hewan.',
+          'Pertukaran gas oksigen dan karbon dioksida di paru-paru manusia berlangsung pada gelembung halus alveolus.',
+          'Bioteknologi konvensional memanfaatkan mikroorganisme alami seperti ragi dan jamur untuk fermentasi pangan.',
+        ],
+        tips: 'Hubungkan struktur organel atau organ tubuh dengan fungsi utamanya agar mudah diingat.',
+        soal: [
+          {
+            tanya: 'Organel sel tumbuhan yang mengandung klorofil dan menjadi tempat berlangsungnya fotosintesis adalah ....',
+            opsi: ['Mitokondria', 'Kloroplas', 'Ribosom', 'Lisosom'],
+            kunci: 'Kloroplas',
+            jebakan: {
+              Mitokondria: 'Mitokondria berperan dalam respirasi sel menghasilkan energi.',
+              Ribosom: 'Ribosom berfungsi menyintesis protein.',
+              Lisosom: 'Lisosom berperan mencerna zat sisa di dalam sel.',
+            },
+            langkah: [
+              'Klorofil tersimpan di dalam organel <b>Kloroplas</b> untuk menangkap cahaya matahari saat fotosintesis.',
+            ],
+          },
+          {
+            tanya: 'Bagian paru-paru berdinding tipis yang dikelilingi kapiler darah sebagai tempat pertukaran oksigen dan karbon dioksida adalah ....',
+            opsi: ['Trakea', 'Bronkus', 'Alveolus', 'Laring'],
+            kunci: 'Alveolus',
+            jebakan: {
+              Trakea: 'Trakea adalah saluran tenggorokan menuju bronkus.',
+              Bronkus: 'Bronkus adalah cabang utama batang tenggorokan.',
+              Laring: 'Laring adalah pangkal tenggorokan tempat pita suara.',
+            },
+            langkah: [
+              'Difusi gas O₂ ke darah dan CO₂ ke udara pernapasan terjadi di gelembung <b>Alveolus</b>.',
+            ],
+          },
+          {
+            tanya: 'Pembuatan tempe dari biji kedelai memanfaatkan jamur fermentasi dari genus ....',
+            opsi: ['Rhizopus', 'Saccharomyces', 'Lactobacillus', 'Acetobacter'],
+            kunci: 'Rhizopus',
+            jebakan: {
+              Saccharomyces: 'Ragi ini dipakai dalam pembuatan roti dan tapai.',
+              Lactobacillus: 'Bakteri ini dipakai dalam fermentasi yogurt.',
+              Acetobacter: 'Bakteri ini dipakai dalam pembuatan nata de coco dan cuka.',
+            },
+            langkah: [
+              'Benang hifa putih pengikat kedelai tempe berasal dari jamur <b>Rhizopus</b> (misalnya Rhizopus oligosporus).',
+            ],
+          },
+          {
+            tanya: 'Pembuluh darah yang bertugas mengalirkan darah keluar dari jantung menuju seluruh tubuh atau paru-paru disebut ....',
+            opsi: ['Arteri', 'Vena', 'Alveolus', 'Nefron'],
+            kunci: 'Arteri',
+            jebakan: {
+              Vena: 'Vena mengalirkan darah kembali menuju jantung.',
+              Alveolus: 'Alveolus adalah bagian sistem pernapasan.',
+              Nefron: 'Nefron adalah unit penyaring pada ginjal.',
+            },
+            langkah: [
+              'Pembuluh nadi atau <b>Arteri</b> berdinding tebal dan elastis untuk membawa darah keluar dari jantung.',
+            ],
+          },
+          {
+            tanya: 'Pada persilangan monohibrid dominan penuh antara tanaman tinggi heterozigot (Tt) dengan sesamanya (Tt), perbandingan fenotipe tinggi : pendek adalah ....',
+            opsi: ['1 : 1', '2 : 1', '3 : 1', '4 : 0'],
+            kunci: '3 : 1',
+            jebakan: {
+              '1 : 1': 'Perbandingan 1 : 1 muncul dari persilangan Tt × tt.',
+              '2 : 1': 'Jumlah kombinasi genotipe F2 ada 4 bagian, bukan 3.',
+              '4 : 0': 'Kombinasi tt tetap muncul sehingga ada keturunan pendek.',
+            },
+            langkah: [
+              'Hasil Tt × Tt menghasilkan genotipe TT, Tt, Tt (3 tinggi) dan tt (1 pendek).',
+              'Perbandingan fenotipenya adalah <b>3 : 1</b>.',
             ],
           },
         ],
@@ -3226,6 +3553,185 @@ const MAPEL_MODUL = {
           },
         ],
       },
+      {
+        judul: 'Descriptive, Recount & Procedure Texts',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Descriptive text describes a specific person, place, or thing using Simple Present Tense and vivid adjectives.',
+          'Recount text retells past personal experiences in chronological order using Simple Past Tense.',
+          'Procedure text gives step-by-step instructions using imperative verbs and sequence connectors (first, next, finally).',
+        ],
+        tips: 'Look at the main verb tense: V1/is/are signals Descriptive or Report, while V2/was/were signals Recount or Narrative.',
+        soal: [
+          {
+            tanya: 'Which sentence uses the correct Simple Past Tense for a Recount text about a museum visit?',
+            opsi: [
+              'We visit the science museum yesterday.',
+              'We visited the science museum yesterday.',
+              'We visiting the science museum yesterday.',
+              'We are visited the science museum yesterday.',
+            ],
+            kunci: 'We visited the science museum yesterday.',
+            jebakan: {
+              'We visit the science museum yesterday.': '"Yesterday" requires past verb V2, not base verb V1.',
+              'We visiting the science museum yesterday.': 'Missing auxiliary and wrong tense for a completed past event.',
+              'We are visited the science museum yesterday.': 'Passive present form does not match the active past meaning.',
+            },
+            langkah: [
+              'Time marker "yesterday" requires Simple Past Tense (Subject + V2).',
+              'The accurate sentence is <b>We visited the science museum yesterday.</b>',
+            ],
+          },
+          {
+            tanya: 'What is the main communicative purpose of a Procedure text titled "How to Make Compost at School"?',
+            opsi: [
+              'To entertain readers with a fictional legend',
+              'To describe a famous gardener',
+              'To explain the steps to make compost clearly',
+              'To argue about school cafeteria prices',
+            ],
+            kunci: 'To explain the steps to make compost clearly',
+            jebakan: {
+              'To entertain readers with a fictional legend': 'That is the purpose of a Narrative text.',
+              'To describe a famous gardener': 'That is the purpose of a Descriptive text.',
+              'To argue about school cafeteria prices': 'That is the purpose of an Exposition or Discussion text.',
+            },
+            langkah: [
+              'A "How to..." title signals a Procedure text.',
+              'Its purpose is <b>To explain the steps to make compost clearly</b>.',
+            ],
+          },
+          {
+            tanya: 'Complete the imperative step: "___ the soil gently after planting the chili seeds."',
+            opsi: ['Water', 'Watered', 'Watering', 'To waters'],
+            kunci: 'Water',
+            jebakan: {
+              Watered: 'Imperative instructions use base verb V1, not V2.',
+              Watering: 'Gerund cannot start a direct command sentence.',
+              'To waters': 'Infinitive with -s is ungrammatical.',
+            },
+            langkah: [
+              'Imperative sentences in Procedure texts begin directly with the base verb (V1).',
+              'Correct word: <b>Water</b>.',
+            ],
+          },
+          {
+            tanya: 'Read: "Mount Bromo has a wide sea of sand and cool mountain air." Which text type best matches this sentence?',
+            opsi: ['Descriptive text', 'Procedure text', 'Personal recount', 'Warning notice'],
+            kunci: 'Descriptive text',
+            jebakan: {
+              'Procedure text': 'There are no instructional steps here.',
+              'Personal recount': 'It uses Present Tense facts rather than past events.',
+              'Warning notice': 'It does not give a prohibition or safety warning.',
+            },
+            langkah: [
+              'It depicts characteristics of a specific landmark (Mount Bromo) using Simple Present Tense.',
+              'This is a <b>Descriptive text</b>.',
+            ],
+          },
+          {
+            tanya: 'Choose the best sequence connector to conclude the final step of a recipe: "___, serve the warm soup in a clean bowl."',
+            opsi: ['First', 'Before', 'Finally', 'Because'],
+            kunci: 'Finally',
+            jebakan: {
+              First: '"First" introduces the opening step, not the last.',
+              Before: '"Before" connects two clauses rather than closing the final step alone.',
+              Because: '"Because" expresses reason, not sequence.',
+            },
+            langkah: [
+              'To mark the concluding step in a sequence, use <b>Finally</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Narrative, Report Texts & Passive Voice',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Narrative text follows Orientation → Complication → Resolution and often teaches a moral value.',
+          'Report text presents general factual information about a whole class of objects, animals, or natural phenomena.',
+          'Passive Voice focuses on the receiver of an action using be + Past Participle (V3).',
+        ],
+        tips: 'Check whether the subject performs the action (active) or receives the action (passive: be + V3).',
+        soal: [
+          {
+            tanya: 'Which part of a Narrative text introduces the main problem or conflict faced by the characters?',
+            opsi: ['Orientation', 'Complication', 'Resolution', 'Identification'],
+            kunci: 'Complication',
+            jebakan: {
+              Orientation: 'Orientation introduces characters, setting, and time.',
+              Resolution: 'Resolution shows how the conflict is solved.',
+              Identification: 'Identification belongs to Descriptive text.',
+            },
+            langkah: [
+              'Conflict rises and challenges the characters in the <b>Complication</b> stage.',
+            ],
+          },
+          {
+            tanya: 'Choose the correct Passive Voice sentence in Simple Past Tense: "The batik cloth ___ by skilled artisans last week."',
+            opsi: ['was painted', 'is painting', 'painted', 'were paint'],
+            kunci: 'was painted',
+            jebakan: {
+              'is painting': 'Active present continuous; cloth cannot paint by itself.',
+              painted: 'Active past verb does not fit "by skilled artisans".',
+              'were paint': 'Singular "cloth" takes "was" and needs V3 "painted".',
+            },
+            langkah: [
+              'Singular subject + past marker "last week" + passive form → was + V3.',
+              'Correct answer: <b>was painted</b>.',
+            ],
+          },
+          {
+            tanya: 'Which sentence is most appropriate for a scientific Report text about Komodo dragons?',
+            opsi: [
+              'Komodo dragons are the largest living lizards on Earth.',
+              'Yesterday, a Komodo dragon chased my cousin in a dream.',
+              'Please feed the Komodo dragon twice a day.',
+              'Once upon a time, a tiny lizard wished to fly.',
+            ],
+            kunci: 'Komodo dragons are the largest living lizards on Earth.',
+            jebakan: {
+              'Yesterday, a Komodo dragon chased my cousin in a dream.': 'Personal anecdote, not a factual report.',
+              'Please feed the Komodo dragon twice a day.': 'Instructional imperative sentence.',
+              'Once upon a time, a tiny lizard wished to fly.': 'Fairy-tale opening for Narrative text.',
+            },
+            langkah: [
+              'Report texts state general objective facts using Simple Present Tense.',
+              'Thus <b>Komodo dragons are the largest living lizards on Earth.</b> is accurate.',
+            ],
+          },
+          {
+            tanya: 'Complete the conjunction: "Rina studied consistently every evening, ___ she felt confident during the final exam."',
+            opsi: ['although', 'so', 'unless', 'while'],
+            kunci: 'so',
+            jebakan: {
+              although: '"Although" introduces contrast, not a logical result.',
+              unless: '"Unless" means "except if".',
+              while: '"While" indicates simultaneous time or contrast.',
+            },
+            langkah: [
+              'Feeling confident is the logical result of studying consistently.',
+              'The cause-effect conjunction is <b>so</b>.',
+            ],
+          },
+          {
+            tanya: 'Read: "If plastic waste is recycled properly, marine habitats will stay cleaner." What conditional type is this sentence?',
+            opsi: ['Zero conditional', 'First conditional', 'Second conditional', 'Third conditional'],
+            kunci: 'First conditional',
+            jebakan: {
+              'Zero conditional': 'Zero conditional uses Simple Present in both clauses without "will".',
+              'Second conditional': 'Second conditional uses Past Simple + would + V1.',
+              'Third conditional': 'Third conditional uses Past Perfect + would have + V3.',
+            },
+            langkah: [
+              'Pattern "If + Simple Present, ... will + base verb" expresses a real future possibility.',
+              'This is the <b>First conditional</b>.',
+            ],
+          },
+        ],
+      },
     ],
   },
   'pendidikan-pancasila': {
@@ -3625,6 +4131,202 @@ const MAPEL_MODUL = {
           },
         ],
       },
+      {
+        judul: 'Sejarah Pancasila, Norma & UUD NRI 1945',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Pancasila disahkan sebagai dasar negara pada 18 Agustus 1945 oleh PPKI bersamaan dengan UUD NRI Tahun 1945.',
+          'Norma dalam masyarakat meliputi norma agama, kesusilaan, kesopanan, dan norma hukum yang bersifat memaksa.',
+          'UUD NRI Tahun 1945 merupakan hukum dasar tertulis tertinggi dalam tata urutan peraturan perundang-undangan Indonesia.',
+        ],
+        tips: 'Bedakan sumber dan sanksi tiap norma: norma hukum bersumber dari negara dengan sanksi tegas mengikat.',
+        soal: [
+          {
+            tanya: 'Lembaga yang mengesahkan UUD NRI Tahun 1945 dan menetapkan Pancasila sebagai dasar negara pada 18 Agustus 1945 adalah ....',
+            opsi: ['BPUPKI', 'PPKI', 'MPR', 'Komite Nasional'],
+            kunci: 'PPKI',
+            jebakan: {
+              BPUPKI: 'BPUPKI bertugas merancang dan menyelidiki persiapan kemerdekaan sebelum proklamasi.',
+              MPR: 'MPR belum terbentuk pada 18 Agustus 1945.',
+              'Komite Nasional': 'KNIP dibentuk untuk membantu presiden setelah pengesahan UUD.',
+            },
+            langkah: [
+              'Sidang pertama <b>PPKI</b> pada 18 Agustus 1945 mengesahkan UUD NRI 1945 serta memilih Presiden dan Wakil Presiden.',
+            ],
+          },
+          {
+            tanya: 'Peraturan lalu lintas seperti wajib memakai helm dan berhenti saat lampu merah termasuk contoh norma ....',
+            opsi: ['Norma kesopanan', 'Norma kesusilaan', 'Norma hukum', 'Norma kebiasaan'],
+            kunci: 'Norma hukum',
+            jebakan: {
+              'Norma kesopanan': 'Norma kesopanan berasal dari pergaulan masyarakat dengan sanksi teguran/celaan.',
+              'Norma kesusilaan': 'Norma kesusilaan bersumber dari hati nurani manusia.',
+              'Norma kebiasaan': 'Aturan lalu lintas ditetapkan secara resmi oleh negara dalam undang-undang.',
+            },
+            langkah: [
+              'Aturan tertulis dari lembaga resmi negara dengan sanksi tegas (tilang/denda) termasuk <b>Norma hukum</b>.',
+            ],
+          },
+          {
+            tanya: 'Kedudukan Pembukaan UUD NRI Tahun 1945 dalam sistem hukum Indonesia adalah sebagai ....',
+            opsi: [
+              'Peraturan daerah sementara',
+              'Pokok kaidah negara yang fundamental',
+              'Surat edaran kementerian',
+              'Aturan tata tertib sekolah',
+            ],
+            kunci: 'Pokok kaidah negara yang fundamental',
+            jebakan: {
+              'Peraturan daerah sementara': 'Pembukaan UUD berlaku secara nasional dan tetap.',
+              'Surat edaran kementerian': 'Surat edaran berada jauh di bawah kedudukan konstitusi.',
+              'Aturan tata tertib sekolah': 'Tata tertib sekolah hanya berlaku di lingkungan satuan pendidikan.',
+            },
+            langkah: [
+              'Pembukaan UUD NRI 1945 memuat dasar negara Pancasila dan tujuan nasional sehingga menjadi <b>Pokok kaidah negara yang fundamental</b>.',
+            ],
+          },
+          {
+            tanya: 'Semangat para pendiri bangsa saat menyepakati rumusan sila pertama Pancasila pada 18 Agustus 1945 mencerminkan nilai utama ....',
+            opsi: [
+              'Mengutamakan kepentingan golongan sendiri',
+              'Persatuan dan kerelaan berkorban demi keutuhan bangsa',
+              'Menolak dialog lintas daerah',
+              'Memaksakan kehendak mayoritas tanpa musyawarah',
+            ],
+            kunci: 'Persatuan dan kerelaan berkorban demi keutuhan bangsa',
+            jebakan: {
+              'Mengutamakan kepentingan golongan sendiri': 'Justru kebalikannya; mereka mengesampingkan ego kelompok.',
+              'Menolak dialog lintas daerah': 'Kesepakatan lahir berkat musyawarah terbuka antartokoh bangsa.',
+              'Memaksakan kehendak mayoritas tanpa musyawarah': 'Keputusan dicapai secara mufakat demi persatuan Nusantara.',
+            },
+            langkah: [
+              'Para tokoh bangsa mendahulukan <b>Persatuan dan kerelaan berkorban demi keutuhan bangsa</b>.',
+            ],
+          },
+          {
+            tanya: 'Fungsi utama Pancasila sebagai pandangan hidup bangsa Indonesia bagi pelajar SMP dalam keseharian adalah ....',
+            opsi: [
+              'Menjadi pedoman bersikap, bertutur, dan mengambil keputusan etis',
+              'Hanya dihafal saat upacara bendera saja',
+              'Menggantikan seluruh mata pelajaran sains',
+              'Membatasi kerja sama antarwarga',
+            ],
+            kunci: 'Menjadi pedoman bersikap, bertutur, dan mengambil keputusan etis',
+            jebakan: {
+              'Hanya dihafal saat upacara bendera saja': 'Pandangan hidup harus diamalkan dalam tindakan nyata.',
+              'Menggantikan seluruh mata pelajaran sains': 'Pancasila justru menjadi landasan etika dalam mengamalkan ilmu.',
+              'Membatasi kerja sama antarwarga': 'Pancasila mendorong gotong royong dan persatuan.',
+            },
+            langkah: [
+              'Sebagai pandangan hidup, Pancasila berfungsi <b>Menjadi pedoman bersikap, bertutur, dan mengambil keputusan etis</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Keberagaman, Demokrasi & Bela Negara',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Bhinneka Tunggal Ika menegaskan bahwa keragaman suku, agama, ras, dan antargolongan adalah kekayaan yang mempersatukan bangsa.',
+          'Demokrasi Pancasila mengutamakan musyawarah mufakat yang adil, transparan, dan menghormati hak setiap warga.',
+          'Bela negara bagi pelajar diwujudkan secara nonfisik melalui prestasi belajar, menjaga ruang digital sehat, dan mencintai produk lokal.',
+        ],
+        tips: 'Cari solusi yang menjunjung persatuan, keadilan, dan partisipasi bertanggung jawab.',
+        soal: [
+          {
+            tanya: 'Saat pemilihan ketua OSIS di sekolah, sikap demokratis yang mencerminkan sila keempat Pancasila adalah ....',
+            opsi: [
+              'Menyebarkan rumor negatif tentang kandidat lain',
+              'Memilih secara jujur, menghargai hasil, dan mendukung program terpilih',
+              'Memaksa teman memilih calon yang sama',
+              'Tidak peduli terhadap kegiatan sekolah setelah pemilihan',
+            ],
+            kunci: 'Memilih secara jujur, menghargai hasil, dan mendukung program terpilih',
+            jebakan: {
+              'Menyebarkan rumor negatif tentang kandidat lain': 'Fitnah merusak demokrasi dan persatuan sekolah.',
+              'Memaksa teman memilih calon yang sama': 'Setiap siswa memiliki hak memilih secara bebas.',
+              'Tidak peduli terhadap kegiatan sekolah setelah pemilihan': 'Demokrasi menuntut kolaborasi setelah pemilihan usai.',
+            },
+            langkah: [
+              'Budaya demokrasi Pancasila diwujudkan dengan <b>Memilih secara jujur, menghargai hasil, dan mendukung program terpilih</b>.',
+            ],
+          },
+          {
+            tanya: 'Bentuk nyata bela negara nonfisik yang paling relevan dilakukan pelajar SMP di era digital adalah ....',
+            opsi: [
+              'Memeriksa kebenaran informasi sebelum membagikan berita agar bebas hoaks',
+              'Mengabaikan pelajaran demi bermain gim sepanjang malam',
+              'Mengejek budaya daerah lain di kolom komentar',
+              'Menggunakan karya orang lain tanpa izin',
+            ],
+            kunci: 'Memeriksa kebenaran informasi sebelum membagikan berita agar bebas hoaks',
+            jebakan: {
+              'Mengabaikan pelajaran demi bermain gim sepanjang malam': 'Merugikan diri sendiri dan tidak mencerminkan tanggung jawab pelajar.',
+              'Mengejek budaya daerah lain di kolom komentar': 'Memicu perpecahan antargolongan.',
+              'Menggunakan karya orang lain tanpa izin': 'Melanggar etika dan hak cipta.',
+            },
+            langkah: [
+              'Menjaga ketahanan informasi dan ruang publik sehat dengan <b>Memeriksa kebenaran informasi sebelum membagikan berita agar bebas hoaks</b> adalah wujud bela negara modern.',
+            ],
+          },
+          {
+            tanya: 'Sikap etnosentrisme yang menganggap budaya kelompok sendiri paling unggul perlu dihindari karena dapat menyebabkan ....',
+            opsi: [
+              'Pertukaran kesenian semakin harmonis',
+              'Prasangka dan konflik antarkelompok masyarakat',
+              'Meningkatnya rasa saling menghormati',
+              'Bertambahnya kegiatan gotong royong',
+            ],
+            kunci: 'Prasangka dan konflik antarkelompok masyarakat',
+            jebakan: {
+              'Pertukaran kesenian semakin harmonis': 'Harmoni lahir dari sikap saling menghargai, bukan merasa paling unggul.',
+              'Meningkatnya rasa saling menghormati': 'Etnosentrisme justru menurunkan empati terhadap budaya lain.',
+              'Bertambahnya kegiatan gotong royong': 'Merendahkan kelompok lain menghambat kerja sama.',
+            },
+            langkah: [
+              'Menganggap kelompok sendiri paling benar memicu <b>Prasangka dan konflik antarkelompok masyarakat</b>.',
+            ],
+          },
+          {
+            tanya: 'Salah satu peran penting otonomi daerah dalam kerangka Negara Kesatuan Republik Indonesia (NKRI) adalah ....',
+            opsi: [
+              'Memisahkan daerah dari pemerintahan pusat',
+              'Mempercepat pelayanan publik sesuai kebutuhan potensi lokal',
+              'Menghapus konstitusi nasional di daerah',
+              'Melarang warga antarprovinsi saling berkunjung',
+            ],
+            kunci: 'Mempercepat pelayanan publik sesuai kebutuhan potensi lokal',
+            jebakan: {
+              'Memisahkan daerah dari pemerintahan pusat': 'Otonomi daerah tetap berada dalam satu kesatuan NKRI.',
+              'Menghapus konstitusi nasional di daerah': 'Semua peraturan daerah wajib selaras dengan UUD NRI 1945.',
+              'Melarang warga antarprovinsi saling berkunjung': 'Warga Indonesia bebas bergerak dan bekerja di seluruh wilayah NKRI.',
+            },
+            langkah: [
+              'Otonomi daerah memberi kewenangan terukur untuk <b>Mempercepat pelayanan publik sesuai kebutuhan potensi lokal</b>.',
+            ],
+          },
+          {
+            tanya: 'Ketika melihat teman berkebutuhan khusus kesulitan melewati lorong kelas yang terhalang kursi, tindakan berkeadilan sosial adalah ....',
+            opsi: [
+              'Menyingkirkan kursi agar jalur akses lancar dan membantunya dengan ramah',
+              'Membiarkannya mencari jalan sendiri sambil menertawakan',
+              'Menambah kursi lagi di depan pintu',
+              'Menyalahkannya karena berjalan pelan',
+            ],
+            kunci: 'Menyingkirkan kursi agar jalur akses lancar dan membantunya dengan ramah',
+            jebakan: {
+              'Membiarkannya mencari jalan sendiri sambil menertawakan': 'Bertentangan dengan kemanusiaan dan keadilan sosial.',
+              'Menambah kursi lagi di depan pintu': 'Membahayakan keselamatan teman.',
+              'Menyalahkannya karena berjalan pelan': 'Setiap teman berhak atas lingkungan belajar inklusif.',
+            },
+            langkah: [
+              'Mewujudkan ruang sekolah inklusif berarti <b>Menyingkirkan kursi agar jalur akses lancar dan membantunya dengan ramah</b>.',
+            ],
+          },
+        ],
+      },
     ],
   },
 };
@@ -3635,43 +4337,43 @@ const slugMapel = (nama) =>
     .replace(/\s*\(.*\)/, '')
     .replace(/\s+/g, '-');
 
-// Daftar 6 lab interaktif nyata (100% offline SVG/HTML)
+// Daftar lab interaktif utama (100% offline SVG/HTML)
 const LAB_LIST = [
   {
     id: 'gerhana',
-    judul: 'Lab Gerhana Matahari',
-    mapel: 'IPAS · Kelas 5–6',
-    ket: 'Geser posisi Bulan untuk melihat gerhana sebagian dan gerhana total.',
+    judul: 'Lab Alam',
+    mapel: 'IPAS · Kelas 3–6',
+    ket: 'Simulasi gerhana, jatuh bebas, dan keseimbangan rantai makanan.',
   },
   {
     id: 'pecahan',
-    judul: 'Lab Visualisasi Pecahan',
-    mapel: 'Matematika · Kelas 3–6',
-    ket: 'Atur pembilang dan penyebut untuk melihat hubungan pecahan, desimal, dan persen.',
+    judul: 'Lab Pecahan',
+    mapel: 'Matematika · Kelas 2–6',
+    ket: 'Batang pecahan, gelas ukur, dan potong kue dengan persentase otomatis.',
   },
   {
     id: 'blok',
-    judul: 'Lab Blok Nilai Tempat',
-    mapel: 'Matematika · Kelas 1–4',
-    ket: 'Susun balok ratusan, puluhan, dan satuan untuk membentuk bilangan target.',
+    judul: 'Lab Bangun',
+    mapel: 'Matematika · Kelas 1–6',
+    ket: 'Susun balok nilai tempat dan lipat jaring kubus serta balok.',
   },
   {
     id: 'jam',
-    judul: 'Lab Jam & Waktu',
-    mapel: 'Matematika & Bahasa Inggris · Kelas 2–5',
-    ket: 'Putar jarum jam analog untuk membaca waktu digital dan frasa bahasa Inggrisnya.',
+    judul: 'Lab Jam',
+    mapel: 'Matematika & Bahasa Inggris · Kelas 1–6',
+    ket: 'Putar jarum jam analog untuk membaca waktu dalam bahasa Indonesia dan Inggris.',
   },
   {
     id: 'listrik',
-    judul: 'Lab Rangkaian Listrik',
-    mapel: 'IPAS · Kelas 5–6',
+    judul: 'Lab Listrik',
+    mapel: 'IPAS · Kelas 4–6',
     ket: 'Bandingkan rangkaian seri dan paralel dengan sakelar serta lepas-pasang lampu.',
   },
   {
     id: 'magnet',
-    judul: 'Lab Kutub Magnet',
-    mapel: 'IPAS · Kelas 4–6',
-    ket: 'Balik kutub magnet U/S dan uji benda magnetis maupun nonmagnetis.',
+    judul: 'Lab Magnet',
+    mapel: 'IPAS · Kelas 1–6',
+    ket: 'Balik kutub magnet U/S dan uji 9 benda magnetis maupun nonmagnetis.',
   },
 ];
 
@@ -3711,7 +4413,7 @@ const FAQ = [
   },
   {
     t: 'Apa saja lab interaktif yang sudah bisa dipakai langsung?',
-    j: 'Tersedia enam simulasi langsung: Lab Gerhana Matahari, Lab Visualisasi Pecahan, Lab Blok Nilai Tempat, Lab Jam & Waktu, Lab Rangkaian Listrik, serta Lab Kutub Magnet.',
+    j: 'Tersedia 17 lab interaktif berjenjang untuk PAUD/TK, SD, dan SMP: mulai dari Campur Warna, Bentuk & Pola, Lab Magnet, Lab Jam, Lab Listrik, Lab Pecahan, Lab Bangun, hingga Asam & Basa, Gaya & Tuas, serta Lab Detektif.',
   },
   {
     t: 'Bisa dipakai lewat HP atau tablet?',
@@ -8013,10 +8715,21 @@ const looks = [
   })),
 ];
 const newCosts19 = {orbit:0,laut:8,rimba:10,es:12,nusantara:14,surya:16,prasejarah:16,pertanian:16,bajak:18,robotika:18,kerajaan:20,transportasi:20,laboratorium:22};
+const releaseRank201 = (r) => {
+  const [maj = 1, min = 0] = String(r || '1.0').split('.').map(Number);
+  return maj * 1000 + min;
+};
+const initialOrder201 = Object.fromEntries(looks.map((l, idx) => [l.id, idx]));
 for(const look of looks){
   look.oldCost=look.cost;
   look.cost=newCosts19[look.id] ?? look.cost;
 }
+looks.sort((a, b) => {
+  if (a.cost !== b.cost) return a.cost - b.cost;
+  const relDiff = releaseRank201(a.release) - releaseRank201(b.release);
+  if (relDiff !== 0) return relDiff;
+  return (initialOrder201[a.id] ?? 0) - (initialOrder201[b.id] ?? 0) || a.name.localeCompare(b.name, 'id');
+});
 const storeKey = 'bk_galaksi_v1';
 const validStar = (n) => (Number.isFinite(n) ? Math.max(0, Math.min(3, Math.trunc(n))) : 0);
 function wallet() {
@@ -11329,7 +12042,7 @@ function bgmSync() {
   const activeId = wallet().active.id;
   const h = location.hash || '';
   const inCloset = h.startsWith('#/kostum') || h.startsWith('#/pratinjau');
-  const inFocusPlay = /^#\/(final|studio|tujuan|bab|main|misi|jelajah|ekspedisi|kuis|coba-soal|ujian|latih|urutan|lab|irama|audio-latih)\b/.test(h);
+  const inFocusPlay = /^#\/(final|studio|tujuan|bab|main|misi|jelajah|ekspedisi|kuis|coba-soal|ujian|latih|latihan|urutan|lab|irama|audio-latih)\b/.test(h);
   bgmSetContext(inCloset ? 'closet' : inFocusPlay ? 'focusPlay' : 'explore');
   if (!inCloset) bgmSetLook(activeId, false);
   if (!bgmEnabled() || bgm.pausedByHost || document.hidden) {
@@ -11425,35 +12138,119 @@ function bgmInit() {
 }
 
 // A single playback token owns the music duck. Old audio callbacks must never release a later one.
-function narrate200(text,file,rate=.94){
- const s=settings(),volume=level19('voice',s)/100;
- if(!text||s.focus||s.voice===false||!volume||document.hidden)return false;
- stopVoice();
- const run=voiceRun200;
- const end=()=>{if(run===voiceRun200){bgmDuck(false);mp3State.voiceEl=null}};
- const fallback=()=>{
-   if(run!==voiceRun200)return;
-   const normal=text.replace(/<[^>]+>/g,' ').replaceAll(' + ',' ditambah ').replace(/(\d)\s*[-−]\s*(?=\d)/g,'$1 dikurangi ')
-    .replace(/(\d)\s*[x×]\s*(?=\d)/gi,'$1 kali ').replaceAll('÷',' dibagi ').replaceAll('____',' titik titik ');
-   if(window.KokoDevice){
-     const native=KokoDevice.platform==='android'?KokoDevice.speakNeural:KokoDevice.say;
-     Promise.resolve(native(normal,{rate,volume})).catch(()=>{if(run===voiceRun200)toast('Suara luring belum dapat diputar.')}).finally(end);
-   }else if(window.speechSynthesis){
-     const u=new SpeechSynthesisUtterance(normal);
-     Object.assign(u,{lang:'id-ID',rate,pitch:.94,volume,onend:end,onerror:end});
-     speechSynthesis.speak(u);
-   }else end();
- };
- bgmDuck(true,Math.max(16000,text.length*160));
- if(file&&voiceFiles200[file]&&typeof embedded!=='object'){
-   const v=new Audio(assetPath('voice/'+voiceFiles200[file]));
-   mp3State.voiceEl=v;v.volume=volume;v.onended=end;
-   let failed=false;
-   const fail=()=>{if(failed||run!==voiceRun200)return;failed=true;mp3State.voiceEl=null;fallback()};
-   v.onerror=fail;
-   v.play().catch(e=>{if(e.name==='NotAllowedError')end();else fail()});
- }else fallback();
- return true;
+function pickAlternateIdVoice201() {
+  if (!window.speechSynthesis?.getVoices) return null;
+  const voices = speechSynthesis.getVoices().filter((v) => /^id\b/i.test(v.lang));
+  if (voices.length < 2) return null;
+  return voices.find((v) => !v.default) || voices[1] || null;
+}
+function narrate200(text, file, rate = 0.95, opts = {}) {
+  const s = settings(),
+    volume = level19('voice', s) / 100;
+  if (!text || s.focus || s.voice === false || !volume || document.hidden) return false;
+  if (!opts.keepRun) stopVoice();
+  const run = voiceRun200;
+  const role = opts.role || 'question';
+  const pitch = Number.isFinite(opts.pitch) ? opts.pitch : role === 'koko-hint' ? 1.12 : 1.0;
+  const effRate = Number.isFinite(rate) ? rate : role === 'koko-hint' ? 1.02 : 0.95;
+  window.__bkLastVoice201 = { role, file: file || null, rate: effRate, pitch, text: String(text).slice(0, 120), ts: Date.now() };
+  const end = () => {
+    if (run === voiceRun200) {
+      bgmDuck(false);
+      mp3State.voiceEl = null;
+      if (typeof opts.onDone === 'function') opts.onDone();
+    }
+  };
+  const fallback = () => {
+    if (run !== voiceRun200) return;
+    const normal = text
+      .replace(/<[^>]+>/g, ' ')
+      .replaceAll(' + ', ' ditambah ')
+      .replace(/(\d)\s*[-−]\s*(?=\d)/g, '$1 dikurangi ')
+      .replace(/(\d)\s*[x×]\s*(?=\d)/gi, '$1 kali ')
+      .replaceAll('÷', ' dibagi ')
+      .replaceAll('____', ' titik titik ');
+    if (window.KokoDevice) {
+      const native = KokoDevice.platform === 'android' ? KokoDevice.speakNeural : KokoDevice.say;
+      Promise.resolve(native(normal, { rate: effRate, pitch, volume, role }))
+        .catch(() => {
+          if (run === voiceRun200) toast('Suara luring belum dapat diputar.');
+        })
+        .finally(end);
+    } else if (window.speechSynthesis) {
+      const u = new SpeechSynthesisUtterance(normal);
+      const alt = role === 'koko-hint' ? pickAlternateIdVoice201() : null;
+      if (alt) u.voice = alt;
+      Object.assign(u, { lang: 'id-ID', rate: effRate, pitch, volume, onend: end, onerror: end });
+      speechSynthesis.speak(u);
+    } else end();
+  };
+  bgmDuck(true, Math.max(16000, text.length * 160));
+  if (file && voiceFiles200[file] && typeof embedded !== 'object') {
+    const v = new Audio(assetPath('voice/' + voiceFiles200[file]));
+    mp3State.voiceEl = v;
+    v.volume = volume;
+    v.onended = end;
+    let failed = false;
+    const fail = () => {
+      if (failed || run !== voiceRun200) return;
+      failed = true;
+      mp3State.voiceEl = null;
+      fallback();
+    };
+    v.onerror = fail;
+    v.play().catch((e) => {
+      if (e.name === 'NotAllowedError') end();
+      else fail();
+    });
+  } else fallback();
+  return true;
+}
+const KOKO_HINT_CLIPS_201 = ['suara-coba-1.m4a', 'suara-coba-2.m4a', 'suara-peta-6.m4a'];
+let kokoHintIdx201 = 0;
+function speakKokoHelp201(hintText) {
+  const s = settings(),
+    volume = level19('voice', s) / 100;
+  if (s.focus || s.voice === false || !volume || document.hidden) return false;
+  stopVoice();
+  const run = voiceRun200;
+  const clip = KOKO_HINT_CLIPS_201[kokoHintIdx201++ % KOKO_HINT_CLIPS_201.length];
+  const cleanHint = String(hintText || '').replace(/<[^>]+>/g, ' ').trim();
+  const speakDynamic = () => {
+    if (run !== voiceRun200 || !cleanHint) return;
+    setTimeout(() => {
+      if (run !== voiceRun200) return;
+      narrate200(cleanHint, null, 1.02, { role: 'koko-hint', pitch: 1.12, keepRun: true });
+    }, 180);
+  };
+  window.__bkLastVoice201 = { role: 'koko-hint', clip, rate: 1.02, pitch: 1.12, text: cleanHint.slice(0, 120), ts: Date.now() };
+  if (voiceFiles200[clip] && typeof embedded !== 'object') {
+    bgmDuck(true, Math.max(16000, cleanHint.length * 160 + 5500));
+    const v = new Audio(assetPath('voice/' + voiceFiles200[clip]));
+    mp3State.voiceEl = v;
+    v.volume = volume;
+    let done = false;
+    const next = () => {
+      if (done || run !== voiceRun200) return;
+      done = true;
+      mp3State.voiceEl = null;
+      if (cleanHint) speakDynamic();
+      else bgmDuck(false);
+    };
+    v.onended = next;
+    v.onerror = next;
+    v.play().catch((e) => {
+      if (e.name === 'NotAllowedError') {
+        if (run === voiceRun200) bgmDuck(false);
+      } else next();
+    });
+    return true;
+  }
+  return narrate200(cleanHint || 'Pelan-pelan saja, Koko menemanimu!', null, 1.02, {
+    role: 'koko-hint',
+    pitch: 1.12,
+    keepRun: true,
+  });
 }
 
 // js/expeditions.js
@@ -12341,15 +13138,123 @@ const iconsBySubject = {
   'bahasa-inggris': 'languages',
   'pendidikan-pancasila': 'landmark',
 };
+const SUBJECT_FILTER_201 = [
+  { key: 'matematika', stop: 'angka', label: 'Matematika' },
+  { key: 'ipas', stop: 'sains', label: 'IPAS & Sains' },
+  { key: 'bahasa-indonesia', stop: 'kata', label: 'Bahasa Indonesia' },
+  { key: 'bahasa-inggris', stop: 'explorer', label: 'Bahasa Inggris' },
+  { key: 'pendidikan-pancasila', stop: 'harmoni', label: 'Pendidikan Pancasila' },
+];
+function subjectPool201(grade, subjectKey) {
+  const info = SUBJECT_FILTER_201.find((s) => s.key === subjectKey);
+  if (!info) return [];
+  const seen = new Set();
+  const pool = [];
+  const pushUnique = (q) => {
+    if (!q || !q.tanya || !Array.isArray(q.opsi) || !q.kunci) return;
+    const norm = String(q.tanya).toLowerCase().replace(/\s+/g, ' ').trim();
+    if (seen.has(norm)) return;
+    seen.add(norm);
+    pool.push(q);
+  };
+  if (typeof bank19 === 'object' && bank19) {
+    for (const look of looks) {
+      const key = `G-v19-${look.id}-${info.stop}-${grade}`;
+      const list = bank19[key];
+      if (Array.isArray(list)) list.forEach(pushUnique);
+    }
+  }
+  const mod = MAPEL_MODUL[subjectKey];
+  if (mod && grade >= 1) {
+    for (const b of mod.bab) {
+      if (
+        (b.kelas && b.kelas !== grade) ||
+        (b.pemula && grade > 2) ||
+        (b.minKelas && grade < b.minKelas) ||
+        (b.maxKelas && grade > b.maxKelas)
+      )
+        continue;
+      if (Array.isArray(b.soal)) b.soal.forEach(pushUnique);
+    }
+  }
+  return pool;
+}
+function renderClassFilter201(defaultGrade) {
+  const g = Number.isInteger(defaultGrade) && defaultGrade >= 0 && defaultGrade <= 9 ? defaultGrade : profile().kelas ?? 3;
+  return `<section class="sheet filterPractice201" aria-label="Latihan per jenjang dan mata pelajaran">
+    <div class="filterHead201">${ico('list-checks', 22)}<div><h2>Latihan sesuai jenjang &amp; mapel</h2><p>Pilih kelas dan mata pelajaran, lalu langsung mulai berlatih.</p></div></div>
+    <div class="filterGrid201">
+      <label>Jenjang / Kelas<select id="filterGrade201">${Array.from({ length: 10 }, (_, k) => `<option value="${k}" ${k === g ? 'selected' : ''}>${label(k)}</option>`).join('')}</select></label>
+      <label>Mata pelajaran<select id="filterMapel201">${SUBJECT_FILTER_201.map((s) => `<option value="${s.key}">${esc(s.label)}</option>`).join('')}</select></label>
+    </div>
+    <div class="filterFoot201">
+      <small id="filterCount201"></small>
+      <button type="button" class="btn primary" id="startFiltered201">${ico('play', 18)} Mulai Latihan</button>
+    </div>
+  </section>`;
+}
+function bindClassFilter201() {
+  const gSel = $('#filterGrade201');
+  const mSel = $('#filterMapel201');
+  const cnt = $('#filterCount201');
+  const btn = $('#startFiltered201');
+  if (!gSel || !mSel || !btn) return;
+  const sync = () => {
+    const g = Number(gSel.value);
+    const total = subjectPool201(g, mSel.value).length;
+    if (cnt) cnt.textContent = total + ' soal tersedia · paket 10 soal acak';
+  };
+  gSel.onchange = sync;
+  mSel.onchange = sync;
+  btn.onclick = () => {
+    location.hash = '#/latihan/' + Number(gSel.value) + '/' + mSel.value;
+  };
+  sync();
+}
+function filteredPractice201(gradeArg, subjectKey) {
+  const g = Number(gradeArg);
+  const info = SUBJECT_FILTER_201.find((s) => s.key === subjectKey);
+  if (!Number.isInteger(g) || g < 0 || g > 9 || !info) return missing();
+  const pool = subjectPool201(g, subjectKey);
+  if (!pool.length) return missing();
+  const pickPack = () => {
+    const arr = pool.slice();
+    for (let j = arr.length - 1; j > 0; j--) {
+      const k = Math.floor(Math.random() * (j + 1));
+      [arr[j], arr[k]] = [arr[k], arr[j]];
+    }
+    return arr.slice(0, Math.min(10, arr.length));
+  };
+  const meta = {
+    key: `latihan-${g}-${subjectKey}`,
+    title: `${info.label} · ${label(g)}`,
+    href: `latihan/${g}/${subjectKey}`,
+    grade: g,
+  };
+  page(
+    meta.title,
+    `Latihan terfilter dari ${pool.length} soal ${info.label} untuk ${label(g)}.`,
+    '<div id="practice" class="sheet workspace"></div>',
+    back('kelas/' + g, label(g)),
+    'narrow',
+  );
+  const el = $('#practice');
+  const run = () => {
+    const st = session();
+    training(el, pickPack(), meta, st, () => resultBox(el, st.result, meta, run));
+  };
+  run();
+}
 function classes(arg) {
   const p = profile(),
     history = prog();
   if (arg === undefined || arg === 'sd' || arg === 'smp') {
     const title = arg === 'sd' ? 'Sekolah Dasar' : arg === 'smp' ? 'SMP' : 'Pilih kelasmu';
+    const defGrade = arg === 'sd' ? Math.min(6, Math.max(1, p.kelas || 3)) : arg === 'smp' ? Math.max(7, p.kelas || 7) : p.kelas ?? 3;
     page(
       title,
       'Pilih kelas untuk melihat materi dan memulai latihan.',
-      `<div class="classPicker">${groupNames
+      `${renderClassFilter201(defGrade)}<div class="classPicker">${groupNames
         .map((g, i) => {
           if (arg && g !== title) return '';
           const items = !i
@@ -12364,6 +13269,7 @@ function classes(arg) {
         )}</div><div class="actions">${link('ujian', 'Latihan ujian SD dan SMP', 'list-checks', 'soft')}</div>`,
       arg ? back('kelas', 'Semua kelas') : back('', 'Beranda'),
     );
+    bindClassFilter201();
     return;
   }
   const n = Number(arg);
@@ -12373,7 +13279,7 @@ function classes(arg) {
     page(
       stage?.jenjang || 'PAUD & TK',
       'Pilih satu permainan. Ajak pendamping untuk membaca bersama.',
-      `<div class="columns ${stage ? 'single' : ''}">${KELAS_TK.filter((t) => !stage || t === stage)
+      `${renderClassFilter201(0)}<div class="columns ${stage ? 'single' : ''}">${KELAS_TK.filter((t) => !stage || t === stage)
         .map(
           (t, i) =>
             `<section class="sheet subject"><h2>${img(['abc', 'planet', 'bintang'][i])} ${t.jenjang} · ${t.usia}</h2>${t.aktivitas.map((a, j) => listLink('main/' + t.id + '/' + j, a, history['PAUD-' + t.id + j])).join('')}</section>`,
@@ -12381,6 +13287,7 @@ function classes(arg) {
         .join('')}</div>`,
       stage ? back('kelas/0', 'Semua aktivitas') : back('kelas', 'Semua kelas'),
     );
+    bindClassFilter201();
     return;
   }
   const item = grades.find((g) => g.kelas === n);
@@ -12390,6 +13297,7 @@ function classes(arg) {
     label(n),
     'Mulai dari topik kelasmu atau pilih materi lain di bawah.',
     `<a href="#/bab/${n}/matematika/${mainIndex + n - 1}" class="featureLesson">${img(n < 3 ? 'abc' : n < 7 ? 'tas' : 'teropong')}<span><b>${start.judul}</b><small>Matematika · ${start.soal.length} soal</small></span>${mark(history['K' + n + '-matematika-' + (mainIndex + n - 1)])}</a>
+ ${renderClassFilter201(n)}
  <h2 class="sectionTitle">Materi tambahan</h2><div class="columns">${item.mapel
    .map((name) => {
      const key = slugMapel(name);
@@ -12412,6 +13320,7 @@ function classes(arg) {
    .join('')}</div><div class="actions">${link('ujian', 'Latihan ujian', 'list-checks', 'soft')}</div>`,
     back('kelas', 'Semua kelas'),
   );
+  bindClassFilter201();
 }
 
 const meter = (pos, len) =>
@@ -12479,6 +13388,7 @@ function training(el, items, meta, state, done) {
   <div class="taskFoot">
    ${prev === undefined ? `<span>${ico('lightbulb', 18)} Pilih satu jawaban.</span>` : ''}
    ${!correct && prev !== undefined && !revealed ? `<button class="textBtn" id="show">${ico('eye', 19)} Lihat pembahasan</button>` : ''}
+   <button type="button" class="textBtn" id="kokoHelp201">${ico('sparkles', 18)} Bantuan Koko</button>
    ${correct || revealed ? `<button class="btn primary" id="next">${i === items.length - 1 ? 'Lihat hasil' : 'Soal berikutnya'} ${ico('arrow-right')}</button>` : ''}
   </div></div>`;
   if (s.art?.includes('apple')) {
@@ -12489,15 +13399,27 @@ function training(el, items, meta, state, done) {
   const speakBtn = $('#speak', el);
   if (!(window.KokoDevice || 'speechSynthesis' in window)) speakBtn.hidden = true;
   const file200=index200>=0&&grade200===0?'paud-'+key+'-'+(index200+1)+'.m4a':null;
-  speakBtn.onclick=()=>narrate200(s.tanya+(file200||s.choiceArt?'':' Pilih antara '+s.opsi.join(', ')),file200);
+  speakBtn.onclick=()=>narrate200(s.tanya+(file200||s.choiceArt?'':' Pilih antara '+s.opsi.join(', ')),file200,0.95,{role:'question',pitch:1.0});
+  const hintSpeechText = s.hint || s.langkah?.[0]?.replace(/<[^>]+>/g, '') || '';
+  const helpBtn = $('#kokoHelp201', el);
+  if (helpBtn) {
+    helpBtn.onclick = () => {
+      const ko = $('.task .liveKo', el);
+      if (ko) {
+        setKoMood(ko.parentElement, ko.dataset.mood === 'wave' ? 'happy' : 'wave');
+        burst(ko);
+      }
+      speakKokoHelp201(hintSpeechText);
+    };
+  }
   if(lab200)$('#tryLab200',el).onclick=()=>openMini200(lab200,s.tanya);
   if(case200)$$('.case200 details',el).forEach((card,k)=>card.ontoggle=()=>{
     if(!card.isConnected)return;
     state.clues??={};state.clues[i]??={};state.clues[i][k]=card.open;
   });
   $$('.task .liveKo',el).forEach(ko=>{
-    ko.removeAttribute('aria-hidden');ko.tabIndex=0;ko.setAttribute('role','button');ko.setAttribute('aria-label','Sapa Koko');
-    ko.onclick=()=>{setKoMood(ko.parentElement,ko.dataset.mood==='wave'?'happy':'wave');burst(ko);narrate200(s.hint||s.tanya)};
+    ko.removeAttribute('aria-hidden');ko.tabIndex=0;ko.setAttribute('role','button');ko.setAttribute('aria-label','Bantuan Koko');
+    ko.onclick=()=>{setKoMood(ko.parentElement,ko.dataset.mood==='wave'?'happy':'wave');burst(ko);speakKokoHelp201(hintSpeechText)};
     ko.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();ko.click()}};
   });
   const choices = $$('[data-opt]', el);
@@ -12540,6 +13462,11 @@ function training(el, items, meta, state, done) {
   if ($('#next', el))
     $('#next', el).onclick = () => {
       stopVoice();
+      state.counted201 ??= {};
+      if (!state.counted201[i]) {
+        state.counted201[i] = true;
+        if (typeof recordWebSolvedQuestion201 === 'function') recordWebSolvedQuestion201();
+      }
       if (i + 1 < items.length) {
         state.pos++;
         training(el, items, meta, state, done);
@@ -12866,7 +13793,10 @@ function exam(code) {
     stopExam();
     deadline = 0;
     const title = 'Latihan ' + code;
-    items.forEach((q, j) => logChoice({ title, href: 'ujian/' + code }, q, j, q.kunci === answers[j]));
+    items.forEach((q, j) => {
+      logChoice({ title, href: 'ujian/' + code }, q, j, q.kunci === answers[j]);
+      if (answers[j] && typeof recordWebSolvedQuestion201 === 'function') recordWebSolvedQuestion201();
+    });
     const st = earn(
       'ujian-' + code,
       title,
@@ -14522,13 +15452,26 @@ function showChildren(boot = false) {
       })
       .join('')}</div>
   <div class="familyLinks"><button class="btn soft" id="newChild">${ico('plus')}Tambah profil</button>
+  ${!hasSavedProfile19() || window.KokoDevice ? `<button class="btn sun" id="importWebDialogBtn201" type="button">${ico('file-text', 18)}Punya data dari Web? Muat File Profil</button><input hidden type="file" accept=".json,application/json" id="dialogImportFile201">` : ''}
   ${hasMaster ? '' : `<button class="textBtn" id="unlockMaster">${ico('sparkles', 18)}Mode Master Koko</button>`}
-  <button class="textBtn" id="familyManager">${ico('lock', 19)}Area Orang Tua</button></div>`,
+  <button class="textBtn" id="familyManager">${ico('lock', 19)}Area Orang Tua</button></div>
+  <p class="familyError" id="dialogImportStatus201" role="status"></p>`,
     true,
     boot,
   );
   $$('[data-switch]').forEach((b) => (b.onclick = () => b.dataset.switch==='master-koko' ? parentGate(()=>switchChild('master-koko'),boot) : switchChild(b.dataset.switch)));
   if ($('#unlockMaster')) $('#unlockMaster').onclick = () => parentGate(activateMasterProfile,boot);
+  if ($('#importWebDialogBtn201')) {
+    const fIn = $('#dialogImportFile201');
+    const st = $('#dialogImportStatus201');
+    $('#importWebDialogBtn201').onclick = () => fIn.click();
+    fIn.onchange = async () => {
+      const f = fIn.files?.[0];
+      fIn.value = '';
+      if (!f) return;
+      await importWebProfileFile201(f, { direct: !hasSavedProfile19(), statusEl: st });
+    };
+  }
   $('#newChild').onclick = () => parentGate(() => editChild(), boot);
   $('#familyManager').onclick = () => parentGate(managerPanel, boot);
 }
@@ -14775,9 +15718,29 @@ function bindFamily() {
 
 
 // Data ekspor hanya memuat kemajuan belajar, bukan isi aplikasi atau data lain di perangkat.
-function collectLearning() {
-  const state = wallet();
+function collectSlotLearning201(slotData) {
+  const bestRaw = slotData?.bk_galaksi_v1?.best || {};
+  const boughtRaw = slotData?.bk_galaksi_v1?.bought || { orbit: 0 };
+  const rawActive = slotData?.bk_galaksi_v1?.active === 'batik' ? 'nusantara' : slotData?.bk_galaksi_v1?.active;
+  const activeId = looks.some((l) => l.id === rawActive && Object.hasOwn(boughtRaw, l.id)) ? rawActive : 'orbit';
   return {
+    format: 'bintang-kelas',
+    version: 2,
+    history: Array.isArray(slotData?.bk_coach_v1) ? slotData.bk_coach_v1 : [],
+    profile: slotData?.bk_profil_v1 || { nama: '', kelas: 3 },
+    options: slotData?.bk_options_v2 || { sound: false },
+    scores: slotData?.bk_progres_v1 || {},
+    bag: { active: activeId, best: bestRaw, bought: { orbit: 0, ...boughtRaw } },
+    daily: slotData?.bk_daily_v1 || null,
+    medals: slotData?.bk_finals_v1 || {},
+    house: rooms114(slotData?.bk_house_v1 || {}),
+    relics: slotData?.bk_relics_v1 || {},
+    last: slotData?.bk_last || null,
+  };
+}
+function collectLearning(includeFamily = false) {
+  const state = wallet();
+  const payload = {
     format: 'bintang-kelas',
     version: 2,
     history: read(historyKey, []),
@@ -14786,27 +15749,51 @@ function collectLearning() {
     scores: prog(),
     bag: { active: state.active.id, best: state.best, bought: state.bought },
     daily: read('bk_daily_v1', null),
-    medals: read(finalKey,{}),
-    house: rooms114(read(houseKey114,{})),
+    medals: read(finalKey, {}),
+    house: rooms114(read(houseKey114, {})),
     relics: read('bk_relics_v1', {}),
     last: read('bk_last', null),
   };
+  const f = includeFamily ? getFamily() : null;
+  if (f && Array.isArray(f.children) && f.children.length > 1) {
+    payload.family = {
+      activeId: f.active,
+      children: f.children
+        .filter((c) => c && c.id !== 'master-koko')
+        .map((c) => ({
+          id: c.id,
+          ...collectSlotLearning201(c.id === f.active ? {
+            bk_coach_v1: payload.history,
+            bk_profil_v1: payload.profile,
+            bk_options_v2: payload.options,
+            bk_progres_v1: payload.scores,
+            bk_galaksi_v1: payload.bag,
+            bk_daily_v1: payload.daily,
+            bk_finals_v1: payload.medals,
+            bk_house_v1: payload.house,
+            bk_relics_v1: payload.relics,
+            bk_last: payload.last,
+          } : c.data),
+        })),
+    };
+  }
+  return payload;
 }
-function mergeLearning(raw) {
+function mergeLearning(raw, baseOwn = null) {
   const assert = (ok) => {
     if (!ok) throw Error('Cadangan tidak cocok. Gunakan berkas JSON dari Bintang Kelas.');
   };
   const obj = (o) => o && typeof o === 'object' && !Array.isArray(o);
   const whole = (n, limit) => Number.isSafeInteger(n) && n >= 0 && n <= limit;
   const keyOk = (k) =>
-    /^(?:K[0-9]-[a-z-]+-[0-9]+|(?:N|G|A)-[A-Za-z0-9-]{1,64}|PAUD-[a-z0-9-]+|kuis-[0-9]|ujian-[A-Za-z0-9-]+|irama|audio-[a-z0-9-]+)$/.test(
+    /^(?:K[0-9]-[a-z-]+-[0-9]+|latihan-[0-9]-[a-z-]+|(?:N|G|A)-[A-Za-z0-9-]{1,64}|PAUD-[a-z0-9-]+|kuis-[0-9]|ujian-[A-Za-z0-9-]+|irama|audio-[a-z0-9-]+)$/.test(
       k,
     );
   assert(obj(raw) && raw.format === 'bintang-kelas' && [1, 2].includes(raw.version));
   const { profile: who, options, scores, bag, last } = raw;
   assert(obj(who) && typeof who.nama === 'string' && who.nama.length <= 50 && whole(who.kelas, 9));
   assert(obj(options) && obj(scores) && obj(bag) && obj(bag.best) && obj(bag.bought));
-  const own = collectLearning(),
+  const own = baseOwn || collectLearning(),
     merged = { ...own.scores },
     best = { ...own.bag.best },
     bought = { ...own.bag.bought };
@@ -14832,7 +15819,7 @@ function mergeLearning(raw) {
     if (r.href !== undefined) {
       assert(
         typeof r.href === 'string' &&
-          /^(?:urutan|irama|audio-latih|(?:bab|main|kuis|ujian|misi|jelajah|tujuan|ekspedisi|latih)\/[a-zA-Z0-9/-]{1,120})$/.test(
+          /^(?:urutan|irama|audio-latih|(?:bab|main|kuis|ujian|misi|jelajah|tujuan|ekspedisi|latih|latihan)\/[a-zA-Z0-9/-]{1,120})$/.test(
             r.href,
           ),
       );
@@ -14961,49 +15948,86 @@ function authorizeRestore() {
     familyDialog().addEventListener('close', () => resolve(false), { once: true });
   });
 }
-function bindTransfer() {
-  const field = $('#loadBackup'),
-    status = $('#backupResult');
-  $('#saveBackup').onclick = () =>
-    guardAction(async () => {
-      status.textContent = '';
-      try {
-        const data = JSON.stringify(collectLearning());
-        if (window.KokoDevice) {
-          await window.KokoDevice.save(data);
-        } else {
-          const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'Bintang-Kelas-' + new Date().toISOString().slice(0, 10) + '.json';
-          document.body.append(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 30000);
-        }
-        status.textContent = 'Cadangan dibuat. Simpan di tempat pribadi.';
-      } catch (e) {
-        status.textContent =
-          e.code === 'CANCEL' ? 'Penyimpanan dibatalkan.' : 'Cadangan belum tersimpan. Coba lagi.';
-      }
-    });
-  $('#chooseBackup').onclick = () => field.click();
-  field.onchange = async () => {
-    const file = field.files?.[0];
-    field.value = '';
-    if (!file) return;
-    status.textContent = '';
+function exportProfileBackup201(statusEl = null, { includeFamily = false } = {}) {
+  return guardAction(async () => {
+    if (statusEl) statusEl.textContent = '';
     try {
-      if (file.size > 1048576) throw Error('Ukuran cadangan terlalu besar.');
-      let raw;
-      try {
-        raw = JSON.parse(await file.text());
-      } catch {
-        throw Error('Berkas tidak dapat dibaca. Gunakan cadangan JSON.');
+      const data = JSON.stringify(collectLearning(includeFamily));
+      if (window.KokoDevice) {
+        await window.KokoDevice.save(data);
+      } else {
+        const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Bintang-Kelas-' + new Date().toISOString().slice(0, 10) + '.json';
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
       }
-      const who = getFamily()?.active;
-      if (protectedFamily() && !(await authorizeRestore())) return;
-      if (getFamily()?.active !== who || $('#profil').hidden) return;
+      if (statusEl) statusEl.textContent = 'Cadangan dibuat. Simpan di tempat pribadi.';
+      else toast('File Profil tersimpan! Simpan berkas JSON ini untuk dimuat di APK.');
+    } catch (e) {
+      const msg =
+        e.code === 'CANCEL' ? 'Penyimpanan dibatalkan.' : 'Cadangan belum tersimpan. Coba lagi.';
+      if (statusEl) statusEl.textContent = msg;
+      else toast(msg);
+    }
+  });
+}
+async function importWebProfileFile201(file, { direct = false, statusEl = null, requireProfileOpen = false } = {}) {
+  if (!file) return false;
+  if (statusEl) statusEl.textContent = '';
+  try {
+    if (file.size > 1048576) throw Error('Ukuran cadangan terlalu besar.');
+    let raw;
+    try {
+      raw = JSON.parse(await file.text());
+    } catch {
+      throw Error('Berkas tidak dapat dibaca. Gunakan cadangan JSON.');
+    }
+    const who = getFamily()?.active;
+    if (protectedFamily() && !(await authorizeRestore())) return false;
+    if (requireProfileOpen && (getFamily()?.active !== who || $('#profil').hidden)) return false;
+
+    const emptyBase = () => ({
+      format: 'bintang-kelas',
+      version: 2,
+      history: [],
+      profile: { nama: '', kelas: 3 },
+      options: { sound: false },
+      scores: {},
+      bag: { active: 'orbit', best: {}, bought: { orbit: 0 } },
+      daily: null,
+      medals: {},
+      house: rooms114({}),
+      relics: {},
+      last: null,
+    });
+    const isFresh = !hasSavedProfile19() && !protectedFamily();
+    const hasMulti = Array.isArray(raw?.family?.children) && raw.family.children.length > 1;
+    let saved = true;
+
+    if (hasMulti && isFresh) {
+      const seenNames = new Set();
+      const children = [];
+      for (let idx = 0; idx < raw.family.children.length; idx++) {
+        const entry = raw.family.children[idx];
+        const mergedChild = mergeLearning(entry, emptyBase());
+        const nm = (mergedChild.bk_profil_v1.nama || '').toLowerCase();
+        if (nm && seenNames.has(nm)) continue;
+        if (nm) seenNames.add(nm);
+        const cid = typeof entry.id === 'string' && /^[a-zA-Z0-9_-]{1,32}$/.test(entry.id)
+          ? entry.id
+          : 'anak-' + (idx + 1);
+        children.push({ id: cid, data: mergedChild });
+      }
+      if (!children.length) throw Error('Cadangan keluarga kosong.');
+      const activeId = children.some((c) => c.id === raw.family.activeId)
+        ? raw.family.activeId
+        : children[0].id;
+      saved = saveFamily({ active: activeId, children });
+    } else {
       const data = mergeLearning(raw);
       if (
         data.bk_profil_v1.nama &&
@@ -15017,6 +16041,7 @@ function bindTransfer() {
           'Cadangan ini memakai nama profil lain. Pilih profil anak yang sesuai sebelum memulihkan.',
         );
       if (
+        !(direct && isFresh) &&
         !confirm(
           'Profil saat ini adalah ' +
             (profile().nama || 'Penjelajah') +
@@ -15027,8 +16052,7 @@ function bindTransfer() {
             ' hasil? Nilai terbaik dan kostum digabung. Nama, kelas, kostum aktif, dan pengaturan akan mengikuti cadangan.',
         )
       )
-        return;
-      let saved = true;
+        return false;
       const f = getFamily();
       if (f)
         saved = saveFamily({
@@ -15036,19 +16060,38 @@ function bindTransfer() {
           children: f.children.map((c) => (c.id === who ? { ...c, data: { ...c.data, ...data } } : c)),
         });
       else for (const [key, value] of Object.entries(data)) saved = write(key, value) && saved;
-      await window.KokoDevice?.flush();
-
-      window.dispatchEvent(new Event('bk-change'));
-      if (location.hash === '#/') window.dispatchEvent(new Event('hashchange'));
-      else location.hash = '#/';
-      toast(
-        saved
-          ? 'Cadangan dipulihkan. Lihat hasil di Progres.'
-          : 'Data sementara. Penyimpanan perangkat dibatasi.',
-      );
-    } catch (error) {
-      status.textContent = error.message || 'Cadangan gagal dibaca.';
     }
+    await window.KokoDevice?.flush();
+    closeFamily();
+    applyLook();
+    window.dispatchEvent(new Event('bk-change'));
+    if (location.hash === '#/') window.dispatchEvent(new Event('hashchange'));
+    else location.hash = '#/';
+    toast(
+      saved
+        ? direct && isFresh
+          ? 'File Profil dari Web berhasil dimuat!'
+          : 'Cadangan dipulihkan. Lihat hasil di Progres.'
+        : 'Data sementara. Penyimpanan perangkat dibatasi.',
+    );
+    return true;
+  } catch (error) {
+    const msg = error.message || 'Cadangan gagal dibaca.';
+    if (statusEl) statusEl.textContent = msg;
+    else toast(msg);
+    return false;
+  }
+}
+function bindTransfer() {
+  const field = $('#loadBackup'),
+    status = $('#backupResult');
+  $('#saveBackup').onclick = () => exportProfileBackup201(status);
+  $('#chooseBackup').onclick = () => field.click();
+  field.onchange = async () => {
+    const file = field.files?.[0];
+    field.value = '';
+    if (!file) return;
+    await importWebProfileFile201(file, { direct: false, statusEl: status, requireProfileOpen: true });
   };
 }
 
@@ -76399,8 +77442,23 @@ function renderProfile19(){
     };
     sync();
   }
-  $$('#profil .profileAlbum, #profil .storyLinks114').forEach(node=>node.remove());
-  $('#activeKid').insertAdjacentHTML('afterend',storyLinks114(look,selectedGrade())+'<a href="#/medali" class="albumLink profileAlbum">'+ico('award',19)+' Album medali · '+medalsCount(selectedGrade())+'/'+looks.length+'</a>');
+  $$('#profil .profileAlbum, #profil .storyLinks114, #profil .webImportCard201').forEach(node=>node.remove());
+  const showImportCard = !hasSavedProfile19();
+  const importBannerHtml = showImportCard
+    ? `<section class="sheet webImportCard201" id="webImportCard201"><div><strong>${ico('download', 19)} Punya data dari Web?</strong><small>Muat File Profil (.json) dari versi Web agar bintang, kostum, dan progresmu langsung terbawa.</small></div><button type="button" class="btn sun" id="webImportProfileBtn">${ico('file-text', 18)} Muat File Profil</button><input hidden type="file" accept=".json,application/json" id="webImportFile201"><p id="webImportStatus201" role="status"></p></section>`
+    : '';
+  $('#activeKid').insertAdjacentHTML('afterend',importBannerHtml+storyLinks114(look,selectedGrade())+'<a href="#/medali" class="albumLink profileAlbum">'+ico('award',19)+' Album medali · '+medalsCount(selectedGrade())+'/'+looks.length+'</a>');
+  if (showImportCard) {
+    const fileInput = $('#webImportFile201', view);
+    const statusEl = $('#webImportStatus201', view);
+    $('#webImportProfileBtn', view).onclick = () => fileInput.click();
+    fileInput.onchange = async () => {
+      const f = fileInput.files?.[0];
+      fileInput.value = '';
+      if (!f) return;
+      await importWebProfileFile201(f, { direct: true, statusEl });
+    };
+  }
   $('#soundFx').checked=!!s.sound;
   const rows=[['music','Musik latar','bgMusic'],['voice','Suara Koko','kokoVoice'],['effect','Efek suara','soundFx']];
   const mixer=$('#mixer19');
@@ -76604,9 +77662,9 @@ function labGallery200(){
  const levels={paud:'PAUD & TK',sd:'SD Kelas 1–6',smp:'SMP Kelas 7–9'};
  const show=key=>{
    const labs=labPlan.labs[key];
-   $('.levels200').innerHTML=Object.keys(levels).map(k=>`<button type="button" data-level="${k}" aria-pressed="${k===key}">${levels[k]} (${labPlan.labs[k].length})</button>`).join('');
+   $('.levels200').innerHTML=Object.keys(levels).map(k=>`<button type="button" data-level="${k}" aria-pressed="${k===key}"><span>${levels[k]}</span><small class="lvlCount201">· ${labPlan.labs[k].length} lab</small></button>`).join('');
    $$('.levels200 button').forEach(b=>b.onclick=()=>show(b.dataset.level));
-   $('.labChooser').innerHTML=labs.map(l=>`<a href="#/lab/${legacyLab200[l.id]||l.id}" data-lab="${l.id}">${img(labArt200[allLabs200.indexOf(l)],'labSymbol')}<span>${esc(l.judul.replace(/^Lab /,''))}<small>${esc(l.mapel)}</small></span>${ico('chevron-right',18)}</a>`).join('');
+   $('.labChooser').innerHTML=labs.map(l=>`<a href="#/lab/${legacyLab200[l.id]||l.id}" data-lab="${l.id}">${img(labArt200[allLabs200.indexOf(l)],'labSymbol')}<span><b>${esc(l.judul)}</b><small>${esc(l.ringkas||l.mapel)}</small></span>${ico('chevron-right',18)}</a>`).join('');
  };
  show(labLevel200(selectedGrade()));
 }
@@ -77949,6 +79007,193 @@ function house114(tab='lemari',gift=''){
 
 
 
+// js/release201.js
+// Auto-update tautan & ukuran APK dari GitHub Releases (khusus Web) + notifikasi 10 soal selesai.
+const APK_CACHE_KEY_201 = 'bk_apk_release_cache_201';
+const APK_CACHE_TTL_201 = 15 * 60 * 1000;
+const WEB_SOLVED_KEY_201 = 'bk_web_solved_v201';
+const WEB_NUDGE_DISMISSED_KEY_201 = 'bk_web_apk_nudge_dismissed_v201';
+
+function isWebDownloadEligible201() {
+  return Boolean(
+    document.querySelector('.apkFooterLink') &&
+      !window.KokoDevice &&
+      !document.documentElement.classList.contains('onPhone') &&
+      !window.Capacitor?.isNativePlatform?.() &&
+      typeof embedded !== 'object',
+  );
+}
+
+function formatApkSizeId201(bytes) {
+  const n = Number(bytes);
+  if (!Number.isFinite(n) || n <= 0) return '';
+  return (n / (1024 * 1024)).toLocaleString('id-ID', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }) + ' MB';
+}
+
+function getFallbackApkRelease201() {
+  const el = document.querySelector('.apkFooterLink');
+  return {
+    version: el?.dataset.version || '2.0.1',
+    tag: 'v' + (el?.dataset.version || '2.0.1'),
+    href: el?.getAttribute('href') || '#',
+    size: el?.dataset.size || '90,56 MB',
+    prerelease: false,
+    source: 'fallback',
+  };
+}
+
+let apkReleaseState201 = getFallbackApkRelease201();
+
+function applyApkReleaseUi201(info = apkReleaseState201) {
+  apkReleaseState201 = { ...getFallbackApkRelease201(), ...info };
+  const footer = document.querySelector('.apkFooterLink');
+  if (footer) {
+    footer.href = apkReleaseState201.href;
+    footer.dataset.version = apkReleaseState201.version;
+    footer.dataset.size = apkReleaseState201.size;
+    footer.textContent = 'Unduh APK Android ? ' + apkReleaseState201.size;
+  }
+  const menuApk = document.getElementById('mobileApk');
+  if (menuApk) {
+    const sizeNode = menuApk.querySelector('[data-apk-size]');
+    if (sizeNode) sizeNode.textContent = 'v' + apkReleaseState201.version + ' ? ' + apkReleaseState201.size;
+  }
+  document.querySelectorAll('.apkBtn').forEach((btn) => {
+    btn.href = apkReleaseState201.href;
+    btn.innerHTML = ico('download', 19) + 'Unduh APK Android ? v' + esc(apkReleaseState201.version) + ' ? ' + esc(apkReleaseState201.size);
+  });
+  const dialog = document.getElementById('apkDownload');
+  if (dialog) {
+    const badge = dialog.querySelector('[data-apk-version]');
+    if (badge) badge.textContent = 'Rilis Android ? v' + apkReleaseState201.version;
+    const linkEl = dialog.querySelector('.apkLink');
+    if (linkEl) {
+      linkEl.href = apkReleaseState201.href;
+      const sz = linkEl.querySelector('span');
+      if (sz) sz.textContent = apkReleaseState201.size;
+    }
+  }
+  const nudgeLink = document.getElementById('nudgeDownloadApk201');
+  if (nudgeLink) {
+    nudgeLink.href = apkReleaseState201.href;
+    const sz = nudgeLink.querySelector('span');
+    if (sz) sz.textContent = apkReleaseState201.size;
+  }
+}
+
+async function fetchLatestApkRelease201(force = false) {
+  const fallback = getFallbackApkRelease201();
+  if (!isWebDownloadEligible201()) return fallback;
+  if (!force) {
+    try {
+      const raw = sessionStorage.getItem(APK_CACHE_KEY_201);
+      if (raw) {
+        const cached = JSON.parse(raw);
+        if (Date.now() - Number(cached.ts || 0) < APK_CACHE_TTL_201 && cached.data?.href) {
+          applyApkReleaseUi201(cached.data);
+          return apkReleaseState201;
+        }
+      }
+    } catch {}
+  }
+  const allowNetwork =
+    location.protocol === 'http:' ||
+    location.protocol === 'https:' ||
+    window.__BK_ENABLE_RELEASE_API__ === true;
+  if (!allowNetwork || typeof fetch !== 'function') {
+    applyApkReleaseUi201(fallback);
+    return apkReleaseState201;
+  }
+  const endpoint = 'https://' + 'api.github.com/repos/maulana-mash/Bintang-Kelas/releases?per_page=10';
+  try {
+    const res = await fetch(endpoint, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!res.ok) throw Error('HTTP ' + res.status);
+    const list = await res.json();
+    const candidates = (Array.isArray(list) ? list : [])
+      .filter((rel) => rel && !rel.draft && Array.isArray(rel.assets) && rel.assets.some((a) => /\.apk$/i.test(a?.name || '')))
+      .sort((a, b) => Date.parse(b.published_at || b.created_at || 0) - Date.parse(a.published_at || a.created_at || 0));
+    const latest = candidates[0];
+    if (!latest) throw Error('No APK release');
+    const asset = latest.assets.find((a) => /\.apk$/i.test(a?.name || ''));
+    const version = String(latest.tag_name || '').replace(/^v/i, '') || fallback.version;
+    const data = {
+      version,
+      tag: latest.tag_name || 'v' + version,
+      href: asset.browser_download_url || fallback.href,
+      size: formatApkSizeId201(asset.size) || fallback.size,
+      prerelease: Boolean(latest.prerelease),
+      publishedAt: latest.published_at || '',
+      source: 'github',
+    };
+    try {
+      sessionStorage.setItem(APK_CACHE_KEY_201, JSON.stringify({ ts: Date.now(), data }));
+    } catch {}
+    applyApkReleaseUi201(data);
+    return apkReleaseState201;
+  } catch {
+    applyApkReleaseUi201(fallback);
+    return apkReleaseState201;
+  }
+}
+
+function dismissApkNudge201() {
+  try {
+    localStorage.setItem(WEB_NUDGE_DISMISSED_KEY_201, '1');
+  } catch {}
+  document.getElementById('apkNudge201')?.remove();
+}
+
+function showApkNudge201() {
+  if (!isWebDownloadEligible201() || document.getElementById('apkNudge201')) return;
+  const info = apkReleaseState201;
+  const box = document.createElement('aside');
+  box.id = 'apkNudge201';
+  box.className = 'webOnly apkNudge201';
+  box.setAttribute('role', 'region');
+  box.setAttribute('aria-label', 'Ajakan unduh APK Android');
+  box.innerHTML = `<div class="nudgeHead201">
+      <strong>${ico('sparkles', 18)} Hebat! 10 soal sudah selesai!</strong>
+      <button type="button" class="round" id="closeApkNudge201" aria-label="Tutup ajakan">${ico('x', 18)}</button>
+    </div>
+    <p>Lanjutkan belajar 100% offline di Android. Simpan File Profil dahulu agar bintang dan kostummu ikut terbawa.</p>
+    <div class="nudgeActions201">
+      <button type="button" class="btn soft" id="nudgeSaveProfile201">${ico('file-text', 17)} Simpan File Profil</button>
+      <a href="${esc(info.href)}" rel="noopener noreferrer" class="btn sun" id="nudgeDownloadApk201">${ico('download', 17)} Unduh APK <span>${esc(info.size)}</span></a>
+    </div>`;
+  document.body.append(box);
+  document.getElementById('closeApkNudge201').onclick = dismissApkNudge201;
+  document.getElementById('nudgeSaveProfile201').onclick = () => {
+    exportProfileBackup201(null, { includeFamily: true });
+  };
+  document.getElementById('nudgeDownloadApk201').onclick = () => {
+    try {
+      localStorage.setItem(WEB_NUDGE_DISMISSED_KEY_201, '1');
+    } catch {}
+  };
+}
+
+function recordWebSolvedQuestion201() {
+  if (!isWebDownloadEligible201()) return 0;
+  let next = 0;
+  try {
+    next = Number(localStorage.getItem(WEB_SOLVED_KEY_201) || '0') + 1;
+    localStorage.setItem(WEB_SOLVED_KEY_201, String(next));
+    const dismissed = localStorage.getItem(WEB_NUDGE_DISMISSED_KEY_201) === '1';
+    if (next === 10 && !dismissed) showApkNudge201();
+  } catch {}
+  return next;
+}
+
+window.KokoRelease201 = {
+  get: () => apkReleaseState201,
+  refresh: (force = false) => fetchLatestApkRelease201(force),
+  formatSize: formatApkSizeId201,
+  eligible: isWebDownloadEligible201,
+};
+
 // js/app.js
 
 
@@ -77977,7 +79222,12 @@ const navLinks = (items) =>
     .map(([route, icon, text]) => `<a href="#/${route}" data-nav="${route}">${ico(icon, 20)}${text}</a>`)
     .join('');
 $('#nav').innerHTML = navLinks(nav);
+const mobileApkHeaderHtml = isWebDownloadEligible201()
+  ? `<button type="button" id="mobileApk" class="webOnly mobileApkBtn" aria-haspopup="dialog" aria-controls="apkDownload">${ico('download', 20)}<span><b>Unduh APK Android</b><small data-apk-size>v${esc(apkReleaseState201.version)} · ${esc(apkReleaseState201.size)}</small></span></button>` +
+    `<button type="button" id="mobileSaveProfile" class="webOnly mobileSaveBtn">${ico('file-text', 19)}<span><b>Simpan File Profil</b><small>Bawa progres Web ke APK</small></span></button>`
+  : '';
 $('#mobileNav').innerHTML =
+  mobileApkHeaderHtml +
   navLinks([
     ...nav,
     ['latih', 'sparkles', 'Saran Koko'],
@@ -78200,7 +79450,7 @@ function home() {
    <h2>Yuk, coba juga!</h2>
    <div class="activities">${[
      [buddy(), 'kuis', 'Kuis cepat', 'Jawab soal bersama Koko.'],
-     ['kimia', 'lab', 'Lab interaktif', 'Coba 9 lab dan main bersama Koko.'],
+     ['kimia', 'lab', 'Lab interaktif', 'Coba 17 lab berjenjang bersama Koko.'],
      ['piala', 'ujian', 'Latihan ujian', 'Coba paket STS, SAS & TKA.'],
      ['bintang', 'irama', 'Ikuti irama', 'Latih ketukan musik Koko.'],
      ['planet', 'audio-latih', 'Latihan dunia', '48 soal audio & peta Koko.'],
@@ -78276,7 +79526,7 @@ function information(k) {
   page(
     title,
     desc,
-    `<div class="guideList">${k === 'bantuan' ? FAQ.map((f) => `<details class="guide"><summary>${f.t}${ico('chevron-down')}</summary><p>${f.j}</p></details>`).join('') : k === 'fitur' ? tips.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('') : ''}</div><div class="actions">${link('kelas', 'Pilih kelas')}${link('progres', 'Lihat progres', 'trophy', 'soft')}<a class="btn primary webOnly apkBtn" href="${apkSource.href}" rel="noopener noreferrer">${ico('download', 19)}Unduh APK Android (v${apkSource.dataset.version})</a></div>`,
+    `<div class="guideList">${k === 'bantuan' ? FAQ.map((f) => `<details class="guide"><summary>${f.t}${ico('chevron-down')}</summary><p>${f.j}</p></details>`).join('') : k === 'fitur' ? tips.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('') : ''}</div><div class="actions">${link('kelas', 'Pilih kelas')}${link('progres', 'Lihat progres', 'trophy', 'soft')}<a class="btn primary webOnly apkBtn" href="${esc(apkReleaseState201.href)}" rel="noopener noreferrer">${ico('download', 19)}Unduh APK Android · v${esc(apkReleaseState201.version)} · ${esc(apkReleaseState201.size)}</a></div>`,
   );
 }
 function router() {
@@ -78288,6 +79538,7 @@ function router() {
   mobileDock();
   $('.tileGhost')?.remove();
   $('#mini200')?.remove();
+  $('#apkNudge201')?.remove();
   const noticeEl = $('#notice');
   if (noticeEl) noticeEl.textContent = '';
   $$('.burst').forEach((b) => b.remove());
@@ -78296,7 +79547,7 @@ function router() {
   $$('dialog[open]').forEach((d) => d.close());
   const [route, a, b, c] = location.hash.replace(/^#\/?/, '').split('?')[0].split('/');
   document.body.classList.toggle('profileRoute', route === 'profil');
-  const target = ['bab', 'main'].includes(route)
+  const target = ['bab', 'main', 'latihan'].includes(route)
     ? 'kelas'
     : ['rumah','cerita','final','medali','tujuan', 'planet', 'misi', 'adat', 'jelajah', 'ekspedisi', 'galaksi', 'pratinjau'].includes(route)
       ? ''
@@ -78306,7 +79557,6 @@ function router() {
     else el.removeAttribute('aria-current');
   });
   document.body.classList.toggle('landing', !route);
-  document.body.classList.toggle('webApkHome', !!$('#getApk') && (!route || route==='galaksi'));
   if (!route || route === 'galaksi') home();
   else if (route === 'pratinjau') mapHome('', a);
   else if (route === 'planet' || route === 'adat') planetView(a, route === 'adat');
@@ -78314,6 +79564,7 @@ function router() {
   else if (route === 'ekspedisi') expeditionView(a, b);
   else if (route === 'kostum') closet(a);
   else if (route === 'kelas') classes(a);
+  else if (route === 'latihan') filteredPractice201(a, b);
   else if (route === 'profil') openProfile();
   else if (route === 'tujuan') journeyLesson19(a,b,c);
   else if(route==='rumah') house114(a,b);
@@ -78346,39 +79597,71 @@ function router() {
   app.focus({ preventScroll: true });
 }
 const apkSource = $('.apkFooterLink');
-function installWebDownload(){
-  if(!apkSource || window.KokoDevice || document.documentElement.classList.contains('onPhone') ||
-     window.Capacitor?.isNativePlatform?.() || typeof embedded==='object')return;
-  const {version,size}=apkSource.dataset;
-  const trigger=document.createElement('button');
-  trigger.id='getApk';
-  trigger.type='button';
-  trigger.className='webOnly';
-  trigger.setAttribute('aria-label','Unduh APK Android');
-  trigger.setAttribute('aria-haspopup','dialog');
-  trigger.setAttribute('aria-controls','apkDownload');
-  trigger.innerHTML=`<span>${ico('download',22)}<small>APK</small></span>
-    <b>Unduh APK<small>Android · ${size}</small></b>`;
-  const panel=document.createElement('dialog');
-  panel.id='apkDownload';
-  panel.className='webOnly';
-  panel.setAttribute('aria-labelledby','apkTitle');
-  panel.setAttribute('aria-describedby','apkNote');
-  panel.innerHTML=`<div class="apkSky">
-    <button type="button" autofocus aria-label="Tutup unduhan">${ico('x',21)}</button>
-    <span>Versi uji · ${version}</span>
+function renderApkDialogContent201(panel) {
+  const info = apkReleaseState201;
+  const bag = wallet();
+  const ownedLooks = looks.filter((l) => Object.hasOwn(bag.bought, l.id));
+  const bestOwned = ownedLooks.length ? ownedLooks[ownedLooks.length - 1] : bag.active;
+  const active = bag.active.id === 'orbit' && bestOwned.id !== 'orbit' ? bestOwned : bag.active;
+  const skin = skinId(active);
+  const costumeTag = active.name + (skin === 'batik' ? ' · Batik' : '');
+  panel.dataset.look = active.id;
+  panel.dataset.skin = skin;
+  panel.innerHTML = `<div class="apkSky" style="background-color:${esc(active.color)};background-image:url('${esc(assetPath('langit-' + skin + '.webp'))}')">
+    <button type="button" id="closeApkDialog" autofocus aria-label="Tutup unduhan">${ico('x', 21)}</button>
+    <span data-apk-version>Rilis Android · v${esc(info.version)}</span>
     <h2 id="apkTitle">Bintang Kelas<br>di <em>Android</em></h2>
-    ${img('koko')}
+    <small class="apkCostumeTag">${esc(costumeTag)}</small>
+    ${img(worn(active))}
    </div>
    <div class="apkBody">
-    <p id="apkNote">Belajar bersama Koko tanpa internet. Untuk Android 7.0 ke atas dengan sistem 64-bit.</p>
-    <a href="${apkSource.href}" rel="noopener noreferrer" class="apkLink">${ico('download',21)} Unduh APK <span>${size}</span></a>
-    <small>File dari GitHub · Mintalah bantuan orang tua untuk memasang aplikasi.</small>
+    <p id="apkNote">Belajar bersama Koko 100% offline tanpa internet. Simpan File Profil dahulu agar bintang, kostum, dan progres dari Web tetap terbawa ke APK. Mendukung Android 7.0 ke atas (64-bit).</p>
+    <a href="${esc(info.href)}" rel="noopener noreferrer" class="apkLink">${ico('download', 21)} Unduh APK Android <span>${esc(info.size)}</span></a>
+    <button type="button" class="apkProfileBtn" id="apkSaveProfile">${ico('file-text', 19)} Simpan File Profil</button>
+    <small>Berkas resmi dari GitHub Releases · Mintalah bantuan orang tua saat memasang aplikasi.</small>
    </div>`;
-  trigger.onclick=()=>panel.showModal();
-  $('button',panel).onclick=()=>panel.close();
-  panel.addEventListener('click',e=>{if(e.target===panel)panel.close()});
-  $('#dock').after(trigger,panel);
+  $('#closeApkDialog', panel).onclick = () => panel.close();
+  $('#apkSaveProfile', panel).onclick = () => exportProfileBackup201(null, { includeFamily: true });
+}
+function openApkDownloadDialog201() {
+  const panel = $('#apkDownload');
+  if (!panel) return;
+  renderApkDialogContent201(panel);
+  if (!panel.open) panel.showModal();
+}
+function installWebDownload() {
+  if (!isWebDownloadEligible201()) return;
+  const panel = document.createElement('dialog');
+  panel.id = 'apkDownload';
+  panel.className = 'webOnly';
+  panel.setAttribute('aria-labelledby', 'apkTitle');
+  panel.setAttribute('aria-describedby', 'apkNote');
+  renderApkDialogContent201(panel);
+  panel.addEventListener('click', (e) => {
+    if (e.target === panel) panel.close();
+  });
+  $('#dock').after(panel);
+  if ($('#mobileApk')) {
+    $('#mobileApk').onclick = () => {
+      $('#menu').close();
+      openApkDownloadDialog201();
+    };
+  }
+  if ($('#mobileSaveProfile')) {
+    $('#mobileSaveProfile').onclick = () => {
+      $('#menu').close();
+      exportProfileBackup201(null, { includeFamily: true });
+    };
+  }
+  if (apkSource) {
+    apkSource.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      openApkDownloadDialog201();
+    });
+  }
+  applyApkReleaseUi201();
+  fetchLatestApkRelease201();
 }
 installWebDownload();
 bindTransfer();

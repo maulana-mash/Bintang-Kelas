@@ -55,7 +55,12 @@ const navLinks = (items) =>
     .map(([route, icon, text]) => `<a href="#/${route}" data-nav="${route}">${ico(icon, 20)}${text}</a>`)
     .join('');
 $('#nav').innerHTML = navLinks(nav);
+const mobileApkHeaderHtml = isWebDownloadEligible201()
+  ? `<button type="button" id="mobileApk" class="webOnly mobileApkBtn" aria-haspopup="dialog" aria-controls="apkDownload">${ico('download', 20)}<span><b>Unduh APK Android</b><small data-apk-size>v${esc(apkReleaseState201.version)} · ${esc(apkReleaseState201.size)}</small></span></button>` +
+    `<button type="button" id="mobileSaveProfile" class="webOnly mobileSaveBtn">${ico('file-text', 19)}<span><b>Simpan File Profil</b><small>Bawa progres Web ke APK</small></span></button>`
+  : '';
 $('#mobileNav').innerHTML =
+  mobileApkHeaderHtml +
   navLinks([
     ...nav,
     ['latih', 'sparkles', 'Saran Koko'],
@@ -278,7 +283,7 @@ function home() {
    <h2>Yuk, coba juga!</h2>
    <div class="activities">${[
      [buddy(), 'kuis', 'Kuis cepat', 'Jawab soal bersama Koko.'],
-     ['kimia', 'lab', 'Lab interaktif', 'Coba 9 lab dan main bersama Koko.'],
+     ['kimia', 'lab', 'Lab interaktif', 'Coba 17 lab berjenjang bersama Koko.'],
      ['piala', 'ujian', 'Latihan ujian', 'Coba paket STS, SAS & TKA.'],
      ['bintang', 'irama', 'Ikuti irama', 'Latih ketukan musik Koko.'],
      ['planet', 'audio-latih', 'Latihan dunia', '48 soal audio & peta Koko.'],
@@ -354,7 +359,7 @@ function information(k) {
   page(
     title,
     desc,
-    `<div class="guideList">${k === 'bantuan' ? FAQ.map((f) => `<details class="guide"><summary>${f.t}${ico('chevron-down')}</summary><p>${f.j}</p></details>`).join('') : k === 'fitur' ? tips.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('') : ''}</div><div class="actions">${link('kelas', 'Pilih kelas')}${link('progres', 'Lihat progres', 'trophy', 'soft')}<a class="btn primary webOnly apkBtn" href="${apkSource.href}" rel="noopener noreferrer">${ico('download', 19)}Unduh APK Android (v${apkSource.dataset.version})</a></div>`,
+    `<div class="guideList">${k === 'bantuan' ? FAQ.map((f) => `<details class="guide"><summary>${f.t}${ico('chevron-down')}</summary><p>${f.j}</p></details>`).join('') : k === 'fitur' ? tips.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('') : ''}</div><div class="actions">${link('kelas', 'Pilih kelas')}${link('progres', 'Lihat progres', 'trophy', 'soft')}<a class="btn primary webOnly apkBtn" href="${esc(apkReleaseState201.href)}" rel="noopener noreferrer">${ico('download', 19)}Unduh APK Android · v${esc(apkReleaseState201.version)} · ${esc(apkReleaseState201.size)}</a></div>`,
   );
 }
 function router() {
@@ -366,6 +371,7 @@ function router() {
   mobileDock();
   $('.tileGhost')?.remove();
   $('#mini200')?.remove();
+  $('#apkNudge201')?.remove();
   const noticeEl = $('#notice');
   if (noticeEl) noticeEl.textContent = '';
   $$('.burst').forEach((b) => b.remove());
@@ -374,7 +380,7 @@ function router() {
   $$('dialog[open]').forEach((d) => d.close());
   const [route, a, b, c] = location.hash.replace(/^#\/?/, '').split('?')[0].split('/');
   document.body.classList.toggle('profileRoute', route === 'profil');
-  const target = ['bab', 'main'].includes(route)
+  const target = ['bab', 'main', 'latihan'].includes(route)
     ? 'kelas'
     : ['rumah','cerita','final','medali','tujuan', 'planet', 'misi', 'adat', 'jelajah', 'ekspedisi', 'galaksi', 'pratinjau'].includes(route)
       ? ''
@@ -384,7 +390,6 @@ function router() {
     else el.removeAttribute('aria-current');
   });
   document.body.classList.toggle('landing', !route);
-  document.body.classList.toggle('webApkHome', !!$('#getApk') && (!route || route==='galaksi'));
   if (!route || route === 'galaksi') home();
   else if (route === 'pratinjau') mapHome('', a);
   else if (route === 'planet' || route === 'adat') planetView(a, route === 'adat');
@@ -392,6 +397,7 @@ function router() {
   else if (route === 'ekspedisi') expeditionView(a, b);
   else if (route === 'kostum') closet(a);
   else if (route === 'kelas') classes(a);
+  else if (route === 'latihan') filteredPractice201(a, b);
   else if (route === 'profil') openProfile();
   else if (route === 'tujuan') journeyLesson19(a,b,c);
   else if(route==='rumah') house114(a,b);
@@ -424,39 +430,71 @@ function router() {
   app.focus({ preventScroll: true });
 }
 const apkSource = $('.apkFooterLink');
-function installWebDownload(){
-  if(!apkSource || window.KokoDevice || document.documentElement.classList.contains('onPhone') ||
-     window.Capacitor?.isNativePlatform?.() || typeof embedded==='object')return;
-  const {version,size}=apkSource.dataset;
-  const trigger=document.createElement('button');
-  trigger.id='getApk';
-  trigger.type='button';
-  trigger.className='webOnly';
-  trigger.setAttribute('aria-label','Unduh APK Android');
-  trigger.setAttribute('aria-haspopup','dialog');
-  trigger.setAttribute('aria-controls','apkDownload');
-  trigger.innerHTML=`<span>${ico('download',22)}<small>APK</small></span>
-    <b>Unduh APK<small>Android · ${size}</small></b>`;
-  const panel=document.createElement('dialog');
-  panel.id='apkDownload';
-  panel.className='webOnly';
-  panel.setAttribute('aria-labelledby','apkTitle');
-  panel.setAttribute('aria-describedby','apkNote');
-  panel.innerHTML=`<div class="apkSky">
-    <button type="button" autofocus aria-label="Tutup unduhan">${ico('x',21)}</button>
-    <span>Versi uji · ${version}</span>
+function renderApkDialogContent201(panel) {
+  const info = apkReleaseState201;
+  const bag = wallet();
+  const ownedLooks = looks.filter((l) => Object.hasOwn(bag.bought, l.id));
+  const bestOwned = ownedLooks.length ? ownedLooks[ownedLooks.length - 1] : bag.active;
+  const active = bag.active.id === 'orbit' && bestOwned.id !== 'orbit' ? bestOwned : bag.active;
+  const skin = skinId(active);
+  const costumeTag = active.name + (skin === 'batik' ? ' · Batik' : '');
+  panel.dataset.look = active.id;
+  panel.dataset.skin = skin;
+  panel.innerHTML = `<div class="apkSky" style="background-color:${esc(active.color)};background-image:url('${esc(assetPath('langit-' + skin + '.webp'))}')">
+    <button type="button" id="closeApkDialog" autofocus aria-label="Tutup unduhan">${ico('x', 21)}</button>
+    <span data-apk-version>Rilis Android · v${esc(info.version)}</span>
     <h2 id="apkTitle">Bintang Kelas<br>di <em>Android</em></h2>
-    ${img('koko')}
+    <small class="apkCostumeTag">${esc(costumeTag)}</small>
+    ${img(worn(active))}
    </div>
    <div class="apkBody">
-    <p id="apkNote">Belajar bersama Koko tanpa internet. Untuk Android 7.0 ke atas dengan sistem 64-bit.</p>
-    <a href="${apkSource.href}" rel="noopener noreferrer" class="apkLink">${ico('download',21)} Unduh APK <span>${size}</span></a>
-    <small>File dari GitHub · Mintalah bantuan orang tua untuk memasang aplikasi.</small>
+    <p id="apkNote">Belajar bersama Koko 100% offline tanpa internet. Simpan File Profil dahulu agar bintang, kostum, dan progres dari Web tetap terbawa ke APK. Mendukung Android 7.0 ke atas (64-bit).</p>
+    <a href="${esc(info.href)}" rel="noopener noreferrer" class="apkLink">${ico('download', 21)} Unduh APK Android <span>${esc(info.size)}</span></a>
+    <button type="button" class="apkProfileBtn" id="apkSaveProfile">${ico('file-text', 19)} Simpan File Profil</button>
+    <small>Berkas resmi dari GitHub Releases · Mintalah bantuan orang tua saat memasang aplikasi.</small>
    </div>`;
-  trigger.onclick=()=>panel.showModal();
-  $('button',panel).onclick=()=>panel.close();
-  panel.addEventListener('click',e=>{if(e.target===panel)panel.close()});
-  $('#dock').after(trigger,panel);
+  $('#closeApkDialog', panel).onclick = () => panel.close();
+  $('#apkSaveProfile', panel).onclick = () => exportProfileBackup201(null, { includeFamily: true });
+}
+function openApkDownloadDialog201() {
+  const panel = $('#apkDownload');
+  if (!panel) return;
+  renderApkDialogContent201(panel);
+  if (!panel.open) panel.showModal();
+}
+function installWebDownload() {
+  if (!isWebDownloadEligible201()) return;
+  const panel = document.createElement('dialog');
+  panel.id = 'apkDownload';
+  panel.className = 'webOnly';
+  panel.setAttribute('aria-labelledby', 'apkTitle');
+  panel.setAttribute('aria-describedby', 'apkNote');
+  renderApkDialogContent201(panel);
+  panel.addEventListener('click', (e) => {
+    if (e.target === panel) panel.close();
+  });
+  $('#dock').after(panel);
+  if ($('#mobileApk')) {
+    $('#mobileApk').onclick = () => {
+      $('#menu').close();
+      openApkDownloadDialog201();
+    };
+  }
+  if ($('#mobileSaveProfile')) {
+    $('#mobileSaveProfile').onclick = () => {
+      $('#menu').close();
+      exportProfileBackup201(null, { includeFamily: true });
+    };
+  }
+  if (apkSource) {
+    apkSource.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      openApkDownloadDialog201();
+    });
+  }
+  applyApkReleaseUi201();
+  fetchLatestApkRelease201();
 }
 installWebDownload();
 bindTransfer();

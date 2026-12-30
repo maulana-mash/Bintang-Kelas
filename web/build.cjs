@@ -39,6 +39,7 @@ const modules = [
   'motion114',
   'tales114',
   'house114',
+  'release201',
   'app',
 ];
 // Semua modul memakai named exports, dependency lokal dan nama unik pada tingkat modul.

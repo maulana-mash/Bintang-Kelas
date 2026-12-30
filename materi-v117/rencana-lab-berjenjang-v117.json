@@ -1,5 +1,5 @@
 {
-  "versi": "1.17.0-labs",
+  "versi": "2.0.1-labs",
   "prinsipNavigasi": {
     "tabJenjang": ["paud", "sd", "smp"],
     "autoTabDariProfil": "kelas === 0 -> paud; kelas 1..6 -> sd; kelas 7..9 -> smp",
@@ -9,11 +9,12 @@
     "paud": [
       {
         "id": "paud-warna",
-        "judul": "Campur Warna Ceria",
+        "judul": "Campur Warna",
+        "ringkas": "Gabungkan 3 cahaya warna jadi warna baru",
         "basisMesin": "studio-cahaya-adaptasi",
         "mapel": "Sains & Seni",
         "targetUsia": "PAUD & TK",
-        "interaksi": "3 tombol cat/lampu besar (Merah, Hijau, Biru) dengan ikon ceria; gabungkan 2 warna untuk melihat warna baru + suara Koko.",
+        "interaksi": "3 tombol cat/lampu besar Merah, Hijau, Biru dengan ikon ceria; gabungkan 2 warna untuk melihat warna baru dan suara Koko.",
         "tantangan": [
           {"id": "w1", "instruksi": "Buat warna kuning cerah dari dua lampu.", "preset": {"merah": 100, "hijau": 100, "biru": 0}},
           {"id": "w2", "instruksi": "Buat cahaya putih dari tiga warna bersama.", "preset": {"merah": 100, "hijau": 100, "biru": 100}}
@@ -21,11 +22,12 @@
       },
       {
         "id": "paud-bentuk",
-        "judul": "Sortir Bentuk & Pola",
+        "judul": "Bentuk & Pola",
+        "ringkas": "Sortir bentuk lalu lanjutkan pola warna",
         "basisMesin": "baru",
         "mapel": "Matematika & Logika",
         "targetUsia": "PAUD & TK",
-        "interaksi": "Seret/ketuk 6 keping warna-warni (lingkaran, segitiga, persegi; besar & kecil) ke keranjang yang cocok, lalu lanjutkan pola ABAB / AABB.",
+        "interaksi": "Seret atau ketuk 6 keping warna-warni ke keranjang yang cocok, lalu lanjutkan pola ABAB dan AABB.",
         "tantangan": [
           {"id": "b1", "instruksi": "Masukkan semua keping lingkaran ke keranjang bundar."},
           {"id": "b2", "instruksi": "Lengkapi pola: Merah, Biru, Merah, ..."}
@@ -33,11 +35,12 @@
       },
       {
         "id": "paud-timbang",
-        "judul": "Timbang Berat & Ringan",
+        "judul": "Timbang Benda",
+        "ringkas": "Bandingkan benda berat dan ringan",
         "basisMesin": "studio-tuas-adaptasi",
         "mapel": "Matematika & Sains",
         "targetUsia": "PAUD & TK",
-        "interaksi": "Letakkan benda akrab (semangka, apel, bulu, buku, bantal) di kiri & kanan jungkat-jungkit untuk melihat sisi mana yang turun (lebih berat) atau seimbang.",
+        "interaksi": "Letakkan benda akrab di kiri dan kanan jungkat-jungkit untuk melihat sisi mana yang lebih berat atau seimbang.",
         "tantangan": [
           {"id": "t1", "instruksi": "Bandingkan semangka dan apel: mana yang membuat jungkat-jungkit turun?"},
           {"id": "t2", "instruksi": "Seimbangkan 2 apel di kiri dengan buah yang pas di kanan."}
@@ -45,11 +48,12 @@
       },
       {
         "id": "paud-jam",
-        "judul": "Jam Pagi–Siang–Malam",
+        "judul": "Jam Harian",
+        "ringkas": "Kenali waktu pagi, siang, sore, dan malam",
         "basisMesin": "lab-jam-adaptasi",
         "mapel": "Matematika & Rutinitas",
         "targetUsia": "PAUD & TK",
-        "interaksi": "Jam tepat per jam (:00) dengan latar langit berubah (matahari terbit pukul 06:00, siang 12:00, sore 16:00, malam 20:00).",
+        "interaksi": "Jam tepat per jam dengan latar langit berubah dari pagi pukul 06:00, siang 12:00, sore 16:00, hingga malam 20:00.",
         "tantangan": [
           {"id": "j1", "instruksi": "Putar jarum ke pukul 07:00 saat sarapan pagi.", "target": "07:00"},
           {"id": "j2", "instruksi": "Putar jarum ke pukul 12:00 saat makan siang.", "target": "12:00"}
@@ -57,11 +61,12 @@
       },
       {
         "id": "paud-magnet",
-        "judul": "Tebak Benda Menempel",
+        "judul": "Coba Magnet",
+        "ringkas": "Tebak benda yang menempel di magnet",
         "basisMesin": "lab-magnet-adaptasi",
         "mapel": "Sains",
         "targetUsia": "PAUD & TK",
-        "interaksi": "4 benda besar berkontras tinggi (paku besi, klip baja, penggaris kayu, penghapus karet) tanpa istilah teknis rumit; anak tebak lalu geser magnet besar.",
+        "interaksi": "4 benda besar berkontras tinggi tanpa istilah teknis rumit; anak tebak lalu geser magnet besar.",
         "tantangan": [
           {"id": "m1", "instruksi": "Coba dekatkan magnet ke 4 benda dan temukan 2 benda yang menempel."}
         ]
@@ -70,106 +75,118 @@
     "sd": [
       {
         "id": "sd-magnet",
-        "judul": "Lab Magnet 9 Benda & 2 Kutub",
+        "judul": "Lab Magnet",
+        "ringkas": "Uji 9 benda nyata dan 2 kutub U/S",
         "basisMesin": "eksisting-dipertahankan",
         "mapel": "IPAS",
         "targetUsia": "SD Kelas 1–6",
-        "interaksi": "9 benda nyata (termasuk Gulungan kawat tembaga non-magnetis), touch drag tanpa scroll, prediksi, catatan percobaan, dan mode 2 magnet U/S."
+        "interaksi": "9 benda nyata termasuk gulungan kawat tembaga non-magnetis, touch drag tanpa scroll, prediksi, catatan percobaan, dan mode 2 magnet U/S."
       },
       {
         "id": "sd-jam",
-        "judul": "Lab Jam & Waktu 2 Bahasa",
+        "judul": "Lab Jam",
+        "ringkas": "Putar jarum jam dan baca waktu 2 bahasa",
         "basisMesin": "eksisting-dipertahankan",
         "mapel": "Matematika & Bahasa Inggris",
         "targetUsia": "SD Kelas 1–6",
-        "interaksi": "Putar kedua jarum (rollover 12 maju/mundur), susunan vertikal terkunci, bacaan Bahasa Indonesia & Inggris."
+        "interaksi": "Putar kedua jarum dengan rollover 12 maju dan mundur, susunan vertikal terkunci, bacaan Bahasa Indonesia dan Inggris."
       },
       {
         "id": "sd-listrik",
-        "judul": "Lab Listrik Seri & Paralel",
+        "judul": "Lab Listrik",
+        "ringkas": "Bandingkan rangkaian seri dan paralel",
         "basisMesin": "eksisting-dipertahankan",
         "mapel": "IPAS",
         "targetUsia": "SD Kelas 4–6",
-        "interaksi": "Rangkaian seri & paralel, lepas/pasang L1 & L2, buka/tutup sakelar, animasi aliran arus."
+        "interaksi": "Rangkaian seri dan paralel, lepas-pasang L1 dan L2, buka-tutup sakelar, animasi aliran arus."
       },
       {
         "id": "sd-pecahan-dapur",
-        "judul": "Lab Pecahan & Takaran Dapur",
+        "judul": "Lab Pecahan",
+        "ringkas": "Batang pecahan, gelas ukur, dan potong kue",
         "basisMesin": "upgrade-lab-pecahan",
-        "mapel": "Matematika (Koki)",
+        "mapel": "Matematika · Koki",
         "targetUsia": "SD Kelas 2–6",
-        "interaksi": "Mode batang pecahan + mode baru Gelas Ukur & Potong Kue (1/2, 1/3, 1/4, 3/4, pecahan senilai, hingga konversi liter/mililiter untuk resep Cici)."
+        "interaksi": "Mode batang pecahan ditambah mode Gelas Ukur dan Potong Kue untuk pecahan senilai dan takaran liter atau mililiter."
       },
       {
         "id": "sd-bangun-ruang",
-        "judul": "Lab Balok Nilai Tempat & Jaring Kubus/Balok 2.5D",
+        "judul": "Lab Bangun",
+        "ringkas": "Nilai tempat dan jaring kubus balok",
         "basisMesin": "upgrade-lab-blok",
-        "mapel": "Matematika (Arsitek)",
+        "mapel": "Matematika · Arsitek",
         "targetUsia": "SD Kelas 1–6",
-        "interaksi": "Tab Nilai Tempat (eksisting) + Tab baru Jaring-Jaring 2.5D: geser slider lipat 0%–100% untuk membuka/melipat kubus & balok, lihat jumlah sisi, rusuk, dan titik sudut."
+        "interaksi": "Tab Nilai Tempat ditambah Tab Jaring-Jaring 2.5D: geser lipat 0%–100% untuk membuka dan melipat kubus serta balok."
       },
       {
         "id": "sd-alam-ekosistem",
-        "judul": "Lab Gerhana, Gravitasi & Rantai Makanan",
+        "judul": "Lab Alam",
+        "ringkas": "Gerhana, gravitasi, dan rantai makanan",
         "basisMesin": "upgrade-gerhana-gravitasi-plus-baru",
         "mapel": "IPAS",
         "targetUsia": "SD Kelas 3–6",
-        "interaksi": "Memuat simulasi Gerhana & Jatuh Bebas + tab baru Rantai Makanan (geser populasi Rumput–Kelinci–Ular–Elang dan amati keseimbangan ekosistem selama 4 musim)."
+        "interaksi": "Simulasi Gerhana, Jatuh Bebas, dan Rantai Makanan 4 musim antara Rumput, Kelinci, Ular, dan Elang."
       },
       {
         "id": "sd-gizi-indera",
-        "judul": "Lab Piring Gizi & Panca Indera",
+        "judul": "Lab Gizi",
+        "ringkas": "Susun Isi Piringku dan panca indera",
         "basisMesin": "baru",
-        "mapel": "IPAS (Dokter)",
+        "mapel": "IPAS · Dokter",
         "targetUsia": "SD Kelas 1–6",
-        "interaksi": "Susun piring 'Isi Piringku' (makanan pokok, lauk protein, sayur, buah, air putih) hingga skor gizi seimbang 100%, plus kuis pencocokan rangsang ke 5 panca indera."
+        "interaksi": "Susun piring Isi Piringku hingga skor gizi seimbang 100%, ditambah kuis pencocokan rangsang ke 5 panca indera."
       }
     ],
     "smp": [
       {
         "id": "smp-asam-basa",
-        "judul": "Lab Asam-Basa, Lakmus & Skala pH",
+        "judul": "Asam & Basa",
+        "ringkas": "Uji kertas lakmus dan skala pH cairan",
         "basisMesin": "baru",
-        "mapel": "IPA (Kimia SMP)",
+        "mapel": "IPA · Kimia SMP",
         "targetUsia": "SMP Kelas 7–9",
-        "interaksi": "Celup kertas lakmus merah & biru serta indikator universal ke 7 larutan (air jeruk pH 3, cuka pH 3, kopi pH 5, air murni pH 7, baking soda pH 9, air sabun pH 10, obat maag pH 9); catat tabel pengamatan dan jawab uji identifikasi larutan misterius."
+        "interaksi": "Celup kertas lakmus merah, biru, dan indikator universal ke 7 larutan lalu pecahkan larutan misterius."
       },
       {
         "id": "smp-geometri-skala",
-        "judul": "Lab Geometri 2.5D & Skala Denah",
+        "judul": "Skala Denah",
+        "ringkas": "Jaring tabung, kerucut, prisma, dan denah",
         "basisMesin": "baru",
-        "mapel": "Matematika (Arsitek SMP)",
+        "mapel": "Matematika · Arsitek",
         "targetUsia": "SMP Kelas 7–9",
-        "interaksi": "Buka-lipat & ubah dimensi (r, t, p, l) tabung, kerucut, prisma segitiga, serta pengukur denah berskala (1:100, 1:250, 1:500) yang menghitung otomatis luas permukaan, volume, dan ukuran sebenarnya."
+        "interaksi": "Ubah dimensi tabung, kerucut, dan prisma segitiga, serta hitung luas dan ukuran asli denah berskala 1:100, 1:250, dan 1:500."
       },
       {
         "id": "smp-jantung-kalori",
-        "judul": "Lab Detak Jantung & Kalori",
+        "judul": "Detak Jantung",
+        "ringkas": "Grafik denyut nadi dan neraca energi",
         "basisMesin": "baru",
-        "mapel": "IPA Biologi (Dokter SMP)",
+        "mapel": "IPA · Biologi SMP",
         "targetUsia": "SMP Kelas 7–9",
-        "interaksi": "Simulasi grafik denyut nadi (BPM) dan kebutuhan oksigen saat tidur, duduk belajar, jalan cepat, dan lari; plus kalkulator keseimbangan energi masuk (kalori menu) vs aktivitas harian."
+        "interaksi": "Simulasi grafik denyut nadi saat tidur, duduk belajar, jalan cepat, dan lari ditambah neraca energi harian."
       },
       {
         "id": "smp-fisika-kuantitatif",
-        "judul": "Lab Tuas, Gaya & Rangkaian Kuantitatif",
+        "judul": "Gaya & Tuas",
+        "ringkas": "Momen tuas dan Hukum Ohm V = I × R",
         "basisMesin": "upgrade-tuas-listrik",
-        "mapel": "IPA Fisika SMP",
+        "mapel": "IPA · Fisika SMP",
         "targetUsia": "SMP Kelas 7–9",
-        "interaksi": "Mode Tuas kuantitatif (hitung Keuntungan Mekanis KM = L_k / L_b, F × L_k = W × L_b dalam Newton) + Mode Hukum Ohm (V = I × R pada rangkaian seri/paralel dengan voltmeter & amperemeter virtual)."
+        "interaksi": "Mode Tuas kuantitatif menghitung Keuntungan Mekanis dan momen gaya, serta Mode Hukum Ohm pada rangkaian seri dan paralel."
       },
       {
         "id": "smp-forensik-detektif",
-        "judul": "Lab Forensik Detektif",
+        "judul": "Lab Detektif",
+        "ringkas": "Massa jenis, pH noda, dan waktu alibi",
         "basisMesin": "baru",
-        "mapel": "IPA & Penalaran Deduktif (Detektif SMP)",
+        "mapel": "IPA & Logika · Detektif",
         "targetUsia": "SMP Kelas 7–9",
-        "interaksi": "Papan Investigasi 3 Alat Uji: (1) Ukur Massa Jenis (m/V) untuk kenali logam bukti, (2) Uji pH noda cairan, (3) Analisis waktu alibi & bayangan matahari — lalu eliminasi tersangka secara logis."
+        "interaksi": "Papan Investigasi 3 alat uji: massa jenis logam bukti, uji pH noda cairan, serta analisis waktu alibi dan bayangan matahari."
       }
     ]
   },
   "eksperimenKontekstualMisi": {
-    "aturanTombolUji": "Pada halaman soal & pembahasan misi, bila topik soal cocok dengan salah satu pola berikut (atau terdaftar eksplisit pada peta misi), tampilkan tombol 'Uji / Coba Eksperimen' di samping petunjuk/pembahasan untuk membuka dialog Lab Mini dengan parameter awal dari soal tersebut tanpa kehilangan progres kuis.",
+    "aturanTombolUji": "Pada halaman soal & pembahasan misi, bila topik soal cocok dengan salah satu pola berikut atau terdaftar eksplisit pada peta misi, tampilkan tombol Uji / Coba Eksperimen untuk membuka Lab Mini tanpa kehilangan progres kuis.",
     "pemetaanOtomatis": [
       {"labId": "sd-magnet", "paudFallback": "paud-magnet", "kataKunci": ["magnet", "kutub", "menempel", "besi", "baja", "tembaga"]},
       {"labId": "sd-jam", "paudFallback": "paud-jam", "kataKunci": ["pukul", "jam ", "menit", "o’clock", "quarter", "half past", "jarum"]},

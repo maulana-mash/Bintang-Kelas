@@ -10222,63 +10222,102 @@ body:has(#mini200[open]){overflow:hidden}
 .galaxyStage>.dust114 i{opacity:.7}
 @media(max-height:460px){.galaxyStage>.dust114 i{display:none}}
 
-/* Akses APK di peta web. Ruang pada dock ponsel dicadangkan untuk tombol ini. */
-#getApk{display:none}
-@media screen {
-  body.webApkHome #getApk{
-    position:fixed;z-index:55;left:clamp(20px,4vw,76px);bottom:30px;
-    display:flex;align-items:center;gap:11px;padding:6px 19px 6px 6px;
-    background:#151442f5;color:#fff;border:1px solid #ffffff50;border-radius:36px;
-    box-shadow:0 5px 18px #05092c42;cursor:pointer;text-align:left;
-    transition:transform .16s ease,border-color .16s ease;
-  }
-  #getApk>span{display:grid;place-items:center;align-content:center;width:44px;height:44px;
-    background:linear-gradient(#ffe777,#ffce32);color:#211555;border-radius:50%;box-shadow:inset 0 -3px #f6ae25}
-  #getApk b{font:600 18px/1.15 var(--f-d)}
-  #getApk b small{display:block;color:#d6dcff;font:800 12px/1.5 var(--f-ui)}
-  #getApk span small{display:none}
-  #getApk:focus-visible,#apkDownload :focus-visible{outline:3px solid #4bcfff;outline-offset:3px}
-  body:has(#launch19) #getApk,body:has(dialog[open]) #getApk{visibility:hidden}
+/* Akses APK di menu Web (paling atas #mobileNav), dialog unduhan dinamis, impor profil Web->APK, filter Kelas, & ajakan 10 soal. */
+#mobileNav .mobileApkBtn{
+  background:linear-gradient(180deg,#ffe46b,#ffd039);
+  color:#20194d;
+  border:1.5px solid #e7aa1c;
+  box-shadow:inset 0 -3px #efb423;
+  padding:10px 14px;
+  text-align:left;
+  cursor:pointer;
 }
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  body.webApkHome #getApk:hover{transform:translateY(-3px);border-color:#ffe373}
-  #apkDownload .apkLink:hover{filter:brightness(1.06)}
+#mobileNav .mobileApkBtn span,#mobileNav .mobileSaveBtn span{display:grid;gap:2px;min-width:0}
+#mobileNav .mobileApkBtn b,#mobileNav .mobileSaveBtn b{font-size:15px;line-height:1.2}
+#mobileNav .mobileApkBtn small{color:#3c2f72;font-size:12px;font-weight:800;line-height:1.2}
+#mobileNav .mobileSaveBtn{
+  background:#f2f0ff;
+  color:#28205c;
+  border:1.5px solid #d5cef7;
+  padding:9px 14px;
+  text-align:left;
+  cursor:pointer;
+  margin-bottom:6px;
 }
-@media screen and (max-width:1250px), screen and (pointer:coarse) {
-  body.webApkHome #getApk{padding:3px;left:14px;bottom:18px}
-  #getApk b{display:none}
-  #getApk span small{display:block;font:600 11px/1.14 var(--f-d)}
-  #getApk .ico{width:18px;height:18px}
-}
-@media screen and (max-width:1050px), screen and (pointer:coarse) {
-  body.webApkHome #dock{padding-right:calc(63px + env(safe-area-inset-right,0px))}
-  body.webApkHome #getApk{left:auto;right:calc(7px + env(safe-area-inset-right,0px));bottom:calc(max(4px,(var(--dockSize,66px) - 52px)/2) + var(--safeBottom,0px));border:0}
-  @media(max-width:370px){body.webApkHome #dock :is(a,button){font-size:11px}}
-  @media(max-height:520px){body.webApkHome #getApk{padding:0;bottom:calc(2px + var(--safeBottom,0px))}}
-}
+#mobileNav .mobileSaveBtn small{color:#564e82;font-size:12px;font-weight:700;line-height:1.2}
+#mobileNav .mobileApkBtn:hover{filter:brightness(1.03)}
+#mobileNav .mobileSaveBtn:hover{background:#e7e3ff}
+
 #apkDownload{color:#201941;background:#fff;border:0;border-radius:26px;overflow:auto;
-  padding:0;max-width:calc(100vw - 28px);width:405px;max-height:90svh;box-shadow:0 18px 80px #07063566;
+  padding:0;max-width:calc(100vw - 28px);width:415px;max-height:90svh;box-shadow:0 18px 80px #07063566;
   margin:auto;text-align:left}
 #apkDownload::backdrop{background:#0b0938a8;backdrop-filter:blur(5px)}
-#apkDownload .apkSky{position:relative;background:#171445 url('./assets/langit-orbit.webp') center/cover;
-  padding:28px 20px 25px;color:white;overflow:hidden}
-#apkDownload .apkSky button{display:grid;place-items:center;position:absolute;right:6px;top:6px;width:44px;height:44px;
-  border:0;border-radius:50%;color:#fff;background:#151243ad;cursor:pointer;z-index:2}
-#apkDownload .apkSky>span{font-weight:800;color:#d4efff;font-size:13px}
-#apkDownload .apkSky img{position:absolute;width:35%;height:84%;right:6%;bottom:0;object-fit:contain}
-#apkDownload h2{font:600 clamp(24px,7.3vw,33px)/1.13 var(--f-d);color:white;margin:9px 0 0}
+#apkDownload :focus-visible{outline:3px solid #4bcfff;outline-offset:3px}
+#apkDownload .apkSky{position:relative;background:#171445 center/cover no-repeat;
+  padding:26px 20px 24px;color:#fff;overflow:hidden;isolation:isolate}
+#apkDownload .apkSky::before{content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,#0f0c36d9 0%,#120e3da6 58%,#120e3d52 100%)}
+#apkDownload .apkSky button{display:grid;place-items:center;position:absolute;right:8px;top:8px;width:44px;height:44px;
+  border:0;border-radius:50%;color:#fff;background:#151243c2;cursor:pointer;z-index:2}
+#apkDownload .apkSky>span{display:inline-block;font-weight:800;color:#ffe98a;font-size:13px;letter-spacing:.01em}
+#apkDownload .apkSky .apkCostumeTag{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;
+  background:#110e38b8;border:1px solid #ffffff40;color:#eef2ff;font-size:12px;font-weight:800;max-width:62%}
+#apkDownload .apkSky img{position:absolute;width:36%;height:86%;right:4%;bottom:0;object-fit:contain;pointer-events:none}
+#apkDownload h2{font:600 clamp(23px,7vw,31px)/1.13 var(--f-d);color:#fff;margin:8px 0 0;max-width:65%}
 #apkDownload h2 em{color:#ffdc45;font-style:normal}
-#apkDownload .apkBody{padding:20px 22px}
-#apkDownload p{font:700 16px/1.45 var(--f-ui);color:#3a3456;margin:0 0 18px}
-#apkDownload .apkLink{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;background:#ffdb4e;
-  box-shadow:inset 0 -4px #ffb927;border-radius:17px;padding:9px 6px 12px;font:600 18px/1.2 var(--f-d);color:#20194d}
+#apkDownload .apkBody{padding:20px 22px;display:grid;gap:10px}
+#apkDownload p{font:700 15px/1.48 var(--f-ui);color:#3a3456;margin:0 0 6px}
+#apkDownload .apkLink{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;background:#ffdb4e;
+  box-shadow:inset 0 -4px #ffb927;border-radius:17px;padding:9px 10px 12px;font:600 17px/1.2 var(--f-d);color:#20194d;text-decoration:none}
 #apkDownload .apkLink span{font:900 13px var(--f-ui);border-left:1px solid #b4862e;padding-left:9px}
-#apkDownload small{display:block;font-size:13px;line-height:1.42;font-weight:700;color:#615c7a;margin-top:14px}
-@media print{#getApk,#apkDownload{display:none!important}}
-
-@media screen and (max-width:540px) and (min-height:701px) and (max-height:760px) {
-  .webApkHome .galaxyStage:not(.expMap):not([data-look='nusantara']) .mapWrap .universe {
-    height:calc(100svh - 378px)!important;margin-top:14px!important
-  }
-  .webApkHome .galaxyStage:not(.expMap):not([data-look='nusantara']) .mapWrap .world {--size:clamp(55px,16vw,63px)!important}
+#apkDownload .apkProfileBtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:15px;
+  border:1.5px solid #cbc4ef;background:#f4f2ff;color:#261f58;font:800 15px/1.2 var(--f-ui);cursor:pointer;padding:8px 12px}
+#apkDownload .apkProfileBtn:hover{background:#eae6ff}
+#apkDownload small{display:block;font-size:13px;line-height:1.42;font-weight:700;color:#615c7a;margin-top:4px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  #apkDownload .apkLink:hover{filter:brightness(1.05)}
 }
+
+.webImportCard201{display:grid;gap:10px;background:linear-gradient(135deg,#fff9de,#fff2ba);border:1.5px solid #efbf43;margin-block:12px}
+.webImportCard201 strong{display:flex;align-items:center;gap:8px;font-size:16px;color:#271e58}
+.webImportCard201 small{display:block;color:#4a3f75;font-weight:700;line-height:1.4;margin-top:4px}
+.webImportCard201 #webImportStatus201{margin:0;font-size:13px;font-weight:800;color:#8e2542}
+
+.apkNudge201{
+  position:fixed;z-index:60;left:50%;transform:translateX(-50%);
+  bottom:calc(var(--dockSize,0px) + var(--safeBottom,0px) + 12px);
+  width:min(440px,calc(100vw - 16px));
+  max-width:calc(100vw - 16px);
+  box-sizing:border-box;
+  background:#1d174f;color:#fff;border:1.5px solid #ffdb4e;border-radius:20px;
+  padding:12px 14px;box-shadow:0 14px 36px #09072e78;display:grid;gap:8px;
+}
+.apkNudge201 .nudgeHead201{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.apkNudge201 .nudgeHead201 strong{display:flex;align-items:center;gap:6px;font:800 14px/1.25 var(--f-ui);color:#ffe474}
+.apkNudge201 .nudgeHead201 .round{width:34px;height:34px;min-width:34px;background:#ffffff1f;color:#fff;border:0}
+.apkNudge201 p{margin:0;font:700 13px/1.4 var(--f-ui);color:#e7e9ff}
+.apkNudge201 .nudgeActions201{display:flex;flex-wrap:wrap;gap:8px}
+.apkNudge201 .nudgeActions201 > *{flex:1 1 120px;min-width:0;min-height:42px;padding:7px 10px;font-size:13px;justify-content:center;text-align:center;box-sizing:border-box;white-space:normal}
+.apkNudge201 .nudgeActions201 .btn.sun{color:#20194d;text-decoration:none}
+.apkNudge201 .nudgeActions201 .btn.sun span{font-weight:900;border-left:1px solid #b4862e;padding-left:6px;margin-left:2px}
+body:has(#launch19) .apkNudge201,body:has(dialog[open]) .apkNudge201{visibility:hidden}
+
+.levels200 button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}
+.levels200 .lvlCount201{font-size:12px;font-weight:800;opacity:.82}
+.labChooser a span{display:grid;gap:2px;min-width:0}
+.labChooser a b{font-weight:850;line-height:1.2}
+.labChooser a small{font-weight:700;font-size:12px;color:var(--ink-muted);line-height:1.25}
+
+.filterPractice201{display:grid;gap:14px;background:linear-gradient(135deg,#f6f4ff,#eef7ff);border:1.5px solid #d4cff5;margin-bottom:18px}
+.filterHead201{display:flex;align-items:flex-start;gap:10px}
+.filterHead201 h2{font-size:1.15rem;margin:0;line-height:1.25}
+.filterHead201 p{margin:3px 0 0;font-size:.9rem;color:var(--ink-muted);font-weight:700}
+.filterGrid201{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.filterFoot201{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.filterFoot201 small{font-weight:800;color:var(--ink-muted)}
+@media (max-width:520px){
+  .filterGrid201{grid-template-columns:1fr}
+  .filterFoot201 .btn{width:100%;justify-content:center}
+}
+
+@media print{#apkDownload,.apkNudge201,#mobileApk,#mobileSaveProfile{display:none!important}}

@@ -1,4 +1,4 @@
-// Uji Konsolidasi Satu APK, 6 MP3 Nusantara Wajib, Versi 2.0.0-rc1 (versionCode 16), & Kebersihan Aset
+// Uji Konsolidasi Satu APK, 6 MP3 Nusantara Wajib, Versi 2.0.1 (versionCode 17), & Kebersihan Aset
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -20,15 +20,15 @@ const sha256 = (fp) => crypto.createHash('sha256').update(fs.readFileSync(fp)).d
 
 // 1. Versi & konfigurasi
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-assert.equal(pkg.version, '2.0.0-rc1', 'package.json harus 2.0.0-rc1');
+assert.equal(pkg.version, '2.0.1', 'package.json harus 2.0.1');
 assert.equal(pkg.scripts['build:share'], undefined, 'build:share harus sudah dihapus');
 assert.equal(pkg.scripts['verify:share'], undefined, 'verify:share harus sudah dihapus');
 
 const gradle = fs.readFileSync('android/app/build.gradle', 'utf8');
 assert.match(gradle, /applicationId\s+"id\.bintangkelas\.koko"/);
-assert.match(gradle, /versionName\s+"2\.0\.0-rc1"/);
+assert.match(gradle, /versionName\s+"2\.0\.1"/);
 const vcMatch = gradle.match(/versionCode\s+(\d+)/);
-assert.ok(vcMatch && Number(vcMatch[1]) >= 16, 'versionCode harus >= 16');
+assert.ok(vcMatch && Number(vcMatch[1]) >= 17, 'versionCode harus >= 17');
 
 // 2. Tidak ada sisa cabang varian share pada kode runtime aktif
 for (const rel of ['tools/build.cjs', 'tools/verify.cjs', 'web/js/bgm.js', 'web/js/video.js', 'aset-v18.json']) {
@@ -93,7 +93,7 @@ for(const {file} of items())assert.ok(voice.includes('voice/'+file)||voice.inclu
 const pinned=JSON.parse(fs.readFileSync('aset-v18.json','utf8'));
 for(const mp3 of nusantaraReport)assert.equal(mp3.sha256,pinned[mp3.file].sha256);
 const candidates=[
-  'artifacts/Bintang-Kelas-v2.0.0-rc1/Bintang-Kelas-2.0.0-rc1.apk',
+  'artifacts/Bintang-Kelas-v2.0.1/Bintang-Kelas-2.0.1.apk',
   'android/app/build/outputs/apk/release/app-release-unsigned.apk',
   'android/app/build/outputs/apk/debug/app-debug.apk'
 ].filter(f=>fs.existsSync(f)).sort((a,b)=>fs.statSync(b).mtimeMs-fs.statSync(a).mtimeMs);

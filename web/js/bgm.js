@@ -1896,7 +1896,7 @@ export function bgmSync() {
   const activeId = wallet().active.id;
   const h = location.hash || '';
   const inCloset = h.startsWith('#/kostum') || h.startsWith('#/pratinjau');
-  const inFocusPlay = /^#\/(final|studio|tujuan|bab|main|misi|jelajah|ekspedisi|kuis|coba-soal|ujian|latih|urutan|lab|irama|audio-latih)\b/.test(h);
+  const inFocusPlay = /^#\/(final|studio|tujuan|bab|main|misi|jelajah|ekspedisi|kuis|coba-soal|ujian|latih|latihan|urutan|lab|irama|audio-latih)\b/.test(h);
   bgmSetContext(inCloset ? 'closet' : inFocusPlay ? 'focusPlay' : 'explore');
   if (!inCloset) bgmSetLook(activeId, false);
   if (!bgmEnabled() || bgm.pausedByHost || document.hidden) {
@@ -1992,33 +1992,117 @@ export function bgmInit() {
 }
 
 // A single playback token owns the music duck. Old audio callbacks must never release a later one.
-function narrate200(text,file,rate=.94){
- const s=settings(),volume=level19('voice',s)/100;
- if(!text||s.focus||s.voice===false||!volume||document.hidden)return false;
- stopVoice();
- const run=voiceRun200;
- const end=()=>{if(run===voiceRun200){bgmDuck(false);mp3State.voiceEl=null}};
- const fallback=()=>{
-   if(run!==voiceRun200)return;
-   const normal=text.replace(/<[^>]+>/g,' ').replaceAll(' + ',' ditambah ').replace(/(\d)\s*[-−]\s*(?=\d)/g,'$1 dikurangi ')
-    .replace(/(\d)\s*[x×]\s*(?=\d)/gi,'$1 kali ').replaceAll('÷',' dibagi ').replaceAll('____',' titik titik ');
-   if(window.KokoDevice){
-     const native=KokoDevice.platform==='android'?KokoDevice.speakNeural:KokoDevice.say;
-     Promise.resolve(native(normal,{rate,volume})).catch(()=>{if(run===voiceRun200)toast('Suara luring belum dapat diputar.')}).finally(end);
-   }else if(window.speechSynthesis){
-     const u=new SpeechSynthesisUtterance(normal);
-     Object.assign(u,{lang:'id-ID',rate,pitch:.94,volume,onend:end,onerror:end});
-     speechSynthesis.speak(u);
-   }else end();
- };
- bgmDuck(true,Math.max(16000,text.length*160));
- if(file&&voiceFiles200[file]&&typeof embedded!=='object'){
-   const v=new Audio(assetPath('voice/'+voiceFiles200[file]));
-   mp3State.voiceEl=v;v.volume=volume;v.onended=end;
-   let failed=false;
-   const fail=()=>{if(failed||run!==voiceRun200)return;failed=true;mp3State.voiceEl=null;fallback()};
-   v.onerror=fail;
-   v.play().catch(e=>{if(e.name==='NotAllowedError')end();else fail()});
- }else fallback();
- return true;
+function pickAlternateIdVoice201() {
+  if (!window.speechSynthesis?.getVoices) return null;
+  const voices = speechSynthesis.getVoices().filter((v) => /^id\b/i.test(v.lang));
+  if (voices.length < 2) return null;
+  return voices.find((v) => !v.default) || voices[1] || null;
+}
+function narrate200(text, file, rate = 0.95, opts = {}) {
+  const s = settings(),
+    volume = level19('voice', s) / 100;
+  if (!text || s.focus || s.voice === false || !volume || document.hidden) return false;
+  if (!opts.keepRun) stopVoice();
+  const run = voiceRun200;
+  const role = opts.role || 'question';
+  const pitch = Number.isFinite(opts.pitch) ? opts.pitch : role === 'koko-hint' ? 1.12 : 1.0;
+  const effRate = Number.isFinite(rate) ? rate : role === 'koko-hint' ? 1.02 : 0.95;
+  window.__bkLastVoice201 = { role, file: file || null, rate: effRate, pitch, text: String(text).slice(0, 120), ts: Date.now() };
+  const end = () => {
+    if (run === voiceRun200) {
+      bgmDuck(false);
+      mp3State.voiceEl = null;
+      if (typeof opts.onDone === 'function') opts.onDone();
+    }
+  };
+  const fallback = () => {
+    if (run !== voiceRun200) return;
+    const normal = text
+      .replace(/<[^>]+>/g, ' ')
+      .replaceAll(' + ', ' ditambah ')
+      .replace(/(\d)\s*[-−]\s*(?=\d)/g, '$1 dikurangi ')
+      .replace(/(\d)\s*[x×]\s*(?=\d)/gi, '$1 kali ')
+      .replaceAll('÷', ' dibagi ')
+      .replaceAll('____', ' titik titik ');
+    if (window.KokoDevice) {
+      const native = KokoDevice.platform === 'android' ? KokoDevice.speakNeural : KokoDevice.say;
+      Promise.resolve(native(normal, { rate: effRate, pitch, volume, role }))
+        .catch(() => {
+          if (run === voiceRun200) toast('Suara luring belum dapat diputar.');
+        })
+        .finally(end);
+    } else if (window.speechSynthesis) {
+      const u = new SpeechSynthesisUtterance(normal);
+      const alt = role === 'koko-hint' ? pickAlternateIdVoice201() : null;
+      if (alt) u.voice = alt;
+      Object.assign(u, { lang: 'id-ID', rate: effRate, pitch, volume, onend: end, onerror: end });
+      speechSynthesis.speak(u);
+    } else end();
+  };
+  bgmDuck(true, Math.max(16000, text.length * 160));
+  if (file && voiceFiles200[file] && typeof embedded !== 'object') {
+    const v = new Audio(assetPath('voice/' + voiceFiles200[file]));
+    mp3State.voiceEl = v;
+    v.volume = volume;
+    v.onended = end;
+    let failed = false;
+    const fail = () => {
+      if (failed || run !== voiceRun200) return;
+      failed = true;
+      mp3State.voiceEl = null;
+      fallback();
+    };
+    v.onerror = fail;
+    v.play().catch((e) => {
+      if (e.name === 'NotAllowedError') end();
+      else fail();
+    });
+  } else fallback();
+  return true;
+}
+const KOKO_HINT_CLIPS_201 = ['suara-coba-1.m4a', 'suara-coba-2.m4a', 'suara-peta-6.m4a'];
+let kokoHintIdx201 = 0;
+function speakKokoHelp201(hintText) {
+  const s = settings(),
+    volume = level19('voice', s) / 100;
+  if (s.focus || s.voice === false || !volume || document.hidden) return false;
+  stopVoice();
+  const run = voiceRun200;
+  const clip = KOKO_HINT_CLIPS_201[kokoHintIdx201++ % KOKO_HINT_CLIPS_201.length];
+  const cleanHint = String(hintText || '').replace(/<[^>]+>/g, ' ').trim();
+  const speakDynamic = () => {
+    if (run !== voiceRun200 || !cleanHint) return;
+    setTimeout(() => {
+      if (run !== voiceRun200) return;
+      narrate200(cleanHint, null, 1.02, { role: 'koko-hint', pitch: 1.12, keepRun: true });
+    }, 180);
+  };
+  window.__bkLastVoice201 = { role: 'koko-hint', clip, rate: 1.02, pitch: 1.12, text: cleanHint.slice(0, 120), ts: Date.now() };
+  if (voiceFiles200[clip] && typeof embedded !== 'object') {
+    bgmDuck(true, Math.max(16000, cleanHint.length * 160 + 5500));
+    const v = new Audio(assetPath('voice/' + voiceFiles200[clip]));
+    mp3State.voiceEl = v;
+    v.volume = volume;
+    let done = false;
+    const next = () => {
+      if (done || run !== voiceRun200) return;
+      done = true;
+      mp3State.voiceEl = null;
+      if (cleanHint) speakDynamic();
+      else bgmDuck(false);
+    };
+    v.onended = next;
+    v.onerror = next;
+    v.play().catch((e) => {
+      if (e.name === 'NotAllowedError') {
+        if (run === voiceRun200) bgmDuck(false);
+      } else next();
+    });
+    return true;
+  }
+  return narrate200(cleanHint || 'Pelan-pelan saja, Koko menemanimu!', null, 1.02, {
+    role: 'koko-hint',
+    pitch: 1.12,
+    keepRun: true,
+  });
 }

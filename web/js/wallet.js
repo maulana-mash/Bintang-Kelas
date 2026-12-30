@@ -64,10 +64,21 @@ export const looks = [
   })),
 ];
 const newCosts19 = {orbit:0,laut:8,rimba:10,es:12,nusantara:14,surya:16,prasejarah:16,pertanian:16,bajak:18,robotika:18,kerajaan:20,transportasi:20,laboratorium:22};
+const releaseRank201 = (r) => {
+  const [maj = 1, min = 0] = String(r || '1.0').split('.').map(Number);
+  return maj * 1000 + min;
+};
+const initialOrder201 = Object.fromEntries(looks.map((l, idx) => [l.id, idx]));
 for(const look of looks){
   look.oldCost=look.cost;
   look.cost=newCosts19[look.id] ?? look.cost;
 }
+looks.sort((a, b) => {
+  if (a.cost !== b.cost) return a.cost - b.cost;
+  const relDiff = releaseRank201(a.release) - releaseRank201(b.release);
+  if (relDiff !== 0) return relDiff;
+  return (initialOrder201[a.id] ?? 0) - (initialOrder201[b.id] ?? 0) || a.name.localeCompare(b.name, 'id');
+});
 const storeKey = 'bk_galaksi_v1';
 const validStar = (n) => (Number.isFinite(n) ? Math.max(0, Math.min(3, Math.trunc(n))) : 0);
 export function wallet() {

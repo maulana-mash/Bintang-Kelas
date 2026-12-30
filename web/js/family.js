@@ -166,13 +166,26 @@ function showChildren(boot = false) {
       })
       .join('')}</div>
   <div class="familyLinks"><button class="btn soft" id="newChild">${ico('plus')}Tambah profil</button>
+  ${!hasSavedProfile19() || window.KokoDevice ? `<button class="btn sun" id="importWebDialogBtn201" type="button">${ico('file-text', 18)}Punya data dari Web? Muat File Profil</button><input hidden type="file" accept=".json,application/json" id="dialogImportFile201">` : ''}
   ${hasMaster ? '' : `<button class="textBtn" id="unlockMaster">${ico('sparkles', 18)}Mode Master Koko</button>`}
-  <button class="textBtn" id="familyManager">${ico('lock', 19)}Area Orang Tua</button></div>`,
+  <button class="textBtn" id="familyManager">${ico('lock', 19)}Area Orang Tua</button></div>
+  <p class="familyError" id="dialogImportStatus201" role="status"></p>`,
     true,
     boot,
   );
   $$('[data-switch]').forEach((b) => (b.onclick = () => b.dataset.switch==='master-koko' ? parentGate(()=>switchChild('master-koko'),boot) : switchChild(b.dataset.switch)));
   if ($('#unlockMaster')) $('#unlockMaster').onclick = () => parentGate(activateMasterProfile,boot);
+  if ($('#importWebDialogBtn201')) {
+    const fIn = $('#dialogImportFile201');
+    const st = $('#dialogImportStatus201');
+    $('#importWebDialogBtn201').onclick = () => fIn.click();
+    fIn.onchange = async () => {
+      const f = fIn.files?.[0];
+      fIn.value = '';
+      if (!f) return;
+      await importWebProfileFile201(f, { direct: !hasSavedProfile19(), statusEl: st });
+    };
+  }
   $('#newChild').onclick = () => parentGate(() => editChild(), boot);
   $('#familyManager').onclick = () => parentGate(managerPanel, boot);
 }

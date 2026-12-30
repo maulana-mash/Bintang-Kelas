@@ -36,8 +36,23 @@ function renderProfile19(){
     };
     sync();
   }
-  $$('#profil .profileAlbum, #profil .storyLinks114').forEach(node=>node.remove());
-  $('#activeKid').insertAdjacentHTML('afterend',storyLinks114(look,selectedGrade())+'<a href="#/medali" class="albumLink profileAlbum">'+ico('award',19)+' Album medali · '+medalsCount(selectedGrade())+'/'+looks.length+'</a>');
+  $$('#profil .profileAlbum, #profil .storyLinks114, #profil .webImportCard201').forEach(node=>node.remove());
+  const showImportCard = !hasSavedProfile19();
+  const importBannerHtml = showImportCard
+    ? `<section class="sheet webImportCard201" id="webImportCard201"><div><strong>${ico('download', 19)} Punya data dari Web?</strong><small>Muat File Profil (.json) dari versi Web agar bintang, kostum, dan progresmu langsung terbawa.</small></div><button type="button" class="btn sun" id="webImportProfileBtn">${ico('file-text', 18)} Muat File Profil</button><input hidden type="file" accept=".json,application/json" id="webImportFile201"><p id="webImportStatus201" role="status"></p></section>`
+    : '';
+  $('#activeKid').insertAdjacentHTML('afterend',importBannerHtml+storyLinks114(look,selectedGrade())+'<a href="#/medali" class="albumLink profileAlbum">'+ico('award',19)+' Album medali · '+medalsCount(selectedGrade())+'/'+looks.length+'</a>');
+  if (showImportCard) {
+    const fileInput = $('#webImportFile201', view);
+    const statusEl = $('#webImportStatus201', view);
+    $('#webImportProfileBtn', view).onclick = () => fileInput.click();
+    fileInput.onchange = async () => {
+      const f = fileInput.files?.[0];
+      fileInput.value = '';
+      if (!f) return;
+      await importWebProfileFile201(f, { direct: true, statusEl });
+    };
+  }
   $('#soundFx').checked=!!s.sound;
   const rows=[['music','Musik latar','bgMusic'],['voice','Suara Koko','kokoVoice'],['effect','Efek suara','soundFx']];
   const mixer=$('#mixer19');

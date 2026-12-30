@@ -2,9 +2,29 @@ import { $, read, write, toast, profile, prog, settings } from './ui.js';
 import { wallet, looks } from './wallet.js';
 
 // Data ekspor hanya memuat kemajuan belajar, bukan isi aplikasi atau data lain di perangkat.
-function collectLearning() {
-  const state = wallet();
+function collectSlotLearning201(slotData) {
+  const bestRaw = slotData?.bk_galaksi_v1?.best || {};
+  const boughtRaw = slotData?.bk_galaksi_v1?.bought || { orbit: 0 };
+  const rawActive = slotData?.bk_galaksi_v1?.active === 'batik' ? 'nusantara' : slotData?.bk_galaksi_v1?.active;
+  const activeId = looks.some((l) => l.id === rawActive && Object.hasOwn(boughtRaw, l.id)) ? rawActive : 'orbit';
   return {
+    format: 'bintang-kelas',
+    version: 2,
+    history: Array.isArray(slotData?.bk_coach_v1) ? slotData.bk_coach_v1 : [],
+    profile: slotData?.bk_profil_v1 || { nama: '', kelas: 3 },
+    options: slotData?.bk_options_v2 || { sound: false },
+    scores: slotData?.bk_progres_v1 || {},
+    bag: { active: activeId, best: bestRaw, bought: { orbit: 0, ...boughtRaw } },
+    daily: slotData?.bk_daily_v1 || null,
+    medals: slotData?.bk_finals_v1 || {},
+    house: rooms114(slotData?.bk_house_v1 || {}),
+    relics: slotData?.bk_relics_v1 || {},
+    last: slotData?.bk_last || null,
+  };
+}
+function collectLearning(includeFamily = false) {
+  const state = wallet();
+  const payload = {
     format: 'bintang-kelas',
     version: 2,
     history: read(historyKey, []),
@@ -13,27 +33,51 @@ function collectLearning() {
     scores: prog(),
     bag: { active: state.active.id, best: state.best, bought: state.bought },
     daily: read('bk_daily_v1', null),
-    medals: read(finalKey,{}),
-    house: rooms114(read(houseKey114,{})),
+    medals: read(finalKey, {}),
+    house: rooms114(read(houseKey114, {})),
     relics: read('bk_relics_v1', {}),
     last: read('bk_last', null),
   };
+  const f = includeFamily ? getFamily() : null;
+  if (f && Array.isArray(f.children) && f.children.length > 1) {
+    payload.family = {
+      activeId: f.active,
+      children: f.children
+        .filter((c) => c && c.id !== 'master-koko')
+        .map((c) => ({
+          id: c.id,
+          ...collectSlotLearning201(c.id === f.active ? {
+            bk_coach_v1: payload.history,
+            bk_profil_v1: payload.profile,
+            bk_options_v2: payload.options,
+            bk_progres_v1: payload.scores,
+            bk_galaksi_v1: payload.bag,
+            bk_daily_v1: payload.daily,
+            bk_finals_v1: payload.medals,
+            bk_house_v1: payload.house,
+            bk_relics_v1: payload.relics,
+            bk_last: payload.last,
+          } : c.data),
+        })),
+    };
+  }
+  return payload;
 }
-function mergeLearning(raw) {
+function mergeLearning(raw, baseOwn = null) {
   const assert = (ok) => {
     if (!ok) throw Error('Cadangan tidak cocok. Gunakan berkas JSON dari Bintang Kelas.');
   };
   const obj = (o) => o && typeof o === 'object' && !Array.isArray(o);
   const whole = (n, limit) => Number.isSafeInteger(n) && n >= 0 && n <= limit;
   const keyOk = (k) =>
-    /^(?:K[0-9]-[a-z-]+-[0-9]+|(?:N|G|A)-[A-Za-z0-9-]{1,64}|PAUD-[a-z0-9-]+|kuis-[0-9]|ujian-[A-Za-z0-9-]+|irama|audio-[a-z0-9-]+)$/.test(
+    /^(?:K[0-9]-[a-z-]+-[0-9]+|latihan-[0-9]-[a-z-]+|(?:N|G|A)-[A-Za-z0-9-]{1,64}|PAUD-[a-z0-9-]+|kuis-[0-9]|ujian-[A-Za-z0-9-]+|irama|audio-[a-z0-9-]+)$/.test(
       k,
     );
   assert(obj(raw) && raw.format === 'bintang-kelas' && [1, 2].includes(raw.version));
   const { profile: who, options, scores, bag, last } = raw;
   assert(obj(who) && typeof who.nama === 'string' && who.nama.length <= 50 && whole(who.kelas, 9));
   assert(obj(options) && obj(scores) && obj(bag) && obj(bag.best) && obj(bag.bought));
-  const own = collectLearning(),
+  const own = baseOwn || collectLearning(),
     merged = { ...own.scores },
     best = { ...own.bag.best },
     bought = { ...own.bag.bought };
@@ -59,7 +103,7 @@ function mergeLearning(raw) {
     if (r.href !== undefined) {
       assert(
         typeof r.href === 'string' &&
-          /^(?:urutan|irama|audio-latih|(?:bab|main|kuis|ujian|misi|jelajah|tujuan|ekspedisi|latih)\/[a-zA-Z0-9/-]{1,120})$/.test(
+          /^(?:urutan|irama|audio-latih|(?:bab|main|kuis|ujian|misi|jelajah|tujuan|ekspedisi|latih|latihan)\/[a-zA-Z0-9/-]{1,120})$/.test(
             r.href,
           ),
       );
@@ -188,49 +232,86 @@ function authorizeRestore() {
     familyDialog().addEventListener('close', () => resolve(false), { once: true });
   });
 }
-export function bindTransfer() {
-  const field = $('#loadBackup'),
-    status = $('#backupResult');
-  $('#saveBackup').onclick = () =>
-    guardAction(async () => {
-      status.textContent = '';
-      try {
-        const data = JSON.stringify(collectLearning());
-        if (window.KokoDevice) {
-          await window.KokoDevice.save(data);
-        } else {
-          const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'Bintang-Kelas-' + new Date().toISOString().slice(0, 10) + '.json';
-          document.body.append(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 30000);
-        }
-        status.textContent = 'Cadangan dibuat. Simpan di tempat pribadi.';
-      } catch (e) {
-        status.textContent =
-          e.code === 'CANCEL' ? 'Penyimpanan dibatalkan.' : 'Cadangan belum tersimpan. Coba lagi.';
-      }
-    });
-  $('#chooseBackup').onclick = () => field.click();
-  field.onchange = async () => {
-    const file = field.files?.[0];
-    field.value = '';
-    if (!file) return;
-    status.textContent = '';
+export function exportProfileBackup201(statusEl = null, { includeFamily = false } = {}) {
+  return guardAction(async () => {
+    if (statusEl) statusEl.textContent = '';
     try {
-      if (file.size > 1048576) throw Error('Ukuran cadangan terlalu besar.');
-      let raw;
-      try {
-        raw = JSON.parse(await file.text());
-      } catch {
-        throw Error('Berkas tidak dapat dibaca. Gunakan cadangan JSON.');
+      const data = JSON.stringify(collectLearning(includeFamily));
+      if (window.KokoDevice) {
+        await window.KokoDevice.save(data);
+      } else {
+        const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Bintang-Kelas-' + new Date().toISOString().slice(0, 10) + '.json';
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
       }
-      const who = getFamily()?.active;
-      if (protectedFamily() && !(await authorizeRestore())) return;
-      if (getFamily()?.active !== who || $('#profil').hidden) return;
+      if (statusEl) statusEl.textContent = 'Cadangan dibuat. Simpan di tempat pribadi.';
+      else toast('File Profil tersimpan! Simpan berkas JSON ini untuk dimuat di APK.');
+    } catch (e) {
+      const msg =
+        e.code === 'CANCEL' ? 'Penyimpanan dibatalkan.' : 'Cadangan belum tersimpan. Coba lagi.';
+      if (statusEl) statusEl.textContent = msg;
+      else toast(msg);
+    }
+  });
+}
+export async function importWebProfileFile201(file, { direct = false, statusEl = null, requireProfileOpen = false } = {}) {
+  if (!file) return false;
+  if (statusEl) statusEl.textContent = '';
+  try {
+    if (file.size > 1048576) throw Error('Ukuran cadangan terlalu besar.');
+    let raw;
+    try {
+      raw = JSON.parse(await file.text());
+    } catch {
+      throw Error('Berkas tidak dapat dibaca. Gunakan cadangan JSON.');
+    }
+    const who = getFamily()?.active;
+    if (protectedFamily() && !(await authorizeRestore())) return false;
+    if (requireProfileOpen && (getFamily()?.active !== who || $('#profil').hidden)) return false;
+
+    const emptyBase = () => ({
+      format: 'bintang-kelas',
+      version: 2,
+      history: [],
+      profile: { nama: '', kelas: 3 },
+      options: { sound: false },
+      scores: {},
+      bag: { active: 'orbit', best: {}, bought: { orbit: 0 } },
+      daily: null,
+      medals: {},
+      house: rooms114({}),
+      relics: {},
+      last: null,
+    });
+    const isFresh = !hasSavedProfile19() && !protectedFamily();
+    const hasMulti = Array.isArray(raw?.family?.children) && raw.family.children.length > 1;
+    let saved = true;
+
+    if (hasMulti && isFresh) {
+      const seenNames = new Set();
+      const children = [];
+      for (let idx = 0; idx < raw.family.children.length; idx++) {
+        const entry = raw.family.children[idx];
+        const mergedChild = mergeLearning(entry, emptyBase());
+        const nm = (mergedChild.bk_profil_v1.nama || '').toLowerCase();
+        if (nm && seenNames.has(nm)) continue;
+        if (nm) seenNames.add(nm);
+        const cid = typeof entry.id === 'string' && /^[a-zA-Z0-9_-]{1,32}$/.test(entry.id)
+          ? entry.id
+          : 'anak-' + (idx + 1);
+        children.push({ id: cid, data: mergedChild });
+      }
+      if (!children.length) throw Error('Cadangan keluarga kosong.');
+      const activeId = children.some((c) => c.id === raw.family.activeId)
+        ? raw.family.activeId
+        : children[0].id;
+      saved = saveFamily({ active: activeId, children });
+    } else {
       const data = mergeLearning(raw);
       if (
         data.bk_profil_v1.nama &&
@@ -244,6 +325,7 @@ export function bindTransfer() {
           'Cadangan ini memakai nama profil lain. Pilih profil anak yang sesuai sebelum memulihkan.',
         );
       if (
+        !(direct && isFresh) &&
         !confirm(
           'Profil saat ini adalah ' +
             (profile().nama || 'Penjelajah') +
@@ -254,8 +336,7 @@ export function bindTransfer() {
             ' hasil? Nilai terbaik dan kostum digabung. Nama, kelas, kostum aktif, dan pengaturan akan mengikuti cadangan.',
         )
       )
-        return;
-      let saved = true;
+        return false;
       const f = getFamily();
       if (f)
         saved = saveFamily({
@@ -263,18 +344,37 @@ export function bindTransfer() {
           children: f.children.map((c) => (c.id === who ? { ...c, data: { ...c.data, ...data } } : c)),
         });
       else for (const [key, value] of Object.entries(data)) saved = write(key, value) && saved;
-      await window.KokoDevice?.flush();
-
-      window.dispatchEvent(new Event('bk-change'));
-      if (location.hash === '#/') window.dispatchEvent(new Event('hashchange'));
-      else location.hash = '#/';
-      toast(
-        saved
-          ? 'Cadangan dipulihkan. Lihat hasil di Progres.'
-          : 'Data sementara. Penyimpanan perangkat dibatasi.',
-      );
-    } catch (error) {
-      status.textContent = error.message || 'Cadangan gagal dibaca.';
     }
+    await window.KokoDevice?.flush();
+    closeFamily();
+    applyLook();
+    window.dispatchEvent(new Event('bk-change'));
+    if (location.hash === '#/') window.dispatchEvent(new Event('hashchange'));
+    else location.hash = '#/';
+    toast(
+      saved
+        ? direct && isFresh
+          ? 'File Profil dari Web berhasil dimuat!'
+          : 'Cadangan dipulihkan. Lihat hasil di Progres.'
+        : 'Data sementara. Penyimpanan perangkat dibatasi.',
+    );
+    return true;
+  } catch (error) {
+    const msg = error.message || 'Cadangan gagal dibaca.';
+    if (statusEl) statusEl.textContent = msg;
+    else toast(msg);
+    return false;
+  }
+}
+export function bindTransfer() {
+  const field = $('#loadBackup'),
+    status = $('#backupResult');
+  $('#saveBackup').onclick = () => exportProfileBackup201(status);
+  $('#chooseBackup').onclick = () => field.click();
+  field.onchange = async () => {
+    const file = field.files?.[0];
+    field.value = '';
+    if (!file) return;
+    await importWebProfileFile201(file, { direct: false, statusEl: status, requireProfileOpen: true });
   };
 }

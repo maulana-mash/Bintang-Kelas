@@ -51,15 +51,123 @@ const iconsBySubject = {
   'bahasa-inggris': 'languages',
   'pendidikan-pancasila': 'landmark',
 };
+const SUBJECT_FILTER_201 = [
+  { key: 'matematika', stop: 'angka', label: 'Matematika' },
+  { key: 'ipas', stop: 'sains', label: 'IPAS & Sains' },
+  { key: 'bahasa-indonesia', stop: 'kata', label: 'Bahasa Indonesia' },
+  { key: 'bahasa-inggris', stop: 'explorer', label: 'Bahasa Inggris' },
+  { key: 'pendidikan-pancasila', stop: 'harmoni', label: 'Pendidikan Pancasila' },
+];
+function subjectPool201(grade, subjectKey) {
+  const info = SUBJECT_FILTER_201.find((s) => s.key === subjectKey);
+  if (!info) return [];
+  const seen = new Set();
+  const pool = [];
+  const pushUnique = (q) => {
+    if (!q || !q.tanya || !Array.isArray(q.opsi) || !q.kunci) return;
+    const norm = String(q.tanya).toLowerCase().replace(/\s+/g, ' ').trim();
+    if (seen.has(norm)) return;
+    seen.add(norm);
+    pool.push(q);
+  };
+  if (typeof bank19 === 'object' && bank19) {
+    for (const look of looks) {
+      const key = `G-v19-${look.id}-${info.stop}-${grade}`;
+      const list = bank19[key];
+      if (Array.isArray(list)) list.forEach(pushUnique);
+    }
+  }
+  const mod = MAPEL_MODUL[subjectKey];
+  if (mod && grade >= 1) {
+    for (const b of mod.bab) {
+      if (
+        (b.kelas && b.kelas !== grade) ||
+        (b.pemula && grade > 2) ||
+        (b.minKelas && grade < b.minKelas) ||
+        (b.maxKelas && grade > b.maxKelas)
+      )
+        continue;
+      if (Array.isArray(b.soal)) b.soal.forEach(pushUnique);
+    }
+  }
+  return pool;
+}
+function renderClassFilter201(defaultGrade) {
+  const g = Number.isInteger(defaultGrade) && defaultGrade >= 0 && defaultGrade <= 9 ? defaultGrade : profile().kelas ?? 3;
+  return `<section class="sheet filterPractice201" aria-label="Latihan per jenjang dan mata pelajaran">
+    <div class="filterHead201">${ico('list-checks', 22)}<div><h2>Latihan sesuai jenjang &amp; mapel</h2><p>Pilih kelas dan mata pelajaran, lalu langsung mulai berlatih.</p></div></div>
+    <div class="filterGrid201">
+      <label>Jenjang / Kelas<select id="filterGrade201">${Array.from({ length: 10 }, (_, k) => `<option value="${k}" ${k === g ? 'selected' : ''}>${label(k)}</option>`).join('')}</select></label>
+      <label>Mata pelajaran<select id="filterMapel201">${SUBJECT_FILTER_201.map((s) => `<option value="${s.key}">${esc(s.label)}</option>`).join('')}</select></label>
+    </div>
+    <div class="filterFoot201">
+      <small id="filterCount201"></small>
+      <button type="button" class="btn primary" id="startFiltered201">${ico('play', 18)} Mulai Latihan</button>
+    </div>
+  </section>`;
+}
+function bindClassFilter201() {
+  const gSel = $('#filterGrade201');
+  const mSel = $('#filterMapel201');
+  const cnt = $('#filterCount201');
+  const btn = $('#startFiltered201');
+  if (!gSel || !mSel || !btn) return;
+  const sync = () => {
+    const g = Number(gSel.value);
+    const total = subjectPool201(g, mSel.value).length;
+    if (cnt) cnt.textContent = total + ' soal tersedia · paket 10 soal acak';
+  };
+  gSel.onchange = sync;
+  mSel.onchange = sync;
+  btn.onclick = () => {
+    location.hash = '#/latihan/' + Number(gSel.value) + '/' + mSel.value;
+  };
+  sync();
+}
+export function filteredPractice201(gradeArg, subjectKey) {
+  const g = Number(gradeArg);
+  const info = SUBJECT_FILTER_201.find((s) => s.key === subjectKey);
+  if (!Number.isInteger(g) || g < 0 || g > 9 || !info) return missing();
+  const pool = subjectPool201(g, subjectKey);
+  if (!pool.length) return missing();
+  const pickPack = () => {
+    const arr = pool.slice();
+    for (let j = arr.length - 1; j > 0; j--) {
+      const k = Math.floor(Math.random() * (j + 1));
+      [arr[j], arr[k]] = [arr[k], arr[j]];
+    }
+    return arr.slice(0, Math.min(10, arr.length));
+  };
+  const meta = {
+    key: `latihan-${g}-${subjectKey}`,
+    title: `${info.label} · ${label(g)}`,
+    href: `latihan/${g}/${subjectKey}`,
+    grade: g,
+  };
+  page(
+    meta.title,
+    `Latihan terfilter dari ${pool.length} soal ${info.label} untuk ${label(g)}.`,
+    '<div id="practice" class="sheet workspace"></div>',
+    back('kelas/' + g, label(g)),
+    'narrow',
+  );
+  const el = $('#practice');
+  const run = () => {
+    const st = session();
+    training(el, pickPack(), meta, st, () => resultBox(el, st.result, meta, run));
+  };
+  run();
+}
 export function classes(arg) {
   const p = profile(),
     history = prog();
   if (arg === undefined || arg === 'sd' || arg === 'smp') {
     const title = arg === 'sd' ? 'Sekolah Dasar' : arg === 'smp' ? 'SMP' : 'Pilih kelasmu';
+    const defGrade = arg === 'sd' ? Math.min(6, Math.max(1, p.kelas || 3)) : arg === 'smp' ? Math.max(7, p.kelas || 7) : p.kelas ?? 3;
     page(
       title,
       'Pilih kelas untuk melihat materi dan memulai latihan.',
-      `<div class="classPicker">${groupNames
+      `${renderClassFilter201(defGrade)}<div class="classPicker">${groupNames
         .map((g, i) => {
           if (arg && g !== title) return '';
           const items = !i
@@ -74,6 +182,7 @@ export function classes(arg) {
         )}</div><div class="actions">${link('ujian', 'Latihan ujian SD dan SMP', 'list-checks', 'soft')}</div>`,
       arg ? back('kelas', 'Semua kelas') : back('', 'Beranda'),
     );
+    bindClassFilter201();
     return;
   }
   const n = Number(arg);
@@ -83,7 +192,7 @@ export function classes(arg) {
     page(
       stage?.jenjang || 'PAUD & TK',
       'Pilih satu permainan. Ajak pendamping untuk membaca bersama.',
-      `<div class="columns ${stage ? 'single' : ''}">${KELAS_TK.filter((t) => !stage || t === stage)
+      `${renderClassFilter201(0)}<div class="columns ${stage ? 'single' : ''}">${KELAS_TK.filter((t) => !stage || t === stage)
         .map(
           (t, i) =>
             `<section class="sheet subject"><h2>${img(['abc', 'planet', 'bintang'][i])} ${t.jenjang} · ${t.usia}</h2>${t.aktivitas.map((a, j) => listLink('main/' + t.id + '/' + j, a, history['PAUD-' + t.id + j])).join('')}</section>`,
@@ -91,6 +200,7 @@ export function classes(arg) {
         .join('')}</div>`,
       stage ? back('kelas/0', 'Semua aktivitas') : back('kelas', 'Semua kelas'),
     );
+    bindClassFilter201();
     return;
   }
   const item = grades.find((g) => g.kelas === n);
@@ -100,6 +210,7 @@ export function classes(arg) {
     label(n),
     'Mulai dari topik kelasmu atau pilih materi lain di bawah.',
     `<a href="#/bab/${n}/matematika/${mainIndex + n - 1}" class="featureLesson">${img(n < 3 ? 'abc' : n < 7 ? 'tas' : 'teropong')}<span><b>${start.judul}</b><small>Matematika · ${start.soal.length} soal</small></span>${mark(history['K' + n + '-matematika-' + (mainIndex + n - 1)])}</a>
+ ${renderClassFilter201(n)}
  <h2 class="sectionTitle">Materi tambahan</h2><div class="columns">${item.mapel
    .map((name) => {
      const key = slugMapel(name);
@@ -122,6 +233,7 @@ export function classes(arg) {
    .join('')}</div><div class="actions">${link('ujian', 'Latihan ujian', 'list-checks', 'soft')}</div>`,
     back('kelas', 'Semua kelas'),
   );
+  bindClassFilter201();
 }
 
 const meter = (pos, len) =>
@@ -189,6 +301,7 @@ export function training(el, items, meta, state, done) {
   <div class="taskFoot">
    ${prev === undefined ? `<span>${ico('lightbulb', 18)} Pilih satu jawaban.</span>` : ''}
    ${!correct && prev !== undefined && !revealed ? `<button class="textBtn" id="show">${ico('eye', 19)} Lihat pembahasan</button>` : ''}
+   <button type="button" class="textBtn" id="kokoHelp201">${ico('sparkles', 18)} Bantuan Koko</button>
    ${correct || revealed ? `<button class="btn primary" id="next">${i === items.length - 1 ? 'Lihat hasil' : 'Soal berikutnya'} ${ico('arrow-right')}</button>` : ''}
   </div></div>`;
   if (s.art?.includes('apple')) {
@@ -199,15 +312,27 @@ export function training(el, items, meta, state, done) {
   const speakBtn = $('#speak', el);
   if (!(window.KokoDevice || 'speechSynthesis' in window)) speakBtn.hidden = true;
   const file200=index200>=0&&grade200===0?'paud-'+key+'-'+(index200+1)+'.m4a':null;
-  speakBtn.onclick=()=>narrate200(s.tanya+(file200||s.choiceArt?'':' Pilih antara '+s.opsi.join(', ')),file200);
+  speakBtn.onclick=()=>narrate200(s.tanya+(file200||s.choiceArt?'':' Pilih antara '+s.opsi.join(', ')),file200,0.95,{role:'question',pitch:1.0});
+  const hintSpeechText = s.hint || s.langkah?.[0]?.replace(/<[^>]+>/g, '') || '';
+  const helpBtn = $('#kokoHelp201', el);
+  if (helpBtn) {
+    helpBtn.onclick = () => {
+      const ko = $('.task .liveKo', el);
+      if (ko) {
+        setKoMood(ko.parentElement, ko.dataset.mood === 'wave' ? 'happy' : 'wave');
+        burst(ko);
+      }
+      speakKokoHelp201(hintSpeechText);
+    };
+  }
   if(lab200)$('#tryLab200',el).onclick=()=>openMini200(lab200,s.tanya);
   if(case200)$$('.case200 details',el).forEach((card,k)=>card.ontoggle=()=>{
     if(!card.isConnected)return;
     state.clues??={};state.clues[i]??={};state.clues[i][k]=card.open;
   });
   $$('.task .liveKo',el).forEach(ko=>{
-    ko.removeAttribute('aria-hidden');ko.tabIndex=0;ko.setAttribute('role','button');ko.setAttribute('aria-label','Sapa Koko');
-    ko.onclick=()=>{setKoMood(ko.parentElement,ko.dataset.mood==='wave'?'happy':'wave');burst(ko);narrate200(s.hint||s.tanya)};
+    ko.removeAttribute('aria-hidden');ko.tabIndex=0;ko.setAttribute('role','button');ko.setAttribute('aria-label','Bantuan Koko');
+    ko.onclick=()=>{setKoMood(ko.parentElement,ko.dataset.mood==='wave'?'happy':'wave');burst(ko);speakKokoHelp201(hintSpeechText)};
     ko.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();ko.click()}};
   });
   const choices = $$('[data-opt]', el);
@@ -250,6 +375,11 @@ export function training(el, items, meta, state, done) {
   if ($('#next', el))
     $('#next', el).onclick = () => {
       stopVoice();
+      state.counted201 ??= {};
+      if (!state.counted201[i]) {
+        state.counted201[i] = true;
+        if (typeof recordWebSolvedQuestion201 === 'function') recordWebSolvedQuestion201();
+      }
       if (i + 1 < items.length) {
         state.pos++;
         training(el, items, meta, state, done);
@@ -576,7 +706,10 @@ export function exam(code) {
     stopExam();
     deadline = 0;
     const title = 'Latihan ' + code;
-    items.forEach((q, j) => logChoice({ title, href: 'ujian/' + code }, q, j, q.kunci === answers[j]));
+    items.forEach((q, j) => {
+      logChoice({ title, href: 'ujian/' + code }, q, j, q.kunci === answers[j]);
+      if (answers[j] && typeof recordWebSolvedQuestion201 === 'function') recordWebSolvedQuestion201();
+    });
     const st = earn(
       'ujian-' + code,
       title,

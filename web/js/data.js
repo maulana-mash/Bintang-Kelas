@@ -132,9 +132,9 @@ export const KELAS_TK = [
 ];
 
 export const KELAS_SMP = [
-  { kelas: 7, label: '7', warna: 'laut', art: 'satelit', mapel: ['Matematika', 'Bahasa Indonesia', 'Bahasa Inggris', 'IPAS'] },
-  { kelas: 8, label: '8', warna: 'mawar', art: 'rover', mapel: ['Matematika', 'Bahasa Indonesia', 'Bahasa Inggris', 'IPAS'] },
-  { kelas: 9, label: '9', warna: 'senja', art: 'teleskop', mapel: ['Matematika', 'Bahasa Indonesia'] },
+  { kelas: 7, label: '7', warna: 'laut', art: 'satelit', mapel: ['Matematika', 'IPAS', 'Bahasa Indonesia', 'Bahasa Inggris', 'Pendidikan Pancasila'] },
+  { kelas: 8, label: '8', warna: 'mawar', art: 'rover', mapel: ['Matematika', 'IPAS', 'Bahasa Indonesia', 'Bahasa Inggris', 'Pendidikan Pancasila'] },
+  { kelas: 9, label: '9', warna: 'senja', art: 'teleskop', mapel: ['Matematika', 'IPAS', 'Bahasa Indonesia', 'Bahasa Inggris', 'Pendidikan Pancasila'] },
 ];
 
 // Konten lengkap tiap mata pelajaran (standar PPA 2025, 17 Kaidah Puspendik, dan EYD Edisi V)
@@ -1061,6 +1061,90 @@ export const MAPEL_MODUL = {
           },
         ],
       },
+      {
+        judul: 'Bangun Datar, Pola & Waktu Dasar',
+        minKelas: 1,
+        maxKelas: 2,
+        ringkas: [
+          'Lingkaran memiliki satu sisi lengkung tanpa sudut, segitiga memiliki 3 sisi, dan segiempat memiliki 4 sisi.',
+          'Pola berulang seperti merah–kuning–merah–kuning mudah ditebak dengan melihat urutan sebelumnya.',
+          'Jarum pendek jam menunjukkan angka jam, sedangkan jarum panjang di angka 12 menandakan waktu tepat.',
+        ],
+        tips: 'Hitung sisi bangun satu per satu dengan jarimu agar tidak salah membedakan segitiga dan segiempat.',
+        lab: 'jam',
+        soal: [
+          {
+            tanya: 'Roda sepeda memiliki bentuk bangun datar yang tidak memiliki titik sudut, yaitu ....',
+            opsi: ['Lingkaran', 'Segitiga', 'Persegi', 'Persegi panjang'],
+            kunci: 'Lingkaran',
+            jebakan: {
+              Segitiga: 'Segitiga memiliki 3 sudut runcing, tidak bulat seperti roda.',
+              Persegi: 'Persegi memiliki 4 sudut siku-siku.',
+              'Persegi panjang': 'Persegi panjang juga memiliki 4 sisi lurus dan 4 sudut.',
+            },
+            langkah: [
+              'Roda berbentuk bulat penuh dan sisi luarnya melengkung mulus.',
+              'Bangun datar tanpa sudut tersebut adalah <b>Lingkaran</b>.',
+            ],
+          },
+          {
+            tanya: 'Lanjutan pola bilangan loncat dua berikut: 2, 4, 6, 8, .... adalah ....',
+            opsi: ['9', '10', '11', '12'],
+            kunci: '10',
+            jebakan: {
+              '9': 'Dari 8 ke 9 hanya bertambah 1, bukan loncat 2.',
+              '11': 'Dari 8 ke 11 bertambah 3.',
+              '12': 'Bilangan 12 muncul setelah 10.',
+            },
+            langkah: [
+              'Setiap langkah bertambah 2: 2 + 2 = 4, 4 + 2 = 6, 6 + 2 = 8.',
+              'Maka 8 + 2 = <b>10</b>.',
+            ],
+          },
+          {
+            tanya: 'Jarum pendek jam menunjuk angka 7 dan jarum panjang tepat di angka 12. Jam menunjukkan pukul ....',
+            opsi: ['05.00', '06.00', '07.00', '12.00'],
+            kunci: '07.00',
+            jebakan: {
+              '05.00': 'Jarum pendek tidak menunjuk angka 5.',
+              '06.00': 'Pukul 06.00 berarti jarum pendek di angka 6.',
+              '12.00': 'Angka 12 ditunjuk jarum panjang yang menandakan menit 00.',
+            },
+            langkah: [
+              'Jarum pendek di angka 7 dan jarum panjang di 12 menandakan waktu tepat.',
+              'Jam tersebut menunjukkan pukul <b>07.00</b>.',
+            ],
+          },
+          {
+            tanya: 'Sebuah buku tulis memiliki 4 sisi lurus dengan dua pasang sisi berhadapan sama panjang. Bentuk permukaannya adalah ....',
+            opsi: ['Segitiga', 'Lingkaran', 'Trapesium', 'Persegi panjang'],
+            kunci: 'Persegi panjang',
+            jebakan: {
+              Segitiga: 'Segitiga hanya memiliki 3 sisi.',
+              Lingkaran: 'Lingkaran tidak memiliki sisi lurus.',
+              Trapesium: 'Trapesium hanya punya sepasang sisi sejajar.',
+            },
+            langkah: [
+              'Buku tulis punya 4 sudut siku-siku serta sisi panjang dan sisi lebar berbeda.',
+              'Bentuk tersebut adalah <b>Persegi panjang</b>.',
+            ],
+          },
+          {
+            tanya: 'Pita merah panjangnya 14 jengkal dan pita biru 9 jengkal. Selisih panjang kedua pita adalah ....',
+            opsi: ['4 jengkal', '5 jengkal', '6 jengkal', '23 jengkal'],
+            kunci: '5 jengkal',
+            jebakan: {
+              '4 jengkal': 'Hitung ulang pengurangan 14 − 9.',
+              '6 jengkal': '9 + 6 menghasilkan 15, bukan 14.',
+              '23 jengkal': 'Itu hasil penjumlahan, padahal yang ditanyakan selisih.',
+            },
+            langkah: [
+              'Selisih dicari dengan mengurangi ukuran yang lebih panjang dengan yang lebih pendek.',
+              '14 − 9 = <b>5 jengkal</b>.',
+            ],
+          },
+        ],
+      },
     ],
   },
   ipas: {
@@ -1833,6 +1917,249 @@ export const MAPEL_MODUL = {
             },
             langkah: [
               'Indonesia diapit Benua Asia–Australia serta <b>Samudra Hindia dan Samudra Pasifik</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Zat, Asam-Basa, Massa Jenis & Suhu Kalor',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Massa jenis benda dihitung dari perbandingan massa terhadap volume: ρ = m / V.',
+          'Larutan asam memiliki pH kurang dari 7 dan memerahkan lakmus biru; larutan basa memiliki pH lebih dari 7 dan membirukan lakmus merah.',
+          'Kalor berpindah melalui konduksi pada zat padat, konveksi pada fluida, dan radiasi tanpa medium perantara.',
+        ],
+        tips: 'Pastikan satuan massa dan volume seragam (gram dengan cm³, atau kg dengan m³) sebelum membagi.',
+        soal: [
+          {
+            tanya: 'Sebuah kubus logam bermassa 135 gram dan bervolume 50 cm³. Berapakah massa jenis logam tersebut?',
+            opsi: ['2,7 g/cm³', '1,8 g/cm³', '3,5 g/cm³', '6,75 g/cm³'],
+            kunci: '2,7 g/cm³',
+            jebakan: {
+              '1,8 g/cm³': 'Periksa kembali pembagian 135 dibagi 50.',
+              '3,5 g/cm³': '50 × 3,5 = 175 gram, terlalu besar.',
+              '6,75 g/cm³': 'Jangan mengalikan 135 dengan 0,05 tanpa membagi 2.',
+            },
+            langkah: [
+              'Gunakan rumus massa jenis ρ = m / V.',
+              'ρ = 135 g ÷ 50 cm³ = <b>2,7 g/cm³</b> (karakteristik aluminium).',
+            ],
+          },
+          {
+            tanya: 'Sebuah larutan mengubah kertas lakmus merah menjadi biru dan memiliki nilai pH 10. Sifat larutan tersebut adalah ....',
+            opsi: ['Asam kuat', 'Basa', 'Netral', 'Asam lemah'],
+            kunci: 'Basa',
+            jebakan: {
+              'Asam kuat': 'Larutan asam justru memerahkan lakmus biru dan punya pH di bawah 7.',
+              Netral: 'Larutan netral bernilai pH 7 dan tidak mengubah warna kedua lakmus.',
+              'Asam lemah': 'Asam lemah tetap memiliki pH kurang dari 7.',
+            },
+            langkah: [
+              'Skala pH lebih dari 7 serta perubahan lakmus merah menjadi biru menandakan larutan bersifat <b>Basa</b>.',
+            ],
+          },
+          {
+            tanya: 'Peristiwa panci aluminium menjadi panas sampai ke gagang logamnya saat diletakkan di atas kompor merupakan contoh perpindahan kalor secara ....',
+            opsi: ['Radiasi', 'Konveksi', 'Konduksi', 'Sublimasi'],
+            kunci: 'Konduksi',
+            jebakan: {
+              Radiasi: 'Radiasi adalah pancaran panas tanpa zat perantara.',
+              Konveksi: 'Konveksi terjadi melalui aliran partikel zat cair atau gas.',
+              Sublimasi: 'Sublimasi adalah perubahan wujud padat langsung menjadi gas.',
+            },
+            langkah: [
+              'Panas merambat melalui partikel logam padat tanpa partikelnya ikut berpindah tempat.',
+              'Mekanisme ini disebut <b>Konduksi</b>.',
+            ],
+          },
+          {
+            tanya: 'Perubahan berikut yang tergolong perubahan kimia karena menghasilkan zat baru adalah ....',
+            opsi: ['Es batu mencair di gelas', 'Kertas dipotong menjadi dua', 'Garam dilarutkan dalam air', 'Besi pagar berkarat terkena hujan'],
+            kunci: 'Besi pagar berkarat terkena hujan',
+            jebakan: {
+              'Es batu mencair di gelas': 'Mencair hanya perubahan wujud (fisika), zatnya tetap air.',
+              'Kertas dipotong menjadi dua': 'Memotong hanya mengubah ukuran (fisika).',
+              'Garam dilarutkan dalam air': 'Garam masih bisa diperoleh kembali lewat penguapan (fisika).',
+            },
+            langkah: [
+              'Perkaratan besi membentuk senyawa baru oksida besi yang tidak bisa balik seperti semula.',
+              'Jadi contoh perubahan kimia adalah <b>Besi pagar berkarat terkena hujan</b>.',
+            ],
+          },
+          {
+            tanya: 'Air bermassa 2 kg dipanaskan sehingga suhunya naik 10 °C. Jika kalor jenis air 4.200 J/(kg·°C), kalor yang diserap adalah ....',
+            opsi: ['8.400 J', '42.000 J', '84.000 J', '420.000 J'],
+            kunci: '84.000 J',
+            jebakan: {
+              '8.400 J': 'Belum dikalikan kenaikan suhu 10 °C.',
+              '42.000 J': 'Massa 2 kg belum ikut dikalikan.',
+              '420.000 J': 'Kelebihan faktor kali 5.',
+            },
+            langkah: [
+              'Gunakan persamaan kalor Q = m × c × ΔT.',
+              'Q = 2 × 4.200 × 10 = <b>84.000 J</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Gaya, Usaha, Pesawat Sederhana & Hukum Ohm',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Usaha mekanik dirumuskan W = F × s dengan F adalah gaya searah perpindahan dan s adalah jarak perpindahan.',
+          'Pada tuas setimbang berlaku F × Lk = W × Lb, dengan keuntungan mekanis KM = Lk / Lb.',
+          'Hukum Ohm menyatakan hubungan tegangan, arus, dan hambatan: V = I × R.',
+        ],
+        tips: 'Gambar dulu arah gaya atau cabang rangkaian seri/paralel sebelum memasukkan angka ke rumus.',
+        lab: 'listrik',
+        soal: [
+          {
+            tanya: 'Seseorang mendorong kotak dengan gaya konstan 25 N sejauh 6 meter searah dorongan. Besar usaha yang dilakukan adalah ....',
+            opsi: ['31 J', '120 J', '150 J', '175 J'],
+            kunci: '150 J',
+            jebakan: {
+              '31 J': 'Usaha dicari dengan mengalikan F dan s, bukan menjumlahkannya.',
+              '120 J': '25 × 6 bukan 120.',
+              '175 J': '25 × 7 = 175, sedangkan jaraknya 6 m.',
+            },
+            langkah: [
+              'W = F × s = 25 N × 6 m.',
+              'Besar usahanya adalah <b>150 J</b>.',
+            ],
+          },
+          {
+            tanya: 'Sebuah pengungkit memiliki lengan kuasa 120 cm dan lengan beban 40 cm. Keuntungan mekanis pengungkit tersebut adalah ....',
+            opsi: ['2', '3', '4', '8'],
+            kunci: '3',
+            jebakan: {
+              '2': '120 dibagi 40 lebih besar dari 2.',
+              '4': '40 × 4 = 160, bukan 120.',
+              '8': 'Jangan mengurangi 12 − 4.',
+            },
+            langkah: [
+              'KM = Lk / Lb = 120 cm ÷ 40 cm = <b>3</b>.',
+            ],
+          },
+          {
+            tanya: 'Sebuah resistor 6 Ω dihubungkan ke sumber tegangan 18 V. Berapakah kuat arus listrik yang mengalir?',
+            opsi: ['0,33 A', '3 A', '12 A', '108 A'],
+            kunci: '3 A',
+            jebakan: {
+              '0,33 A': 'Terbalik membagi R dengan V.',
+              '12 A': 'Jangan mengurangi V dengan R.',
+              '108 A': 'Arus dihitung dari V ÷ R, bukan V × R.',
+            },
+            langkah: [
+              'Dari Hukum Ohm V = I × R diperoleh I = V / R.',
+              'I = 18 V ÷ 6 Ω = <b>3 A</b>.',
+            ],
+          },
+          {
+            tanya: 'Dua hambatan masing-masing 4 Ω dan 4 Ω disusun secara paralel. Hambatan pengganti rangkaian paralel tersebut adalah ....',
+            opsi: ['2 Ω', '4 Ω', '8 Ω', '16 Ω'],
+            kunci: '2 Ω',
+            jebakan: {
+              '4 Ω': 'Hambatan pengganti paralel selalu lebih kecil daripada tiap cabang.',
+              '8 Ω': '8 Ω adalah hasil susunan seri (4 + 4).',
+              '16 Ω': 'Bukan hasil perkalian langsung 4 × 4.',
+            },
+            langkah: [
+              '1/Rp = 1/4 + 1/4 = 2/4.',
+              'Maka Rp = 4/2 = <b>2 Ω</b>.',
+            ],
+          },
+          {
+            tanya: 'Benda bermassa 4 kg bergerak dengan percepatan 3 m/s². Berdasarkan Hukum II Newton, resultan gaya yang bekerja adalah ....',
+            opsi: ['7 N', '12 N', '1,33 N', '24 N'],
+            kunci: '12 N',
+            jebakan: {
+              '7 N': 'Massa dan percepatan dikalikan, bukan dijumlahkan.',
+              '1,33 N': 'Rumus gaya adalah F = m × a, bukan m ÷ a.',
+              '24 N': '4 × 3 adalah 12, bukan 24.',
+            },
+            langkah: [
+              'Hukum II Newton: F = m × a = 4 kg × 3 m/s² = <b>12 N</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Sel, Sistem Organ, Ekosistem & Bioteknologi',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Sel tumbuhan memiliki dinding sel dan kloroplas untuk fotosintesis yang tidak dimiliki sel hewan.',
+          'Pertukaran gas oksigen dan karbon dioksida di paru-paru manusia berlangsung pada gelembung halus alveolus.',
+          'Bioteknologi konvensional memanfaatkan mikroorganisme alami seperti ragi dan jamur untuk fermentasi pangan.',
+        ],
+        tips: 'Hubungkan struktur organel atau organ tubuh dengan fungsi utamanya agar mudah diingat.',
+        soal: [
+          {
+            tanya: 'Organel sel tumbuhan yang mengandung klorofil dan menjadi tempat berlangsungnya fotosintesis adalah ....',
+            opsi: ['Mitokondria', 'Kloroplas', 'Ribosom', 'Lisosom'],
+            kunci: 'Kloroplas',
+            jebakan: {
+              Mitokondria: 'Mitokondria berperan dalam respirasi sel menghasilkan energi.',
+              Ribosom: 'Ribosom berfungsi menyintesis protein.',
+              Lisosom: 'Lisosom berperan mencerna zat sisa di dalam sel.',
+            },
+            langkah: [
+              'Klorofil tersimpan di dalam organel <b>Kloroplas</b> untuk menangkap cahaya matahari saat fotosintesis.',
+            ],
+          },
+          {
+            tanya: 'Bagian paru-paru berdinding tipis yang dikelilingi kapiler darah sebagai tempat pertukaran oksigen dan karbon dioksida adalah ....',
+            opsi: ['Trakea', 'Bronkus', 'Alveolus', 'Laring'],
+            kunci: 'Alveolus',
+            jebakan: {
+              Trakea: 'Trakea adalah saluran tenggorokan menuju bronkus.',
+              Bronkus: 'Bronkus adalah cabang utama batang tenggorokan.',
+              Laring: 'Laring adalah pangkal tenggorokan tempat pita suara.',
+            },
+            langkah: [
+              'Difusi gas O₂ ke darah dan CO₂ ke udara pernapasan terjadi di gelembung <b>Alveolus</b>.',
+            ],
+          },
+          {
+            tanya: 'Pembuatan tempe dari biji kedelai memanfaatkan jamur fermentasi dari genus ....',
+            opsi: ['Rhizopus', 'Saccharomyces', 'Lactobacillus', 'Acetobacter'],
+            kunci: 'Rhizopus',
+            jebakan: {
+              Saccharomyces: 'Ragi ini dipakai dalam pembuatan roti dan tapai.',
+              Lactobacillus: 'Bakteri ini dipakai dalam fermentasi yogurt.',
+              Acetobacter: 'Bakteri ini dipakai dalam pembuatan nata de coco dan cuka.',
+            },
+            langkah: [
+              'Benang hifa putih pengikat kedelai tempe berasal dari jamur <b>Rhizopus</b> (misalnya Rhizopus oligosporus).',
+            ],
+          },
+          {
+            tanya: 'Pembuluh darah yang bertugas mengalirkan darah keluar dari jantung menuju seluruh tubuh atau paru-paru disebut ....',
+            opsi: ['Arteri', 'Vena', 'Alveolus', 'Nefron'],
+            kunci: 'Arteri',
+            jebakan: {
+              Vena: 'Vena mengalirkan darah kembali menuju jantung.',
+              Alveolus: 'Alveolus adalah bagian sistem pernapasan.',
+              Nefron: 'Nefron adalah unit penyaring pada ginjal.',
+            },
+            langkah: [
+              'Pembuluh nadi atau <b>Arteri</b> berdinding tebal dan elastis untuk membawa darah keluar dari jantung.',
+            ],
+          },
+          {
+            tanya: 'Pada persilangan monohibrid dominan penuh antara tanaman tinggi heterozigot (Tt) dengan sesamanya (Tt), perbandingan fenotipe tinggi : pendek adalah ....',
+            opsi: ['1 : 1', '2 : 1', '3 : 1', '4 : 0'],
+            kunci: '3 : 1',
+            jebakan: {
+              '1 : 1': 'Perbandingan 1 : 1 muncul dari persilangan Tt × tt.',
+              '2 : 1': 'Jumlah kombinasi genotipe F2 ada 4 bagian, bukan 3.',
+              '4 : 0': 'Kombinasi tt tetap muncul sehingga ada keturunan pendek.',
+            },
+            langkah: [
+              'Hasil Tt × Tt menghasilkan genotipe TT, Tt, Tt (3 tinggi) dan tt (1 pendek).',
+              'Perbandingan fenotipenya adalah <b>3 : 1</b>.',
             ],
           },
         ],
@@ -2915,6 +3242,185 @@ export const MAPEL_MODUL = {
           },
         ],
       },
+      {
+        judul: 'Descriptive, Recount & Procedure Texts',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Descriptive text describes a specific person, place, or thing using Simple Present Tense and vivid adjectives.',
+          'Recount text retells past personal experiences in chronological order using Simple Past Tense.',
+          'Procedure text gives step-by-step instructions using imperative verbs and sequence connectors (first, next, finally).',
+        ],
+        tips: 'Look at the main verb tense: V1/is/are signals Descriptive or Report, while V2/was/were signals Recount or Narrative.',
+        soal: [
+          {
+            tanya: 'Which sentence uses the correct Simple Past Tense for a Recount text about a museum visit?',
+            opsi: [
+              'We visit the science museum yesterday.',
+              'We visited the science museum yesterday.',
+              'We visiting the science museum yesterday.',
+              'We are visited the science museum yesterday.',
+            ],
+            kunci: 'We visited the science museum yesterday.',
+            jebakan: {
+              'We visit the science museum yesterday.': '"Yesterday" requires past verb V2, not base verb V1.',
+              'We visiting the science museum yesterday.': 'Missing auxiliary and wrong tense for a completed past event.',
+              'We are visited the science museum yesterday.': 'Passive present form does not match the active past meaning.',
+            },
+            langkah: [
+              'Time marker "yesterday" requires Simple Past Tense (Subject + V2).',
+              'The accurate sentence is <b>We visited the science museum yesterday.</b>',
+            ],
+          },
+          {
+            tanya: 'What is the main communicative purpose of a Procedure text titled "How to Make Compost at School"?',
+            opsi: [
+              'To entertain readers with a fictional legend',
+              'To describe a famous gardener',
+              'To explain the steps to make compost clearly',
+              'To argue about school cafeteria prices',
+            ],
+            kunci: 'To explain the steps to make compost clearly',
+            jebakan: {
+              'To entertain readers with a fictional legend': 'That is the purpose of a Narrative text.',
+              'To describe a famous gardener': 'That is the purpose of a Descriptive text.',
+              'To argue about school cafeteria prices': 'That is the purpose of an Exposition or Discussion text.',
+            },
+            langkah: [
+              'A "How to..." title signals a Procedure text.',
+              'Its purpose is <b>To explain the steps to make compost clearly</b>.',
+            ],
+          },
+          {
+            tanya: 'Complete the imperative step: "___ the soil gently after planting the chili seeds."',
+            opsi: ['Water', 'Watered', 'Watering', 'To waters'],
+            kunci: 'Water',
+            jebakan: {
+              Watered: 'Imperative instructions use base verb V1, not V2.',
+              Watering: 'Gerund cannot start a direct command sentence.',
+              'To waters': 'Infinitive with -s is ungrammatical.',
+            },
+            langkah: [
+              'Imperative sentences in Procedure texts begin directly with the base verb (V1).',
+              'Correct word: <b>Water</b>.',
+            ],
+          },
+          {
+            tanya: 'Read: "Mount Bromo has a wide sea of sand and cool mountain air." Which text type best matches this sentence?',
+            opsi: ['Descriptive text', 'Procedure text', 'Personal recount', 'Warning notice'],
+            kunci: 'Descriptive text',
+            jebakan: {
+              'Procedure text': 'There are no instructional steps here.',
+              'Personal recount': 'It uses Present Tense facts rather than past events.',
+              'Warning notice': 'It does not give a prohibition or safety warning.',
+            },
+            langkah: [
+              'It depicts characteristics of a specific landmark (Mount Bromo) using Simple Present Tense.',
+              'This is a <b>Descriptive text</b>.',
+            ],
+          },
+          {
+            tanya: 'Choose the best sequence connector to conclude the final step of a recipe: "___, serve the warm soup in a clean bowl."',
+            opsi: ['First', 'Before', 'Finally', 'Because'],
+            kunci: 'Finally',
+            jebakan: {
+              First: '"First" introduces the opening step, not the last.',
+              Before: '"Before" connects two clauses rather than closing the final step alone.',
+              Because: '"Because" expresses reason, not sequence.',
+            },
+            langkah: [
+              'To mark the concluding step in a sequence, use <b>Finally</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Narrative, Report Texts & Passive Voice',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Narrative text follows Orientation → Complication → Resolution and often teaches a moral value.',
+          'Report text presents general factual information about a whole class of objects, animals, or natural phenomena.',
+          'Passive Voice focuses on the receiver of an action using be + Past Participle (V3).',
+        ],
+        tips: 'Check whether the subject performs the action (active) or receives the action (passive: be + V3).',
+        soal: [
+          {
+            tanya: 'Which part of a Narrative text introduces the main problem or conflict faced by the characters?',
+            opsi: ['Orientation', 'Complication', 'Resolution', 'Identification'],
+            kunci: 'Complication',
+            jebakan: {
+              Orientation: 'Orientation introduces characters, setting, and time.',
+              Resolution: 'Resolution shows how the conflict is solved.',
+              Identification: 'Identification belongs to Descriptive text.',
+            },
+            langkah: [
+              'Conflict rises and challenges the characters in the <b>Complication</b> stage.',
+            ],
+          },
+          {
+            tanya: 'Choose the correct Passive Voice sentence in Simple Past Tense: "The batik cloth ___ by skilled artisans last week."',
+            opsi: ['was painted', 'is painting', 'painted', 'were paint'],
+            kunci: 'was painted',
+            jebakan: {
+              'is painting': 'Active present continuous; cloth cannot paint by itself.',
+              painted: 'Active past verb does not fit "by skilled artisans".',
+              'were paint': 'Singular "cloth" takes "was" and needs V3 "painted".',
+            },
+            langkah: [
+              'Singular subject + past marker "last week" + passive form → was + V3.',
+              'Correct answer: <b>was painted</b>.',
+            ],
+          },
+          {
+            tanya: 'Which sentence is most appropriate for a scientific Report text about Komodo dragons?',
+            opsi: [
+              'Komodo dragons are the largest living lizards on Earth.',
+              'Yesterday, a Komodo dragon chased my cousin in a dream.',
+              'Please feed the Komodo dragon twice a day.',
+              'Once upon a time, a tiny lizard wished to fly.',
+            ],
+            kunci: 'Komodo dragons are the largest living lizards on Earth.',
+            jebakan: {
+              'Yesterday, a Komodo dragon chased my cousin in a dream.': 'Personal anecdote, not a factual report.',
+              'Please feed the Komodo dragon twice a day.': 'Instructional imperative sentence.',
+              'Once upon a time, a tiny lizard wished to fly.': 'Fairy-tale opening for Narrative text.',
+            },
+            langkah: [
+              'Report texts state general objective facts using Simple Present Tense.',
+              'Thus <b>Komodo dragons are the largest living lizards on Earth.</b> is accurate.',
+            ],
+          },
+          {
+            tanya: 'Complete the conjunction: "Rina studied consistently every evening, ___ she felt confident during the final exam."',
+            opsi: ['although', 'so', 'unless', 'while'],
+            kunci: 'so',
+            jebakan: {
+              although: '"Although" introduces contrast, not a logical result.',
+              unless: '"Unless" means "except if".',
+              while: '"While" indicates simultaneous time or contrast.',
+            },
+            langkah: [
+              'Feeling confident is the logical result of studying consistently.',
+              'The cause-effect conjunction is <b>so</b>.',
+            ],
+          },
+          {
+            tanya: 'Read: "If plastic waste is recycled properly, marine habitats will stay cleaner." What conditional type is this sentence?',
+            opsi: ['Zero conditional', 'First conditional', 'Second conditional', 'Third conditional'],
+            kunci: 'First conditional',
+            jebakan: {
+              'Zero conditional': 'Zero conditional uses Simple Present in both clauses without "will".',
+              'Second conditional': 'Second conditional uses Past Simple + would + V1.',
+              'Third conditional': 'Third conditional uses Past Perfect + would have + V3.',
+            },
+            langkah: [
+              'Pattern "If + Simple Present, ... will + base verb" expresses a real future possibility.',
+              'This is the <b>First conditional</b>.',
+            ],
+          },
+        ],
+      },
     ],
   },
   'pendidikan-pancasila': {
@@ -3314,6 +3820,202 @@ export const MAPEL_MODUL = {
           },
         ],
       },
+      {
+        judul: 'Sejarah Pancasila, Norma & UUD NRI 1945',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Pancasila disahkan sebagai dasar negara pada 18 Agustus 1945 oleh PPKI bersamaan dengan UUD NRI Tahun 1945.',
+          'Norma dalam masyarakat meliputi norma agama, kesusilaan, kesopanan, dan norma hukum yang bersifat memaksa.',
+          'UUD NRI Tahun 1945 merupakan hukum dasar tertulis tertinggi dalam tata urutan peraturan perundang-undangan Indonesia.',
+        ],
+        tips: 'Bedakan sumber dan sanksi tiap norma: norma hukum bersumber dari negara dengan sanksi tegas mengikat.',
+        soal: [
+          {
+            tanya: 'Lembaga yang mengesahkan UUD NRI Tahun 1945 dan menetapkan Pancasila sebagai dasar negara pada 18 Agustus 1945 adalah ....',
+            opsi: ['BPUPKI', 'PPKI', 'MPR', 'Komite Nasional'],
+            kunci: 'PPKI',
+            jebakan: {
+              BPUPKI: 'BPUPKI bertugas merancang dan menyelidiki persiapan kemerdekaan sebelum proklamasi.',
+              MPR: 'MPR belum terbentuk pada 18 Agustus 1945.',
+              'Komite Nasional': 'KNIP dibentuk untuk membantu presiden setelah pengesahan UUD.',
+            },
+            langkah: [
+              'Sidang pertama <b>PPKI</b> pada 18 Agustus 1945 mengesahkan UUD NRI 1945 serta memilih Presiden dan Wakil Presiden.',
+            ],
+          },
+          {
+            tanya: 'Peraturan lalu lintas seperti wajib memakai helm dan berhenti saat lampu merah termasuk contoh norma ....',
+            opsi: ['Norma kesopanan', 'Norma kesusilaan', 'Norma hukum', 'Norma kebiasaan'],
+            kunci: 'Norma hukum',
+            jebakan: {
+              'Norma kesopanan': 'Norma kesopanan berasal dari pergaulan masyarakat dengan sanksi teguran/celaan.',
+              'Norma kesusilaan': 'Norma kesusilaan bersumber dari hati nurani manusia.',
+              'Norma kebiasaan': 'Aturan lalu lintas ditetapkan secara resmi oleh negara dalam undang-undang.',
+            },
+            langkah: [
+              'Aturan tertulis dari lembaga resmi negara dengan sanksi tegas (tilang/denda) termasuk <b>Norma hukum</b>.',
+            ],
+          },
+          {
+            tanya: 'Kedudukan Pembukaan UUD NRI Tahun 1945 dalam sistem hukum Indonesia adalah sebagai ....',
+            opsi: [
+              'Peraturan daerah sementara',
+              'Pokok kaidah negara yang fundamental',
+              'Surat edaran kementerian',
+              'Aturan tata tertib sekolah',
+            ],
+            kunci: 'Pokok kaidah negara yang fundamental',
+            jebakan: {
+              'Peraturan daerah sementara': 'Pembukaan UUD berlaku secara nasional dan tetap.',
+              'Surat edaran kementerian': 'Surat edaran berada jauh di bawah kedudukan konstitusi.',
+              'Aturan tata tertib sekolah': 'Tata tertib sekolah hanya berlaku di lingkungan satuan pendidikan.',
+            },
+            langkah: [
+              'Pembukaan UUD NRI 1945 memuat dasar negara Pancasila dan tujuan nasional sehingga menjadi <b>Pokok kaidah negara yang fundamental</b>.',
+            ],
+          },
+          {
+            tanya: 'Semangat para pendiri bangsa saat menyepakati rumusan sila pertama Pancasila pada 18 Agustus 1945 mencerminkan nilai utama ....',
+            opsi: [
+              'Mengutamakan kepentingan golongan sendiri',
+              'Persatuan dan kerelaan berkorban demi keutuhan bangsa',
+              'Menolak dialog lintas daerah',
+              'Memaksakan kehendak mayoritas tanpa musyawarah',
+            ],
+            kunci: 'Persatuan dan kerelaan berkorban demi keutuhan bangsa',
+            jebakan: {
+              'Mengutamakan kepentingan golongan sendiri': 'Justru kebalikannya; mereka mengesampingkan ego kelompok.',
+              'Menolak dialog lintas daerah': 'Kesepakatan lahir berkat musyawarah terbuka antartokoh bangsa.',
+              'Memaksakan kehendak mayoritas tanpa musyawarah': 'Keputusan dicapai secara mufakat demi persatuan Nusantara.',
+            },
+            langkah: [
+              'Para tokoh bangsa mendahulukan <b>Persatuan dan kerelaan berkorban demi keutuhan bangsa</b>.',
+            ],
+          },
+          {
+            tanya: 'Fungsi utama Pancasila sebagai pandangan hidup bangsa Indonesia bagi pelajar SMP dalam keseharian adalah ....',
+            opsi: [
+              'Menjadi pedoman bersikap, bertutur, dan mengambil keputusan etis',
+              'Hanya dihafal saat upacara bendera saja',
+              'Menggantikan seluruh mata pelajaran sains',
+              'Membatasi kerja sama antarwarga',
+            ],
+            kunci: 'Menjadi pedoman bersikap, bertutur, dan mengambil keputusan etis',
+            jebakan: {
+              'Hanya dihafal saat upacara bendera saja': 'Pandangan hidup harus diamalkan dalam tindakan nyata.',
+              'Menggantikan seluruh mata pelajaran sains': 'Pancasila justru menjadi landasan etika dalam mengamalkan ilmu.',
+              'Membatasi kerja sama antarwarga': 'Pancasila mendorong gotong royong dan persatuan.',
+            },
+            langkah: [
+              'Sebagai pandangan hidup, Pancasila berfungsi <b>Menjadi pedoman bersikap, bertutur, dan mengambil keputusan etis</b>.',
+            ],
+          },
+        ],
+      },
+      {
+        judul: 'Keberagaman, Demokrasi & Bela Negara',
+        minKelas: 7,
+        maxKelas: 9,
+        ringkas: [
+          'Bhinneka Tunggal Ika menegaskan bahwa keragaman suku, agama, ras, dan antargolongan adalah kekayaan yang mempersatukan bangsa.',
+          'Demokrasi Pancasila mengutamakan musyawarah mufakat yang adil, transparan, dan menghormati hak setiap warga.',
+          'Bela negara bagi pelajar diwujudkan secara nonfisik melalui prestasi belajar, menjaga ruang digital sehat, dan mencintai produk lokal.',
+        ],
+        tips: 'Cari solusi yang menjunjung persatuan, keadilan, dan partisipasi bertanggung jawab.',
+        soal: [
+          {
+            tanya: 'Saat pemilihan ketua OSIS di sekolah, sikap demokratis yang mencerminkan sila keempat Pancasila adalah ....',
+            opsi: [
+              'Menyebarkan rumor negatif tentang kandidat lain',
+              'Memilih secara jujur, menghargai hasil, dan mendukung program terpilih',
+              'Memaksa teman memilih calon yang sama',
+              'Tidak peduli terhadap kegiatan sekolah setelah pemilihan',
+            ],
+            kunci: 'Memilih secara jujur, menghargai hasil, dan mendukung program terpilih',
+            jebakan: {
+              'Menyebarkan rumor negatif tentang kandidat lain': 'Fitnah merusak demokrasi dan persatuan sekolah.',
+              'Memaksa teman memilih calon yang sama': 'Setiap siswa memiliki hak memilih secara bebas.',
+              'Tidak peduli terhadap kegiatan sekolah setelah pemilihan': 'Demokrasi menuntut kolaborasi setelah pemilihan usai.',
+            },
+            langkah: [
+              'Budaya demokrasi Pancasila diwujudkan dengan <b>Memilih secara jujur, menghargai hasil, dan mendukung program terpilih</b>.',
+            ],
+          },
+          {
+            tanya: 'Bentuk nyata bela negara nonfisik yang paling relevan dilakukan pelajar SMP di era digital adalah ....',
+            opsi: [
+              'Memeriksa kebenaran informasi sebelum membagikan berita agar bebas hoaks',
+              'Mengabaikan pelajaran demi bermain gim sepanjang malam',
+              'Mengejek budaya daerah lain di kolom komentar',
+              'Menggunakan karya orang lain tanpa izin',
+            ],
+            kunci: 'Memeriksa kebenaran informasi sebelum membagikan berita agar bebas hoaks',
+            jebakan: {
+              'Mengabaikan pelajaran demi bermain gim sepanjang malam': 'Merugikan diri sendiri dan tidak mencerminkan tanggung jawab pelajar.',
+              'Mengejek budaya daerah lain di kolom komentar': 'Memicu perpecahan antargolongan.',
+              'Menggunakan karya orang lain tanpa izin': 'Melanggar etika dan hak cipta.',
+            },
+            langkah: [
+              'Menjaga ketahanan informasi dan ruang publik sehat dengan <b>Memeriksa kebenaran informasi sebelum membagikan berita agar bebas hoaks</b> adalah wujud bela negara modern.',
+            ],
+          },
+          {
+            tanya: 'Sikap etnosentrisme yang menganggap budaya kelompok sendiri paling unggul perlu dihindari karena dapat menyebabkan ....',
+            opsi: [
+              'Pertukaran kesenian semakin harmonis',
+              'Prasangka dan konflik antarkelompok masyarakat',
+              'Meningkatnya rasa saling menghormati',
+              'Bertambahnya kegiatan gotong royong',
+            ],
+            kunci: 'Prasangka dan konflik antarkelompok masyarakat',
+            jebakan: {
+              'Pertukaran kesenian semakin harmonis': 'Harmoni lahir dari sikap saling menghargai, bukan merasa paling unggul.',
+              'Meningkatnya rasa saling menghormati': 'Etnosentrisme justru menurunkan empati terhadap budaya lain.',
+              'Bertambahnya kegiatan gotong royong': 'Merendahkan kelompok lain menghambat kerja sama.',
+            },
+            langkah: [
+              'Menganggap kelompok sendiri paling benar memicu <b>Prasangka dan konflik antarkelompok masyarakat</b>.',
+            ],
+          },
+          {
+            tanya: 'Salah satu peran penting otonomi daerah dalam kerangka Negara Kesatuan Republik Indonesia (NKRI) adalah ....',
+            opsi: [
+              'Memisahkan daerah dari pemerintahan pusat',
+              'Mempercepat pelayanan publik sesuai kebutuhan potensi lokal',
+              'Menghapus konstitusi nasional di daerah',
+              'Melarang warga antarprovinsi saling berkunjung',
+            ],
+            kunci: 'Mempercepat pelayanan publik sesuai kebutuhan potensi lokal',
+            jebakan: {
+              'Memisahkan daerah dari pemerintahan pusat': 'Otonomi daerah tetap berada dalam satu kesatuan NKRI.',
+              'Menghapus konstitusi nasional di daerah': 'Semua peraturan daerah wajib selaras dengan UUD NRI 1945.',
+              'Melarang warga antarprovinsi saling berkunjung': 'Warga Indonesia bebas bergerak dan bekerja di seluruh wilayah NKRI.',
+            },
+            langkah: [
+              'Otonomi daerah memberi kewenangan terukur untuk <b>Mempercepat pelayanan publik sesuai kebutuhan potensi lokal</b>.',
+            ],
+          },
+          {
+            tanya: 'Ketika melihat teman berkebutuhan khusus kesulitan melewati lorong kelas yang terhalang kursi, tindakan berkeadilan sosial adalah ....',
+            opsi: [
+              'Menyingkirkan kursi agar jalur akses lancar dan membantunya dengan ramah',
+              'Membiarkannya mencari jalan sendiri sambil menertawakan',
+              'Menambah kursi lagi di depan pintu',
+              'Menyalahkannya karena berjalan pelan',
+            ],
+            kunci: 'Menyingkirkan kursi agar jalur akses lancar dan membantunya dengan ramah',
+            jebakan: {
+              'Membiarkannya mencari jalan sendiri sambil menertawakan': 'Bertentangan dengan kemanusiaan dan keadilan sosial.',
+              'Menambah kursi lagi di depan pintu': 'Membahayakan keselamatan teman.',
+              'Menyalahkannya karena berjalan pelan': 'Setiap teman berhak atas lingkungan belajar inklusif.',
+            },
+            langkah: [
+              'Mewujudkan ruang sekolah inklusif berarti <b>Menyingkirkan kursi agar jalur akses lancar dan membantunya dengan ramah</b>.',
+            ],
+          },
+        ],
+      },
     ],
   },
 };
@@ -3324,43 +4026,43 @@ export const slugMapel = (nama) =>
     .replace(/\s*\(.*\)/, '')
     .replace(/\s+/g, '-');
 
-// Daftar 6 lab interaktif nyata (100% offline SVG/HTML)
+// Daftar lab interaktif utama (100% offline SVG/HTML)
 export const LAB_LIST = [
   {
     id: 'gerhana',
-    judul: 'Lab Gerhana Matahari',
-    mapel: 'IPAS · Kelas 5–6',
-    ket: 'Geser posisi Bulan untuk melihat gerhana sebagian dan gerhana total.',
+    judul: 'Lab Alam',
+    mapel: 'IPAS · Kelas 3–6',
+    ket: 'Simulasi gerhana, jatuh bebas, dan keseimbangan rantai makanan.',
   },
   {
     id: 'pecahan',
-    judul: 'Lab Visualisasi Pecahan',
-    mapel: 'Matematika · Kelas 3–6',
-    ket: 'Atur pembilang dan penyebut untuk melihat hubungan pecahan, desimal, dan persen.',
+    judul: 'Lab Pecahan',
+    mapel: 'Matematika · Kelas 2–6',
+    ket: 'Batang pecahan, gelas ukur, dan potong kue dengan persentase otomatis.',
   },
   {
     id: 'blok',
-    judul: 'Lab Blok Nilai Tempat',
-    mapel: 'Matematika · Kelas 1–4',
-    ket: 'Susun balok ratusan, puluhan, dan satuan untuk membentuk bilangan target.',
+    judul: 'Lab Bangun',
+    mapel: 'Matematika · Kelas 1–6',
+    ket: 'Susun balok nilai tempat dan lipat jaring kubus serta balok.',
   },
   {
     id: 'jam',
-    judul: 'Lab Jam & Waktu',
-    mapel: 'Matematika & Bahasa Inggris · Kelas 2–5',
-    ket: 'Putar jarum jam analog untuk membaca waktu digital dan frasa bahasa Inggrisnya.',
+    judul: 'Lab Jam',
+    mapel: 'Matematika & Bahasa Inggris · Kelas 1–6',
+    ket: 'Putar jarum jam analog untuk membaca waktu dalam bahasa Indonesia dan Inggris.',
   },
   {
     id: 'listrik',
-    judul: 'Lab Rangkaian Listrik',
-    mapel: 'IPAS · Kelas 5–6',
+    judul: 'Lab Listrik',
+    mapel: 'IPAS · Kelas 4–6',
     ket: 'Bandingkan rangkaian seri dan paralel dengan sakelar serta lepas-pasang lampu.',
   },
   {
     id: 'magnet',
-    judul: 'Lab Kutub Magnet',
-    mapel: 'IPAS · Kelas 4–6',
-    ket: 'Balik kutub magnet U/S dan uji benda magnetis maupun nonmagnetis.',
+    judul: 'Lab Magnet',
+    mapel: 'IPAS · Kelas 1–6',
+    ket: 'Balik kutub magnet U/S dan uji 9 benda magnetis maupun nonmagnetis.',
   },
 ];
 
@@ -3400,7 +4102,7 @@ export const FAQ = [
   },
   {
     t: 'Apa saja lab interaktif yang sudah bisa dipakai langsung?',
-    j: 'Tersedia enam simulasi langsung: Lab Gerhana Matahari, Lab Visualisasi Pecahan, Lab Blok Nilai Tempat, Lab Jam & Waktu, Lab Rangkaian Listrik, serta Lab Kutub Magnet.',
+    j: 'Tersedia 17 lab interaktif berjenjang untuk PAUD/TK, SD, dan SMP: mulai dari Campur Warna, Bentuk & Pola, Lab Magnet, Lab Jam, Lab Listrik, Lab Pecahan, Lab Bangun, hingga Asam & Basa, Gaya & Tuas, serta Lab Detektif.',
   },
   {
     t: 'Bisa dipakai lewat HP atau tablet?',

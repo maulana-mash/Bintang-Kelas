@@ -14,41 +14,48 @@ const apk=`https://github.com/maulana-mash/Bintang-Kelas/releases/download/v${ve
   const errors=[];
   p.on('pageerror',e=>errors.push(e.message));
   await p.goto(endpoint,{waitUntil:'domcontentloaded',timeout:60000});
-  await p.waitForSelector('#getApk',{timeout:25000});
+  await p.waitForSelector('#apkDownload',{state:'attached',timeout:25000});
   await p.evaluate(()=>document.fonts.ready);
-  const btn=p.locator('#getApk'), dialog=p.locator('#apkDownload');
+  assert.equal(await p.locator('#getApk').count(),0,'#getApk mengambang harus dihapus');
+  const dialog=p.locator('#apkDownload');
+  // Pastikan #mobileApk adalah item pertama #mobileNav diikuti #mobileSaveProfile
+  const firstTwo=await p.evaluate(()=>[...document.querySelectorAll('#mobileNav > *')].slice(0,2).map(el=>el.id));
+  assert.deepEqual(firstTwo,['mobileApk','mobileSaveProfile']);
+
   for(const [width,height] of [[1366,768],[1121,740],[1050,820],[768,1024],[844,390],[390,844],[360,740],[320,640]]){
     await p.setViewportSize({width,height});
-    await p.waitForTimeout(200);
-    assert.equal(await btn.getAttribute('aria-label'),'Unduh APK Android');
-    const overlaps=await btn.evaluate(el=>{
-      const r=el.getBoundingClientRect();
-      return [...document.querySelectorAll('#dock a,#dock button,.launch,.station,.world')].filter(e=>{
-        const s=e.getBoundingClientRect();
-        return s.width && Math.min(s.right,r.right)>Math.max(s.left,r.left) && Math.min(s.bottom,r.bottom)>Math.max(s.top,r.top)
-      }).map(e=>e.className||e.innerText);
-    });
-    assert.deepEqual(overlaps,[],width+'px');
-    await btn.click();assert.ok(await dialog.isVisible());
-    assert.ok(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+    await p.waitForTimeout(160);
+    const hamVisible=await p.locator('#hamburger').isVisible();
+    if(hamVisible){
+      await p.click('#hamburger');
+      await p.waitForSelector('#mobileApk');
+      assert.ok(await p.locator('#mobileApk').isVisible(),width+'px mobileApk');
+      await p.click('#mobileApk');
+    }else{
+      await p.click('.apkFooterLink');
+    }
+    assert.ok(await dialog.isVisible(),width+'px dialog');
+    assert.ok(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1),width+'px dialog overflow');
     assert.equal(await p.getAttribute('.apkLink','href'),apk);
     assert.equal(await p.getAttribute('.apkFooterLink','href'),apk);
-    if(width===390)await p.keyboard.press('Escape');else await p.click('#apkDownload button');
+    const dlgText=await dialog.innerText();
+    assert.ok(!/\buji\b/i.test(dlgText),'Tidak boleh ada kata uji di dialog unduh');
+    assert.ok(await p.locator('#apkSaveProfile').isVisible(),'Harus ada tombol Simpan File Profil');
+    if(width===390)await p.keyboard.press('Escape');else await p.click('#closeApkDialog');
     assert.ok(!await dialog.isVisible());
   }
-  for(const r of ['lab','fitur','bantuan','kelas']){
+  for(const r of ['fitur','bantuan']){
     await p.evaluate(r=>location.hash='#/'+r,r);await p.waitForTimeout(160);
-    assert.ok(!await btn.isVisible());
-    if(['fitur','bantuan'].includes(r))assert.equal(await p.getAttribute('.apkBtn','href'),apk);
+    assert.equal(await p.getAttribute('.apkBtn','href'),apk);
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS web: 8 sizes, no overlaps, close, Escape, correct link in footer, dialog and guides');
+  console.log('PASS web: 8 sizes, #mobileApk top of menu, no #getApk, no "uji", Save Profile + APK link OK');
   if(!process.argv[2])for(const os of ['android','ios']){
     const page=await browser.newPage({offline:true});
     await page.addInitScript(bridge,os);
     await page.goto(endpoint+'#/fitur');await page.waitForSelector('html.onPhone');
     await page.waitForSelector('.apkBtn',{state:'attached'});
-    assert.equal(await page.locator('#getApk,#apkDownload,.apkFooterLink:visible,.apkBtn:visible').count(),0);
+    assert.equal(await page.locator('#getApk,#mobileApk,#mobileSaveProfile,#apkDownload,.apkFooterLink:visible,.apkBtn:visible,#apkNudge201').count(),0);
     console.log('PASS '+os+': no web download UI');
   }
  }finally{await browser.close()}
