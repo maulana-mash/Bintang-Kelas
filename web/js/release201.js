@@ -192,3 +192,35 @@ window.KokoRelease201 = {
   isLookApkOnly: isLookApkOnly201,
   webFreeLookIds: [...WEB_FREE_LOOK_IDS_201],
 };
+
+// Auto-fullscreen halus pada interaksi pertama (Web saja; browser melarang sebelum gestur user).
+const FS_DECLINED_KEY_201 = 'bk_fs_declined_v1';
+function installWebAutoFullscreen201() {
+  if (!isWebDownloadEligible201() || !document.fullscreenEnabled) return;
+  if (window.__bkAutoFsBound201) return;
+  window.__bkAutoFsBound201 = true;
+  let userExited = false;
+  try {
+    userExited = sessionStorage.getItem(FS_DECLINED_KEY_201) === '1';
+  } catch {}
+  let tried = false;
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && tried) {
+      try {
+        sessionStorage.setItem(FS_DECLINED_KEY_201, '1');
+      } catch {}
+      userExited = true;
+    }
+  });
+  const onFirstGesture = (e) => {
+    if (userExited || tried || document.fullscreenElement) return;
+    if (e.target?.closest?.('#full, a[download], input, select, textarea, #apkDownload, .apkLink, .apkBtn, #nudgeDownloadApk201')) return;
+    tried = true;
+    document.removeEventListener('pointerdown', onFirstGesture, true);
+    try {
+      const p = document.documentElement.requestFullscreen();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch {}
+  };
+  document.addEventListener('pointerdown', onFirstGesture, { capture: true, passive: true });
+}

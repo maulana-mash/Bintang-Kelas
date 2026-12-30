@@ -182,9 +182,13 @@ function controls() {
   if ($('#full'))
     $('#full').onclick = async () => {
       try {
-        await (document.fullscreenElement
-          ? document.exitFullscreen()
-          : document.documentElement.requestFullscreen());
+        if (document.fullscreenElement) {
+          try { sessionStorage.setItem('bk_fs_declined_v1', '1'); } catch {}
+          await document.exitFullscreen();
+        } else {
+          try { sessionStorage.removeItem('bk_fs_declined_v1'); } catch {}
+          await document.documentElement.requestFullscreen();
+        }
       } catch {
         toast('Layar penuh belum tersedia.');
       }
@@ -496,6 +500,7 @@ function installWebDownload() {
   }
   applyApkReleaseUi201();
   fetchLatestApkRelease201();
+  if (typeof installWebAutoFullscreen201 === 'function') installWebAutoFullscreen201();
 }
 installWebDownload();
 bindTransfer();

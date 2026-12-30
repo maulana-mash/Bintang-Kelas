@@ -66,7 +66,8 @@ for (const file of allFiles) {
   copied.push(file);
 }
 
-for (const file of ['bintang.js', 'styles.css']) {
+for (const file of ['bintang.js', 'styles.css', 'manifest.webmanifest']) {
+  if (file === 'manifest.webmanifest' && !fs.existsSync('web/' + file)) continue;
   const target = out + '/' + file;
   fs.copyFileSync('web/' + file, target);
   if (digest(target) !== digest('web/' + file)) throw Error('Salinan tidak sama: ' + file);

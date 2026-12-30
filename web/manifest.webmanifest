@@ -1,0 +1,25 @@
+{
+  "name": "Bintang Kelas • Petualangan Galaksi Koko",
+  "short_name": "Bintang Kelas",
+  "description": "Jelajahi 17 dunia belajar dari PAUD sampai SMP bersama Koko.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#171442",
+  "theme_color": "#211958",
+  "icons": [
+    {
+      "src": "./assets/koko-face.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/face-orbit.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
