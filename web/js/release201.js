@@ -3,6 +3,13 @@ const APK_CACHE_KEY_201 = 'bk_apk_release_cache_201';
 const APK_CACHE_TTL_201 = 15 * 60 * 1000;
 const WEB_SOLVED_KEY_201 = 'bk_web_solved_v201';
 const WEB_NUDGE_DISMISSED_KEY_201 = 'bk_web_apk_nudge_dismissed_v201';
+const WEB_FREE_LOOK_IDS_201 = new Set(['orbit', 'laut', 'rimba', 'es', 'nusantara', 'surya']);
+
+function isLookApkOnly201(lookOrId) {
+  if (!isWebDownloadEligible201()) return false;
+  const id = typeof lookOrId === 'string' ? lookOrId : lookOrId?.id;
+  return Boolean(id && !WEB_FREE_LOOK_IDS_201.has(id));
+}
 
 function isWebDownloadEligible201() {
   return Boolean(
@@ -29,7 +36,7 @@ function getFallbackApkRelease201() {
     version: el?.dataset.version || '2.0.1',
     tag: 'v' + (el?.dataset.version || '2.0.1'),
     href: el?.getAttribute('href') || '#',
-    size: el?.dataset.size || '90,56 MB',
+    size: el?.dataset.size || '86,59 MB',
     prerelease: false,
     source: 'fallback',
   };
@@ -44,21 +51,21 @@ function applyApkReleaseUi201(info = apkReleaseState201) {
     footer.href = apkReleaseState201.href;
     footer.dataset.version = apkReleaseState201.version;
     footer.dataset.size = apkReleaseState201.size;
-    footer.textContent = 'Unduh APK Android ? ' + apkReleaseState201.size;
+    footer.textContent = 'Unduh APK Android · ' + apkReleaseState201.size;
   }
   const menuApk = document.getElementById('mobileApk');
   if (menuApk) {
     const sizeNode = menuApk.querySelector('[data-apk-size]');
-    if (sizeNode) sizeNode.textContent = 'v' + apkReleaseState201.version + ' ? ' + apkReleaseState201.size;
+    if (sizeNode) sizeNode.textContent = 'v' + apkReleaseState201.version + ' · ' + apkReleaseState201.size;
   }
   document.querySelectorAll('.apkBtn').forEach((btn) => {
     btn.href = apkReleaseState201.href;
-    btn.innerHTML = ico('download', 19) + 'Unduh APK Android ? v' + esc(apkReleaseState201.version) + ' ? ' + esc(apkReleaseState201.size);
+    btn.innerHTML = ico('download', 19) + 'Unduh APK Android · v' + esc(apkReleaseState201.version) + ' · ' + esc(apkReleaseState201.size);
   });
   const dialog = document.getElementById('apkDownload');
   if (dialog) {
     const badge = dialog.querySelector('[data-apk-version]');
-    if (badge) badge.textContent = 'Rilis Android ? v' + apkReleaseState201.version;
+    if (badge) badge.textContent = 'Rilis Android · v' + apkReleaseState201.version;
     const linkEl = dialog.querySelector('.apkLink');
     if (linkEl) {
       linkEl.href = apkReleaseState201.href;
@@ -182,4 +189,6 @@ window.KokoRelease201 = {
   refresh: (force = false) => fetchLatestApkRelease201(force),
   formatSize: formatApkSizeId201,
   eligible: isWebDownloadEligible201,
+  isLookApkOnly: isLookApkOnly201,
+  webFreeLookIds: [...WEB_FREE_LOOK_IDS_201],
 };

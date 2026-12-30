@@ -102,7 +102,7 @@ for (const l of allLabs) {
     await pFail.waitForSelector('#launch19', { state: 'detached' });
     await pFail.waitForTimeout(200);
     assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-version'), '2.0.1');
-    assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-size'), '90,56 MB');
+    assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-size'), '86,59 MB');
     await pFail.close();
     console.log('PASS 1: GitHub Releases auto-update (prerelease + ignore draft + sessionStorage cache + 403 fallback)');
 
@@ -128,24 +128,59 @@ for (const l of allLabs) {
     await p.goto(webEntry, { waitUntil: 'domcontentloaded' });
     await p.waitForSelector('#launch19', { state: 'detached' });
 
-    // C1. Urutan kostum ascending by cost
+    // C1. Urutan kostum ascending by cost (6 Web terbuka di Web; urutan lengkap 17 diuji pada apkPage di bawah)
     await p.evaluate(() => { location.hash = '#/kostum'; });
     await p.waitForSelector('#costumes .costume');
     const costs = await p.evaluate(() => {
       const items = [...document.querySelectorAll('#costumes .costume')];
       return items.map((btn) => {
         const tok = btn.querySelector('.token span');
-        return { id: btn.dataset.item, cost: tok ? Number(tok.textContent) : 0 };
+        return { id: btn.dataset.item, apkOnly: btn.classList.contains('isApkOnly'), cost: tok ? Number(tok.textContent) : 0 };
       });
     });
     assert.equal(costs.length, 17);
-    for (let i = 1; i < costs.length; i++) {
-      assert.ok(costs[i].cost >= costs[i - 1].cost, `Urutan kostum salah di ${costs[i - 1].id}(${costs[i - 1].cost}) -> ${costs[i].id}(${costs[i].cost})`);
+    const webCosts = costs.filter((c) => !c.apkOnly);
+    assert.deepEqual(webCosts.map((c) => c.id), ['orbit', 'laut', 'rimba', 'es', 'nusantara', 'surya']);
+    for (let i = 1; i < webCosts.length; i++) {
+      assert.ok(webCosts[i].cost >= webCosts[i - 1].cost, `Urutan kostum Web salah di ${webCosts[i - 1].id}(${webCosts[i - 1].cost}) -> ${webCosts[i].id}(${webCosts[i].cost})`);
     }
-    // Cek dokter (16) sebelum kerajaan (20) dan laboratorium (22)
-    assert.ok(costs.findIndex((c) => c.id === 'dokter') < costs.findIndex((c) => c.id === 'kerajaan'));
-    assert.ok(costs.findIndex((c) => c.id === 'koki') < costs.findIndex((c) => c.id === 'laboratorium'));
-    console.log('PASS 2: Urutan 17 kostum ascending berdasarkan bintang:', costs.map((c) => `${c.id}:${c.cost}`).join(', '));
+    console.log('PASS 2: Urutan 6 kostum Web ascending (11 lainnya berlabel APK):', webCosts.map((c) => `${c.id}:${c.cost}`).join(', '));
+
+    // C1b. Batas kostum Web/Vercel: hanya 6 kostum sampai Pangeran Surya; 11 lainnya khusus APK
+    await p.evaluate(() => {
+      localStorage.setItem('bk_galaksi_v1', JSON.stringify({
+        active: 'detektif',
+        best: { 'G-demo-gate': 3 },
+        bought: { orbit: 0, laut: 8, rimba: 10, es: 12, nusantara: 14, surya: 16, detektif: 20 },
+      }));
+    });
+    await p.reload({ waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('#launch19', { state: 'detached' });
+    // Kostum APK-only yang tersimpan di web otomatis fallback ke orbit saat tampil (tidak menimpa bought)
+    assert.equal(await p.getAttribute('html', 'data-look'), 'orbit');
+    await p.evaluate(() => { location.hash = '#/kostum'; });
+    await p.waitForSelector('#costumes .costume');
+    const gateInfo = await p.evaluate(() => {
+      const items = [...document.querySelectorAll('#costumes .costume')];
+      return {
+        total: items.length,
+        locked: items.filter((el) => el.classList.contains('isApkOnly')).map((el) => el.dataset.item),
+        unlocked: items.filter((el) => !el.classList.contains('isApkOnly')).map((el) => el.dataset.item),
+        ownedText: document.getElementById('ownedText').textContent,
+      };
+    });
+    assert.equal(gateInfo.total, 17);
+    assert.deepEqual(gateInfo.unlocked, ['orbit', 'laut', 'rimba', 'es', 'nusantara', 'surya']);
+    assert.equal(gateInfo.locked.length, 11);
+    assert.match(gateInfo.ownedText, /6 di Web/);
+    await p.click('[data-item="prasejarah"]');
+    await p.waitForSelector('#unlockApk201');
+    await p.click('#unlockApk201');
+    await p.waitForSelector('#apkDownload[open]');
+    assert.equal(await p.getAttribute('#apkDownload', 'data-look'), 'prasejarah');
+    assert.match(await p.innerText('#apkDownload #apkNote'), /Pangeran Surya/);
+    await p.click('#closeApkDialog');
+    console.log('PASS 2b: Batas kostum Web/Vercel (6 terbuka sampai Pangeran Surya, 11 khusus APK + modal unduh)');
 
     // C2. Dialog APK menyesuaikan kostum aktif (termasuk Nusantara Batik)
     await p.evaluate(() => {
@@ -261,10 +296,22 @@ for (const l of allLabs) {
       buffer: Buffer.from(exportedJson, 'utf8'),
     });
     await apkPage.waitForSelector('html[data-look="nusantara"][data-skin="batik"] .world');
-    // Di APK native tidak boleh ada UI unduh web atau nudge 10 soal
+    // Di APK native tidak boleh ada UI unduh web atau nudge 10 soal, dan semua 17 kostum terbuka
     assert.equal(await apkPage.locator('#mobileApk,#apkDownload,#apkNudge201').count(), 0);
+    await apkPage.evaluate(() => { location.hash = '#/kostum'; });
+    await apkPage.waitForSelector('#costumes .costume');
+    assert.equal(await apkPage.locator('#costumes .costume.isApkOnly').count(), 0);
+    const apkCosts = await apkPage.evaluate(() =>
+      [...document.querySelectorAll('#costumes .costume')].map((btn) => ({
+        id: btn.dataset.item,
+        cost: Number(btn.querySelector('.token span')?.textContent || '0'),
+      })),
+    );
+    assert.equal(apkCosts.length, 17);
+    assert.ok(apkCosts.findIndex((c) => c.id === 'dokter') < apkCosts.findIndex((c) => c.id === 'kerajaan'));
+    assert.ok(apkCosts.findIndex((c) => c.id === 'koki') < apkCosts.findIndex((c) => c.id === 'laboratorium'));
     await apkPage.close();
-    console.log('PASS 8: Muat File Profil Web saat pertama masuk APK Android langsung menyinkronkan kostum Batik & progres');
+    console.log('PASS 8: Muat File Profil Web saat pertama masuk APK Android langsung menyinkronkan kostum Batik & progres (17/17 terbuka, ascending)');
 
     assert.deepEqual(errors, []);
     console.log('ALL v2.0.1 CHECKS PASSED (0 page errors)');

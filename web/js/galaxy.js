@@ -424,14 +424,21 @@ export function closet(requested) {
     $('.closet').dataset.look = selected.id;
     $('.closet').dataset.skin = skinId(selected);
     if (typeof bgmSetLook === 'function') bgmSetLook(selected.id, react === 'preview');
-    $('#ownedText').textContent = Object.keys(bought).length + ' dari ' + looks.length + ' dimiliki';
+    const gatedOnWeb = looks.some((l) => typeof isLookApkOnly201 === 'function' && isLookApkOnly201(l.id));
+    const webOwnedCount = looks.filter(
+      (l) => Object.hasOwn(bought, l.id) && !(typeof isLookApkOnly201 === 'function' && isLookApkOnly201(l.id)),
+    ).length;
+    $('#ownedText').textContent = gatedOnWeb
+      ? webOwnedCount + ' dari 6 di Web · 11 di APK'
+      : Object.keys(bought).length + ' dari ' + looks.length + ' dimiliki';
     $('#costumes').innerHTML = looks
       .map((item) => {
-        const unlocked = Object.hasOwn(bought, item.id),
-          used = item.id === active.id;
-        return `<button class="costume" data-item="${item.id}" aria-pressed="${item === selected}">${img(worn(item))}
+        const apkOnly = typeof isLookApkOnly201 === 'function' && isLookApkOnly201(item.id);
+        const unlocked = Object.hasOwn(bought, item.id) && !apkOnly,
+          used = item.id === active.id && !apkOnly;
+        return `<button class="costume${apkOnly ? ' isApkOnly' : ''}" data-item="${item.id}" aria-pressed="${item === selected}">${img(worn(item))}
     <span><b>${item.name}</b><small>${item.world}</small></span>
-    ${used ? `<span class="owned wearing">${ico('check', 17)} Dipakai</span>` : unlocked ? `<span class="owned">Dimiliki</span>` : token(item.cost)}
+    ${apkOnly ? `<span class="owned apkOnlyBadge">${ico('lock', 15)} APK</span>` : used ? `<span class="owned wearing">${ico('check', 17)} Dipakai</span>` : unlocked ? `<span class="owned">Dimiliki</span>` : token(item.cost)}
     </button>`;
       })
       .join('');
@@ -451,7 +458,7 @@ export function closet(requested) {
          .stops.map((p) => img(p.art))
          .join('')}</span><b>${ico('eye', 19)} Lihat peta ${ico('chevron-right', 17)}</b>
      </a><div class="buying">
-    ${isActive ? link('', 'Kembali ke peta', journey().icon, 'sun') : owned ? `<button id="wear" class="btn sun">${ico('shirt')} Pakai kostum</button>` : missing > 0 ? `<strong>Kurang ${missing} bintang</strong>${link('', 'Cari bintang', journey().icon, 'sun')}` : `<button id="buy" class="btn sun">Tukar ${token(selected.cost)} bintang</button>`}
+    ${typeof isLookApkOnly201 === 'function' && isLookApkOnly201(selected.id) ? `<strong>Khusus aplikasi Android</strong><button id="unlockApk201" type="button" class="btn sun">${ico('download', 19)} Unduh APK untuk membuka</button>` : isActive ? link('', 'Kembali ke peta', journey().icon, 'sun') : owned ? `<button id="wear" class="btn sun">${ico('shirt')} Pakai kostum</button>` : missing > 0 ? `<strong>Kurang ${missing} bintang</strong>${link('', 'Cari bintang', journey().icon, 'sun')}` : `<button id="buy" class="btn sun">Tukar ${token(selected.cost)} bintang</button>`}
     </div>`;
     $$('[data-variant]', panel).forEach(button => {
       button.onclick = () => {
@@ -497,6 +504,7 @@ export function closet(requested) {
             panel.scrollIntoView({ block: 'start' });
         }),
     );
+    if ($('#unlockApk201')) $('#unlockApk201').onclick = () => openApkDownloadDialog201(selected);
     if ($('#wear')) $('#wear').onclick = () => equip(false);
     if ($('#buy')) $('#buy').onclick = () => confirmTrade();
     if (celebrate) {
@@ -509,6 +517,10 @@ export function closet(requested) {
     }
   }
   function equip(pay) {
+    if (typeof isLookApkOnly201 === 'function' && isLookApkOnly201(selected.id)) {
+      if (typeof openApkDownloadDialog201 === 'function') openApkDownloadDialog201(selected);
+      return;
+    }
     const before = wallet().active.id;
     if (!selectLook(selected.id, pay)) {
       toast('Saldo belum cukup. Coba satu misi lagi.');
@@ -520,6 +532,10 @@ export function closet(requested) {
     if (backBtn) backBtn.focus({ preventScroll: true });
   }
   function confirmTrade() {
+    if (typeof isLookApkOnly201 === 'function' && isLookApkOnly201(selected.id)) {
+      if (typeof openApkDownloadDialog201 === 'function') openApkDownloadDialog201(selected);
+      return;
+    }
     const { balance, bought } = wallet();
     if (balance < selected.cost || Object.hasOwn(bought, selected.id)) return draw();
     dialog.innerHTML = `<div class="exchange">${img(worn(selected))}<h2 id="shopTitle">Buka ${selected.name}?</h2>

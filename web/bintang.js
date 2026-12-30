@@ -8749,7 +8749,9 @@ function wallet() {
     }
   }
   const rawActive = state?.active === 'batik' ? 'nusantara' : state?.active;
-  const active = looks.find((l) => l.id === rawActive && Object.hasOwn(bought, l.id)) || looks[0];
+  const webLocked = typeof isLookApkOnly201 === 'function' && isLookApkOnly201(rawActive);
+  const active =
+    (!webLocked && looks.find((l) => l.id === rawActive && Object.hasOwn(bought, l.id))) || looks[0];
   if (state?.active === 'batik' && active.id === 'nusantara') changed = true;
   const lifetime = Object.values(best).reduce((sum, n) => sum + validStar(n), 0);
   const spent = Object.values(bought).reduce((a, b) => a + b, 0);
@@ -8873,6 +8875,7 @@ function selectLook(id, confirmSpend = false) {
   const state = wallet();
   const item = looks.find((x) => x.id === id);
   if (!item) return false;
+  if (typeof isLookApkOnly201 === 'function' && isLookApkOnly201(id)) return false;
   if (!Object.hasOwn(state.bought, id)) {
     if (!confirmSpend || state.balance < item.cost) return false;
     state.bought[id] = item.cost;
@@ -14269,14 +14272,21 @@ function closet(requested) {
     $('.closet').dataset.look = selected.id;
     $('.closet').dataset.skin = skinId(selected);
     if (typeof bgmSetLook === 'function') bgmSetLook(selected.id, react === 'preview');
-    $('#ownedText').textContent = Object.keys(bought).length + ' dari ' + looks.length + ' dimiliki';
+    const gatedOnWeb = looks.some((l) => typeof isLookApkOnly201 === 'function' && isLookApkOnly201(l.id));
+    const webOwnedCount = looks.filter(
+      (l) => Object.hasOwn(bought, l.id) && !(typeof isLookApkOnly201 === 'function' && isLookApkOnly201(l.id)),
+    ).length;
+    $('#ownedText').textContent = gatedOnWeb
+      ? webOwnedCount + ' dari 6 di Web · 11 di APK'
+      : Object.keys(bought).length + ' dari ' + looks.length + ' dimiliki';
     $('#costumes').innerHTML = looks
       .map((item) => {
-        const unlocked = Object.hasOwn(bought, item.id),
-          used = item.id === active.id;
-        return `<button class="costume" data-item="${item.id}" aria-pressed="${item === selected}">${img(worn(item))}
+        const apkOnly = typeof isLookApkOnly201 === 'function' && isLookApkOnly201(item.id);
+        const unlocked = Object.hasOwn(bought, item.id) && !apkOnly,
+          used = item.id === active.id && !apkOnly;
+        return `<button class="costume${apkOnly ? ' isApkOnly' : ''}" data-item="${item.id}" aria-pressed="${item === selected}">${img(worn(item))}
     <span><b>${item.name}</b><small>${item.world}</small></span>
-    ${used ? `<span class="owned wearing">${ico('check', 17)} Dipakai</span>` : unlocked ? `<span class="owned">Dimiliki</span>` : token(item.cost)}
+    ${apkOnly ? `<span class="owned apkOnlyBadge">${ico('lock', 15)} APK</span>` : used ? `<span class="owned wearing">${ico('check', 17)} Dipakai</span>` : unlocked ? `<span class="owned">Dimiliki</span>` : token(item.cost)}
     </button>`;
       })
       .join('');
@@ -14296,7 +14306,7 @@ function closet(requested) {
          .stops.map((p) => img(p.art))
          .join('')}</span><b>${ico('eye', 19)} Lihat peta ${ico('chevron-right', 17)}</b>
      </a><div class="buying">
-    ${isActive ? link('', 'Kembali ke peta', journey().icon, 'sun') : owned ? `<button id="wear" class="btn sun">${ico('shirt')} Pakai kostum</button>` : missing > 0 ? `<strong>Kurang ${missing} bintang</strong>${link('', 'Cari bintang', journey().icon, 'sun')}` : `<button id="buy" class="btn sun">Tukar ${token(selected.cost)} bintang</button>`}
+    ${typeof isLookApkOnly201 === 'function' && isLookApkOnly201(selected.id) ? `<strong>Khusus aplikasi Android</strong><button id="unlockApk201" type="button" class="btn sun">${ico('download', 19)} Unduh APK untuk membuka</button>` : isActive ? link('', 'Kembali ke peta', journey().icon, 'sun') : owned ? `<button id="wear" class="btn sun">${ico('shirt')} Pakai kostum</button>` : missing > 0 ? `<strong>Kurang ${missing} bintang</strong>${link('', 'Cari bintang', journey().icon, 'sun')}` : `<button id="buy" class="btn sun">Tukar ${token(selected.cost)} bintang</button>`}
     </div>`;
     $$('[data-variant]', panel).forEach(button => {
       button.onclick = () => {
@@ -14342,6 +14352,7 @@ function closet(requested) {
             panel.scrollIntoView({ block: 'start' });
         }),
     );
+    if ($('#unlockApk201')) $('#unlockApk201').onclick = () => openApkDownloadDialog201(selected);
     if ($('#wear')) $('#wear').onclick = () => equip(false);
     if ($('#buy')) $('#buy').onclick = () => confirmTrade();
     if (celebrate) {
@@ -14354,6 +14365,10 @@ function closet(requested) {
     }
   }
   function equip(pay) {
+    if (typeof isLookApkOnly201 === 'function' && isLookApkOnly201(selected.id)) {
+      if (typeof openApkDownloadDialog201 === 'function') openApkDownloadDialog201(selected);
+      return;
+    }
     const before = wallet().active.id;
     if (!selectLook(selected.id, pay)) {
       toast('Saldo belum cukup. Coba satu misi lagi.');
@@ -14365,6 +14380,10 @@ function closet(requested) {
     if (backBtn) backBtn.focus({ preventScroll: true });
   }
   function confirmTrade() {
+    if (typeof isLookApkOnly201 === 'function' && isLookApkOnly201(selected.id)) {
+      if (typeof openApkDownloadDialog201 === 'function') openApkDownloadDialog201(selected);
+      return;
+    }
     const { balance, bought } = wallet();
     if (balance < selected.cost || Object.hasOwn(bought, selected.id)) return draw();
     dialog.innerHTML = `<div class="exchange">${img(worn(selected))}<h2 id="shopTitle">Buka ${selected.name}?</h2>
@@ -79013,6 +79032,13 @@ const APK_CACHE_KEY_201 = 'bk_apk_release_cache_201';
 const APK_CACHE_TTL_201 = 15 * 60 * 1000;
 const WEB_SOLVED_KEY_201 = 'bk_web_solved_v201';
 const WEB_NUDGE_DISMISSED_KEY_201 = 'bk_web_apk_nudge_dismissed_v201';
+const WEB_FREE_LOOK_IDS_201 = new Set(['orbit', 'laut', 'rimba', 'es', 'nusantara', 'surya']);
+
+function isLookApkOnly201(lookOrId) {
+  if (!isWebDownloadEligible201()) return false;
+  const id = typeof lookOrId === 'string' ? lookOrId : lookOrId?.id;
+  return Boolean(id && !WEB_FREE_LOOK_IDS_201.has(id));
+}
 
 function isWebDownloadEligible201() {
   return Boolean(
@@ -79039,7 +79065,7 @@ function getFallbackApkRelease201() {
     version: el?.dataset.version || '2.0.1',
     tag: 'v' + (el?.dataset.version || '2.0.1'),
     href: el?.getAttribute('href') || '#',
-    size: el?.dataset.size || '90,56 MB',
+    size: el?.dataset.size || '86,59 MB',
     prerelease: false,
     source: 'fallback',
   };
@@ -79054,21 +79080,21 @@ function applyApkReleaseUi201(info = apkReleaseState201) {
     footer.href = apkReleaseState201.href;
     footer.dataset.version = apkReleaseState201.version;
     footer.dataset.size = apkReleaseState201.size;
-    footer.textContent = 'Unduh APK Android ? ' + apkReleaseState201.size;
+    footer.textContent = 'Unduh APK Android · ' + apkReleaseState201.size;
   }
   const menuApk = document.getElementById('mobileApk');
   if (menuApk) {
     const sizeNode = menuApk.querySelector('[data-apk-size]');
-    if (sizeNode) sizeNode.textContent = 'v' + apkReleaseState201.version + ' ? ' + apkReleaseState201.size;
+    if (sizeNode) sizeNode.textContent = 'v' + apkReleaseState201.version + ' · ' + apkReleaseState201.size;
   }
   document.querySelectorAll('.apkBtn').forEach((btn) => {
     btn.href = apkReleaseState201.href;
-    btn.innerHTML = ico('download', 19) + 'Unduh APK Android ? v' + esc(apkReleaseState201.version) + ' ? ' + esc(apkReleaseState201.size);
+    btn.innerHTML = ico('download', 19) + 'Unduh APK Android · v' + esc(apkReleaseState201.version) + ' · ' + esc(apkReleaseState201.size);
   });
   const dialog = document.getElementById('apkDownload');
   if (dialog) {
     const badge = dialog.querySelector('[data-apk-version]');
-    if (badge) badge.textContent = 'Rilis Android ? v' + apkReleaseState201.version;
+    if (badge) badge.textContent = 'Rilis Android · v' + apkReleaseState201.version;
     const linkEl = dialog.querySelector('.apkLink');
     if (linkEl) {
       linkEl.href = apkReleaseState201.href;
@@ -79192,6 +79218,8 @@ window.KokoRelease201 = {
   refresh: (force = false) => fetchLatestApkRelease201(force),
   formatSize: formatApkSizeId201,
   eligible: isWebDownloadEligible201,
+  isLookApkOnly: isLookApkOnly201,
+  webFreeLookIds: [...WEB_FREE_LOOK_IDS_201],
 };
 
 // js/app.js
@@ -79597,25 +79625,26 @@ function router() {
   app.focus({ preventScroll: true });
 }
 const apkSource = $('.apkFooterLink');
-function renderApkDialogContent201(panel) {
+function renderApkDialogContent201(panel, preferredLook = null) {
   const info = apkReleaseState201;
   const bag = wallet();
-  const ownedLooks = looks.filter((l) => Object.hasOwn(bag.bought, l.id));
+  const ownedLooks = looks.filter((l) => Object.hasOwn(bag.bought, l.id) && !isLookApkOnly201(l.id));
   const bestOwned = ownedLooks.length ? ownedLooks[ownedLooks.length - 1] : bag.active;
-  const active = bag.active.id === 'orbit' && bestOwned.id !== 'orbit' ? bestOwned : bag.active;
+  const active = preferredLook || (bag.active.id === 'orbit' && bestOwned.id !== 'orbit' ? bestOwned : bag.active);
   const skin = skinId(active);
   const costumeTag = active.name + (skin === 'batik' ? ' · Batik' : '');
+  const lockedFocus = Boolean(preferredLook && isLookApkOnly201(preferredLook.id));
   panel.dataset.look = active.id;
   panel.dataset.skin = skin;
   panel.innerHTML = `<div class="apkSky" style="background-color:${esc(active.color)};background-image:url('${esc(assetPath('langit-' + skin + '.webp'))}')">
     <button type="button" id="closeApkDialog" autofocus aria-label="Tutup unduhan">${ico('x', 21)}</button>
     <span data-apk-version>Rilis Android · v${esc(info.version)}</span>
-    <h2 id="apkTitle">Bintang Kelas<br>di <em>Android</em></h2>
+    <h2 id="apkTitle">${lockedFocus ? `Buka ${esc(active.name)}<br>di <em>Android</em>` : `Bintang Kelas<br>di <em>Android</em>`}</h2>
     <small class="apkCostumeTag">${esc(costumeTag)}</small>
     ${img(worn(active))}
    </div>
    <div class="apkBody">
-    <p id="apkNote">Belajar bersama Koko 100% offline tanpa internet. Simpan File Profil dahulu agar bintang, kostum, dan progres dari Web tetap terbawa ke APK. Mendukung Android 7.0 ke atas (64-bit).</p>
+    <p id="apkNote">${lockedFocus ? `Di versi Web, kostum Koko tersedia sampai Pangeran Surya. Unduh APK Android untuk membuka ${esc(active.name)} dan seluruh 17 kostum Koko secara 100% offline. Simpan File Profil dahulu agar bintang dan progresmu ikut terbawa.` : `Belajar bersama Koko 100% offline tanpa internet. Simpan File Profil dahulu agar bintang, kostum, dan progres dari Web tetap terbawa ke APK. Mendukung Android 7.0 ke atas (64-bit).`}</p>
     <a href="${esc(info.href)}" rel="noopener noreferrer" class="apkLink">${ico('download', 21)} Unduh APK Android <span>${esc(info.size)}</span></a>
     <button type="button" class="apkProfileBtn" id="apkSaveProfile">${ico('file-text', 19)} Simpan File Profil</button>
     <small>Berkas resmi dari GitHub Releases · Mintalah bantuan orang tua saat memasang aplikasi.</small>
@@ -79623,10 +79652,10 @@ function renderApkDialogContent201(panel) {
   $('#closeApkDialog', panel).onclick = () => panel.close();
   $('#apkSaveProfile', panel).onclick = () => exportProfileBackup201(null, { includeFamily: true });
 }
-function openApkDownloadDialog201() {
+function openApkDownloadDialog201(preferredLook = null) {
   const panel = $('#apkDownload');
   if (!panel) return;
-  renderApkDialogContent201(panel);
+  renderApkDialogContent201(panel, preferredLook);
   if (!panel.open) panel.showModal();
 }
 function installWebDownload() {

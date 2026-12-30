@@ -37,6 +37,7 @@ try{
  // directly instead of waiting for two identical frames during the short intro.
  const skip=async()=>{await p.locator('#launchSkip').click({force:true});await p.waitForSelector('#launch19',{state:'detached',timeout:600})};
  const count=sel=>p.locator(sel).count();
+ await p.addInitScript(()=>{window.Capacitor={isNativePlatform:()=>true};});
  await p.addInitScript(data=>{
   if(!localStorage.getItem('bk_family_v2'))localStorage.setItem('bk_family_v2',JSON.stringify(data));
   window.audioUsed=[];

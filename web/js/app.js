@@ -430,25 +430,26 @@ function router() {
   app.focus({ preventScroll: true });
 }
 const apkSource = $('.apkFooterLink');
-function renderApkDialogContent201(panel) {
+function renderApkDialogContent201(panel, preferredLook = null) {
   const info = apkReleaseState201;
   const bag = wallet();
-  const ownedLooks = looks.filter((l) => Object.hasOwn(bag.bought, l.id));
+  const ownedLooks = looks.filter((l) => Object.hasOwn(bag.bought, l.id) && !isLookApkOnly201(l.id));
   const bestOwned = ownedLooks.length ? ownedLooks[ownedLooks.length - 1] : bag.active;
-  const active = bag.active.id === 'orbit' && bestOwned.id !== 'orbit' ? bestOwned : bag.active;
+  const active = preferredLook || (bag.active.id === 'orbit' && bestOwned.id !== 'orbit' ? bestOwned : bag.active);
   const skin = skinId(active);
   const costumeTag = active.name + (skin === 'batik' ? ' · Batik' : '');
+  const lockedFocus = Boolean(preferredLook && isLookApkOnly201(preferredLook.id));
   panel.dataset.look = active.id;
   panel.dataset.skin = skin;
   panel.innerHTML = `<div class="apkSky" style="background-color:${esc(active.color)};background-image:url('${esc(assetPath('langit-' + skin + '.webp'))}')">
     <button type="button" id="closeApkDialog" autofocus aria-label="Tutup unduhan">${ico('x', 21)}</button>
     <span data-apk-version>Rilis Android · v${esc(info.version)}</span>
-    <h2 id="apkTitle">Bintang Kelas<br>di <em>Android</em></h2>
+    <h2 id="apkTitle">${lockedFocus ? `Buka ${esc(active.name)}<br>di <em>Android</em>` : `Bintang Kelas<br>di <em>Android</em>`}</h2>
     <small class="apkCostumeTag">${esc(costumeTag)}</small>
     ${img(worn(active))}
    </div>
    <div class="apkBody">
-    <p id="apkNote">Belajar bersama Koko 100% offline tanpa internet. Simpan File Profil dahulu agar bintang, kostum, dan progres dari Web tetap terbawa ke APK. Mendukung Android 7.0 ke atas (64-bit).</p>
+    <p id="apkNote">${lockedFocus ? `Di versi Web, kostum Koko tersedia sampai Pangeran Surya. Unduh APK Android untuk membuka ${esc(active.name)} dan seluruh 17 kostum Koko secara 100% offline. Simpan File Profil dahulu agar bintang dan progresmu ikut terbawa.` : `Belajar bersama Koko 100% offline tanpa internet. Simpan File Profil dahulu agar bintang, kostum, dan progres dari Web tetap terbawa ke APK. Mendukung Android 7.0 ke atas (64-bit).`}</p>
     <a href="${esc(info.href)}" rel="noopener noreferrer" class="apkLink">${ico('download', 21)} Unduh APK Android <span>${esc(info.size)}</span></a>
     <button type="button" class="apkProfileBtn" id="apkSaveProfile">${ico('file-text', 19)} Simpan File Profil</button>
     <small>Berkas resmi dari GitHub Releases · Mintalah bantuan orang tua saat memasang aplikasi.</small>
@@ -456,10 +457,10 @@ function renderApkDialogContent201(panel) {
   $('#closeApkDialog', panel).onclick = () => panel.close();
   $('#apkSaveProfile', panel).onclick = () => exportProfileBackup201(null, { includeFamily: true });
 }
-function openApkDownloadDialog201() {
+function openApkDownloadDialog201(preferredLook = null) {
   const panel = $('#apkDownload');
   if (!panel) return;
-  renderApkDialogContent201(panel);
+  renderApkDialogContent201(panel, preferredLook);
   if (!panel.open) panel.showModal();
 }
 function installWebDownload() {

@@ -98,7 +98,9 @@ export function wallet() {
     }
   }
   const rawActive = state?.active === 'batik' ? 'nusantara' : state?.active;
-  const active = looks.find((l) => l.id === rawActive && Object.hasOwn(bought, l.id)) || looks[0];
+  const webLocked = typeof isLookApkOnly201 === 'function' && isLookApkOnly201(rawActive);
+  const active =
+    (!webLocked && looks.find((l) => l.id === rawActive && Object.hasOwn(bought, l.id))) || looks[0];
   if (state?.active === 'batik' && active.id === 'nusantara') changed = true;
   const lifetime = Object.values(best).reduce((sum, n) => sum + validStar(n), 0);
   const spent = Object.values(bought).reduce((a, b) => a + b, 0);
@@ -222,6 +224,7 @@ export function selectLook(id, confirmSpend = false) {
   const state = wallet();
   const item = looks.find((x) => x.id === id);
   if (!item) return false;
+  if (typeof isLookApkOnly201 === 'function' && isLookApkOnly201(id)) return false;
   if (!Object.hasOwn(state.bought, id)) {
     if (!confirmSpend || state.balance < item.cost) return false;
     state.bought[id] = item.cost;
