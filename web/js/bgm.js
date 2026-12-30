@@ -1385,7 +1385,10 @@ function scheduleBgmStep() {
 // ============================================================================
 // LAPISAN 3: Stinger Interaktif sesuai Tangga Nada & Instrumen Kostum Aktif
 // ============================================================================
+const isExamSilentRoute202 = () => /^#\/ujian\b/.test(location.hash || '');
+
 export function bgmStinger(kind = 'koko', lookOverride) {
+  if (isExamSilentRoute202()) return;
   const s = settings();
   const line={koko:'salam',win:'tepat',nudge:'coba',fanfare:'bintang',equip:'kostum'}[kind];
   if(line)window.kokoSpeakClip?.(line);
@@ -1895,8 +1898,14 @@ export function bgmSetLook(lookId, withFlourish = false) {
 export function bgmSync() {
   const activeId = wallet().active.id;
   const h = location.hash || '';
+  if (isExamSilentRoute202()) {
+    stopBgmLoop(true, true);
+    if (typeof stopVoice === 'function') stopVoice();
+    updateMusicBtn();
+    return;
+  }
   const inCloset = h.startsWith('#/kostum') || h.startsWith('#/pratinjau');
-  const inFocusPlay = /^#\/(final|studio|tujuan|bab|main|misi|jelajah|ekspedisi|kuis|coba-soal|ujian|latih|latihan|urutan|lab|irama|audio-latih)\b/.test(h);
+  const inFocusPlay = /^#\/(final|studio|tujuan|bab|main|misi|jelajah|ekspedisi|kuis|coba-soal|latih|latihan|urutan|lab|irama|audio-latih)\b/.test(h);
   bgmSetContext(inCloset ? 'closet' : inFocusPlay ? 'focusPlay' : 'explore');
   if (!inCloset) bgmSetLook(activeId, false);
   if (!bgmEnabled() || bgm.pausedByHost || document.hidden) {
@@ -1926,6 +1935,12 @@ export function bgmToggle() {
   bgm.unlocked = true;
   if (next) {
     bgm.pausedByHost = false;
+    if (isExamSilentRoute202()) {
+      stopBgmLoop(true, true);
+      updateMusicBtn();
+      toast('Musik latar otomatis dibisukan selama Latihan Ujian.');
+      return next;
+    }
     const inPreview = location.hash.startsWith('#/kostum') || location.hash.startsWith('#/pratinjau');
     if (!inPreview) bgmSetLook(wallet().active.id, false);
     startBgmLoop();
@@ -1939,13 +1954,13 @@ export function bgmInit() {
   bgm.look = wallet().active.id;
   const unlock = () => {
     bgm.unlocked = true;
-    if (bgmEnabled() && !bgm.pausedByHost && !document.hidden) startBgmLoop();
+    if (bgmEnabled() && !bgm.pausedByHost && !document.hidden && !isExamSilentRoute202()) startBgmLoop();
   };
   for (const ev of ['pointerdown', 'keydown', 'click']) {
     window.addEventListener(ev, unlock, { passive: true });
   }
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopBgmLoop(true, true);
+    if (document.hidden || isExamSilentRoute202()) stopBgmLoop(true, true);
     else if (bgm.unlocked && bgmEnabled() && !bgm.pausedByHost) startBgmLoop();
   });
   window.addEventListener('pagehide', () => stopBgmLoop(true, true));
@@ -1956,7 +1971,7 @@ export function bgmInit() {
     },
     resume: () => {
       bgm.pausedByHost = false;
-      if (bgm.unlocked && bgmEnabled() && !document.hidden) startBgmLoop();
+      if (bgm.unlocked && bgmEnabled() && !document.hidden && !isExamSilentRoute202()) startBgmLoop();
     },
     setLook: bgmSetLook,
     setContext: bgmSetContext,
@@ -1999,6 +2014,7 @@ function pickAlternateIdVoice201() {
   return voices.find((v) => !v.default) || voices[1] || null;
 }
 function narrate200(text, file, rate = 0.95, opts = {}) {
+  if (isExamSilentRoute202()) return false;
   const s = settings(),
     volume = level19('voice', s) / 100;
   if (!text || s.focus || s.voice === false || !volume || document.hidden) return false;
@@ -2063,6 +2079,7 @@ function narrate200(text, file, rate = 0.95, opts = {}) {
 const KOKO_HINT_CLIPS_201 = ['suara-coba-1.m4a', 'suara-coba-2.m4a', 'suara-peta-6.m4a'];
 let kokoHintIdx201 = 0;
 function speakKokoHelp201(hintText) {
+  if (isExamSilentRoute202()) return false;
   const s = settings(),
     volume = level19('voice', s) / 100;
   if (s.focus || s.voice === false || !volume || document.hidden) return false;

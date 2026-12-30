@@ -87,7 +87,9 @@ export function earn(key, title, href, correct, total) {
   if (!prev || prev.benar / prev.total <= correct / total) all[key] = result;
   else all[key] = { ...prev, title, href, ts: result.ts };
   write('bk_progres_v1', all);
-  if (result.stars > 0 && typeof recordDailyActivity === 'function') recordDailyActivity(key);
+  // Tiga kegiatan harian selesai di layar hasil, meski anak perlu beberapa kali mencoba.
+  const dailyTask = /^(kuis-|PAUD-tunas0$|A-|G-v19-)/.test(key);
+  if ((dailyTask || result.stars > 0) && typeof recordDailyActivity === 'function') recordDailyActivity(key);
   const added = Math.max(0, result.stars - baseline);
   applyLook();
   return { ...result, added };

@@ -16,6 +16,7 @@ import {
   stars,
 } from './ui.js';
 import { ico } from './icons.js';
+import { mapNavigation } from './worlds.js';
 import { rewardSummary, worn } from './wallet.js';
 
 // Pointer capture permits dragging outside a tile without trapping vertical
@@ -291,7 +292,7 @@ function sceneChange(id) {
 function kokoFace(feel,size=53){
   return liveKoko(wallet().active.id,feel,size);
 }
-function mobileDock() {
+function mobileDock(mapNav = mapNavigation()) {
   const nav = $('#dock');
   const current = location.hash.slice(2).split('/')[0];
   const map = ['', 'galaksi', 'planet', 'misi', 'adat', 'jelajah', 'tujuan', 'ekspedisi','final','medali'].includes(current);
@@ -306,7 +307,7 @@ function mobileDock() {
           : current;
   nav.innerHTML =
     [
-      ['', journey().icon, 'Peta'],
+      ['', mapNav.icon, mapNav.short],
       ['kelas', 'book-open', 'Kelas'],
       ['lab', 'flask-conical', 'Lab'],
       ['kostum', 'shirt', 'Kostum'],
@@ -316,6 +317,8 @@ function mobileDock() {
           `<a href="#/${k}" ${key === k ? 'aria-current="page"' : ''}>${ico(icon, 23)}${name}</a>`,
       )
       .join('') + `<button id="dockProfile">${ico('user-round', 23)}Profil</button>`;
+  nav.firstElementChild.setAttribute('aria-label', 'Peta ' + mapNav.name);
+  nav.firstElementChild.classList.toggle('longMapName', mapNav.short.length >= 8);
   if(current==='profil')$('#dockProfile').setAttribute('aria-current','page');
   $('#dockProfile').onclick = openProfile;
 }
@@ -435,9 +438,30 @@ export function rhythmGame() {
   render();
 }
 
+function stimulusSvg202(objek, isAdded) {
+  const c = (a, b) => (isAdded ? b : a);
+  switch (objek) {
+    case 'gelembung':
+      return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="bub${isAdded ? 'B' : 'A'}" cx="34%" cy="30%" r="65%"><stop offset="0%" stop-color="#fff"/><stop offset="45%" stop-color="${c('#8be0ff', '#9bf6e2')}"/><stop offset="100%" stop-color="${c('#2b9be8', '#14b8a6')}"/></radialGradient></defs><circle cx="24" cy="24" r="18" fill="url(#bub${isAdded ? 'B' : 'A'})" stroke="${c('#1d7dc7', '#0f9488')}" stroke-width="2.2"/><ellipse cx="18" cy="17" rx="5" ry="3.2" transform="rotate(-28 18 17)" fill="#ffffff" opacity=".88"/><circle cx="30" cy="31" r="2.2" fill="#ffffff" opacity=".6"/></svg>`;
+    case 'daun':
+      return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 9 39 9c0 17-11 29-29 29Z" fill="${c('#2fb858', '#84cc16')}" stroke="${c('#1d7d3a', '#4d7c0f')}" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 36c6-9 13-16 23-23" fill="none" stroke="${c('#d9f99d', '#fef08a')}" stroke-width="2.4" stroke-linecap="round"/><path d="M18 28c1-4 4-6 8-7M25 22c3 0 5-2 6-5" fill="none" stroke="${c('#d9f99d', '#fef08a')}" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+    case 'kristal':
+      return `<svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,5 38,16 33,42 15,42 10,16" fill="${c('#60d5ff', '#b9a7ff')}" stroke="${c('#1d7dc7', '#6d4ce6')}" stroke-width="2.2" stroke-linejoin="round"/><polygon points="24,5 38,16 24,22 10,16" fill="${c('#cbf0ff', '#e4dcff')}" opacity=".9"/><polygon points="24,22 38,16 33,42 24,42" fill="${c('#29a6f0', '#8b6cf6')}" opacity=".55"/><path d="M24 5v37" stroke="#ffffff" stroke-width="1.5" opacity=".7"/></svg>`;
+    case 'mentari':
+      return `<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="${c('#f59e0b', '#fb7185')}" stroke-width="3.2" stroke-linecap="round"><line x1="24" y1="4" x2="24" y2="10"/><line x1="24" y1="38" x2="24" y2="44"/><line x1="4" y1="24" x2="10" y2="24"/><line x1="38" y1="24" x2="44" y2="24"/><line x1="9.8" y1="9.8" x2="14" y2="14"/><line x1="34" y1="34" x2="38.2" y2="38.2"/><line x1="38.2" y1="9.8" x2="34" y2="14"/><line x1="14" y1="34" x2="9.8" y2="38.2"/></g><circle cx="24" cy="24" r="11" fill="${c('#ffd43b', '#ff8b5e')}" stroke="${c('#d97706', '#e11d48')}" stroke-width="2.2"/><circle cx="20.5" cy="20.5" r="3" fill="#fff7d6" opacity=".8"/></svg>`;
+    case 'angklung':
+      return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="8" width="30" height="4" rx="2" fill="${c('#9a5b1f', '#b45309')}"/><rect x="8" y="34" width="32" height="5" rx="2.5" fill="${c('#7c4414', '#92400e')}"/><rect x="14" y="13" width="7" height="22" rx="2.5" fill="${c('#eab364', '#facc15')}" stroke="${c('#854d0e', '#a16207')}" stroke-width="1.8"/><rect x="25" y="19" width="7" height="16" rx="2.5" fill="${c('#d9923b', '#fbbf24')}" stroke="${c('#854d0e', '#a16207')}" stroke-width="1.8"/><line x1="11" y1="12" x2="11" y2="34" stroke="#7c4414" stroke-width="2.2"/><line x1="37" y1="12" x2="37" y2="34" stroke="#7c4414" stroke-width="2.2"/></svg>`;
+    default:
+      return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5.5 29.6 17l12.7 1.8-9.2 9 2.2 12.6L24 34.4 12.7 40.4l2.2-12.6-9.2-9L18.4 17 24 5.5Z" fill="${c('#ffd43b', '#5ce1e6')}" stroke="${c('#d97706', '#0e7490')}" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 11l3 6.5" stroke="#fff8d6" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></svg>`;
+  }
+}
+
 export function audioPractice(worldFilter = '') {
   const worlds = ['orbit', 'laut', 'rimba', 'es', 'surya', 'nusantara'];
+  const worldNames = { orbit: 'Orbit', laut: 'Laut', rimba: 'Rimba', es: 'Es', surya: 'Surya', nusantara: 'Nusantara' };
+  const worldObjLabel = { orbit: 'bintang', laut: 'gelembung', rimba: 'daun', es: 'kristal', surya: 'mentari', nusantara: 'angklung' };
   const activeW = worlds.includes(worldFilter) ? worldFilter : 'orbit';
+  const objName = worldObjLabel[activeW] || 'benda';
   const list = [
     ...CODEX_AUDIO_QUIZ.filter((q) => q.tema === activeW),
     ...CODEX_MAP_QUIZ.filter((q) => q.tema === activeW),
@@ -446,21 +470,21 @@ export function audioPractice(worldFilter = '') {
     if (!q.stimulus) return q;
     const { objek, awal, tambah } = q.stimulus;
     const total = awal + tambah;
-    const art = `<div class="objects" aria-label="${awal} ${objek} ditambah ${tambah} ${objek}">${Array.from(
+    const art = `<div class="objects stimWrap202" aria-label="${awal} ${objek} ditambah ${tambah} ${objek}">${Array.from(
       { length: total },
-      (_, idx) => `<button type="button" class="buah" aria-pressed="false" aria-label="${objek} ${idx + 1}">${idx < awal ? '★' : '✦'}</button>`,
-    ).join('')}<small>${awal} + ${tambah} ${objek}</small></div>`;
+      (_, idx) => `<button type="button" class="buah stim202" data-obj="${esc(objek)}" aria-pressed="false" aria-label="${esc(objek)} ${idx + 1}">${stimulusSvg202(objek, idx >= awal)}</button>`,
+    ).join('')}<small>${awal} + ${tambah} ${esc(objek)}</small></div>`;
     return { ...q, art };
   });
   const meta = {
     key: 'audio-' + activeW,
     href: 'audio-latih/' + activeW,
-    title: 'Latihan Dunia ' + activeW[0].toUpperCase() + activeW.slice(1),
+    title: 'Latihan Dunia ' + worldNames[activeW],
   };
   page(
     meta.title,
-    '18 latihan berjenjang & 30 soal peta Koko. Ketuk bintang untuk menghitung satu per satu.',
-    `<div class="tabs">${worlds.map((w) => `<a class="btn ${w === activeW ? 'primary' : 'soft'}" href="#/audio-latih/${w}">${w[0].toUpperCase() + w.slice(1)}</a>`).join('')}</div>
+    `18 latihan berjenjang & 30 soal peta Koko. Ketuk ${objName} untuk menghitung satu per satu.`,
+    `<div class="tabs audioTabs202">${worlds.map((w) => `<a class="btn ${w === activeW ? 'primary' : 'soft'}" href="#/audio-latih/${w}">${worldNames[w]}</a>`).join('')}</div>
     <article id="audioPracticePanel" class="sheet workspace"></article>`,
     back('', 'Beranda'),
     'narrow',

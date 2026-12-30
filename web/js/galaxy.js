@@ -198,7 +198,7 @@ export function mapHome(rest = '', previewId = '') {
  </div>
  <a class="btn sun launchBtn" href="#/${target}">${ico(preview || (!isExp && !task) ? 'shirt' : skin.id === 'orbit' ? 'rocket' : world.icon, 22)} ${preview ? 'Kembali' : isExp ? (relicCount === 5 ? 'Main lagi' : 'Buka lokasi') : task ? 'Mulai misi' : 'Pilih kostum'}</a>
  </section>
- <a class="station" href="#/${backToCloset}" title="Stasiun Koko · Buka koleksi kostum">${img(skin.id === 'orbit' ? 'dunia-stasiun' : buddy(skin))}<span>${ico('shirt', 18)} Kostum Koko</span></a>
+ <a class="station" href="#/${backToCloset}" title="Stasiun Koko · Buka koleksi kostum">${img(buddy(skin))}<span>${ico('shirt', 18)} Kostum Koko</span></a>
  </div>
  ${preview ? '<dialog class="postcard" aria-labelledby="cardName"></dialog>' : ''}
  </section>${rest}`;
@@ -453,13 +453,13 @@ export function closet(requested) {
         `<button type="button" data-variant="${id}" aria-pressed="${skinId(selected) === id}"><img alt="" src="${assetPath('face-'+id+'.png')}">${label}</button>`).join('')}
     </div>` : ''}
     <p>${isActive ? 'Tema aktif' : 'Pratinjau'} · ${selected.world} · ${selected.pet}</p>
-    <a class="mapPeek" href="#/pratinjau/${selected.id}">
+    <div class="previewActions202"><a class="mapPeek" href="#/pratinjau/${selected.id}">
        <span>${journey(selected.id)
          .stops.map((p) => img(p.art))
          .join('')}</span><b>${ico('eye', 19)} Lihat peta ${ico('chevron-right', 17)}</b>
      </a><div class="buying">
     ${typeof isLookApkOnly201 === 'function' && isLookApkOnly201(selected.id) ? `<strong>Khusus aplikasi Android</strong><button id="unlockApk201" type="button" class="btn sun">${ico('download', 19)} Unduh APK untuk membuka</button>` : isActive ? link('', 'Kembali ke peta', journey().icon, 'sun') : owned ? `<button id="wear" class="btn sun">${ico('shirt')} Pakai kostum</button>` : missing > 0 ? `<strong>Kurang ${missing} bintang</strong>${link('', 'Cari bintang', journey().icon, 'sun')}` : `<button id="buy" class="btn sun">Tukar ${token(selected.cost)} bintang</button>`}
-    </div>`;
+    </div></div>`;
     $$('[data-variant]', panel).forEach(button => {
       button.onclick = () => {
         const id = button.dataset.variant;
@@ -558,6 +558,7 @@ export function closet(requested) {
     $('#got').onclick = () => dialog.close();
     dialog.showModal();
   };
+  if (typeof bindScrollFade202 === 'function') bindScrollFade202($('#costumes'));
   draw();
 }
 

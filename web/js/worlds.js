@@ -1,4 +1,4 @@
-import { wallet } from './wallet.js';
+import { wallet, skinId } from './wallet.js';
 import { planets } from './expeditions.js';
 import { houses } from './nusantara.js';
 import { NEW_WORLDS } from './koko_data.js';
@@ -116,6 +116,16 @@ export function journey(id = wallet().active.id) {
     heading: culture ? 'Koko Menjelajah' : 'Petualangan',
     highlight: culture ? 'Nusantara' : theme.name + ' Koko',
   };
+}
+
+// Semua pintasan peta mengikuti kostum yang dipakai, termasuk varian Nusantara.
+export function mapNavigation() {
+  const world = journey();
+  const skin = skinId(world);
+  const icons = { nusantara: 'map-joglo', batik: 'map-kawung', laboratorium: 'map-atom' };
+  const compact = { prasejarah: 'Purba', pertanian: 'Tani', transportasi: 'Kereta', laboratorium: 'Sains' };
+  const name = skin === 'batik' ? 'Batik' : world.name;
+  return { name, icon: icons[skin] || world.icon, short: compact[skin] || name };
 }
 
 // Tautan dari rapor selalu membuka jenis materi yang menghasilkan nilai itu.

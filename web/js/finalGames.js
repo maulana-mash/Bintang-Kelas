@@ -169,11 +169,15 @@ function playFinal({board,actions,n,id,name,look,start,say,finish}){
   }
   if(id==='kerajaan'){
     const count=easy?3:5,pattern=Array.from({length:count},()=>Math.floor(Math.random()*3)),result=Array(count).fill(-1);
-    const gems=['◆','●','▲'],names=['Wajik','Bulat','Segitiga'];
+    const gemSvg=[
+      '<svg class="gemSvg202" viewBox="0 0 36 36" aria-hidden="true"><polygon points="18,3 32,18 18,33 4,18" fill="#ff6b81" stroke="#b91c4b" stroke-width="2"/><polygon points="18,3 32,18 18,18" fill="#ffa3b1" opacity=".7"/></svg>',
+      '<svg class="gemSvg202" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="#38d9f5" stroke="#0b7fa1" stroke-width="2"/><ellipse cx="13" cy="12" rx="4.5" ry="2.8" transform="rotate(-25 13 12)" fill="#e0fbff" opacity=".9"/></svg>',
+      '<svg class="gemSvg202" viewBox="0 0 36 36" aria-hidden="true"><polygon points="18,4 32,30 4,30" fill="#ffcf40" stroke="#b7791f" stroke-width="2" stroke-linejoin="round"/><polygon points="18,4 25,18 11,18" fill="#fff0a6" opacity=".8"/></svg>',
+    ],names=['Wajik','Bulat','Segitiga'];
     start('Cermin permata Lumi','Tiru sisi kiri ke sisi kanan seperti bayangan di cermin. Ketuk slot kanan untuk mengganti bentuk.',()=> 'Samakan bentuk di kanan dengan permata di sebelah kirinya, baris demi baris.');
-    board.innerHTML=`<div class="mirrorFin">${pattern.map((v,i)=>`<span class="gem${v}">${gems[v]}</span><i></i>${btn('+','aria-label="Pasang '+names[v]+' di baris '+(i+1)+'"')}`).join('')}</div>`;
+    board.innerHTML=`<div class="mirrorFin">${pattern.map((v,i)=>`<span class="gem${v}">${gemSvg[v]}</span><i></i>${btn('+','aria-label="Pasang '+names[v]+' di baris '+(i+1)+'"')}`).join('')}</div>`;
     $$('button',board).forEach((b,i)=>b.onclick=()=>{
-      result[i]=(result[i]+1)%3;b.textContent=gems[result[i]];b.className='gem'+result[i];
+      result[i]=(result[i]+1)%3;b.innerHTML=gemSvg[result[i]];b.className='gem'+result[i];
       b.setAttribute('aria-label','Baris '+(i+1)+' · '+names[result[i]]+' · cari '+names[pattern[i]]);
       const ok=result[i]===pattern[i];b.disabled=ok;
       if(result.every((v,j)=>v===pattern[j]))return finish();say(ok?'Permata cocok!':'Ketuk lagi untuk mengganti bentuk.',ok);

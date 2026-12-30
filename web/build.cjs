@@ -20,6 +20,7 @@ const modules = [
   'expeditions',
   'nusantara',
   'worlds',
+  'examBank202',
   'learn',
   'galaxy',
   'play',

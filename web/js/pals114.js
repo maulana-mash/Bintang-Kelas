@@ -1,6 +1,6 @@
 // Local rig. Separate appendages rotate about attachment points in the 160 x 160 view.
 const palVoices={
- orbit:[.93,.99,'Si peluncur','Hitung mundur bersamaku. Tiga, dua, satu!'],
+ orbit:[.93,.99,'Satelit pemandu','Hitung mundur bersamaku. Tiga, dua, satu!'],
  laut:[.89,1.06,'Si perenang','Aku membuat cincin gelembung untukmu!'],
  rimba:[.78,1.03,'Si perawat','Aku menyimpan setetes embun untuk tunasmu.'],
  es:[.83,.95,'Si pemberani','Langkah kecilku bisa melintasi es yang luas!'],

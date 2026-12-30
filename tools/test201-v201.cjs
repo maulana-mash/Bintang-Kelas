@@ -66,7 +66,11 @@ for (const l of allLabs) {
             draft: false,
             prerelease: true,
             published_at: '2026-12-30T12:00:00Z',
-            assets: [{ name: 'Bintang-Kelas-2.0.2-beta1.apk', size: 96000000, browser_download_url: 'https://example.invalid/Bintang-Kelas-2.0.2-beta1.apk' }],
+            assets: [
+              { name: 'Bintang-Kelas-2.0.2-beta1-unsigned.apk', state: 'uploaded', size: 99000000, browser_download_url: 'https://example.invalid/unsigned.apk' },
+              { name: 'Bintang-Kelas-2.0.2-beta1.apk.idsig', state: 'uploaded', size: 12000, browser_download_url: 'https://example.invalid/idsig' },
+              { name: 'Bintang-Kelas-2.0.2-beta1.apk', state: 'uploaded', size: 96000000, browser_download_url: 'https://example.invalid/Bintang-Kelas-2.0.2-beta1.apk' },
+            ],
           },
           {
             tag_name: 'v2.0.1',
@@ -83,7 +87,7 @@ for (const l of allLabs) {
     await pRel.waitForSelector('#launch19', { state: 'detached' });
     await pRel.waitForFunction(() => document.querySelector('.apkFooterLink')?.dataset.version === '2.0.2-beta1');
     assert.equal(await pRel.getAttribute('.apkFooterLink', 'href'), 'https://example.invalid/Bintang-Kelas-2.0.2-beta1.apk');
-    assert.equal(await pRel.getAttribute('.apkFooterLink', 'data-size'), '91,55 MB');
+    assert.equal(await pRel.getAttribute('.apkFooterLink', 'data-size'), '96,00 MB');
     assert.equal(apiHits, 1);
     // Reload harus memakai cache sessionStorage (tidak hit API lagi)
     await pRel.reload({ waitUntil: 'domcontentloaded' });
@@ -101,10 +105,10 @@ for (const l of allLabs) {
     await pFail.goto(wwwEntry, { waitUntil: 'domcontentloaded' });
     await pFail.waitForSelector('#launch19', { state: 'detached' });
     await pFail.waitForTimeout(200);
-    assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-version'), '2.0.1');
-    assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-size'), '86,59 MB');
+    assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-version'), '2.0.2');
+    assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-size'), '91,08 MB');
     await pFail.close();
-    console.log('PASS 1: GitHub Releases auto-update (prerelease + ignore draft + sessionStorage cache + 403 fallback)');
+    console.log('PASS 1: GitHub Releases auto-update (prerelease + ignore draft/unsigned/idsig + decimal MB + sessionStorage cache + 403 fallback)');
 
     // C. Uji Kostum ascending, Dialog APK sesuai kostum + Batik, Lab tanpa kurung, Kelas Filter, Suara Koko vs TTS, & Notifikasi 10 Soal
     const p = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
@@ -182,16 +186,42 @@ for (const l of allLabs) {
     await p.click('#closeApkDialog');
     console.log('PASS 2b: Batas kostum Web/Vercel (6 terbuka sampai Pangeran Surya, 11 khusus APK + modal unduh)');
 
-    // C2. Dialog APK menyesuaikan kostum aktif (termasuk Nusantara Batik)
+    // C2. Dialog APK mengikuti kostum yang tampil di peta + ekspor Web tetap menjaga savedActive ('detektif')
     await p.evaluate(() => {
       const best = {};
       for (let k = 1; k <= 12; k++) best['G-demo' + k] = 3;
       localStorage.setItem('bk_galaksi_v1', JSON.stringify({
-        active: 'nusantara',
+        active: 'detektif',
         best,
         bought: { orbit: 0, nusantara: 14, detektif: 20 },
       }));
       localStorage.setItem('bk_options_v2', JSON.stringify({ sound: true, music: false, voice: true, nusantaraSkin: 'batik' }));
+    });
+    await p.reload({ waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('#launch19', { state: 'detached' });
+    // Web merender orbit (bukan detektif & bukan banner batik)
+    assert.equal(await p.getAttribute('html', 'data-look'), 'orbit');
+    assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('bk_galaksi_v1')).active), 'detektif');
+    await p.click('#hamburger');
+    await p.click('#mobileApk');
+    await p.waitForSelector('#apkDownload[open]');
+    assert.equal(await p.getAttribute('#apkDownload', 'data-look'), 'orbit');
+    assert.equal(await p.getAttribute('#apkDownload', 'data-skin'), 'orbit');
+    // Ekspor JSON dari modal unduh harus menyimpan bag.active === 'detektif' (saldo 2 dari 36)
+    const detDlPromise = p.waitForEvent('download');
+    await p.click('#apkSaveProfile');
+    const detDl = await detDlPromise;
+    const detJson = fs.readFileSync(await detDl.path(), 'utf8');
+    const detParsed = JSON.parse(detJson);
+    assert.equal(detParsed.bag.active, 'detektif');
+    assert.equal(Object.values(detParsed.bag.best).reduce((a, b) => a + b, 0), 36);
+    assert.equal(Object.values(detParsed.bag.bought).reduce((a, b) => a + b, 0), 34);
+    await p.click('#closeApkDialog');
+    // Kini pastikan jika anak sengaja memilih Nusantara Batik, banner ikut Batik
+    await p.evaluate(() => {
+      const g = JSON.parse(localStorage.getItem('bk_galaksi_v1'));
+      g.active = 'nusantara';
+      localStorage.setItem('bk_galaksi_v1', JSON.stringify(g));
     });
     await p.reload({ waitUntil: 'domcontentloaded' });
     await p.waitForSelector('#launch19', { state: 'detached' });
@@ -203,7 +233,18 @@ for (const l of allLabs) {
     assert.match(await p.innerText('#apkDownload .apkCostumeTag'), /Batik/);
     assert.match(await p.getAttribute('#apkDownload .apkSky img', 'src'), /koko-batik\.webp/);
     await p.click('#closeApkDialog');
-    console.log('PASS 3: Dialog APK mengikuti kostum & skin Batik user');
+    // Uji impor detJson di APK baru -> memulihkan detektif & saldo 2 tanpa beli ulang
+    const apkDet = await browser.newPage({ viewport: { width: 390, height: 844 }, offline: true, isMobile: true, hasTouch: true });
+    apkDet.on('pageerror', (e) => errors.push(e.message));
+    await apkDet.addInitScript(bridge, 'android');
+    await apkDet.goto(wwwEntry, { waitUntil: 'domcontentloaded' });
+    await apkDet.waitForSelector('#launch19', { state: 'detached' });
+    await apkDet.waitForSelector('#webImportCard201');
+    await apkDet.setInputFiles('#webImportFile201', { name: 'detektif-web.json', mimeType: 'application/json', buffer: Buffer.from(detJson, 'utf8') });
+    await apkDet.waitForSelector('html[data-look="detektif"] .world');
+    assert.equal(await apkDet.innerText('[data-balance]'), '2');
+    await apkDet.close();
+    console.log('PASS 3: savedActive detektif terjaga Web->APK (saldo 2/36), banner ikut kostum tampil (orbit & Batik)');
 
     // C3. Lab tanpa tanda kurung & 17 judul ringkas
     await p.evaluate(() => { location.hash = '#/lab'; });
@@ -243,7 +284,7 @@ for (const l of allLabs) {
     assert.equal(hVoice.rate, 1.02);
     console.log('PASS 6: Suara pembaca soal netral (0.95/1.0) dibedakan jelas dari bantuan Koko (' + hVoice.clip + ' + 1.02/1.12)');
 
-    // C6. Selesaikan 10 soal di Web -> muncul notifikasi ajakan unduh APK (#apkNudge201) + muat di 320px
+    // C6. Selesaikan 10 soal di Web -> buka dialog unduh APK (#apkDownload mode milestone) mengikuti kostum aktif Koko + muat di 320px
     await p.setViewportSize({ width: 320, height: 640 });
     await p.evaluate(() => {
       localStorage.removeItem('bk_web_solved_v201');
@@ -254,18 +295,24 @@ for (const l of allLabs) {
       if (await p.locator('#show').isVisible()) await p.click('#show');
       await p.click('#next');
     }
-    await p.waitForSelector('#apkNudge201', { timeout: 3000 });
-    assert.ok(await p.locator('#nudgeSaveProfile201').isVisible());
-    assert.ok(await p.locator('#nudgeDownloadApk201').isVisible());
+    await p.waitForSelector('#apkDownload[open][data-mode="milestone"]', { timeout: 3000 });
+    assert.equal(await p.locator('#apkNudge201').count(), 0);
+    assert.equal(await p.getAttribute('#apkDownload', 'data-look'), 'nusantara');
+    assert.equal(await p.getAttribute('#apkDownload', 'data-skin'), 'batik');
+    assert.match(await p.innerText('#apkDownload #apkTitle'), /10 soal/i);
+    assert.match(await p.innerText('#apkDownload .apkCostumeTag'), /Batik/);
+    assert.match(await p.getAttribute('#apkDownload .apkSky img', 'src'), /koko-batik\.webp/);
+    assert.ok(await p.locator('#apkSaveProfile').isVisible());
+    assert.ok(await p.locator('#apkDownload .apkLink').isVisible());
     const nudgeOk = await p.evaluate(() => {
-      const box = document.getElementById('apkNudge201').getBoundingClientRect();
+      const box = document.getElementById('apkDownload').getBoundingClientRect();
       return box.left >= 0 && box.right <= innerWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1;
     });
-    assert.ok(nudgeOk, 'Notifikasi 10 soal overflow di layar 320px');
+    assert.ok(nudgeOk, 'Dialog 10 soal overflow di layar 320px');
 
-    // Simpan File Profil langsung dari notifikasi 10 soal
+    // Simpan File Profil langsung dari dialog 10 soal
     const dlPromise = p.waitForEvent('download');
-    await p.click('#nudgeSaveProfile201');
+    await p.click('#apkSaveProfile');
     const dl = await dlPromise;
     const exportedJson = fs.readFileSync(await dl.path(), 'utf8');
     const parsedExport = JSON.parse(exportedJson);
@@ -275,10 +322,10 @@ for (const l of allLabs) {
     assert.equal(parsedExport.options.nusantaraSkin, 'batik');
     assert.ok(!('guard' in parsedExport) && !('pin' in parsedExport), 'Tidak boleh ada PIN/secret di cadangan');
 
-    await p.click('#closeApkNudge201');
-    assert.equal(await p.locator('#apkNudge201').count(), 0);
+    await p.click('#closeApkDialog');
+    assert.equal(await p.locator('#apkDownload[open]').count(), 0);
     assert.equal(await p.evaluate(() => localStorage.getItem('bk_web_apk_nudge_dismissed_v201')), '1');
-    console.log('PASS 7: Notifikasi 10 soal Web + Simpan File Profil + aman 320px + dismiss permanen');
+    console.log('PASS 7: Dialog 10 soal Web mengikuti kostum aktif Batik + Simpan File Profil + aman 320px + dismiss permanen');
     await p.close();
 
     // D. Uji Muat File Profil dari Web saat pertama kali masuk APK Android (profil kosong)

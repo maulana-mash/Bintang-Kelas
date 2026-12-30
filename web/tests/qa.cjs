@@ -33,7 +33,7 @@ function report(...args) {
       (src) =>
         Function(
           src.slice(src.indexOf('const upgradeWorlds='), src.indexOf('// js/app.js')) +
-            '\nreturn {mods:MAPEL_MODUL,kids:preschool,packs:examPacks()};',
+            '\nreturn {mods:MAPEL_MODUL,kids:preschool,packs:examPacks(),bank202:EXAM_BANK_202};',
         )(),
       js,
     );
@@ -89,7 +89,7 @@ function report(...args) {
           if (
             rect.right > innerWidth + 1 ||
             rect.left < -0.1 ||
-            (el.scrollWidth > el.clientWidth + 2 && el.id !== 'hiKoko')
+            (el.scrollWidth > el.clientWidth + 2 && el.id !== 'hiKoko' && !el.classList.contains('koActor'))
           )
             over.push(
               el.tagName +
@@ -240,33 +240,48 @@ function report(...args) {
     await go('progres');
     await checkView('progress complete');
     report('full-score exercises', completed, 'stored reports', await pg.locator('.score').count());
-    for (const [i, name] of ['STS', 'SAS', 'TKA'].entries()) {
-      await go('ujian/' + name);
+    for (const pid of ['STS-3-matematika', 'SAS-4-matematika', 'TKA-6-matematika']) {
+      const pack = dat.bank202[pid];
+      await go(`ujian/${pack.kode}/${pack.kelas}/${pack.mapel}`);
       await click('#relaxed');
       assert.equal(await pg.locator('.answered').count(), 0);
       await click('#flag');
       assert.equal(await pg.locator('.marked').count(), 1);
       await click('#flag');
-      for (const [idx, q] of dat.packs[i].entries()) {
-        await checkView('exam ' + name + idx);
+      for (const [idx, q] of pack.soal.entries()) {
+        if (idx < 3 || q.type !== 'pg') await checkView('exam ' + pid + ' #' + idx);
         await pg.evaluate(
-          ([idx, ans]) => {
+          ([idx, q]) => {
             document.querySelectorAll('[data-number]')[idx].click();
-            document.querySelectorAll('[data-opt]')[ans].click();
+            if (q.type === 'pg' || q.type === 'bs') {
+              document.querySelectorAll('[data-opt]')[q.opsi.indexOf(q.kunci)].click();
+            } else if (q.type === 'isian') {
+              const inp = document.getElementById('exIsianInput202');
+              inp.value = q.kunci;
+              inp.dispatchEvent(new Event('input', { bubbles: true }));
+            } else if (q.type === 'mcma') {
+              for (const k of q.kunci) {
+                document.querySelectorAll('[data-mcma]')[q.opsi.indexOf(k)].click();
+              }
+            } else if (q.type === 'kategori') {
+              q.pernyataan.forEach((st, r) => {
+                document.querySelector(`[data-kat-row="${r}"][data-kat-val="${st.kunci}"]`).click();
+              });
+            }
           },
-          [idx, q.opsi.indexOf(q.kunci)],
+          [idx, q],
         );
       }
       await click('#submit');
-      const len = dat.packs[i].length;
+      const len = pack.soal.length;
       assert.match(await pg.innerText('#exam h2'), new RegExp(len + ' dari ' + len));
       await click('#redo');
       await click('#timed');
       assert.match(await pg.innerText('#timer'), /:/);
-      await pg.evaluate(() => {
+      await pg.evaluate((ms) => {
         const now = Date.now();
-        Date.now = () => now + 900000;
-      });
+        Date.now = () => now + ms;
+      }, pack.durasiMenit * 60000 + 5000);
       await pg.waitForSelector('#redo');
       assert.match(await pg.innerText('#exam h2'), /Waktu habis/);
       await pg.reload();

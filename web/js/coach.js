@@ -32,10 +32,11 @@ const skillGrade = (href, defaultGrade) => {
   const a = href.split('/');
   if (['misi', 'jelajah'].includes(a[0])) return Number(a[3]);
   if (['bab', 'kuis'].includes(a[0])) return Number(a[1]);
+  if (a[0] === 'ujian' && a[2]) return Number(a[2]);
   return a[0] === 'main' ? 0 : defaultGrade;
 };
 const coachRef =
-  /^(?:tujuan\/[a-z]+\/[0-4]\/\d|(?:misi|jelajah)\/[a-z-]+\/[012]\/\d|bab\/\d\/[a-z-]+\/\d{1,3}|main\/[a-z]+\/\d|kuis\/\d|ujian\/(?:STS|SAS|TKA)|plus|minus|times|divide|urutan)$/;
+  /^(?:tujuan\/[a-z]+\/[0-4]\/\d|(?:misi|jelajah)\/[a-z-]+\/[012]\/\d|bab\/\d\/[a-z-]+\/\d{1,3}|main\/[a-z]+\/\d|kuis\/\d|ujian\/(?:STS|SAS|TKA)(?:\/[1-9]\/[a-z-]+)?|plus|minus|times|divide|urutan)$/;
 function sourceBank(href) {
   const [r, a, b, c] = href.split('/');
   if (!coachRef.test(href)) return [];
@@ -43,7 +44,13 @@ function sourceBank(href) {
   if (r === 'bab') return MAPEL_MODUL[b]?.bab?.[+c]?.soal || [];
   if (r === 'kuis') return quizItems(+a);
   if (r === 'main') return preschool[a]?.[+b] || [];
-  if (r === 'ujian') return examPacks()[UJIAN.findIndex((u) => u.kode === a)] || [];
+  if (r === 'ujian') {
+    if (b && c && typeof getExamPack202 === 'function') {
+      const pk = getExamPack202(a, +b, c);
+      return (pk?.soal || []).filter((q) => Array.isArray(q.opsi) && q.opsi.length >= 2 && typeof q.kunci === 'string');
+    }
+    return examPacks()[UJIAN.findIndex((u) => u.kode === a)] || [];
+  }
   if (r === 'misi' || r === 'jelajah') {
     const p = lessonWorld(r === 'jelajah').stops.find((v) => v.id === a);
     if (!p) return [];

@@ -71,7 +71,7 @@ export function buildParentReportData() {
     const subj =
       lk.includes('matematika') || lk.includes('angka')
         ? 'Matematika'
-        : lk.includes('ipas') || lk.includes('sains')
+        : /(?:^|[-_])(ipas|ipa|sains)(?:[-_]|$)/.test(lk)
           ? 'IPAS / Sains'
           : lk.includes('bahasa-indonesia') || lk.includes('kata')
             ? 'Bahasa Indonesia'

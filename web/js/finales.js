@@ -92,13 +92,10 @@ function bindGreeting200(skin){
    hi.classList.add('greet');
    speech.textContent=v.teks;
    speech.dataset.file=v.file;
-   const pal=$('.station img');
-   if(pal)pal.src=assetPath(buddy(skin)+'.webp');
    if(!calm())burst(hi);
    const clear=()=>{
      if(!hi.isConnected||speech.dataset.file!==v.file)return;
      hi.classList.remove('greet');speech.textContent='';setKoMood(hi,'idle');
-     if(pal&&skin.id==='orbit')pal.src=assetPath('dunia-stasiun.webp');
    };
    timer=setTimeout(clear,Math.max(5600,v.teks.length*116));
    narrate200(v.teks,v.file);

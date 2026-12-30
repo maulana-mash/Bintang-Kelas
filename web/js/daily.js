@@ -1,9 +1,10 @@
 // Misi Harian (v1.4), 9 Lencana Pencapaian, dan Tas Temuan 35 Benda (v1.5-v1.6).
 // Seluruh data tersimpan per profil anak (melalui ui.js read/write) tanpa mengurangi saldo bintang.
-import { read, write, prog, profile, img, esc, link, page, back, burst } from './ui.js';
+import { read, write, prog, img, esc, label, burst } from './ui.js';
 import { ico } from './icons.js';
-import { NEW_WORLDS, BADGE_DEFS, CODEX_35_MISSIONS } from './koko_data.js';
+import { NEW_WORLDS, BADGE_DEFS } from './koko_data.js';
 import { wallet } from './wallet.js';
+import { journey } from './worlds.js';
 
 const DAILY_KEY = 'bk_daily_v1';
 const RELICS_KEY = 'bk_relics_v1';
@@ -19,64 +20,116 @@ export function todayKey() {
 export function dailyState() {
   const today = todayKey();
   const raw = read(DAILY_KEY, null);
-  if (raw && raw.date === today && Array.isArray(raw.done)) return raw;
+  if (raw && raw.date === today && Array.isArray(raw.done))
+    return { ...raw, done: [...new Set(raw.done.filter((key) => typeof key === 'string' && key))] };
   return { date: today, done: [], streak: Number(raw?.streak) || 0, lastCompleted: raw?.lastCompleted || '' };
 }
 
+// Satu kegiatan hanya mengisi satu jenis misi, termasuk bila kelas atau kostum berganti.
+// Simpan kunci asli agar kita tetap bisa menampilkan kegiatan yang benar-benar diselesaikan.
+function dailyRole(key) {
+  if (/^(kuis-|PAUD-|pemanasan-)/.test(key)) return 'pemanasan';
+  if (/^(A-|ulang-|K\d-|latihan-|ujian-|audio-)/.test(key)) return 'ulang';
+  if (/^(G-|N-|lab-|studio-|final-|irama$|eksplorasi-)/.test(key)) return 'eksplorasi';
+}
+
 export function recordDailyActivity(activityId) {
-  if (!activityId) return { state: dailyState(), newlyEarned: false, badgeUnlocked: false };
-  const st = dailyState();
-  const before = st.done.length;
-  if (!st.done.includes(activityId) && st.done.length < 100) {
-    st.done.push(activityId);
-    if (st.done.length >= 3 && st.lastCompleted !== st.date) {
-      st.lastCompleted = st.date;
-      st.streak = (Number(st.streak) || 0) + 1;
-    }
-    write(DAILY_KEY, st);
+  const state = dailyState();
+  const role = dailyRole(activityId);
+  if (!role || state.done.length >= 3 || state.done.some((key) => dailyRole(key) === role))
+    return { state, newlyEarned: false, badgeUnlocked: false };
+  state.done.push(activityId);
+  const badgeUnlocked = state.done.length === 3 && state.lastCompleted !== state.date;
+  if (badgeUnlocked) {
+    state.lastCompleted = state.date;
+    state.streak = (Number(state.streak) || 0) + 1;
   }
-  const newlyEarned = st.done.length > before;
-  const badgeUnlocked = before < 3 && st.done.length >= 3;
-  return { state: st, newlyEarned, badgeUnlocked };
+  write(DAILY_KEY, state);
+  refreshDailyCount();
+  return { state, newlyEarned: true, badgeUnlocked };
 }
 
 export function dailyCount() {
   return Math.min(3, dailyState().done.length);
 }
 
+export function refreshDailyCount() {
+  const count = dailyCount() + '/3';
+  document.querySelectorAll('[data-daily-count]').forEach((node) => (node.textContent = count));
+}
+
+function dailyDestination(scores, grade) {
+  const world = journey();
+  const stops = world.stops.map((stop, i) => ({ ...trail19(world, i, grade), name: stop.title }));
+  // Sama dengan tombol Mulai misi. Jika semua sempurna, satu tujuan boleh diulang.
+  return stops.find((s) => !scores[s.key]?.stars) || stops.find((s) => scores[s.key].stars < 3) || stops[0];
+}
+
+function dailyRecap(key, scores) {
+  const title = scores[key]?.title;
+  if (title && key.startsWith('A-'))
+    return title.replace(/^Koko · /, '').replace(/ · (Pemanasan|Latihan|Tantangan)$/, '');
+  if (title) return title;
+  if (key.startsWith('G-v19-')) {
+    const [, , id, stop] = key.split('-');
+    const name = journey(id).stops.find((s) => s.id === stop)?.title;
+    if (name) return name;
+  }
+  if (key.startsWith('lab-')) return allLabs200.find((lab) => 'lab-' + lab.id === key)?.judul || 'Tantangan Lab';
+  if (key.startsWith('studio-')) return rooms19.find(([id]) => 'studio-' + id === key)?.[1] || 'Permainan Lab';
+  if (key.startsWith('final-')) return 'Misi akhir dunia';
+  if (key === 'irama') return 'Ikuti Irama Koko';
+  return { pemanasan: 'Kuis cepat', ulang: 'Latihan Koko', eksplorasi: 'Tujuan di peta' }[dailyRole(key)] || 'Kegiatan belajar';
+}
+
 export function dailyOptions() {
-  const p = profile();
-  const g = Number.isInteger(p.kelas) ? p.kelas : 3;
-  const history = read('bk_coach_v1', []).filter((r) => r.grade === g);
-  const weak = history.find((r) => r.mistakes > 0 && r.recent.includes('0'));
-  const st = dailyState();
+  const grade = selectedGrade();
+  const scores = prog();
+  const target = dailyDestination(scores, grade);
+  const practice = nextSkill(grade);
+  const review = practice.id.match(/^tujuan\/([a-z]+)\/([0-4])\/\d$/);
   const items = [
     {
-      id: 'pemanasan-' + g,
-      role: 'Pemanasan',
-      judul: g === 0 ? 'Hitung Apel 1–5' : 'Kuis Cepat ' + (g < 7 ? 'Kelas ' + g + ' SD' : 'Kelas ' + g + ' SMP'),
-      href: g === 0 ? 'main/tunas/0' : 'kuis/' + g,
-      ket: '3–4 soal ringan sesuai tingkatmu.',
-      icon: 'sun',
+      id: 'pemanasan', role: 'Pemanasan', icon: 'sun',
+      judul: grade === 0 ? 'Hitung Apel 1–5' : 'Kuis cepat ' + label(grade),
+      href: grade === 0 ? 'main/tunas/0' : 'kuis/' + grade,
+      ket: `Jawab ${quizItems(grade).length} soal, lalu ketuk “Lihat hasil”.`,
     },
     {
-      id: weak ? 'ulang-' + weak.id : 'ulang-plus',
-      role: 'Ulangi',
-      judul: weak ? weak.title : 'Latihan Saran Koko',
-      href: weak ? (weak.id === 'urutan' ? 'urutan' : 'latih/' + weak.id) : 'latih/plus',
-      ket: weak ? 'Perkuat topik yang sempat keliru.' : 'Mantapkan pemahaman dasarmu.',
-      icon: 'rotate-ccw',
+      id: 'ulang', role: 'Latihan Koko', icon: 'rotate-ccw',
+      judul: review ? journey(review[1]).stops[Number(review[2])].title : practice.title,
+      href: practiceUrl(practice),
+      ket: practice.id === 'urutan' ? 'Selesaikan 3 putaran Jalur Angka.' : 'Kerjakan latihan ini sampai hasilnya muncul.',
     },
     {
-      id: 'eksplorasi-dunia',
-      role: 'Eksplorasi',
-      judul: 'Jelajahi '+looks.length+' Dunia Koko',
-      href: 'kostum',
-      ket: 'Kunjungi tujuan belajar atau lab interaktif baru.',
-      icon: 'globe',
+      id: 'eksplorasi', role: 'Eksplorasi', icon: 'globe',
+      judul: target.name, href: target.href,
+      ket: 'Jawab 5 soal, lalu ketuk “Lihat hasil”.',
     },
   ];
-  return items.map((it) => ({ ...it, done: st.done.includes(it.id) || st.done.length >= 3 }));
+  // Versi lama memberi kredit untuk beberapa kegiatan sejenis. Pertahankan jumlahnya
+  // tanpa memberi centang pada misi lain yang sebenarnya belum dikerjakan.
+  const extra = [];
+  for (const key of dailyState().done) {
+    const item = items.find((it) => it.id === dailyRole(key) && !it.done);
+    if (item) item.done = key;
+    else extra.push(key);
+  }
+  for (const item of items) {
+    if (!item.done && extra.length) {
+      item.done = extra.shift();
+      item.role = 'Misi tambahan';
+      item.icon = 'badge-check';
+      item.id = 'bonus-' + item.id;
+    }
+    if (item.done) {
+      item.ket = dailyRecap(item.done, scores);
+      const href = scores[item.done]?.href;
+      const replayable = /^(?:urutan|irama|(?:bab|main|kuis|ujian|misi|jelajah|tujuan|ekspedisi|latih|latihan|audio-latih)\/[a-zA-Z0-9/-]+)$/.test(href);
+      if (replayable) item.replay = href;
+    }
+  }
+  return items;
 }
 
 // ============================================================================
@@ -188,41 +241,59 @@ export function evaluateBadges() {
   return BADGE_DEFS.map((b) => ({ ...b, unlocked: !!earnedMap[b.id] }));
 }
 
+function dailyRow(item) {
+  const { id, role, icon, done, judul, ket, href } = item;
+  const title = done ? esc(role) : esc(role) + ' <span class="dailySubject">' + esc(judul) + '</span>';
+  const content = `<span class="dailyIcon">${ico(icon, 22)}</span>
+    <span class="dailyCopy"><b>${title}</b><small>${esc(ket)}</small></span>`;
+  if (done) {
+    const badge = ico('circle-check', 18) + ' Selesai';
+    const body = content + '<span class="dailyStatus">' + badge + '</span>';
+    const attrs = 'class="dailyRow done" data-daily-id="' + id + '"';
+    return item.replay
+      ? '<a ' + attrs + ' href="#/' + esc(item.replay) + '" title="Main lagi">' + body + '</a>'
+      : '<div ' + attrs + '>' + body + '</div>';
+  }
+  return `<a class="dailyRow" href="#/${esc(href)}" data-daily-id="${id}">${content}
+    <span class="dailyStatus">Mulai ${ico('arrow-right', 16)}</span></a>`;
+}
+
 export function dailyDialog() {
-  const st = dailyState();
+  refreshDailyCount();
   const opts = dailyOptions();
+  const pending = opts.filter((item) => !item.done);
+  const count = opts.length - pending.length;
+  const complete = pending.length === 0;
+  const tip = complete ? 'Hebat! Lencana Penjelajah Harian terbuka.'
+    : pending.length === 1 ? `Tinggal misi ${pending[0].role}!`
+    : count ? 'Dua misi lagi. Pilih yang kamu suka!' : 'Pilih misi mana saja untuk mulai.';
   const badges = evaluateBadges();
   const unlockedCount = badges.filter((b) => b.unlocked).length;
   const dlg = document.createElement('dialog');
   dlg.className = 'dailyDialog';
   dlg.setAttribute('aria-labelledby', 'dailyTitle');
-  dlg.innerHTML = `<div class="row"><h2 id="dailyTitle">${dailyCount() >= 3 ? 'Lencana Penjelajah Harian!' : 'Misi Hari Ini'}</h2>
+  dlg.setAttribute('aria-describedby', 'dailySummary');
+  dlg.innerHTML = `<div class="row"><h2 id="dailyTitle">Misi Hari Ini</h2>
     <button type="button" class="round" id="closeDaily" aria-label="Tutup">${ico('x')}</button></div>
     <div class="dailyHero">
-      ${img('lencana-harian', 'dailyBadgeImg ' + (dailyCount() >= 3 ? 'unlocked' : ''))}
-      <div><strong>${dailyCount()} / 3 kegiatan selesai</strong>
-      <p>${dailyCount() >= 3 ? 'Hebat! Kamu sudah menuntaskan misi hari ini. Boleh istirahat atau lanjut menjelajah.' : 'Pilih kegiatan singkat tanpa terburu-buru. Hari yang terlewat tidak pernah mengurangi bintangmu.'}</p></div>
+      ${img('lencana-harian', 'dailyBadgeImg' + (complete ? ' unlocked' : ''))}
+      <div id="dailySummary"><strong>${count} / ${opts.length} kegiatan selesai</strong>
+        <div class="dailyMeter" aria-hidden="true">${opts.map((_, i) => i < count ? '<i class="filled"></i>' : '<i></i>').join('')}</div>
+        <p>${esc(tip)}</p>
+      </div>
     </div>
-    <div class="dailyList">${opts
-      .map(
-        (it) => `<a class="dailyRow ${it.done ? 'done' : ''}" href="#/${it.href}" data-daily-id="${it.id}">
-        <span class="dailyIcon">${ico(it.done ? 'check' : it.icon, 20)}</span>
-        <span><b>${esc(it.role)} · ${esc(it.judul)}</b><small>${esc(it.ket)}</small></span>
-        ${ico('chevron-right', 18)}
-      </a>`,
-      )
-      .join('')}</div>
-    <div class="dailyFoot"><span>${ico('award', 18)} ${unlockedCount}/${badges.length} Lencana terbuka</span>
-    <a href="#/progres" class="more" id="seeBadges">Lihat semua lencana ${ico('arrow-right', 16)}</a></div>`;
+    <div class="dailyList">${opts.map(dailyRow).join('')}</div>
+    <div class="dailyFoot"><span>${ico('award', 18)} ${unlockedCount}/${badges.length} lencana terbuka</span>
+    <a href="#/progres" class="more" id="seeBadges">Lihat lencana ${ico('arrow-right', 16)}</a></div>`;
   document.body.append(dlg);
   dlg.querySelector('#closeDaily').onclick = () => dlg.close();
-  dlg.querySelector('#seeBadges').onclick = () => dlg.close();
-  dlg.querySelectorAll('[data-daily-id]').forEach((a) => {
+  dlg.querySelectorAll('a').forEach((a) => {
     a.onclick = () => {
       dlg.close();
+      if (a.hash === location.hash) router();
     };
   });
   dlg.onclose = () => dlg.remove();
   dlg.showModal();
-  if (dailyCount() >= 3) burst(dlg.querySelector('.dailyHero'));
+  if (complete) burst(dlg.querySelector('.dailyHero'));
 }

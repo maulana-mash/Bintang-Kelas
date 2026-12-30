@@ -1,10 +1,10 @@
 import { bindTransfer } from './transfer.js';
-import { journey } from './worlds.js';
+import { journey, mapNavigation } from './worlds.js';
 import { mapHome, planetView, closet, missionView, expeditionView } from './galaxy.js';
 import { wallet, applyLook, buddy, facePath, skinId, hasSavedProfile19 } from './wallet.js';
 import { openKokoVideo } from './video.js';
 import { bgmInit, bgmSync, bgmToggle, bgmTrackName } from './bgm.js';
-import { dailyDialog, dailyCount, evaluateBadges, totalRelicCount, openRelicBag } from './daily.js';
+import { dailyDialog, dailyCount, refreshDailyCount, evaluateBadges, totalRelicCount, openRelicBag } from './daily.js';
 import { openParentDashboard } from './parent_report.js';
 import { ico } from './icons.js';
 import {
@@ -72,7 +72,7 @@ $('#mobileNav').innerHTML =
     ['bantuan', 'circle-help', 'Bantuan'],
     ['privasi', 'lock', 'Privasi'],
   ]) +
-  `<button id="mobileDaily">${ico('badge-check')} Misi harian (${dailyCount()}/3)</button>` +
+  `<button id="mobileDaily">${ico('badge-check')} Misi harian <span data-daily-count>${dailyCount()}/3</span></button>` +
   `<button id="mobileProfile">${ico('user-round')} Profil dan mode fokus</button>`;
 $('#grade').innerHTML = Array.from(
   { length: 10 },
@@ -147,11 +147,12 @@ function toggleMusic() {
 const iconButton = (id, icon, title) =>
   `<button class="round" id="${id}" aria-label="${title}" title="${title}">${ico(icon, 21)}</button>`;
 function controls() {
-  mobileDock();
-  const routeWorld = journey();
-  $$('[data-nav=""]').forEach(
-    (a) => (a.innerHTML = ico(routeWorld.icon, 20) + (routeWorld.id === 'orbit' ? 'Galaksi' : 'Peta')),
-  );
+  const mapNav = mapNavigation();
+  mobileDock(mapNav);
+  $$('[data-nav=""]').forEach((a) => {
+    a.innerHTML = ico(mapNav.icon, 20) + esc(mapNav.name);
+    a.setAttribute('aria-label', 'Peta ' + mapNav.name);
+  });
   const { sound, music, focus } = settings(),
     musicOn = music !== false && !focus,
     fs = document.fullscreenElement;
@@ -194,7 +195,11 @@ function controls() {
       }
     };
   $('#profile').onclick = openProfile;
-  $('#hamburger').onclick = () => $('#menu').showModal();
+  $('#hamburger').onclick = () => {
+    if (isWebDownloadEligible201()) fetchLatestApkRelease201();
+    refreshDailyCount();
+    $('#menu').showModal();
+  };
 }
 document.addEventListener('fullscreenchange', controls);
 $('#profileForm').onsubmit = (e) => {
@@ -271,7 +276,7 @@ function home() {
   const last = read('bk_last', null);
   const resume = last && /^#\/(bab|main)\/[a-z0-9/-]+$/.test(last.href);
   const extraHome = `<div class="v18Ribbon">
-    <button type="button" class="ribbonBtn" id="homeDailyBtn">${ico('badge-check', 18)} Misi Harian <b>${dailyCount()}/3</b></button>
+    <button type="button" class="ribbonBtn" id="homeDailyBtn">${ico('badge-check', 18)} Misi Harian <b data-daily-count>${dailyCount()}/3</b></button>
     <button type="button" class="ribbonBtn" id="homeRelicsBtn">${ico('backpack', 18)} Tas Temuan <b>${totalRelicCount()}/${totalFinds200()}</b></button>
     <button type="button" class="ribbonBtn" id="homeVideoBtn">${ico('film', 18)} Video Koko</button>
     <button type="button" class="ribbonBtn" id="homeParentBtn">${ico('file-text', 18)} Rapor PDF A4</button>
@@ -375,7 +380,6 @@ function router() {
   mobileDock();
   $('.tileGhost')?.remove();
   $('#mini200')?.remove();
-  $('#apkNudge201')?.remove();
   const noticeEl = $('#notice');
   if (noticeEl) noticeEl.textContent = '';
   $$('.burst').forEach((b) => b.remove());
@@ -422,7 +426,7 @@ function router() {
   else if (route === 'bab') lesson(+a, b, +c);
   else if (route === 'main') activity(a, +b);
   else if (route === 'kuis' || route === 'coba-soal') quick();
-  else if (route === 'ujian') exam(a);
+  else if (route === 'ujian') exam(a, b, c);
   else if (route === 'progres') progress();
   else if (Object.hasOwn(info, route)) information(route);
   else page('Halaman belum tersedia', 'Pilih kelas untuk kembali belajar.', link('kelas', 'Pilih kelas'));
@@ -434,37 +438,57 @@ function router() {
   app.focus({ preventScroll: true });
 }
 const apkSource = $('.apkFooterLink');
-function renderApkDialogContent201(panel, preferredLook = null) {
+function renderApkDialogContent201(panel, preferredLook = null, opts = {}) {
   const info = apkReleaseState201;
   const bag = wallet();
-  const ownedLooks = looks.filter((l) => Object.hasOwn(bag.bought, l.id) && !isLookApkOnly201(l.id));
-  const bestOwned = ownedLooks.length ? ownedLooks[ownedLooks.length - 1] : bag.active;
-  const active = preferredLook || (bag.active.id === 'orbit' && bestOwned.id !== 'orbit' ? bestOwned : bag.active);
+  const active = preferredLook || bag.active;
   const skin = skinId(active);
   const costumeTag = active.name + (skin === 'batik' ? ' · Batik' : '');
   const lockedFocus = Boolean(preferredLook && isLookApkOnly201(preferredLook.id));
+  const isMilestone = Boolean(opts?.milestone && !lockedFocus);
+  const preTag = info.prerelease ? ' · Prarilis' : '';
+  const kicker = isMilestone
+    ? `Hebat! 10 soal selesai · v${esc(info.version)}${preTag}`
+    : `Rilis Android · v${esc(info.version)}${preTag}`;
+  const heading = lockedFocus
+    ? `Buka ${esc(active.name)}<br>di <em>Android</em>`
+    : isMilestone
+      ? `Hebat! 10 soal<br>sudah <em>selesai!</em>`
+      : `Bintang Kelas<br>di <em>Android</em>`;
+  const note = lockedFocus
+    ? `Di versi Web, kostum Koko tersedia sampai Pangeran Surya. Unduh APK Android untuk membuka ${esc(active.name)} dan seluruh 17 kostum Koko secara 100% offline. Simpan File Profil dahulu agar bintang dan progresmu ikut terbawa.`
+    : isMilestone
+      ? `Lanjutkan belajar bersama Koko 100% offline di Android. Simpan File Profil dahulu agar bintang, kostum, dan progresmu ikut terbawa.`
+      : `Belajar bersama Koko 100% offline tanpa internet. Simpan File Profil dahulu agar bintang, kostum, dan progres dari Web tetap terbawa ke APK. Mendukung Android 7.0 ke atas (64-bit).`;
   panel.dataset.look = active.id;
   panel.dataset.skin = skin;
+  panel.dataset.mode = lockedFocus ? 'locked' : isMilestone ? 'milestone' : 'default';
   panel.innerHTML = `<div class="apkSky" style="background-color:${esc(active.color)};background-image:url('${esc(assetPath('langit-' + skin + '.webp'))}')">
     <button type="button" id="closeApkDialog" autofocus aria-label="Tutup unduhan">${ico('x', 21)}</button>
-    <span data-apk-version>Rilis Android · v${esc(info.version)}</span>
-    <h2 id="apkTitle">${lockedFocus ? `Buka ${esc(active.name)}<br>di <em>Android</em>` : `Bintang Kelas<br>di <em>Android</em>`}</h2>
+    <span data-apk-version>${kicker}</span>
+    <h2 id="apkTitle">${heading}</h2>
     <small class="apkCostumeTag">${esc(costumeTag)}</small>
     ${img(worn(active))}
    </div>
    <div class="apkBody">
-    <p id="apkNote">${lockedFocus ? `Di versi Web, kostum Koko tersedia sampai Pangeran Surya. Unduh APK Android untuk membuka ${esc(active.name)} dan seluruh 17 kostum Koko secara 100% offline. Simpan File Profil dahulu agar bintang dan progresmu ikut terbawa.` : `Belajar bersama Koko 100% offline tanpa internet. Simpan File Profil dahulu agar bintang, kostum, dan progres dari Web tetap terbawa ke APK. Mendukung Android 7.0 ke atas (64-bit).`}</p>
+    <p id="apkNote">${note}</p>
     <a href="${esc(info.href)}" rel="noopener noreferrer" class="apkLink">${ico('download', 21)} Unduh APK Android <span>${esc(info.size)}</span></a>
     <button type="button" class="apkProfileBtn" id="apkSaveProfile">${ico('file-text', 19)} Simpan File Profil</button>
     <small>Berkas resmi dari GitHub Releases · Mintalah bantuan orang tua saat memasang aplikasi.</small>
    </div>`;
-  $('#closeApkDialog', panel).onclick = () => panel.close();
+  $('#closeApkDialog', panel).onclick = () => {
+    if (isMilestone && typeof dismissApkNudge201 === 'function') dismissApkNudge201(false);
+    panel.close();
+  };
   $('#apkSaveProfile', panel).onclick = () => exportProfileBackup201(null, { includeFamily: true });
+  $('.apkLink', panel).onclick = () => {
+    if (isMilestone && typeof dismissApkNudge201 === 'function') dismissApkNudge201(false);
+  };
 }
-function openApkDownloadDialog201(preferredLook = null) {
+function openApkDownloadDialog201(preferredLook = null, opts = {}) {
   const panel = $('#apkDownload');
   if (!panel) return;
-  renderApkDialogContent201(panel, preferredLook);
+  renderApkDialogContent201(panel, preferredLook, opts);
   if (!panel.open) panel.showModal();
 }
 function installWebDownload() {
@@ -477,6 +501,11 @@ function installWebDownload() {
   renderApkDialogContent201(panel);
   panel.addEventListener('click', (e) => {
     if (e.target === panel) panel.close();
+  });
+  panel.addEventListener('close', () => {
+    if (panel.dataset.mode === 'milestone' && typeof dismissApkNudge201 === 'function') {
+      dismissApkNudge201(false);
+    }
   });
   $('#dock').after(panel);
   if ($('#mobileApk')) {
@@ -500,9 +529,13 @@ function installWebDownload() {
   }
   applyApkReleaseUi201();
   fetchLatestApkRelease201();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && isWebDownloadEligible201()) fetchLatestApkRelease201();
+  });
   if (typeof installWebAutoFullscreen201 === 'function') installWebAutoFullscreen201();
 }
 installWebDownload();
+if (typeof installCustomSelects202 === 'function') installCustomSelects202();
 bindTransfer();
 bgmInit();
 window.addEventListener('bk-change', () => {

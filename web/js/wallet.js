@@ -8,7 +8,7 @@ export const looks = [
     id: 'orbit',
     name: 'Astronot Koko',
     world: 'Galaksi Ungu',
-    pet: 'Roket mini',
+    pet: 'Piko si Satelit',
     cost: 0,
     color: '#171442',
   },
@@ -98,14 +98,15 @@ export function wallet() {
     }
   }
   const rawActive = state?.active === 'batik' ? 'nusantara' : state?.active;
-  const webLocked = typeof isLookApkOnly201 === 'function' && isLookApkOnly201(rawActive);
-  const active =
-    (!webLocked && looks.find((l) => l.id === rawActive && Object.hasOwn(bought, l.id))) || looks[0];
-  if (state?.active === 'batik' && active.id === 'nusantara') changed = true;
+  const savedActive = looks.find((l) => l.id === rawActive && Object.hasOwn(bought, l.id)) || looks[0];
+  const savedActiveId = savedActive.id;
+  const webLocked = typeof isLookApkOnly201 === 'function' && isLookApkOnly201(savedActiveId);
+  const active = webLocked ? looks[0] : savedActive;
+  if (state?.active === 'batik' && savedActiveId === 'nusantara') changed = true;
   const lifetime = Object.values(best).reduce((sum, n) => sum + validStar(n), 0);
   const spent = Object.values(bought).reduce((a, b) => a + b, 0);
-  if (changed) write(storeKey, { best, bought, active: active.id });
-  return { best, bought, active, lifetime, spent, balance: Math.max(0, lifetime - spent) };
+  if (changed) write(storeKey, { best, bought, active: savedActiveId });
+  return { best, bought, active, savedActive, savedActiveId, lifetime, spent, balance: Math.max(0, lifetime - spent) };
 }
 export const skinId = (item, opts = settings()) => {
   if (item.id !== 'nusantara') return item.id;
@@ -205,7 +206,7 @@ function syncPortrait(active) {
     flushIconSync();
   }, 280);
 }
-export const buddy = (item = wallet().active) => (item.id === 'orbit' ? 'roket' : 'teman-' + item.id);
+export const buddy = (item = wallet().active) => 'teman-' + item.id;
 export const token = (amount, cls = '') =>
   `<span class="token ${cls}">${img('bintang')}<span>${amount}</span></span>`;
 export function applyLook() {

@@ -155,7 +155,7 @@ function showChildren(boot = false) {
   const hasMaster = slots.some((s) => s.id === 'master-koko');
   familyPanel(
     'Siapa yang belajar?',
-    `<div class="kidGrid">${slots
+    `<div class="kidGrid scrollFade">${slots
       .map((s, i) => {
         const look = slotLook(s),
           chosen = s.id === (getFamily()?.active || 'awal');
@@ -188,6 +188,7 @@ function showChildren(boot = false) {
   }
   $('#newChild').onclick = () => parentGate(() => editChild(), boot);
   $('#familyManager').onclick = () => parentGate(managerPanel, boot);
+  if (typeof bindScrollFade202 === 'function') bindScrollFade202($('.kidGrid', familyDialog()));
 }
 function switchChild(id, reset = false) {
   const f = getFamily(),

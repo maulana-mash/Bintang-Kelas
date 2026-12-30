@@ -3,24 +3,24 @@ export const UJIAN = [
   {
     kode: 'STS',
     nama: 'Sumatif Tengah Semester',
-    ket: 'Latihan berjenjang untuk menguji pemahaman konsep tengah semester.',
-    cap: 'Terbuka penuh',
+    ket: 'Separuh materi awal Semester 1. SD 1–2 (3 mapel · 15 soal · 45 menit), SD 3–6 (5 mapel · 25 soal · 60–75 menit), SMP 7–9 (5 mapel · 25 soal · 75 menit).',
+    cap: '41 paket · 965 soal',
     warna: 'toska',
-    ikon: 'calendar',
+    ikon: 'book-open',
   },
   {
     kode: 'SAS',
     nama: 'Sumatif Akhir Semester',
-    ket: 'Campuran topik inti dan penerapan soal cerita akhir semester.',
-    cap: 'Terbuka penuh',
+    ket: 'Satu semester penuh dengan porsi penerapan lebih dalam. SD 1–3 (25 soal · 75 menit), SD 4–6 (35 soal · 90 menit), SMP 7–9 (30 soal · 90 menit).',
+    cap: '41 paket · 1.250 soal',
     warna: 'biru',
-    ikon: 'layers',
+    ikon: 'list-checks',
   },
   {
     kode: 'TKA',
     nama: 'Tes Kemampuan Akademik',
-    ket: 'Numerasi dan literasi kritis HOTS untuk latihan kelas 6 SD dan kelas 9 SMP.',
-    cap: 'Latihan contoh',
+    ket: 'Khusus Kelas 6 SD dan Kelas 9 SMP: Matematika & Bahasa Indonesia (30 soal · 75 menit). Format PG sederhana, PGK MCMA, dan PGK Kategori.',
+    cap: '4 paket · 120 soal',
     warna: 'senja',
     ikon: 'trophy',
   },
@@ -31,7 +31,7 @@ export const FITUR_UJIAN = [
   'Nomor soal dan tanda ragu-ragu',
   'Pilih santai atau pakai waktu',
   'Pembahasan setelah dikumpulkan',
-  'Semua ujian terbuka bebas',
+  'Terbuka sesuai ketuntasan materi kelas',
 ];
 
 // Daftar kelas

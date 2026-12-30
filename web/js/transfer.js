@@ -31,7 +31,7 @@ function collectLearning(includeFamily = false) {
     profile: profile(),
     options: settings(),
     scores: prog(),
-    bag: { active: state.active.id, best: state.best, bought: state.bought },
+    bag: { active: state.savedActiveId || state.active.id, best: state.best, bought: state.bought },
     daily: read('bk_daily_v1', null),
     medals: read(finalKey, {}),
     house: rooms114(read(houseKey114, {})),
@@ -292,25 +292,72 @@ export async function importWebProfileFile201(file, { direct = false, statusEl =
     const hasMulti = Array.isArray(raw?.family?.children) && raw.family.children.length > 1;
     let saved = true;
 
-    if (hasMulti && isFresh) {
+    if (hasMulti) {
+      const seenIds = new Set();
       const seenNames = new Set();
       const children = [];
       for (let idx = 0; idx < raw.family.children.length; idx++) {
         const entry = raw.family.children[idx];
         const mergedChild = mergeLearning(entry, emptyBase());
-        const nm = (mergedChild.bk_profil_v1.nama || '').toLowerCase();
-        if (nm && seenNames.has(nm)) continue;
-        if (nm) seenNames.add(nm);
-        const cid = typeof entry.id === 'string' && /^[a-zA-Z0-9_-]{1,32}$/.test(entry.id)
+        const cid = typeof entry?.id === 'string' && /^[a-zA-Z0-9_-]{1,32}$/.test(entry.id)
           ? entry.id
           : 'anak-' + (idx + 1);
+        if (seenIds.has(cid)) throw Error('Cadangan keluarga memuat ID profil ganda.');
+        seenIds.add(cid);
+        const nm = (mergedChild.bk_profil_v1.nama || '').trim().toLowerCase();
+        if (nm && seenNames.has(nm)) throw Error('Cadangan keluarga memuat nama profil ganda.');
+        if (nm) seenNames.add(nm);
         children.push({ id: cid, data: mergedChild });
       }
       if (!children.length) throw Error('Cadangan keluarga kosong.');
       const activeId = children.some((c) => c.id === raw.family.activeId)
         ? raw.family.activeId
         : children[0].id;
-      saved = saveFamily({ active: activeId, children });
+      if (isFresh) {
+        saved = saveFamily({ active: activeId, children });
+      } else {
+        const currentFamily = getFamily() || { active: 'awal', children: familySlots() };
+        const existingIds = new Set(currentFamily.children.map((c) => c.id));
+        const collisions = children.filter((c) => existingIds.has(c.id));
+        const summary = children
+          .map((c, i) => (c.data.bk_profil_v1.nama || 'Anak ' + (i + 1)) + ' (' + Object.keys(c.data.bk_progres_v1 || {}).length + ' hasil)')
+          .join(', ');
+        const note = collisions.length
+          ? 'ID yang sama (' + collisions.map((c) => c.id).join(', ') + ') akan diperbarui.'
+          : 'Seluruh profil baru akan ditambahkan.';
+        if (
+          !confirm(
+            'Cadangan keluarga berisi ' +
+              children.length +
+              ' profil: ' +
+              summary +
+              '. ' +
+              note +
+              ' Data anak lain tetap aman. Lanjutkan impor keluarga?',
+          )
+        )
+          return false;
+        const nextChildren = currentFamily.children.map((existing) => {
+          const hit = children.find((c) => c.id === existing.id);
+          return hit ? { ...existing, data: { ...existing.data, ...hit.data } } : existing;
+        });
+        for (const incoming of children) {
+          if (!existingIds.has(incoming.id)) {
+            const clashName = (incoming.data.bk_profil_v1.nama || '').trim().toLowerCase();
+            if (
+              clashName &&
+              nextChildren.some((c) => (c.data.bk_profil_v1?.nama || '').trim().toLowerCase() === clashName)
+            )
+              throw Error('Nama profil "' + incoming.data.bk_profil_v1.nama + '" sudah ada di perangkat ini.');
+            nextChildren.push(incoming);
+          }
+        }
+        saved = saveFamily({
+          ...currentFamily,
+          active: nextChildren.some((c) => c.id === activeId) ? activeId : currentFamily.active,
+          children: nextChildren,
+        });
+      }
     } else {
       const data = mergeLearning(raw);
       if (

@@ -1,5 +1,8 @@
 // Lucide. Lisensi ada di assets/lucide-LICENSE.txt
 const paths = {
+  'map-joglo': '<path d="M3 20h18M5 13v7m14-7v7m-9 0v-5h4v5M2 12l5-4 3-5h4l3 5 5 4H2ZM7 8h10"/>',
+  'map-kawung': '<g stroke-width="1.8"><path d="M10 10Q2 10 3 3Q10 2 10 10ZM14 10Q14 2 21 3Q22 10 14 10ZM10 14Q10 22 3 21Q2 14 10 14ZM14 14Q22 14 21 21Q14 22 14 14Z"/><circle cx="12" cy="12" r=".8"/></g>',
+  'map-atom': '<g stroke-width="1.9"><ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.5" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r=".7"/></g>',
   'panel200':'<path d="M5 4h14l3 13H2zM9 4 8 17m7-13 1 13M4 10h16M12 17v4m-5 0h10"/>',
   'user':'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/>',
   'chevron-up':'<path d="m6 15 6-6 6 6"/>',
