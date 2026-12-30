@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-arsitek-angka-6",
+    "soal": [
+      {
+        "tanya": "Sebuah kubus memiliki panjang rusuk 7 cm. Berapa luas seluruh permukaan jaring-jaring kubus tersebut?",
+        "opsi": [
+          "343 cm²",
+          "294 cm²",
+          "49 cm²"
+        ],
+        "kunci": "294 cm²",
+        "hint": "Luas permukaan kubus = 6 × rusuk × rusuk.",
+        "langkah": [
+          "6 × 7 × 7 = 6 × 49 = 294 cm².",
+          "Luas jaring-jaring kubus adalah 294 cm²."
+        ]
+      },
+      {
+        "tanya": "Kolam air hujan di Kota Menara berbentuk balok berukuran panjang 4 m, lebar 2,5 m, dan kedalaman 2 m. Berapa m³ volumenya?",
+        "opsi": [
+          "16 m³",
+          "8,5 m³",
+          "20 m³"
+        ],
+        "kunci": "20 m³",
+        "hint": "Kalikan panjang × lebar × kedalaman.",
+        "langkah": [
+          "4 × 2,5 = 10; 10 × 2 = 20 m³.",
+          "Volume kolam air hujan adalah 20 m³."
+        ]
+      },
+      {
+        "tanya": "Taman berbentuk lingkaran memiliki jari-jari 14 m (π = 22/7). Berapa keliling jalan setapak di tepi taman itu?",
+        "opsi": [
+          "88 meter",
+          "44 meter",
+          "616 meter"
+        ],
+        "kunci": "88 meter",
+        "hint": "Keliling lingkaran = 2 × π × r.",
+        "langkah": [
+          "2 × (22/7) × 14 = 2 × 44 = 88 meter.",
+          "Keliling jalan setapak adalah 88 meter."
+        ]
+      },
+      {
+        "tanya": "Pada denah berskala 1 : 500, jarak dua menara adalah 8 cm. Berapa meter jarak sebenarnya kedua menara?",
+        "opsi": [
+          "400 meter",
+          "40 meter",
+          "4 meter"
+        ],
+        "kunci": "40 meter",
+        "hint": "Kalikan 8 cm × 500 = 4.000 cm lalu bagi 100 untuk ke meter.",
+        "langkah": [
+          "4.000 cm ÷ 100 = 40 meter.",
+          "Jarak sebenarnya kedua menara adalah 40 meter."
+        ]
+      },
+      {
+        "tanya": "Sebuah pilar berbentuk tabung berjari-jari 7 cm dan tinggi 20 cm (π = 22/7). Berapa volume pilar tersebut?",
+        "opsi": [
+          "880 cm³",
+          "1.540 cm³",
+          "3.080 cm³"
+        ],
+        "kunci": "3.080 cm³",
+        "hint": "Gunakan rumus volume tabung V = π × r² × t.",
+        "langkah": [
+          "(22/7) × 7 × 7 × 20 = 154 × 20 = 3.080 cm³.",
+          "Volume pilar adalah 3.080 cm³."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-kata-6",
+    "soal": [
+      {
+        "tanya": "Bacalah kalimat: 'Meskipun lahannya terbatas, arsitek itu berhasil menghadirkan ruang hijau vertikal di setiap lantai.' Makna 'ruang hijau vertikal' adalah apa?",
+        "opsi": [
+          "Tanaman yang ditata meninggi pada dinding bangunan",
+          "Lapangan bola di bawah tanah",
+          "Dinding dicat hijau tanpa tanaman"
+        ],
+        "kunci": "Tanaman yang ditata meninggi pada dinding bangunan",
+        "hint": "Perhatikan kata 'vertikal' (tegak ke atas) dan konteks lahan terbatas.",
+        "langkah": [
+          "Taman vertikal memanfaatkan dinding untuk menanam tumbuhan.",
+          "Cara ini menyejukkan gedung di kota padat."
+        ]
+      },
+      {
+        "tanya": "Dalam teks eksposisi tentang kota ramah pejalan kaki, paragraf yang berisi pernyataan pendapat penulis di awal tulisan disebut apa?",
+        "opsi": [
+          "Koda cerita",
+          "Tesis (pernyataan pendapat)",
+          "Daftar tokoh"
+        ],
+        "kunci": "Tesis (pernyataan pendapat)",
+        "hint": "Struktur teks eksposisi adalah tesis → argumentasi → penegasan ulang.",
+        "langkah": [
+          "Tesis memperkenalkan sudut pandang utama penulis sejak awal.",
+          "Selanjutnya didukung alasan dan data."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat dengan penggunaan huruf kapital yang tepat untuk nama geografi?",
+        "opsi": [
+          "Jembatan suramadu ada di pulau jawa timur.",
+          "Kami melintasi jembatan Suramadu menuju pulau madura.",
+          "Jembatan Suramadu menghubungkan Pulau Jawa dan Pulau Madura."
+        ],
+        "kunci": "Jembatan Suramadu menghubungkan Pulau Jawa dan Pulau Madura.",
+        "hint": "Nama diri jembatan dan unsur geografi diikuti nama diri ditulis kapital.",
+        "langkah": [
+          "Jembatan Suramadu, Pulau Jawa, dan Pulau Madura semuanya diawali kapital.",
+          "Kalimat pertama sesuai EYD V."
+        ]
+      },
+      {
+        "tanya": "Kata 'berkelanjutan' pada istilah 'arsitektur berkelanjutan' memiliki arti bagaimana?",
+        "opsi": [
+          "Dirancang ramah lingkungan agar manfaatnya terus terjaga bagi generasi mendatang",
+          "Dibangun lalu dibongkar esok hari",
+          "Hanya memakai bahan sekali pakai"
+        ],
+        "kunci": "Dirancang ramah lingkungan agar manfaatnya terus terjaga bagi generasi mendatang",
+        "hint": "Konsep keberlanjutan memikirkan dampak jangka panjang lingkungan dan sosial.",
+        "langkah": [
+          "Bangunan hemat energi dan minim limbah mendukung masa depan bumi.",
+          "Itulah inti arsitektur berkelanjutan."
+        ]
+      },
+      {
+        "tanya": "Pada kalimat 'Sebelum mengecat dinding, pekerja membersihkan debu terlebih dahulu', anak kalimat keterangan waktu adalah bagian mana?",
+        "opsi": [
+          "pekerja membersihkan debu",
+          "Sebelum mengecat dinding",
+          "terlebih dahulu"
+        ],
+        "kunci": "Sebelum mengecat dinding",
+        "hint": "Anak kalimat keterangan waktu diawali konjungsi waktu seperti 'sebelum'.",
+        "langkah": [
+          "'Sebelum mengecat dinding' menjelaskan kapan pekerjaan membersihkan dilakukan.",
+          "Strukturnya jelas dan kronologis."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-explorer-6",
+    "soal": [
+      {
+        "tanya": "Read the note: 'A prism has two identical parallel bases, while a pyramid has only one base and meets at a single apex.' How many bases does a pyramid have?",
+        "opsi": [
+          "Two bases",
+          "Six bases",
+          "One base"
+        ],
+        "kunci": "One base",
+        "hint": "Check the clause starting with 'while a pyramid...'.",
+        "langkah": [
+          "The text explicitly states a pyramid has only one base.",
+          "A prism has two identical bases."
+        ]
+      },
+      {
+        "tanya": "Choose the right preposition: 'The solar panels are installed ___ the roof to capture maximum sunlight.'",
+        "opsi": [
+          "on",
+          "under",
+          "between"
+        ],
+        "kunci": "on",
+        "hint": "Solar panels sit directly on top of the roof surface.",
+        "langkah": [
+          "'On the roof' means di atas permukaan atap.",
+          "Under the roof would block sunlight."
+        ]
+      },
+      {
+        "tanya": "What does 'symmetry' mean in garden design?",
+        "opsi": [
+          "Penataan acak tanpa ukuran",
+          "Keseimbangan bentuk yang serasi di kedua sisi garis tengah",
+          "Warna gelap di seluruh ruangan"
+        ],
+        "kunci": "Keseimbangan bentuk yang serasi di kedua sisi garis tengah",
+        "hint": "Think of mirror-image balance.",
+        "langkah": [
+          "'Symmetry' means simetri atau keseimbangan bentuk.",
+          "Taman Simetri uses balanced patterns."
+        ]
+      },
+      {
+        "tanya": "Complete the passive sentence: 'The green park ___ designed by a young architect last year.'",
+        "opsi": [
+          "is",
+          "were",
+          "was"
+        ],
+        "kunci": "was",
+        "hint": "Singular subject 'The green park' + past time 'last year' uses 'was'.",
+        "langkah": [
+          "'Was designed' is singular past passive.",
+          "Correct: The green park was designed... last year."
+        ]
+      },
+      {
+        "tanya": "Read the sign: 'Switch off lights and fans when leaving the room.' What is the main purpose of this sign?",
+        "opsi": [
+          "Menghemat pemakaian energi listrik",
+          "Menjual kipas angin baru",
+          "Mengunci jendela selamanya"
+        ],
+        "kunci": "Menghemat pemakaian energi listrik",
+        "hint": "'Switch off' means matikan sakelar.",
+        "langkah": [
+          "Turning off unused appliances saves electricity.",
+          "It supports an energy-saving building."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-sains-6",
+    "soal": [
+      {
+        "tanya": "Jembatan gantung memanfaatkan kabel baja tebal yang ditarik dari menara tinggi untuk menahan dek jembatan. Jenis gaya utama yang bekerja pada kabel baja tersebut adalah apa?",
+        "opsi": [
+          "Gaya apung",
+          "Gaya tarik (tegangan)",
+          "Gaya magnet bumi"
+        ],
+        "kunci": "Gaya tarik (tegangan)",
+        "hint": "Kabel hanya kuat ketika ditarik menegang, bukan didorong.",
+        "langkah": [
+          "Berat dek jembatan menarik kabel baja sehingga bekerja gaya tarik.",
+          "Menara jembatan menahan gaya tekan ke tanah."
+        ]
+      },
+      {
+        "tanya": "Mengapa gedung di wilayah rawan gempa dirancang menggunakan struktur rangka fleksibel yang mampu meredam guncangan?",
+        "opsi": [
+          "Supaya gedung tidak terkena angin",
+          "Agar warna dinding lebih cerah",
+          "Agar energi getaran terserap tanpa membuat bangunan patah seketika"
+        ],
+        "kunci": "Agar energi getaran terserap tanpa membuat bangunan patah seketika",
+        "hint": "Struktur terlalu kaku dan getas mudah retak saat tanah bergeser.",
+        "langkah": [
+          "Desain tahan gempa membiarkan bangunan sedikit bergoyang terkendali tanpa roboh.",
+          "Keselamatan penghuni pun jauh lebih terjaga."
+        ]
+      },
+      {
+        "tanya": "Jika sebuah rumah memiliki 5 lampu LED masing-masing berdaya 10 watt yang menyala 6 jam sehari, berapa watt-jam (Wh) energi listrik yang dipakai sehari?",
+        "opsi": [
+          "300 Wh",
+          "60 Wh",
+          "50 Wh"
+        ],
+        "kunci": "300 Wh",
+        "hint": "Total daya = 5 × 10 W = 50 W, lalu kalikan 6 jam.",
+        "langkah": [
+          "50 W × 6 jam = 300 Wh (0,3 kWh).",
+          "Konsumsi energinya sangat hemat, hanya 300 Wh per hari."
+        ]
+      },
+      {
+        "tanya": "Atap hijau (green roof) yang ditanami rumput khusus di atas gedung modern membantu menurunkan suhu kota karena proses apa?",
+        "opsi": [
+          "Pembakaran daun di atap",
+          "Penyerapan panas dan penguapan air oleh tumbuhan (evapotranspirasi)",
+          "Pemantulan bunyi klakson"
+        ],
+        "kunci": "Penyerapan panas dan penguapan air oleh tumbuhan (evapotranspirasi)",
+        "hint": "Tumbuhan menyerap sinar matahari untuk fotosintesis dan melepas uap air sejuk.",
+        "langkah": [
+          "Atap hijau mengurangi efek pulau panas perkotaan.",
+          "Selain sejuk, atap hijau juga menahan limpasan air hujan."
+        ]
+      },
+      {
+        "tanya": "Sifat benda padat logam seperti aluminium yang membuatnya sering dipilih untuk rangka jendela modern adalah apa?",
+        "opsi": [
+          "Mudah larut di air hujan",
+          "Sangat rapuh seperti kapur",
+          "Ringan, kuat, dan tahan karat"
+        ],
+        "kunci": "Ringan, kuat, dan tahan karat",
+        "hint": "Aluminium membentuk lapisan oksida tipis pelindung dari korosi.",
+        "langkah": [
+          "Kombinasi ringan dan tahan karat membuatnya praktis untuk bangunan.",
+          "Perawatannya pun mudah."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-harmoni-6",
+    "soal": [
+      {
+        "tanya": "Dalam pembangunan ruang publik kota, mengapa perlu menyediakan tempat duduk teduh untuk lansia dan ibu menyusui?",
+        "opsi": [
+          "Mewujudkan kota inklusif yang memperhatikan kebutuhan beragam kelompok warga",
+          "Hanya menambah anggaran proyek",
+          "Agar orang muda tidak boleh datang"
+        ],
+        "kunci": "Mewujudkan kota inklusif yang memperhatikan kebutuhan beragam kelompok warga",
+        "hint": "Setiap kelompok usia punya kebutuhan kenyamanan berbeda.",
+        "langkah": [
+          "Kota inklusif memuliakan martabat semua warga secara adil.",
+          "Warga merasa nyaman beraktivitas di luar rumah."
+        ]
+      },
+      {
+        "tanya": "Ketika terjadi sengketa batas lahan kecil antarwarga, cara penyelesaian yang paling sesuai dengan budaya Pancasila adalah apa?",
+        "opsi": [
+          "Bertengkar keras di depan umum",
+          "Musyawarah kekeluargaan dengan pengukuran bukti yang jelas",
+          "Menggeser patok diam-diam di malam hari"
+        ],
+        "kunci": "Musyawarah kekeluargaan dengan pengukuran bukti yang jelas",
+        "hint": "Musyawarah berbasis data menjaga keadilan sekaligus kerukunan.",
+        "langkah": [
+          "Mengukur ulang bersama pihak berwenang mencegah konflik berkepanjangan.",
+          "Hubungan bertetangga tetap harmonis."
+        ]
+      },
+      {
+        "tanya": "Mengapa aturan Izin Mendirikan Bangunan / Persetujuan Bangunan Gedung (PBG) penting dipatuhi sebelum membangun gedung bertingkat?",
+        "opsi": [
+          "Sekadar formalitas kertas saja",
+          "Supaya bangunan tidak boleh dicat",
+          "Memastikan struktur aman, tata ruang tertib, dan tidak merugikan lingkungan sekitar"
+        ],
+        "kunci": "Memastikan struktur aman, tata ruang tertib, dan tidak merugikan lingkungan sekitar",
+        "hint": "Aturan teknis menjamin keamanan konstruksi dan saluran air lingkungan.",
+        "langkah": [
+          "Kepatuhan hukum melindungi penghuni serta warga sekitar dari risiko roboh atau banjir.",
+          "Hukum hadir demi keselamatan publik."
+        ]
+      },
+      {
+        "tanya": "Pelajar dapat berkampanye hemat energi di sekolah melalui gerakan 'Matikan Sebelum Keluar'. Nilai karakter apa yang dibangun?",
+        "opsi": [
+          "Disiplin, peduli lingkungan, dan tanggung jawab",
+          "Sikap semaunya sendiri",
+          "Pemborosan sumber daya"
+        ],
+        "kunci": "Disiplin, peduli lingkungan, dan tanggung jawab",
+        "hint": "Kebiasaan kecil yang dilakukan konsisten membentuk karakter kuat.",
+        "langkah": [
+          "Kesadaran hemat energi melatih tanggung jawab terhadap masa depan bumi.",
+          "Sekolah pun menjadi teladan hijau."
+        ]
+      },
+      {
+        "tanya": "Jika di lingkunganmu diadakan kerja bakti membuat lubang resapan biopori bersama, manfaat sosial selain mencegah banjir adalah apa?",
+        "opsi": [
+          "Menambah pekerjaan tanpa hasil",
+          "Mempererat persaudaraan dan rasa saling peduli antarwarga",
+          "Membuat warga saling curiga"
+        ],
+        "kunci": "Mempererat persaudaraan dan rasa saling peduli antarwarga",
+        "hint": "Gotong royong selalu membawa manfaat fisik sekaligus sosial.",
+        "langkah": [
+          "Interaksi positif saat bekerja bersama menguatkan kerukunan lingkungan.",
+          "Warga makin kompak menjaga kampung."
+        ]
+      }
+    ]
+  }
+]

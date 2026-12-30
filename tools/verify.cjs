@@ -23,7 +23,7 @@ const v18 = fs.existsSync('aset-v18.json')
   ? JSON.parse(fs.readFileSync('aset-v18.json', 'utf8'))
   : {};
 
-const allFiles = fs.readdirSync('web/assets').map((name) => 'assets/' + name);
+const allFiles = require('./assets200.cjs').listAssets('web/assets').map((name) => 'assets/' + name);
 for (const mp3 of MANDATORY_NUSANTARA_MP3) {
   assert.ok(allFiles.includes(mp3), 'MP3 Nusantara wajib hilang di web/: ' + mp3);
   assert.ok(fs.statSync('web/' + mp3).size > 0, 'MP3 Nusantara wajib kosong di web/: ' + mp3);
@@ -35,7 +35,7 @@ for (const [name, meta] of Object.entries(v18)) {
   assert.equal(fingerprint('web/' + name), meta.sha256, name);
 }
 
-const wwwFiles = fs.readdirSync('www/assets').map((name) => 'assets/' + name);
+const wwwFiles = require('./assets200.cjs').listAssets('www/assets').map((name) => 'assets/' + name);
 assert.deepEqual(wwwFiles.slice().sort(), allFiles.slice().sort(), 'daftar aset www tidak cocok');
 for (const mp3 of MANDATORY_NUSANTARA_MP3) {
   assert.ok(wwwFiles.includes(mp3), 'MP3 Nusantara wajib hilang di www/: ' + mp3);
@@ -52,7 +52,7 @@ const targets = { android: 'android/app/src/main/assets/public/', ios: 'ios/App/
 for (const [os, dir] of Object.entries(targets)) {
   if (osFilter && osFilter !== os) continue;
   if (!fs.existsSync(dir + 'assets')) continue;
-  const targetFiles = fs.readdirSync(dir + 'assets').map((n) => 'assets/' + n);
+  const targetFiles = require('./assets200.cjs').listAssets(dir + 'assets').map((n) => 'assets/' + n);
   assert.deepEqual(targetFiles.slice().sort(), allFiles.slice().sort(), os + ' daftar aset tidak cocok');
   for (const mp3 of MANDATORY_NUSANTARA_MP3) {
     assert.ok(targetFiles.includes(mp3), os + ' kehilangan MP3 Nusantara wajib: ' + mp3);

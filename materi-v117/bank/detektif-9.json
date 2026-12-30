@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-detektif-angka-9",
+    "soal": [
+      {
+        "tanya": "Brankas Logika terkunci persamaan x² − 9x + 20 = 0. Dua angka akar persamaan yang membuka brankas adalah berapa?",
+        "opsi": [
+          "4 dan 5",
+          "2 dan 10",
+          "3 dan 6"
+        ],
+        "kunci": "4 dan 5",
+        "hint": "Cari dua bilangan yang jumlahnya 9 dan hasil kalinya 20.",
+        "langkah": [
+          "(x − 4)(x − 5) = 0 → x = 4 atau x = 5.",
+          "Kode pembukanya adalah 4 dan 5."
+        ]
+      },
+      {
+        "tanya": "Lab Forensik: Dalam foto CCTV, tiang setinggi 200 cm membentuk bayangan 150 cm. Di sebelah tiang, bayangan seseorang panjangnya 120 cm. Berapa tinggi orang tersebut?",
+        "opsi": [
+          "150 cm",
+          "160 cm",
+          "175 cm"
+        ],
+        "kunci": "160 cm",
+        "hint": "Gunakan perbandingan kesebangunan: tinggi / 200 = 120 / 150.",
+        "langkah": [
+          "120/150 = 4/5; tinggi = (4/5) × 200 = 160 cm.",
+          "Tinggi orang dalam rekaman adalah 160 cm."
+        ]
+      },
+      {
+        "tanya": "Sebuah brankas memakai pin 2 huruf BERBEDA dari himpunan {K, O, L, P} (urutan diperhatikan, misal KO ≠ OK). Berapa total kemungkinan pin?",
+        "opsi": [
+          "16 susunan",
+          "6 susunan",
+          "12 susunan"
+        ],
+        "kunci": "12 susunan",
+        "hint": "Pilihan huruf pertama = 4, huruf kedua (tanpa ulang) = 3; kalikan 4 × 3.",
+        "langkah": [
+          "4 × 3 = 12 susunan pin berbeda.",
+          "Total ada 12 kemungkinan pin."
+        ]
+      },
+      {
+        "tanya": "Di kantong bukti ada 3 kunci emas dan 2 kunci perak. Jika diambil 1 kunci, dicatat lalu dikembalikan, kemudian diambil lagi, berapa peluang keduanya emas?",
+        "opsi": [
+          "9/25",
+          "3/10",
+          "6/25"
+        ],
+        "kunci": "9/25",
+        "hint": "Karena dikembalikan, kejadian saling bebas: P = (3/5) × (3/5).",
+        "langkah": [
+          "(3/5) × (3/5) = 9/25 (36%).",
+          "Peluang terambil keduanya emas adalah 9/25."
+        ]
+      },
+      {
+        "tanya": "Teka-Teki Alibi Mobil: Jarak pergi 60 km ditempuh dalam 1 jam, lalu pulang 60 km ditempuh dalam 2 jam. Berapa kecepatan rata-rata seluruh perjalanan?",
+        "opsi": [
+          "45 km/jam",
+          "40 km/jam",
+          "50 km/jam"
+        ],
+        "kunci": "40 km/jam",
+        "hint": "Kecepatan rata-rata = Total jarak ÷ Total waktu (bukan rata-rata 60 dan 30!).",
+        "langkah": [
+          "Total jarak = 120 km; total waktu = 3 jam → 120 ÷ 3 = 40 km/jam.",
+          "Kecepatan rata-ratanya adalah 40 km/jam."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-kata-9",
+    "soal": [
+      {
+        "tanya": "Dalam model argumen Toulmin, jika Klaim menyebut 'B tidak mungkin memanjat pagar' dengan Bukti 'kaki B digips dan pagar setinggi 3 meter', fungsi penalaran (warrant) adalah apa?",
+        "opsi": [
+          "Mengubah topik ke warna pagar",
+          "Menambahkan nama saksi palsu",
+          "Menghubungkan bukti fisik gips kaki dengan ketidakmungkinan memanjat pagar tinggi"
+        ],
+        "kunci": "Menghubungkan bukti fisik gips kaki dengan ketidakmungkinan memanjat pagar tinggi",
+        "hint": "Warrant menjelaskan alasan logis mengapa bukti benar-benar mendukung klaim.",
+        "langkah": [
+          "Kaki yang digips membatasi gerak memanjat pagar 3 meter sehingga klaim kuat.",
+          "Argumen investigasi menjadi kokoh."
+        ]
+      },
+      {
+        "tanya": "Menyimpulkan 'seluruh siswa kelas 9 tidak disiplin' hanya dari 2 siswa yang lupa mengembalikan buku termasuk kekeliruan logika apa?",
+        "opsi": [
+          "Generalisasi tergesa-gesa (hasty generalization)",
+          "Silogisme deduktif valid",
+          "Analisis statistik representatif"
+        ],
+        "kunci": "Generalisasi tergesa-gesa (hasty generalization)",
+        "hint": "Sampel terlalu kecil tidak boleh digeneralisasikan untuk menghakimi seluruh kelompok.",
+        "langkah": [
+          "Penalaran adil membutuhkan data representatif dan tidak menyamaratakan.",
+          "Detektif menghindari generalisasi serampangan."
+        ]
+      },
+      {
+        "tanya": "Lupi memeriksa surat perjanjian bukti bertanggal '30 Februari 2026' dan langsung tahu surat itu bermasalah. Mengapa?",
+        "opsi": [
+          "Tahun 2026 tidak memiliki bulan Februari",
+          "Bulan Februari hanya memiliki 28 atau 29 hari, tidak pernah ada tanggal 30 Februari",
+          "Tanggal harus ditulis angka Romawi"
+        ],
+        "kunci": "Bulan Februari hanya memiliki 28 atau 29 hari, tidak pernah ada tanggal 30 Februari",
+        "hint": "Ketelitian mengecek detail kalender langsung membongkar pemalsuan dokumen.",
+        "langkah": [
+          "Februari 2026 hanya sampai tanggal 28.",
+          "Detail kecil sering menjadi kunci utama kasus!"
+        ]
+      },
+      {
+        "tanya": "Data menunjukkan penjualan es krim dan jumlah perenang sama-sama naik di bulan panas. Simpulan ilmiah paling tepat adalah apa?",
+        "opsi": [
+          "Makan es krim langsung memaksa orang pergi berenang",
+          "Berenang menciptakan es krim di toko",
+          "Keduanya berkorelasi karena dipengaruhi faktor ketiga yang sama, yaitu cuaca panas"
+        ],
+        "kunci": "Keduanya berkorelasi karena dipengaruhi faktor ketiga yang sama, yaitu cuaca panas",
+        "hint": "Korelasi (naik bersama) tidak otomatis berarti yang satu menyebabkan yang lain.",
+        "langkah": [
+          "Variabel perancu (suhu udara panas) menjelaskan kedua tren secara logis.",
+          "Berpikir kritis mencegah simpulan keliru."
+        ]
+      },
+      {
+        "tanya": "Susunan bagian laporan penyelidikan ilmiah yang paling sistematis dan objektif adalah apa?",
+        "opsi": [
+          "Latar belakang kasus → metode & pengumpulan bukti → analisis fakta → simpulan berbasis bukti",
+          "Simpulan tuduhan dulu → baru mencari alasan yang cocok saja",
+          "Opini pribadi → gosip → penutup"
+        ],
+        "kunci": "Latar belakang kasus → metode & pengumpulan bukti → analisis fakta → simpulan berbasis bukti",
+        "hint": "Laporan objektif membangun kesimpulan dari bukti, bukan mencari bukti demi membenarkan prasangka.",
+        "langkah": [
+          "Struktur sistematis memungkinkan orang lain menguji ulang penalarannya.",
+          "Inilah standar penalaran ilmiah."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-explorer-9",
+    "soal": [
+      {
+        "tanya": "Logic Masterpiece: Three boxes ('Apples', 'Oranges', 'Mixed') ALL have WRONG labels. You pick 1 fruit from the 'Mixed' box and get an Apple. What is truly inside the box labeled 'Oranges'?",
+        "opsi": [
+          "Oranges only",
+          "Mixed (campuran)",
+          "Apples only"
+        ],
+        "kunci": "Mixed (campuran)",
+        "hint": "Since 'Mixed' is mislabeled and gave an Apple, 'Mixed' MUST be pure Apples! Now 'Oranges' cannot be Oranges and cannot be Apples...",
+        "langkah": [
+          "If 'Mixed' = Apples, then 'Oranges' cannot be Oranges (mislabeled) or Apples (already taken), so 'Oranges' MUST be Mixed!",
+          "One single sample solves all three boxes!"
+        ]
+      },
+      {
+        "tanya": "Read the sentence: 'Although ice cream sales and sunburns rise together in summer, eating ice cream does not cause sunburn.' What fallacy is explained?",
+        "opsi": [
+          "Menyangkal bahwa musim panas itu hangat",
+          "Melarang penjualan es krim",
+          "Menganggap korelasi sebagai hubungan sebab-akibat"
+        ],
+        "kunci": "Menganggap korelasi sebagai hubungan sebab-akibat",
+        "hint": "Two trends moving together share a common third cause (hot sunny weather).",
+        "langkah": [
+          "Confusing correlation with causation is a classic reasoning error.",
+          "Sharp readers spot hidden variables."
+        ]
+      },
+      {
+        "tanya": "Technical Report: 'The security circuit stopped because excessive current melted the safety fuse.' What is the purpose of a fuse (sekering)?",
+        "opsi": [
+          "Memutus arus berlebih secara otomatis untuk mencegah kerusakan atau kebakaran",
+          "Menaikkan arus listrik hingga tak terbatas",
+          "Menyimpan gambar kamera pengawas"
+        ],
+        "kunci": "Memutus arus berlebih secara otomatis untuk mencegah kerusakan atau kebakaran",
+        "hint": "A fuse is a deliberate weak link that melts safely during overload/short circuit.",
+        "langkah": [
+          "It protects wires and devices from fire.",
+          "Physics explains electrical safety."
+        ]
+      },
+      {
+        "tanya": "Evidence shows the safe code was typed without breaking the lock. Choose the right English deduction:",
+        "opsi": [
+          "The person who opened the safe must knowing the code.",
+          "The person who opened the safe must have known the secret code.",
+          "The person who opened the safe might to know the code."
+        ],
+        "kunci": "The person who opened the safe must have known the secret code.",
+        "hint": "Strong past deduction uses 'must have + past participle (known)'.",
+        "langkah": [
+          "'Must have known' expresses high certainty based on physical evidence.",
+          "Option 1 is accurate and natural."
+        ]
+      },
+      {
+        "tanya": "When fact-checking a viral science claim in English, which source is generally the most trustworthy?",
+        "opsi": [
+          "An anonymous post with no references and all-caps shouting",
+          "A random comment promising instant miracles",
+          "A peer-reviewed science journal or official university/research institution page"
+        ],
+        "kunci": "A peer-reviewed science journal or official university/research institution page",
+        "hint": "Credible sources cite verifiable data, authors, and institutional review.",
+        "langkah": [
+          "Fact-checking protects against misinformation.",
+          "Essential digital literacy skill."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-sains-9",
+    "soal": [
+      {
+        "tanya": "Lab Forensik Listrik: Alarm berhambatan 6 Ω dihubungkan ke baterai 12 V dengan sekering batas 3 A. Berapa arus yang mengalir dan apakah sekering putus?",
+        "opsi": [
+          "Arus 2 A, sehingga sekering TIDAK putus",
+          "Arus 6 A, sehingga sekering langsung putus",
+          "Arus 0,5 A, sehingga baterai terbakar"
+        ],
+        "kunci": "Arus 2 A, sehingga sekering TIDAK putus",
+        "hint": "Hitung arus memakai Hukum Ohm: I = V ÷ R = 12 ÷ 6.",
+        "langkah": [
+          "I = 2 A, lebih kecil dari batas 3 A, maka sekering aman dan tidak putus.",
+          "Berarti penyebab matinya alarm bukan arus berlebih pada bel itu."
+        ]
+      },
+      {
+        "tanya": "Teknologi forensik modern memanfaatkan profil DNA karena urutan basa DNA hampir unik pada setiap individu (kecuali kembar identik). Di organel mana DNA utama sel manusia tersimpan?",
+        "opsi": [
+          "Dinding sel selulosa",
+          "Inti sel (nukleus)",
+          "Vakuola tumbuhan"
+        ],
+        "kunci": "Inti sel (nukleus)",
+        "hint": "Nukleus menyimpan kromosom yang tersusun atas DNA pembawa informasi genetik.",
+        "langkah": [
+          "Sel hewan/manusia tidak memiliki dinding sel maupun kloroplas.",
+          "Biologi molekuler menjadi tulang punggung forensik modern."
+        ]
+      },
+      {
+        "tanya": "Lab Forensik Kimia: Suatu gas tak berwarna dari botol reaksi dialirkan ke air kapur jernih sehingga air kapur berubah keruh putih. Gas apakah itu?",
+        "opsi": [
+          "Oksigen murni (O₂)",
+          "Nitrogen (N₂)",
+          "Karbon dioksida (CO₂)"
+        ],
+        "kunci": "Karbon dioksida (CO₂)",
+        "hint": "Uji air kapur adalah uji klasik untuk mendeteksi gas CO₂.",
+        "langkah": [
+          "CO₂ bereaksi dengan Ca(OH)₂ membentuk endapan kalsium karbonat (CaCO₃) berwarna putih keruh.",
+          "Gas misterius pun teridentifikasi."
+        ]
+      },
+      {
+        "tanya": "Kunci brankas elektrik memanfaatkan kumparan kawat berarus yang melilit inti besi lunak sehingga menarik selot saat arus menyala dan melepasnya saat arus mati. Prinsip ini disebut apa?",
+        "opsi": [
+          "Elektromagnet",
+          "Magnet permanen alami",
+          "Fotosintesis"
+        ],
+        "kunci": "Elektromagnet",
+        "hint": "Arus listrik menghasilkan medan magnet di sekitar kumparan (percobaan Oersted).",
+        "langkah": [
+          "Sifat kemagnetan elektromagnet bisa dinyalakan dan dimatikan dengan sakelar listrik.",
+          "Itulah cara kerja kunci magnetik modern."
+        ]
+      },
+      {
+        "tanya": "Saat membersihkan tumpahan cairan asam ringan di meja lab menggunakan basa lemah, reaksi antara asam dan basa tersebut disebut reaksi netralisasi yang menghasilkan apa?",
+        "opsi": [
+          "Logam besi dan api",
+          "Garam dan air (serta gas CO₂ jika memakai bikarbonat)",
+          "Minyak bumi murni"
+        ],
+        "kunci": "Garam dan air (serta gas CO₂ jika memakai bikarbonat)",
+        "hint": "Reaksi netralisasi mengembalikan pH larutan mendekati netral (pH 7).",
+        "langkah": [
+          "Asam + basa → garam + air.",
+          "Penanganan kimia lab pun menjadi aman."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-harmoni-9",
+    "soal": [
+      {
+        "tanya": "Di era AI, rekaman suara atau video palsu (deepfake) bisa dipakai menyebarkan fitnah. Langkah paling tepat saat menerima video sensasional yang mencurigakan adalah apa?",
+        "opsi": [
+          "Langsung percaya karena ada videonya",
+          "Membuat video palsu balasan",
+          "Memverifikasi ke sumber berita resmi/cek fakta dan tidak ikut menyebarkan sebelum terbukti benar"
+        ],
+        "kunci": "Memverifikasi ke sumber berita resmi/cek fakta dan tidak ikut menyebarkan sebelum terbukti benar",
+        "hint": "Bukti digital kini mudah dimanipulasi sehingga verifikasi silang makin penting.",
+        "langkah": [
+          "Sikap kritis dan etis menjaga ruang publik tetap sehat dan adil.",
+          "Kebenaran memerlukan ketelitian."
+        ]
+      },
+      {
+        "tanya": "Saat mencatat laporan keuangan kegiatan OSIS, terdapat selisih lebih Rp50.000 uang kembalian. Tindakan berintegritas yang tepat adalah apa?",
+        "opsi": [
+          "Mencatatnya jujur dan mengembalikannya ke kas panitia disertai bukti nota",
+          "Menyimpannya pribadi karena tidak ada yang sadar",
+          "Membuang nota belanjanya"
+        ],
+        "kunci": "Mencatatnya jujur dan mengembalikannya ke kas panitia disertai bukti nota",
+        "hint": "Budaya antikorupsi dibangun dari kejujuran hal kecil dan transparansi pencatatan.",
+        "langkah": [
+          "Mengembalikan dana ke kas menjaga amanah seluruh siswa.",
+          "Integritas adalah karakter pemimpin masa depan."
+        ]
+      },
+      {
+        "tanya": "Mengapa praktik menyebarkan data pribadi orang lain di internet tanpa izin (doxing) bertentangan dengan hukum dan nilai kemanusiaan?",
+        "opsi": [
+          "Karena membuat internet lebih lambat saja",
+          "Mengancam keselamatan, melanggar hak privasi, dan membuka peluang perundungan atau kejahatan",
+          "Diperbolehkan jika sedang berbeda pendapat"
+        ],
+        "kunci": "Mengancam keselamatan, melanggar hak privasi, dan membuka peluang perundungan atau kejahatan",
+        "hint": "Setiap warga berhak atas rasa aman dan perlindungan data pribadinya.",
+        "langkah": [
+          "Perbedaan pendapat harus diselesaikan dengan argumen santun, bukan menyerang data pribadi.",
+          "Hormatilah hak privasi sesama."
+        ]
+      },
+      {
+        "tanya": "Dalam diskusi publik, mengapa membantah ide dengan data valid jauh lebih bermartabat daripada menyerang pribadi lawan bicara?",
+        "opsi": [
+          "Karena menyerang pribadi membuat diskusi lebih cepat bubar",
+          "Supaya data tidak perlu dicari",
+          "Menghormati martabat manusia sekaligus membantu forum menemukan solusi paling benar"
+        ],
+        "kunci": "Menghormati martabat manusia sekaligus membantu forum menemukan solusi paling benar",
+        "hint": "Bantah gagasannya secara logis, bukan merendahkan orangnya.",
+        "langkah": [
+          "Budaya diskusi sehat adalah fondasi demokrasi yang dewasa.",
+          "Semua peserta mendapat wawasan baru."
+        ]
+      },
+      {
+        "tanya": "Pendekatan penyelesaian masalah siswa di sekolah yang berfokus pada mengakui kekeliruan, memperbaiki dampak, dan mendidik agar tidak terulang disebut apa?",
+        "opsi": [
+          "Keadilan restoratif (pemulihan)",
+          "Hukuman balas dendam tanpa pembinaan",
+          "Pembiaran tanpa tanggung jawab"
+        ],
+        "kunci": "Keadilan restoratif (pemulihan)",
+        "hint": "Keadilan restoratif mengutamakan tanggung jawab, pemulihan hubungan, dan pembelajaran karakter.",
+        "langkah": [
+          "Korban dipulihkan haknya dan pelaku dibina menjadi lebih baik.",
+          "Sekolah menjadi ruang tumbuh yang manusiawi."
+        ]
+      }
+    ]
+  }
+]

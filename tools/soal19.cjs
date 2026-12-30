@@ -4,7 +4,7 @@ const file=path.join(__dirname,'../web/js/bank19.js');
 const current=fs.readFileSync(file,'utf8').match(/const bank19 = ([\s\S]*?);\s*$/);
 assert(current,'Format bank lama tidak dikenali.');
 const bank=JSON.parse(current[1]), args=process.argv.slice(2);
-const homes='orbit laut rimba es nusantara surya prasejarah pertanian bajak robotika kerajaan transportasi laboratorium'.split(' ');
+const homes='orbit laut rimba es nusantara surya prasejarah pertanian bajak robotika kerajaan transportasi laboratorium dokter arsitek koki detektif'.split(' ');
 const stops='angka kata explorer sains harmoni'.split(' ');
 const ids=new Set(homes.flatMap(id=>stops.flatMap(p=>Array.from({length:10},(_,g)=>'G-v19-'+id+'-'+p+'-'+g))));
 const seen=new Set(), batches=new Set();
@@ -35,10 +35,10 @@ for(const name of args.filter(x=>!x.startsWith('--'))){
  }
  batches.add(name);
 }
-if(args.includes('--full'))assert.equal(Object.keys(bank).length,650);
+if(args.includes('--full'))assert.equal(Object.keys(bank).length,ids.size);
 if(args.includes('--apply')&&batches.size){
  fs.writeFileSync(file+'.tmp','// Hasil pemeriksaan tools/soal19.cjs\nconst bank19 = '+JSON.stringify(bank,null,2)+';\n');
  fs.renameSync(file+'.tmp',file);
 }
-console.log((args.includes('--apply')?'Tersimpan':'Simulasi')+' | '+Object.keys(bank).length+'/650 tujuan | '+seen.size+'/3250 pertanyaan. Validasi isi tetap memerlukan peninjau.');
+console.log((args.includes('--apply')?'Tersimpan':'Simulasi')+' | '+Object.keys(bank).length+'/'+ids.size+' tujuan | '+seen.size+'/'+(ids.size*5)+' pertanyaan. Validasi isi tetap memerlukan peninjau.');
 

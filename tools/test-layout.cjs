@@ -18,16 +18,16 @@ const out = process.env.KOKO_SHOTS;
     p.setDefaultTimeout(5000);
     await p.addInitScript(mock, 'android');
     await p.goto(entry);
-    await p.waitForSelector('#kokoWelcome');
+    await p.waitForSelector('#launch19');
     const capture = async (name) => {
       if (out) {
         fs.mkdirSync(out, { recursive: true });
         await p.screenshot({ path: out + '/' + name + '.png' });
       }
     };
-    await p.waitForTimeout(770);
+    await p.waitForTimeout(380);
     await capture('salam');
-    await p.evaluate(() => document.getElementById('kokoWelcome')?.click());
+    await p.waitForSelector('#launch19', {state:'detached'});
     for (const [w, h] of [
       [390, 844],
       [320, 640],

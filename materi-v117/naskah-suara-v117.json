@@ -1,0 +1,107 @@
+{
+  "versi": "1.17.0-audio",
+  "strategiAudio": {
+    "bgm": "MP3 (96-128 kbps) untuk 17 dunia (termasuk 6/6 MP3 Nusantara wajib)",
+    "voicelineDanPaud": "M4A/AAC (32-48 kbps mono, 24kHz) dihasilkan via Gemini TTS menggunakan process.env.GEMINI_API_KEY lokal (konversi dari WAV sementara, nol file WAV di APK)",
+    "soalSdSmp": "Neural TTS On-Device Offline (Sherpa-ONNX / Piper model Bahasa Indonesia) di Android Capacitor agar 3.825 soal SD-SMP bebas Google Voice lama dan ukuran 1 APK tetap ~85-95 MB"
+  },
+  "kokoVoiceProfile": {
+    "id": "koko",
+    "geminiVoice": "Puck",
+    "arahanGaya": "Suara maskot anak ceria, hangat, artikulasi Bahasa Indonesia jelas, penuh semangat petualangan, ramah untuk anak usia 4-15 tahun."
+  },
+  "kokoLoadingLines": [
+    {"id": "load-umum-1", "file": "suara-load-1.m4a", "teks": "Halo, Penjelajah! Koko sudah siap bertualang hari ini!"},
+    {"id": "load-umum-2", "file": "suara-load-2.m4a", "teks": "Hai, teman hebat! Ayo buka peta dan kumpulkan bintang!"},
+    {"id": "load-umum-3", "file": "suara-load-3.m4a", "teks": "Selamat datang kembali! Koko melambai menyambutmu!"}
+  ],
+  "kokoMapVariations": [
+    {"id": "peta-1", "file": "suara-peta-1.m4a", "teks": "Hai! Tos dulu sama Koko sebelum mulai misi!", "mood": "wave"},
+    {"id": "peta-2", "file": "suara-peta-2.m4a", "teks": "Wah, peta hari ini berkilau! Tujuan mana yang mau kamu buka?", "mood": "curious"},
+    {"id": "peta-3", "file": "suara-peta-3.m4a", "teks": "Setiap jawaban tepat bikin bintang kita makin bersinar!", "mood": "happy"},
+    {"id": "peta-4", "file": "suara-peta-4.m4a", "teks": "Kalau penasaran, coba mampir ke Lab Interaktif bersama Koko!", "mood": "curious"},
+    {"id": "peta-5", "file": "suara-peta-5.m4a", "teks": "Bintangmu bisa ditukar dengan kostum baru di Stasiun Koko, lho!", "mood": "proud"},
+    {"id": "peta-6", "file": "suara-peta-6.m4a", "teks": "Pelan-pelan saja, Koko selalu menemanimu belajar sampai paham!", "mood": "happy"},
+    {"id": "peta-7", "file": "suara-peta-7.m4a", "teks": "Ayo cek buku cerita di peta, sahabat kita sedang menunggu!", "mood": "wave"},
+    {"id": "peta-8", "file": "suara-peta-8.m4a", "teks": "Hore! Kamu makin hebat setiap hari, lanjutkan petualangannya!", "mood": "proud"}
+  ],
+  "kokoReactions": [
+    {"id": "reaksi-tepat-1", "file": "suara-tepat-1.m4a", "teks": "Hebat! Jawabanmu tepat sekali!"},
+    {"id": "reaksi-tepat-2", "file": "suara-tepat-2.m4a", "teks": "Keren! Otakmu encer banget hari ini!"},
+    {"id": "reaksi-coba-1", "file": "suara-coba-1.m4a", "teks": "Hampir pas! Yuk baca petunjuk Koko lalu coba sekali lagi."},
+    {"id": "reaksi-coba-2", "file": "suara-coba-2.m4a", "teks": "Tidak apa-apa keliru, dari sini kita jadi makin paham!"},
+    {"id": "reaksi-bintang", "file": "suara-bintang-v2.m4a", "teks": "Yeay! Bintang baru berhasil kamu raih!"},
+    {"id": "reaksi-kostum", "file": "suara-kostum-v2.m4a", "teks": "Wah, kostum baruku keren banget! Ayo keliling dunia baru!"},
+    {"id": "reaksi-uji", "file": "suara-uji.m4a", "teks": "Ayo buktikan langsung di meja eksperimen!"}
+  ],
+  "companions17": [
+    {"id": "orbit", "nama": "Piko", "geminiVoice": "Fenrir", "arahanGaya": "Enerjik, ritmis seperti roket cilik siap meluncur, nada cerah.", "sfxPrefix": "Wuuush!", "lines": [
+      {"file": "pal-orbit-1.m4a", "teks": "Hitung mundur bersamaku! Tiga, dua, satu, meluncur!"},
+      {"file": "pal-orbit-2.m4a", "teks": "Mesinku sudah hangat, ayo terbang melewati bintang!"}
+    ]},
+    {"id": "laut", "nama": "Buih", "geminiVoice": "Leda", "arahanGaya": "Lembut, mengalir riang seperti ikan kecil di karang.", "sfxPrefix": "Blub-blub!", "lines": [
+      {"file": "pal-laut-1.m4a", "teks": "Aku membuat cincin gelembung berkilau khusus untukmu!"},
+      {"file": "pal-laut-2.m4a", "teks": "Lihat, di sela terumbu karang ada petunjuk baru!"}
+    ]},
+    {"id": "rimba", "nama": "Tuni", "geminiVoice": "Aoede", "arahanGaya": "Tenang, alami, ramah seperti penjaga hutan yang hangat.", "sfxPrefix": "Ssshh-klip!", "lines": [
+      {"file": "pal-rimba-1.m4a", "teks": "Aku menyimpan setetes embun pagi untuk tunas belajarmu."},
+      {"file": "pal-rimba-2.m4a", "teks": "Ikuti kelip cahaya kunang-kunang di antara dedaunan!"}
+    ]},
+    {"id": "es", "nama": "Pinu", "geminiVoice": "Zephyr", "arahanGaya": "Mungil, berani, ceria di udara dingin bersalju.", "sfxPrefix": "Ciap-tap!", "lines": [
+      {"file": "pal-es-1.m4a", "teks": "Langkah kecilku bisa melintasi hamparan es yang luas!"},
+      {"file": "pal-es-2.m4a", "teks": "Kakiku kecil, bantu aku menyeberang jembatan es, ya!"}
+    ]},
+    {"id": "nusantara", "nama": "Rangga", "geminiVoice": "Charon", "arahanGaya": "Berwibawa hangat, ramah khas pendongeng Nusantara.", "sfxPrefix": "Krak-kepak!", "lines": [
+      {"file": "pal-nusantara-1.m4a", "teks": "Dari atas awan, aku melihat atap-atap rumah adat yang indah."},
+      {"file": "pal-nusantara-2.m4a", "teks": "Aku siap terbang mengantar undangan festival Nusantara!"}
+    ]},
+    {"id": "surya", "nama": "Suri", "geminiVoice": "Kore", "arahanGaya": "Anggun, berkilau optimis seperti penari cahaya senja.", "sfxPrefix": "Tring!", "lines": [
+      {"file": "pal-surya-1.m4a", "teks": "Ikuti ekorku, kita lukis langit senja dengan warna emas!"},
+      {"file": "pal-surya-2.m4a", "teks": "Sayapku memantulkan cahaya menuju menara istana!"}
+    ]},
+    {"id": "prasejarah", "nama": "Dino", "geminiVoice": "Orus", "arahanGaya": "Rendah bersahabat, pelan, menggemaskan seperti anak dinosaurus.", "sfxPrefix": "Grr-bum!", "lines": [
+      {"file": "pal-prasejarah-1.m4a", "teks": "Tapak kakiku besar, tapi aku suka melangkah pelan dan hati-hati."},
+      {"file": "pal-prasejarah-2.m4a", "teks": "Aku kenal jejak di lumpur ini, ayo ikut aku ke telaga!"}
+    ]},
+    {"id": "pertanian", "nama": "Pipi", "geminiVoice": "Leda", "arahanGaya": "Sangat ceria, lincah, penuh semangat pagi di kebun.", "sfxPrefix": "Cit-cit!", "lines": [
+      {"file": "pal-pertanian-1.m4a", "teks": "Pagi-pagi aku memeriksa setiap biji jagung dan tunas kebun!"},
+      {"file": "pal-pertanian-2.m4a", "teks": "Aku bawa keranjangnya, ayo panen hasil kebun bersama!"}
+    ]},
+    {"id": "bajak", "nama": "Ara", "geminiVoice": "Puck", "arahanGaya": "Bersemangat, petualang laut jenaka khas burung kakaktua.", "sfxPrefix": "Ahoy!", "lines": [
+      {"file": "pal-bajak-1.m4a", "teks": "Ahoy, Kapten! Ada kilau peta rahasia di balik ombak!"},
+      {"file": "pal-bajak-2.m4a", "teks": "Dari atas tiang layar aku bisa melihat jalur pulau berikutnya!"}
+    ]},
+    {"id": "robotika", "nama": "Bip", "geminiVoice": "Umbriel", "arahanGaya": "Stakato ceria sedikit robotik namun tetap ramah anak.", "sfxPrefix": "Bip-bop!", "lines": [
+      {"file": "pal-robotika-1.m4a", "teks": "Bip! Antenaku menangkap sinyal persahabatan dan ide pintar!"},
+      {"file": "pal-robotika-2.m4a", "teks": "Bip-bip! Satu sakelar yang tepat bisa menyalakan seluruh kota!"}
+    ]},
+    {"id": "kerajaan", "nama": "Lumi", "geminiVoice": "Aoede", "arahanGaya": "Lembut, sopan, hangat seperti sahabat istana bulan perak.", "sfxPrefix": "Kling!", "lines": [
+      {"file": "pal-kerajaan-1.m4a", "teks": "Aku punya satu kursi istimewa di meja jamuan khusus untukmu!"},
+      {"file": "pal-kerajaan-2.m4a", "teks": "Kulihat pantulan permata berkilau di permukaan danau tenang!"}
+    ]},
+    {"id": "transportasi", "nama": "Tutu", "geminiVoice": "Fenrir", "arahanGaya": "Mantap, ritmis, ceria khas masinis kereta kecil.", "sfxPrefix": "Tuut-tuut!", "lines": [
+      {"file": "pal-transportasi-1.m4a", "teks": "Tuut, tuut! Semua penumpang sudah mendapat tempat duduk yang aman!"},
+      {"file": "pal-transportasi-2.m4a", "teks": "Tiket siap, tinggal menyambung rel menuju stasiun senja!"}
+    ]},
+    {"id": "laboratorium", "nama": "Titik", "geminiVoice": "Zephyr", "arahanGaya": "Penasaran, cerdas, antusias saat menemukan hal baru di lab.", "sfxPrefix": "Pop-ting!", "lines": [
+      {"file": "pal-laboratorium-1.m4a", "teks": "Lihat, gelembung kecilku memantulkan warna pelangi!"},
+      {"file": "pal-laboratorium-2.m4a", "teks": "Ayo campurkan tiga cahaya dan catat hasil pengamatanmu!"}
+    ]},
+    {"id": "dokter", "nama": "Dugi", "geminiVoice": "Kore", "arahanGaya": "Hangat, menenangkan, penuh empati seperti perawat kelinci penyayang.", "sfxPrefix": "Dug-dug!", "lines": [
+      {"file": "pal-dokter-1.m4a", "teks": "Tarik napas pelan, ya! Detak jantung sehat terdengar sangat teratur."},
+      {"file": "pal-dokter-2.m4a", "teks": "Minum air putih dan makan sayur bikin tubuh kuat melawan kuman!"}
+    ]},
+    {"id": "arsitek", "nama": "Kubi", "geminiVoice": "Orus", "arahanGaya": "Antusias, terukur, rapi seperti burung pelatuk perancang menara.", "sfxPrefix": "Tok-tok!", "lines": [
+      {"file": "pal-arsitek-1.m4a", "teks": "Tok-tok! Ukuran tepat dan simetri bikin jembatan berdiri super kokoh!"},
+      {"file": "pal-arsitek-2.m4a", "teks": "Ayo gambar denah kota yang terang, hijau, dan ramah semua anak!"}
+    ]},
+    {"id": "koki", "nama": "Cici", "geminiVoice": "Leda", "arahanGaya": "Ceria, ramah, mengundang selera seperti kucing chef Nusantara.", "sfxPrefix": "Ting-sreng!", "lines": [
+      {"file": "pal-koki-1.m4a", "teks": "Meong-ting! Aroma rempah Nusantara sudah harum di dapur kita!"},
+      {"file": "pal-koki-2.m4a", "teks": "Takaran pas bikin kue lembut dan semua makanan habis tanpa sisa!"}
+    ]},
+    {"id": "detektif", "nama": "Lupi", "geminiVoice": "Charon", "arahanGaya": "Penasaran, tajam, misterius ramah seperti burung hantu detektif.", "sfxPrefix": "Huu-aha!", "lines": [
+      {"file": "pal-detektif-1.m4a", "teks": "Huu... perhatikan setiap kartu petunjuk sebelum menyimpulkan, ya!"},
+      {"file": "pal-detektif-2.m4a", "teks": "Aha! Satu petunjuk kecil bisa membuka rahasia seluruh kasus ini!"}
+    ]}
+  ]
+}

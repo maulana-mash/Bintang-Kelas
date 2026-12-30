@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-dokter-angka-4",
+    "soal": [
+      {
+        "tanya": "Di Pos Gizi, 1 liter air dituangkan ke dalam 4 gelas sama banyak. Berapa mililiter air di setiap gelas?",
+        "opsi": [
+          "200 ml",
+          "250 ml",
+          "500 ml"
+        ],
+        "kunci": "250 ml",
+        "hint": "Ingat 1 liter sama dengan 1.000 mililiter, lalu bagi 4.",
+        "langkah": [
+          "1.000 ml ÷ 4 = 250 ml.",
+          "Setiap gelas terisi 250 ml air."
+        ]
+      },
+      {
+        "tanya": "Koko mencatat denyut nadi seorang anak selama 15 detik sebanyak 22 kali. Berapa perkiraan denyut nadinya dalam 1 menit?",
+        "opsi": [
+          "66 kali",
+          "110 kali",
+          "88 kali"
+        ],
+        "kunci": "88 kali",
+        "hint": "1 menit = 60 detik, yaitu 4 kali lipat dari 15 detik.",
+        "langkah": [
+          "22 × 4 = 88.",
+          "Perkiraan denyut nadi dalam 1 menit adalah 88 kali."
+        ]
+      },
+      {
+        "tanya": "Pecahan porsi sayur di Piring Gizi adalah 2/6. Pecahan senilai yang paling sederhana dari 2/6 adalah berapa?",
+        "opsi": [
+          "1/3",
+          "2/3",
+          "1/2"
+        ],
+        "kunci": "1/3",
+        "hint": "Bagi pembilang dan penyebut dengan angka 2.",
+        "langkah": [
+          "2 ÷ 2 = 1 dan 6 ÷ 2 = 3.",
+          "Bentuk paling sederhana dari 2/6 adalah 1/3."
+        ]
+      },
+      {
+        "tanya": "Berat sekotak vitamin adalah 0,75 kg. Jika dinyatakan dalam gram, berapa berat kotak vitamin itu?",
+        "opsi": [
+          "75 gram",
+          "750 gram",
+          "7.500 gram"
+        ],
+        "kunci": "750 gram",
+        "hint": "Kalikan kilogram dengan 1.000 untuk mengubah ke gram.",
+        "langkah": [
+          "0,75 × 1.000 = 750 gram.",
+          "Berat kotak vitamin adalah 750 gram."
+        ]
+      },
+      {
+        "tanya": "Ruang periksa Klinik Bintang berbentuk persegi panjang dengan panjang 6 m dan lebar 4 m. Berapa luas lantainya?",
+        "opsi": [
+          "20 m²",
+          "10 m²",
+          "24 m²"
+        ],
+        "kunci": "24 m²",
+        "hint": "Luas persegi panjang dihitung dengan panjang kali lebar.",
+        "langkah": [
+          "6 m × 4 m = 24 m².",
+          "Luas ruang periksa adalah 24 m²."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-kata-4",
+    "soal": [
+      {
+        "tanya": "Bacalah petunjuk P3K: '1) Cuci luka dengan air mengalir. 2) Keringkan dengan kasa bersih. 3) Tutup dengan plester.' Mengapa langkah 1 harus dilakukan lebih dulu?",
+        "opsi": [
+          "Membersihkan kotoran sebelum luka ditutup",
+          "Agar plester menjadi basah",
+          "Supaya luka tidak terlihat"
+        ],
+        "kunci": "Membersihkan kotoran sebelum luka ditutup",
+        "hint": "Menutup luka kotor dapat memerangkap kuman di dalamnya.",
+        "langkah": [
+          "Mencuci luka dengan air mengalir membuang debu dan kuman terlebih dahulu.",
+          "Setelah kering, plester baru menempel higienis."
+        ]
+      },
+      {
+        "tanya": "Dalam kalimat 'Dugi memeriksa suhu tubuh pasien menggunakan termometer digital', kata 'termometer digital' menduduki fungsi kalimat sebagai apa?",
+        "opsi": [
+          "Subjek",
+          "Keterangan alat",
+          "Predikat"
+        ],
+        "kunci": "Keterangan alat",
+        "hint": "Perhatikan kata 'menggunakan' yang menjelaskan alat pelaksanaan tindakan.",
+        "langkah": [
+          "Frasa 'menggunakan termometer digital' menjelaskan alat yang dipakai Dugi.",
+          "Jadi fungsinya adalah keterangan alat."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat efektif yang tidak bertele-tele untuk brosur Klinik Bintang?",
+        "opsi": [
+          "Para pasien-pasien semuanya diminta duduk tertib.",
+          "Semua para pasien-pasien harap duduk dengan sangat tertib sekali.",
+          "Para pasien diminta duduk dengan tertib."
+        ],
+        "kunci": "Para pasien diminta duduk dengan tertib.",
+        "hint": "Hindari pengulangan kata jamak seperti 'para' dan kata ulang bersamaan.",
+        "langkah": [
+          "'Para' sudah bermakna jamak sehingga tidak perlu 'pasien-pasien'.",
+          "Kalimat efektifnya adalah 'Para pasien diminta duduk dengan tertib.'"
+        ]
+      },
+      {
+        "tanya": "Makna imbuhan me-kan pada kata 'menyehatkan' dalam kalimat 'Olahraga pagi menyehatkan tubuh' adalah apa?",
+        "opsi": [
+          "Membuat menjadi sehat",
+          "Sedang sakit keras",
+          "Berasal dari tempat sehat"
+        ],
+        "kunci": "Membuat menjadi sehat",
+        "hint": "Perhatikan akibat yang ditimbulkan olahraga terhadap tubuh.",
+        "langkah": [
+          "Imbuhan me-kan pada 'menyehatkan' bermakna menyebabkan atau membuat jadi sehat.",
+          "Tubuh menjadi bugar karena olahraga."
+        ]
+      },
+      {
+        "tanya": "Jika sebuah artikel kesehatan menyajikan data jumlah anak yang sarapan di kelas 4, bagian awal artikel yang mengenalkan topik disebut apa?",
+        "opsi": [
+          "Daftar pustaka",
+          "Paragraf pembuka",
+          "Catatan kaki"
+        ],
+        "kunci": "Paragraf pembuka",
+        "hint": "Bagian paling atas tulisan bertugas memperkenalkan tema kepada pembaca.",
+        "langkah": [
+          "Paragraf pembuka memberi gambaran awal isi bacaan.",
+          "Isi rinci baru dibahas pada paragraf isi."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-explorer-4",
+    "soal": [
+      {
+        "tanya": "Baca catatan klinik: 'Sari drinks eight glasses of water every day and eats vegetables.' Apa kebiasaan sehat Sari?",
+        "opsi": [
+          "Minum soda dan makan permen",
+          "Tidur sepanjang siang",
+          "Minum delapan gelas air dan makan sayur"
+        ],
+        "kunci": "Minum delapan gelas air dan makan sayur",
+        "hint": "Terjemahkan 'eight glasses of water' dan 'eats vegetables'.",
+        "langkah": [
+          "Eight glasses of water = delapan gelas air; vegetables = sayuran.",
+          "Sari rutin minum 8 gelas air dan makan sayur."
+        ]
+      },
+      {
+        "tanya": "Lengkapi kalimat: 'Yesterday, Koko ___ to the clinic with Dugi.' Bentuk lampau dari 'go' adalah apa?",
+        "opsi": [
+          "Went",
+          "Goes",
+          "Going"
+        ],
+        "kunci": "Went",
+        "hint": "Kata 'yesterday' menandakan kejadian sudah berlalu (Simple Past).",
+        "langkah": [
+          "Bentuk past tense (Verb 2) dari 'go' adalah 'went'.",
+          "Kalimat benarnya: Yesterday, Koko went to the clinic with Dugi."
+        ]
+      },
+      {
+        "tanya": "Apa arti ungkapan 'Wash fruits before eating them' pada poster Pos Gizi?",
+        "opsi": [
+          "Kupas piring sebelum makan",
+          "Cuci buah sebelum memakannya",
+          "Simpan buah di bawah meja"
+        ],
+        "kunci": "Cuci buah sebelum memakannya",
+        "hint": "Perhatikan kata 'before' (sebelum) dan 'eating' (memakan).",
+        "langkah": [
+          "Wash fruits = cuci buah; before eating them = sebelum memakannya.",
+          "Mencuci buah menghilangkan debu dan sisa kotoran."
+        ]
+      },
+      {
+        "tanya": "Pasien berkata: 'My forehead feels very hot.' Alat apa yang paling tepat digunakan Dugi?",
+        "opsi": [
+          "Compass",
+          "Microscope",
+          "Thermometer"
+        ],
+        "kunci": "Thermometer",
+        "hint": "Dahi terasa panas menandakan kemungkinan demam sehingga perlu ukur suhu.",
+        "langkah": [
+          "Thermometer digunakan untuk mengukur suhu tubuh.",
+          "Compass untuk arah dan microscope untuk benda sangat kecil."
+        ]
+      },
+      {
+        "tanya": "Manakah perbandingan yang benar dalam bahasa Inggris untuk 'Apel lebih sehat daripada permen'?",
+        "opsi": [
+          "Apples are healthier than candies.",
+          "Apples are healthyest than candies.",
+          "Apples is more healthy candies."
+        ],
+        "kunci": "Apples are healthier than candies.",
+        "hint": "Kata sifat berakhiran -y (healthy) berubah menjadi -ier untuk perbandingan dua hal.",
+        "langkah": [
+          "Healthy berubah menjadi healthier, lalu diikuti 'than'.",
+          "Jadi: Apples are healthier than candies."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-sains-4",
+    "soal": [
+      {
+        "tanya": "Bagian mata yang berfungsi mengatur banyak sedikitnya cahaya yang masuk ke dalam bola mata adalah apa?",
+        "opsi": [
+          "Daun telinga",
+          "Pupil",
+          "Gendang telinga"
+        ],
+        "kunci": "Pupil",
+        "hint": "Titik hitam di tengah mata ini mengecil saat terang dan melebar saat gelap.",
+        "langkah": [
+          "Pupil (diatur oleh iris) mengendalikan jumlah cahaya yang masuk ke mata.",
+          "Saat redup, pupil membesar agar kita tetap bisa melihat."
+        ]
+      },
+      {
+        "tanya": "Gendang telinga di dalam telinga berfungsi menangkap getaran suara dan meneruskannya ke bagian mana?",
+        "opsi": [
+          "Pembuluh jari",
+          "Otot betis",
+          "Tulang-tulang pendengaran"
+        ],
+        "kunci": "Tulang-tulang pendengaran",
+        "hint": "Di balik gendang telinga terdapat tiga tulang kecil (martil, landasan, sanggurdi).",
+        "langkah": [
+          "Getaran gendang telinga menggerakkan tulang pendengaran menuju koklea.",
+          "Sinyal lalu dikirim ke otak sehingga kita mendengar."
+        ]
+      },
+      {
+        "tanya": "Mengapa makanan berlemak sehat seperti alpukat dan kacang tetap dibutuhkan dalam jumlah wajar?",
+        "opsi": [
+          "Cadangan energi dan bantu serap vitamin",
+          "Menggantikan seluruh air minum",
+          "Membuat tulang menjadi lunak"
+        ],
+        "kunci": "Cadangan energi dan bantu serap vitamin",
+        "hint": "Vitamin A, D, E, dan K larut dalam lemak.",
+        "langkah": [
+          "Lemak sehat berfungsi sebagai cadangan energi dan pelarut vitamin A, D, E, K.",
+          "Kuncinya adalah dikonsumsi secukupnya, tidak berlebihan."
+        ]
+      },
+      {
+        "tanya": "Ketika kulit lutut tergores kecil, bagian darah yang membantu menutup luka agar perdarahan berhenti adalah apa?",
+        "opsi": [
+          "Keringat",
+          "Keping darah (trombosit)",
+          "Lendir hidung"
+        ],
+        "kunci": "Keping darah (trombosit)",
+        "hint": "Komponen darah ini memicu proses pembekuan darah di luka.",
+        "langkah": [
+          "Trombosit membantu membentuk benang fibrin penutup luka.",
+          "Perdarahan pun berhenti perlahan."
+        ]
+      },
+      {
+        "tanya": "Nyamuk Aedes aegypti dapat menularkan demam berdarah. Cara pencegahan 3M yang benar adalah apa?",
+        "opsi": [
+          "Menyiram, menyapu, dan mengecat",
+          "Membakar, menumpuk, dan membiarkan",
+          "Menguras, menutup, dan mengubur/mendaur ulang"
+        ],
+        "kunci": "Menguras, menutup, dan mengubur/mendaur ulang",
+        "hint": "Fokus 3M adalah memutus tempat genangan air tempat jentik berkembang.",
+        "langkah": [
+          "Menguras bak air, menutup penampungan, dan mendaur ulang barang penampung hujan mencegah jentik nyamuk.",
+          "Lingkungan rumah pun terhindar dari DBD."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-harmoni-4",
+    "soal": [
+      {
+        "tanya": "Di ruang UKS sekolah, obat P3K disediakan bersama. Jika persediaan plester hampir habis, sikap bertanggung jawab adalah apa?",
+        "opsi": [
+          "Memberi tahu guru pembina UKS",
+          "Menyembunyikan kotak P3K",
+          "Membiarkan teman kehabisan"
+        ],
+        "kunci": "Memberi tahu guru pembina UKS",
+        "hint": "Melapor lebih awal memastikan stok segera diisi kembali.",
+        "langkah": [
+          "Memberi tahu guru membantu kesiapan pertolongan bagi siswa lain.",
+          "Semua warga sekolah tetap terlindungi."
+        ]
+      },
+      {
+        "tanya": "Saat melakukan kerja bakti membersihkan selokan lingkungan agar bebas jentik nyamuk, manfaat utama gotong royong adalah apa?",
+        "opsi": [
+          "Hanya satu orang yang kelelahan",
+          "Pekerjaan berat jadi ringan dan cepat selesai",
+          "Warga jadi saling menjauh"
+        ],
+        "kunci": "Pekerjaan berat jadi ringan dan cepat selesai",
+        "hint": "Bekerja bersama mempercepat hasil sekaligus mempererat kerukunan.",
+        "langkah": [
+          "Gotong royong meringankan beban dan menumbuhkan kebersamaan.",
+          "Lingkungan sehat tercipta bersama."
+        ]
+      },
+      {
+        "tanya": "Temanmu memiliki alergi kacang sehingga tidak bisa makan camilan kacang di kelas. Sikap menghargai keragaman kondisi teman adalah apa?",
+        "opsi": [
+          "Memaksanya tetap makan kacang",
+          "Mengejek alerginya",
+          "Menyediakan pilihan camilan buah yang aman"
+        ],
+        "kunci": "Menyediakan pilihan camilan buah yang aman",
+        "hint": "Alergi makanan bisa berbahaya bagi kesehatan teman.",
+        "langkah": [
+          "Menghormati kondisi kesehatan teman menjaga keselamatan dan kenyamanan bersama.",
+          "Semua anak tetap bisa menikmati waktu istirahat."
+        ]
+      },
+      {
+        "tanya": "Hak setiap anak di bidang kesehatan antara lain mendapat makanan bergizi. Apa kewajiban anak yang seimbang dengan hak tersebut?",
+        "opsi": [
+          "Menghabiskan makanan sehat dan menjaga kebersihan diri",
+          "Membuang sayur ke tempat sampah",
+          "Jajan sembarangan setiap saat"
+        ],
+        "kunci": "Menghabiskan makanan sehat dan menjaga kebersihan diri",
+        "hint": "Hak selalu berjalan beriringan dengan kewajiban.",
+        "langkah": [
+          "Menjaga pola makan sehat dan kebersihan diri adalah wujud tanggung jawab atas tubuh sendiri.",
+          "Tubuh pun tumbuh optimal."
+        ]
+      },
+      {
+        "tanya": "Bila mendengar kabar berantai yang menakutkan soal suatu makanan tanpa sumber jelas, sikap bijak adalah apa?",
+        "opsi": [
+          "Langsung menyebarkannya ke semua grup",
+          "Memeriksa kebenarannya ke guru atau sumber medis resmi",
+          "Mempercayainya tanpa berpikir"
+        ],
+        "kunci": "Memeriksa kebenarannya ke guru atau sumber medis resmi",
+        "hint": "Berita kesehatan yang keliru bisa merugikan banyak orang.",
+        "langkah": [
+          "Verifikasi informasi kepada ahli atau sumber resmi mencegah kepanikan hoaks.",
+          "Kita belajar menjadi warga yang cerdas."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,359 @@
+{
+  "versi": "1.17.0-plan",
+  "statusMateri": "UJI INTERNAL (menunggu peninjauan pedagogis guru)",
+  "worlds": [
+    {
+      "id": "dokter",
+      "name": "Dokter",
+      "costume": "Koko Dokter",
+      "title": "Detak Sehat",
+      "desc": "Alunan harpa lembut, detak ritmis hangat, dan lonceng tenang di klinik ceria.",
+      "light": "#9ef2e4",
+      "dark": "#0f424a",
+      "accent": "#18b59b",
+      "buddy": "Dugi",
+      "buddySpecies": "Kelinci perawat bertopi palang bintang",
+      "cost": 16,
+      "release": "1.17",
+      "wilayah": "Klinik Bintang",
+      "pengantar": "Dugi menyiapkan klinik pagi ini, tetapi lima pos kesehatan butuh bantuanmu!",
+      "penutup": "Semua pos Klinik Bintang kembali siap! Dugi dan Koko merayakan hari sehat bersama.",
+      "lencana": "Stetoskop Bintang",
+      "warnaJalur": "#5eead4",
+      "tinggiJalur": [34, 64, 30, 62, 38],
+      "routeKind": "pulse",
+      "icon": "heart-pulse",
+      "stops": [
+        {
+          "id": "angka",
+          "judul": "Pos Gizi Seimbang",
+          "aset": "dokter-angka.webp",
+          "latihan": "BK-JELAJAH-DOKTER-ANGKA",
+          "mapel": "Matematika",
+          "misi": "Hitung porsi gizi, takaran air, dan jadwal sehat.",
+          "temuan": "Piring Gizi"
+        },
+        {
+          "id": "kata",
+          "judul": "Ruang Detak Jantung",
+          "aset": "dokter-kata.webp",
+          "latihan": "BK-JELAJAH-DOKTER-KATA",
+          "mapel": "Bahasa Indonesia",
+          "misi": "Baca poster kesehatan dan petunjuk perawatan dengan cermat.",
+          "temuan": "Kartu Sehat"
+        },
+        {
+          "id": "explorer",
+          "judul": "Taman Panca Indera",
+          "aset": "dokter-explorer.webp",
+          "latihan": "BK-JELAJAH-DOKTER-EXPLORER",
+          "mapel": "Bahasa Inggris",
+          "misi": "Kenali kosakata tubuh, perasaan, dan saran sehat dalam bahasa Inggris.",
+          "temuan": "Cermin Indera"
+        },
+        {
+          "id": "sains",
+          "judul": "Lab Imun & Kuman",
+          "aset": "dokter-sains.webp",
+          "latihan": "BK-JELAJAH-DOKTER-SAINS",
+          "mapel": "IPAS",
+          "misi": "Pelajari organ tubuh, kebiasaan bersih, dan pertahanan imun.",
+          "temuan": "Lensa Imun"
+        },
+        {
+          "id": "harmoni",
+          "judul": "Klinik P3K",
+          "aset": "dokter-harmoni.webp",
+          "latihan": "BK-JELAJAH-DOKTER-HARMONI",
+          "mapel": "Pendidikan Pancasila",
+          "misi": "Tunjukkan empati, antre tertib, dan kepedulian kepada teman yang sakit.",
+          "temuan": "Kotak P3K"
+        }
+      ],
+      "finale": {
+        "judul": "Misi Darurat Klinik Bintang",
+        "mekanik": "Triase ceria 3 pasien anak: pilih pertolongan pertama tepat (kompres hangat, perban bersih, air minum & istirahat) lalu cocokkan ritme detak jantung tenang bersama Dugi.",
+        "penutup": "Semua pasien tersenyum sehat! Dugi memasangkan medali Stetoskop Bintang untukmu."
+      },
+      "cerita7Bab": {
+        "judul": "Klinik yang Kembali Ceria",
+        "simbolLangit": "✚",
+        "kenangan": "Stetoskop Bintang",
+        "bab": [
+          "Pagi cerah di Klinik Bintang, tetapi kotak gizi dan catatan jadwal sehat Dugi tertiup angin taman!",
+          "Di Pos Gizi Seimbang, Koko dan Dugi menyusun kembali kartu buah, sayur, dan air putih.",
+          "Di Ruang Detak Jantung, sebuah poster cara menjaga tubuh kembali terbaca rapi.",
+          "Di Taman Panca Indera, burung-burung menyapa dengan kosakata baru yang membuat pasien tersenyum.",
+          "Di Lab Imun & Kuman, Koko menyalakan mikroskop cahaya untuk melihat pasukan pelindung tubuh.",
+          "Kotak P3K di ruang utama kini terisi lengkap. Tinggal satu langkah membantu pasien terakhir bersama Dugi!",
+          "Semua pasien pulih dan ceria! Klinik Bintang berkilau hangat berkat ketelitianmu bersama Koko dan Dugi."
+        ]
+      }
+    },
+    {
+      "id": "arsitek",
+      "name": "Arsitek",
+      "costume": "Koko Arsitek",
+      "title": "Menara Impian",
+      "desc": "Ketukan kayu rapi, marimba cerah, dan harmoni modern penuh semangat membangun.",
+      "light": "#ffe08a",
+      "dark": "#25304f",
+      "accent": "#e0911f",
+      "buddy": "Kubi",
+      "buddySpecies": "Burung pelatuk bertopi proyek kuning",
+      "cost": 18,
+      "release": "1.17",
+      "wilayah": "Kota Menara",
+      "pengantar": "Kubi ingin merancang kota ramah anak yang kokoh dan hemat energi. Ayo bantu menggambar denahnya!",
+      "penutup": "Jembatan dan menara Kota Menara berdiri kokoh! Kubi menari bangga di puncak menara.",
+      "lencana": "Kompas Arsitek",
+      "warnaJalur": "#facc15",
+      "tinggiJalur": [42, 28, 64, 32, 58],
+      "routeKind": "blueprint",
+      "icon": "drafting-compass",
+      "stops": [
+        {
+          "id": "angka",
+          "judul": "Jembatan Lengkung",
+          "aset": "arsitek-angka.webp",
+          "latihan": "BK-JELAJAH-ARSITEK-ANGKA",
+          "mapel": "Matematika",
+          "misi": "Ukur panjang, sudut, luas, skala, dan volume bangun ruang.",
+          "temuan": "Penggaris Emas"
+        },
+        {
+          "id": "kata",
+          "judul": "Menara Bangun Ruang",
+          "aset": "arsitek-kata.webp",
+          "latihan": "BK-JELAJAH-ARSITEK-KATA",
+          "mapel": "Bahasa Indonesia",
+          "misi": "Pahami petunjuk denah, deskripsi bangunan, dan usulan kota hijau.",
+          "temuan": "Gulungan Denah"
+        },
+        {
+          "id": "explorer",
+          "judul": "Taman Simetri",
+          "aset": "arsitek-explorer.webp",
+          "latihan": "BK-JELAJAH-ARSITEK-EXPLORER",
+          "mapel": "Bahasa Inggris",
+          "misi": "Gunakan kosakata bentuk, ruang, arah, dan desain hijau dalam bahasa Inggris.",
+          "temuan": "Ubin Simetri"
+        },
+        {
+          "id": "sains",
+          "judul": "Studio Denah & Skala",
+          "aset": "arsitek-sains.webp",
+          "latihan": "BK-JELAJAH-ARSITEK-SAINS",
+          "mapel": "IPAS",
+          "misi": "Uji kekuatan bahan, keseimbangan jembatan, dan cahaya hemat energi.",
+          "temuan": "Panel Surya Mini"
+        },
+        {
+          "id": "harmoni",
+          "judul": "Rumah Hemat Energi",
+          "aset": "arsitek-harmoni.webp",
+          "latihan": "BK-JELAJAH-ARSITEK-HARMONI",
+          "mapel": "Pendidikan Pancasila",
+          "misi": "Rancang fasilitas umum yang ramah difabel, aman, dan adil bagi semua warga.",
+          "temuan": "Kunci Kota Hijau"
+        }
+      ],
+      "finale": {
+        "judul": "Bangun Jembatan Kota Menara",
+        "mekanik": "Susun 4 segmen jembatan lengkung & panel surya sesuai keseimbangan beban dan simetri bersama Kubi agar kereta kota dapat melintas aman.",
+        "penutup": "Jembatan Kota Menara berdiri kokoh dan seluruh lampu taman menyala hemat energi!"
+      },
+      "cerita7Bab": {
+        "judul": "Denah Kota Ramah Anak",
+        "simbolLangit": "△",
+        "kenangan": "Kompas Arsitek",
+        "bab": [
+          "Kubi membawa gulungan cetak biru besar, tetapi potongan denah jembatan dan taman hilang tersebar di Kota Menara!",
+          "Di Jembatan Lengkung, Koko menghitung ulang panjang tiang penyangga agar jembatan tidak miring.",
+          "Di Menara Bangun Ruang, Kubi menemukan catatan deskripsi ruang baca yang terang dan sejuk.",
+          "Di Taman Simetri, pola ubin kanan dan kiri akhirnya tersusun serasi tanpa celah.",
+          "Di Studio Denah & Skala, Koko memilih bahan kuat dan atap panel surya untuk menghemat listrik.",
+          "Rumah Hemat Energi kini punya jalur landai yang ramah semua warga. Ayo rangkai jembatan terakhir bersama Kubi!",
+          "Kota Menara kini terang, kokoh, dan ramah untuk semua anak! Kubi memberi hormat arsitek untukmu."
+        ]
+      }
+    },
+    {
+      "id": "koki",
+      "name": "Koki",
+      "costume": "Koko Koki",
+      "title": "Aroma Nusantara",
+      "desc": "Petikan akustik hangat, gendang ringan, dan ritme ceria dapur festival kuliner.",
+      "light": "#ffb58a",
+      "dark": "#4d1f1c",
+      "accent": "#e85d2a",
+      "buddy": "Cici",
+      "buddySpecies": "Kucing kecil bercelemek dan topi chef putih",
+      "cost": 18,
+      "release": "1.17",
+      "wilayah": "Dapur Nusantara",
+      "pengantar": "Cici menyiapkan festival makanan sehat Nusantara, tetapi resep dan takarannya perlu diperiksa!",
+      "penutup": "Hidangan Dapur Nusantara harum dan bergizi! Cici mengajak semua sahabat makan bersama.",
+      "lencana": "Sendok Emas",
+      "warnaJalur": "#fb923c",
+      "tinggiJalur": [58, 32, 62, 28, 46],
+      "routeKind": "spice",
+      "icon": "chef-hat",
+      "stops": [
+        {
+          "id": "angka",
+          "judul": "Pasar Takaran & Pecahan",
+          "aset": "koki-angka.webp",
+          "latihan": "BK-JELAJAH-KOKI-ANGKA",
+          "mapel": "Matematika",
+          "misi": "Hitung takaran gram, pecahan adonan, perbandingan resep, dan anggaran belanja.",
+          "temuan": "Gelas Takar"
+        },
+        {
+          "id": "kata",
+          "judul": "Kebun Rempah",
+          "aset": "koki-kata.webp",
+          "latihan": "BK-JELAJAH-KOKI-KATA",
+          "mapel": "Bahasa Indonesia",
+          "misi": "Pahami teks prosedur resep, asal rempah Nusantara, dan label kemasan pangan.",
+          "temuan": "Buku Resep"
+        },
+        {
+          "id": "explorer",
+          "judul": "Dapur Fermentasi",
+          "aset": "koki-explorer.webp",
+          "latihan": "BK-JELAJAH-KOKI-EXPLORER",
+          "mapel": "Bahasa Inggris",
+          "misi": "Pelajari kosakata bahan makanan, rasa, dan langkah memasak dalam bahasa Inggris.",
+          "temuan": "Toples Ragi"
+        },
+        {
+          "id": "sains",
+          "judul": "Oven Perubahan Wujud",
+          "aset": "koki-sains.webp",
+          "latihan": "BK-JELAJAH-KOKI-SAINS",
+          "mapel": "IPAS",
+          "misi": "Amati mencair, menguap, perpindahan kalor, dan fermentasi pangan sehat.",
+          "temuan": "Termometer Dapur"
+        },
+        {
+          "id": "harmoni",
+          "judul": "Meja Pesta Gizi",
+          "aset": "koki-harmoni.webp",
+          "latihan": "BK-JELAJAH-KOKI-HARMONI",
+          "mapel": "Pendidikan Pancasila",
+          "misi": "Biasakan tidak membuang makanan, menghargai petani, dan menghormati selera teman.",
+          "temuan": "Serbet Batik"
+        }
+      ],
+      "finale": {
+        "judul": "Pesta Masak Sehat Nusantara",
+        "mekanik": "Rakit 3 hidangan sehat sesuai takaran pecahan & urutan langkah resep bersama Cici sebelum bel festival berbunyi.",
+        "penutup": "Aroma harum memenuhi Dapur Nusantara! Semua tamu menikmati hidangan sehat tanpa sisa terbuang."
+      },
+      "cerita7Bab": {
+        "judul": "Resep Rahasia Pesta Gizi",
+        "simbolLangit": "✿",
+        "kenangan": "Sendok Emas",
+        "bab": [
+          "Festival Dapur Nusantara tinggal sebentar lagi, tetapi halaman buku resep sehat Cici tertukar!",
+          "Di Pasar Takaran & Pecahan, Koko menimbang tepung dan buah dengan takaran yang pas.",
+          "Di Kebun Rempah, harum kunyit, jahe, dan kayu manis menuntun Cici menemukan halaman prosedur.",
+          "Di Dapur Fermentasi, Cici melihat adonan roti dan tempe mengembang alami berkat mikroba baik.",
+          "Di Oven Perubahan Wujud, Koko mengatur panas agar mentega meleleh lembut tanpa gosong.",
+          "Meja Pesta Gizi sudah tertata rapi untuk semua teman. Ayo selesaikan masakan puncak bersama Cici!",
+          "Ting! Hidangan sehat Nusantara siap dinikmati bersama. Cici menghadiahkan Sendok Emas untukmu!"
+        ]
+      }
+    },
+    {
+      "id": "detektif",
+      "name": "Detektif",
+      "costume": "Koko Detektif",
+      "title": "Jejak Misteri",
+      "desc": "Pizzicato ringan penuh rasa ingin tahu, bass hangat, dan denting kaca pembesar.",
+      "light": "#c8b8ff",
+      "dark": "#1f193e",
+      "accent": "#7c5cff",
+      "buddy": "Lupi",
+      "buddySpecies": "Burung hantu kecil berkacamata pembesar dan syal kotak",
+      "cost": 20,
+      "release": "1.17",
+      "wilayah": "Kota Misteri",
+      "pengantar": "Lima teka-teki seru muncul di Kota Misteri! Amati setiap petunjuk bersama Lupi untuk menemukan jawabannya.",
+      "penutup": "Semua teka-teki Kota Misteri terpecahkan berkat pengamatan cermatmu bersama Lupi!",
+      "lencana": "Kaca Pembesar Emas",
+      "warnaJalur": "#a78bfa",
+      "tinggiJalur": [30, 60, 34, 66, 36],
+      "routeKind": "clue",
+      "icon": "search",
+      "specialMode": "detective-clues",
+      "stops": [
+        {
+          "id": "angka",
+          "judul": "Kasus Jejak Angka",
+          "aset": "detektif-angka.webp",
+          "latihan": "BK-JELAJAH-DETEKTIF-ANGKA",
+          "mapel": "Matematika",
+          "misi": "Pecahkan kode bilangan, pola angka, dan deduksi waktu kejadian.",
+          "temuan": "Sandi Angka"
+        },
+        {
+          "id": "kata",
+          "judul": "Misteri Pesan Rahasia",
+          "aset": "detektif-kata.webp",
+          "latihan": "BK-JELAJAH-DETEKTIF-KATA",
+          "mapel": "Bahasa Indonesia",
+          "misi": "Temukan petunjuk tersembunyi dan cocokkan kesaksian dalam catatan kasus.",
+          "temuan": "Surat Rahasia"
+        },
+        {
+          "id": "explorer",
+          "judul": "Ruang Sidik Benda",
+          "aset": "detektif-explorer.webp",
+          "latihan": "BK-JELAJAH-DETEKTIF-EXPLORER",
+          "mapel": "Bahasa Inggris",
+          "misi": "Tebak benda dan pelaku dari teka-teki singkat berbahasa Inggris.",
+          "temuan": "Kartu Sidik"
+        },
+        {
+          "id": "sains",
+          "judul": "Teka-Teki Jam Hilang",
+          "aset": "detektif-sains.webp",
+          "latihan": "BK-JELAJAH-DETEKTIF-SAINS",
+          "mapel": "IPAS",
+          "misi": "Selidiki bukti sains seperti bayangan, magnet, lakmus, dan jejak bahan.",
+          "temuan": "Lampu UV Mini"
+        },
+        {
+          "id": "harmoni",
+          "judul": "Brankas Logika",
+          "aset": "detektif-harmoni.webp",
+          "latihan": "BK-JELAJAH-DETEKTIF-HARMONI",
+          "mapel": "Pendidikan Pancasila",
+          "misi": "Periksa fakta sebelum menuduh, jaga kejujuran, dan ambil keputusan yang adil.",
+          "temuan": "Lencana Adil"
+        }
+      ],
+      "finale": {
+        "judul": "Buka Brankas Kota Misteri",
+        "mekanik": "Papan Kasus Besar: eliminasi 3 tersangka/benda berdasarkan 3 kartu bukti (waktu jam, sifat bahan, dan pola kode) untuk membuka brankas piala kota yang hilang bersama Lupi.",
+        "penutup": "Klik! Brankas terbuka dan piala festival sekolah kembali aman! Lupi menobatkanmu Detektif Bintang."
+      },
+      "cerita7Bab": {
+        "judul": "Misteri Piala Festival yang Hilang",
+        "simbolLangit": "◈",
+        "kenangan": "Kaca Pembesar Emas",
+        "bab": [
+          "Lupi terbang membawa kabar: Piala Festival Kota Misteri lenyap, menyisakan lima kartu petunjuk berkilau!",
+          "Di Kasus Jejak Angka, Koko memecahkan urutan nomor loker tempat petunjuk pertama disimpan.",
+          "Di Misteri Pesan Rahasia, sebuah catatan saksi menyingkap arah langkah menuju taman kota.",
+          "Di Ruang Sidik Benda, Lupi menerjemahkan teka-teki berbahasa Inggris di balik label kotak.",
+          "Di Teka-Teki Jam Hilang, bukti panjang bayangan dan serpihan logam mengarah tepat ke menara jam.",
+          "Semua bukti dari Brankas Logika sudah diverifikasi adil tanpa prasangka. Ayo buka brankas terakhir bersama Lupi!",
+          "Aha! Piala Festival ternyata diamankan di brankas agar tidak kehujanan! Kota Misteri bersorak untuk ketelitianmu."
+        ]
+      }
+    }
+  ]
+}

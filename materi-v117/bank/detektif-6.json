@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-detektif-angka-6",
+    "soal": [
+      {
+        "tanya": "Kasus Jejak Angka: Brankas hanya terbuka jika dimasukkan dua bilangan prima yang hasil kalinya 35. Dua bilangan berapa itu?",
+        "opsi": [
+          "5 dan 7",
+          "3 dan 11",
+          "1 dan 35"
+        ],
+        "kunci": "5 dan 7",
+        "hint": "Cek faktor prima dari 35 (ingat 1 bukan bilangan prima).",
+        "langkah": [
+          "5 × 7 = 35, dan keduanya bilangan prima.",
+          "Kode pembukanya adalah 5 dan 7."
+        ]
+      },
+      {
+        "tanya": "Pada peta Kota Misteri berskala 1 : 50.000, jarak Pos A ke Pos B adalah 4 cm. Berapa kilometer jarak aslinya?",
+        "opsi": [
+          "20 km",
+          "2 km",
+          "0,2 km"
+        ],
+        "kunci": "2 km",
+        "hint": "4 × 50.000 = 200.000 cm; ingat 1 km = 100.000 cm.",
+        "langkah": [
+          "200.000 ÷ 100.000 = 2 km.",
+          "Jarak sebenarnya adalah 2 km."
+        ]
+      },
+      {
+        "tanya": "Teka-Teki Jam Hilang: Tepat pukul 03.00, berapa derajat sudut terkecil yang dibentuk jarum merah (jam) dan jarum biru (menit)?",
+        "opsi": [
+          "60°",
+          "120°",
+          "90°"
+        ],
+        "kunci": "90°",
+        "hint": "Satu putaran 360° dibagi 12 angka = 30° per angka; pukul 03.00 berjarak 3 angka.",
+        "langkah": [
+          "3 × 30° = 90° (sudut siku-siku).",
+          "Sudut kedua jarum adalah 90°."
+        ]
+      },
+      {
+        "tanya": "Rata-rata dari 4 angka kode brankas adalah 15. Jika tiga angka sudah diketahui (12, 18, 14), berapa angka keempatnya?",
+        "opsi": [
+          "16",
+          "15",
+          "18"
+        ],
+        "kunci": "16",
+        "hint": "Jumlah total 4 angka = 4 × 15 = 60; kurangkan dengan (12 + 18 + 14).",
+        "langkah": [
+          "12 + 18 + 14 = 44; angka keempat = 60 − 44 = 16.",
+          "Angka keempat adalah 16."
+        ]
+      },
+      {
+        "tanya": "Di amplop ada 10 kartu bernomor 1–10. Jika Lupi mengambil 1 kartu acak, berapa persen peluang terambil kartu kelipatan 3?",
+        "opsi": [
+          "20%",
+          "30%",
+          "40%"
+        ],
+        "kunci": "30%",
+        "hint": "Kelipatan 3 dari 1 sampai 10 adalah 3, 6, dan 9 (ada 3 kartu).",
+        "langkah": [
+          "3/10 × 100% = 30%.",
+          "Peluangnya adalah 30%."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-kata-6",
+    "soal": [
+      {
+        "tanya": "Dua kotak (Emas dan Perak) menyimpan 1 piala. Tulisan di Kotak Emas berbunyi 'Piala ada di Kotak Perak' dan dipastikan SALAH. Di mana piala itu?",
+        "opsi": [
+          "Di Kotak Perak",
+          "Di luar kota",
+          "Di Kotak Emas"
+        ],
+        "kunci": "Di Kotak Emas",
+        "hint": "Jika pernyataan 'di Kotak Perak' salah, maka piala bukan di Kotak Perak.",
+        "langkah": [
+          "Karena hanya ada dua kotak, piala pasti berada di Kotak Emas.",
+          "Logika negasi langsung memecahkan kasus!"
+        ]
+      },
+      {
+        "tanya": "Mengapa catatan saksi 'Saya melihat anak memakai kacamata dari jendela' dianggap ambigu (bermakna ganda)?",
+        "opsi": [
+          "Tidak jelas apakah saksi melihat dari jendela atau anak itu sedang melihat dari jendela",
+          "Karena kata jendela tidak baku",
+          "Karena kalimatnya terlalu panjang"
+        ],
+        "kunci": "Tidak jelas apakah saksi melihat dari jendela atau anak itu sedang melihat dari jendela",
+        "hint": "Letak keterangan 'dari jendela' bisa merujuk pada subjek 'saya' atau 'anak'.",
+        "langkah": [
+          "Memperjelas susunan kalimat penting agar laporan kasus tidak membingungkan.",
+          "Contoh jelas: 'Dari jendela, saya melihat anak berkacamata.'"
+        ]
+      },
+      {
+        "tanya": "Pesan Rahasia: Ambil huruf pertama dari tiap baris puisi: 'Bintang... / Angin... / Taman... / Untuk...'. Kata benda apa yang tersembunyi?",
+        "opsi": [
+          "BUKU",
+          "BATU",
+          "BINTANG"
+        ],
+        "kunci": "BATU",
+        "hint": "Gabungkan huruf paling kiri dari keempat baris: B - A - T - U.",
+        "langkah": [
+          "Terbentuk kata BATU.",
+          "Cek petunjuk di bawah batu taman!"
+        ]
+      },
+      {
+        "tanya": "Dalam penyelidikan, mengapa pernyataan 'Lampu taman padam karena bangku dicat biru' termasuk penalaran keliru?",
+        "opsi": [
+          "Karena warna biru terlalu gelap",
+          "Karena lampu selalu menyala selamanya",
+          "Tidak ada hubungan sebab-akibat antara warna cat bangku dan aliran listrik lampu"
+        ],
+        "kunci": "Tidak ada hubungan sebab-akibat antara warna cat bangku dan aliran listrik lampu",
+        "hint": "Dua peristiwa yang terjadi bersamaan belum tentu saling menyebabkan.",
+        "langkah": [
+          "Detektif memeriksa kabel, sakelar, dan bohlam, bukan warna cat bangku.",
+          "Ini melatih berpikir kritis."
+        ]
+      },
+      {
+        "tanya": "Padanan kata bahasa Indonesia yang paling tepat untuk istilah 'investigasi' adalah apa?",
+        "opsi": [
+          "Penyelidikan",
+          "Perayaan",
+          "Pengabaian"
+        ],
+        "kunci": "Penyelidikan",
+        "hint": "Investigasi dilakukan untuk mengumpulkan bukti dan mengungkap fakta.",
+        "langkah": [
+          "'Penyelidikan' adalah padanan tepat untuk investigasi.",
+          "Koko dan Lupi melakukan penyelidikan teliti."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-explorer-6",
+    "soal": [
+      {
+        "tanya": "Read the alibi: The trophy vanished between 14:00 and 14:30. Dito's stamped ticket shows he rode a bus from 13:45 to 14:40. What does this prove?",
+        "opsi": [
+          "Dito definitely moved the trophy at 14:15",
+          "Dito has a valid alibi during the entire time window",
+          "The bus arrived at 13:00"
+        ],
+        "kunci": "Dito has a valid alibi during the entire time window",
+        "hint": "Compare 14:00–14:30 against Dito's bus ride 13:45–14:40.",
+        "langkah": [
+          "14:00–14:30 falls completely inside Dito's bus ride.",
+          "Dito is cleared by evidence."
+        ]
+      },
+      {
+        "tanya": "Science Riddle: 'I am invisible, I pull falling balls to the ground, and I am weaker on the Moon.' What am I?",
+        "opsi": [
+          "Electricity",
+          "Sound",
+          "Gravity"
+        ],
+        "kunci": "Gravity",
+        "hint": "Think of the falling-ball studio comparing Earth, Moon, and Mars.",
+        "langkah": [
+          "'Gravity' (gravitasi) pulls objects downward and is smaller on the Moon.",
+          "The answer is Gravity."
+        ]
+      },
+      {
+        "tanya": "In detective English, what is the meaning of the word 'evidence'?",
+        "opsi": [
+          "Bukti nyata pendukung penyelidikan",
+          "Tebakan acak tanpa dasar",
+          "Hadiah lomba"
+        ],
+        "kunci": "Bukti nyata pendukung penyelidikan",
+        "hint": "Detectives gather evidence before making conclusions.",
+        "langkah": [
+          "'Evidence' means bukti.",
+          "Footprints and timestamps are physical evidence."
+        ]
+      },
+      {
+        "tanya": "Mystery Note: The lost diary is in Locker A, B, or C. It is not in A, and C contains only basketballs. Which locker holds the diary?",
+        "opsi": [
+          "Locker A",
+          "Locker B",
+          "Locker C"
+        ],
+        "kunci": "Locker B",
+        "hint": "Rule out A and C based on the clues.",
+        "langkah": [
+          "Locker B is the only remaining option.",
+          "Check Locker B!"
+        ]
+      },
+      {
+        "tanya": "Which sentence correctly reports a clue found yesterday in passive voice?",
+        "opsi": [
+          "A hidden letter were discover under the bench.",
+          "A hidden letter discovered itself under the bench.",
+          "A hidden letter was discovered under the wooden bench."
+        ],
+        "kunci": "A hidden letter was discovered under the wooden bench.",
+        "hint": "Singular 'A hidden letter' + past passive requires 'was + Verb 3 (discovered)'.",
+        "langkah": [
+          "Option 1 is grammatically accurate and clear.",
+          "Reports often use passive voice to focus on evidence."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-sains-6",
+    "soal": [
+      {
+        "tanya": "Bukti foto di Kota Misteri memperlihatkan siang hari mendadak gelap dan piringan Matahari tertutup total oleh Bulan. Peristiwa alam apakah yang terekam?",
+        "opsi": [
+          "Gerhana Matahari Total",
+          "Gerhana Bulan Sebagian",
+          "Pelangi Malam"
+        ],
+        "kunci": "Gerhana Matahari Total",
+        "hint": "Peristiwa ini terjadi saat Bulan berada tepat di antara Matahari dan Bumi serta menutupi penuh cahayanya.",
+        "langkah": [
+          "Posisi segarisnya adalah Matahari – Bulan – Bumi.",
+          "Korona Matahari tampak di sekelilingnya."
+        ]
+      },
+      {
+        "tanya": "Kasus Listrik: Pada rangkaian paralel dengan 2 lampu utuh, tiba-tiba L1 dan L2 padam BERSAMAAN. Bagian mana yang paling mungkin terputus?",
+        "opsi": [
+          "Hanya cabang khusus L1 saja",
+          "Sakelar utama atau jalur kabel utama dari baterai",
+          "Hanya kaca luar bohlam L2"
+        ],
+        "kunci": "Sakelar utama atau jalur kabel utama dari baterai",
+        "hint": "Jika hanya satu cabang putus, lampu cabang lain tetap menyala.",
+        "langkah": [
+          "Padam bersamaan berarti arus terputus di jalur induk atau sumber/sakelar utama.",
+          "Analisis rangkaian memecahkan kasus!"
+        ]
+      },
+      {
+        "tanya": "Teka-teki gravitasi: Sebuah benda bermassa 6 kg dibawa dari Bumi ke Bulan. Pernyataan ilmiah mana yang benar?",
+        "opsi": [
+          "Massanya hilang menjadi 0 kg",
+          "Beratnya menjadi enam kali lebih besar",
+          "Massanya tetap 6 kg, tetapi beratnya menjadi jauh lebih kecil (~1/6 berat di Bumi)"
+        ],
+        "kunci": "Massanya tetap 6 kg, tetapi beratnya menjadi jauh lebih kecil (~1/6 berat di Bumi)",
+        "hint": "Massa adalah jumlah materi (tetap di mana pun), sedangkan berat dipengaruhi gravitasi (W = m × g).",
+        "langkah": [
+          "Karena gravitasi Bulan sekitar 1/6 Bumi, beratnya menyusut namun massanya tetap 6 kg.",
+          "Konsep massa vs berat sangat penting."
+        ]
+      },
+      {
+        "tanya": "Uji forensik mini: Sebuah koin logam bermassa 54 gram memiliki volume 20 cm³. Dengan melihat tabel (Aluminium 2,7 g/cm³; Besi 7,9 g/cm³; Emas 19,3 g/cm³), logam apakah koin itu?",
+        "opsi": [
+          "Aluminium",
+          "Emas",
+          "Besi"
+        ],
+        "kunci": "Aluminium",
+        "hint": "Hitung massa jenis ρ = massa ÷ volume = 54 ÷ 20.",
+        "langkah": [
+          "54 ÷ 20 = 2,7 g/cm³, persis cocok dengan aluminium.",
+          "Jadi koin bukti terbuat dari aluminium."
+        ]
+      },
+      {
+        "tanya": "Kabel bel brankas putus dan hanya ada 3 benda di saku Lupi: kawat tembaga, pita karet, dan batang kaca. Mana yang dapat mengalirkan arus listrik?",
+        "opsi": [
+          "Pita karet",
+          "Kawat tembaga",
+          "Batang kaca"
+        ],
+        "kunci": "Kawat tembaga",
+        "hint": "Pilih bahan konduktor listrik (logam).",
+        "langkah": [
+          "Tembaga adalah konduktor listrik sangat baik, sedangkan karet dan kaca adalah isolator.",
+          "Bel brankas pun kembali berbunyi."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-harmoni-6",
+    "soal": [
+      {
+        "tanya": "Brankas Logika: Sebuah video viral hanya menampilkan 5 detik potongan kejadian tanpa konteks utuh. Apa sikap bijak sebelum berkomentar atau membagikan?",
+        "opsi": [
+          "Langsung menulis komentar marah di kolom komentar",
+          "Membagikannya agar semakin banyak yang ikut marah",
+          "Mencari informasi utuh dari sumber kredibel dan menahan diri agar tidak menghakimi"
+        ],
+        "kunci": "Mencari informasi utuh dari sumber kredibel dan menahan diri agar tidak menghakimi",
+        "hint": "Potongan video sering menyesatkan opini publik.",
+        "langkah": [
+          "Memeriksa konteks utuh mencegah fitnah digital dan perundungan siber.",
+          "Warga digital bijak selalu saring sebelum sharing."
+        ]
+      },
+      {
+        "tanya": "Mengapa setiap orang yang diduga melanggar aturan tetap berhak diberi kesempatan menyampaikan pembelaan dan penjelasan?",
+        "opsi": [
+          "Menjamin proses yang adil dan mencegah hukuman salah sasaran",
+          "Supaya aturan tidak berlaku lagi",
+          "Agar pemeriksaan berjalan tanpa bukti"
+        ],
+        "kunci": "Menjamin proses yang adil dan mencegah hukuman salah sasaran",
+        "hint": "Mendengar kedua pihak adalah prinsip dasar keadilan di negara hukum.",
+        "langkah": [
+          "Penjelasan dan bukti lengkap menghasilkan keputusan yang adil dan mendidik.",
+          "Keadilan melindungi semua warga."
+        ]
+      },
+      {
+        "tanya": "Menyalin karya tulis orang lain tanpa menyebut sumber dan mengakuinya sebagai buatan sendiri disebut pelanggaran apa?",
+        "opsi": [
+          "Kolaborasi resmi",
+          "Plagiarisme (plagiat)",
+          "Kreativitas orisinal"
+        ],
+        "kunci": "Plagiarisme (plagiat)",
+        "hint": "Kejujuran ilmiah menuntut pengakuan atas karya orang lain.",
+        "langkah": [
+          "Plagiarisme melanggar etika akademik dan hak cipta.",
+          "Menulis dengan ide sendiri jauh lebih terhormat."
+        ]
+      },
+      {
+        "tanya": "Aksi sukarela warga membersihkan coretan vandalisme di dinding museum kota mencerminkan sikap apa?",
+        "opsi": [
+          "Sikap acuh tak acuh",
+          "Dukungan terhadap perusakan fasilitas",
+          "Kepedulian terhadap ruang publik dan tanggung jawab warga negara"
+        ],
+        "kunci": "Kepedulian terhadap ruang publik dan tanggung jawab warga negara",
+        "hint": "Merawat fasilitas umum berarti menjaga kenyamanan bersama.",
+        "langkah": [
+          "Inisiatif positif menginspirasi masyarakat lain ikut menjaga kota.",
+          "Kota pun kembali indah."
+        ]
+      },
+      {
+        "tanya": "Jika kamu menyadari papan skor salah mencatat poin yang menguntungkan timmu sendiri, tindakan sportif yang paling mulia adalah apa?",
+        "opsi": [
+          "Segera memberi tahu wasit/pencatat agar skor diperbaiki sesuai kenyataan",
+          "Diam saja mumpung tim sendiri diuntungkan",
+          "Menyuruh teman menutup papan skor"
+        ],
+        "kunci": "Segera memberi tahu wasit/pencatat agar skor diperbaiki sesuai kenyataan",
+        "hint": "Integritas diuji justru ketika kejujuran tidak menguntungkan diri sendiri secara instan.",
+        "langkah": [
+          "Mengoreksi skor menunjukkan karakter ksatria dan hormat pada lawan.",
+          "Kemenangan jujur jauh lebih bernilai."
+        ]
+      }
+    ]
+  }
+]

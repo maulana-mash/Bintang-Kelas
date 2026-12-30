@@ -8,7 +8,7 @@ const bridgeMock = require('./bridge-mock.cjs');
 
 const root = path.resolve(__dirname, '..');
 const wwwDir = path.join(root, 'www');
-const outDir = path.join(root, 'artifacts', 'Bintang-Kelas-v1.15.0', '04_PDF_QA');
+const outDir = path.join(root, 'artifacts', 'v2-work', '04_PDF_QA');
 const shotDir = path.join(outDir, 'screenshot');
 fs.mkdirSync(shotDir, { recursive: true });
 
@@ -227,13 +227,13 @@ async function seedAndOpenReport(page, url, state, withNative = false) {
       });
       const dashText = await page.locator('#parentReportSheet').innerText();
       assert.ok(dashText.includes('54') && dashText.includes('28'), 'Dashboard harus tampilkan 54 Bintang rapor dan 28 Saldo kostum');
-      assert.ok(dashText.includes('13/13'), 'Dashboard harus tampilkan 13/13 medali');
+      assert.ok(dashText.includes('13/17'), 'Dashboard harus tampilkan 13/17 medali');
       const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#savePdfBtn')]);
       const fp = path.join(outDir, 'rapor-saldo-berbeda.pdf');
       await dl.saveAs(fp);
       const info = inspectPdfBuffer(
         fs.readFileSync(fp),
-        ['Raka Juara', 'Bintang rapor (54)', 'Saldo kostum (28, terpakai 26)', '13/13'],
+        ['Raka Juara', 'Bintang rapor (54)', 'Saldo kostum (28, terpakai 26)', '13/17'],
         2,
       );
       await page.screenshot({ path: path.join(shotDir, '06-07-09-saldo-54-28-medali-13.png') });

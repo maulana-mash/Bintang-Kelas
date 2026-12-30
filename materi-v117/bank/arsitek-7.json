@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-arsitek-angka-7",
+    "soal": [
+      {
+        "tanya": "Denah sebuah gedung sekolah memiliki skala 1 : 250. Jika ukuran ruang kelas pada denah 3,2 cm × 2,8 cm, berapa luas kelas sebenarnya?",
+        "opsi": [
+          "8,96 m²",
+          "22,4 m²",
+          "56 m²"
+        ],
+        "kunci": "56 m²",
+        "hint": "Ubah dulu panjang dan lebar ke meter: kalikan 250 lalu bagi 100.",
+        "langkah": [
+          "Panjang = 3,2 × 2,5 = 8 m; Lebar = 2,8 × 2,5 = 7 m; Luas = 8 × 7 = 56 m².",
+          "Luas kelas sebenarnya adalah 56 m²."
+        ]
+      },
+      {
+        "tanya": "Dua sudut yang saling berpelurus pada sambungan rangka jembatan besarnya 3x° dan 2x°. Berapa besar sudut yang lebih kecil?",
+        "opsi": [
+          "72°",
+          "108°",
+          "36°"
+        ],
+        "kunci": "72°",
+        "hint": "Jumlah dua sudut berpelurus adalah 180°, jadi 3x + 2x = 180.",
+        "langkah": [
+          "5x = 180 → x = 36°; sudut kecil = 2 × 36° = 72°.",
+          "Besar sudut yang lebih kecil adalah 72°."
+        ]
+      },
+      {
+        "tanya": "Perbandingan panjang, lebar, dan tinggi sebuah ruangan adalah 4 : 3 : 2. Jika tingginya 3 meter, berapa meter panjang ruangan itu?",
+        "opsi": [
+          "4,5 meter",
+          "6 meter",
+          "8 meter"
+        ],
+        "kunci": "6 meter",
+        "hint": "2 bagian = 3 m, berarti 1 bagian = 1,5 m; kalikan dengan 4.",
+        "langkah": [
+          "Panjang = (4/2) × 3 = 6 meter.",
+          "Panjang ruangan adalah 6 meter."
+        ]
+      },
+      {
+        "tanya": "Pekerjaan mengecat taman kota selesai dalam 12 hari oleh 4 pekerja. Jika dikerjakan 6 pekerja berkecepatan sama, berapa hari selesai?",
+        "opsi": [
+          "18 hari",
+          "6 hari",
+          "8 hari"
+        ],
+        "kunci": "8 hari",
+        "hint": "Ini perbandingan berbalik nilai: makin banyak pekerja, makin singkat waktunya.",
+        "langkah": [
+          "12 × 4 = 48 hari-orang; 48 ÷ 6 = 8 hari.",
+          "Pekerjaan selesai dalam 8 hari."
+        ]
+      },
+      {
+        "tanya": "Sebuah ubin berbentuk trapesium memiliki sisi sejajar 12 cm dan 18 cm serta tinggi 8 cm. Berapa luas satu ubin tersebut?",
+        "opsi": [
+          "120 cm²",
+          "240 cm²",
+          "96 cm²"
+        ],
+        "kunci": "120 cm²",
+        "hint": "Luas trapesium = 1/2 × (jumlah sisi sejajar) × tinggi.",
+        "langkah": [
+          "1/2 × (12 + 18) × 8 = 15 × 8 = 120 cm².",
+          "Luas satu ubin trapesium adalah 120 cm²."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-kata-7",
+    "soal": [
+      {
+        "tanya": "Bacalah teks deskripsi: 'Fasad perpustakaan kota memadukan kisi-kisi kayu jati dengan kaca lebar yang menghadap taman.' Arti kata 'fasad' dalam arsitektur adalah apa?",
+        "opsi": [
+          "Pondasi paling dalam di tanah",
+          "Bagian muka atau sisi luar depan bangunan",
+          "Atap bagian belakang gudang"
+        ],
+        "kunci": "Bagian muka atau sisi luar depan bangunan",
+        "hint": "Fasad adalah tampilan luar bangunan yang pertama kali terlihat.",
+        "langkah": [
+          "Kisi kayu dan kaca menjadi ciri wajah depan perpustakaan tersebut.",
+          "Kosakata ini sering muncul di ulasan bangunan."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat yang tepat menggunakan kata baku dan tanda baca untuk teks prosedur pengukuran skala?",
+        "opsi": [
+          "Ukur panjang ruangan mengunakan meteran lalu, bagi hasilnya dengan skala.",
+          "Ukurlah panjang ruangan memakai meteran; dan bagi faktor skala.",
+          "Ukur panjang ruangan menggunakan meteran, lalu bagi hasilnya dengan faktor skala."
+        ],
+        "kunci": "Ukur panjang ruangan menggunakan meteran, lalu bagi hasilnya dengan faktor skala.",
+        "hint": "Periksa ejaan 'menggunakan' (dua g) dan letak koma sebelum 'lalu'.",
+        "langkah": [
+          "Kalimat pertama baku, jelas, dan urut.",
+          "Langkah pengukuran mudah diikuti."
+        ]
+      },
+      {
+        "tanya": "Dalam laporan hasil observasi bangunan ramah lingkungan, pernyataan 'Penggunaan ventilasi silang menurunkan suhu ruang hingga 3 °C' termasuk jenis kalimat apa?",
+        "opsi": [
+          "Kalimat fakta berbasis pengukuran",
+          "Kalimat imajinasi fiksi",
+          "Kalimat tanya retoris"
+        ],
+        "kunci": "Kalimat fakta berbasis pengukuran",
+        "hint": "Terdapat angka hasil pengamatan terukur (3 °C).",
+        "langkah": [
+          "Data kuantitatif membuat laporan observasi bersifat objektif.",
+          "Pembaca mendapat bukti nyata."
+        ]
+      },
+      {
+        "tanya": "Sinonim yang paling sesuai untuk kata 'efisien' dalam kalimat 'Tata ruang yang efisien mengurangi lahan terbuang' adalah apa?",
+        "opsi": [
+          "Sangat rumit dan mahal",
+          "Tepat guna dan hemat",
+          "Berlebihan tanpa batas"
+        ],
+        "kunci": "Tepat guna dan hemat",
+        "hint": "Efisien berarti mencapai hasil optimal tanpa pemborosan.",
+        "langkah": [
+          "'Tepat guna dan hemat' paling tepat menggambarkan efisiensi ruang.",
+          "Desain pun menjadi fungsional."
+        ]
+      },
+      {
+        "tanya": "Pada teks tanggapan terhadap desain taman kota baru, urutan struktur yang benar adalah apa?",
+        "opsi": [
+          "Penilaian → daftar pustaka → judul",
+          "Orientasi → klimaks → koda",
+          "Konteks → deskripsi → penilaian"
+        ],
+        "kunci": "Konteks → deskripsi → penilaian",
+        "hint": "Teks tanggapan mengenalkan objek, menjabarkan ciri, lalu memberi evaluasi.",
+        "langkah": [
+          "Struktur konteks–deskripsi–penilaian membuat kritik atau pujian terarah.",
+          "Masukan pun bersifat membangun."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-explorer-7",
+    "soal": [
+      {
+        "tanya": "Read the note: 'A blueprint uses a ratio called scale so large buildings fit accurately on a single sheet of paper.' Why do architects use scale?",
+        "opsi": [
+          "Agar bangunan besar dapat digambar akurat pada selembar kertas",
+          "Agar gambar tidak perlu diukur lagi",
+          "Supaya kertas menjadi lebih berat"
+        ],
+        "kunci": "Agar bangunan besar dapat digambar akurat pada selembar kertas",
+        "hint": "Look at the clause introduced by 'so'.",
+        "langkah": [
+          "Scale shrinks real dimensions proportionally onto paper.",
+          "Builders then convert measurements back to real size."
+        ]
+      },
+      {
+        "tanya": "Complete the sentence: 'The new bridge ___ designed to resist strong winds and heavy rain.'",
+        "opsi": [
+          "are",
+          "is",
+          "be"
+        ],
+        "kunci": "is",
+        "hint": "Singular subject 'The new bridge' takes 'is' in simple present passive.",
+        "langkah": [
+          "'Is designed' means dirancang.",
+          "Correct: The new bridge is designed to resist..."
+        ]
+      },
+      {
+        "tanya": "In an architecture article: 'Bamboo grows much faster than hardwood trees, making it a sustainable building material.' Why is bamboo considered sustainable?",
+        "opsi": [
+          "Tidak bisa tumbuh di daerah tropis",
+          "Lebih berat daripada baja murni",
+          "Tumbuh jauh lebih cepat dibandingkan pohon kayu keras"
+        ],
+        "kunci": "Tumbuh jauh lebih cepat dibandingkan pohon kayu keras",
+        "hint": "Check the cause stated before 'making it...'.",
+        "langkah": [
+          "Rapid regrowth allows bamboo harvesting without depleting forests.",
+          "Indonesia has rich traditional bamboo architecture."
+        ]
+      },
+      {
+        "tanya": "Choose the best question for the answer 'The tower is 45 meters tall.':",
+        "opsi": [
+          "How tall is the tower?",
+          "How long is the river?",
+          "How many towers are blue?"
+        ],
+        "kunci": "How tall is the tower?",
+        "hint": "Use 'How tall' to ask about vertical height.",
+        "langkah": [
+          "'How tall is the tower?' matches '45 meters tall'.",
+          "The question and answer align accurately."
+        ]
+      },
+      {
+        "tanya": "What does 'eco-friendly' mean in 'Kubi promotes eco-friendly housing'?",
+        "opsi": [
+          "Sangat mahal dan boros energi",
+          "Ramah terhadap kelestarian lingkungan",
+          "Hanya terbuat dari plastik"
+        ],
+        "kunci": "Ramah terhadap kelestarian lingkungan",
+        "hint": "'Eco' refers to ecology/environment and 'friendly' means safe or caring.",
+        "langkah": [
+          "Eco-friendly means tidak merusak lingkungan.",
+          "Examples include solar panels and rainwater harvesting."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-sains-7",
+    "soal": [
+      {
+        "tanya": "Alat ukur panjang yang memiliki ketelitian hingga 0,1 mm untuk mengukur ketebalan pelat logam tipis di studio arsitek adalah apa?",
+        "opsi": [
+          "Penggaris kayu kelas",
+          "Neraca pegas",
+          "Jangka sorong"
+        ],
+        "kunci": "Jangka sorong",
+        "hint": "Penggaris biasa hanya teliti sampai 1 mm; alat ini memiliki skala nonius.",
+        "langkah": [
+          "Jangka sorong mampu mengukur diameter dalam, luar, dan ketebalan hingga 0,1 mm (atau 0,05 mm).",
+          "Hasil pengukuran teknik pun jauh lebih presisi."
+        ]
+      },
+      {
+        "tanya": "Sebuah balok kayu uji memiliki massa 600 gram dan volume 800 cm³. Berapa massa jenis kayu tersebut?",
+        "opsi": [
+          "0,75 g/cm³",
+          "1,33 g/cm³",
+          "480 g/cm³"
+        ],
+        "kunci": "0,75 g/cm³",
+        "hint": "Gunakan rumus massa jenis ρ = massa ÷ volume.",
+        "langkah": [
+          "ρ = 600 ÷ 800 = 0,75 g/cm³.",
+          "Karena lebih kecil dari massa jenis air (1 g/cm³), kayu ini mengapung."
+        ]
+      },
+      {
+        "tanya": "Mengapa jendela kaca berlapis dua dengan rongga udara di tengahnya mampu menahan panas luar lebih baik daripada kaca tunggal?",
+        "opsi": [
+          "Udara di rongga menghasilkan api",
+          "Udara yang terperangkap di rongga adalah isolator panas yang baik",
+          "Kaca ganda menarik panas dari matahari"
+        ],
+        "kunci": "Udara yang terperangkap di rongga adalah isolator panas yang baik",
+        "hint": "Udara diam sangat lambat menghantarkan panas secara konduksi.",
+        "langkah": [
+          "Lapisan udara di antara dua kaca menghambat panas masuk ke ruangan.",
+          "Energi pendingin ruangan pun lebih hemat."
+        ]
+      },
+      {
+        "tanya": "Sebuah balok baja sepanjang 2 meter dipanaskan sehingga suhunya naik 50 °C (koefisien muai panjang α = 0,000012 /°C). Berapa pertambahan panjangnya?",
+        "opsi": [
+          "12 mm",
+          "0,12 mm",
+          "1,2 mm"
+        ],
+        "kunci": "1,2 mm",
+        "hint": "ΔL = L₀ × α × ΔT = 2.000 mm × 0,000012 × 50.",
+        "langkah": [
+          "2.000 × 0,0006 = 1,2 mm.",
+          "Pertambahan panjang baja adalah 1,2 mm."
+        ]
+      },
+      {
+        "tanya": "Dalam analisis dampak pembangunan kota, perubahan lahan sawah menjadi beton rapat paling langsung memengaruhi siklus air pada tahap apa?",
+        "opsi": [
+          "Berkurangnya infiltrasi (peresapan air ke dalam tanah)",
+          "Hilangnya proses penguapan laut",
+          "Berhentinya angin di atmosfer"
+        ],
+        "kunci": "Berkurangnya infiltrasi (peresapan air ke dalam tanah)",
+        "hint": "Permukaan beton kedap air menghalangi air hujan masuk ke pori tanah.",
+        "langkah": [
+          "Akibatnya aliran permukaan (runoff) meningkat dan berisiko banjir.",
+          "Solusinya adalah ruang terbuka hijau dan sumur resapan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-harmoni-7",
+    "soal": [
+      {
+        "tanya": "Dalam merancang ruang terbuka publik, pemerintah melibatkan forum anak daerah untuk mengusulkan zona aman bermain. Nilai demokrasi apa yang tampak?",
+        "opsi": [
+          "Keputusan tertutup tanpa transparansi",
+          "Partisipasi warga tanpa memandang usia",
+          "Pembatasan suara generasi muda"
+        ],
+        "kunci": "Partisipasi warga tanpa memandang usia",
+        "hint": "Demokrasi menghargai aspirasi seluruh kelompok masyarakat termasuk anak.",
+        "langkah": [
+          "Forum anak membantu menghadirkan fasilitas kota yang ramah anak.",
+          "Kebijakan pun tepat sasaran."
+        ]
+      },
+      {
+        "tanya": "Mengapa penataan bangunan di sepanjang bantaran sungai harus mematuhi aturan sempadan sungai?",
+        "opsi": [
+          "Agar sungai tidak pernah terlihat warga",
+          "Hanya untuk mengurangi jumlah jembatan",
+          "Melindungi warga dari risiko banjir dan menjaga kelestarian ekosistem sungai"
+        ],
+        "kunci": "Melindungi warga dari risiko banjir dan menjaga kelestarian ekosistem sungai",
+        "hint": "Sempadan sungai berfungsi sebagai ruang resapan dan pengaman luapan air.",
+        "langkah": [
+          "Mematuhi tata ruang melindungi keselamatan jiwa serta menjaga air tetap bersih.",
+          "Ketaatan hukum mencegah bencana."
+        ]
+      },
+      {
+        "tanya": "Saat mengerjakan proyek maket kota hemat energi, satu kelompok menggunakan bahan bekas kardus dan botol secara kreatif tanpa membeli mahal. Nilai karakter apa yang menonjol?",
+        "opsi": [
+          "Kreatif, hemat, dan peduli lingkungan",
+          "Malas dan asal-asalan",
+          "Suka pamer barang mahal"
+        ],
+        "kunci": "Kreatif, hemat, dan peduli lingkungan",
+        "hint": "Kreativitas tidak harus selalu berbiaya tinggi.",
+        "langkah": [
+          "Pemanfaatan ulang limbah melatih inovasi sekaligus mengurangi sampah.",
+          "Karya pun bernilai edukatif tinggi."
+        ]
+      },
+      {
+        "tanya": "Bila melihat proyek pembangunan jalan di dekat sekolah belum memasang rambu peringatan lubang galian, langkah warga peduli adalah apa?",
+        "opsi": [
+          "Membiarkan pengendara terjatuh",
+          "Mengingatkan pelaksana proyek atau melapor ke pihak berwenang agar dipasang rambu",
+          "Mencabut batas pengaman lainnya"
+        ],
+        "kunci": "Mengingatkan pelaksana proyek atau melapor ke pihak berwenang agar dipasang rambu",
+        "hint": "Keselamatan publik di jalan raya adalah kepentingan semua orang.",
+        "langkah": [
+          "Pemasangan rambu mencegah kecelakaan siswa dan warga sekitar.",
+          "Kepedulian sosial menyelamatkan nyawa."
+        ]
+      },
+      {
+        "tanya": "Kearifan lokal masyarakat adat dalam memilih kayu secukupnya dan menanam kembali bibit pohon baru saat membangun rumah menunjukkan keseimbangan apa?",
+        "opsi": [
+          "Eksploitasi hutan tanpa batas",
+          "Penolakan terhadap kemajuan ilmu",
+          "Keseimbangan kebutuhan manusia dan kelestarian alam"
+        ],
+        "kunci": "Keseimbangan kebutuhan manusia dan kelestarian alam",
+        "hint": "Pemanfaatan sumber daya alam secara bijak menjaga keberlanjutan hutan.",
+        "langkah": [
+          "Nilai luhur Nusantara ini sejalan dengan prinsip pembangunan berkelanjutan.",
+          "Alam lestari, manusia sejahtera."
+        ]
+      }
+    ]
+  }
+]

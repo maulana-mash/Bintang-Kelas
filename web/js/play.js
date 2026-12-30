@@ -258,23 +258,6 @@ function calm() {
     matchMedia('(prefers-reduced-motion: reduce)').matches
   );
 }
-function welcomeKoko() {
-  $('#kokoWelcome')?.remove();
-  if (calm()) return;
-  const name = profile().nama || 'teman',
-    look = wallet().active;
-  const box = document.createElement('button');
-  box.id = 'kokoWelcome';
-  box.type = 'button';
-  box.className = 'galaxyStage';
-  box.dataset.look = look.id;
-  box.innerHTML = `<span class="greetArt">${img(worn(look))}${ico('star', 37)}${ico('star', 25)}${ico('star', 21)}</span><strong></strong><span>Yuk, belajar bersama Koko!</span><small>Ketuk untuk mulai</small>`;
-  $('strong', box).textContent = 'Hai, ' + name + '!';
-  document.body.append(box);
-  const dismiss = () => box.remove();
-  box.onclick = dismiss;
-  setTimeout(dismiss, 1380);
-}
 function sceneChange(id) {
   if (calm()) return;
   $('.worldSweep')?.remove();
@@ -295,6 +278,7 @@ function sceneChange(id) {
     kerajaan: 'crown',
     transportasi: 'train',
     laboratorium: 'flask-conical',
+    ...Object.fromEntries(upgradeWorlds.map(w=>[w.id,w.icon])),
   }[id] || 'star';
   wave.innerHTML = Array.from(
     { length: 18 },
@@ -492,4 +476,8 @@ export function audioPractice(worldFilter = '') {
     });
   };
   run();
+}
+
+function caseBoard200(c,state,pos){
+ return `<section class="case200"><h3>${ico('search',20)} Papan kasus · ${esc(c.judulKasus)}</h3><div>${c.petunjuk.map((text,i)=>`<details ${state.clues?.[pos]?.[i]?'open':''}><summary>${ico('eye',17)} Bukti ${i+1}</summary>${esc(text)}</details>`).join('')}</div></section>`;
 }

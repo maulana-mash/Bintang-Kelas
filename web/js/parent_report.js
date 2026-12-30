@@ -5,7 +5,7 @@ import { wallet, looks } from './wallet.js';
 import { evaluateBadges, relicState, dailyState } from './daily.js';
 import { NEW_WORLDS } from './koko_data.js';
 
-const APP_VERSION_REPORT = '1.15.0';
+const APP_VERSION_REPORT = '2.0.0-rc1';
 
 function safeSlug(text, fallback) {
   const cleaned = String(text || '')
@@ -171,6 +171,8 @@ export function buildParentReportData() {
     needsWork: [...new Set(needsWork)],
     subjects: subjectMap,
     worlds: worldProgress,
+    worldCount: looks.length,
+    findCount: totalFinds200(),
     medalTotal,
     badges,
     badgeTotal,
@@ -382,9 +384,9 @@ export function buildStandalonePdfBytes(rep) {
     [String(rep.summary.balance), 'Saldo kostum'],
     [String(rep.summary.firstTryRate), 'Tepat percobaan 1'],
     [String(rep.summary.assistedCount), 'Berhasil dibantu'],
-    [`${rep.medalTotal}/13`, 'Medali misi akhir'],
+    [`${rep.medalTotal}/${looks.length}`, 'Medali misi akhir'],
     [`${rep.badgeTotal}/9`, 'Lencana pencapaian'],
-    [`${rep.relicTotal}/35`, 'Benda temuan'],
+    [`${rep.relicTotal}/${totalFinds200()}`, 'Benda temuan'],
   ];
   const gap = 8;
   const cardW = (CW - gap * 2) / 3;
@@ -421,7 +423,7 @@ export function buildStandalonePdfBytes(rep) {
   drawParagraph('Perlu latihan tambahan:', rep.needsWork.length ? rep.needsWork.join(', ') : 'Belum ada data');
 
   // 13 Worlds & Medals
-  drawSection(`Progres 13 Dunia & Medali Misi Akhir (${rep.medalTotal}/13)`);
+  drawSection(`Progres ${looks.length} Dunia & Medali Misi Akhir (${rep.medalTotal}/${looks.length})`);
   const worldRows = rep.worlds.map((w) => [
     w.name,
     w.costume,
@@ -437,7 +439,7 @@ export function buildStandalonePdfBytes(rep) {
   drawTable(['Lencana', 'Keterangan', 'Status'], [0.30, 0.52, 0.18], badgeRows);
 
   // Relics summary
-  drawSection(`Benda Temuan (${rep.relicTotal}/35)`);
+  drawSection(`Benda Temuan (${rep.relicTotal}/${totalFinds200()})`);
   drawParagraph(
     'Koleksi ditemukan:',
     rep.relicNames.length ? rep.relicNames.join(', ') : 'Belum ada benda temuan yang tercatat.',
@@ -586,9 +588,9 @@ export function renderReportDocumentHtml(rep) {
       <div><b>${rep.summary.balance}</b><span>Saldo kostum</span></div>
       <div><b>${esc(rep.summary.firstTryRate)}</b><span>Tepat percobaan 1</span></div>
       <div><b>${rep.summary.assistedCount}</b><span>Berhasil dibantu</span></div>
-      <div><b>${rep.medalTotal}/13</b><span>Medali misi akhir</span></div>
+      <div><b>${rep.medalTotal}/${looks.length}</b><span>Medali misi akhir</span></div>
       <div><b>${rep.badgeTotal}/9</b><span>Lencana pencapaian</span></div>
-      <div><b>${rep.relicTotal}/35</b><span>Benda temuan</span></div>
+      <div><b>${rep.relicTotal}/${totalFinds200()}</b><span>Benda temuan</span></div>
     </section>
     <p class="reportStarNote">Bintang rapor (${rep.summary.totalStars}) tidak berkurang saat membeli kostum. Saldo kostum saat ini: ${rep.summary.balance} bintang (terpakai ${rep.summary.spent}).</p>
 
@@ -602,7 +604,7 @@ export function renderReportDocumentHtml(rep) {
     <p><b>Sudah dikuasai:</b> ${rep.mastered.length ? esc(rep.mastered.join(', ')) : 'Belum ada data'}</p>
     <p><b>Perlu latihan tambahan:</b> ${rep.needsWork.length ? esc(rep.needsWork.join(', ')) : 'Belum ada data'}</p>
 
-    <h3>Progres 13 Dunia &amp; Medali Misi Akhir (${rep.medalTotal}/13)</h3>
+    <h3>Progres ${looks.length} Dunia &amp; Medali Misi Akhir (${rep.medalTotal}/${looks.length})</h3>
     <table>
       <thead><tr><th>Dunia</th><th>Kostum</th><th>Tujuan</th><th>Medali</th><th>Temuan</th></tr></thead>
       <tbody>${worldRows}</tbody>
@@ -611,7 +613,7 @@ export function renderReportDocumentHtml(rep) {
     <h3>Lencana Pencapaian (${rep.badgeTotal}/9)</h3>
     <div class="dashBadges">${badgeChips}</div>
 
-    <h3>Benda Temuan (${rep.relicTotal}/35)</h3>
+    <h3>Benda Temuan (${rep.relicTotal}/${totalFinds200()})</h3>
     <p>${rep.relicNames.length ? esc(rep.relicNames.join(', ')) : 'Belum ada benda temuan yang tercatat.'}</p>
 
     <h3>Riwayat Belajar (${rep.history.length} catatan)</h3>

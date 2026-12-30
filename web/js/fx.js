@@ -1,4 +1,4 @@
-// Efek partikel lingkungan KokoFX untuk 13 dunia Bintang Kelas (v1.7).
+// Efek partikel lingkungan KokoFX untuk semua dunia Bintang Kelas (v1.7).
 // Koordinat CSS, waktu dalam detik, hemat daya & menghormati prefers-reduced-motion.
 const KokoFX = (() => {
   const pi = Math.PI,
@@ -41,6 +41,14 @@ const KokoFX = (() => {
       g.stroke();
       g.fillStyle = id === 'robotika' ? '#4df3d5' : accent ? '#ffab37' : '#ffdc42';
       g.fill();
+    } else if (id==='dokter') {
+      line(g,-16,0,16,0,7,'#95faee');line(g,0,-16,0,16,7,'#95faee');
+    } else if(id==='detektif'){
+      g.strokeStyle='#ffe5ad';g.lineWidth=4;g.beginPath();g.arc(-3,-4,12,0,tau);g.stroke();line(g,6,5,17,16,6,'#ffe5ad');
+    } else if(id==='arsitek'){
+      line(g,-18,16,18,16,4,'#ffe3ae');line(g,-18,16,-18,-16,4,'#ffe3ae');line(g,-18,-16,18,16,4,'#ffe3ae');
+    } else if(id==='koki'){
+      dot(g,0,-8,10,'#ffd4a1');line(g,0,0,0,20,6,'#ffe7bf');
     } else if (id === 'laut' || id === 'bajak' || id === 'laboratorium') {
       let col = id === 'laboratorium' ? '#6fffe9' : id === 'bajak' ? '#7ce8ff' : '#20d8fa';
       let f = g.createRadialGradient(-6, -6, 1, 0, 0, 23);

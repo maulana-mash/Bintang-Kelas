@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-koki-angka-1",
+    "soal": [
+      {
+        "tanya": "Cici menimbang 9 sendok tepung di mangkuk A dan 8 sendok tepung di mangkuk B. Berapa jumlah semua sendok tepung?",
+        "opsi": [
+          "17 sendok",
+          "16 sendok",
+          "18 sendok"
+        ],
+        "kunci": "17 sendok",
+        "hint": "Lengkapi 9 menjadi 10 lalu tambah 7.",
+        "langkah": [
+          "9 + 8 = 17.",
+          "Total tepung adalah 17 sendok."
+        ]
+      },
+      {
+        "tanya": "Di nampan Dapur Nusantara ada 16 kue klepon. Sebanyak 9 klepon sudah dimakan tamu. Berapa klepon tersisa?",
+        "opsi": [
+          "8 klepon",
+          "7 klepon",
+          "6 klepon"
+        ],
+        "kunci": "7 klepon",
+        "hint": "Hitung dari 9 menuju 16.",
+        "langkah": [
+          "16 − 9 = 7.",
+          "Sisa kue klepon ada 7 buah."
+        ]
+      },
+      {
+        "tanya": "Satu kue bolu dipotong menjadi 2 bagian sama besar. Satu potongannya disebut berapa bagian?",
+        "opsi": [
+          "Seperempat (1/4)",
+          "Dua utuh",
+          "Setengah (1/2)"
+        ],
+        "kunci": "Setengah (1/2)",
+        "hint": "Satu dari dua bagian sama besar adalah setengah.",
+        "langkah": [
+          "Pecahan setengah ditulis 1/2.",
+          "Koko dan Cici mendapat bagian yang adil."
+        ]
+      },
+      {
+        "tanya": "Cici merebus telur mulai pukul 06.00 dan selesai 1 jam kemudian (termasuk menyiapkan meja). Pukul berapa sarapan siap?",
+        "opsi": [
+          "Pukul 07.00",
+          "Pukul 05.00",
+          "Pukul 08.00"
+        ],
+        "kunci": "Pukul 07.00",
+        "hint": "Tambahkan 1 jam sesudah pukul 06.00.",
+        "langkah": [
+          "6 + 1 = 7.",
+          "Sarapan siap pada pukul 07.00."
+        ]
+      },
+      {
+        "tanya": "Urutkan jumlah buah dari yang paling banyak ke paling sedikit: 12 mangga, 19 rambutan, 15 salak.",
+        "opsi": [
+          "12, 15, 19",
+          "19, 15, 12",
+          "15, 19, 12"
+        ],
+        "kunci": "19, 15, 12",
+        "hint": "Mulai dari bilangan terbesar terlebih dahulu.",
+        "langkah": [
+          "19 paling besar, diikuti 15, lalu 12 paling kecil.",
+          "Urutannya adalah 19, 15, 12."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-kata-1",
+    "soal": [
+      {
+        "tanya": "Di Kebun Rempah, bahan dapur yang rasanya pedas hangat dan sering dibuat minuman wedang adalah apa?",
+        "opsi": [
+          "Garam",
+          "Es batu",
+          "Jahe"
+        ],
+        "kunci": "Jahe",
+        "hint": "Rimpang ini menghangatkan tenggorokan saat hujan.",
+        "langkah": [
+          "Jahe adalah rempah Nusantara beraroma hangat.",
+          "Wedang jahe terkenal menyehatkan."
+        ]
+      },
+      {
+        "tanya": "Bacalah kalimat: 'Ibu mengaduk sayur bayam di panci.' Kata kerja (tindakan) dalam kalimat tersebut adalah apa?",
+        "opsi": [
+          "Mengaduk",
+          "Bayam",
+          "Panci"
+        ],
+        "kunci": "Mengaduk",
+        "hint": "Cari kata yang menunjukkan gerakan atau perbuatan.",
+        "langkah": [
+          "'Mengaduk' adalah kata kerja yang dilakukan Ibu.",
+          "Bayam dan panci adalah kata benda."
+        ]
+      },
+      {
+        "tanya": "Lawan kata dari MATANG pada buah mangga di dapur Cici adalah apa?",
+        "opsi": [
+          "Manis",
+          "Mentah",
+          "Harum"
+        ],
+        "kunci": "Mentah",
+        "hint": "Pikirkan keadaan buah yang masih terlalu muda dan belum siap disantap.",
+        "langkah": [
+          "Kebalikan dari matang adalah mentah.",
+          "Buah matang rasanya lebih manis."
+        ]
+      },
+      {
+        "tanya": "Susun kata berikut menjadi kalimat runtut: 'kue - Cici - memotong - dengan - rapi'.",
+        "opsi": [
+          "Kue memotong rapi dengan Cici",
+          "Rapi kue Cici dengan memotong",
+          "Cici memotong kue dengan rapi"
+        ],
+        "kunci": "Cici memotong kue dengan rapi",
+        "hint": "Mulai dari nama tokoh lalu tindakannya.",
+        "langkah": [
+          "Subjek Cici + predikat memotong + objek kue + keterangan dengan rapi.",
+          "Kalimatnya benar dan jelas."
+        ]
+      },
+      {
+        "tanya": "Penulisan nama makanan daerah dengan huruf kapital yang benar di awal kalimat adalah apa?",
+        "opsi": [
+          "Rendang berasal dari Sumatra Barat.",
+          "rendang terkenal di daerah padang.",
+          "Kue Rendang Berasal Dari sumatra."
+        ],
+        "kunci": "Rendang berasal dari Sumatra Barat.",
+        "hint": "Awal kalimat dan nama provinsi diawali huruf kapital.",
+        "langkah": [
+          "Kata 'Rendang' (awal kalimat) dan 'Sumatra Barat' (nama daerah) memakai huruf kapital.",
+          "Kalimat pertama tepat."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-explorer-1",
+    "soal": [
+      {
+        "tanya": "At Pasar Takaran, Cici buys a yellow fruit with sweet taste. What is 'nanas' in English?",
+        "opsi": [
+          "Carrot",
+          "Pineapple",
+          "Cabbage"
+        ],
+        "kunci": "Pineapple",
+        "hint": "The English name combines 'pine' and 'apple'.",
+        "langkah": [
+          "Pineapple means nanas.",
+          "Carrot is wortel and cabbage is kubis."
+        ]
+      },
+      {
+        "tanya": "Choose the right English word for the taste of lemon juice (asam):",
+        "opsi": [
+          "Sweet",
+          "Salty",
+          "Sour"
+        ],
+        "kunci": "Sour",
+        "hint": "Lemon has a sharp tangy taste.",
+        "langkah": [
+          "Sour means asam; sweet means manis; salty means asin.",
+          "Lemon juice tastes sour."
+        ]
+      },
+      {
+        "tanya": "Cici says: 'Wash the vegetables before cooking.' What does 'cooking' mean?",
+        "opsi": [
+          "Memasak",
+          "Menyapu",
+          "Melompat"
+        ],
+        "kunci": "Memasak",
+        "hint": "Think of what a chef does in the kitchen.",
+        "langkah": [
+          "'Cooking' means memasak.",
+          "Clean vegetables make healthy dishes."
+        ]
+      },
+      {
+        "tanya": "Complete the sentence: 'I like ___ fried rice for breakfast.' (makan)",
+        "opsi": [
+          "sleeping",
+          "eating",
+          "reading"
+        ],
+        "kunci": "eating",
+        "hint": "After 'like', we can use verb + -ing for enjoying an activity.",
+        "langkah": [
+          "'Like eating' means suka makan.",
+          "Correct: I like eating fried rice for breakfast."
+        ]
+      },
+      {
+        "tanya": "Which kitchen utensil is used to drink warm tea?",
+        "opsi": [
+          "Knife",
+          "Pan",
+          "Cup"
+        ],
+        "kunci": "Cup",
+        "hint": "Find the small container with a handle for drinks.",
+        "langkah": [
+          "Cup means cangkir.",
+          "Knife is pisau and pan is wajan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-sains-1",
+    "soal": [
+      {
+        "tanya": "Tempe merupakan makanan bergizi khas Indonesia yang dibuat dari biji tumbuhan apa?",
+        "opsi": [
+          "Kedelai",
+          "Jagung bakar",
+          "Biji semangka"
+        ],
+        "kunci": "Kedelai",
+        "hint": "Biji kacang kecil berwarna kuning pucat ini difermentasi dengan ragi tempe.",
+        "langkah": [
+          "Tempe terbuat dari kacang kedelai yang kaya protein nabati.",
+          "Tempe sangat terkenal hingga mancanegara."
+        ]
+      },
+      {
+        "tanya": "Saat kita memasukkan air sirup ke dalam freezer kulkas selama beberapa jam, air sirup berubah wujud menjadi es loli. Proses itu disebut apa?",
+        "opsi": [
+          "Menguap",
+          "Membeku",
+          "Menyublim"
+        ],
+        "kunci": "Membeku",
+        "hint": "Air cair yang didinginkan di bawah 0 °C berubah menjadi padat.",
+        "langkah": [
+          "Perubahan cair menjadi padat disebut membeku.",
+          "Es loli pun siap dinikmati."
+        ]
+      },
+      {
+        "tanya": "Mengapa gagang wajan dan panci di dapur biasanya dilapisi kayu atau plastik keras?",
+        "opsi": [
+          "Supaya wajan makin cepat terbakar",
+          "Agar makanan terasa seperti kayu",
+          "Agar tangan tidak kepanasan saat memegang wajan"
+        ],
+        "kunci": "Agar tangan tidak kepanasan saat memegang wajan",
+        "hint": "Logam cepat menghantarkan panas ke tangan, sedangkan kayu/plastik menghambatnya.",
+        "langkah": [
+          "Pelapis isolator melindungi tangan koki dari luka bakar.",
+          "Memasak jadi jauh lebih aman."
+        ]
+      },
+      {
+        "tanya": "Ketika garam dapur diaduk ke dalam segelas air hangat di Dapur Nusantara, apa yang terjadi pada butiran garam?",
+        "opsi": [
+          "Larut merata dalam air",
+          "Berubah menjadi batu besar",
+          "Terbang ke langit-langit"
+        ],
+        "kunci": "Larut merata dalam air",
+        "hint": "Garam mudah bercampur halus dengan air hingga tidak terlihat butirannya.",
+        "langkah": [
+          "Air berubah rasa menjadi asin karena garam larut sempurna.",
+          "Ini contoh larutan sederhana."
+        ]
+      },
+      {
+        "tanya": "Sayuran segar yang disimpan di lemari es lebih tahan lama dibandingkan di ruang panas karena suhu dingin melakukan apa?",
+        "opsi": [
+          "Membuat sayur berubah menjadi logam",
+          "Memperlambat pertumbuhan bakteri pembusuk",
+          "Menambah jumlah kuman dengan cepat"
+        ],
+        "kunci": "Memperlambat pertumbuhan bakteri pembusuk",
+        "hint": "Bakteri pembusuk berkembang biak jauh lebih lambat pada suhu dingin.",
+        "langkah": [
+          "Menyimpan bahan pangan dengan benar mengurangi makanan basi.",
+          "Gizi bahan makanan pun lebih terjaga."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-harmoni-1",
+    "soal": [
+      {
+        "tanya": "Ketika ibu atau ayah memasak makanan hangat di rumah, bagaimana cara terbaik menunjukkan rasa terima kasih?",
+        "opsi": [
+          "Mengeluh tanpa mencicipi",
+          "Meninggalkan makanan utuh di meja",
+          "Memuji masakannya, menghabiskan makanan, dan mengucapkan terima kasih"
+        ],
+        "kunci": "Memuji masakannya, menghabiskan makanan, dan mengucapkan terima kasih",
+        "hint": "Menghargai jerih payah orang yang memasak menumbuhkan kasih sayang keluarga.",
+        "langkah": [
+          "Ucapan terima kasih tulus membuat suasana makan makin bahagia.",
+          "Kebiasaan baik ini patut dijaga."
+        ]
+      },
+      {
+        "tanya": "Di Meja Pesta Gizi, ada kue tradisional dari Jawa, Sumatra, dan Sulawesi. Sikap cinta tanah air yang baik adalah apa?",
+        "opsi": [
+          "Bangga dan mau mencicipi aneka jajanan Nusantara",
+          "Hanya menyukai makanan impor",
+          "Mengejek nama kue daerah lain"
+        ],
+        "kunci": "Bangga dan mau mencicipi aneka jajanan Nusantara",
+        "hint": "Kuliner tradisional adalah kekayaan budaya Indonesia.",
+        "langkah": [
+          "Mengenal dan mencintai makanan daerah mempererat rasa persatuan.",
+          "Jajanan tradisional juga banyak yang bergizi."
+        ]
+      },
+      {
+        "tanya": "Jika temanmu menumpahkan air minum secara tidak sengaja di meja kantin, apa sikap yang terpuji?",
+        "opsi": [
+          "Meneriakinya di depan semua orang",
+          "Membantunya mengambil lap agar meja kembali kering",
+          "Meninggalkannya sambil tertawa"
+        ],
+        "kunci": "Membantunya mengambil lap agar meja kembali kering",
+        "hint": "Kesalahan kecil bisa terjadi pada siapa saja.",
+        "langkah": [
+          "Menolong dengan tenang mencerminkan rasa empati dan persahabatan.",
+          "Meja kantin pun cepat bersih lagi."
+        ]
+      },
+      {
+        "tanya": "Mengapa kita perlu antre dengan sabar saat membeli makanan di kantin sekolah?",
+        "opsi": [
+          "Supaya makanan cepat jatuh ke lantai",
+          "Agar penjual bingung melayani",
+          "Agar semua siswa terlayani tertib tanpa dorong-dorongan"
+        ],
+        "kunci": "Agar semua siswa terlayani tertib tanpa dorong-dorongan",
+        "hint": "Antre mencegah desak-desakan yang bisa membuat makanan tumpah.",
+        "langkah": [
+          "Ketertiban menunjukkan sikap adil dan saling menghormati.",
+          "Waktu istirahat pun terasa nyaman."
+        ]
+      },
+      {
+        "tanya": "Menjaga kebersihan meja makan kantin dengan membuang bungkus makanan ke tempat sampah adalah tanggung jawab siapa?",
+        "opsi": [
+          "Setiap siswa yang makan di kantin",
+          "Penjaga gerbang sekolah saja",
+          "Siswa kelas paling kecil saja"
+        ],
+        "kunci": "Setiap siswa yang makan di kantin",
+        "hint": "Kebersihan tempat umum dimulai dari masing-masing pengguna.",
+        "langkah": [
+          "Membuang sampah sendiri meringankan pekerjaan petugas kantin.",
+          "Kantin tetap bersih dan sehat."
+        ]
+      }
+    ]
+  }
+]

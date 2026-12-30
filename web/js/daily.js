@@ -70,7 +70,7 @@ export function dailyOptions() {
     {
       id: 'eksplorasi-dunia',
       role: 'Eksplorasi',
-      judul: 'Jelajahi 13 Dunia Koko',
+      judul: 'Jelajahi '+looks.length+' Dunia Koko',
       href: 'kostum',
       ket: 'Kunjungi tujuan belajar atau lab interaktif baru.',
       icon: 'globe',

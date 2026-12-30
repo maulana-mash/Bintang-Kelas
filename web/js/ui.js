@@ -11,14 +11,7 @@ export const esc = (v) =>
 export const app = $('#app');
 export const assetPath = (file) => (typeof embedded === 'object' ? embedded[file] || '' : './assets/' + file);
 export const img = (src, cls = '') => `<img class="${cls}" src="./assets/${src}.webp" alt="">`;
-export const koko = (mood = 'mini', size = 54) =>
-  document.documentElement.dataset.look && document.documentElement.dataset.look !== 'orbit'
-    ? '<span class="lookAvatar" style="--av:' +
-      size +
-      'px">' +
-      img('koko-' + document.documentElement.dataset.look, 'avatar') +
-      '</span>'
-    : `<img class="avatar" width="${size}" height="${size}" alt="" src="./assets/koko-${mood}.svg">`;
+export const koko = (mood='idle',size=54)=>liveKoko(wallet().active.id,mood,size);
 export const stars = (n) =>
   `<span class="stars" role="img" aria-label="${n} dari 3 bintang">${[1, 2, 3].map((v) => ico('star', 23, v <= n ? 'won' : '')).join('')}</span>`;
 export const link = (href, name, icon = 'arrow-right', cls = 'primary') =>
@@ -125,40 +118,20 @@ export function beep(ok = true) {
     osc.stop(t + 0.26);
   } catch {}
 }
+let voiceRun200=0;
 export function stopVoice() {
-  if (typeof bgmDuck === 'function') bgmDuck(false);
+  voiceRun200++;
+  if (mp3State.voiceEl) {
+    const v=mp3State.voiceEl;
+    mp3State.voiceEl=null;
+    v.onended=v.onerror=null;
+    v.pause();
+  }
+  bgmDuck(false);
   if (window.KokoDevice) window.KokoDevice.stop();
   else window.speechSynthesis?.cancel();
 }
-export function speak(str) {
-  const normal = str
-    .replace(/<[^>]+>/g, ' ')
-    .replaceAll(' + ', ' ditambah ')
-    .replace(/[−-]/g, ' dikurangi ')
-    .replace(/(\d)\s*[x×]\s*(?=\d)/gi, '$1 kali ')
-    .replaceAll('÷', ' dibagi ')
-    .replaceAll('____', ' titik titik ');
-  if (window.KokoDevice) {
-    if (typeof bgmDuck === 'function') bgmDuck(true, Math.min(12000, Math.max(2200, normal.length * 85)));
-    return window.KokoDevice.say(normal);
-  }
-  if (!('speechSynthesis' in window)) return toast('Fitur suara tidak tersedia.');
-  stopVoice();
-  const utter = new SpeechSynthesisUtterance(normal);
-  utter.lang = 'id-ID';
-  utter.rate = 0.87;
-  utter.pitch=0.94;
-  if (typeof bgmDuck === 'function') bgmDuck(true, Math.min(15000, Math.max(2500, normal.length * 90)));
-  utter.onend = () => {
-    if (typeof bgmDuck === 'function') bgmDuck(false);
-  };
-  utter.onerror = (e) => {
-    if (typeof bgmDuck === 'function') bgmDuck(false);
-    if (!['canceled', 'interrupted'].includes(e.error))
-      toast('Suara tidak tersedia. Coba suara bahasa Indonesia di perangkat lain.');
-  };
-  speechSynthesis.speak(utter);
-}
+export function speak(str) {return narrate200(str)}
 export function burst(el) {
   if (
     document.documentElement.classList.contains('still') ||

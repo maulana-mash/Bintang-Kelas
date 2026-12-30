@@ -16,13 +16,24 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(KokoTools.class);
         super.onCreate(savedInstanceState);
+        // Allow the short local welcome clip before the first tap. JS respects focus and voice volume.
+        if (getBridge() != null && getBridge().getWebView() != null) {
+            getBridge().getWebView().getSettings().setMediaPlaybackRequiresUserGesture(false);
+        }
         applyImmersiveFullscreen();
     }
 
     @Override
     public void onResume() {
         super.onResume();
+        KokoTools.onActivityForeground();
         applyImmersiveFullscreen();
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        KokoTools.onActivityBackground(this, isChangingConfigurations());
     }
 
     @Override

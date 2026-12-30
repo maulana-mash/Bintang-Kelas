@@ -1,8 +1,8 @@
-import { read, write, prog, img } from './ui.js';
+import { read, write, prog, img, settings, assetPath } from './ui.js';
 import { NEW_WORLDS } from './koko_data.js';
 
 // Rekor bintang tetap terpisah dari pembelian. Setiap kunci latihan menyumbang 0–3.
-// 6 dunia awal + 7 dunia baru (v1.5-v1.6) = 13 dunia Koko.
+// Enam dunia awal dan seluruh dunia ekspedisi.
 export const looks = [
   {
     id: 'orbit',
@@ -66,7 +66,7 @@ export const looks = [
 const newCosts19 = {orbit:0,laut:8,rimba:10,es:12,nusantara:14,surya:16,prasejarah:16,pertanian:16,bajak:18,robotika:18,kerajaan:20,transportasi:20,laboratorium:22};
 for(const look of looks){
   look.oldCost=look.cost;
-  look.cost=newCosts19[look.id];
+  look.cost=newCosts19[look.id] ?? look.cost;
 }
 const storeKey = 'bk_galaksi_v1';
 const validStar = (n) => (Number.isFinite(n) ? Math.max(0, Math.min(3, Math.trunc(n))) : 0);
@@ -86,20 +86,119 @@ export function wallet() {
       changed = true;
     }
   }
-  const active = looks.find((l) => l.id === state?.active && Object.hasOwn(bought, l.id)) || looks[0];
+  const rawActive = state?.active === 'batik' ? 'nusantara' : state?.active;
+  const active = looks.find((l) => l.id === rawActive && Object.hasOwn(bought, l.id)) || looks[0];
+  if (state?.active === 'batik' && active.id === 'nusantara') changed = true;
   const lifetime = Object.values(best).reduce((sum, n) => sum + validStar(n), 0);
   const spent = Object.values(bought).reduce((a, b) => a + b, 0);
   if (changed) write(storeKey, { best, bought, active: active.id });
   return { best, bought, active, lifetime, spent, balance: Math.max(0, lifetime - spent) };
 }
-export const worn = (item = wallet().active) =>
-  item.id === 'orbit' ? 'koko' : 'koko-' + item.id;
+export const skinId = (item, opts = settings()) => {
+  if (item.id !== 'nusantara') return item.id;
+  if (opts.nusantaraSkin === 'batik') return 'batik';
+  const rawState = read(storeKey, null);
+  return rawState?.active === 'batik' ? 'batik' : item.id;
+};
+export const worn = (item = wallet().active, opts) =>
+  item.id === 'orbit' ? 'koko' : 'koko-' + skinId(item, opts);
+export const facePath = (item = wallet().active, opts) => assetPath('face-' + skinId(item, opts) + '.png');
+export function hasSavedProfile19() {
+  const p = read('bk_profil_v1', null);
+  const g = read(storeKey, null);
+  const f = typeof getFamily === 'function' ? getFamily() : null;
+  return Boolean(
+    (p && typeof p.nama === 'string' && p.nama.trim()) ||
+    (g && ((g.active && g.active !== 'orbit') || Object.keys(g.bought || {}).length > 1 || Object.keys(g.best || {}).length > 0)) ||
+    (f && Array.isArray(f.children) && f.children.length > 0),
+  );
+}
+let appliedIcon = '';
+let pendingIcon = '';
+let iconTimer = null;
+let iconBusy = false;
+function commitIconSwitch(key) {
+  if (!window.KokoDevice?.setIcon || !key || appliedIcon === key) return;
+  if (iconBusy) {
+    pendingIcon = key;
+    return;
+  }
+  iconBusy = true;
+  pendingIcon = '';
+  const target = key;
+  Promise.resolve(window.KokoDevice.setIcon(target))
+    .then(() => {
+      appliedIcon = target;
+    })
+    .catch(() => {
+      if (appliedIcon === target) appliedIcon = '';
+      console.warn('Ikon peluncur belum dapat diperbarui.');
+    })
+    .finally(() => {
+      iconBusy = false;
+      if (pendingIcon && pendingIcon !== appliedIcon) {
+        const next = pendingIcon;
+        pendingIcon = '';
+        commitIconSwitch(next);
+      }
+    });
+}
+function flushIconSync() {
+  if (iconTimer) {
+    clearTimeout(iconTimer);
+    iconTimer = null;
+  }
+  if (pendingIcon && pendingIcon !== appliedIcon) {
+    const next = pendingIcon;
+    pendingIcon = '';
+    commitIconSwitch(next);
+  }
+}
+window.KokoFlushIcon = flushIconSync;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) flushIconSync();
+});
+function syncPortrait(active) {
+  const key = skinId(active);
+  document.documentElement.dataset.skin = key;
+  const src = facePath(active);
+  const icon = document.querySelector('link[rel="icon"]');
+  if (icon && icon.getAttribute('href') !== src) {
+    icon.type = 'image/png';
+    icon.href = src;
+  }
+  const appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+  if (appleIcon && appleIcon.getAttribute('href') !== src) {
+    appleIcon.href = src;
+  }
+  document.querySelectorAll('.brand img, #profile .avatar19').forEach((el) => {
+    if (el.getAttribute('src') !== src) el.src = src;
+  });
+  const launchImg = document.querySelector('#launch19 .launchKokoImg');
+  if (launchImg) {
+    const launchSrc = hasSavedProfile19() ? src : assetPath('koko-face.webp');
+    if (launchImg.getAttribute('src') !== launchSrc) launchImg.src = launchSrc;
+  }
+  if (!window.KokoDevice?.setIcon) return;
+  if (!appliedIcon && !iconBusy && !iconTimer) {
+    commitIconSwitch(key);
+    return;
+  }
+  if (appliedIcon === key && !pendingIcon && !iconTimer) return;
+  pendingIcon = key;
+  if (iconTimer) clearTimeout(iconTimer);
+  iconTimer = setTimeout(() => {
+    iconTimer = null;
+    flushIconSync();
+  }, 280);
+}
 export const buddy = (item = wallet().active) => (item.id === 'orbit' ? 'roket' : 'teman-' + item.id);
 export const token = (amount, cls = '') =>
   `<span class="token ${cls}">${img('bintang')}<span>${amount}</span></span>`;
 export function applyLook() {
   const { active, balance } = wallet();
   document.documentElement.dataset.look = active.id;
+  syncPortrait(active);
   document.querySelector('meta[name=theme-color]').content = active.color;
   document.querySelectorAll('[data-balance]').forEach((node) => {
     node.textContent = balance;

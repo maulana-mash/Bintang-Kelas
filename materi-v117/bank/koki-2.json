@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-koki-angka-2",
+    "soal": [
+      {
+        "tanya": "Untuk membuat bolu pisang, Cici membutuhkan 350 gram tepung terigu dan 150 gram gula aren. Berapa gram berat gabungan keduanya?",
+        "opsi": [
+          "400 gram",
+          "500 gram",
+          "550 gram"
+        ],
+        "kunci": "500 gram",
+        "hint": "Jumlahkan 350 + 150 dengan teliti.",
+        "langkah": [
+          "350 + 150 = 500 gram.",
+          "Berat gabungan tepung dan gula adalah 500 gram."
+        ]
+      },
+      {
+        "tanya": "Koko Koki membeli 1 kg telur ayam. Ingat 1 kg = 1.000 gram. Jika 400 gram dipakai membuat omelet, berapa gram telur yang tersisa?",
+        "opsi": [
+          "500 gram",
+          "700 gram",
+          "600 gram"
+        ],
+        "kunci": "600 gram",
+        "hint": "Kurangkan 1.000 gram dengan 400 gram.",
+        "langkah": [
+          "1.000 − 400 = 600 gram.",
+          "Sisa telur adalah 600 gram."
+        ]
+      },
+      {
+        "tanya": "Di Meja Pesta Gizi ada 5 piring onde-onde. Setiap piring berisi 6 onde-onde. Berapa jumlah semua onde-onde?",
+        "opsi": [
+          "30 onde-onde",
+          "11 onde-onde",
+          "25 onde-onde"
+        ],
+        "kunci": "30 onde-onde",
+        "hint": "Kalikan banyak piring dengan isi tiap piring.",
+        "langkah": [
+          "5 × 6 = 30.",
+          "Seluruhnya ada 30 buah onde-onde."
+        ]
+      },
+      {
+        "tanya": "Satu loyang pizza sayur dipotong menjadi 4 bagian sama besar. Cici sudah menyajikan 3 potong. Pecahan pizza yang disajikan adalah berapa?",
+        "opsi": [
+          "1/4",
+          "3/4",
+          "2/4"
+        ],
+        "kunci": "3/4",
+        "hint": "Tiga potong dari empat bagian sama besar ditulis 3/4.",
+        "langkah": [
+          "Pembilangnya 3 dan penyebutnya 4.",
+          "Pecahan yang disajikan adalah 3/4."
+        ]
+      },
+      {
+        "tanya": "Harga 1 bungkus tempe Rp5.000 dan 1 ikat bayam Rp3.000. Jika Koko membayar dengan uang Rp10.000, berapa kembaliannya?",
+        "opsi": [
+          "Rp3.000",
+          "Rp1.000",
+          "Rp2.000"
+        ],
+        "kunci": "Rp2.000",
+        "hint": "Hitung total belanja dulu (5.000 + 3.000), lalu kurangkan dari 10.000.",
+        "langkah": [
+          "Total belanja = Rp8.000; Kembalian = 10.000 − 8.000 = Rp2.000.",
+          "Uang kembalian Koko adalah Rp2.000."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-kata-2",
+    "soal": [
+      {
+        "tanya": "Bacalah langkah resep: 'Pertama, cuci beras hingga bersih. Kedua, masukkan air sesuai takaran. Ketiga, masak hingga matang.' Teks ini termasuk jenis apa?",
+        "opsi": [
+          "Teks prosedur (resep)",
+          "Teks puisi",
+          "Teks dongeng"
+        ],
+        "kunci": "Teks prosedur (resep)",
+        "hint": "Teks yang berisi urutan langkah membuat sesuatu disebut teks prosedur.",
+        "langkah": [
+          "Kata 'pertama, kedua, ketiga' menunjukkan tahapan berurutan.",
+          "Resep masakan adalah contoh teks prosedur."
+        ]
+      },
+      {
+        "tanya": "Kata 'goreng' jika diberi awalan me- menjadi kata kerja baku apa?",
+        "opsi": [
+          "Megoreng",
+          "Menggoreng",
+          "Menngoreng"
+        ],
+        "kunci": "Menggoreng",
+        "hint": "Awalan me- sebelum huruf g berubah menjadi meng-.",
+        "langkah": [
+          "meng- + goreng = menggoreng.",
+          "Contoh: Cici menggoreng tahu dengan minyak bersih."
+        ]
+      },
+      {
+        "tanya": "Pada kemasan susu kotak tertulis 'Baik digunakan sebelum 15 Desember 2027'. Informasi tersebut menunjukkan apa?",
+        "opsi": [
+          "Tanggal lahir pembuat kotak",
+          "Harga susu di toko",
+          "Batas tanggal kedaluwarsa aman konsumsi"
+        ],
+        "kunci": "Batas tanggal kedaluwarsa aman konsumsi",
+        "hint": "Label ini wajib dicek sebelum membeli atau meminum produk kemasan.",
+        "langkah": [
+          "Makanan lewat tanggal kedaluwarsa tidak aman dikonsumsi.",
+          "Membaca label melatih kebiasaan konsumen cerdas."
+        ]
+      },
+      {
+        "tanya": "Sinonim kata HARUM pada kalimat 'Aroma daun pandan di dapur terasa sangat harum' adalah apa?",
+        "opsi": [
+          "Wangi",
+          "Basi",
+          "Hambar"
+        ],
+        "kunci": "Wangi",
+        "hint": "Cari kata yang maknanya paling dekat dengan bau sedap.",
+        "langkah": [
+          "Harum bersinonim dengan wangi.",
+          "Daun pandan memberi aroma wangi alami pada kue Nusantara."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat yang memakai tanda titik dua (:) dengan tepat untuk daftar bahan resep?",
+        "opsi": [
+          "Bahan kolak pisang, pisang: santan: gula aren.",
+          "Bahan kolak pisang: pisang, santan, gula aren, dan daun pandan.",
+          "Bahan: kolak: pisang: santan."
+        ],
+        "kunci": "Bahan kolak pisang: pisang, santan, gula aren, dan daun pandan.",
+        "hint": "Tanda titik dua dipakai sebelum perincian daftar bahan.",
+        "langkah": [
+          "Kalimat pertama rapi dan sesuai EYD V.",
+          "Daftar bahan mudah dibaca koki."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-explorer-2",
+    "soal": [
+      {
+        "tanya": "Read the recipe step: 'Slice the banana and mix it with yogurt.' What does 'mix' mean?",
+        "opsi": [
+          "Membuang",
+          "Membakar",
+          "Mencampur / mengaduk"
+        ],
+        "kunci": "Mencampur / mengaduk",
+        "hint": "Combining two ingredients together in a bowl is mixing.",
+        "langkah": [
+          "'Mix' means mencampur atau mengaduk.",
+          "'Slice' means mengiris tipis."
+        ]
+      },
+      {
+        "tanya": "Which of the following is a spice commonly grown in Indonesia (Kebun Rempah)?",
+        "opsi": [
+          "Ginger (jahe)",
+          "Plastic",
+          "Glass"
+        ],
+        "kunci": "Ginger (jahe)",
+        "hint": "Think of warm aromatic roots used in Nusantara cooking.",
+        "langkah": [
+          "Ginger (jahe) is a famous Indonesian spice.",
+          "Plastic and glass are not spices."
+        ]
+      },
+      {
+        "tanya": "Complete the polite request at the dining table: '___ you pass me the fruit bowl, please?'",
+        "opsi": [
+          "Are",
+          "Could",
+          "Does"
+        ],
+        "kunci": "Could",
+        "hint": "Use 'Could you...' for a polite request.",
+        "langkah": [
+          "'Could you pass me...' means bolehkah kamu mengoperkan...",
+          "It sounds friendly and respectful."
+        ]
+      },
+      {
+        "tanya": "In English, what do we call the midday meal eaten around 12:00?",
+        "opsi": [
+          "Breakfast",
+          "Dinner",
+          "Lunch"
+        ],
+        "kunci": "Lunch",
+        "hint": "Morning = breakfast, midday = lunch, evening = dinner.",
+        "langkah": [
+          "'Lunch' means makan siang.",
+          "Healthy lunch gives energy for afternoon activities."
+        ]
+      },
+      {
+        "tanya": "Read the sentence: 'This orange juice tastes sweet and fresh.' Which two words are adjectives (kata sifat)?",
+        "opsi": [
+          "Sweet and fresh",
+          "Orange and juice",
+          "This and tastes"
+        ],
+        "kunci": "Sweet and fresh",
+        "hint": "Adjectives describe qualities like flavor or condition.",
+        "langkah": [
+          "'Sweet' (manis) and 'fresh' (segar) describe the juice.",
+          "They tell us how the juice tastes."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-sains-2",
+    "soal": [
+      {
+        "tanya": "Dalam pembuatan roti di Dapur Fermentasi, bahan ragi (yeast) dicampurkan ke adonan tepung sehingga adonan mengembang empuk. Gas apa yang dihasilkan ragi?",
+        "opsi": [
+          "Gas besi cair",
+          "Gas karbon dioksida (CO₂)",
+          "Gas pasir"
+        ],
+        "kunci": "Gas karbon dioksida (CO₂)",
+        "hint": "Ragi melakukan fermentasi gula menjadi gelembung gas yang terperangkap di adonan.",
+        "langkah": [
+          "Gelembung gas CO₂ membuat roti berpori dan mengembang lembut.",
+          "Itulah keajaiban sains di dapur."
+        ]
+      },
+      {
+        "tanya": "Saat memasak sup di panci logam, panas dari api kompor berpindah melalui dasar panci logam ke kuah sup. Perpindahan panas melalui logam padat disebut apa?",
+        "opsi": [
+          "Radiasi",
+          "Penguapan",
+          "Konduksi"
+        ],
+        "kunci": "Konduksi",
+        "hint": "Ingat perpindahan kalor lewat zat padat tanpa disertai perpindahan partikelnya.",
+        "langkah": [
+          "Logam panci adalah konduktor panas yang baik.",
+          "Sup di dalam panci pun cepat matang."
+        ]
+      },
+      {
+        "tanya": "Mengapa air rebusan di panci yang ditutup rapat mendidih lebih cepat dibandingkan panci terbuka?",
+        "opsi": [
+          "Tutup panci menahan panas dan uap agar tidak cepat lepas ke udara luar",
+          "Tutup panci menghasilkan api tambahan",
+          "Air menjadi tidak punya berat"
+        ],
+        "kunci": "Tutup panci menahan panas dan uap agar tidak cepat lepas ke udara luar",
+        "hint": "Energi panas lebih terkumpul di dalam panci tertutup.",
+        "langkah": [
+          "Cara ini juga membantu menghemat gas atau listrik dapur.",
+          "Prinsip fisika sederhana ini sangat praktis."
+        ]
+      },
+      {
+        "tanya": "Gula pasir lebih cepat larut dalam air teh panas dibandingkan air es dingin karena alasan ilmiah apa?",
+        "opsi": [
+          "Air dingin tidak bisa melarutkan apa pun",
+          "Partikel air panas bergerak lebih cepat sehingga lebih sering menumbuk butiran gula",
+          "Gula berubah menjadi garam saat panas"
+        ],
+        "kunci": "Partikel air panas bergerak lebih cepat sehingga lebih sering menumbuk butiran gula",
+        "hint": "Suhu lebih tinggi mempercepat gerak molekul pelarut.",
+        "langkah": [
+          "Oleh sebab itu proses pelarutan berlangsung jauh lebih cepat di air hangat/panas.",
+          "Pengadukan juga makin mempercepatnya."
+        ]
+      },
+      {
+        "tanya": "Buah apel yang sudah dikupas dan dibiarkan lama di udara terbuka berubah warna menjadi kecokelatan. Proses alami ini terjadi karena daging buah bereaksi dengan gas apa di udara?",
+        "opsi": [
+          "Helium",
+          "Argon",
+          "Oksigen"
+        ],
+        "kunci": "Oksigen",
+        "hint": "Gas di udara yang kita hirup ini memicu proses pencokelatan (oksidasi) pada buah.",
+        "langkah": [
+          "Meneteskan sedikit air jeruk nipis dapat memperlambat proses ini.",
+          "Sains menjelaskan hal sehari-hari di dapur."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-harmoni-2",
+    "soal": [
+      {
+        "tanya": "Petani padi, nelayan, dan pekebun sayur bekerja keras menyediakan bahan makanan bagi kita setiap hari. Sikap menghargai jasa mereka adalah apa?",
+        "opsi": [
+          "Tidak menyia-nyiakan makanan dan gemar mengonsumsi pangan lokal",
+          "Membuang nasi setiap kali makan",
+          "Meremehkan pekerjaan petani"
+        ],
+        "kunci": "Tidak menyia-nyiakan makanan dan gemar mengonsumsi pangan lokal",
+        "hint": "Setiap butir nasi melewati proses panjang dari sawah ke meja makan.",
+        "langkah": [
+          "Menghabiskan makanan dan bangga pada produk lokal menghormati jasa petani.",
+          "Ketahanan pangan lokal pun ikut terbantu."
+        ]
+      },
+      {
+        "tanya": "Saat sekolah mengadakan festival kuliner Nusantara, setiap kelas membawa makanan khas daerah berbeda. Manfaat keberagaman kuliner ini adalah apa?",
+        "opsi": [
+          "Membuat antar kelas saling mengejek",
+          "Menambah wawasan budaya dan mempererat persatuan Indonesia",
+          "Menghapus makanan tradisional"
+        ],
+        "kunci": "Menambah wawasan budaya dan mempererat persatuan Indonesia",
+        "hint": "Kuliner adalah identitas budaya yang indah dari tiap daerah.",
+        "langkah": [
+          "Saling mencicipi dan menghargai menumbuhkan kebanggaan sebagai bangsa Indonesia.",
+          "Bhinneka Tunggal Ika terasa hangat di meja makan."
+        ]
+      },
+      {
+        "tanya": "Temanmu tidak memakan daging tertentu karena aturan keyakinan atau pola makan keluarganya. Bagaimana sikap toleransi yang benar saat makan bersama?",
+        "opsi": [
+          "Memaksanya mencicipi diam-diam",
+          "Mengucilkannya dari meja makan",
+          "Menghormati pilihannya dan menyediakan menu yang dapat dinikmati bersama"
+        ],
+        "kunci": "Menghormati pilihannya dan menyediakan menu yang dapat dinikmati bersama",
+        "hint": "Menghormati aturan makan orang lain adalah wujud toleransi beragama dan budaya.",
+        "langkah": [
+          "Sikap saling menghargai menjaga persahabatan tetap erat.",
+          "Semua anak merasa aman dan dihormati."
+        ]
+      },
+      {
+        "tanya": "Mengapa pedagang makanan yang jujur tidak boleh memakai pewarna tekstil berbahaya agar dagangannya tampak mencolok?",
+        "opsi": [
+          "Membahayakan kesehatan pembeli dan melanggar kejujuran usaha",
+          "Karena pewarna tekstil terlalu manis",
+          "Agar makanan tidak punya warna sama sekali"
+        ],
+        "kunci": "Membahayakan kesehatan pembeli dan melanggar kejujuran usaha",
+        "hint": "Kejujuran dalam berusaha mengutamakan keselamatan konsumen.",
+        "langkah": [
+          "Pewarna alami seperti pandan, kunyit, dan buah naga jauh lebih aman dan menyehatkan.",
+          "Usaha jujur membawa kepercayaan dan keberkahan."
+        ]
+      },
+      {
+        "tanya": "Jika di rumah ada sisa kulit buah dan potongan sayur mentah dari dapur Cici, pemanfaatan ramah lingkungan yang dapat dilakukan adalah apa?",
+        "opsi": [
+          "Membuangnya ke sungai",
+          "Mengolahnya menjadi kompos penyubur tanaman kebun",
+          "Membakarnya bersama plastik"
+        ],
+        "kunci": "Mengolahnya menjadi kompos penyubur tanaman kebun",
+        "hint": "Limbah dapur organik mudah terurai menjadi pupuk alami.",
+        "langkah": [
+          "Mengompos mengurangi sampah rumah tangga sekaligus menyuburkan Kebun Rempah.",
+          "Bumi pun tetap lestari."
+        ]
+      }
+    ]
+  }
+]

@@ -1,5 +1,6 @@
 // Data terpadu v1.4-v1.8 dari paket Koko-Peta (7 dunia baru, 35 tujuan/temuan, 8 ucapan Koko, 95 soal tambahan, 9 lencana).
 export const NEW_WORLDS = [
+  ...upgradeWorlds,
   {
     "id": "prasejarah",
     "name": "Prasejarah",
@@ -2480,7 +2481,7 @@ export const BADGE_DEFS = [
   },
   {
     "id": "dunia13",
-    "nama": "Penjelajah 13 Dunia",
+    "nama": "Penjelajah Lima Dunia",
     "syarat": "Kunjungi atau selesaikan aktivitas di berbagai dunia Koko (minimal 5 dunia).",
     "ikon": "globe"
   },

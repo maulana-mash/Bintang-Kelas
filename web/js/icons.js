@@ -1,5 +1,12 @@
 // Lucide. Lisensi ada di assets/lucide-LICENSE.txt
 const paths = {
+  'panel200':'<path d="M5 4h14l3 13H2zM9 4 8 17m7-13 1 13M4 10h16M12 17v4m-5 0h10"/>',
+  'user':'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/>',
+  'chevron-up':'<path d="m6 15 6-6 6 6"/>',
+  'heart-pulse':'<path d="M2 12h5l2-4 4 9 2-5h7M4 9a5 5 0 0 1 8-4 5 5 0 0 1 8 4M5 15l7 6 7-6"/>',
+  'drafting-compass':'<circle cx="12" cy="6" r="3"/><path d="M12 3V1M10 9 4 22M14 9l6 13M3 13q9 9 18 0"/>',
+  'chef-hat':'<path d="M5 17h14v4H5zM5 17v-5A4 4 0 0 1 7 4a6 6 0 0 1 10 0 4 4 0 0 1 2 8v5M9 13v4m6-4v4"/>',
+  'search':'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
   download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
   lock:'<rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>',
   bubble:'<circle cx="10" cy="14" r="8"/><circle cx="18" cy="5" r="3"/><path d="M6 14a4 4 0 0 1 4-4"/>',

@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-arsitek-angka-5",
+    "soal": [
+      {
+        "tanya": "Sebuah balok kayu penyangga memiliki panjang 12 cm, lebar 5 cm, dan tinggi 4 cm. Berapa volume balok kayu tersebut?",
+        "opsi": [
+          "240 cm³",
+          "120 cm³",
+          "21 cm³"
+        ],
+        "kunci": "240 cm³",
+        "hint": "Volume balok = panjang × lebar × tinggi.",
+        "langkah": [
+          "12 × 5 × 4 = 60 × 4 = 240 cm³.",
+          "Volume balok adalah 240 cm³."
+        ]
+      },
+      {
+        "tanya": "Pada denah berskala 1 : 200, panjang ruang perpustakaan adalah 6 cm. Berapa meter panjang sebenarnya?",
+        "opsi": [
+          "120 meter",
+          "12 meter",
+          "3 meter"
+        ],
+        "kunci": "12 meter",
+        "hint": "Kalikan 6 cm dengan 200 lalu ubah sentimeter ke meter (dibagi 100).",
+        "langkah": [
+          "6 × 200 = 1.200 cm = 12 meter.",
+          "Panjang ruang perpustakaan sebenarnya adalah 12 meter."
+        ]
+      },
+      {
+        "tanya": "Kubi memiliki tangki penampung air hujan berbentuk kubus dengan volume 125 dm³. Berapa dm panjang rusuk tangki itu?",
+        "opsi": [
+          "25 dm",
+          "15 dm",
+          "5 dm"
+        ],
+        "kunci": "5 dm",
+        "hint": "Cari bilangan yang jika dipangkatkan tiga hasilnya 125.",
+        "langkah": [
+          "5 × 5 × 5 = 125, jadi ∛125 = 5 dm.",
+          "Panjang rusuk tangki adalah 5 dm."
+        ]
+      },
+      {
+        "tanya": "Sebuah lantai seluas 36 m² akan dipasang ubin persegi. Setiap 1 m² memerlukan 4 ubin. Berapa total ubin yang dibutuhkan?",
+        "opsi": [
+          "144 ubin",
+          "40 ubin",
+          "124 ubin"
+        ],
+        "kunci": "144 ubin",
+        "hint": "Kalikan luas total lantai dengan banyak ubin per meter persegi.",
+        "langkah": [
+          "36 × 4 = 144 ubin.",
+          "Total kebutuhan adalah 144 ubin."
+        ]
+      },
+      {
+        "tanya": "Dari 50 lampu di Kota Menara, 80% sudah diganti menjadi lampu LED hemat energi. Berapa lampu yang sudah menggunakan LED?",
+        "opsi": [
+          "35 lampu",
+          "40 lampu",
+          "45 lampu"
+        ],
+        "kunci": "40 lampu",
+        "hint": "Hitung 80/100 dikalikan 50.",
+        "langkah": [
+          "80/100 × 50 = 40 lampu.",
+          "Sebanyak 40 lampu sudah beralih ke LED."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-kata-5",
+    "soal": [
+      {
+        "tanya": "Bacalah: 'Penggunaan kaca ganda pada jendela gedung tinggi berfungsi meredam kebisingan sekaligus menahan panas dari luar.' Informasi penting kalimat tersebut adalah apa?",
+        "opsi": [
+          "Cara memecahkan kaca gedung",
+          "Harga kaca jendela per meter",
+          "Dua fungsi kaca ganda: meredam bising dan menahan panas"
+        ],
+        "kunci": "Dua fungsi kaca ganda: meredam bising dan menahan panas",
+        "hint": "Perhatikan kata 'sekaligus' yang menggabungkan dua manfaat.",
+        "langkah": [
+          "Kaca ganda membantu kenyamanan akustik dan suhu ruangan.",
+          "Informasi itu berguna untuk desain gedung hijau."
+        ]
+      },
+      {
+        "tanya": "Dalam teks penjelasan tentang jaring-jaring kubus, kata 'rusuk', 'titik sudut', dan 'bidang sisi' termasuk kosakata bidang apa?",
+        "opsi": [
+          "Geometri / Matematika",
+          "Kuliner / Tata boga",
+          "Kedokteran hewan"
+        ],
+        "kunci": "Geometri / Matematika",
+        "hint": "Ketiga istilah itu menyebut unsur pembentuk bangun ruang.",
+        "langkah": [
+          "Kosakata bidang geometri digunakan untuk mendeskripsikan bentuk 3D secara presisi.",
+          "Arsitek memakainya setiap hari."
+        ]
+      },
+      {
+        "tanya": "Kalimat mana yang merupakan kalimat majemuk bertingkat dengan hubungan tujuan?",
+        "opsi": [
+          "Kubi memasang panel surya dan mengecat pagar.",
+          "Kubi memasang panel surya agar sekolah dapat menghemat listrik.",
+          "Kubi memasang panel surya, tetapi hujan turun."
+        ],
+        "kunci": "Kubi memasang panel surya agar sekolah dapat menghemat listrik.",
+        "hint": "Hubungan tujuan ditandai kata penghubung 'agar' atau 'supaya'.",
+        "langkah": [
+          "Klausa sesudah 'agar' menjelaskan maksud pemasangan panel surya.",
+          "Kalimat pertama tepat."
+        ]
+      },
+      {
+        "tanya": "Perhatikan ejaan baku berikut. Mana penulisan kata yang tepat sesuai KBBI?",
+        "opsi": [
+          "Disain, projek, dan pondasi",
+          "Desain, projek, dan pondasi",
+          "Desain, proyek, dan fondasi"
+        ],
+        "kunci": "Desain, proyek, dan fondasi",
+        "hint": "Cek huruf e pada desain, y pada proyek, dan f pada fondasi.",
+        "langkah": [
+          "Bentuk baku menurut KBBI adalah desain, proyek, dan fondasi.",
+          "Ketiganya sering dipakai dalam arsitektur."
+        ]
+      },
+      {
+        "tanya": "Jika kamu menulis proposal usulan taman baca di sekolah, bagian yang menjelaskan alasan mengapa taman baca dibutuhkan disebut apa?",
+        "opsi": [
+          "Latar belakang",
+          "Lampiran foto",
+          "Daftar hadir"
+        ],
+        "kunci": "Latar belakang",
+        "hint": "Bagian awal proposal memaparkan masalah dan pentingnya rencana.",
+        "langkah": [
+          "Latar belakang meyakinkan pembaca mengapa proyek layak diwujudkan.",
+          "Setelahnya baru tujuan dan rencana kegiatan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-explorer-5",
+    "soal": [
+      {
+        "tanya": "Read the blueprint note: 'The scale of this map is 1:100. That means 1 cm on paper equals 1 meter in real life.' If a wall is 5 cm on paper, how long is it really?",
+        "opsi": [
+          "50 meters",
+          "5 meters",
+          "500 meters"
+        ],
+        "kunci": "5 meters",
+        "hint": "Multiply 5 by 1 meter per centimeter.",
+        "langkah": [
+          "5 × 1 meter = 5 meters.",
+          "The real wall is 5 meters long."
+        ]
+      },
+      {
+        "tanya": "Choose the best word: 'A cube can be unfolded into a flat pattern called a ___.'",
+        "opsi": [
+          "knot",
+          "nest",
+          "net"
+        ],
+        "kunci": "net",
+        "hint": "In geometry, this flat 2D pattern folds into a 3D shape.",
+        "langkah": [
+          "'Net' means jaring-jaring bangun ruang.",
+          "A cube has 11 different valid nets."
+        ]
+      },
+      {
+        "tanya": "Read the eco-tip: 'Using cross-ventilation lets fresh air flow through the house naturally.' What is the benefit of cross-ventilation?",
+        "opsi": [
+          "Udara segar mengalir alami melewati rumah",
+          "Listrik rumah menjadi lebih boros",
+          "Jendela tidak bisa dibuka"
+        ],
+        "kunci": "Udara segar mengalir alami melewati rumah",
+        "hint": "Focus on the phrase 'lets fresh air flow ... naturally'.",
+        "langkah": [
+          "Opposite openings create natural airflow that cools rooms.",
+          "It reduces the need for air conditioning."
+        ]
+      },
+      {
+        "tanya": "Complete the sentence: 'The workers ___ building the new green bridge next month.'",
+        "opsi": [
+          "started",
+          "will start",
+          "starts"
+        ],
+        "kunci": "will start",
+        "hint": "The phrase 'next month' indicates future time.",
+        "langkah": [
+          "'Will start' expresses a planned future action.",
+          "Correct: The workers will start building... next month."
+        ]
+      },
+      {
+        "tanya": "Which material is described here? 'It is transparent, smooth, and lets sunlight enter a building.'",
+        "opsi": [
+          "Brick",
+          "Wood",
+          "Glass"
+        ],
+        "kunci": "Glass",
+        "hint": "'Transparent' means tembus pandang.",
+        "langkah": [
+          "Glass (kaca) lets light pass through clearly.",
+          "Brick and wood are opaque."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-sains-5",
+    "soal": [
+      {
+        "tanya": "Pada rangkaian listrik rumah tangga di Rumah Hemat Energi, mengapa lampu di ruang tamu dan kamar dipasang secara paralel, bukan seri?",
+        "opsi": [
+          "Agar tiap lampu bisa dinyalakan atau dimatikan sendiri tanpa memadamkan ruangan lain",
+          "Supaya jika satu lampu putus, seluruh rumah langsung gelap",
+          "Agar kabel tidak perlu sakelar"
+        ],
+        "kunci": "Agar tiap lampu bisa dinyalakan atau dimatikan sendiri tanpa memadamkan ruangan lain",
+        "hint": "Rangkaian paralel menyediakan jalur bercabang terpisah bagi setiap lampu.",
+        "langkah": [
+          "Jika satu lampu dimatikan atau rusak, lampu di cabang lain tetap menyala terang.",
+          "Inilah standar instalasi listrik rumah."
+        ]
+      },
+      {
+        "tanya": "Perpindahan panas melalui aliran udara hangat yang naik dan udara dingin yang turun di ruangan berventilasi tinggi disebut apa?",
+        "opsi": [
+          "Radiasi",
+          "Konveksi",
+          "Konduksi"
+        ],
+        "kunci": "Konveksi",
+        "hint": "Perpindahan kalor yang disertai perpindahan partikel zat cair atau gas (fluida).",
+        "langkah": [
+          "Udara panas lebih ringan sehingga naik keluar ventilasi atas dan digantikan udara sejuk.",
+          "Ruangan pun terasa nyaman secara alami."
+        ]
+      },
+      {
+        "tanya": "Ketika sebuah kotak kubus dibuka jaring-jaringnya menjadi bangun datar, apakah luas seluruh permukaan luarnya berubah?",
+        "opsi": [
+          "Menjadi nol",
+          "Berubah dua kali lebih kecil",
+          "Tetap sama"
+        ],
+        "kunci": "Tetap sama",
+        "hint": "Melipat atau membuka jaring-jaring tidak menambah maupun membuang bahan.",
+        "langkah": [
+          "Luas jaring-jaring selalu sama dengan luas permukaan bangun ruangnya.",
+          "Prinsip ini digunakan untuk menghitung kebutuhan bahan kotak."
+        ]
+      },
+      {
+        "tanya": "Bentuk atap rumah adat Joglo dan Rumah Gadang memiliki ruang tinggi di bawah atap. Manfaat ilmiah ruang atap tinggi adalah apa?",
+        "opsi": [
+          "Menampung udara panas di bagian atas sehingga area duduk di bawah tetap sejuk",
+          "Membuat ruangan di bawah terasa pengap",
+          "Menghalangi cahaya matahari masuk ke bumi"
+        ],
+        "kunci": "Menampung udara panas di bagian atas sehingga area duduk di bawah tetap sejuk",
+        "hint": "Udara panas naik ke ruang atas yang tinggi.",
+        "langkah": [
+          "Area aktivitas penghuni di lantai bawah pun tetap adem.",
+          "Arsitektur Nusantara sangat adaptif terhadap iklim tropis."
+        ]
+      },
+      {
+        "tanya": "Penggunaan biopori (lubang resapan) dan paving block berpori di halaman gedung membantu lingkungan dengan cara apa?",
+        "opsi": [
+          "Menghalangi air masuk ke tanah sama sekali",
+          "Mempercepat air hujan meresap ke tanah dan mencegah genangan",
+          "Mengubah air hujan menjadi asap"
+        ],
+        "kunci": "Mempercepat air hujan meresap ke tanah dan mencegah genangan",
+        "hint": "Lahan tertutup aspal rapat menghalangi resapan air.",
+        "langkah": [
+          "Biopori dan paving berpori menambah cadangan air tanah serta mengurangi banjir.",
+          "Kota Menara pun lebih tahan hujan deras."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-harmoni-5",
+    "soal": [
+      {
+        "tanya": "Pembangunan taman kota yang ramah anak dan dilengkapi jalur sepeda bersama membantu warga hidup sehat. Siapa yang bertanggung jawab menjaga kebersihannya?",
+        "opsi": [
+          "Hanya arsitek yang menggambarnya",
+          "Hanya petugas keamanan malam",
+          "Pemerintah daerah bersama seluruh warga pengguna taman"
+        ],
+        "kunci": "Pemerintah daerah bersama seluruh warga pengguna taman",
+        "hint": "Ruang publik awet bila dirawat bersama.",
+        "langkah": [
+          "Kesadaran warga membuang sampah pada tempatnya dan menjaga fasilitas sangat menentukan.",
+          "Taman tetap indah untuk semua."
+        ]
+      },
+      {
+        "tanya": "Saat sebuah bangunan bersejarah di kota direnovasi, mengapa warga perlu ikut melestarikan bentuk aslinya?",
+        "opsi": [
+          "Menjaga warisan budaya dan identitas sejarah bangsa",
+          "Supaya bangunan tidak boleh dilihat siapa pun",
+          "Karena bahan baru tidak ada"
+        ],
+        "kunci": "Menjaga warisan budaya dan identitas sejarah bangsa",
+        "hint": "Bangunan cagar budaya menyimpan kisah perjalanan masyarakat.",
+        "langkah": [
+          "Pelestarian warisan budaya menumbuhkan rasa cinta tanah air.",
+          "Generasi muda tetap bisa belajar sejarah secara nyata."
+        ]
+      },
+      {
+        "tanya": "Jika tetangga sedang melakukan renovasi rumah, sikap bertetangga yang baik dari pemilik rumah adalah apa?",
+        "opsi": [
+          "Memulai ketukan palu keras pada tengah malam",
+          "Memberi tahu tetangga lebih dulu dan menjaga jam kerja tidak mengganggu malam hari",
+          "Menumpuk pasir menutup seluruh jalan umum"
+        ],
+        "kunci": "Memberi tahu tetangga lebih dulu dan menjaga jam kerja tidak mengganggu malam hari",
+        "hint": "Menghormati kenyamanan tetangga menjaga kerukunan lingkungan.",
+        "langkah": [
+          "Komunikasi yang santun mencegah perselisihan warga.",
+          "Renovasi berjalan lancar dan rukun."
+        ]
+      },
+      {
+        "tanya": "Dalam memilih desain jembatan penyeberangan desa, warga bermusyawarah agar jembatan kuat dilalui pejalan kaki, sepeda, dan gerobak petani. Prinsip apa yang diutamakan?",
+        "opsi": [
+          "Hanya memudahkan satu jenis kendaraan mewah",
+          "Membuat jembatan hiasan yang tidak bisa dilewati",
+          "Kemanfaatan bersama bagi seluruh lapisan masyarakat"
+        ],
+        "kunci": "Kemanfaatan bersama bagi seluruh lapisan masyarakat",
+        "hint": "Infrastruktur publik harus menjawab kebutuhan nyata warga.",
+        "langkah": [
+          "Desain inklusif mendukung aktivitas ekonomi dan pendidikan desa.",
+          "Ini cerminan keadilan sosial."
+        ]
+      },
+      {
+        "tanya": "Mengapa arsitek wajib jujur dalam memilih bahan bangunan yang sesuai standar keselamatan dan tidak mengurangi kualitas demi keuntungan pribadi?",
+        "opsi": [
+          "Keselamatan jiwa pengguna bangunan jauh lebih utama daripada keuntungan semata",
+          "Agar bangunan cepat roboh dan dibangun lagi",
+          "Karena tidak ada orang yang melihat bagian dalam beton"
+        ],
+        "kunci": "Keselamatan jiwa pengguna bangunan jauh lebih utama daripada keuntungan semata",
+        "hint": "Integritas profesi menyangkut nyawa banyak orang.",
+        "langkah": [
+          "Bangunan yang jujur dan sesuai standar melindungi penghuninya dari bencana.",
+          "Kejujuran adalah fondasi utama pekerjaan."
+        ]
+      }
+    ]
+  }
+]

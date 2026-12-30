@@ -1,2 +1,4 @@
 # Jaga byte asli semua aset agar hash SHA-256 di aset-awal.json identik di Windows & Linux (Vercel)
-web/assets/* -text
+web/assets/** -text
+android/app/src/main/assets/tts-id/** -text
+*.aar -text

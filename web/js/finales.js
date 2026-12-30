@@ -14,6 +14,7 @@ const finales={
  transportasi:['Tutu','Kereta terakhir Tutu','Semua penumpang tiba di seberang teluk sebelum senja.','Tiket siap. Tinggal menyambung rel!','#2b7bc9'],
  laboratorium:['Titik','Penemuan pelangi','Cahaya pelangi memenuhi ruang pamer. Titik memperlihatkan hasil percobaanmu.','Ayo buat cahaya dengan tiga lampu!','#48a9c7']
 };
+for(const w of upgradeWorlds)finales[w.id]=[w.buddy,w.finale.judul,w.cerita7Bab.bab[6],w.finale.penutup,w.accent];
 const finalKey='bk_finals_v1';
 const medalKey=(id,n)=>id+'-'+n;
 function chapterState(id,n){
@@ -32,9 +33,10 @@ function finalCard(look,n){
   const {ready,count,stamp}=chapterState(look.id,n);
   const [name,title]=finales[look.id];
   return `<div class="finalCard" style="--theme:${look.color}">
+   ${adventureCard200(look,stage114({count,stamp}))}
    ${livePair(look,'Ketuk aku atau '+name+' untuk bermain!', 'wave')}
    <a href="#/${finalLink(look.id,n)}" class="finalStrip">${img('medali-'+look.id)}<span><small>${stamp?'Medali diraih':ready?'Misi akhir terbuka!':'Misi akhir · '+count+'/5 tujuan'}</small><b>${title}</b></span>${ico(ready?'chevron-right':'lock',22)}</a>
-   <a href="#/medali" class="albumLink">${ico('award',18)} Album medali · ${medalsCount(n)}/13</a>
+   <a href="#/medali" class="albumLink">${ico('award',18)} Album medali · ${medalsCount(n)}/${looks.length}</a>
    </div>`;
 }
 function bindMapFinal(w,n,look){
@@ -50,34 +52,62 @@ function bindMapFinal(w,n,look){
   bindPair($('.finalCard'),look,()=>chapter.ready?'Ayo mainkan misi akhir!':'Kumpulkan satu bintang di tiap tujuan.');
   mapTale114(look,n);
   travelWithKoko(look);
-  const hi=$('#hiKoko'),speech=$('.launch .speech');
-  let timer,step=0;
-  hi.onclick=()=>{
-    clearTimeout(timer);
-    step++;
-    hi.innerHTML=liveKoko(w.id,step%2?'wave':'happy');
-    const [name,,,reply]=finales[w.id];
-    const pal=$('.station img');
-    pal.src=assetPath(buddy(look)+'.webp');
-    hi.classList.add('greet');
-    speech.textContent=step%2?'Tos, '+name+'!':name+' · '+reply;
-    if(!calm()){
-      pal.getAnimations().forEach(a=>a.cancel());
-      pal.animate([{translate:'0 0'},{translate:'0 -14px',rotate:'-12deg'},{translate:'0 0'}],{duration:700});
-      burst(hi);
-    }
-    bgmStinger('koko');
-    timer=setTimeout(()=>{
-      hi.classList.remove('greet');speech.textContent='';
-      hi.innerHTML=img(w.culture?'koko-batik':worn(look));
-      if(w.id==='orbit')pal.src=assetPath('dunia-stasiun.webp');
-    },3000);
-  };
+}
+let greetingQueue200=[],lastGreeting200='';
+function bindGreeting200(skin){
+ const hi=$('#hiKoko'),speech=$('.launch .speech');
+ let timer;
+ const friend=voices200.companions17.find(p=>p.id===skin.id);
+ const station=$('.expMap:not(.trial) .mapWrap .station');
+ if(friend&&station){
+   const companion=document.createElement('button');
+   companion.className='mapPal200';companion.type='button';
+   companion.setAttribute('aria-label','Dengarkan '+friend.nama);
+   companion.innerHTML=palRig(skin.id)+'<b>'+ico('volume-2',16)+esc(friend.nama)+'</b>';
+   station.before(companion);
+   let i=0;
+   companion.onclick=()=>{
+     const v=friend.lines[i++%friend.lines.length];
+     clearTimeout(timer);hi.classList.remove('greet');setKoMood(hi,'curious');
+     speech.textContent=friend.nama+' · '+v.teks;speech.dataset.file=v.file;
+     speech.classList.add('fromPal200');palMood(companion,'happy');
+     palRead(skin.id,v.teks);
+     timer=setTimeout(()=>{
+       if(!companion.isConnected||speech.dataset.file!==v.file)return;
+       speech.textContent='';speech.classList.remove('fromPal200');
+       palMood(companion,'idle');setKoMood(hi,'idle');
+     },Math.max(5400,v.teks.length*108));
+   };
+ }
+ hi.onclick=()=>{
+   speech.classList.remove('fromPal200');
+   if(station)palMood(station.parentElement,'idle');
+   if(!greetingQueue200.length){
+     greetingQueue200=shuffleCards([...voices200.kokoMapVariations]);
+     if(greetingQueue200[0].file===lastGreeting200)greetingQueue200.push(greetingQueue200.shift());
+   }
+   const v=greetingQueue200.shift();lastGreeting200=v.file;
+   clearTimeout(timer);
+   hi.innerHTML=liveKoko(skin.id,v.mood);
+   hi.classList.add('greet');
+   speech.textContent=v.teks;
+   speech.dataset.file=v.file;
+   const pal=$('.station img');
+   if(pal)pal.src=assetPath(buddy(skin)+'.webp');
+   if(!calm())burst(hi);
+   const clear=()=>{
+     if(!hi.isConnected||speech.dataset.file!==v.file)return;
+     hi.classList.remove('greet');speech.textContent='';setKoMood(hi,'idle');
+     if(pal&&skin.id==='orbit')pal.src=assetPath('dunia-stasiun.webp');
+   };
+   timer=setTimeout(clear,Math.max(5600,v.teks.length*116));
+   narrate200(v.teks,v.file);
+ };
 }
 function medalAlbum(){
   const n=selectedGrade(),num=medalsCount(n),bag=wallet();
-  page('Album medali',label(n)+' · '+num+' dari 13 medali',
-    `<div class="medalTotal">${img(num===13?"medali-cup":num>=5?"medali-love":"medali-star")}<span>${num===13?"Semua dunia selesai!":num>=5?"Teruskan perjalanan bersama teman-teman Koko.":"Selesaikan lima tujuan, lalu mainkan misi akhir di setiap dunia."}</span></div><div class="medalWall">${looks.map(l=>{
+  page('Album medali',label(n)+' · '+num+' dari '+looks.length+' medali',
+    `<div class="medalTotal">${img(num===looks.length?"medali-cup":num>=5?"medali-love":"medali-star")}<span>${num===looks.length?"Semua dunia selesai!":num>=5?"Teruskan perjalanan bersama teman-teman Koko.":"Selesaikan lima tujuan, lalu mainkan misi akhir di setiap dunia."}</span></div><div class="medalWall">${looks.map(l=>{
       const {stamp,count,ready}=chapterState(l.id,n),has=Object.hasOwn(bag.bought,l.id);
       return `<a class="medalItem ${stamp?'got':''}" href="#/${has?finalLink(l.id,n):'kostum/'+l.id}">
        ${img('medali-'+l.id)}<b>${finales[l.id][1]}</b>
@@ -100,7 +130,7 @@ function finaleView(id,rawGrade){
     return;
   }
   app.innerHTML=`<section class="galaxyStage finale" data-look="${id}"><div class="finWrap">
-    <div class="row">${back('','Peta')}<a href="#/medali">${ico('award',19)} Medali ${medalsCount(n)}/13</a></div>
+    <div class="row">${back('','Peta')}<a href="#/medali">${ico('award',19)} Medali ${medalsCount(n)}/${looks.length}</a></div>
     <div class="finTitle"><span>Misi akhir · ${label(n)}</span><h1>${title}</h1></div>
     <article class="finBox">
     ${livePair(look,'Ayo, '+name+'!', 'wave')}
@@ -134,16 +164,16 @@ function finaleView(id,rawGrade){
       finished=true;
       $('.koGift',root)?.remove();
       const total=medalsCount(n);
-      $('.finWrap>.row a:last-child').innerHTML=ico('award',19)+' Medali '+total+'/13';
+      $('.finWrap>.row a:last-child').innerHTML=ico('award',19)+' Medali '+total+'/'+looks.length+'';
       duoTalk(root,look,ending,'proud',true);palMood(root,'happy');
       $('.finPlay').innerHTML=`<div class="finWin">
       <div class="medalSun">${img('medali-'+id)}</div>
       <h2 tabindex="-1">${first?'Medali baru!':'Misi tuntas lagi!'}</h2>
-      <p>${total===13?'Lengkap! Semua medali kelas ini sudah kamu raih.':total+' dari 13 medali · '+label(n)}</p>
+      <p>${total===looks.length?'Lengkap! Semua medali kelas ini sudah kamu raih.':total+' dari '+looks.length+' medali · '+label(n)}</p>
       <div class="actions">${link('cerita/'+id,'Penutup cerita','book-open','sun')}${link('rumah/koleksi/'+id,'Rumah Koko','house','soft')}${link('medali','Album medali','award')}${link('','Peta','orbit','soft')}<button type="button" class="textBtn" id="againFin">Main lagi</button></div></div>`;
       $('#againFin').onclick=()=>finaleView(id,rawGrade);
       hint=()=>ending;
-      if(total===13) $('.finWin h2').insertAdjacentHTML('beforebegin',img('medali-cup','finCup'));
+      if(total===looks.length) $('.finWin h2').insertAdjacentHTML('beforebegin',img('medali-cup','finCup'));
       focusEl($('.finWin h2'));burst($('.medalSun'));pulseKoko(true);bgmStinger('fanfare');
     }
   };

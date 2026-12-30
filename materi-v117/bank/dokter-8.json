@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-dokter-angka-8",
+    "soal": [
+      {
+        "tanya": "Indeks Massa Tubuh (IMT) dihitung dengan rumus massa (kg) dibagi kuadrat tinggi (m). Jika massa 48 kg dan tinggi 1,6 m (1,6² = 2,56), berapa IMT-nya?",
+        "opsi": [
+          "30,00",
+          "15,25",
+          "18,75"
+        ],
+        "kunci": "18,75",
+        "hint": "Bagi 48 dengan 2,56.",
+        "langkah": [
+          "48 ÷ 2,56 = 4.800 ÷ 256 = 18,75.",
+          "Nilai IMT anak tersebut adalah 18,75 (kategori normal)."
+        ]
+      },
+      {
+        "tanya": "Grafik detak jantung Koko saat pemanasan naik linier dari 72 BPM pada menit ke-0 menjadi 102 BPM pada menit ke-5. Berapa kenaikan per menit (gradien)?",
+        "opsi": [
+          "6 BPM/menit",
+          "5 BPM/menit",
+          "10 BPM/menit"
+        ],
+        "kunci": "6 BPM/menit",
+        "hint": "Hitung selisih BPM dibagi selisih waktu (5 menit).",
+        "langkah": [
+          "(102 − 72) ÷ 5 = 30 ÷ 5 = 6 BPM/menit.",
+          "Rata-rata kenaikan detak jantung adalah 6 BPM setiap menit."
+        ]
+      },
+      {
+        "tanya": "Dalam sebuah uji kebugaran, data waktu lari (detik) 7 siswa adalah 14, 15, 16, 15, 17, 15, 18. Modus data tersebut adalah berapa?",
+        "opsi": [
+          "16 detik",
+          "15 detik",
+          "17 detik"
+        ],
+        "kunci": "15 detik",
+        "hint": "Modus adalah nilai yang paling sering muncul dalam kumpulan data.",
+        "langkah": [
+          "Angka 15 muncul 3 kali, paling banyak dibanding nilai lain.",
+          "Jadi modusnya adalah 15 detik."
+        ]
+      },
+      {
+        "tanya": "Sebuah botol vitamin berbentuk tabung berjari-jari 3,5 cm dan tinggi 10 cm (π = 22/7). Berapa volume botol tersebut?",
+        "opsi": [
+          "220 cm³",
+          "770 cm³",
+          "385 cm³"
+        ],
+        "kunci": "385 cm³",
+        "hint": "Gunakan rumus volume tabung V = π × r² × t.",
+        "langkah": [
+          "(22/7) × 3,5 × 3,5 × 10 = 22 × 0,5 × 35 = 385 cm³.",
+          "Volume botol vitamin adalah 385 cm³."
+        ]
+      },
+      {
+        "tanya": "Klinik mencatat 30 pasien pagi: 12 cek gigi, 10 cek gizi, dan 8 cek mata. Jika dipilih 1 catatan secara acak, berapa peluang terpilih pasien cek gizi?",
+        "opsi": [
+          "1/3",
+          "2/5",
+          "4/15"
+        ],
+        "kunci": "1/3",
+        "hint": "Peluang = banyak kejadian cek gizi dibagi total seluruh pasien.",
+        "langkah": [
+          "10/30 disederhanakan dengan membagi 10 menjadi 1/3.",
+          "Peluangnya adalah 1/3."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-kata-8",
+    "soal": [
+      {
+        "tanya": "Bacalah kutipan teks eksplanasi: 'Ketika tubuh kekurangan cairan, volume darah menurun sehingga jantung harus bekerja lebih keras memompa oksigen.' Struktur teks ini termasuk bagian apa?",
+        "opsi": [
+          "Judul artikel",
+          "Deretan penjelas (rangkaian sebab-akibat)",
+          "Daftar rujukan"
+        ],
+        "kunci": "Deretan penjelas (rangkaian sebab-akibat)",
+        "hint": "Bagian ini menguraikan proses terjadinya suatu fenomena secara berurutan.",
+        "langkah": [
+          "Hubungan sebab-akibat dehidrasi dan kerja jantung merupakan isi deretan penjelas.",
+          "Pernyataan umum berada sebelumnya."
+        ]
+      },
+      {
+        "tanya": "Dalam artikel ilmiah populer tentang tidur remaja, mengapa penulis menyertakan kutipan hasil penelitian dokter anak?",
+        "opsi": [
+          "Menambah jumlah halaman saja",
+          "Menggantikan seluruh kalimat penulis",
+          "Memperkuat bukti argumen agar lebih tepercaya"
+        ],
+        "kunci": "Memperkuat bukti argumen agar lebih tepercaya",
+        "hint": "Data dan pendapat ahli meningkatkan kredibilitas tulisan.",
+        "langkah": [
+          "Bukti ilmiah membedakan artikel tepercaya dari sekadar rumor.",
+          "Pembaca lebih yakin pada pesan kesehatan tersebut."
+        ]
+      },
+      {
+        "tanya": "Perhatikan kalimat persuasi: 'Kurangi minuman berpemanis buatan sekarang juga demi kesehatan ginjalmu di masa depan.' Kata 'kurangi' termasuk bentuk kata apa?",
+        "opsi": [
+          "Kata kerja imperatif (perintah/ajakan)",
+          "Kata bilangan",
+          "Kata sandang"
+        ],
+        "kunci": "Kata kerja imperatif (perintah/ajakan)",
+        "hint": "Kalimat persuasi sering menggunakan kata kerja bentuk ajakan atau perintah.",
+        "langkah": [
+          "'Kurangi' mengajak pembaca langsung mengambil tindakan.",
+          "Itu ciri kebahasaan teks persuasi."
+        ]
+      },
+      {
+        "tanya": "Manakah perbaikan kalimat yang tepat untuk: 'Untuk mengetahui kadar gula darah maka harus dilakukan pemeriksaan di laboratorium'?",
+        "opsi": [
+          "Untuk mengetahui kadar gula darah maka agar dilakukan pemeriksaan.",
+          "Untuk mengetahui kadar gula darah, perlu dilakukan pemeriksaan di laboratorium.",
+          "Mengetahui kadar gula darah maka laboratorium memeriksa."
+        ],
+        "kunci": "Untuk mengetahui kadar gula darah, perlu dilakukan pemeriksaan di laboratorium.",
+        "hint": "Hindari pemakaian kata hubung ganda 'untuk ... maka ...' dalam satu kalimat.",
+        "langkah": [
+          "Menghapus 'maka' dan memberi koma membuat kalimat baku dan efektif.",
+          "Struktur kalimat pun menjadi jelas."
+        ]
+      },
+      {
+        "tanya": "Jika sebuah poster kesehatan menulis 'Cegah Anemia: Remaja Putri Kuat, Prestasi Hebat!', majas atau gaya bahasa yang terasa menonjol adalah apa?",
+        "opsi": [
+          "Ironi yang menyindir kasar",
+          "Hiperbola berlebihan tanpa fakta",
+          "Rima akhir yang selaras untuk daya ingat"
+        ],
+        "kunci": "Rima akhir yang selaras untuk daya ingat",
+        "hint": "Perhatikan kesamaan bunyi akhir 'kuat' dan 'hebat'.",
+        "langkah": [
+          "Bunyi akhir yang berima membuat slogan mudah diingat pembaca.",
+          "Slogan kesehatan menjadi lebih menarik."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-explorer-8",
+    "soal": [
+      {
+        "tanya": "Read the passage: 'Drinking water before feeling thirsty helps maintain concentration during lessons. Dehydration, even mild, can slow down memory.' What is the main idea?",
+        "opsi": [
+          "Menjaga asupan air penting untuk fokus dan daya ingat saat belajar",
+          "Rasa haus selalu muncul sebelum belajar dimulai",
+          "Dehidrasi membantu meningkatkan daya ingat"
+        ],
+        "kunci": "Menjaga asupan air penting untuk fokus dan daya ingat saat belajar",
+        "hint": "Combine the two sentences into one central takeaway.",
+        "langkah": [
+          "Both sentences emphasize how hydration supports concentration and memory.",
+          "The first option summarizes the main idea."
+        ]
+      },
+      {
+        "tanya": "Complete the sentence: 'While Dugi ___ the first-aid kit, Koko prepared the clean bandages.'",
+        "opsi": [
+          "checks",
+          "was checking",
+          "is checked"
+        ],
+        "kunci": "was checking",
+        "hint": "Past continuous ('was/were + V-ing') describes an ongoing action when another past action happened.",
+        "langkah": [
+          "'Prepared' is past tense, so 'was checking' fits 'while'.",
+          "Full sentence: While Dugi was checking the first-aid kit, Koko prepared..."
+        ]
+      },
+      {
+        "tanya": "In a nutrition label: 'Serving size: 1 cup (200 ml). Sugar: 6 g per serving. Servings per bottle: 2.' How much sugar is in the whole bottle?",
+        "opsi": [
+          "6 gram",
+          "3 gram",
+          "12 gram"
+        ],
+        "kunci": "12 gram",
+        "hint": "Multiply the sugar per serving by the total servings in one bottle.",
+        "langkah": [
+          "6 g × 2 servings = 12 g.",
+          "Drinking the entire bottle gives 12 gram of sugar."
+        ]
+      },
+      {
+        "tanya": "Choose the best sentence expressing obligation in a laboratory:",
+        "opsi": [
+          "Students must wash their hands after handling specimens.",
+          "Students might washing their hands after lab.",
+          "Students must to wash their hands."
+        ],
+        "kunci": "Students must wash their hands after handling specimens.",
+        "hint": "Modal 'must' is followed directly by a bare infinitive (no 'to', no '-ing').",
+        "langkah": [
+          "'Must wash' is grammatically accurate.",
+          "It clearly states a lab safety obligation."
+        ]
+      },
+      {
+        "tanya": "What is the closest meaning of 'nutritious' in 'Spinach and tempeh are nutritious foods'?",
+        "opsi": [
+          "Very expensive to buy",
+          "Rich in healthy nutrients (bergizi)",
+          "Tasteless and dry"
+        ],
+        "kunci": "Rich in healthy nutrients (bergizi)",
+        "hint": "Think of the root word 'nutrition' (gizi).",
+        "langkah": [
+          "'Nutritious' means mengandung banyak zat gizi yang baik bagi tubuh.",
+          "Both spinach and tempeh are healthy local foods."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-sains-8",
+    "soal": [
+      {
+        "tanya": "Enzim amilase (ptialin) dalam air liur di mulut berperan mengubah zat tepung (amilum) menjadi senyawa yang lebih sederhana, yaitu apa?",
+        "opsi": [
+          "Asam lemak",
+          "Asam amino",
+          "Maltosa (gula sederhana)"
+        ],
+        "kunci": "Maltosa (gula sederhana)",
+        "hint": "Itulah sebabnya nasi yang dikunyah agak lama mulai terasa sedikit manis.",
+        "langkah": [
+          "Amilase memecah karbohidrat kompleks (amilum) menjadi gula sederhana (maltosa).",
+          "Pencernaan karbohidrat dimulai sejak di mulut."
+        ]
+      },
+      {
+        "tanya": "Di lambung manusia terdapat asam klorida (HCl). Selain mengaktifkan enzim pepsinogen, fungsi penting HCl adalah apa?",
+        "opsi": [
+          "Membunuh kuman yang ikut masuk bersama makanan",
+          "Menyerap seluruh lemak langsung ke darah",
+          "Menghasilkan oksigen untuk paru-paru"
+        ],
+        "kunci": "Membunuh kuman yang ikut masuk bersama makanan",
+        "hint": "Suasana sangat asam di lambung menjadi penghalang mikroba berbahaya.",
+        "langkah": [
+          "HCl menciptakan pH asam untuk mematikan sebagian besar bakteri patogen.",
+          "Lambung pun ikut melindungi tubuh dari infeksi."
+        ]
+      },
+      {
+        "tanya": "Mengapa dinding bilik kiri jantung lebih tebal daripada bilik kanan?",
+        "opsi": [
+          "Bilik kiri hanya menampung udara",
+          "Bilik kiri memompa darah ke seluruh tubuh sehingga butuh tekanan lebih besar",
+          "Bilik kanan tidak pernah berkontraksi"
+        ],
+        "kunci": "Bilik kiri memompa darah ke seluruh tubuh sehingga butuh tekanan lebih besar",
+        "hint": "Bandingkan jarak tempuh peredaran darah besar vs kecil.",
+        "langkah": [
+          "Bilik kanan hanya memompa ke paru-paru yang dekat, sedangkan bilik kiri ke seluruh tubuh.",
+          "Otot bilik kiri pun harus lebih tebal dan kuat."
+        ]
+      },
+      {
+        "tanya": "Pada proses pernapasan perut, saat otot diafragma berkontraksi dan mendatar, volume rongga dada membesar sehingga tekanan udara di paru-paru bagaimana?",
+        "opsi": [
+          "Membesar, sehingga udara keluar",
+          "Tetap sama tanpa aliran udara",
+          "Mengecil, sehingga udara luar masuk (inspirasi)"
+        ],
+        "kunci": "Mengecil, sehingga udara luar masuk (inspirasi)",
+        "hint": "Udara selalu mengalir dari tekanan lebih tinggi ke tekanan lebih rendah.",
+        "langkah": [
+          "Volume dada membesar → tekanan paru-paru turun di bawah tekanan luar → udara masuk.",
+          "Proses ini disebut inspirasi."
+        ]
+      },
+      {
+        "tanya": "Organ ekskresi yang menyaring sisa metabolisme seperti urea dari darah dan mengeluarkannya bersama urine adalah apa?",
+        "opsi": [
+          "Ginjal",
+          "Kerongkongan",
+          "Pankreas"
+        ],
+        "kunci": "Ginjal",
+        "hint": "Sepasang organ berbentuk mirip kacang merah ini terletak di pinggang belakang.",
+        "langkah": [
+          "Ginjal menyaring darah melalui jutaan nefron untuk membentuk urine.",
+          "Minum cukup air membantu menjaga kerja ginjal."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-harmoni-8",
+    "soal": [
+      {
+        "tanya": "Kampanye 'Remaja Anti Rokok & Vape' di sekolah bertujuan melindungi generasi muda. Mengapa menolak ajakan merokok bukan berarti tidak setia kawan?",
+        "opsi": [
+          "Karena teman yang merokok harus dimusuhi",
+          "Persahabatan sejati saling menjaga kesehatan, bukan menjerumuskan pada bahaya",
+          "Supaya terlihat lebih pintar saja"
+        ],
+        "kunci": "Persahabatan sejati saling menjaga kesehatan, bukan menjerumuskan pada bahaya",
+        "hint": "Kesetiakawanan sejati mendorong kebaikan dan keselamatan bersama.",
+        "langkah": [
+          "Menolak dengan sopan namun tegas menunjukkan integritas dan kepedulian.",
+          "Teman baik akan menghormati pilihan sehatmu."
+        ]
+      },
+      {
+        "tanya": "Di daerah terpencil, warga bergotong royong membangun jalan setapak agar ambulans desa lebih mudah menjangkau rumah warga sakit. Nilai kebangsaan apa yang terwujud?",
+        "opsi": [
+          "Persaingan antarwilayah",
+          "Ketergantungan tanpa inisiatif",
+          "Solidaritas sosial dan bela sesama warga"
+        ],
+        "kunci": "Solidaritas sosial dan bela sesama warga",
+        "hint": "Aksi nyata masyarakat memperkuat akses layanan dasar.",
+        "langkah": [
+          "Gotong royong ini mencerminkan Sila ke-3 dan Sila ke-5 Pancasila.",
+          "Keselamatan warga menjadi prioritas bersama."
+        ]
+      },
+      {
+        "tanya": "Saat menemukan teman mengunggah foto hasil pemeriksaan medis orang lain di media sosial tanpa izin, apa tindakan berintegritas yang perlu kamu lakukan?",
+        "opsi": [
+          "Mengingatkannya secara sopan untuk menghapus demi menjaga privasi",
+          "Ikut membagikan agar ramai",
+          "Menulis komentar mengejek di unggahan itu"
+        ],
+        "kunci": "Mengingatkannya secara sopan untuk menghapus demi menjaga privasi",
+        "hint": "Etika digital melindungi martabat dan data pribadi orang lain.",
+        "langkah": [
+          "Menegur baik-baik secara langsung membantu mencegah pelanggaran privasi lebih luas.",
+          "Itulah sikap warga digital bertanggung jawab."
+        ]
+      },
+      {
+        "tanya": "Mengapa informasi gizi dan tanggal kedaluwarsa wajib dicantumkan jujur pada setiap kemasan makanan?",
+        "opsi": [
+          "Hanya untuk menghias plastik kemasan",
+          "Melindungi hak konsumen atas keamanan dan kesehatan pangan",
+          "Agar harga barang naik dua kali lipat"
+        ],
+        "kunci": "Melindungi hak konsumen atas keamanan dan kesehatan pangan",
+        "hint": "Konsumen berhak mengetahui kandungan dan kelayakan produk yang dibeli.",
+        "langkah": [
+          "Kejujuran label pangan diatur hukum untuk melindungi kesehatan masyarakat.",
+          "Produsen dan konsumen sama-sama terlindungi."
+        ]
+      },
+      {
+        "tanya": "Ketika sekolah membuka kelas olahraga inklusif yang dapat diikuti siswa berkursi roda maupun tidak, prinsip apa yang dijunjung?",
+        "opsi": [
+          "Pembatasan kesempatan belajar",
+          "Pengelompokan berdasarkan kekuatan fisik saja",
+          "Kesetaraan dan nondiskriminasi"
+        ],
+        "kunci": "Kesetaraan dan nondiskriminasi",
+        "hint": "Setiap anak berhak berpartisipasi sesuai potensinya.",
+        "langkah": [
+          "Olahraga inklusif menghormati keberagaman dan kesetaraan hak siswa.",
+          "Sekolah menjadi ruang aman bagi semua."
+        ]
+      }
+    ]
+  }
+]

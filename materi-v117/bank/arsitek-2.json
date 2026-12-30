@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-arsitek-angka-2",
+    "soal": [
+      {
+        "tanya": "Di Jembatan Lengkung, Kubi butuh 34 baut besar dan 28 baut kecil. Berapa jumlah seluruh baut yang diperlukan?",
+        "opsi": [
+          "62 baut",
+          "52 baut",
+          "64 baut"
+        ],
+        "kunci": "62 baut",
+        "hint": "Jumlahkan 4 + 8 = 12, simpan 1 puluhan ke 3 + 2.",
+        "langkah": [
+          "34 + 28 = 62.",
+          "Seluruhnya dibutuhkan 62 baut."
+        ]
+      },
+      {
+        "tanya": "Tinggi sebuah menara kardus adalah 75 cm. Bagian puncaknya setinggi 18 cm dilepas untuk diperbaiki. Berapa tinggi sisanya?",
+        "opsi": [
+          "67 cm",
+          "57 cm",
+          "53 cm"
+        ],
+        "kunci": "57 cm",
+        "hint": "Kurangkan 75 dengan 18 dengan teknik meminjam.",
+        "langkah": [
+          "75 − 18 = 57.",
+          "Tinggi menara yang tersisa adalah 57 cm."
+        ]
+      },
+      {
+        "tanya": "Taman Simetri memiliki 6 petak bunga. Setiap petak dipasangi 4 ubin hias. Berapa jumlah semua ubin hias?",
+        "opsi": [
+          "10 ubin",
+          "20 ubin",
+          "24 ubin"
+        ],
+        "kunci": "24 ubin",
+        "hint": "Kalikan banyak petak dengan jumlah ubin per petak.",
+        "langkah": [
+          "6 × 4 = 24.",
+          "Ada 24 ubin hias di Taman Simetri."
+        ]
+      },
+      {
+        "tanya": "Panjang papan kayu adalah 2 meter. Jika diubah ke sentimeter, berapa panjang papan itu?",
+        "opsi": [
+          "200 cm",
+          "20 cm",
+          "2.000 cm"
+        ],
+        "kunci": "200 cm",
+        "hint": "Ingat bahwa 1 meter sama dengan 100 sentimeter.",
+        "langkah": [
+          "2 × 100 = 200 cm.",
+          "Panjang papan kayu adalah 200 cm."
+        ]
+      },
+      {
+        "tanya": "Bangun ruang berbentuk tabung seperti tiang pilar jembatan memiliki alas dan tutup berbentuk apa?",
+        "opsi": [
+          "Segitiga",
+          "Lingkaran",
+          "Trapesium"
+        ],
+        "kunci": "Lingkaran",
+        "hint": "Bayangkan bentuk kaleng susu atau pipa pilar.",
+        "langkah": [
+          "Alas dan tutup tabung berbentuk lingkaran yang sama besar.",
+          "Selimutnya berbentuk sisi lengkung."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-kata-2",
+    "soal": [
+      {
+        "tanya": "Kata 'denah' pada dunia Koko Arsitek memiliki arti apa?",
+        "opsi": [
+          "Daftar harga makanan",
+          "Lagu daerah tradisional",
+          "Gambar rancangan tata letak ruangan atau bangunan"
+        ],
+        "kunci": "Gambar rancangan tata letak ruangan atau bangunan",
+        "hint": "Arsitek membuat gambar ini sebelum mulai membangun.",
+        "langkah": [
+          "Denah menunjukkan posisi ruangan, pintu, dan arah bangunan.",
+          "Tukang bangunan bekerja berpedoman pada denah."
+        ]
+      },
+      {
+        "tanya": "Kata 'bangun' jika diberi imbuhan me- menjadi kata kerja baku apa?",
+        "opsi": [
+          "Membangun",
+          "Menbangun",
+          "Mebangun"
+        ],
+        "kunci": "Membangun",
+        "hint": "Awalan me- sebelum huruf b berubah menjadi mem-.",
+        "langkah": [
+          "mem- + bangun = membangun.",
+          "Contoh: Kubi membangun jembatan lengkung."
+        ]
+      },
+      {
+        "tanya": "Bacalah petunjuk arah: 'Dari gerbang, berjalanlah lurus lalu belok kiri menuju Taman Simetri.' Kata penunjuk arah dalam kalimat itu adalah apa?",
+        "opsi": [
+          "Gerbang dan taman",
+          "Lurus dan belok kiri",
+          "Berjalanlah dan menuju"
+        ],
+        "kunci": "Lurus dan belok kiri",
+        "hint": "Cari kata yang memberi tahu ke mana kaki melangkah.",
+        "langkah": [
+          "'Lurus' dan 'belok kiri' adalah petunjuk arah.",
+          "Petunjuk ini memudahkan pengunjung menemukan taman."
+        ]
+      },
+      {
+        "tanya": "Manakah penulisan tanda koma yang benar dalam merinci bahan maket?",
+        "opsi": [
+          "Koko menyiapkan, kardus lem gunting dan penggaris.",
+          "Koko, menyiapkan kardus, lem, gunting dan, penggaris.",
+          "Koko menyiapkan kardus, lem, gunting, dan penggaris."
+        ],
+        "kunci": "Koko menyiapkan kardus, lem, gunting, dan penggaris.",
+        "hint": "Tanda koma diletakkan di antara unsur perincian, termasuk sebelum 'dan'.",
+        "langkah": [
+          "Rincian empat benda pada kalimat pertama sesuai EYD.",
+          "Kalimat menjadi mudah dibaca."
+        ]
+      },
+      {
+        "tanya": "Sinonim dari kata KOKOH pada kalimat 'Tiang jembatan itu berdiri kokoh' adalah apa?",
+        "opsi": [
+          "Kuat",
+          "Rapuh",
+          "Miring"
+        ],
+        "kunci": "Kuat",
+        "hint": "Cari kata yang artinya tahan lama dan tidak mudah roboh.",
+        "langkah": [
+          "Kokoh bersinonim dengan kuat.",
+          "Rapuh adalah lawan katanya."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-explorer-2",
+    "soal": [
+      {
+        "tanya": "Look at the blueprint: 'The library is next to the garden.' Where is the library?",
+        "opsi": [
+          "Di atas atap",
+          "Di sebelah taman",
+          "Di bawah kolam"
+        ],
+        "kunci": "Di sebelah taman",
+        "hint": "'Next to' is a preposition of place meaning beside.",
+        "langkah": [
+          "'Next to the garden' means di sebelah taman.",
+          "Prepositions help us read maps clearly."
+        ]
+      },
+      {
+        "tanya": "Which shape has four sides with two long sides and two short sides?",
+        "opsi": [
+          "Circle",
+          "Triangle",
+          "Rectangle"
+        ],
+        "kunci": "Rectangle",
+        "hint": "Think of a standard door or book cover.",
+        "langkah": [
+          "A rectangle (persegi panjang) has two pairs of equal opposite sides.",
+          "A square has four equal sides."
+        ]
+      },
+      {
+        "tanya": "Kubi asks: 'Where is the bridge?' Choose the right answer to say 'Di seberang sungai'.",
+        "opsi": [
+          "Across the river",
+          "Inside the bag",
+          "Under the chair"
+        ],
+        "kunci": "Across the river",
+        "hint": "'Across' means crossing from one side to the other.",
+        "langkah": [
+          "'Across the river' means di seberang sungai.",
+          "Bridges connect two sides across water."
+        ]
+      },
+      {
+        "tanya": "In a house diagram, where do people usually cook healthy food?",
+        "opsi": [
+          "In the garage",
+          "In the kitchen",
+          "On the roof"
+        ],
+        "kunci": "In the kitchen",
+        "hint": "Match the room name with the activity of cooking.",
+        "langkah": [
+          "'Kitchen' means dapur.",
+          "Families prepare meals in the kitchen."
+        ]
+      },
+      {
+        "tanya": "Complete the sentence: 'Turn ___ at the corner to reach the tower.' (belok kanan)",
+        "opsi": [
+          "bright",
+          "light",
+          "right"
+        ],
+        "kunci": "right",
+        "hint": "Choose the English direction word for kanan.",
+        "langkah": [
+          "'Turn right' means belok kanan.",
+          "'Turn left' means belok kiri."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-sains-2",
+    "soal": [
+      {
+        "tanya": "Mengapa atap rumah tradisional di daerah yang sering hujan lebat dibuat miring, bukan datar?",
+        "opsi": [
+          "Agar air hujan cepat mengalir turun dan tidak menggenang",
+          "Supaya air hujan tertampung penuh di atap",
+          "Agar rumah makin berat"
+        ],
+        "kunci": "Agar air hujan cepat mengalir turun dan tidak menggenang",
+        "hint": "Air yang menggenang di atap bisa menyebabkan kebocoran.",
+        "langkah": [
+          "Kemiringan atap mengalirkan air hujan ke talang dengan lancar.",
+          "Struktur atap pun lebih awet."
+        ]
+      },
+      {
+        "tanya": "Di Studio Denah, Kubi membandingkan besi dan spons untuk rangka menara. Sifat besi yang membuatnya cocok untuk rangka adalah apa?",
+        "opsi": [
+          "Sangat lentur seperti karet",
+          "Keras dan kuat menahan beban",
+          "Mudah sobek saat terkena air"
+        ],
+        "kunci": "Keras dan kuat menahan beban",
+        "hint": "Rangka bangunan harus mampu menopang berat di atasnya.",
+        "langkah": [
+          "Besi bersifat keras dan kuat.",
+          "Spons terlalu lunak untuk penopang."
+        ]
+      },
+      {
+        "tanya": "Penggunaan cat dinding berwarna terang seperti putih atau krem di dalam kamar membantu menghemat listrik karena apa?",
+        "opsi": [
+          "Menghasilkan listrik sendiri",
+          "Menyerap semua cahaya sampai gelap",
+          "Memantulkan cahaya lebih baik sehingga kamar tampak terang"
+        ],
+        "kunci": "Memantulkan cahaya lebih baik sehingga kamar tampak terang",
+        "hint": "Warna terang memantulkan sebagian besar sinar yang mengenainya.",
+        "langkah": [
+          "Ruangan bercat terang tidak memerlukan banyak lampu di siang hari.",
+          "Kamar pun terasa lebih lapang."
+        ]
+      },
+      {
+        "tanya": "Bentuk rangka segitiga sering dipakai pada jembatan besi karena sifat rangka segitiga adalah bagaimana?",
+        "opsi": [
+          "Stabil dan tidak mudah berubah bentuk saat ditekan",
+          "Mudah roboh ke samping",
+          "Tidak memiliki sudut sama sekali"
+        ],
+        "kunci": "Stabil dan tidak mudah berubah bentuk saat ditekan",
+        "hint": "Bandingkan rangka persegi dari sedotan dengan rangka segitiga.",
+        "langkah": [
+          "Rangka segitiga mendistribusikan gaya dengan kaku dan stabil.",
+          "Arsitek memanfaatkannya pada jembatan dan atap."
+        ]
+      },
+      {
+        "tanya": "Menanam pohon peneduh di sekitar Rumah Hemat Energi bermanfaat bagi suhu ruangan karena apa?",
+        "opsi": [
+          "Membuat kamar menjadi panas sekali",
+          "Mengurangi terik panas matahari dan menyejukkan udara",
+          "Menghilangkan semua oksigen"
+        ],
+        "kunci": "Mengurangi terik panas matahari dan menyejukkan udara",
+        "hint": "Daun pohon menyerap panas dan menghasilkan oksigen.",
+        "langkah": [
+          "Bayangan pohon menurunkan suhu sekitar rumah secara alami.",
+          "Pemakaian kipas atau AC pun berkurang."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-harmoni-2",
+    "soal": [
+      {
+        "tanya": "Di Kota Menara, jalur khusus kursi roda dibuat landai tanpa tangga curam. Nilai luhur apa yang diterapkan arsitek?",
+        "opsi": [
+          "Mengutamakan orang cepat saja",
+          "Menambah hiasan mahal saja",
+          "Kepedulian dan keadilan bagi semua pengguna"
+        ],
+        "kunci": "Kepedulian dan keadilan bagi semua pengguna",
+        "hint": "Bangunan ramah difabel memastikan semua warga bisa masuk dengan nyaman.",
+        "langkah": [
+          "Ini wujud keadilan dan penghargaan terhadap hak setiap orang.",
+          "Kota pun ramah bagi anak, lansia, dan difabel."
+        ]
+      },
+      {
+        "tanya": "Saat mendesain taman baca kampung bersama warga, mengapa penting mendengar usulan anak-anak juga?",
+        "opsi": [
+          "Karena anak-anak ikut memakai taman sehingga kebutuhannya terpenuhi",
+          "Supaya orang dewasa tidak perlu bekerja",
+          "Agar taman tidak jadi dibangun"
+        ],
+        "kunci": "Karena anak-anak ikut memakai taman sehingga kebutuhannya terpenuhi",
+        "hint": "Pengguna ruang publik berhak menyampaikan aspirasi.",
+        "langkah": [
+          "Usulan anak membuat taman aman, seru, dan nyaman dipakai belajar.",
+          "Musyawarah melibatkan semua kalangan."
+        ]
+      },
+      {
+        "tanya": "Jika melihat fasilitas lampu taman kota yang sengaja dirusak orang tidak bertanggung jawab, sikap warga yang baik adalah apa?",
+        "opsi": [
+          "Ikut memecahkan lampu lainnya",
+          "Melapor ke pengurus lingkungan agar segera diperbaiki",
+          "Membawa pulang kabelnya"
+        ],
+        "kunci": "Melapor ke pengurus lingkungan agar segera diperbaiki",
+        "hint": "Fasilitas umum dibangun dari dana bersama untuk kepentingan semua.",
+        "langkah": [
+          "Melapor ke pengurus menjaga keamanan jalan di malam hari.",
+          "Merusak fasilitas umum merugikan banyak orang."
+        ]
+      },
+      {
+        "tanya": "Memisahkan sampah kardus dan plastik bekas proyek maket ke tempat daur ulang mencerminkan sikap apa?",
+        "opsi": [
+          "Pemborosan bahan",
+          "Ketidakpedulian",
+          "Tanggung jawab terhadap kelestarian lingkungan"
+        ],
+        "kunci": "Tanggung jawab terhadap kelestarian lingkungan",
+        "hint": "Bahan daur ulang dapat diolah kembali dan mengurangi tumpukan sampah.",
+        "langkah": [
+          "Memilah sampah menjaga Kota Menara tetap bersih dan hijau.",
+          "Itu kebiasaan warga yang bijak."
+        ]
+      },
+      {
+        "tanya": "Dalam rapat tim arsitek cilik, pendapatmu belum terpilih karena ukuran meja terlalu sempit. Bagaimana sikap sportif yang benar?",
+        "opsi": [
+          "Menerima keputusan bersama dan tetap membantu tim",
+          "Marah lalu merobek kertas denah",
+          "Berhenti bekerja sama selamanya"
+        ],
+        "kunci": "Menerima keputusan bersama dan tetap membantu tim",
+        "hint": "Dalam musyawarah, kepentingan bersama lebih utama daripada keinginan pribadi.",
+        "langkah": [
+          "Sikap lapang dada menjaga kekompakan tim.",
+          "Proyek pun tetap sukses."
+        ]
+      }
+    ]
+  }
+]

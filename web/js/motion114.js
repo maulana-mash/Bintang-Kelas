@@ -1,4 +1,4 @@
-// Gaze and pose springs. Angles expressed in degrees. SVG joints keep their anatomical pivots.
+// Gaze and pose springs. Angles expressed in degrees. WebP layers keep their anatomical pivots.
 function react114(root,id){
  const p=$('.roomP114 .palRig',root)||$('.palRig',root);
  if(!p)return;
@@ -66,19 +66,20 @@ function giftTrick114(root,id){
 // Short, unscored costume interactions. There is no deadline for children to respond.
 const tricks114={
  orbit:['Hitung mundur bersama Piko!','3','2','1','Piko meluncur!'],
- laut:['Pecahkan gelembung Buih!','◯','◯','◯','Plup! Buih membuat pelangi air.'],
- rimba:['Kirim hujan untuk Tuni!','💧','💧','💧','Tuni menari di bawah hujan!'],
- es:['Ajak Pinu meluncur!','❄','❄','❄','Wus! Pinu sampai di ujung es.'],
+ laut:['Pecahkan gelembung Buih!','bubble','bubble','bubble','Plup! Buih membuat pelangi air.'],
+ rimba:['Kirim hujan untuk Tuni!','waves','waves','waves','Tuni menari di bawah hujan!'],
+ es:['Ajak Pinu meluncur!','snow','snow','snow','Wus! Pinu sampai di ujung es.'],
  nusantara:['Nyalakan lampion Rangga!','lamp','lamp','lamp','Rangga terbang di bawah cahaya lampion.'],
- surya:['Kumpulkan sinar Suri!','☀','☀','☀','Hangatnya sayap Suri!'],
- prasejarah:['Ikuti langkah besar Dino!','🐾','🐾','🐾','Dino menghentakkan kaki bersama Koko.'],
- pertanian:['Bangunkan bunga Pipi!','✿','✿','✿','Bunga-bunga bermekaran!'],
- bajak:['Ikuti arah terbang Ara!','←','↑','→','Ahoy! Ara berhasil melewati ombak.'],
- robotika:['Nyalakan panel Bip!','⚡','⚡','⚡','Bip, bip! Antenaku penuh daya!'],
- kerajaan:['Temukan permata Lumi!','◆','◆','◆','Indahnya mahkota Lumi!'],
- transportasi:['Beri tanda berangkat!','🔴','🟡','🟢','Tuut! Kereta Tutu berangkat.'],
- laboratorium:['Sentuh tiga warna cahaya!','🔴','🟢','🔵','Titik memadukan cahaya menjadi putih!']
+ surya:['Kumpulkan sinar Suri!','sun','sun','sun','Hangatnya sayap Suri!'],
+ prasejarah:['Ikuti langkah besar Dino!','fossil','fossil','fossil','Dino menghentakkan kaki bersama Koko.'],
+ pertanian:['Bangunkan bunga Pipi!','sprout','sprout','sprout','Bunga-bunga bermekaran!'],
+ bajak:['Ikuti arah terbang Ara!','chevron-left','chevron-up','chevron-right','Ahoy! Ara berhasil melewati ombak.'],
+ robotika:['Nyalakan panel Bip!','cpu','cpu','cpu','Bip, bip! Antenaku penuh daya!'],
+ kerajaan:['Temukan permata Lumi!','crown','crown','crown','Indahnya mahkota Lumi!'],
+ transportasi:['Beri tanda berangkat!','#d33144','#db9504','#099867','Tuut! Kereta Tutu berangkat.'],
+ laboratorium:['Sentuh tiga warna cahaya!','#d33144','#099867','#377adb','Titik memadukan cahaya menjadi putih!']
 };
+for(const w of upgradeWorlds)tricks114[w.id]=['Bantu '+w.buddy+' menemukan tiga benda!',w.icon,w.icon,w.icon,w.penutup];
 function trio114(scene,id){
  const [instruction,...parts]=tricks114[id],note=$('.roomNote114',scene);
  $('.play114',scene)?.remove();
@@ -89,7 +90,9 @@ function trio114(scene,id){
  for(let i=0;i<3;i++){
   const b=document.createElement('button');b.type='button';
   b.style.setProperty('--spot',i);b.setAttribute('aria-label',instruction+' '+(i+1));
-  b.innerHTML=parts[i]==='lamp'?toy114(id):parts[i];
+  const part=parts[i];
+  if(part[0]==='#')b.style.color=part;
+  b.innerHTML=part==='lamp'?toy114(id):/^\d$/.test(part)?part:ico(part[0]==='#'?'bubble':part,29);
   if(fixed&&i>0)b.disabled=true;
   box.append(b);
   b.onclick=()=>{

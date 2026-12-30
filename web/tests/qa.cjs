@@ -2,7 +2,7 @@ const { chromium } = require('playwright-core'),
   fs = require('fs'),
   assert = require('node:assert/strict'),
   { pathToFileURL } = require('url');
-const path = process.argv[2] || 'juara-belajar';
+const path = process.argv[2] || require('node:path').resolve(__dirname,'..');
 const url = pathToFileURL(path + '/index.html').href;
 const failures = [],
   logs = [],
@@ -32,7 +32,7 @@ function report(...args) {
     const dat = await pg.evaluate(
       (src) =>
         Function(
-          src.slice(src.indexOf('// js/icons.js'), src.indexOf('// js/app.js')) +
+          src.slice(src.indexOf('const upgradeWorlds='), src.indexOf('// js/app.js')) +
             '\nreturn {mods:MAPEL_MODUL,kids:preschool,packs:examPacks()};',
         )(),
       js,
@@ -114,7 +114,8 @@ function report(...args) {
     await pg.setViewportSize({ width: 390, height: 844 });
     await pg.locator('#hiKoko').focus();
     await pg.keyboard.press('Enter');
-    assert.match(await pg.innerText('.speech'), /Hai/);
+    const hello=await pg.innerText('.speech');
+    assert.ok(require('../../materi-v117/naskah-suara-v117.json').kokoMapVariations.some(v=>v.teks===hello));
     await click('#hamburger');
     await click('#mobileNav [data-nav=kelas]');
     await pg.waitForSelector('.classPicker');
@@ -152,7 +153,7 @@ function report(...args) {
       await pg.setViewportSize({ width: w, height: 820 });
       await checkView('focus' + w);
     }
-    await click('a.clear');
+    await go('kuis');
     await pg.waitForSelector('#practice');
     assert.match(await pg.innerText('h1'), /Kelas 8/);
     await click('#profile');
@@ -160,13 +161,14 @@ function report(...args) {
     await pg.selectOption('#grade', '3');
     await pg.uncheck('#focusMode');
     await click('#profileForm [type=submit]');
+    await go('kuis');
     assert.match(await pg.innerText('h1'), /Kelas 3/);
     await click('#sound');
     await pg.reload();
     assert.match(await pg.getAttribute('#sound', 'title'), /Matikan/);
     await click('#sound');
     report('profile, name escaping, focus and sound storage OK');
-    await go('lab');
+    await go('lab/gerhana');
     await pg.waitForSelector('.moonR');
     await pg.locator('.moonR').fill('180');
     assert.match(await pg.innerText('.moonTxt'), /Total/);
@@ -174,9 +176,11 @@ function report(...args) {
     assert.match(await pg.innerText('.moonTxt'), /Sebagian/);
     await pg.locator('.moonR').fill('70');
     assert.match(await pg.innerText('.moonTxt'), /Tidak/);
+    await go('lab/pecahan');
     await pg.locator('.denR').fill('2');
     assert.equal(await pg.inputValue('.numR'), '2');
     assert.match(await pg.innerText('.fracTxt'), /100%/);
+    await go('lab/blok');
     for (const k of 'rrpppsssss') await click('[data-add=' + k + ']');
     assert.match(await pg.innerText('#lab-blok small'), /Pas/);
     await click('[data-undo]');

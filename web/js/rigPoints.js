@@ -1,0 +1,2 @@
+// Dibuat oleh tools/rig200.cjs
+const wrist200={"orbit":[81.33,48],"laut":[77.33,48.67],"rimba":[76.67,48.67],"es":[75.33,46.67],"nusantara":[80,48],"batik":[76,46.67],"surya":[73.33,46.67],"prasejarah":[76,47.33],"pertanian":[76,47.33],"bajak":[76,47.33],"robotika":[76,47.33],"kerajaan":[76,47.33],"transportasi":[76,47.33],"laboratorium":[76,47.33],"dokter":[77.33,46.67],"arsitek":[75.33,46.67],"koki":[74.67,47.33],"detektif":[74,46.67]};

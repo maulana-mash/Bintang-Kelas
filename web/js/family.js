@@ -1,6 +1,6 @@
 import { $, $$, esc, label, img, read, write, toast, settings, profile, stopVoice } from './ui.js';
 import { ico } from './icons.js';
-import { looks, worn, wallet } from './wallet.js';
+import { looks, worn, wallet, skinId } from './wallet.js';
 import { coachSummary } from './coach.js';
 
 // Version 1 keeps its original keys until a family is set up. A single document
@@ -20,7 +20,24 @@ const childKeys = [
 ];
 let familyData;
 function getFamily() {
-  if (!familyData) familyData = rawRead(familyKey, null);
+  if (!familyData) {
+    const raw = rawRead(familyKey, null);
+    if (raw && typeof raw === 'object' && Array.isArray(raw.children) && raw.children.length > 0) {
+      const normalizedChildren = raw.children.map((c, idx) => ({
+        id: typeof c?.id === 'string' && c.id ? c.id : 'anak-' + (idx + 1),
+        data: c && typeof c.data === 'object' && c.data ? c.data : {},
+      }));
+      const savedId = raw.lastActiveProfileId || raw.active;
+      const hasActive = normalizedChildren.some((c) => c.id === savedId);
+      familyData = {
+        ...raw,
+        active: hasActive ? savedId : normalizedChildren[0].id,
+        children: normalizedChildren,
+      };
+    } else {
+      familyData = null;
+    }
+  }
   return familyData;
 }
 function buildMasterSlot() {
@@ -43,7 +60,12 @@ function buildMasterSlot() {
       allRelics[s.latihan] = { world: w.id, temuan: s.temuan, ts: Date.now() };
     }
   }
-  // Semua 13 kostum, seluruh misi, dan 35 benda temuan terbuka
+  // Jalur inti untuk tiap kelas juga dapat diuji di profil master.
+  for(const [key,items] of Object.entries(bank19)){
+    const [, ,id,stop,n]=key.split('-'),w=journey(id),i=w.stops.findIndex(p=>p.id===stop);
+    allProg[key]={stars:3,benar:items.length,total:items.length,ts:Date.now(),title:trail19(w,i,+n).title,href:trail19(w,i,+n).href};
+    best[key]=3;
+  }
   return {
     id: 'master-koko',
     data: {
@@ -79,9 +101,12 @@ function familySlots() {
   );
 }
 function activeSlot() {
-  return getFamily()?.children.find((c) => c.id === getFamily().active);
+  const f = getFamily();
+  if (!f || !Array.isArray(f.children) || !f.children.length) return undefined;
+  return f.children.find((c) => c.id === f.active) || f.children[0];
 }
 function saveFamily(next) {
+  next = {...next,lastActiveProfileId:next.active};
   if (!rawWrite(familyKey, next)) return false;
   familyData = next;
   return true;
@@ -135,7 +160,7 @@ function showChildren(boot = false) {
         const look = slotLook(s),
           chosen = s.id === (getFamily()?.active || 'awal');
         return `<button class="kidPick" data-switch="${s.id}" data-look="${look.id}" aria-pressed="${chosen}">
-    <span class="kidSky galaxyStage" data-look="${look.id}">${img(worn(look))}${chosen ? ico('circle-check', 24) : ''}</span>
+    <span class="kidSky galaxyStage" data-look="${look.id}" data-skin="${skinId(look, s.data.bk_options_v2 || {})}">${img(worn(look, s.data.bk_options_v2 || {}))}${chosen ? ico('circle-check', 24) : ''}</span>
     <b>${esc(childName(s, i))}</b><small>${label(s.data.bk_profil_v1?.kelas ?? 3)}</small>
     <span class="kidStars">${img('bintang')} ${slotBalance(s)}</span></button>`;
       })
@@ -165,7 +190,7 @@ function switchChild(id, reset = false) {
   window.dispatchEvent(new Event('bk-change'));
   if (location.hash !== '#/') history.replaceState(null, '', '#/');
   router();
-  if (changed || reset || familyDialog().dataset.boot === 'true') welcomeKoko();
+
 }
 function randomHex(bytes) {
   return Array.from(crypto.getRandomValues(new Uint8Array(bytes)), (b) =>
@@ -255,16 +280,20 @@ function managerPanel() {
   familyPanel(
     'Area Orang Tua',
     `<p>Pilih anak untuk mengubah nama, kelas, atau tingkat latihan. Hapus profil juga tersedia jika ada lebih dari satu anak.</p>
+  <label class="familyAsk200"><input type="checkbox" id="askOnOpen" ${f.askOnOpen?'checked':''}> Tanyakan pilih profil setiap kali membuka aplikasi</label>
   <div class="manageKids">${f.children
     .map((s, i) => {
       const rec = Object.values(s.data.bk_progres_v1 || {});
-      return `<button data-manage="${s.id}">${img(worn(slotLook(s)))}<span><b>${esc(childName(s, i))}</b><small>${label(s.data.bk_profil_v1?.kelas ?? 3)} · ${rec.length} hasil · ${rec.reduce((n, r) => n + r.stars, 0)} bintang rapor</small><small>${esc(coachSummary(s.data))}</small></span>${ico('pencil-line', 19)}</button>`;
+      return `<button data-manage="${s.id}">${img(worn(slotLook(s), s.data.bk_options_v2 || {}))}<span><b>${esc(childName(s, i))}</b><small>${label(s.data.bk_profil_v1?.kelas ?? 3)} · ${rec.length} hasil · ${rec.reduce((n, r) => n + r.stars, 0)} bintang rapor</small><small>${esc(coachSummary(s.data))}</small></span>${ico('pencil-line', 19)}</button>`;
     })
     .join('')}</div>
   <div class="familyLinks"><button id="addChild" class="btn primary">${ico('plus')}Tambah profil</button><button id="openDashReport" class="btn soft">${ico('file-text', 18)}Dashboard &amp; Rapor PDF A4</button><button id="changePin" class="textBtn">${ico('lock', 18)}Ganti PIN</button></div>
   <p class="managerNote">Untuk mencadangkan atau memulihkan satu profil, pilih anak lalu buka Profil. Tutup menu ini untuk mengunci kembali.</p>`,
     true,
   );
+  $('#askOnOpen').onchange=e=>{
+    if(!saveFamily({...getFamily(),askOnOpen:e.target.checked})){e.target.checked=!e.target.checked;toast('Pilihan belum tersimpan.')}
+  };
   $('#addChild').onclick = () => editChild();
   if ($('#openDashReport'))
     $('#openDashReport').onclick = () => {
@@ -367,6 +396,20 @@ function bindFamily() {
   $('#kidHome').onclick = () => {
     location.hash = '#/progres';
   };
-  if (familySlots().length > 1) showChildren(true);
-  else if (window.KokoDevice) welcomeKoko();
+  if (getFamily()?.askOnOpen) {
+    if ($('#launch19')) {
+      window.addEventListener('bk-launch-done', () => {
+        if (!familyDialog().open) showChildren(true);
+      }, { once: true });
+    } else {
+      showChildren(true);
+    }
+  } else if (!getFamily()&&!hasSavedProfile19()&&window.KokoDevice&&!location.hash.replace(/^#\/?/,'')&&!sessionStorage.getItem('bkIntro200')) {
+    const first=()=>{
+      sessionStorage.setItem('bkIntro200','1');
+      if(!location.hash.replace(/^#\/?/,''))openProfile();
+    };
+    if($('#launch19'))window.addEventListener('bk-launch-done',first,{once:true});
+    else first();
+  }
 }

@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-dokter-angka-2",
+    "soal": [
+      {
+        "tanya": "Pos Gizi menyiapkan 27 kotak susu pagi dan 18 kotak susu siang. Berapa jumlah seluruh kotak susu?",
+        "opsi": [
+          "35 kotak",
+          "44 kotak",
+          "45 kotak"
+        ],
+        "kunci": "45 kotak",
+        "hint": "Jumlahkan satuan 7 + 8 lalu tambahkan puluhannya.",
+        "langkah": [
+          "7 + 8 = 15 (tulis 5 simpan 1 puluhan); 2 + 1 + 1 = 4 puluhan.",
+          "Totalnya adalah 45 kotak susu."
+        ]
+      },
+      {
+        "tanya": "Di gudang Klinik Bintang ada 52 masker anak. Sebanyak 26 masker dibagikan. Berapa sisa masker?",
+        "opsi": [
+          "26 masker",
+          "24 masker",
+          "36 masker"
+        ],
+        "kunci": "26 masker",
+        "hint": "Pinjam 1 puluhan saat mengurangkan 2 dengan 6.",
+        "langkah": [
+          "52 - 26 = 26.",
+          "Sisa masker di gudang adalah 26 buah."
+        ]
+      },
+      {
+        "tanya": "Dugi menata 4 kotak P3K. Setiap kotak berisi 5 gulung perban. Berapa jumlah semua perban?",
+        "opsi": [
+          "9 gulung",
+          "20 gulung",
+          "25 gulung"
+        ],
+        "kunci": "20 gulung",
+        "hint": "Ubah menjadi penjumlahan berulang 5 sebanyak 4 kali.",
+        "langkah": [
+          "4 × 5 = 5 + 5 + 5 + 5 = 20.",
+          "Seluruhnya ada 20 gulung perban."
+        ]
+      },
+      {
+        "tanya": "Koko Dokter memeriksa pasien mulai pukul 08.00 selama 2 jam. Pukul berapa pemeriksaan selesai?",
+        "opsi": [
+          "Pukul 09.00",
+          "Pukul 11.00",
+          "Pukul 10.00"
+        ],
+        "kunci": "Pukul 10.00",
+        "hint": "Tambahkan 2 jam sesudah angka 8.",
+        "langkah": [
+          "8 + 2 = 10.",
+          "Pemeriksaan selesai pada pukul 10.00."
+        ]
+      },
+      {
+        "tanya": "Panjang perban A adalah 35 cm dan perban B adalah 42 cm. Berapa selisih panjang keduanya?",
+        "opsi": [
+          "7 cm",
+          "8 cm",
+          "6 cm"
+        ],
+        "kunci": "7 cm",
+        "hint": "Kurangkan ukuran yang lebih panjang dengan yang pendek.",
+        "langkah": [
+          "42 - 35 = 7.",
+          "Selisih panjang kedua perban adalah 7 cm."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-kata-2",
+    "soal": [
+      {
+        "tanya": "Penulisan huruf kapital yang benar sesuai EYD untuk nama tempat berikut adalah apa?",
+        "opsi": [
+          "klinik bintang di kota",
+          "Klinik Bintang di Surabaya",
+          "Klinik Bintang Di Jalan"
+        ],
+        "kunci": "Klinik Bintang di Surabaya",
+        "hint": "Huruf kapital dipakai di awal nama tempat dan nama kota.",
+        "langkah": [
+          "Nama lembaga 'Klinik Bintang' dan kota 'Surabaya' diawali huruf kapital.",
+          "Kata depan 'di' ditulis huruf kecil."
+        ]
+      },
+      {
+        "tanya": "Kata 'periksa' jika diberi awalan me- menjadi kata kerja baku apa?",
+        "opsi": [
+          "Meperiksa",
+          "Menperiksa",
+          "Memeriksa"
+        ],
+        "kunci": "Memeriksa",
+        "hint": "Ingat peluluhan huruf p ketika bertemu awalan me-.",
+        "langkah": [
+          "Huruf p pada 'periksa' luluh menjadi m sehingga menjadi memeriksa.",
+          "Contoh: Dokter memeriksa detak jantung."
+        ]
+      },
+      {
+        "tanya": "Bacalah pengumuman: 'Harap cuci tangan sebelum masuk ruang bayi.' Isi pengumuman itu berupa apa?",
+        "opsi": [
+          "Imbauan kebersihan",
+          "Cerita dongeng",
+          "Iklan mainan"
+        ],
+        "kunci": "Imbauan kebersihan",
+        "hint": "Perhatikan kata 'harap' dan tujuannya menjaga ruang bayi.",
+        "langkah": [
+          "Kata 'harap' menandakan ajakan atau imbauan.",
+          "Tujuannya menjaga kebersihan ruang bayi."
+        ]
+      },
+      {
+        "tanya": "Sinonim atau persamaan kata dari SEGAR pada kalimat 'Udara pagi di taman klinik terasa segar' adalah apa?",
+        "opsi": [
+          "Pengap",
+          "Sejuk",
+          "Kusam"
+        ],
+        "kunci": "Sejuk",
+        "hint": "Cari kata yang maknanya paling dekat dengan suasana nyaman pagi hari.",
+        "langkah": [
+          "Sejuk memiliki makna paling dekat dengan segar untuk udara pagi.",
+          "Pengap adalah kebalikannya."
+        ]
+      },
+      {
+        "tanya": "Kalimat mana yang merupakan kalimat ajakan hidup sehat?",
+        "opsi": [
+          "Kapan klinik ini dibuka?",
+          "Budi memakai sepatu biru.",
+          "Ayo makan sayur setiap hari!"
+        ],
+        "kunci": "Ayo makan sayur setiap hari!",
+        "hint": "Kalimat ajakan sering diawali kata 'ayo' atau 'mari'.",
+        "langkah": [
+          "Kata 'ayo' mengajak pembaca melakukan kebiasaan baik.",
+          "Kalimat itu adalah kalimat ajakan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-explorer-2",
+    "soal": [
+      {
+        "tanya": "Dugi memegang botol minum dan berkata: 'Drink enough water.' Apa arti kalimat itu?",
+        "opsi": [
+          "Minum air yang cukup",
+          "Makan permen manis",
+          "Tidur di taman"
+        ],
+        "kunci": "Minum air yang cukup",
+        "hint": "'Drink' berarti minum dan 'water' berarti air.",
+        "langkah": [
+          "'Enough' artinya cukup.",
+          "Jadi artinya minum air yang cukup."
+        ]
+      },
+      {
+        "tanya": "Manakah daftar tiga bagian tubuh manusia yang benar dalam bahasa Inggris?",
+        "opsi": [
+          "Table, chair, lamp",
+          "Head, shoulders, knees",
+          "Apple, banana, grape"
+        ],
+        "kunci": "Head, shoulders, knees",
+        "hint": "Pilih kelompok kata yang semuanya anggota badan.",
+        "langkah": [
+          "Head (kepala), shoulders (bahu), dan knees (lutut) adalah bagian tubuh.",
+          "Pilihan lain adalah perabot dan buah."
+        ]
+      },
+      {
+        "tanya": "Saat temanmu bersin dan berkata 'Excuse me', kalimat apa yang artinya 'Semoga lekas sembuh'?",
+        "opsi": [
+          "Happy birthday",
+          "See you later",
+          "Get well soon"
+        ],
+        "kunci": "Get well soon",
+        "hint": "Gunakan ungkapan doa kesembuhan dalam bahasa Inggris.",
+        "langkah": [
+          "'Get well soon' berarti semoga lekas sembuh.",
+          "Ungkapan ini menunjukkan kepedulian."
+        ]
+      },
+      {
+        "tanya": "Lengkapi kalimat: 'I brush my ___ every morning.' Kata yang tepat untuk gigi adalah apa?",
+        "opsi": [
+          "Teeth",
+          "Shoes",
+          "Books"
+        ],
+        "kunci": "Teeth",
+        "hint": "Kita menyikat bagian dalam mulut ini setiap pagi.",
+        "langkah": [
+          "Teeth adalah bentuk jamak dari tooth (gigi).",
+          "Kalimat lengkapnya: I brush my teeth every morning."
+        ]
+      },
+      {
+        "tanya": "Buah sehat berwarna kuning melengkung di keranjang Pos Gizi disebut apa dalam bahasa Inggris?",
+        "opsi": [
+          "Tomato",
+          "Banana",
+          "Spinach"
+        ],
+        "kunci": "Banana",
+        "hint": "Buah ini berkulit kuning dan disukai anak-anak.",
+        "langkah": [
+          "Banana berarti pisang.",
+          "Tomato adalah tomat dan spinach adalah bayam."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-sains-2",
+    "soal": [
+      {
+        "tanya": "Mengapa kita perlu menutup makanan di meja makan dengan tudung saji?",
+        "opsi": [
+          "Agar makanan cepat dingin",
+          "Supaya warnanya berubah",
+          "Agar tidak dihinggapi lalat"
+        ],
+        "kunci": "Agar tidak dihinggapi lalat",
+        "hint": "Serangga bisa membawa kuman dari tempat kotor ke makanan.",
+        "langkah": [
+          "Lalat dapat menempelkan kuman penyebab sakit perut.",
+          "Menutup makanan menjaganya tetap higienis."
+        ]
+      },
+      {
+        "tanya": "Olahraga ringan seperti berlari kecil membuat detak jantung menjadi bagaimana?",
+        "opsi": [
+          "Lebih cepat",
+          "Berhenti total",
+          "Hilang suaranya"
+        ],
+        "kunci": "Lebih cepat",
+        "hint": "Saat bergerak aktif, tubuh butuh lebih banyak oksigen.",
+        "langkah": [
+          "Jantung memompa darah lebih cepat saat kita berolahraga.",
+          "Hal itu normal dan melatih otot jantung."
+        ]
+      },
+      {
+        "tanya": "Bagian makanan yang berfungsi sebagai sumber tenaga utama untuk bermain dan belajar adalah apa?",
+        "opsi": [
+          "Plastik pembungkus",
+          "Karbohidrat seperti nasi",
+          "Garam berlebihan"
+        ],
+        "kunci": "Karbohidrat seperti nasi",
+        "hint": "Nasi, roti, dan kentang termasuk kelompok sumber energi.",
+        "langkah": [
+          "Karbohidrat diolah tubuh menjadi energi untuk beraktivitas.",
+          "Tubuh pun tidak mudah lemas."
+        ]
+      },
+      {
+        "tanya": "Kuku tangan yang panjang dan kotor sebaiknya dirawat dengan cara apa?",
+        "opsi": [
+          "Diwarnai spidol",
+          "Dibiarkan terus memanjang",
+          "Dipotong pendek secara rutin"
+        ],
+        "kunci": "Dipotong pendek secara rutin",
+        "hint": "Kotoran dan kuman mudah bersembunyi di balik kuku panjang.",
+        "langkah": [
+          "Memotong kuku secara teratur mencegah kuman ikut tertelan saat makan.",
+          "Tangan menjadi bersih dan aman."
+        ]
+      },
+      {
+        "tanya": "Saat kita menarik napas dalam-dalam di taman klinik, udara masuk ke tubuh lewat hidung menuju organ apa?",
+        "opsi": [
+          "Paru-paru",
+          "Lambung",
+          "Tulang kaki"
+        ],
+        "kunci": "Paru-paru",
+        "hint": "Organ ini berada di rongga dada dan mengembang saat bernapas.",
+        "langkah": [
+          "Paru-paru adalah organ utama pernapasan manusia.",
+          "Di sana oksigen diserap oleh tubuh."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-harmoni-2",
+    "soal": [
+      {
+        "tanya": "Di Klinik P3K, jadwal piket menjaga kebersihan taman dibagi rata untuk semua anggota regu. Nilai apa yang diterapkan?",
+        "opsi": [
+          "Keegoisan",
+          "Keadilan dan kerja sama",
+          "Persaingan tidak sehat"
+        ],
+        "kunci": "Keadilan dan kerja sama",
+        "hint": "Semua anak mendapat tugas seimbang demi tujuan bersama.",
+        "langkah": [
+          "Pembagian tugas merata mencerminkan keadilan dan gotong royong.",
+          "Taman pun selesai dibersihkan lebih cepat."
+        ]
+      },
+      {
+        "tanya": "Saat temanmu takut disuntik vitamin di sekolah, apa ucapan yang paling menenangkan?",
+        "opsi": [
+          "Wah, pasti sakit sekali nanti!",
+          "Kamu penakut sekali sih.",
+          "Tenang ya, sebentar saja kok, aku temani."
+        ],
+        "kunci": "Tenang ya, sebentar saja kok, aku temani.",
+        "hint": "Pilih kalimat yang menguatkan hati teman.",
+        "langkah": [
+          "Menenangkan dan menemani teman adalah bentuk empati.",
+          "Teman akan merasa lebih berani."
+        ]
+      },
+      {
+        "tanya": "Kita tidak boleh membuang sisa obat sembarangan ke selokan karena dapat merusak apa?",
+        "opsi": [
+          "Lingkungan dan air bersih",
+          "Warna langit",
+          "Bentuk awan"
+        ],
+        "kunci": "Lingkungan dan air bersih",
+        "hint": "Zat kimia obat bisa mencemari tanah dan perairan.",
+        "langkah": [
+          "Pembuangan obat sembarangan membahayakan makhluk hidup di air.",
+          "Sisa obat harus diserahkan ke apotek atau tempat khusus."
+        ]
+      },
+      {
+        "tanya": "Jika melihat anak lebih kecil kesulitan mengambil air minum di dispenser klinik, apa sikapmu?",
+        "opsi": [
+          "Membiarkannya kesulitan",
+          "Membantunya menuangkan air",
+          "Merebut gelasnya"
+        ],
+        "kunci": "Membantunya menuangkan air",
+        "hint": "Tolong-menolong tanpa pamrih adalah kebiasaan baik.",
+        "langkah": [
+          "Membantu adik kecil menuangkan air mencegah tumpah dan melatih kepedulian.",
+          "Semua anak merasa aman."
+        ]
+      },
+      {
+        "tanya": "Ketika berdiskusi memilih menu buah bersama untuk acara kelas, cara terbaik menentukan pilihan adalah apa?",
+        "opsi": [
+          "Memaksa pilihan sendiri",
+          "Bertengkar sampai ribut",
+          "Bermusyawarah bersama"
+        ],
+        "kunci": "Bermusyawarah bersama",
+        "hint": "Dengarkan pendapat semua teman agar keputusan diterima bersama.",
+        "langkah": [
+          "Musyawarah menghasilkan kesepakatan yang adil.",
+          "Semua teman akan ikut senang."
+        ]
+      }
+    ]
+  }
+]

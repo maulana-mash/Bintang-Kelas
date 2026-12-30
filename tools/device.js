@@ -51,27 +51,51 @@ async function start() {
   };
   try {
     const { value } = await Preferences.get({ key: record });
-    const saved = JSON.parse(value || '{}');
+    let saved = {};
+    try {
+      const parsed = JSON.parse(value || '{}');
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) saved = parsed;
+    } catch {
+      warn('Sebagian data cadangan perangkat tidak terbaca. Memulihkan kunci yang tersedia.');
+    }
+    let migratedFromLocal = false;
     for (const k of keys) {
+      let ok = false;
       if (typeof saved[k] === 'string') {
-        JSON.parse(saved[k]);
-        snapshot[k] = saved[k];
         try {
-          localStorage.setItem(k, saved[k]);
+          JSON.parse(saved[k]);
+          snapshot[k] = saved[k];
+          ok = true;
+          try {
+            localStorage.setItem(k, saved[k]);
+          } catch {}
         } catch {}
-      } else {
+      }
+      if (!ok) {
         try {
           const s = localStorage.getItem(k);
-          if (s) snapshot[k] = s;
+          if (typeof s === 'string' && s.length) {
+            JSON.parse(s);
+            snapshot[k] = s;
+            migratedFromLocal = true;
+          }
         } catch {}
       }
     }
     loaded = true;
+    if (migratedFromLocal && Object.keys(snapshot).length) {
+      const data = JSON.stringify(snapshot);
+      queue = queue
+        .then(() => Preferences.set({ key: record, value: data }))
+        .catch(() => {});
+    }
   } catch {
+    loaded = true;
     warn('Data perangkat tidak dapat dibaca. Coba buka kembali aplikasi.');
   }
   window.KokoDevice = {
     platform,
+    setIcon: platform === 'android' ? (skin) => tools.setIcon({ skin }) : undefined,
     read: (key) => snapshot[key],
     store,
     flush: () => queue,
@@ -83,7 +107,10 @@ async function start() {
         filename: filename || 'Rapor-Bintang-Kelas.pdf',
         ...(pdfBase64 ? { pdfBase64 } : {}),
       }),
-    say: (text, voice = {}) =>
+    speakNeural: (text, opts = {}) => tools.speakNeural({text, ...opts}),
+    stopNeural: () => tools.stopNeural().catch(() => {}),
+    volumeNeural: (volume) => tools.volumeNeural({volume}).catch(() => {}),
+    say: (text, voice = {}) => platform === 'android' ? tools.speakNeural({text,...voice}) :
       TextToSpeech.speak({
         text,
         lang: 'id-ID',
@@ -92,19 +119,25 @@ async function start() {
         volume: voice.volume ?? 1,
         category: 'playback',
       }).catch(() => warn('Suara Indonesia belum tersedia di perangkat ini.')),
-    stop: () => TextToSpeech.stop().catch(() => {}),
+    stop: () => platform === 'android' ? tools.stopNeural().catch(() => {}) : TextToSpeech.stop().catch(() => {}),
     print: (title) => tools.printPage(title ? { title } : {}),
   };
   App.addListener('pause', () => {
+    window.KokoFlushIcon?.();
     window.KokoDevice.stop();
     window.KokoBgm?.pause();
     document.querySelectorAll('video').forEach((v) => v.pause());
   });
   App.addListener('resume', () => {
-    window.KokoBgm?.resume();
+    if (!document.querySelector('#videoDialog[open]')) window.KokoBgm?.resume();
   });
   if (platform === 'android') {
     App.addListener('backButton', ({ canGoBack }) => {
+      const splash = document.querySelector('#launch19');
+      if (splash) {
+        document.getElementById('launchSkip')?.click();
+        return;
+      }
       const greet = document.querySelector('#kokoWelcome');
       if (greet) {
         greet.remove();

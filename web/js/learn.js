@@ -164,6 +164,10 @@ export function training(el, items, meta, state, done) {
     prev = state.chosen[i],
     correct = prev === s.kunci,
     revealed = state.reveal[i];
+  const index200=bank19[key]?.findIndex(r=>r.tanya===s.tanya)??-1;
+  const grade200=index200>=0?Number(key.split('-').at(-1)):selectedGrade();
+  const case200=detectiveCases[key+'#'+(index200+1)];
+  const lab200=labMatch200(s,grade200,case200);
   const feedback =
     prev === undefined
       ? ''
@@ -178,6 +182,8 @@ export function training(el, items, meta, state, done) {
   ${meter(i, items.length)}
   ${meta.tier === 0 && prev === undefined ? `<div class="coachHint">${kokoFace('think', 42)}<span>${esc(s.hint || s.langkah[0].replace(/<[^>]+>/g, ''))}</span></div>` : ''}
   <h2 tabindex="-1" class="question">${esc(s.tanya)}</h2>
+  ${case200?caseBoard200(case200,state,i):''}
+  ${lab200?`<div class="try200"><button type="button" id="tryLab200">${ico('flask-conical',19)} Uji di Lab</button><span>${esc(lab200.judul.replace(/^Lab /,''))}</span></div>`:''}
   ${s === MAPEL_MODUL.matematika.bab[2].soal[0] ? placeTool() : s.art || ''}${answerButtons(s, prev)}
   <div role="status" class="feedbackBox">${feedback}</div>
   <div class="taskFoot">
@@ -192,7 +198,18 @@ export function training(el, items, meta, state, done) {
   bindTrade(el);
   const speakBtn = $('#speak', el);
   if (!(window.KokoDevice || 'speechSynthesis' in window)) speakBtn.hidden = true;
-  speakBtn.onclick = () => speak(s.tanya + (s.choiceArt ? '' : ' Pilih antara ' + s.opsi.join(', ')));
+  const file200=index200>=0&&grade200===0?'paud-'+key+'-'+(index200+1)+'.m4a':null;
+  speakBtn.onclick=()=>narrate200(s.tanya+(file200||s.choiceArt?'':' Pilih antara '+s.opsi.join(', ')),file200);
+  if(lab200)$('#tryLab200',el).onclick=()=>openMini200(lab200,s.tanya);
+  if(case200)$$('.case200 details',el).forEach((card,k)=>card.ontoggle=()=>{
+    if(!card.isConnected)return;
+    state.clues??={};state.clues[i]??={};state.clues[i][k]=card.open;
+  });
+  $$('.task .liveKo',el).forEach(ko=>{
+    ko.removeAttribute('aria-hidden');ko.tabIndex=0;ko.setAttribute('role','button');ko.setAttribute('aria-label','Sapa Koko');
+    ko.onclick=()=>{setKoMood(ko.parentElement,ko.dataset.mood==='wave'?'happy':'wave');burst(ko);narrate200(s.hint||s.tanya)};
+    ko.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();ko.click()}};
+  });
   const choices = $$('[data-opt]', el);
   choices.forEach((b, j) => {
     if (correct) {
@@ -605,7 +622,7 @@ export function progress() {
     back('', 'Beranda'),
     'narrow',
   );
-  $('#app h1').insertAdjacentHTML('afterend','<a class="albumLink" href="#/medali">'+ico('award',21)+' Album medali · '+medalsCount(selectedGrade())+'/13</a>');
+  $('#app h1').insertAdjacentHTML('afterend','<a class="albumLink" href="#/medali">'+ico('award',21)+' Album medali · '+medalsCount(selectedGrade())+'/'+looks.length+'</a>');
   const badges = typeof evaluateBadges === 'function' ? evaluateBadges() : [];
   const badgeHtml = badges.length
     ? `<section class="sheet badgeShelf"><div class="row"><h2>${ico('award', 22)} Lencana Pencapaian (${badges.filter((b) => b.unlocked).length}/${badges.length})</h2><button type="button" class="btn soft" id="openParentPdf">${ico('file-text', 18)} Rapor PDF A4</button></div><div class="badgeGrid">${badges.map((b) => `<div class="badgeCard ${b.unlocked ? 'on' : ''}">${b.art ? img(b.art) : ico(b.ikon || 'star', 24)}<div><b>${esc(b.nama)}</b><small>${esc(b.syarat)}</small></div></div>`).join('')}</div></section>`

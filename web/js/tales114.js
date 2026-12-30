@@ -14,6 +14,10 @@ const tales114={
  transportasi:['Perjalanan sebelum senja','Tutu harus mengantar penumpang pulang. Badai semalam menggeser rel di teluk.','Tutu membunyikan peluit. Petugas stasiun membalas dengan lambaian tangan.','Ranting yang melintang sudah dibersihkan dari jalur.','Dari jendela gerbong, Koko melihat beberapa rel menghadap arah berbeda.','Jembatan sudah diperiksa. Tutu bersiap di awal jalur.','Kita tinggal meluruskan rel. Sambungkan jalur untuk kereta terakhir!','Peluit masinis','✧'],
  laboratorium:['Pelangi dalam botol','Titik ingin membawa pelangi ke ruang pamer. Botolnya hanya berisi udara.','Sebuah lampu merah menyinari meja percobaan.','Lampu hijau menyala. Titik melihat warna baru saat dua cahaya bertemu.','Koko menemukan lampu biru di rak paling atas.','Di dinding muncul lingkaran cahaya. Titik menggeser lampu agar saling bertemu.','Ketiga lampu siap. Campurkan cahayanya sesuai contoh di ruang pamer!','Prisma cahaya','✦']
 };
+for(const w of upgradeWorlds){
+ const c=w.cerita7Bab;
+ tales114[w.id]=[c.judul,...c.bab.slice(0,6),c.kenangan,c.simbolLangit];
+}
 const stage114=c=>c.stamp?6:c.count;
 function page114(id,num){
  return num===6?finales[id][2]:tales114[id][num+1];
@@ -23,7 +27,7 @@ function chapter114(num){
 }
 function sky114(id,num){
  const count=num===6?12:num+1;
- return `<div aria-hidden="true" class="dust114 d114-${id}" style="--sun:${(6-num)*.046}">${Array.from({length:count},(_,i)=>`<i style="left:${4+i*83%91}%;top:${8+i*27%64}%;--lag:-${i*.63}s">${tales114[id][8]}</i>`).join('')}</div>`;
+ return `<div aria-hidden="true" class="dust114 d114-${id}" style="--sun:${(6-num)*.046}">${Array.from({length:count},(_,i)=>`<i style="left:${4+i*83%91}%;top:${8+i*27%64}%;--lag:-${i*.63}s">${ico(journey(id).icon,17)}</i>`).join('')}</div>`;
 }
 function storyLinks114(look,n){
  const id=look.id,num=stage114(chapterState(id,n));
@@ -47,7 +51,7 @@ function reef114(num){
 }
 function story114(id){
  const look=wallet().active;
- if(id!==look.id)return closet(looks.some(l=>l.id===id)?id:look.id);
+ if(!Object.hasOwn(wallet().bought,id))return closet(looks.some(l=>l.id===id)?id:look.id);
  const n=selectedGrade(),w=journey(id),c=chapterState(id,n),max=stage114(c);
  const [name]=finales[id],unplayed=c.flags.indexOf(false);
  let t=max;
@@ -76,12 +80,30 @@ function story114(id){
   $('#restart114').onclick=e=>{e.preventDefault();go(0)};
   if($('#next114'))$('#next114').onclick=()=>go(t+1);
   $$('[data-part]').forEach(x=>x.onclick=()=>go(+x.dataset.part));
-  $('#say114').onclick=()=>palRead(id,line);
+  $('#say114').onclick=()=>narrate200(line,'cerita-'+id+'-'+t+'.m4a');
+  $('#say114').title='Dengarkan cerita';
+  $('#speaker114').textContent=t===6?name+' · '+palVoices[id][2]:'Koko · '+chapter114(t);
   $('.tKo114').onclick=()=>{setKoMood($('.scene114'),'happy');burst($('.tKo114'));window.kokoSpeakClip?.('salam',true)};
-  $('.tPal114').onclick=()=>{react114($('.scene114'),id);palRead(id,line)};
+  $('.tPal114').onclick=()=>{react114($('.scene114'),id);palRead(id,voices200.companions17.find(v=>v.id===id).lines[t%2].teks)};
   if(t===6)burst($('.tPal114'));
  };
  draw();
 }
 
 
+
+function adventureCard200(look,n){
+ const id=look.id;
+ return `<article class="adventure200" data-look="${id}" style="--recovery:${.38+.1*n}">
+  <div>${journey(id).stops.map((s,i)=>`<span class="${i<n?'lit':''}">${img(s.art)}</span>`).join('')}</div>
+  <a href="#/cerita/${id}"><small>${chapter114(n)} · ${n+1} / 7</small><strong>${tales114[id][0]} ${ico('chevron-right',18)}</strong></a>
+  <p>${esc(page114(id,n))}</p>
+  <button type="button" data-story200="${id}" data-page200="${n}">${ico('volume-2',18)} Dengarkan cerita</button>
+ </article>`;
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest?.('[data-story200]');if(!btn)return;
+ const id=btn.dataset.story200,n=+btn.dataset.page200;
+ narrate200(page114(id,n),'cerita-'+id+'-'+n+'.m4a');
+ setKoMood(btn.closest('.finalCard,.result'),'proud');
+});

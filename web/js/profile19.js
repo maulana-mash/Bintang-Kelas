@@ -4,6 +4,8 @@ function level19(key,s=settings()){
   return Number.isInteger(x)&&x>=0&&x<=100 ? x : audioLevels19[key];
 }
 function syncAudio19(){
+  if(settings().focus||settings().voice===false||!level19('voice'))stopVoice();
+  else if(window.KokoDevice?.platform==='android')KokoDevice.volumeNeural(level19('voice')/100);
   syncMp3Volume();
   if(bgm.ctx && bgm.playing && !mp3State.usingMp3) fadeMaster(bgmTargetVol(),0.08);
   if(mp3State.voiceEl){
@@ -17,26 +19,25 @@ function renderProfile19(){
   const view=$('#profil'), s=settings(), p=profile(), look=wallet().active;
   app.replaceChildren(view);view.hidden=false;
   const kidName=p.nama||'Penjelajah', kidGrade=label(p.kelas);
-  $('#activeKid').innerHTML=`<div><span>${esc(kidGrade)}</span><h1 id="profileTitle">${esc(kidName)}</h1><a href="#/kostum">${ico('shirt',18)}${esc(look.name)} ${ico('chevron-right',16)}</a></div>${img(worn(look))}`;
+  $('#activeKid').innerHTML=`<div><span>${esc(kidGrade)}</span><h1 id="profileTitle">${esc(kidName)}</h1><a href="#/kostum">${ico('shirt',18)}${esc(look.name)}${skinId(look)==='batik'?' · Batik':''} ${ico('chevron-right',16)}</a></div>${img(worn(look))}`;
   const stickyHead=$('.profileStickyHead',view), stickyMeta=$('#profileStickyMeta',view);
   if(stickyHead&&stickyMeta){
-    stickyHead.classList.remove('isStuck');
-    stickyMeta.innerHTML=`${img(worn(look))}<span><b>${esc(kidName)}</b><small>${esc(kidGrade)}</small></span>`;
-    stickyMeta.onclick=()=>window.scrollTo({top:0,behavior:settings().still?'auto':'smooth'});
-    if(view._stickyObs){view._stickyObs.disconnect();view._stickyObs=null;}
-    if(typeof IntersectionObserver==='function'){
-      const obs=new IntersectionObserver((entries)=>{
-        const e=entries[0];
-        const stuck=!!e&&!e.isIntersecting&&e.boundingClientRect.top<36;
-        stickyHead.classList.toggle('isStuck',stuck);
-        stickyMeta.setAttribute('aria-hidden',stuck?'false':'true');
-      },{threshold:0.08});
-      obs.observe($('#activeKid'));
-      view._stickyObs=obs;
-    }
+    stickyMeta.innerHTML=`<strong>Profil</strong><img alt="" src="${facePath(look)}"><span><b>${esc(kidName)}</b><small>${esc(kidGrade)}</small></span>`;
+    stickyMeta.onclick=()=>window.scrollTo({top:0,behavior:settings().still || matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    view._detachHead?.();
+    const hero = $('#activeKid');
+    const sync = () => stickyHead.classList.toggle('isStuck',
+      hero.getBoundingClientRect().bottom <= stickyHead.getBoundingClientRect().bottom);
+    window.addEventListener('scroll',sync,{passive:true});
+    window.addEventListener('resize',sync);
+    view._detachHead=()=>{
+      window.removeEventListener('scroll',sync);
+      window.removeEventListener('resize',sync);
+    };
+    sync();
   }
   $$('#profil .profileAlbum, #profil .storyLinks114').forEach(node=>node.remove());
-  $('#activeKid').insertAdjacentHTML('afterend',storyLinks114(look,selectedGrade())+'<a href="#/medali" class="albumLink profileAlbum">'+ico('award',19)+' Album medali · '+medalsCount(selectedGrade())+'/13</a>');
+  $('#activeKid').insertAdjacentHTML('afterend',storyLinks114(look,selectedGrade())+'<a href="#/medali" class="albumLink profileAlbum">'+ico('award',19)+' Album medali · '+medalsCount(selectedGrade())+'/'+looks.length+'</a>');
   $('#soundFx').checked=!!s.sound;
   const rows=[['music','Musik latar','bgMusic'],['voice','Suara Koko','kokoVoice'],['effect','Efek suara','soundFx']];
   const mixer=$('#mixer19');

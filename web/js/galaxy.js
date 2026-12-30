@@ -12,6 +12,8 @@ import {
   back,
   profile,
   write,
+  assetPath,
+  settings,
   prog,
   earn,
   beep,
@@ -22,7 +24,7 @@ import {
   speak,
   toast,
 } from './ui.js';
-import { looks, wallet, token, worn, buddy, applyLook, selectLook, rewardSummary } from './wallet.js';
+import { looks, wallet, token, skinId, worn, buddy, applyLook, selectLook, rewardSummary } from './wallet.js';
 import { journey, lessonWorld } from './worlds.js';
 import { missions } from './expeditions.js';
 import { training, session } from './learn.js';
@@ -188,7 +190,7 @@ export function mapHome(rest = '', previewId = '') {
    })
    .join('')}</nav>
  <section class="launch">
- <button id="hiKoko" title="Sapa Koko" aria-label="Sapa Koko">${img(world.culture && !preview ? 'koko-batik' : worn(skin))}</button>
+ <button id="hiKoko" title="Sapa Koko" aria-label="Sapa Koko">${liveKoko(skin.id)}</button>
  <span class="speech" role="status"></span>
  <div class="missionCopy">
  <div>${ico(preview ? 'eye' : isExp ? 'backpack' : 'flag', 16)} ${launchNote}</div>
@@ -205,32 +207,7 @@ export function mapHome(rest = '', previewId = '') {
   if ($('#openRelicBag')) $('#openRelicBag').onclick = () => openRelicBag(world.id);
   mountKokoFx($('#kokoFxCanvas'), skin.id);
   bindGrade();
-  const button = $('#hiKoko'),
-    speech = $('.speech');
-  const replies = [
-    'Hai, ' + (profile().nama || 'teman') + '! Tos dulu!',
-    'Yuk, pilih ' + world.word + ' favoritmu!',
-    'Tukar bintangmu di Stasiun Koko!',
-    'Coba lagi untuk menambah bintang!',
-  ];
-
-  let step = 0,
-    timer;
-  button.onclick = () => {
-    speech.textContent = replies[step++ % replies.length];
-    clearTimeout(timer);
-    button.classList.remove('greet', 'kokoTap');
-    button.querySelector('.burst')?.remove();
-    void button.offsetWidth;
-    button.classList.add('greet', 'kokoTap');
-    burst(button);
-    if (typeof bgmStinger === 'function') bgmStinger('koko');
-    else beep();
-    timer = setTimeout(() => {
-      speech.textContent = '';
-      button.classList.remove('greet', 'kokoTap');
-    }, 2900);
-  };
+  bindGreeting200(skin);
   if (!preview) bindMapFinal(world,n,skin);
 }
 function showPlace(p) {
@@ -445,6 +422,7 @@ export function closet(requested) {
       owned = Object.hasOwn(bought, selected.id);
     const missing = selected.cost - balance;
     $('.closet').dataset.look = selected.id;
+    $('.closet').dataset.skin = skinId(selected);
     if (typeof bgmSetLook === 'function') bgmSetLook(selected.id, react === 'preview');
     $('#ownedText').textContent = Object.keys(bought).length + ' dari ' + looks.length + ' dimiliki';
     $('#costumes').innerHTML = looks
@@ -463,6 +441,10 @@ export function closet(requested) {
     panel.innerHTML = `<div class="lookDisplay ${animClass}" role="button" tabindex="0" aria-label="Sapa Koko dengan kostum ${esc(selected.name)}">
     <span class="kokoAura" aria-hidden="true"></span>${img(worn(selected), 'model')}${img(buddy(selected), 'familiar')}
     </div><h2>${selected.name}</h2>
+    ${selected.id === 'nusantara' ? `<div class="skinChooser" role="group" aria-label="Corak Nusantara">
+      ${[['nusantara','Klasik'], ['batik','Batik']].map(([id, label]) =>
+        `<button type="button" data-variant="${id}" aria-pressed="${skinId(selected) === id}"><img alt="" src="${assetPath('face-'+id+'.png')}">${label}</button>`).join('')}
+    </div>` : ''}
     <p>${isActive ? 'Tema aktif' : 'Pratinjau'} · ${selected.world} · ${selected.pet}</p>
     <a class="mapPeek" href="#/pratinjau/${selected.id}">
        <span>${journey(selected.id)
@@ -471,6 +453,16 @@ export function closet(requested) {
      </a><div class="buying">
     ${isActive ? link('', 'Kembali ke peta', journey().icon, 'sun') : owned ? `<button id="wear" class="btn sun">${ico('shirt')} Pakai kostum</button>` : missing > 0 ? `<strong>Kurang ${missing} bintang</strong>${link('', 'Cari bintang', journey().icon, 'sun')}` : `<button id="buy" class="btn sun">Tukar ${token(selected.cost)} bintang</button>`}
     </div>`;
+    $$('[data-variant]', panel).forEach(button => {
+      button.onclick = () => {
+        const id = button.dataset.variant;
+        if (skinId(selected) === id) return;
+        write('bk_options_v2', {...settings(), nusantaraSkin: id});
+        if (isActive) window.dispatchEvent(new Event('bk-change'));
+        draw(false, 'preview');
+        $('[data-variant="' + id + '"]', panel).focus({preventScroll:true});
+      };
+    });
     const stage = $('.lookDisplay', panel);
     if (stage) {
       const tapStage = () => {
@@ -554,6 +546,7 @@ export function closet(requested) {
 }
 
 export function expeditionView(worldId, stopIdx) {
+  if(upgradeWorlds.some(w=>w.id===worldId))return journeyLesson19(worldId,stopIdx,selectedGrade());
   const w = NEW_WORLDS.find((x) => x.id === worldId);
   const idx = Number(stopIdx);
   const stop = w?.stops?.[idx];

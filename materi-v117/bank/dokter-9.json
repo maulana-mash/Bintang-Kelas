@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-dokter-angka-9",
+    "soal": [
+      {
+        "tanya": "Dalam uji pertumbuhan bakteri di Lab Imun, jumlah bakteri berlipat dua setiap jam. Jika awalnya ada 50 sel, berapa jumlahnya setelah 4 jam?",
+        "opsi": [
+          "800 sel",
+          "400 sel",
+          "200 sel"
+        ],
+        "kunci": "800 sel",
+        "hint": "Gunakan pola eksponensial 50 × 2⁴.",
+        "langkah": [
+          "2⁴ = 16, sehingga 50 × 16 = 800 sel.",
+          "Setelah 4 jam terdapat 800 sel bakteri."
+        ]
+      },
+      {
+        "tanya": "Grafik kadar hidrasi menunjukkan fungsi kuadrat sederhana h(t) = −t² + 6t + 10 (t dalam jam, 0 ≤ t ≤ 6). Pada jam ke berapa nilai h(t) mencapai puncak?",
+        "opsi": [
+          "t = 6 jam",
+          "t = 3 jam",
+          "t = 2 jam"
+        ],
+        "kunci": "t = 3 jam",
+        "hint": "Titik puncak parabola at² + bt + c berada di t = −b / (2a).",
+        "langkah": [
+          "a = −1 dan b = 6, maka t = −6 / (2 × −1) = 3.",
+          "Nilai maksimum dicapai pada t = 3 jam."
+        ]
+      },
+      {
+        "tanya": "Dua kelompok siswa mengikuti tes kebugaran. Kelompok A (10 anak) rata-ratanya 80, Kelompok B (15 anak) rata-ratanya 90. Berapa rata-rata gabungannya?",
+        "opsi": [
+          "85",
+          "88",
+          "86"
+        ],
+        "kunci": "86",
+        "hint": "Hitung total skor kedua kelompok lalu bagi dengan jumlah seluruh siswa (25).",
+        "langkah": [
+          "Total = (10 × 80) + (15 × 90) = 800 + 1.350 = 2.150; 2.150 ÷ 25 = 86.",
+          "Rata-rata gabungan adalah 86."
+        ]
+      },
+      {
+        "tanya": "Sebuah pil kapsul latihan berbentuk silinder berdiameter 6 mm dan tinggi 10 mm di antara dua belahan bola berjari-jari 3 mm (π ≈ 3,14). Berapa volume totalnya?",
+        "opsi": [
+          "395,64 mm³",
+          "282,60 mm³",
+          "113,04 mm³"
+        ],
+        "kunci": "395,64 mm³",
+        "hint": "Gabungkan volume tabung (πr²t) dan satu bola utuh (4/3 × πr³) dengan r = 3.",
+        "langkah": [
+          "Tabung = 3,14 × 9 × 10 = 282,6; Bola = (4/3) × 3,14 × 27 = 113,04; total = 395,64.",
+          "Volume kapsul adalah 395,64 mm³."
+        ]
+      },
+      {
+        "tanya": "Dari hasil survei 200 remaja, 140 rutin sarapan, 120 rutin olahraga, dan 80 melakukan keduanya. Berapa banyak remaja yang tidak rutin keduanya?",
+        "opsi": [
+          "40 remaja",
+          "20 remaja",
+          "60 remaja"
+        ],
+        "kunci": "20 remaja",
+        "hint": "Gunakan prinsip himpunan: n(A ∪ B) = n(A) + n(B) − n(A ∩ B).",
+        "langkah": [
+          "Yang melakukan minimal satu = 140 + 120 − 80 = 180; sisanya 200 − 180 = 20.",
+          "Ada 20 remaja yang belum rutin keduanya."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-kata-9",
+    "soal": [
+      {
+        "tanya": "Bacalah argumen: 'Klaim: Jam tidur cukup meningkatkan prestasi belajar. Bukti: Studi terhadap 500 siswa menunjukkan tidur 8 jam menaikkan skor fokus 18%.' Unsur apa yang menghubungkan klaim dan bukti itu?",
+        "opsi": [
+          "Sapaan pembuka pidato",
+          "Daftar istilah asing",
+          "Penalaran (warrant) bahwa tidur memulihkan fungsi memori otak"
+        ],
+        "kunci": "Penalaran (warrant) bahwa tidur memulihkan fungsi memori otak",
+        "hint": "Dalam argumen Toulmin, penalaran menjelaskan mengapa bukti mendukung klaim.",
+        "langkah": [
+          "Penjelasan ilmiah bahwa tidur memulihkan memori menjembatani data fokus dengan prestasi belajar.",
+          "Argumen pun menjadi utuh dan logis."
+        ]
+      },
+      {
+        "tanya": "Dalam teks diskusi mengenai penggunaan gawai di malam hari, paragraf yang menyajikan sudut pandang berlawanan dari argumen pro disebut apa?",
+        "opsi": [
+          "Argumen kontra (menentang)",
+          "Simpulan akhir",
+          "Abstrak penelitian"
+        ],
+        "kunci": "Argumen kontra (menentang)",
+        "hint": "Teks diskusi seimbang menampilkan isu, argumen pro, argumen kontra, dan simpulan.",
+        "langkah": [
+          "Bagian yang memaparkan sisi risiko atau penolakan disebut argumen kontra.",
+          "Pembaca dapat menilai masalah secara adil."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat bermakna logis untuk laporan percobaan pengukuran denyut nadi?",
+        "opsi": [
+          "Denyut nadi berolahraga sangat cepat karena sepatunya mahal.",
+          "Semakin tinggi intensitas aktivitas fisik, semakin cepat pula frekuensi denyut nadi seseorang.",
+          "Semua orang yang berlari pasti langsung menjadi dokter."
+        ],
+        "kunci": "Semakin tinggi intensitas aktivitas fisik, semakin cepat pula frekuensi denyut nadi seseorang.",
+        "hint": "Hubungan kausal dalam teks ilmiah harus didukung mekanisme nyata.",
+        "langkah": [
+          "Aktivitas fisik meningkatkan kebutuhan oksigen sehingga jantung berdetak lebih cepat.",
+          "Kalimat pertama logis dan ilmiah."
+        ]
+      },
+      {
+        "tanya": "Penggunaan tanda titik koma (;) yang benar dalam perincian langkah P3K terdapat pada kalimat mana?",
+        "opsi": [
+          "Siapkan; air; bersih; sekarang.",
+          "Cuci luka; lalu; pulang.",
+          "Siapkan air bersih untuk membilas luka; kasa steril untuk mengeringkan; serta plester penutup luka."
+        ],
+        "kunci": "Siapkan air bersih untuk membilas luka; kasa steril untuk mengeringkan; serta plester penutup luka.",
+        "hint": "Tanda titik koma dapat memisahkan bagian-bagian perincian yang cukup panjang.",
+        "langkah": [
+          "Pemisahan tiga bagian frasa perincian pada kalimat pertama sudah sesuai EYD V.",
+          "Bacaan menjadi lebih rapi dan terstruktur."
+        ]
+      },
+      {
+        "tanya": "Jika sebuah artikel kesehatan memakai kata 'revolusioner', 'ajaib', dan 'pasti sembuh total tanpa efek samping', sikap pembaca kritis terhadap gaya bahasa itu adalah apa?",
+        "opsi": [
+          "Mewaspadai bahasa promosi berlebihan dan mengecek bukti uji klinisnya",
+          "Langsung percaya karena kata-katanya meyakinkan",
+          "Menyalinnya sebagai kebenaran mutlak"
+        ],
+        "kunci": "Mewaspadai bahasa promosi berlebihan dan mengecek bukti uji klinisnya",
+        "hint": "Tulisan ilmiah yang jujur menghindari klaim mutlak berlebihan.",
+        "langkah": [
+          "Kata hiperbolis sering menandakan iklan non-ilmiah yang perlu diverifikasi.",
+          "Literasi kritis melindungi pembaca."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-explorer-9",
+    "soal": [
+      {
+        "tanya": "Read the excerpt: 'Although vaccines do not make a person completely invincible, they significantly lower the risk of severe illness.' What can be inferred?",
+        "opsi": [
+          "Orang yang divaksin tidak perlu lagi mencuci tangan",
+          "Vaksin sangat menurunkan risiko sakit berat meski tetap perlu jaga kesehatan",
+          "Vaksin tidak memberi manfaat apa pun"
+        ],
+        "kunci": "Vaksin sangat menurunkan risiko sakit berat meski tetap perlu jaga kesehatan",
+        "hint": "Notice the contrast word 'although' and the adverb 'significantly'.",
+        "langkah": [
+          "Vaccines strongly reduce severe disease risk without claiming magic invincibility.",
+          "The first inference matches the text accurately."
+        ]
+      },
+      {
+        "tanya": "Choose the grammatically correct conditional sentence (Type 2) for a hypothetical clinic scenario:",
+        "opsi": [
+          "If the school has a larger clinic, more students could rested.",
+          "If the school had a larger clinic, more students can resting.",
+          "If the school had a larger clinic, more students could rest comfortably."
+        ],
+        "kunci": "If the school had a larger clinic, more students could rest comfortably.",
+        "hint": "Type 2 conditional uses 'If + Simple Past, subject + would/could + base verb'.",
+        "langkah": [
+          "'Had' + 'could rest' follows the Type 2 pattern accurately.",
+          "It describes an imagined improvement."
+        ]
+      },
+      {
+        "tanya": "In a medical article: 'Antibiotic resistance occurs when bacteria adapt and survive drugs designed to kill them.' What does 'adapt' mean?",
+        "opsi": [
+          "Menyesuaikan diri",
+          "Menghilang seketika",
+          "Membeku"
+        ],
+        "kunci": "Menyesuaikan diri",
+        "hint": "Bacteria change so the medicine stops working effectively.",
+        "langkah": [
+          "'Adapt' means menyesuaikan diri terhadap lingkungan atau obat.",
+          "That is why antibiotics must be used responsibly."
+        ]
+      },
+      {
+        "tanya": "Which sentence is written in accurate academic passive voice?",
+        "opsi": [
+          "The blood samples was analyze carefully in the laboratory.",
+          "The blood samples were analyzed carefully in the laboratory.",
+          "The blood samples analyzed carefully by the microscope."
+        ],
+        "kunci": "The blood samples were analyzed carefully in the laboratory.",
+        "hint": "Plural past passive requires 'were + past participle (Verb 3)'.",
+        "langkah": [
+          "'Samples' is plural, so 'were analyzed' is correct.",
+          "It sounds clear and objective."
+        ]
+      },
+      {
+        "tanya": "Read the advice: 'To prevent eye strain while studying on screens, follow the 20-20-20 rule every 20 minutes.' What is the purpose of this rule?",
+        "opsi": [
+          "Mempercepat daya baterai ponsel",
+          "Mengganti kebutuhan tidur malam",
+          "Mengurangi kelelahan mata akibat menatap layar terlalu lama"
+        ],
+        "kunci": "Mengurangi kelelahan mata akibat menatap layar terlalu lama",
+        "hint": "Look at the opening phrase 'To prevent eye strain'.",
+        "langkah": [
+          "'Eye strain' means ketegangan atau kelelahan mata.",
+          "Looking away regularly relaxes eye muscles."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-sains-9",
+    "soal": [
+      {
+        "tanya": "Dalam sistem saraf manusia, gerak refleks seperti menarik tangan saat menyentuh panci panas diproses sangat cepat karena impuls melalui pusat mana?",
+        "opsi": [
+          "Sumsum tulang belakang",
+          "Otak kecil saja setelah berpikir lama",
+          "Lambung"
+        ],
+        "kunci": "Sumsum tulang belakang",
+        "hint": "Gerak refleks mengambil jalur pintas agar tubuh cepat terlindungi dari cedera.",
+        "langkah": [
+          "Impuls dari reseptor langsung diteruskan lewat sumsum tulang belakang ke efektor otot.",
+          "Otak baru menyadari rasa panas sepersekian detik kemudian."
+        ]
+      },
+      {
+        "tanya": "Salah satu ciri bioteknologi kesehatan modern adalah pembuatan hormon insulin manusia menggunakan bakteri yang disisipi gen insulin. Teknik ini disebut apa?",
+        "opsi": [
+          "Fermentasi tape",
+          "Rekayasa genetika (DNA rekombinan)",
+          "Penyaringan pasir"
+        ],
+        "kunci": "Rekayasa genetika (DNA rekombinan)",
+        "hint": "Gen manusia dimasukkan ke plasmid bakteri agar memproduksi insulin murni.",
+        "langkah": [
+          "Teknologi DNA rekombinan membantu penderita diabetes memperoleh insulin aman.",
+          "Ini contoh nyata bioteknologi modern."
+        ]
+      },
+      {
+        "tanya": "Homeostasis adalah kemampuan tubuh menjaga kondisi internal tetap stabil. Contoh homeostasis saat udara sangat panas adalah apa?",
+        "opsi": [
+          "Suhu tubuh ikut naik menjadi 60 °C",
+          "Jantung berhenti berdetak agar dingin",
+          "Tubuh berkeringat dan pembuluh darah kulit melebar untuk melepas panas"
+        ],
+        "kunci": "Tubuh berkeringat dan pembuluh darah kulit melebar untuk melepas panas",
+        "hint": "Penguapan keringat menyerap kalor dari permukaan kulit.",
+        "langkah": [
+          "Mekanisme berkeringat dan vasodilatasi menjaga suhu inti tubuh tetap sekitar 37 °C.",
+          "Tubuh pun terhindar dari kepanasan berlebih."
+        ]
+      },
+      {
+        "tanya": "Mengapa kelebihan konsumsi makanan tinggi lemak jenuh dan kurang gerak dapat menyempitkan pembuluh arteri?",
+        "opsi": [
+          "Terbentuk penumpukan plak kolesterol pada dinding dalam arteri",
+          "Arteri berubah menjadi tulang keras dalam sehari",
+          "Darah berubah menjadi air murni"
+        ],
+        "kunci": "Terbentuk penumpukan plak kolesterol pada dinding dalam arteri",
+        "hint": "Penumpukan lemak di dinding pembuluh disebut aterosklerosis.",
+        "langkah": [
+          "Plak kolesterol menyempitkan aliran darah dan meningkatkan beban kerja jantung.",
+          "Pola makan seimbang dan olahraga mencegahnya."
+        ]
+      },
+      {
+        "tanya": "Dalam pewarisan sifat manusia, golongan darah anak ditentukan oleh kombinasi gen dari kedua orang tua. Bagian sel yang membawa informasi genetik tersebut adalah apa?",
+        "opsi": [
+          "Sitoplasma cair saja",
+          "Kromosom (DNA) di dalam inti sel",
+          "Dinding kuku"
+        ],
+        "kunci": "Kromosom (DNA) di dalam inti sel",
+        "hint": "Materi genetik tersimpan dalam DNA yang tersusun menjadi kromosom.",
+        "langkah": [
+          "Kromosom di inti sel mewariskan sifat biologis dari orang tua ke keturunannya.",
+          "Ilmu yang mempelajarinya disebut genetika."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-harmoni-9",
+    "soal": [
+      {
+        "tanya": "Dalam etika penelitian kesehatan, sebelum seseorang menjadi relawan uji coba produk medis, ia berhak menerima penjelasan lengkap dan memberi persetujuan sadar. Prinsip ini disebut apa?",
+        "opsi": [
+          "Paksaan sepihak",
+          "Kerahasiaan total dari relawan",
+          "Informed consent (persetujuan berdasarkan informasi)"
+        ],
+        "kunci": "Informed consent (persetujuan berdasarkan informasi)",
+        "hint": "Relawan harus tahu manfaat, prosedur, dan risiko sebelum menyetujui.",
+        "langkah": [
+          "Informed consent melindungi hak asasi dan keselamatan manusia dalam sains.",
+          "Itu standar etika penelitian global."
+        ]
+      },
+      {
+        "tanya": "Pemerataan tenaga dokter dan puskesmas hingga wilayah kepulauan terluar Indonesia merupakan upaya mewujudkan amanat sila ke berapa Pancasila?",
+        "opsi": [
+          "Sila kelima (Keadilan Sosial)",
+          "Hanya urusan daerah perkotaan",
+          "Persaingan bisnis semata"
+        ],
+        "kunci": "Sila kelima (Keadilan Sosial)",
+        "hint": "Setiap warga negara di seluruh Nusantara berhak atas layanan kesehatan layak.",
+        "langkah": [
+          "Pemerataan layanan kesehatan mewujudkan keadilan sosial bagi seluruh rakyat Indonesia.",
+          "Persatuan bangsa pun makin kuat."
+        ]
+      },
+      {
+        "tanya": "Jika melihat berita kesehatan viral di media sosial yang menyarankan berhenti minum obat dokter dan menggantinya dengan ramuan tidak teruji, bagaimana sikap warga negara literat?",
+        "opsi": [
+          "Ikut menyebarkan karena banyak yang menyukai",
+          "Memeriksa bukti ilmiah dan mengingatkan keluarga agar berkonsultasi ke dokter",
+          "Memaksa orang sakit langsung menghentikan pengobatan"
+        ],
+        "kunci": "Memeriksa bukti ilmiah dan mengingatkan keluarga agar berkonsultasi ke dokter",
+        "hint": "Misinformasi medis dapat mengancam keselamatan nyawa.",
+        "langkah": [
+          "Literasi sains dan kehati-hatian digital menyelamatkan diri serta orang sekitar.",
+          "Selalu utamakan rujukan tenaga kesehatan."
+        ]
+      },
+      {
+        "tanya": "Program Jaminan Kesehatan Nasional (gotong royong iuran kesehatan) berprinsip yang sehat membantu yang sakit. Nilai luhur bangsa apa yang menjadi dasarnya?",
+        "opsi": [
+          "Keuntungan sepihak",
+          "Individualisme ekstrem",
+          "Gotong royong dan solidaritas sosial"
+        ],
+        "kunci": "Gotong royong dan solidaritas sosial",
+        "hint": "Kontribusi bersama meringankan beban biaya saat ada warga tertimpa sakit.",
+        "langkah": [
+          "Gotong royong membuat layanan kesehatan lebih terjangkau bagi semua lapisan.",
+          "Ini sejalan dengan jati diri bangsa."
+        ]
+      },
+      {
+        "tanya": "Sebagai pelajar SMP, bagaimana cara berkontribusi nyata dalam menjaga kesehatan mental dan anti-perundungan di sekolah?",
+        "opsi": [
+          "Menjadi teman yang suportif, menolak mengejek, dan melapor jika melihat perundungan",
+          "Ikut menertawakan agar diterima kelompok",
+          "Berpura-pura tidak melihat saat teman disakiti"
+        ],
+        "kunci": "Menjadi teman yang suportif, menolak mengejek, dan melapor jika melihat perundungan",
+        "hint": "Perundungan berdampak serius pada kesehatan mental dan prestasi siswa.",
+        "langkah": [
+          "Keberanian bersikap suportif dan melapor menciptakan lingkungan sekolah yang aman.",
+          "Setiap siswa berhak merasa dihargai."
+        ]
+      }
+    ]
+  }
+]

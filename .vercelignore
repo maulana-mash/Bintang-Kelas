@@ -6,6 +6,10 @@ ios/
 *.keystore
 *.jks
 docs/screenshots/
+artifacts/
+.tmp-tts/
+tools/artwork/
+materi-v117/PROMPT-*.md
 .git/
 .env
 .env.*

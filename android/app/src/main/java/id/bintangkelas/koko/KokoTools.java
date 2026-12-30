@@ -3,6 +3,7 @@ package id.bintangkelas.koko;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Canvas;
@@ -38,6 +39,141 @@ import org.json.JSONObject;
 
 @CapacitorPlugin(name = "KokoTools")
 public class KokoTools extends Plugin {
+    private final KokoReader reader = new KokoReader();
+    @PluginMethod public void speakNeural(PluginCall call) { reader.speak(getContext(), call); }
+    @PluginMethod public void stopNeural(PluginCall call) { reader.stop(); call.resolve(); }
+    @PluginMethod public void volumeNeural(PluginCall call) { reader.volume(call.getFloat("volume",1f)); call.resolve(); }
+    @Override protected void handleOnPause() { reader.stop(); super.handleOnPause(); }
+    @Override protected void handleOnDestroy() { reader.close(); super.handleOnDestroy(); }
+    private static final String[] ICONS = {"orbit", "laut", "rimba", "es", "nusantara", "batik", "surya", "prasejarah", "pertanian", "bajak", "robotika", "kerajaan", "transportasi", "laboratorium", "dokter", "arsitek", "koki", "detektif"};
+    private static final Object ICON_LOCK = new Object();
+    private static volatile String pendingIconSkin = null;
+    private static volatile boolean pickerInFlight = false;
+    private static volatile boolean inBackground = false;
+
+    public static boolean isPickerInFlight() {
+        return pickerInFlight;
+    }
+
+    public static void clearPickerInFlight() {
+        synchronized (ICON_LOCK) {
+            pickerInFlight = false;
+        }
+    }
+
+    public static void onActivityForeground() {
+        synchronized (ICON_LOCK) {
+            inBackground = false;
+            pickerInFlight = false;
+        }
+    }
+
+    public static boolean onActivityBackground(Context ctx, boolean changingConfig) {
+        synchronized (ICON_LOCK) {
+            if (changingConfig || pickerInFlight) return false;
+            inBackground = true;
+            return applyPendingIconLocked(ctx != null ? ctx.getApplicationContext() : null);
+        }
+    }
+
+    private static boolean needsIconChangeLocked(Context ctx, String skin) {
+        PackageManager pm = ctx.getPackageManager();
+        String pkg = ctx.getPackageName();
+        for (String key : ICONS) {
+            ComponentName name = new ComponentName(pkg, pkg + ".Koko_" + key);
+            int state = pm.getComponentEnabledSetting(name);
+            boolean on = state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED ||
+                    (state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && key.equals("orbit"));
+            if (key.equals(skin) && !on) return true;
+            if (!key.equals(skin) && on) return true;
+        }
+        return false;
+    }
+
+    // Dijalankan dari MainActivity.onStop() (atau saat setIcon tiba ketika aplikasi sudah di latar belakang)
+    // agar OS Android/HyperOS tidak menutup paksa aplikasi yang sedang dipakai saat alias peluncur diganti.
+    public static boolean applyPendingIcon(Context ctx) {
+        synchronized (ICON_LOCK) {
+            return applyPendingIconLocked(ctx != null ? ctx.getApplicationContext() : null);
+        }
+    }
+
+    private static boolean applyPendingIconLocked(Context ctx) {
+        String skin = pendingIconSkin;
+        if (skin == null || ctx == null) return false;
+        pendingIconSkin = null;
+        PackageManager pm = ctx.getPackageManager();
+        String pkg = ctx.getPackageName();
+        try {
+            List<ComponentName> disable = new ArrayList<>();
+            ComponentName enable = null;
+            for (String key : ICONS) {
+                ComponentName name = new ComponentName(pkg, pkg + ".Koko_" + key);
+                int state = pm.getComponentEnabledSetting(name);
+                boolean on = state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED ||
+                        (state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && key.equals("orbit"));
+                if (key.equals(skin) && !on) enable = name;
+                if (!key.equals(skin) && on) disable.add(name);
+            }
+            if (enable == null && disable.isEmpty()) return false;
+            if (Build.VERSION.SDK_INT >= 33) {
+                List<PackageManager.ComponentEnabledSetting> updates = new ArrayList<>();
+                if (enable != null) updates.add(new PackageManager.ComponentEnabledSetting(enable,
+                        PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP));
+                for (ComponentName name : disable) updates.add(new PackageManager.ComponentEnabledSetting(name,
+                        PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP));
+                pm.setComponentEnabledSettings(updates);
+            } else {
+                if (enable != null) pm.setComponentEnabledSetting(enable,
+                        PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+                for (ComponentName name : disable) pm.setComponentEnabledSetting(name,
+                        PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+            }
+            return true;
+        } catch (RuntimeException ignored) {
+            return false;
+        }
+    }
+
+    @PluginMethod
+    public void setIcon(PluginCall call) {
+        String skin = call.getString("skin");
+        if (skin == null || !java.util.Arrays.asList(ICONS).contains(skin)) {
+            call.reject("Kostum tidak dikenal");
+            return;
+        }
+        Context ctx = getContext();
+        if (ctx == null) {
+            call.reject("Konteks aplikasi belum siap");
+            return;
+        }
+        try {
+            boolean changed;
+            boolean deferred = false;
+            synchronized (ICON_LOCK) {
+                changed = needsIconChangeLocked(ctx, skin);
+                if (!changed) {
+                    pendingIconSkin = null;
+                } else {
+                    pendingIconSkin = skin;
+                    if (inBackground && !pickerInFlight) {
+                        changed = applyPendingIconLocked(ctx.getApplicationContext());
+                        deferred = false;
+                    } else {
+                        deferred = true;
+                    }
+                }
+            }
+            JSObject ret = new JSObject();
+            ret.put("skin", skin);
+            ret.put("changed", changed);
+            ret.put("deferred", deferred);
+            call.resolve(ret);
+        } catch (RuntimeException e) {
+            call.reject("Ikon Koko gagal dijadwalkan", e);
+        }
+    }
+
     private static final int A4_WIDTH = 595;
     private static final int A4_HEIGHT = 842;
     private static final float MARGIN_X = 36f;
@@ -72,14 +208,17 @@ public class KokoTools extends Plugin {
         intent.setType("application/json");
         intent.putExtra(Intent.EXTRA_TITLE, name);
         try {
+            pickerInFlight = true;
             startActivityForResult(call, intent, "writeBackup");
         } catch (Exception error) {
+            pickerInFlight = false;
             call.reject("Pemilih dokumen tidak tersedia", "UNAVAILABLE", error);
         }
     }
 
     @ActivityCallback
     private void writeBackup(PluginCall call, ActivityResult result) {
+        pickerInFlight = false;
         if (call == null) return;
         Intent answer = result.getData();
         if (result.getResultCode() != Activity.RESULT_OK || answer == null || answer.getData() == null) {
@@ -123,16 +262,20 @@ public class KokoTools extends Plugin {
             return;
         }
         try {
+            pickerInFlight = true;
             startActivityForResult(call, intent, "writePdfReport");
         } catch (ActivityNotFoundException err) {
+            pickerInFlight = false;
             call.reject("Pemilih lokasi penyimpanan dokumen belum tersedia di perangkat ini.", "UNAVAILABLE", err);
         } catch (Exception err) {
+            pickerInFlight = false;
             call.reject("Tidak dapat membuka pemilih penyimpanan PDF.", "FAILED", err);
         }
     }
 
     @ActivityCallback
     private void writePdfReport(PluginCall call, ActivityResult result) {
+        pickerInFlight = false;
         if (call == null) return;
         Intent answer = result.getData();
         if (result.getResultCode() != Activity.RESULT_OK || answer == null || answer.getData() == null) {
@@ -184,8 +327,10 @@ public class KokoTools extends Plugin {
                     .setColorMode(PrintAttributes.COLOR_MODE_COLOR)
                     .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
                     .build();
+                pickerInFlight = true;
                 PrintJob job = manager.print(title, getBridge().getWebView().createPrintDocumentAdapter(title), attrs);
                 if (job == null) {
+                    pickerInFlight = false;
                     call.reject("Layanan cetak belum tersedia di perangkat ini.", "UNAVAILABLE");
                     return;
                 }
@@ -194,8 +339,10 @@ public class KokoTools extends Plugin {
                 ret.put("title", title);
                 call.resolve(ret);
             } catch (ActivityNotFoundException | SecurityException err) {
+                pickerInFlight = false;
                 call.reject("Layanan cetak belum tersedia di perangkat ini.", "UNAVAILABLE", err);
             } catch (Exception err) {
+                pickerInFlight = false;
                 call.reject("Layanan cetak belum tersedia di perangkat ini.", "UNAVAILABLE", err);
             }
         });
@@ -460,9 +607,9 @@ public class KokoTools extends Plugin {
             { String.valueOf(sum.optInt("balance", 0)), "Saldo kostum" },
             { sum.optString("firstTryRate", "Belum ada data"), "Tepat percobaan 1" },
             { String.valueOf(sum.optInt("assistedCount", 0)), "Berhasil dibantu" },
-            { rep.optInt("medalTotal", 0) + "/13", "Medali misi akhir" },
+            { rep.optInt("medalTotal", 0) + "/" + rep.optInt("worldCount"), "Medali misi akhir" },
             { rep.optInt("badgeTotal", 0) + "/9", "Lencana pencapaian" },
-            { rep.optInt("relicTotal", 0) + "/35", "Benda temuan" }
+            { rep.optInt("relicTotal", 0) + "/" + rep.optInt("findCount"), "Benda temuan" }
         };
         float gap = 8f;
         float cardW = (CONTENT_W - gap * 2f) / 3f;
@@ -513,7 +660,7 @@ public class KokoTools extends Plugin {
         w.drawParagraph("Perlu latihan tambahan:", joinJsonArray(rep.optJSONArray("needsWork"), "Belum ada data"));
 
         // 5. Progres 13 Dunia & Medali Misi Akhir
-        w.drawSectionTitle("Progres 13 Dunia & Medali Misi Akhir (" + rep.optInt("medalTotal", 0) + "/13)");
+        w.drawSectionTitle("Progres " + rep.optInt("worldCount") + " Dunia & Medali Misi Akhir (" + rep.optInt("medalTotal", 0) + "/" + rep.optInt("worldCount") + ")");
         List<String[]> worldRows = new ArrayList<>();
         JSONArray worlds = rep.optJSONArray("worlds");
         if (worlds != null) {

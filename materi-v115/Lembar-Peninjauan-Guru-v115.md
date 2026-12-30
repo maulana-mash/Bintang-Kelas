@@ -1,3 +1,5 @@
+> **Arsip 1.15** · [Buka lembar peninjauan v2](../materi-v117/Lembar-Peninjauan-Guru-v2.md) untuk seluruh 4.250 soal · UJI INTERNAL (menunggu peninjauan pedagogis guru).
+
 # Lembar Peninjauan Guru (Audit Pedagogis) ? Bintang Kelas v1.15.0
 
 > **Status Validasi Teknis:** LULUS PENUH (`130/130` paket ? `650/650` tujuan ? `3.250/3.250` soal unik)  

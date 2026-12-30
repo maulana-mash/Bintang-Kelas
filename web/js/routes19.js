@@ -65,7 +65,7 @@ function journeyLesson19(id,idx,grade){
     bindPair(el,look,()=>words);
     if(res.stars){
       const idx114=stage114(chapter);
-      $('.result .koPair',el).insertAdjacentHTML('afterend','<a class="nextStory114" href="#/cerita/'+id+'">'+ico('book-open',18)+'<span><b>'+chapter114(idx114)+' · '+tales114[id][0]+'</b>'+esc(page114(id,idx114))+'</span>'+ico('chevron-right',17)+'</a>');
+      $('.result .koPair',el).insertAdjacentHTML('afterend',adventureCard200(look,idx114));
     }
     if(chapter.ready) $('.actions',el).insertAdjacentHTML('afterbegin',link(finalLink(id,n),'Misi akhir','award','sun'));
     const all=prog(),next=w.stops.findIndex((_,j)=>!all[trail19(w,j,n).key]?.stars);

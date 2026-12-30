@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-dokter-angka-5",
+    "soal": [
+      {
+        "tanya": "Dalam 1 kotak susu 250 ml terdapat 150 kalori. Jika seorang siswa minum 2 kotak, berapa total kalori yang masuk?",
+        "opsi": [
+          "250 kalori",
+          "400 kalori",
+          "300 kalori"
+        ],
+        "kunci": "300 kalori",
+        "hint": "Kalikan jumlah kalori per kotak dengan banyak kotak.",
+        "langkah": [
+          "150 × 2 = 300 kalori.",
+          "Dua kotak susu menyumbang 300 kalori."
+        ]
+      },
+      {
+        "tanya": "Piring Gizi berisi 1/2 bagian sayur dan buah, serta 1/4 bagian makanan pokok. Berapa bagian sisa piring untuk lauk protein?",
+        "opsi": [
+          "1/4 bagian",
+          "1/2 bagian",
+          "3/4 bagian"
+        ],
+        "kunci": "1/4 bagian",
+        "hint": "Kurangkan 1 piring utuh dengan jumlah 1/2 dan 1/4.",
+        "langkah": [
+          "1/2 + 1/4 = 3/4; sisa = 1 - 3/4 = 1/4.",
+          "Lauk protein menempati 1/4 bagian piring."
+        ]
+      },
+      {
+        "tanya": "Dari 40 siswa kelas 5 yang diperiksa di Klinik Bintang, 85% memiliki gigi sehat. Berapa banyak siswa yang giginya sehat?",
+        "opsi": [
+          "32 siswa",
+          "34 siswa",
+          "36 siswa"
+        ],
+        "kunci": "34 siswa",
+        "hint": "Hitung 85/100 dikalikan 40.",
+        "langkah": [
+          "85/100 × 40 = 3.400/100 = 34.",
+          "Ada 34 siswa yang giginya sehat."
+        ]
+      },
+      {
+        "tanya": "Sebuah wadah infus latihan berisi 1,5 liter air garam. Jika tiap percobaan memakai 0,25 liter, berapa kali percobaan bisa dilakukan?",
+        "opsi": [
+          "4 kali",
+          "8 kali",
+          "6 kali"
+        ],
+        "kunci": "6 kali",
+        "hint": "Bagi 1,5 dengan 0,25 (sama seperti 150 ÷ 25).",
+        "langkah": [
+          "1,5 ÷ 0,25 = 6.",
+          "Wadah tersebut cukup untuk 6 kali percobaan."
+        ]
+      },
+      {
+        "tanya": "Data suhu tubuh 5 hari pasien (dalam °C): 37, 38, 37, 36, 37. Berapa rata-rata suhu tubuh pasien selama 5 hari itu?",
+        "opsi": [
+          "37 °C",
+          "37,5 °C",
+          "36,5 °C"
+        ],
+        "kunci": "37 °C",
+        "hint": "Jumlahkan kelima angka lalu bagi dengan 5.",
+        "langkah": [
+          "(37 + 38 + 37 + 36 + 37) = 185; 185 ÷ 5 = 37.",
+          "Rata-rata suhu tubuh pasien adalah 37 °C."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-kata-5",
+    "soal": [
+      {
+        "tanya": "Bacalah: 'Kurang minum air membuat tubuh cepat lelah karena aliran darah menjadi kurang lancar.' Hubungan antarklausa dalam kalimat itu adalah apa?",
+        "opsi": [
+          "Pertentangan",
+          "Sebab-akibat",
+          "Pilihan"
+        ],
+        "kunci": "Sebab-akibat",
+        "hint": "Perhatikan kata penghubung 'karena' di tengah kalimat.",
+        "langkah": [
+          "Kata 'karena' menyatakan alasan atau sebab dari suatu akibat.",
+          "Jadi hubungannya adalah sebab-akibat."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat yang menggunakan kata hubung pertentangan secara tepat dalam bacaan kesehatan?",
+        "opsi": [
+          "Budi suka makan buah dan ia rajin minum air.",
+          "Budi makan buah karena rasanya manis.",
+          "Budi suka makan buah, tetapi ia masih jarang makan sayur."
+        ],
+        "kunci": "Budi suka makan buah, tetapi ia masih jarang makan sayur.",
+        "hint": "Kata hubung pertentangan antara lain 'tetapi', 'namun', atau 'sedangkan'.",
+        "langkah": [
+          "Kalimat pertama mempertentangkan dua kebiasaan dengan kata 'tetapi'.",
+          "Penggunaannya tepat dan jelas."
+        ]
+      },
+      {
+        "tanya": "Pada teks penjelasan tentang cara kerja paru-paru, istilah teknis 'oksigen' dan 'diafragma' digunakan agar tulisan bersifat bagaimana?",
+        "opsi": [
+          "Ilmiah dan akurat",
+          "Fiktif seperti dongeng",
+          "Samar dan membingungkan"
+        ],
+        "kunci": "Ilmiah dan akurat",
+        "hint": "Teks eksplanasi ilmiah memakai istilah tepat sesuai bidang ilmunya.",
+        "langkah": [
+          "Istilah oksigen dan diafragma menjelaskan proses pernapasan secara tepat.",
+          "Pembaca mendapat pengetahuan yang benar."
+        ]
+      },
+      {
+        "tanya": "Perhatikan kalimat: 'Dokter Koko menasihati agar kita tidur delapan jam setiap malam.' Bentuk kalimat langsung yang benar adalah apa?",
+        "opsi": [
+          "Dokter Koko berkata \"tidurlah delapan jam setiap malam\"",
+          "Dokter Koko berkata, \"Tidurlah delapan jam setiap malam.\"",
+          "Dokter Koko berkata: tidurlah delapan jam setiap malam."
+        ],
+        "kunci": "Dokter Koko berkata, \"Tidurlah delapan jam setiap malam.\"",
+        "hint": "Kalimat langsung memakai tanda koma sebelum tanda petik ganda dan diawali huruf kapital.",
+        "langkah": [
+          "Penggunaan koma, tanda petik, huruf kapital, dan titik di dalam petik sudah sesuai EYD.",
+          "Kalimat pertama paling tepat."
+        ]
+      },
+      {
+        "tanya": "Jika kamu meringkas artikel sepanjang 4 paragraf tentang gizi seimbang, langkah paling tepat adalah apa?",
+        "opsi": [
+          "Menyalin ulang seluruh kata dari awal sampai akhir",
+          "Menghapus semua informasi penting",
+          "Menggabungkan gagasan pokok tiap paragraf dengan kalimat sendiri"
+        ],
+        "kunci": "Menggabungkan gagasan pokok tiap paragraf dengan kalimat sendiri",
+        "hint": "Ringkasan mempertahankan inti bacaan dalam bentuk lebih singkat.",
+        "langkah": [
+          "Menemukan gagasan pokok tiap paragraf lalu merangkainya menjaga keutuhan makna.",
+          "Hasil ringkasan menjadi padat dan jelas."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-explorer-5",
+    "soal": [
+      {
+        "tanya": "Read the notice: 'Keep the clinic quiet. Patients need to rest.' What should visitors do?",
+        "opsi": [
+          "Speak softly and avoid making noise",
+          "Play loud music in the hall",
+          "Run around the beds"
+        ],
+        "kunci": "Speak softly and avoid making noise",
+        "hint": "'Quiet' means calm and not noisy.",
+        "langkah": [
+          "Visitors must speak softly so patients can rest comfortably.",
+          "That matches the clinic rule."
+        ]
+      },
+      {
+        "tanya": "Choose the correct sentence giving health advice with 'should not':",
+        "opsi": [
+          "You should not eating too much sugar.",
+          "You should not eat too much sugary snack.",
+          "You not should eat too much sugar."
+        ],
+        "kunci": "You should not eat too much sugary snack.",
+        "hint": "After modal 'should not', always use the base verb (Verb 1).",
+        "langkah": [
+          "'Eat' is the base verb after 'should not'.",
+          "Therefore: You should not eat too much sugary snack."
+        ]
+      },
+      {
+        "tanya": "In a science chart, 'The heart pumps blood throughout the body.' What does 'pumps' mean here?",
+        "opsi": [
+          "Memotong",
+          "Menyimpan",
+          "Memompa"
+        ],
+        "kunci": "Memompa",
+        "hint": "Think of how the heart pushes blood through vessels.",
+        "langkah": [
+          "'Pumps' means memompa.",
+          "The heart continuously circulates blood."
+        ]
+      },
+      {
+        "tanya": "Complete the question: '___ hours do you sleep every night?' (menanyakan jumlah jam yang dapat dihitung)",
+        "opsi": [
+          "How many",
+          "How much",
+          "How tall"
+        ],
+        "kunci": "How many",
+        "hint": "Pilih kata tanya untuk benda jamak yang bisa dihitung satu per satu (countable).",
+        "langkah": [
+          "'Hours' is countable, so 'How many hours' is correct.",
+          "'How much' is used for uncountable nouns."
+        ]
+      },
+      {
+        "tanya": "Which food group provides the most vitamin C in an English nutrition poster?",
+        "opsi": [
+          "Butter and cooking oil",
+          "Oranges and guavas",
+          "White sugar and salt"
+        ],
+        "kunci": "Oranges and guavas",
+        "hint": "Citrus fruits and guava are famous vitamin C sources.",
+        "langkah": [
+          "Oranges (jeruk) and guavas (jambu biji) are rich in vitamin C.",
+          "Vitamin C supports body immunity."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-sains-5",
+    "soal": [
+      {
+        "tanya": "Dalam sistem peredaran darah manusia, pembuluh darah yang membawa darah keluar dari jantung ke seluruh tubuh disebut apa?",
+        "opsi": [
+          "Vena (pembuluh balik)",
+          "Trakea",
+          "Arteri (pembuluh nadi)"
+        ],
+        "kunci": "Arteri (pembuluh nadi)",
+        "hint": "Ingat pembuluh berdinding tebal yang mengalirkan darah dari jantung.",
+        "langkah": [
+          "Arteri (pembuluh nadi) mengalirkan darah keluar dari jantung.",
+          "Sebaliknya, vena membawa darah kembali ke jantung."
+        ]
+      },
+      {
+        "tanya": "Proses pertukaran gas oksigen dan karbon dioksida di dalam paru-paru berlangsung pada gelembung kecil bernama apa?",
+        "opsi": [
+          "Alveolus",
+          "Kerongkongan",
+          "Usus besar"
+        ],
+        "kunci": "Alveolus",
+        "hint": "Bagian ini berada di ujung cabang bronkiolus dan dikelilingi kapiler darah.",
+        "langkah": [
+          "Alveolus memiliki dinding sangat tipis untuk difusi oksigen dan karbon dioksida.",
+          "Oksigen masuk ke darah dan karbon dioksida dikeluarkan."
+        ]
+      },
+      {
+        "tanya": "Di saluran pencernaan manusia, penyerapan sebagian besar sari-sari makanan ke dalam darah terjadi di organ mana?",
+        "opsi": [
+          "Kerongkongan",
+          "Usus halus",
+          "Tenggorokan"
+        ],
+        "kunci": "Usus halus",
+        "hint": "Organ berlipat panjang ini memiliki jonjot (vili) untuk menyerap nutrisi.",
+        "langkah": [
+          "Usus halus menyerap zat gizi hasil pencernaan untuk diedarkan darah.",
+          "Usus besar terutama menyerap air."
+        ]
+      },
+      {
+        "tanya": "Sel darah putih (leukosit) di Lab Imun memiliki peran utama yang sangat penting, yaitu apa?",
+        "opsi": [
+          "Mengangkut oksigen saja",
+          "Menguatkan enamel gigi",
+          "Melawan kuman dan bibit penyakit"
+        ],
+        "kunci": "Melawan kuman dan bibit penyakit",
+        "hint": "Anggap sel ini sebagai pasukan penjaga pertahanan tubuh.",
+        "langkah": [
+          "Leukosit memakan dan menetralkan bakteri serta virus yang masuk.",
+          "Itulah bagian utama sistem imun kita."
+        ]
+      },
+      {
+        "tanya": "Penyakit anemia ditandai tubuh mudah lemas dan pucat karena kekurangan zat besi pembentuk hemoglobin. Makanan pencegahnya adalah apa?",
+        "opsi": [
+          "Bayam, hati, dan daging tanpa lemak",
+          "Permen kapas dan sirup",
+          "Es batu murni"
+        ],
+        "kunci": "Bayam, hati, dan daging tanpa lemak",
+        "hint": "Tubuh memerlukan sumber zat besi untuk membentuk sel darah merah.",
+        "langkah": [
+          "Sayuran hijau tua dan lauk hewani kaya zat besi membantu mencegah anemia.",
+          "Aliran oksigen ke jaringan pun lancar."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-harmoni-5",
+    "soal": [
+      {
+        "tanya": "Program posyandu di kampung memberikan penimbangan balita dan edukasi gizi gratis bagi warga. Nilai Pancasila yang tampak jelas adalah apa?",
+        "opsi": [
+          "Individualisme",
+          "Kemanusiaan dan keadilan sosial",
+          "Sikap acuh tak acuh"
+        ],
+        "kunci": "Kemanusiaan dan keadilan sosial",
+        "hint": "Layanan kesehatan merata menolong sesama tanpa memandang status ekonomi.",
+        "langkah": [
+          "Posyandu mencerminkan kepedulian kemanusiaan (Sila 2) dan keadilan sosial (Sila 5).",
+          "Kesehatan masyarakat tumbuh bersama."
+        ]
+      },
+      {
+        "tanya": "Ketika seorang teman pulang dari perawatan rumah sakit dan tertinggal pelajaran, bentuk solidaritas terbaik kelas adalah apa?",
+        "opsi": [
+          "Membiarkannya mengejar sendiri tanpa bantuan",
+          "Menertawakan nilainya yang tertinggal",
+          "Membantunya meminjamkan catatan dan belajar bersama"
+        ],
+        "kunci": "Membantunya meminjamkan catatan dan belajar bersama",
+        "hint": "Solidaritas berarti saling menguatkan saat ada yang kesulitan.",
+        "langkah": [
+          "Berbagi catatan dan belajar kelompok membantunya pulih sekaligus mengejar materi.",
+          "Suasana kelas menjadi suportif."
+        ]
+      },
+      {
+        "tanya": "Mengapa aturan larangan merokok di sekitar sekolah dan klinik wajib ditaati semua orang?",
+        "opsi": [
+          "Melindungi pernapasan anak dan pasien dari asap berbahaya",
+          "Hanya supaya ruangan terlihat kosong",
+          "Agar warna cat dinding tidak berubah"
+        ],
+        "kunci": "Melindungi pernapasan anak dan pasien dari asap berbahaya",
+        "hint": "Asap rokok membahayakan perokok pasif di sekitarnya.",
+        "langkah": [
+          "Udara bersih adalah hak anak dan pasien yang sedang memulihkan diri.",
+          "Ketaatan aturan melindungi kesehatan bersama."
+        ]
+      },
+      {
+        "tanya": "Jika kamu melihat iklan obat kuat ajaib di internet yang menjanjikan sembuh dalam 1 detik tanpa izin BPOM, apa sikap bijakmu?",
+        "opsi": [
+          "Langsung membeli dalam jumlah banyak",
+          "Tidak percaya dan tetap berkonsultasi pada tenaga medis",
+          "Menyuruh semua teman mencobanya"
+        ],
+        "kunci": "Tidak percaya dan tetap berkonsultasi pada tenaga medis",
+        "hint": "Produk kesehatan aman harus teruji dan terdaftar resmi.",
+        "langkah": [
+          "Klaim berlebihan tanpa izin resmi berbahaya bagi kesehatan.",
+          "Sikap kritis melindungi diri dan keluarga."
+        ]
+      },
+      {
+        "tanya": "Dalam kelompok proyek poster kesehatan sekolah, dua teman berbeda pendapat tentang warna latar. Bagaimana penyelesaian demokratisnya?",
+        "opsi": [
+          "Ketua kelompok memarahi keduanya",
+          "Proyek dibatalkan saja",
+          "Berdiskusi membandingkan keterbacaan lalu memilih bersama"
+        ],
+        "kunci": "Berdiskusi membandingkan keterbacaan lalu memilih bersama",
+        "hint": "Keputusan terbaik diambil lewat musyawarah berbasis alasan logis.",
+        "langkah": [
+          "Mempertimbangkan keterbacaan poster lalu mufakat mencerminkan demokrasi.",
+          "Semua anggota tetap bersemangat berkarya."
+        ]
+      }
+    ]
+  }
+]

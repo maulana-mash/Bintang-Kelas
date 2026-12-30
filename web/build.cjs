@@ -30,6 +30,8 @@ const modules = [
   'routes19',
   'profile19',
   'studio19',
+  'labs200',
+  'rigPoints',
   'kokoLive',
   'finalGames',
   'finales',
@@ -40,7 +42,7 @@ const modules = [
   'app',
 ];
 // Semua modul memakai named exports, dependency lokal dan nama unik pada tingkat modul.
-const source = modules
+const source = require('../tools/assets200.cjs').data200() + modules
   .map((name) => {
     const file = 'js/' + name + '.js';
     const body = read(file)
@@ -56,7 +58,7 @@ fs.writeFileSync(path.join(__dirname, 'bintang.js'), output);
 if (process.argv.includes('--portable')) {
   const data = {};
   const licenses = [];
-  const mime = { woff2: 'font/woff2', svg: 'image/svg+xml', webp: 'image/webp' };
+  const mime = { png: 'image/png', woff2: 'font/woff2', svg: 'image/svg+xml', webp: 'image/webp' };
   for (const f of fs.readdirSync(path.join(__dirname, 'assets'))) {
     const ext = f.split('.').pop().toLowerCase();
     const type = mime[ext];

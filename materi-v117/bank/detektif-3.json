@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-detektif-angka-3",
+    "soal": [
+      {
+        "tanya": "Teka-Teki Jam Hilang: Penjaga melihat piala pukul 09.15. Lampu padam tepat 45 menit kemudian. Pukul berapa lampu padam?",
+        "opsi": [
+          "Pukul 10.00",
+          "Pukul 09.55",
+          "Pukul 10.15"
+        ],
+        "kunci": "Pukul 10.00",
+        "hint": "Tambahkan 45 menit pada menit ke-15.",
+        "langkah": [
+          "15 + 45 = 60 menit = 1 jam; 09.00 + 1 jam = 10.00.",
+          "Lampu padam tepat pukul 10.00."
+        ]
+      },
+      {
+        "tanya": "Lupi menemukan kode brankas: 3, 6, 12, 24, ___. Berapa angka kelima untuk membuka pintu brankas?",
+        "opsi": [
+          "36",
+          "48",
+          "30"
+        ],
+        "kunci": "48",
+        "hint": "Amati hubungan tiap suku: 3×2=6, 6×2=12, 12×2=24.",
+        "langkah": [
+          "24 × 2 = 48.",
+          "Angka pembuka brankas adalah 48."
+        ]
+      },
+      {
+        "tanya": "Tiga angka pin loker berjumlah 20. Jika angka pertama 7 dan angka kedua 5, berapa angka ketiganya?",
+        "opsi": [
+          "7",
+          "9",
+          "8"
+        ],
+        "kunci": "8",
+        "hint": "Jumlahkan 7 + 5 terlebih dahulu lalu kurangkan dari 20.",
+        "langkah": [
+          "7 + 5 = 12; 20 − 12 = 8.",
+          "Angka ketiga adalah 8."
+        ]
+      },
+      {
+        "tanya": "Peta Kota Misteri terbagi menjadi 4 potongan sama besar. Koko sudah menemukan 3 potongan. Berapa bagian pecahan peta yang masih hilang?",
+        "opsi": [
+          "1/4 bagian",
+          "3/4 bagian",
+          "1/2 bagian"
+        ],
+        "kunci": "1/4 bagian",
+        "hint": "Kurangkan 1 utuh (4/4) dengan 3/4 yang sudah ditemukan.",
+        "langkah": [
+          "4/4 − 3/4 = 1/4.",
+          "Masih ada 1/4 bagian peta yang hilang."
+        ]
+      },
+      {
+        "tanya": "Saksi melihat 4 sepeda dan 1 mobil di depan museum. Berapa jumlah seluruh roda kendaraan itu?",
+        "opsi": [
+          "10 roda",
+          "12 roda",
+          "14 roda"
+        ],
+        "kunci": "12 roda",
+        "hint": "Hitung roda sepeda (4 × 2) lalu tambahkan 4 roda mobil.",
+        "langkah": [
+          "(4 × 2) + 4 = 8 + 4 = 12 roda.",
+          "Totalnya ada 12 roda."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-kata-3",
+    "soal": [
+      {
+        "tanya": "Papan Kasus: Piala festival ada di salah satu dari 3 tempat (dapur, taman, aula). Saksi 1 memastikan dapur kosong dan Saksi 2 memastikan taman kosong. Di mana piala itu?",
+        "opsi": [
+          "Di dapur",
+          "Di taman",
+          "Di aula"
+        ],
+        "kunci": "Di aula",
+        "hint": "Eliminasi dua tempat yang sudah dipastikan kosong.",
+        "langkah": [
+          "Dapur dan taman gugur, sehingga satu-satunya kemungkinan adalah aula.",
+          "Piala berada di aula."
+        ]
+      },
+      {
+        "tanya": "Misteri Pesan: Aku punya punggung tapi bukan manusia, punya banyak lembar tapi bukan daun. Benda apakah aku?",
+        "opsi": [
+          "Buku",
+          "Kursi kayu",
+          "Sapu lidi"
+        ],
+        "kunci": "Buku",
+        "hint": "Perhatikan kata kiasan 'punggung' dan 'lembar' pada benda bacaan.",
+        "langkah": [
+          "Buku memiliki punggung buku dan lembaran halaman berisi ilmu.",
+          "Jawabannya adalah buku."
+        ]
+      },
+      {
+        "tanya": "Pesan Rahasia Lupi: Geser setiap huruf pada sandi 'LPLP' mundur 1 urutan abjad (L→K, P→O). Nama siapa yang muncul?",
+        "opsi": [
+          "LUPI",
+          "KOKO",
+          "DUGI"
+        ],
+        "kunci": "KOKO",
+        "hint": "Mundurkan L satu langkah jadi K, dan P satu langkah jadi O.",
+        "langkah": [
+          "L→K, P→O, L→K, P→O membentuk KOKO.",
+          "Sandi itu menyebut nama KOKO!"
+        ]
+      },
+      {
+        "tanya": "Pada catatan saksi 'Topi biru ditemukan di bawah bangku perpustakaan pagi tadi', frasa yang menunjukkan keterangan tempat adalah apa?",
+        "opsi": [
+          "Pagi tadi",
+          "Topi biru",
+          "Di bawah bangku perpustakaan"
+        ],
+        "kunci": "Di bawah bangku perpustakaan",
+        "hint": "Keterangan tempat menjawab pertanyaan 'di mana'.",
+        "langkah": [
+          "'Di bawah bangku perpustakaan' menjelaskan lokasi persisnya.",
+          "'Pagi tadi' adalah keterangan waktu."
+        ]
+      },
+      {
+        "tanya": "Saksi A berkata jalanan diguyur hujan deras pukul 10.00, sedangkan Saksi B berkata jalanan kering berdebu di jam sama. Apa kesimpulan detektif?",
+        "opsi": [
+          "Minimal salah satu keterangan saksi tidak tepat sehingga perlu bukti tambahan",
+          "Kedua saksi pasti melihat cuaca yang persis sama",
+          "Tidak perlu memeriksa bukti lagi"
+        ],
+        "kunci": "Minimal salah satu keterangan saksi tidak tepat sehingga perlu bukti tambahan",
+        "hint": "Hujan deras dan jalanan kering berdebu tidak mungkin terjadi di tempat dan jam sama.",
+        "langkah": [
+          "Kontradiksi menandakan detektif harus mengecek bukti fisik (misalnya rekaman atau jejak basah).",
+          "Itulah cara kerja investigasi objektif."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-explorer-3",
+    "soal": [
+      {
+        "tanya": "English Case: Lina wears a green hat and Edo wears a blue hat. Whose yellow hat was found if only Sari also came?",
+        "opsi": [
+          "Lina's hat",
+          "Sari's hat",
+          "Edo's hat"
+        ],
+        "kunci": "Sari's hat",
+        "hint": "Eliminate Lina (green) and Edo (blue).",
+        "langkah": [
+          "Neither Lina nor Edo wears yellow, so it belongs to Sari.",
+          "It is Sari's hat."
+        ]
+      },
+      {
+        "tanya": "Ruang Sidik Riddle: 'I have four legs, I wag my tail, and I bark Woof!' What animal left these prints?",
+        "opsi": [
+          "Fish",
+          "Snake",
+          "Dog"
+        ],
+        "kunci": "Dog",
+        "hint": "Which pet barks and wags its tail?",
+        "langkah": [
+          "'Dog' (anjing) barks and has four legs.",
+          "The footprints belong to a dog."
+        ]
+      },
+      {
+        "tanya": "Case Note: 'The secret key is in the room with a stove, pans, and plates.' Where should Lupi search?",
+        "opsi": [
+          "Kitchen",
+          "Bedroom",
+          "Garden"
+        ],
+        "kunci": "Kitchen",
+        "hint": "Stove and pans are found in the cooking room.",
+        "langkah": [
+          "'Kitchen' means dapur.",
+          "Lupi should search the kitchen."
+        ]
+      },
+      {
+        "tanya": "Witness Report: 'I heard the school bell at half past eight.' Pukul berapakah 'half past eight'?",
+        "opsi": [
+          "07:30",
+          "08:30",
+          "08:15"
+        ],
+        "kunci": "08:30",
+        "hint": "'Half past' means lewat 30 menit.",
+        "langkah": [
+          "Half past eight = 08:30.",
+          "The bell rang at 08:30."
+        ]
+      },
+      {
+        "tanya": "Brankas Code: Untuk membuka kotak petunjuk, sebutkan lawan kata bahasa Inggris dari 'OPEN'.",
+        "opsi": [
+          "START",
+          "FAST",
+          "CLOSE"
+        ],
+        "kunci": "CLOSE",
+        "hint": "Kebalikan dari membuka adalah menutup.",
+        "langkah": [
+          "Opposite of open is close (tutup).",
+          "Kata kuncinya adalah CLOSE."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-sains-3",
+    "soal": [
+      {
+        "tanya": "Di Ruang Sidik ada 3 kunci identik warnanya (besi, tembaga, plastik). Kunci piala asli diketahui menempel pada magnet. Cara tercepat mengenalinya adalah apa?",
+        "opsi": [
+          "Mendekatkan magnet ke ketiga kunci dan memilih yang tertarik",
+          "Mencelupkan ke dalam pasir",
+          "Meniup ketiga kunci dengan kipas"
+        ],
+        "kunci": "Mendekatkan magnet ke ketiga kunci dan memilih yang tertarik",
+        "hint": "Magnet langsung membedakan logam feromagnetik dari bahan non-magnetis.",
+        "langkah": [
+          "Hanya kunci besi yang akan tertarik magnet.",
+          "Cara ini cepat dan tanpa merusak bukti."
+        ]
+      },
+      {
+        "tanya": "Teka-Teki Jam Hilang: Foto bukti diambil saat bayangan pohon memanjang ke arah BARAT. Kapan foto itu diambil?",
+        "opsi": [
+          "Sore hari menjelang senja",
+          "Pagi hari",
+          "Tengah malam"
+        ],
+        "kunci": "Pagi hari",
+        "hint": "Bayangan selalu jatuh berlawanan arah dengan posisi matahari.",
+        "langkah": [
+          "Matahari di timur (pagi) membentuk bayangan panjang ke arah barat.",
+          "Foto diambil pada pagi hari."
+        ]
+      },
+      {
+        "tanya": "Dua gelas berisi es batu sama banyak, tetapi permukaan gelas aluminium terasa jauh lebih dingin daripada gelas kayu. Mengapa?",
+        "opsi": [
+          "Kayu adalah logam berat",
+          "Gelas aluminium tidak berisi es",
+          "Aluminium adalah konduktor panas yang cepat mengalirkan panas tangan ke es"
+        ],
+        "kunci": "Aluminium adalah konduktor panas yang cepat mengalirkan panas tangan ke es",
+        "hint": "Tangan terasa dingin karena panas dari kulit mengalir cepat ke benda dingin.",
+        "langkah": [
+          "Aluminium menghantarkan kalor jauh lebih baik daripada isolator kayu.",
+          "Inilah sifat konduktor vs isolator."
+        ]
+      },
+      {
+        "tanya": "Saat Koko memanggil Lupi di aula kosong yang luas, suaranya terdengar berulang jelas sesaat kemudian. Gejala bunyi pantul ini disebut apa?",
+        "opsi": [
+          "Gema",
+          "Pelangi",
+          "Gerhana"
+        ],
+        "kunci": "Gema",
+        "hint": "Bunyi pantul yang terdengar jelas setelah bunyi asli selesai disebut gema.",
+        "langkah": [
+          "Gema terjadi ketika dinding pemantul cukup jauh dari sumber suara.",
+          "Sains bunyi membantu detektif membaca ruang."
+        ]
+      },
+      {
+        "tanya": "Bukti di tabung reaksi bentuknya selalu mengikuti bentuk botol, tetapi volumenya tetap 100 ml saat dipindah ke gelas ukur. Zat itu berwujud apa?",
+        "opsi": [
+          "Padat",
+          "Cair",
+          "Gas"
+        ],
+        "kunci": "Cair",
+        "hint": "Ingat ciri benda cair: bentuk mengikuti wadah, volume tetap.",
+        "langkah": [
+          "Benda padat bentuknya tetap, sedangkan gas volumenya mengisi seluruh ruang.",
+          "Jadi zat bukti berwujud cair."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-harmoni-3",
+    "soal": [
+      {
+        "tanya": "Prinsip Brankas Logika: Mengapa kita tidak boleh langsung menghakimi seseorang bersalah sebelum ada bukti yang jelas?",
+        "opsi": [
+          "Supaya buku tidak pernah dirapikan",
+          "Karena bukti tidak penting",
+          "Menghindari fitnah dan menjaga keadilan bagi setiap orang"
+        ],
+        "kunci": "Menghindari fitnah dan menjaga keadilan bagi setiap orang",
+        "hint": "Menuduh tanpa bukti bisa menyakiti orang yang tidak bersalah.",
+        "langkah": [
+          "Prinsip adil menuntut pemeriksaan fakta secara objektif.",
+          "Itulah dasar keadilan sosial."
+        ]
+      },
+      {
+        "tanya": "Di lorong sepi tanpa CCTV, kamu menemukan uang teman terjatuh. Mengapa sikap jujur mengembalikannya tetap harus dilakukan?",
+        "opsi": [
+          "Kejujuran datang dari hati nurani, bukan karena diawasi orang lain",
+          "Karena uang itu palsu",
+          "Supaya mendapat pujian besar saja"
+        ],
+        "kunci": "Kejujuran datang dari hati nurani, bukan karena diawasi orang lain",
+        "hint": "Integritas sejati terlihat justru saat tidak ada yang mengawasi.",
+        "langkah": [
+          "Mengembalikan hak orang lain menumbuhkan ketenangan hati dan kepercayaan.",
+          "Kejujuran adalah lencana terbaik."
+        ]
+      },
+      {
+        "tanya": "Dalam tim detektif, Koko dan Lupi punya cara berbeda memecahkan teka-teki namun sama-sama benar. Sikap terbaiknya adalah apa?",
+        "opsi": [
+          "Memaksa hanya satu cara yang boleh dipakai",
+          "Saling menghargai dan belajar dari cara berpikir satu sama lain",
+          "Berdebat sampai tidak jadi mengerjakan"
+        ],
+        "kunci": "Saling menghargai dan belajar dari cara berpikir satu sama lain",
+        "hint": "Beragam strategi memperkaya cara kita menyelesaikan masalah.",
+        "langkah": [
+          "Menghargai perbedaan pendapat mencerminkan semangat musyawarah.",
+          "Tim pun menjadi makin tangguh."
+        ]
+      },
+      {
+        "tanya": "Jika melihat buku adik kelas sengaja disembunyikan oleh anak lain hingga ia menangis, tindakan detektif pembela kebenaran adalah apa?",
+        "opsi": [
+          "Ikut menyembunyikan tasnya",
+          "Berpura-pura tidak melihat",
+          "Membantu adik kelas dan melapor kepada guru"
+        ],
+        "kunci": "Membantu adik kelas dan melapor kepada guru",
+        "hint": "Membiarkan perundungan membuat korban makin sedih.",
+        "langkah": [
+          "Membela yang lemah dan melapor ke guru menjaga sekolah tetap aman.",
+          "Itu wujud kemanusiaan yang adil dan beradab."
+        ]
+      },
+      {
+        "tanya": "Untuk membuka Brankas Logika yang butuh 5 petunjuk dari 5 anggota tim, kunci keberhasilan tim adalah apa?",
+        "opsi": [
+          "Saling mendengarkan dan menggabungkan semua petunjuk bersama",
+          "Menyembunyikan petunjuk masing-masing",
+          "Bekerja sendiri-sendiri tanpa bicara"
+        ],
+        "kunci": "Saling mendengarkan dan menggabungkan semua petunjuk bersama",
+        "hint": "Setiap anggota membawa potongan informasi penting.",
+        "langkah": [
+          "Komunikasi terbuka dan gotong royong memecahkan masalah jauh lebih cepat.",
+          "Semua anggota merasa dihargai."
+        ]
+      }
+    ]
+  }
+]

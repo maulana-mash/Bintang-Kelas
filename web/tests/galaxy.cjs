@@ -3,7 +3,7 @@ const { chromium } = require('playwright-core'),
   fs = require('node:fs'),
   assert = require('node:assert/strict'),
   { pathToFileURL } = require('node:url');
-const dir = process.argv[2] || 'juara-belajar',
+const dir = process.argv[2] || require('node:path').resolve(__dirname,'..'),
   entry = process.argv[3] || dir + '/index.html',
   url = pathToFileURL(entry).href;
 const errs = [];
@@ -90,7 +90,7 @@ const errs = [];
     const tracks = await p.evaluate(
       (s) =>
         Function(
-          s.slice(s.indexOf('// js/icons.js'), s.indexOf('// js/app.js')) +
+          s.slice(s.indexOf('const upgradeWorlds='), s.indexOf('// js/app.js')) +
             '\nreturn Array.from({length:10},(_,n)=>planets.flatMap(p=>missions(p,n)));',
         )(),
       src,
@@ -147,6 +147,8 @@ const errs = [];
     await active('orbit');
     await press('.buying a');
     await press('.world-0');
+    await p.waitForSelector('#missionPanel');
+    await go('planet/angka');
     await press('.missionRow');
     await win(tracks[3][0], true);
     await balance(2);
@@ -156,52 +158,55 @@ const errs = [];
     await balance(3);
     await win(tracks[3][1], true);
     await balance(5);
+    await win(tracks[3][2]);await win(tracks[3][3]);
+    await balance(11);
     await go('kostum');
     await press('[data-item=rimba]');
     await press('#buy');
     await press('#no');
-    await balance(5);
+    await balance(11);
     await active('orbit');
     await press('[data-item=laut]');
     await press('#buy');
     await press('#yes');
-    await balance(2);
+    await balance(3);
     await active('laut');
     await p.reload();
-    await balance(2);
+    await balance(3);
     await active('laut');
     await go('');
-    assert.equal(await p.locator('.done').count(), 2);
+    assert.equal(await p.locator('.done').count(),0,'legacy scores are separate from map destinations');
     await check('worn/mobile');
     await go('progres');
-    assert.match(await p.innerText('.featureLesson'), /5 bintang/);
+    assert.match(await p.innerText('.featureLesson'), /11 bintang/);
     await press('.erase');
-    await balance(2);
-    await win(tracks[3][1]);
     await balance(3);
+    await win(tracks[3][1]);
+    await balance(4);
     await go('kostum');
     await press('[data-item=orbit]');
     await press('#wear');
-    await balance(3);
+    await balance(4);
     await active('orbit');
     await press('[data-item=laut]');
     await press('#wear');
-    await balance(3);
+    await balance(4);
     await active('laut');
     console.log('Balances, no duplicate, improvement, cancel, preview, spend, deletion and reuse OK');
     await go('');
     await p.selectOption('#mapGrade', '9');
-    assert.match(await p.innerText('.missionCopy'), /kuadrat/);
+    assert.match(await p.textContent('.missionCopy'), /Kelas 9/);
+    assert.equal(await p.getAttribute('.world-0','href'),'#/tujuan/laut/0/9');
     await p.setViewportSize({ width: 1280, height: 800 });
     for (const [key, m] of unique) {
       assert.ok(m.pairs ? m.pairs.length === 3 : m.items.length >= 3, key);
       await win(m);
     }
-    await balance(unique.size * 3 - 3);
+    await balance(unique.size * 3 - 8);
     for (const [id, remaining] of [
-      ['rimba', unique.size * 3 - 8],
-      ['es', unique.size * 3 - 16],
-      ['surya', unique.size * 3 - 28],
+      ['rimba', unique.size * 3 - 18],
+      ['es', unique.size * 3 - 30],
+      ['surya', unique.size * 3 - 46],
     ]) {
       await go('kostum');
       await press('[data-item=' + id + ']');
@@ -214,10 +219,23 @@ const errs = [];
       await p.reload();
       await active(id);
     }
-    await go('');
+    const bank19 = JSON.parse(fs.readFileSync(dir+'/js/bank19.js','utf8').match(/const bank19 = ([\s\S]*?);\s*$/)[1]);
+    async function completeMap(id){
+      for(const [i,stop] of ['angka','kata','explorer','sains','harmoni'].entries()){
+        await go('tujuan/'+id+'/'+i+'/9');
+        const rows=bank19['G-v19-'+id+'-'+stop+'-9'];
+        await p.evaluate(rows=>{for(const item of rows){
+          document.querySelector('[data-opt="'+item.opsi.indexOf(item.kunci)+'"]').click();
+          document.querySelector('#next').click();
+        }},rows);
+        assert.equal(await p.locator('.result .won').count(),3);
+      }
+      await go('');
+    }
+    await completeMap('surya');
     assert.equal(await p.locator('.done').count(), 15);
     assert.equal(await p.locator('.achieved').count(), 5);
-    assert.match(await p.textContent('.missionCopy'), /sempurna/);
+    assert.match(await p.innerText('.launchBtn'), /Misi akhir/);
     await go('kostum');
     await press('[data-item=nusantara]');
     await press('.mapPeek');
@@ -226,13 +244,13 @@ const errs = [];
     await p.keyboard.press('Escape');
     await press('.launchBtn');
     await active('surya');
-    await balance(170);
+    await balance(unique.size*3-46+15);
     await press('#buy');
     await press('#no');
-    await balance(170);
+    await balance(unique.size*3-46+15);
     await press('#buy');
     await press('#yes');
-    await balance(160);
+    await balance(unique.size*3-60+15);
     await active('nusantara');
     await p.reload();
     await active('nusantara');
@@ -242,7 +260,7 @@ const errs = [];
     const local = await p.evaluate(
       (s) =>
         Function(
-          s.slice(s.indexOf('// js/icons.js'), s.indexOf('// js/app.js')) +
+          s.slice(s.indexOf('const upgradeWorlds='), s.indexOf('// js/app.js')) +
             '\nreturn Array.from({length:10},(_,n)=>journey("nusantara").stops.flatMap(p=>missions(p,n)));',
         )(),
       src,
@@ -265,11 +283,11 @@ const errs = [];
     }
     await p.setViewportSize({ width: 390, height: 844 });
     await win(local[3][0], true);
-    await balance(162);
+    await balance(unique.size*3-60+17);
     await win(local[0][0]);
-    await balance(163);
+    await balance(unique.size*3-60+18);
     await win(local[9][0]);
-    await balance(163);
+    await balance(unique.size*3-60+18);
     for (const [k, m] of added) {
       if (m.pairs) {
         assert.equal(new Set(m.pairs.map((pair) => pair[1])).size, 3);
@@ -280,8 +298,10 @@ const errs = [];
       }
       await win(m);
     }
-    await balance((added.size + unique.size) * 3 - 38);
-    await go('');
+    const legacyEarned=(added.size+unique.size)*3;
+    await balance(legacyEarned-60+15);
+    await completeMap('nusantara');
+    await balance(legacyEarned-60+30);
     assert.equal(await p.locator('.achieved').count(), 5);
     console.log('Nusantara, 45 missions, 5 cards and shared introductions OK');
     const seen = new Set();
@@ -313,6 +333,10 @@ const errs = [];
         assert.ok(!seen.has(pic), 'same asset ' + id + name);
         seen.add(pic);
         await go(href);
+        assert.equal(await p.innerText('h1'),name);
+        assert.equal(await p.getAttribute('.missionHead img','src'),pic);
+        assert.equal(await p.locator('#missionPanel .answers button').count(),3);
+        await go((id==='nusantara'?'adat/':'planet/')+['angka','kata','explorer','sains','harmoni'][links.findIndex(l=>l[0]===href)]);
         assert.equal(await p.innerText('h1'), name);
         assert.equal((await p.getAttribute('.planetFeature img', 'src')) === pic, true);
         assert.equal((await p.getAttribute('.planetSwitcher a[aria-current] img', 'src')) === pic, true);
@@ -322,15 +346,15 @@ const errs = [];
         await check('lesson/' + id + '/' + name);
       }
       await go('');
-      assert.equal(await p.locator('.done').count(), 15);
+      assert.equal(await p.locator('.done').count(), ['surya','nusantara'].includes(id)?15:0);
       for (const w of testWidths) {
         await p.setViewportSize({ width: w, height: w < 500 ? 844 : 800 });
         await check(id + ' ' + w);
       }
-      await balance(295);
+      await balance(legacyEarned-60+30);
     }
     await go('progres');
-    assert.match(await p.innerText('.featureLesson'), /333 bintang/);
+    assert.match(await p.innerText('.featureLesson'),new RegExp((legacyEarned+30)+' bintang'));
     await go('');
     console.log(
       '6 active themes, 30 distinct illustrations across map, subject, switcher, lessons and unchanged reports OK',

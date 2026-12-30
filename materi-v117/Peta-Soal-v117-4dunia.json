@@ -1,0 +1,1602 @@
+[
+  {
+    "file": "dokter-0.json",
+    "worldId": "dokter",
+    "kostum": "Koko Dokter",
+    "wilayah": "Klinik Bintang",
+    "pendamping": "Dugi",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-dokter-angka-0",
+        "lokasi": "Pos Gizi Seimbang",
+        "mapel": "Matematika",
+        "konteks": "Hitung porsi gizi, takaran air, dan jadwal sehat."
+      },
+      {
+        "key": "G-v19-dokter-kata-0",
+        "lokasi": "Ruang Detak Jantung",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca poster kesehatan dan petunjuk perawatan dengan cermat."
+      },
+      {
+        "key": "G-v19-dokter-explorer-0",
+        "lokasi": "Taman Panca Indera",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kenali kosakata tubuh, perasaan, dan saran sehat dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-dokter-sains-0",
+        "lokasi": "Lab Imun & Kuman",
+        "mapel": "Sains",
+        "konteks": "Pelajari organ tubuh, kebiasaan bersih, dan pertahanan imun."
+      },
+      {
+        "key": "G-v19-dokter-harmoni-0",
+        "lokasi": "Klinik P3K",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Tunjukkan empati, antre tertib, dan kepedulian kepada teman yang sakit."
+      }
+    ]
+  },
+  {
+    "file": "dokter-1.json",
+    "worldId": "dokter",
+    "kostum": "Koko Dokter",
+    "wilayah": "Klinik Bintang",
+    "pendamping": "Dugi",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-dokter-angka-1",
+        "lokasi": "Pos Gizi Seimbang",
+        "mapel": "Matematika",
+        "konteks": "Hitung porsi gizi, takaran air, dan jadwal sehat."
+      },
+      {
+        "key": "G-v19-dokter-kata-1",
+        "lokasi": "Ruang Detak Jantung",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca poster kesehatan dan petunjuk perawatan dengan cermat."
+      },
+      {
+        "key": "G-v19-dokter-explorer-1",
+        "lokasi": "Taman Panca Indera",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kenali kosakata tubuh, perasaan, dan saran sehat dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-dokter-sains-1",
+        "lokasi": "Lab Imun & Kuman",
+        "mapel": "IPAS",
+        "konteks": "Pelajari organ tubuh, kebiasaan bersih, dan pertahanan imun."
+      },
+      {
+        "key": "G-v19-dokter-harmoni-1",
+        "lokasi": "Klinik P3K",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Tunjukkan empati, antre tertib, dan kepedulian kepada teman yang sakit."
+      }
+    ]
+  },
+  {
+    "file": "dokter-2.json",
+    "worldId": "dokter",
+    "kostum": "Koko Dokter",
+    "wilayah": "Klinik Bintang",
+    "pendamping": "Dugi",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-dokter-angka-2",
+        "lokasi": "Pos Gizi Seimbang",
+        "mapel": "Matematika",
+        "konteks": "Hitung porsi gizi, takaran air, dan jadwal sehat."
+      },
+      {
+        "key": "G-v19-dokter-kata-2",
+        "lokasi": "Ruang Detak Jantung",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca poster kesehatan dan petunjuk perawatan dengan cermat."
+      },
+      {
+        "key": "G-v19-dokter-explorer-2",
+        "lokasi": "Taman Panca Indera",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kenali kosakata tubuh, perasaan, dan saran sehat dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-dokter-sains-2",
+        "lokasi": "Lab Imun & Kuman",
+        "mapel": "IPAS",
+        "konteks": "Pelajari organ tubuh, kebiasaan bersih, dan pertahanan imun."
+      },
+      {
+        "key": "G-v19-dokter-harmoni-2",
+        "lokasi": "Klinik P3K",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Tunjukkan empati, antre tertib, dan kepedulian kepada teman yang sakit."
+      }
+    ]
+  },
+  {
+    "file": "dokter-3.json",
+    "worldId": "dokter",
+    "kostum": "Koko Dokter",
+    "wilayah": "Klinik Bintang",
+    "pendamping": "Dugi",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-dokter-angka-3",
+        "lokasi": "Pos Gizi Seimbang",
+        "mapel": "Matematika",
+        "konteks": "Hitung porsi gizi, takaran air, dan jadwal sehat."
+      },
+      {
+        "key": "G-v19-dokter-kata-3",
+        "lokasi": "Ruang Detak Jantung",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca poster kesehatan dan petunjuk perawatan dengan cermat."
+      },
+      {
+        "key": "G-v19-dokter-explorer-3",
+        "lokasi": "Taman Panca Indera",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kenali kosakata tubuh, perasaan, dan saran sehat dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-dokter-sains-3",
+        "lokasi": "Lab Imun & Kuman",
+        "mapel": "IPAS",
+        "konteks": "Pelajari organ tubuh, kebiasaan bersih, dan pertahanan imun."
+      },
+      {
+        "key": "G-v19-dokter-harmoni-3",
+        "lokasi": "Klinik P3K",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Tunjukkan empati, antre tertib, dan kepedulian kepada teman yang sakit."
+      }
+    ]
+  },
+  {
+    "file": "dokter-4.json",
+    "worldId": "dokter",
+    "kostum": "Koko Dokter",
+    "wilayah": "Klinik Bintang",
+    "pendamping": "Dugi",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-dokter-angka-4",
+        "lokasi": "Pos Gizi Seimbang",
+        "mapel": "Matematika",
+        "konteks": "Hitung porsi gizi, takaran air, dan jadwal sehat."
+      },
+      {
+        "key": "G-v19-dokter-kata-4",
+        "lokasi": "Ruang Detak Jantung",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca poster kesehatan dan petunjuk perawatan dengan cermat."
+      },
+      {
+        "key": "G-v19-dokter-explorer-4",
+        "lokasi": "Taman Panca Indera",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kenali kosakata tubuh, perasaan, dan saran sehat dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-dokter-sains-4",
+        "lokasi": "Lab Imun & Kuman",
+        "mapel": "IPAS",
+        "konteks": "Pelajari organ tubuh, kebiasaan bersih, dan pertahanan imun."
+      },
+      {
+        "key": "G-v19-dokter-harmoni-4",
+        "lokasi": "Klinik P3K",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Tunjukkan empati, antre tertib, dan kepedulian kepada teman yang sakit."
+      }
+    ]
+  },
+  {
+    "file": "dokter-5.json",
+    "worldId": "dokter",
+    "kostum": "Koko Dokter",
+    "wilayah": "Klinik Bintang",
+    "pendamping": "Dugi",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-dokter-angka-5",
+        "lokasi": "Pos Gizi Seimbang",
+        "mapel": "Matematika",
+        "konteks": "Hitung porsi gizi, takaran air, dan jadwal sehat."
+      },
+      {
+        "key": "G-v19-dokter-kata-5",
+        "lokasi": "Ruang Detak Jantung",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca poster kesehatan dan petunjuk perawatan dengan cermat."
+      },
+      {
+        "key": "G-v19-dokter-explorer-5",
+        "lokasi": "Taman Panca Indera",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kenali kosakata tubuh, perasaan, dan saran sehat dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-dokter-sains-5",
+        "lokasi": "Lab Imun & Kuman",
+        "mapel": "IPAS",
+        "konteks": "Pelajari organ tubuh, kebiasaan bersih, dan pertahanan imun."
+      },
+      {
+        "key": "G-v19-dokter-harmoni-5",
+        "lokasi": "Klinik P3K",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Tunjukkan empati, antre tertib, dan kepedulian kepada teman yang sakit."
+      }
+    ]
+  },
+  {
+    "file": "dokter-6.json",
+    "worldId": "dokter",
+    "kostum": "Koko Dokter",
+    "wilayah": "Klinik Bintang",
+    "pendamping": "Dugi",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-dokter-angka-6",
+        "lokasi": "Pos Gizi Seimbang",
+        "mapel": "Matematika",
+        "konteks": "Hitung porsi gizi, takaran air, dan jadwal sehat."
+      },
+      {
+        "key": "G-v19-dokter-kata-6",
+        "lokasi": "Ruang Detak Jantung",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca poster kesehatan dan petunjuk perawatan dengan cermat."
+      },
+      {
+        "key": "G-v19-dokter-explorer-6",
+        "lokasi": "Taman Panca Indera",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kenali kosakata tubuh, perasaan, dan saran sehat dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-dokter-sains-6",
+        "lokasi": "Lab Imun & Kuman",
+        "mapel": "IPAS",
+        "konteks": "Pelajari organ tubuh, kebiasaan bersih, dan pertahanan imun."
+      },
+      {
+        "key": "G-v19-dokter-harmoni-6",
+        "lokasi": "Klinik P3K",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Tunjukkan empati, antre tertib, dan kepedulian kepada teman yang sakit."
+      }
+    ]
+  },
+  {
+    "file": "dokter-7.json",
+    "worldId": "dokter",
+    "kostum": "Koko Dokter",
+    "wilayah": "Klinik Bintang",
+    "pendamping": "Dugi",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-dokter-angka-7",
+        "lokasi": "Pos Gizi Seimbang",
+        "mapel": "Matematika",
+        "konteks": "Hitung porsi gizi, takaran air, dan jadwal sehat."
+      },
+      {
+        "key": "G-v19-dokter-kata-7",
+        "lokasi": "Ruang Detak Jantung",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca poster kesehatan dan petunjuk perawatan dengan cermat."
+      },
+      {
+        "key": "G-v19-dokter-explorer-7",
+        "lokasi": "Taman Panca Indera",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kenali kosakata tubuh, perasaan, dan saran sehat dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-dokter-sains-7",
+        "lokasi": "Lab Imun & Kuman",
+        "mapel": "IPA",
+        "konteks": "Pelajari organ tubuh, kebiasaan bersih, dan pertahanan imun."
+      },
+      {
+        "key": "G-v19-dokter-harmoni-7",
+        "lokasi": "Klinik P3K",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Tunjukkan empati, antre tertib, dan kepedulian kepada teman yang sakit."
+      }
+    ]
+  },
+  {
+    "file": "dokter-8.json",
+    "worldId": "dokter",
+    "kostum": "Koko Dokter",
+    "wilayah": "Klinik Bintang",
+    "pendamping": "Dugi",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-dokter-angka-8",
+        "lokasi": "Pos Gizi Seimbang",
+        "mapel": "Matematika",
+        "konteks": "Hitung porsi gizi, takaran air, dan jadwal sehat."
+      },
+      {
+        "key": "G-v19-dokter-kata-8",
+        "lokasi": "Ruang Detak Jantung",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca poster kesehatan dan petunjuk perawatan dengan cermat."
+      },
+      {
+        "key": "G-v19-dokter-explorer-8",
+        "lokasi": "Taman Panca Indera",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kenali kosakata tubuh, perasaan, dan saran sehat dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-dokter-sains-8",
+        "lokasi": "Lab Imun & Kuman",
+        "mapel": "IPA",
+        "konteks": "Pelajari organ tubuh, kebiasaan bersih, dan pertahanan imun."
+      },
+      {
+        "key": "G-v19-dokter-harmoni-8",
+        "lokasi": "Klinik P3K",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Tunjukkan empati, antre tertib, dan kepedulian kepada teman yang sakit."
+      }
+    ]
+  },
+  {
+    "file": "dokter-9.json",
+    "worldId": "dokter",
+    "kostum": "Koko Dokter",
+    "wilayah": "Klinik Bintang",
+    "pendamping": "Dugi",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-dokter-angka-9",
+        "lokasi": "Pos Gizi Seimbang",
+        "mapel": "Matematika",
+        "konteks": "Hitung porsi gizi, takaran air, dan jadwal sehat."
+      },
+      {
+        "key": "G-v19-dokter-kata-9",
+        "lokasi": "Ruang Detak Jantung",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Baca poster kesehatan dan petunjuk perawatan dengan cermat."
+      },
+      {
+        "key": "G-v19-dokter-explorer-9",
+        "lokasi": "Taman Panca Indera",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Kenali kosakata tubuh, perasaan, dan saran sehat dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-dokter-sains-9",
+        "lokasi": "Lab Imun & Kuman",
+        "mapel": "IPA",
+        "konteks": "Pelajari organ tubuh, kebiasaan bersih, dan pertahanan imun."
+      },
+      {
+        "key": "G-v19-dokter-harmoni-9",
+        "lokasi": "Klinik P3K",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Tunjukkan empati, antre tertib, dan kepedulian kepada teman yang sakit."
+      }
+    ]
+  },
+  {
+    "file": "arsitek-0.json",
+    "worldId": "arsitek",
+    "kostum": "Koko Arsitek",
+    "wilayah": "Kota Menara",
+    "pendamping": "Kubi",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-arsitek-angka-0",
+        "lokasi": "Jembatan Lengkung",
+        "mapel": "Matematika",
+        "konteks": "Ukur panjang, sudut, luas, skala, dan volume bangun ruang."
+      },
+      {
+        "key": "G-v19-arsitek-kata-0",
+        "lokasi": "Menara Bangun Ruang",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami petunjuk denah, deskripsi bangunan, dan usulan kota hijau."
+      },
+      {
+        "key": "G-v19-arsitek-explorer-0",
+        "lokasi": "Taman Simetri",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan kosakata bentuk, ruang, arah, dan desain hijau dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-arsitek-sains-0",
+        "lokasi": "Studio Denah & Skala",
+        "mapel": "Sains",
+        "konteks": "Uji kekuatan bahan, keseimbangan jembatan, dan cahaya hemat energi."
+      },
+      {
+        "key": "G-v19-arsitek-harmoni-0",
+        "lokasi": "Rumah Hemat Energi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Rancang fasilitas umum yang ramah difabel, aman, dan adil bagi semua warga."
+      }
+    ]
+  },
+  {
+    "file": "arsitek-1.json",
+    "worldId": "arsitek",
+    "kostum": "Koko Arsitek",
+    "wilayah": "Kota Menara",
+    "pendamping": "Kubi",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-arsitek-angka-1",
+        "lokasi": "Jembatan Lengkung",
+        "mapel": "Matematika",
+        "konteks": "Ukur panjang, sudut, luas, skala, dan volume bangun ruang."
+      },
+      {
+        "key": "G-v19-arsitek-kata-1",
+        "lokasi": "Menara Bangun Ruang",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami petunjuk denah, deskripsi bangunan, dan usulan kota hijau."
+      },
+      {
+        "key": "G-v19-arsitek-explorer-1",
+        "lokasi": "Taman Simetri",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan kosakata bentuk, ruang, arah, dan desain hijau dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-arsitek-sains-1",
+        "lokasi": "Studio Denah & Skala",
+        "mapel": "IPAS",
+        "konteks": "Uji kekuatan bahan, keseimbangan jembatan, dan cahaya hemat energi."
+      },
+      {
+        "key": "G-v19-arsitek-harmoni-1",
+        "lokasi": "Rumah Hemat Energi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Rancang fasilitas umum yang ramah difabel, aman, dan adil bagi semua warga."
+      }
+    ]
+  },
+  {
+    "file": "arsitek-2.json",
+    "worldId": "arsitek",
+    "kostum": "Koko Arsitek",
+    "wilayah": "Kota Menara",
+    "pendamping": "Kubi",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-arsitek-angka-2",
+        "lokasi": "Jembatan Lengkung",
+        "mapel": "Matematika",
+        "konteks": "Ukur panjang, sudut, luas, skala, dan volume bangun ruang."
+      },
+      {
+        "key": "G-v19-arsitek-kata-2",
+        "lokasi": "Menara Bangun Ruang",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami petunjuk denah, deskripsi bangunan, dan usulan kota hijau."
+      },
+      {
+        "key": "G-v19-arsitek-explorer-2",
+        "lokasi": "Taman Simetri",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan kosakata bentuk, ruang, arah, dan desain hijau dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-arsitek-sains-2",
+        "lokasi": "Studio Denah & Skala",
+        "mapel": "IPAS",
+        "konteks": "Uji kekuatan bahan, keseimbangan jembatan, dan cahaya hemat energi."
+      },
+      {
+        "key": "G-v19-arsitek-harmoni-2",
+        "lokasi": "Rumah Hemat Energi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Rancang fasilitas umum yang ramah difabel, aman, dan adil bagi semua warga."
+      }
+    ]
+  },
+  {
+    "file": "arsitek-3.json",
+    "worldId": "arsitek",
+    "kostum": "Koko Arsitek",
+    "wilayah": "Kota Menara",
+    "pendamping": "Kubi",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-arsitek-angka-3",
+        "lokasi": "Jembatan Lengkung",
+        "mapel": "Matematika",
+        "konteks": "Ukur panjang, sudut, luas, skala, dan volume bangun ruang."
+      },
+      {
+        "key": "G-v19-arsitek-kata-3",
+        "lokasi": "Menara Bangun Ruang",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami petunjuk denah, deskripsi bangunan, dan usulan kota hijau."
+      },
+      {
+        "key": "G-v19-arsitek-explorer-3",
+        "lokasi": "Taman Simetri",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan kosakata bentuk, ruang, arah, dan desain hijau dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-arsitek-sains-3",
+        "lokasi": "Studio Denah & Skala",
+        "mapel": "IPAS",
+        "konteks": "Uji kekuatan bahan, keseimbangan jembatan, dan cahaya hemat energi."
+      },
+      {
+        "key": "G-v19-arsitek-harmoni-3",
+        "lokasi": "Rumah Hemat Energi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Rancang fasilitas umum yang ramah difabel, aman, dan adil bagi semua warga."
+      }
+    ]
+  },
+  {
+    "file": "arsitek-4.json",
+    "worldId": "arsitek",
+    "kostum": "Koko Arsitek",
+    "wilayah": "Kota Menara",
+    "pendamping": "Kubi",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-arsitek-angka-4",
+        "lokasi": "Jembatan Lengkung",
+        "mapel": "Matematika",
+        "konteks": "Ukur panjang, sudut, luas, skala, dan volume bangun ruang."
+      },
+      {
+        "key": "G-v19-arsitek-kata-4",
+        "lokasi": "Menara Bangun Ruang",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami petunjuk denah, deskripsi bangunan, dan usulan kota hijau."
+      },
+      {
+        "key": "G-v19-arsitek-explorer-4",
+        "lokasi": "Taman Simetri",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan kosakata bentuk, ruang, arah, dan desain hijau dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-arsitek-sains-4",
+        "lokasi": "Studio Denah & Skala",
+        "mapel": "IPAS",
+        "konteks": "Uji kekuatan bahan, keseimbangan jembatan, dan cahaya hemat energi."
+      },
+      {
+        "key": "G-v19-arsitek-harmoni-4",
+        "lokasi": "Rumah Hemat Energi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Rancang fasilitas umum yang ramah difabel, aman, dan adil bagi semua warga."
+      }
+    ]
+  },
+  {
+    "file": "arsitek-5.json",
+    "worldId": "arsitek",
+    "kostum": "Koko Arsitek",
+    "wilayah": "Kota Menara",
+    "pendamping": "Kubi",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-arsitek-angka-5",
+        "lokasi": "Jembatan Lengkung",
+        "mapel": "Matematika",
+        "konteks": "Ukur panjang, sudut, luas, skala, dan volume bangun ruang."
+      },
+      {
+        "key": "G-v19-arsitek-kata-5",
+        "lokasi": "Menara Bangun Ruang",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami petunjuk denah, deskripsi bangunan, dan usulan kota hijau."
+      },
+      {
+        "key": "G-v19-arsitek-explorer-5",
+        "lokasi": "Taman Simetri",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan kosakata bentuk, ruang, arah, dan desain hijau dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-arsitek-sains-5",
+        "lokasi": "Studio Denah & Skala",
+        "mapel": "IPAS",
+        "konteks": "Uji kekuatan bahan, keseimbangan jembatan, dan cahaya hemat energi."
+      },
+      {
+        "key": "G-v19-arsitek-harmoni-5",
+        "lokasi": "Rumah Hemat Energi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Rancang fasilitas umum yang ramah difabel, aman, dan adil bagi semua warga."
+      }
+    ]
+  },
+  {
+    "file": "arsitek-6.json",
+    "worldId": "arsitek",
+    "kostum": "Koko Arsitek",
+    "wilayah": "Kota Menara",
+    "pendamping": "Kubi",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-arsitek-angka-6",
+        "lokasi": "Jembatan Lengkung",
+        "mapel": "Matematika",
+        "konteks": "Ukur panjang, sudut, luas, skala, dan volume bangun ruang."
+      },
+      {
+        "key": "G-v19-arsitek-kata-6",
+        "lokasi": "Menara Bangun Ruang",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami petunjuk denah, deskripsi bangunan, dan usulan kota hijau."
+      },
+      {
+        "key": "G-v19-arsitek-explorer-6",
+        "lokasi": "Taman Simetri",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan kosakata bentuk, ruang, arah, dan desain hijau dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-arsitek-sains-6",
+        "lokasi": "Studio Denah & Skala",
+        "mapel": "IPAS",
+        "konteks": "Uji kekuatan bahan, keseimbangan jembatan, dan cahaya hemat energi."
+      },
+      {
+        "key": "G-v19-arsitek-harmoni-6",
+        "lokasi": "Rumah Hemat Energi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Rancang fasilitas umum yang ramah difabel, aman, dan adil bagi semua warga."
+      }
+    ]
+  },
+  {
+    "file": "arsitek-7.json",
+    "worldId": "arsitek",
+    "kostum": "Koko Arsitek",
+    "wilayah": "Kota Menara",
+    "pendamping": "Kubi",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-arsitek-angka-7",
+        "lokasi": "Jembatan Lengkung",
+        "mapel": "Matematika",
+        "konteks": "Ukur panjang, sudut, luas, skala, dan volume bangun ruang."
+      },
+      {
+        "key": "G-v19-arsitek-kata-7",
+        "lokasi": "Menara Bangun Ruang",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami petunjuk denah, deskripsi bangunan, dan usulan kota hijau."
+      },
+      {
+        "key": "G-v19-arsitek-explorer-7",
+        "lokasi": "Taman Simetri",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan kosakata bentuk, ruang, arah, dan desain hijau dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-arsitek-sains-7",
+        "lokasi": "Studio Denah & Skala",
+        "mapel": "IPA",
+        "konteks": "Uji kekuatan bahan, keseimbangan jembatan, dan cahaya hemat energi."
+      },
+      {
+        "key": "G-v19-arsitek-harmoni-7",
+        "lokasi": "Rumah Hemat Energi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Rancang fasilitas umum yang ramah difabel, aman, dan adil bagi semua warga."
+      }
+    ]
+  },
+  {
+    "file": "arsitek-8.json",
+    "worldId": "arsitek",
+    "kostum": "Koko Arsitek",
+    "wilayah": "Kota Menara",
+    "pendamping": "Kubi",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-arsitek-angka-8",
+        "lokasi": "Jembatan Lengkung",
+        "mapel": "Matematika",
+        "konteks": "Ukur panjang, sudut, luas, skala, dan volume bangun ruang."
+      },
+      {
+        "key": "G-v19-arsitek-kata-8",
+        "lokasi": "Menara Bangun Ruang",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami petunjuk denah, deskripsi bangunan, dan usulan kota hijau."
+      },
+      {
+        "key": "G-v19-arsitek-explorer-8",
+        "lokasi": "Taman Simetri",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan kosakata bentuk, ruang, arah, dan desain hijau dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-arsitek-sains-8",
+        "lokasi": "Studio Denah & Skala",
+        "mapel": "IPA",
+        "konteks": "Uji kekuatan bahan, keseimbangan jembatan, dan cahaya hemat energi."
+      },
+      {
+        "key": "G-v19-arsitek-harmoni-8",
+        "lokasi": "Rumah Hemat Energi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Rancang fasilitas umum yang ramah difabel, aman, dan adil bagi semua warga."
+      }
+    ]
+  },
+  {
+    "file": "arsitek-9.json",
+    "worldId": "arsitek",
+    "kostum": "Koko Arsitek",
+    "wilayah": "Kota Menara",
+    "pendamping": "Kubi",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-arsitek-angka-9",
+        "lokasi": "Jembatan Lengkung",
+        "mapel": "Matematika",
+        "konteks": "Ukur panjang, sudut, luas, skala, dan volume bangun ruang."
+      },
+      {
+        "key": "G-v19-arsitek-kata-9",
+        "lokasi": "Menara Bangun Ruang",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami petunjuk denah, deskripsi bangunan, dan usulan kota hijau."
+      },
+      {
+        "key": "G-v19-arsitek-explorer-9",
+        "lokasi": "Taman Simetri",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Gunakan kosakata bentuk, ruang, arah, dan desain hijau dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-arsitek-sains-9",
+        "lokasi": "Studio Denah & Skala",
+        "mapel": "IPA",
+        "konteks": "Uji kekuatan bahan, keseimbangan jembatan, dan cahaya hemat energi."
+      },
+      {
+        "key": "G-v19-arsitek-harmoni-9",
+        "lokasi": "Rumah Hemat Energi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Rancang fasilitas umum yang ramah difabel, aman, dan adil bagi semua warga."
+      }
+    ]
+  },
+  {
+    "file": "koki-0.json",
+    "worldId": "koki",
+    "kostum": "Koko Koki",
+    "wilayah": "Dapur Nusantara",
+    "pendamping": "Cici",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-koki-angka-0",
+        "lokasi": "Pasar Takaran & Pecahan",
+        "mapel": "Matematika",
+        "konteks": "Hitung takaran gram, pecahan adonan, perbandingan resep, dan anggaran belanja."
+      },
+      {
+        "key": "G-v19-koki-kata-0",
+        "lokasi": "Kebun Rempah",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami teks prosedur resep, asal rempah Nusantara, dan label kemasan pangan."
+      },
+      {
+        "key": "G-v19-koki-explorer-0",
+        "lokasi": "Dapur Fermentasi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pelajari kosakata bahan makanan, rasa, dan langkah memasak dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-koki-sains-0",
+        "lokasi": "Oven Perubahan Wujud",
+        "mapel": "Sains",
+        "konteks": "Amati mencair, menguap, perpindahan kalor, dan fermentasi pangan sehat."
+      },
+      {
+        "key": "G-v19-koki-harmoni-0",
+        "lokasi": "Meja Pesta Gizi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Biasakan tidak membuang makanan, menghargai petani, dan menghormati selera teman."
+      }
+    ]
+  },
+  {
+    "file": "koki-1.json",
+    "worldId": "koki",
+    "kostum": "Koko Koki",
+    "wilayah": "Dapur Nusantara",
+    "pendamping": "Cici",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-koki-angka-1",
+        "lokasi": "Pasar Takaran & Pecahan",
+        "mapel": "Matematika",
+        "konteks": "Hitung takaran gram, pecahan adonan, perbandingan resep, dan anggaran belanja."
+      },
+      {
+        "key": "G-v19-koki-kata-1",
+        "lokasi": "Kebun Rempah",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami teks prosedur resep, asal rempah Nusantara, dan label kemasan pangan."
+      },
+      {
+        "key": "G-v19-koki-explorer-1",
+        "lokasi": "Dapur Fermentasi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pelajari kosakata bahan makanan, rasa, dan langkah memasak dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-koki-sains-1",
+        "lokasi": "Oven Perubahan Wujud",
+        "mapel": "IPAS",
+        "konteks": "Amati mencair, menguap, perpindahan kalor, dan fermentasi pangan sehat."
+      },
+      {
+        "key": "G-v19-koki-harmoni-1",
+        "lokasi": "Meja Pesta Gizi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Biasakan tidak membuang makanan, menghargai petani, dan menghormati selera teman."
+      }
+    ]
+  },
+  {
+    "file": "koki-2.json",
+    "worldId": "koki",
+    "kostum": "Koko Koki",
+    "wilayah": "Dapur Nusantara",
+    "pendamping": "Cici",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-koki-angka-2",
+        "lokasi": "Pasar Takaran & Pecahan",
+        "mapel": "Matematika",
+        "konteks": "Hitung takaran gram, pecahan adonan, perbandingan resep, dan anggaran belanja."
+      },
+      {
+        "key": "G-v19-koki-kata-2",
+        "lokasi": "Kebun Rempah",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami teks prosedur resep, asal rempah Nusantara, dan label kemasan pangan."
+      },
+      {
+        "key": "G-v19-koki-explorer-2",
+        "lokasi": "Dapur Fermentasi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pelajari kosakata bahan makanan, rasa, dan langkah memasak dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-koki-sains-2",
+        "lokasi": "Oven Perubahan Wujud",
+        "mapel": "IPAS",
+        "konteks": "Amati mencair, menguap, perpindahan kalor, dan fermentasi pangan sehat."
+      },
+      {
+        "key": "G-v19-koki-harmoni-2",
+        "lokasi": "Meja Pesta Gizi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Biasakan tidak membuang makanan, menghargai petani, dan menghormati selera teman."
+      }
+    ]
+  },
+  {
+    "file": "koki-3.json",
+    "worldId": "koki",
+    "kostum": "Koko Koki",
+    "wilayah": "Dapur Nusantara",
+    "pendamping": "Cici",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-koki-angka-3",
+        "lokasi": "Pasar Takaran & Pecahan",
+        "mapel": "Matematika",
+        "konteks": "Hitung takaran gram, pecahan adonan, perbandingan resep, dan anggaran belanja."
+      },
+      {
+        "key": "G-v19-koki-kata-3",
+        "lokasi": "Kebun Rempah",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami teks prosedur resep, asal rempah Nusantara, dan label kemasan pangan."
+      },
+      {
+        "key": "G-v19-koki-explorer-3",
+        "lokasi": "Dapur Fermentasi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pelajari kosakata bahan makanan, rasa, dan langkah memasak dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-koki-sains-3",
+        "lokasi": "Oven Perubahan Wujud",
+        "mapel": "IPAS",
+        "konteks": "Amati mencair, menguap, perpindahan kalor, dan fermentasi pangan sehat."
+      },
+      {
+        "key": "G-v19-koki-harmoni-3",
+        "lokasi": "Meja Pesta Gizi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Biasakan tidak membuang makanan, menghargai petani, dan menghormati selera teman."
+      }
+    ]
+  },
+  {
+    "file": "koki-4.json",
+    "worldId": "koki",
+    "kostum": "Koko Koki",
+    "wilayah": "Dapur Nusantara",
+    "pendamping": "Cici",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-koki-angka-4",
+        "lokasi": "Pasar Takaran & Pecahan",
+        "mapel": "Matematika",
+        "konteks": "Hitung takaran gram, pecahan adonan, perbandingan resep, dan anggaran belanja."
+      },
+      {
+        "key": "G-v19-koki-kata-4",
+        "lokasi": "Kebun Rempah",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami teks prosedur resep, asal rempah Nusantara, dan label kemasan pangan."
+      },
+      {
+        "key": "G-v19-koki-explorer-4",
+        "lokasi": "Dapur Fermentasi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pelajari kosakata bahan makanan, rasa, dan langkah memasak dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-koki-sains-4",
+        "lokasi": "Oven Perubahan Wujud",
+        "mapel": "IPAS",
+        "konteks": "Amati mencair, menguap, perpindahan kalor, dan fermentasi pangan sehat."
+      },
+      {
+        "key": "G-v19-koki-harmoni-4",
+        "lokasi": "Meja Pesta Gizi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Biasakan tidak membuang makanan, menghargai petani, dan menghormati selera teman."
+      }
+    ]
+  },
+  {
+    "file": "koki-5.json",
+    "worldId": "koki",
+    "kostum": "Koko Koki",
+    "wilayah": "Dapur Nusantara",
+    "pendamping": "Cici",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-koki-angka-5",
+        "lokasi": "Pasar Takaran & Pecahan",
+        "mapel": "Matematika",
+        "konteks": "Hitung takaran gram, pecahan adonan, perbandingan resep, dan anggaran belanja."
+      },
+      {
+        "key": "G-v19-koki-kata-5",
+        "lokasi": "Kebun Rempah",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami teks prosedur resep, asal rempah Nusantara, dan label kemasan pangan."
+      },
+      {
+        "key": "G-v19-koki-explorer-5",
+        "lokasi": "Dapur Fermentasi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pelajari kosakata bahan makanan, rasa, dan langkah memasak dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-koki-sains-5",
+        "lokasi": "Oven Perubahan Wujud",
+        "mapel": "IPAS",
+        "konteks": "Amati mencair, menguap, perpindahan kalor, dan fermentasi pangan sehat."
+      },
+      {
+        "key": "G-v19-koki-harmoni-5",
+        "lokasi": "Meja Pesta Gizi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Biasakan tidak membuang makanan, menghargai petani, dan menghormati selera teman."
+      }
+    ]
+  },
+  {
+    "file": "koki-6.json",
+    "worldId": "koki",
+    "kostum": "Koko Koki",
+    "wilayah": "Dapur Nusantara",
+    "pendamping": "Cici",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-koki-angka-6",
+        "lokasi": "Pasar Takaran & Pecahan",
+        "mapel": "Matematika",
+        "konteks": "Hitung takaran gram, pecahan adonan, perbandingan resep, dan anggaran belanja."
+      },
+      {
+        "key": "G-v19-koki-kata-6",
+        "lokasi": "Kebun Rempah",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami teks prosedur resep, asal rempah Nusantara, dan label kemasan pangan."
+      },
+      {
+        "key": "G-v19-koki-explorer-6",
+        "lokasi": "Dapur Fermentasi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pelajari kosakata bahan makanan, rasa, dan langkah memasak dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-koki-sains-6",
+        "lokasi": "Oven Perubahan Wujud",
+        "mapel": "IPAS",
+        "konteks": "Amati mencair, menguap, perpindahan kalor, dan fermentasi pangan sehat."
+      },
+      {
+        "key": "G-v19-koki-harmoni-6",
+        "lokasi": "Meja Pesta Gizi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Biasakan tidak membuang makanan, menghargai petani, dan menghormati selera teman."
+      }
+    ]
+  },
+  {
+    "file": "koki-7.json",
+    "worldId": "koki",
+    "kostum": "Koko Koki",
+    "wilayah": "Dapur Nusantara",
+    "pendamping": "Cici",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-koki-angka-7",
+        "lokasi": "Pasar Takaran & Pecahan",
+        "mapel": "Matematika",
+        "konteks": "Hitung takaran gram, pecahan adonan, perbandingan resep, dan anggaran belanja."
+      },
+      {
+        "key": "G-v19-koki-kata-7",
+        "lokasi": "Kebun Rempah",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami teks prosedur resep, asal rempah Nusantara, dan label kemasan pangan."
+      },
+      {
+        "key": "G-v19-koki-explorer-7",
+        "lokasi": "Dapur Fermentasi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pelajari kosakata bahan makanan, rasa, dan langkah memasak dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-koki-sains-7",
+        "lokasi": "Oven Perubahan Wujud",
+        "mapel": "IPA",
+        "konteks": "Amati mencair, menguap, perpindahan kalor, dan fermentasi pangan sehat."
+      },
+      {
+        "key": "G-v19-koki-harmoni-7",
+        "lokasi": "Meja Pesta Gizi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Biasakan tidak membuang makanan, menghargai petani, dan menghormati selera teman."
+      }
+    ]
+  },
+  {
+    "file": "koki-8.json",
+    "worldId": "koki",
+    "kostum": "Koko Koki",
+    "wilayah": "Dapur Nusantara",
+    "pendamping": "Cici",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-koki-angka-8",
+        "lokasi": "Pasar Takaran & Pecahan",
+        "mapel": "Matematika",
+        "konteks": "Hitung takaran gram, pecahan adonan, perbandingan resep, dan anggaran belanja."
+      },
+      {
+        "key": "G-v19-koki-kata-8",
+        "lokasi": "Kebun Rempah",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami teks prosedur resep, asal rempah Nusantara, dan label kemasan pangan."
+      },
+      {
+        "key": "G-v19-koki-explorer-8",
+        "lokasi": "Dapur Fermentasi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pelajari kosakata bahan makanan, rasa, dan langkah memasak dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-koki-sains-8",
+        "lokasi": "Oven Perubahan Wujud",
+        "mapel": "IPA",
+        "konteks": "Amati mencair, menguap, perpindahan kalor, dan fermentasi pangan sehat."
+      },
+      {
+        "key": "G-v19-koki-harmoni-8",
+        "lokasi": "Meja Pesta Gizi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Biasakan tidak membuang makanan, menghargai petani, dan menghormati selera teman."
+      }
+    ]
+  },
+  {
+    "file": "koki-9.json",
+    "worldId": "koki",
+    "kostum": "Koko Koki",
+    "wilayah": "Dapur Nusantara",
+    "pendamping": "Cici",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-koki-angka-9",
+        "lokasi": "Pasar Takaran & Pecahan",
+        "mapel": "Matematika",
+        "konteks": "Hitung takaran gram, pecahan adonan, perbandingan resep, dan anggaran belanja."
+      },
+      {
+        "key": "G-v19-koki-kata-9",
+        "lokasi": "Kebun Rempah",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Pahami teks prosedur resep, asal rempah Nusantara, dan label kemasan pangan."
+      },
+      {
+        "key": "G-v19-koki-explorer-9",
+        "lokasi": "Dapur Fermentasi",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Pelajari kosakata bahan makanan, rasa, dan langkah memasak dalam bahasa Inggris."
+      },
+      {
+        "key": "G-v19-koki-sains-9",
+        "lokasi": "Oven Perubahan Wujud",
+        "mapel": "IPA",
+        "konteks": "Amati mencair, menguap, perpindahan kalor, dan fermentasi pangan sehat."
+      },
+      {
+        "key": "G-v19-koki-harmoni-9",
+        "lokasi": "Meja Pesta Gizi",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Biasakan tidak membuang makanan, menghargai petani, dan menghormati selera teman."
+      }
+    ]
+  },
+  {
+    "file": "detektif-0.json",
+    "worldId": "detektif",
+    "kostum": "Koko Detektif",
+    "wilayah": "Kota Misteri",
+    "pendamping": "Lupi",
+    "kelas": 0,
+    "tujuan": [
+      {
+        "key": "G-v19-detektif-angka-0",
+        "lokasi": "Kasus Jejak Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan kode bilangan, pola angka, dan deduksi waktu kejadian."
+      },
+      {
+        "key": "G-v19-detektif-kata-0",
+        "lokasi": "Misteri Pesan Rahasia",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan petunjuk tersembunyi dan cocokkan kesaksian dalam catatan kasus."
+      },
+      {
+        "key": "G-v19-detektif-explorer-0",
+        "lokasi": "Ruang Sidik Benda",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Tebak benda dan pelaku dari teka-teki singkat berbahasa Inggris."
+      },
+      {
+        "key": "G-v19-detektif-sains-0",
+        "lokasi": "Teka-Teki Jam Hilang",
+        "mapel": "Sains",
+        "konteks": "Selidiki bukti sains seperti bayangan, magnet, lakmus, dan jejak bahan."
+      },
+      {
+        "key": "G-v19-detektif-harmoni-0",
+        "lokasi": "Brankas Logika",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Periksa fakta sebelum menuduh, jaga kejujuran, dan ambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "detektif-1.json",
+    "worldId": "detektif",
+    "kostum": "Koko Detektif",
+    "wilayah": "Kota Misteri",
+    "pendamping": "Lupi",
+    "kelas": 1,
+    "tujuan": [
+      {
+        "key": "G-v19-detektif-angka-1",
+        "lokasi": "Kasus Jejak Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan kode bilangan, pola angka, dan deduksi waktu kejadian."
+      },
+      {
+        "key": "G-v19-detektif-kata-1",
+        "lokasi": "Misteri Pesan Rahasia",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan petunjuk tersembunyi dan cocokkan kesaksian dalam catatan kasus."
+      },
+      {
+        "key": "G-v19-detektif-explorer-1",
+        "lokasi": "Ruang Sidik Benda",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Tebak benda dan pelaku dari teka-teki singkat berbahasa Inggris."
+      },
+      {
+        "key": "G-v19-detektif-sains-1",
+        "lokasi": "Teka-Teki Jam Hilang",
+        "mapel": "IPAS",
+        "konteks": "Selidiki bukti sains seperti bayangan, magnet, lakmus, dan jejak bahan."
+      },
+      {
+        "key": "G-v19-detektif-harmoni-1",
+        "lokasi": "Brankas Logika",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Periksa fakta sebelum menuduh, jaga kejujuran, dan ambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "detektif-2.json",
+    "worldId": "detektif",
+    "kostum": "Koko Detektif",
+    "wilayah": "Kota Misteri",
+    "pendamping": "Lupi",
+    "kelas": 2,
+    "tujuan": [
+      {
+        "key": "G-v19-detektif-angka-2",
+        "lokasi": "Kasus Jejak Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan kode bilangan, pola angka, dan deduksi waktu kejadian."
+      },
+      {
+        "key": "G-v19-detektif-kata-2",
+        "lokasi": "Misteri Pesan Rahasia",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan petunjuk tersembunyi dan cocokkan kesaksian dalam catatan kasus."
+      },
+      {
+        "key": "G-v19-detektif-explorer-2",
+        "lokasi": "Ruang Sidik Benda",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Tebak benda dan pelaku dari teka-teki singkat berbahasa Inggris."
+      },
+      {
+        "key": "G-v19-detektif-sains-2",
+        "lokasi": "Teka-Teki Jam Hilang",
+        "mapel": "IPAS",
+        "konteks": "Selidiki bukti sains seperti bayangan, magnet, lakmus, dan jejak bahan."
+      },
+      {
+        "key": "G-v19-detektif-harmoni-2",
+        "lokasi": "Brankas Logika",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Periksa fakta sebelum menuduh, jaga kejujuran, dan ambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "detektif-3.json",
+    "worldId": "detektif",
+    "kostum": "Koko Detektif",
+    "wilayah": "Kota Misteri",
+    "pendamping": "Lupi",
+    "kelas": 3,
+    "tujuan": [
+      {
+        "key": "G-v19-detektif-angka-3",
+        "lokasi": "Kasus Jejak Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan kode bilangan, pola angka, dan deduksi waktu kejadian."
+      },
+      {
+        "key": "G-v19-detektif-kata-3",
+        "lokasi": "Misteri Pesan Rahasia",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan petunjuk tersembunyi dan cocokkan kesaksian dalam catatan kasus."
+      },
+      {
+        "key": "G-v19-detektif-explorer-3",
+        "lokasi": "Ruang Sidik Benda",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Tebak benda dan pelaku dari teka-teki singkat berbahasa Inggris."
+      },
+      {
+        "key": "G-v19-detektif-sains-3",
+        "lokasi": "Teka-Teki Jam Hilang",
+        "mapel": "IPAS",
+        "konteks": "Selidiki bukti sains seperti bayangan, magnet, lakmus, dan jejak bahan."
+      },
+      {
+        "key": "G-v19-detektif-harmoni-3",
+        "lokasi": "Brankas Logika",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Periksa fakta sebelum menuduh, jaga kejujuran, dan ambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "detektif-4.json",
+    "worldId": "detektif",
+    "kostum": "Koko Detektif",
+    "wilayah": "Kota Misteri",
+    "pendamping": "Lupi",
+    "kelas": 4,
+    "tujuan": [
+      {
+        "key": "G-v19-detektif-angka-4",
+        "lokasi": "Kasus Jejak Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan kode bilangan, pola angka, dan deduksi waktu kejadian."
+      },
+      {
+        "key": "G-v19-detektif-kata-4",
+        "lokasi": "Misteri Pesan Rahasia",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan petunjuk tersembunyi dan cocokkan kesaksian dalam catatan kasus."
+      },
+      {
+        "key": "G-v19-detektif-explorer-4",
+        "lokasi": "Ruang Sidik Benda",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Tebak benda dan pelaku dari teka-teki singkat berbahasa Inggris."
+      },
+      {
+        "key": "G-v19-detektif-sains-4",
+        "lokasi": "Teka-Teki Jam Hilang",
+        "mapel": "IPAS",
+        "konteks": "Selidiki bukti sains seperti bayangan, magnet, lakmus, dan jejak bahan."
+      },
+      {
+        "key": "G-v19-detektif-harmoni-4",
+        "lokasi": "Brankas Logika",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Periksa fakta sebelum menuduh, jaga kejujuran, dan ambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "detektif-5.json",
+    "worldId": "detektif",
+    "kostum": "Koko Detektif",
+    "wilayah": "Kota Misteri",
+    "pendamping": "Lupi",
+    "kelas": 5,
+    "tujuan": [
+      {
+        "key": "G-v19-detektif-angka-5",
+        "lokasi": "Kasus Jejak Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan kode bilangan, pola angka, dan deduksi waktu kejadian."
+      },
+      {
+        "key": "G-v19-detektif-kata-5",
+        "lokasi": "Misteri Pesan Rahasia",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan petunjuk tersembunyi dan cocokkan kesaksian dalam catatan kasus."
+      },
+      {
+        "key": "G-v19-detektif-explorer-5",
+        "lokasi": "Ruang Sidik Benda",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Tebak benda dan pelaku dari teka-teki singkat berbahasa Inggris."
+      },
+      {
+        "key": "G-v19-detektif-sains-5",
+        "lokasi": "Teka-Teki Jam Hilang",
+        "mapel": "IPAS",
+        "konteks": "Selidiki bukti sains seperti bayangan, magnet, lakmus, dan jejak bahan."
+      },
+      {
+        "key": "G-v19-detektif-harmoni-5",
+        "lokasi": "Brankas Logika",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Periksa fakta sebelum menuduh, jaga kejujuran, dan ambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "detektif-6.json",
+    "worldId": "detektif",
+    "kostum": "Koko Detektif",
+    "wilayah": "Kota Misteri",
+    "pendamping": "Lupi",
+    "kelas": 6,
+    "tujuan": [
+      {
+        "key": "G-v19-detektif-angka-6",
+        "lokasi": "Kasus Jejak Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan kode bilangan, pola angka, dan deduksi waktu kejadian."
+      },
+      {
+        "key": "G-v19-detektif-kata-6",
+        "lokasi": "Misteri Pesan Rahasia",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan petunjuk tersembunyi dan cocokkan kesaksian dalam catatan kasus."
+      },
+      {
+        "key": "G-v19-detektif-explorer-6",
+        "lokasi": "Ruang Sidik Benda",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Tebak benda dan pelaku dari teka-teki singkat berbahasa Inggris."
+      },
+      {
+        "key": "G-v19-detektif-sains-6",
+        "lokasi": "Teka-Teki Jam Hilang",
+        "mapel": "IPAS",
+        "konteks": "Selidiki bukti sains seperti bayangan, magnet, lakmus, dan jejak bahan."
+      },
+      {
+        "key": "G-v19-detektif-harmoni-6",
+        "lokasi": "Brankas Logika",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Periksa fakta sebelum menuduh, jaga kejujuran, dan ambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "detektif-7.json",
+    "worldId": "detektif",
+    "kostum": "Koko Detektif",
+    "wilayah": "Kota Misteri",
+    "pendamping": "Lupi",
+    "kelas": 7,
+    "tujuan": [
+      {
+        "key": "G-v19-detektif-angka-7",
+        "lokasi": "Kasus Jejak Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan kode bilangan, pola angka, dan deduksi waktu kejadian."
+      },
+      {
+        "key": "G-v19-detektif-kata-7",
+        "lokasi": "Misteri Pesan Rahasia",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan petunjuk tersembunyi dan cocokkan kesaksian dalam catatan kasus."
+      },
+      {
+        "key": "G-v19-detektif-explorer-7",
+        "lokasi": "Ruang Sidik Benda",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Tebak benda dan pelaku dari teka-teki singkat berbahasa Inggris."
+      },
+      {
+        "key": "G-v19-detektif-sains-7",
+        "lokasi": "Teka-Teki Jam Hilang",
+        "mapel": "IPA",
+        "konteks": "Selidiki bukti sains seperti bayangan, magnet, lakmus, dan jejak bahan."
+      },
+      {
+        "key": "G-v19-detektif-harmoni-7",
+        "lokasi": "Brankas Logika",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Periksa fakta sebelum menuduh, jaga kejujuran, dan ambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "detektif-8.json",
+    "worldId": "detektif",
+    "kostum": "Koko Detektif",
+    "wilayah": "Kota Misteri",
+    "pendamping": "Lupi",
+    "kelas": 8,
+    "tujuan": [
+      {
+        "key": "G-v19-detektif-angka-8",
+        "lokasi": "Kasus Jejak Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan kode bilangan, pola angka, dan deduksi waktu kejadian."
+      },
+      {
+        "key": "G-v19-detektif-kata-8",
+        "lokasi": "Misteri Pesan Rahasia",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan petunjuk tersembunyi dan cocokkan kesaksian dalam catatan kasus."
+      },
+      {
+        "key": "G-v19-detektif-explorer-8",
+        "lokasi": "Ruang Sidik Benda",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Tebak benda dan pelaku dari teka-teki singkat berbahasa Inggris."
+      },
+      {
+        "key": "G-v19-detektif-sains-8",
+        "lokasi": "Teka-Teki Jam Hilang",
+        "mapel": "IPA",
+        "konteks": "Selidiki bukti sains seperti bayangan, magnet, lakmus, dan jejak bahan."
+      },
+      {
+        "key": "G-v19-detektif-harmoni-8",
+        "lokasi": "Brankas Logika",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Periksa fakta sebelum menuduh, jaga kejujuran, dan ambil keputusan yang adil."
+      }
+    ]
+  },
+  {
+    "file": "detektif-9.json",
+    "worldId": "detektif",
+    "kostum": "Koko Detektif",
+    "wilayah": "Kota Misteri",
+    "pendamping": "Lupi",
+    "kelas": 9,
+    "tujuan": [
+      {
+        "key": "G-v19-detektif-angka-9",
+        "lokasi": "Kasus Jejak Angka",
+        "mapel": "Matematika",
+        "konteks": "Pecahkan kode bilangan, pola angka, dan deduksi waktu kejadian."
+      },
+      {
+        "key": "G-v19-detektif-kata-9",
+        "lokasi": "Misteri Pesan Rahasia",
+        "mapel": "Bahasa Indonesia",
+        "konteks": "Temukan petunjuk tersembunyi dan cocokkan kesaksian dalam catatan kasus."
+      },
+      {
+        "key": "G-v19-detektif-explorer-9",
+        "lokasi": "Ruang Sidik Benda",
+        "mapel": "Bahasa Inggris",
+        "konteks": "Tebak benda dan pelaku dari teka-teki singkat berbahasa Inggris."
+      },
+      {
+        "key": "G-v19-detektif-sains-9",
+        "lokasi": "Teka-Teki Jam Hilang",
+        "mapel": "IPA",
+        "konteks": "Selidiki bukti sains seperti bayangan, magnet, lakmus, dan jejak bahan."
+      },
+      {
+        "key": "G-v19-detektif-harmoni-9",
+        "lokasi": "Brankas Logika",
+        "mapel": "Pendidikan Pancasila",
+        "konteks": "Periksa fakta sebelum menuduh, jaga kejujuran, dan ambil keputusan yang adil."
+      }
+    ]
+  }
+]

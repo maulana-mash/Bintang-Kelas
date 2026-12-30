@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-koki-angka-6",
+    "soal": [
+      {
+        "tanya": "Untuk membuat 12 porsi bubur kacang hijau dibutuhkan 300 g kacang hijau dan 180 g gula aren. Berapa gram kacang hijau untuk 20 porsi?",
+        "opsi": [
+          "450 gram",
+          "600 gram",
+          "500 gram"
+        ],
+        "kunci": "500 gram",
+        "hint": "Kebutuhan per porsi = 300 ÷ 12 = 25 g; kalikan 20 porsi.",
+        "langkah": [
+          "25 g × 20 = 500 gram.",
+          "Untuk 20 porsi dibutuhkan 500 gram kacang hijau."
+        ]
+      },
+      {
+        "tanya": "Sebuah loyang kue bundar berdiameter 28 cm (jari-jari 14 cm, π = 22/7). Berapa luas alas kertas roti yang menutupi loyang itu?",
+        "opsi": [
+          "616 cm²",
+          "88 cm²",
+          "308 cm²"
+        ],
+        "kunci": "616 cm²",
+        "hint": "Luas lingkaran = π × r × r dengan r = 14 cm.",
+        "langkah": [
+          "(22/7) × 14 × 14 = 44 × 14 = 616 cm².",
+          "Luas kertas roti adalah 616 cm²."
+        ]
+      },
+      {
+        "tanya": "Modal membuat 25 bungkus keripik tempe sehat adalah Rp150.000. Jika seluruhnya dijual Rp8.000 per bungkus, berapa persentase keuntungannya?",
+        "opsi": [
+          "25%",
+          "33,3% (sekitar 1/3 modal)",
+          "50%"
+        ],
+        "kunci": "33,3% (sekitar 1/3 modal)",
+        "hint": "Hitung hasil jual = 25 × 8.000 = 200.000; untung = 50.000; bandingkan 50.000 / 150.000.",
+        "langkah": [
+          "50.000 / 150.000 = 1/3 ≈ 33,3%.",
+          "Persentase keuntungannya sekitar 33,3%."
+        ]
+      },
+      {
+        "tanya": "Cici mencampur 0,75 liter susu, 0,45 liter jus mangga, dan 0,30 liter air matang. Campuran itu dituang rata ke 5 botol. Berapa ml isi tiap botol?",
+        "opsi": [
+          "250 ml",
+          "350 ml",
+          "300 ml"
+        ],
+        "kunci": "300 ml",
+        "hint": "Jumlahkan total liter (0,75 + 0,45 + 0,30 = 1,5 L = 1.500 ml), lalu bagi 5.",
+        "langkah": [
+          "1.500 ml ÷ 5 = 300 ml.",
+          "Setiap botol berisi 300 ml."
+        ]
+      },
+      {
+        "tanya": "Suhu dalam lemari pendingin bahan makanan −3 °C, sedangkan suhu ruang dapur 27 °C. Berapa derajat selisih suhu keduanya?",
+        "opsi": [
+          "30 °C",
+          "24 °C",
+          "21 °C"
+        ],
+        "kunci": "30 °C",
+        "hint": "Hitung 27 − (−3).",
+        "langkah": [
+          "27 − (−3) = 27 + 3 = 30 °C.",
+          "Selisih suhu ruang dapur dan lemari pendingin adalah 30 °C."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-kata-6",
+    "soal": [
+      {
+        "tanya": "Bacalah teks: 'Diversifikasi pangan mendorong masyarakat tidak hanya bergantung pada beras, melainkan memanfaatkan jagung, sagu, singkong, dan ubi jalar.' Gagasan utama kalimat itu adalah apa?",
+        "opsi": [
+          "Melarang masyarakat makan nasi sama sekali",
+          "Mengajak masyarakat memanfaatkan beragam sumber karbohidrat lokal selain beras",
+          "Menjelaskan cara mengekspor sagu"
+        ],
+        "kunci": "Mengajak masyarakat memanfaatkan beragam sumber karbohidrat lokal selain beras",
+        "hint": "Kata 'diversifikasi' berarti penganekaragaman.",
+        "langkah": [
+          "Memanfaatkan sagu, jagung, dan umbi memperkuat ketahanan pangan Nusantara.",
+          "Pilihan pertama merangkum gagasan utamanya."
+        ]
+      },
+      {
+        "tanya": "Dalam teks prosedur, mengapa kata kerja seperti 'panaskan', 'tiriskan', dan 'sajikan' sering digunakan?",
+        "opsi": [
+          "Menjelaskan sifat benda mati",
+          "Menggambarkan perasaan tokoh",
+          "Memberi perintah tindakan spesifik pada tiap tahapan memasak"
+        ],
+        "kunci": "Memberi perintah tindakan spesifik pada tiap tahapan memasak",
+        "hint": "Verba imperatif (berakhiran -kan) membuat langkah kerja jelas dan operasional.",
+        "langkah": [
+          "Pembaca tahu persis perlakuan terhadap bahan makanan.",
+          "Teks prosedur menjadi efektif."
+        ]
+      },
+      {
+        "tanya": "Perhatikan ejaan berikut: 'Koki Cici menyajikan soto, gudeg, dan papeda di pameran kuliner Nusantara.' Mengapa 'soto', 'gudeg', dan 'papeda' ditulis huruf kecil?",
+        "opsi": [
+          "Nama jenis makanan umum tidak diawali huruf kapital di tengah kalimat",
+          "Karena bukan makanan asli Indonesia",
+          "Karena ditulis sebelum tanda koma"
+        ],
+        "kunci": "Nama jenis makanan umum tidak diawali huruf kapital di tengah kalimat",
+        "hint": "Sesuai EYD V, nama jenis makanan umum ditulis dengan huruf kecil, kecuali di awal kalimat.",
+        "langkah": [
+          "Sementara 'Nusantara' adalah nama diri geografis/budaya sehingga kapital.",
+          "Penulisan kalimat tersebut sudah tepat."
+        ]
+      },
+      {
+        "tanya": "Jika sebuah artikel membahas bahaya pewarna buatan lalu menutup dengan ajakan beralih ke pewarna alami pandan dan kunyit, jenis paragraf penutup itu bersifat apa?",
+        "opsi": [
+          "Naratif (bercerita dongeng)",
+          "Persuasif (mengajak)",
+          "Deskriptif tempat"
+        ],
+        "kunci": "Persuasif (mengajak)",
+        "hint": "Ajakan untuk mengubah kebiasaan pembaca merupakan ciri paragraf persuasif.",
+        "langkah": [
+          "Tujuannya mendorong pembaca memilih bahan pangan aman.",
+          "Pesan kesehatan tersampaikan kuat."
+        ]
+      },
+      {
+        "tanya": "Sinonim kata HIGIENIS pada kalimat 'Dapur Nusantara menerapkan standar pengolahan pangan yang higienis' adalah apa?",
+        "opsi": [
+          "Mahal dan mewah",
+          "Cepat dan berisik",
+          "Bersih dan bebas kuman penyakit"
+        ],
+        "kunci": "Bersih dan bebas kuman penyakit",
+        "hint": "Higienis berkaitan erat dengan kebersihan dan kesehatan pangan.",
+        "langkah": [
+          "Pengolahan higienis mencegah keracunan makanan.",
+          "Kata ini penting dalam dunia tata boga."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-explorer-6",
+    "soal": [
+      {
+        "tanya": "Read the text: 'Sago from Maluku and Papua, corn from Madura, and cassava from Java show Indonesia's rich staple food diversity.' What is the main topic?",
+        "opsi": [
+          "Keberagaman pangan pokok lokal dari berbagai daerah di Indonesia",
+          "Resep membuat kue cokelat Eropa",
+          "Harga beras di pasar dunia"
+        ],
+        "kunci": "Keberagaman pangan pokok lokal dari berbagai daerah di Indonesia",
+        "hint": "Notice 'sago', 'corn', 'cassava', and 'staple food diversity'.",
+        "langkah": [
+          "'Staple food' means makanan pokok.",
+          "Indonesia has rich carbohydrate diversity beyond rice."
+        ]
+      },
+      {
+        "tanya": "Choose the accurate sentence in passive voice for a food process:",
+        "opsi": [
+          "Soybeans is soak, boil, and ferment to make tempeh.",
+          "Soybeans are soaked, boiled, and fermented with Rhizopus mold to make tempeh.",
+          "Soybeans are soaking and boiling themselves to make tempeh."
+        ],
+        "kunci": "Soybeans are soaked, boiled, and fermented with Rhizopus mold to make tempeh.",
+        "hint": "Plural subject 'Soybeans' takes 'are + past participles (soaked, boiled, fermented)'.",
+        "langkah": [
+          "Passive voice highlights the food-making process clearly.",
+          "First option is grammatically accurate."
+        ]
+      },
+      {
+        "tanya": "In a recipe: 'Simmer the spice paste over low heat for 10 minutes until fragrant.' What does 'until fragrant' mean?",
+        "opsi": [
+          "Sampai gosong hitam",
+          "Sampai membeku keras",
+          "Sampai beraroma harum"
+        ],
+        "kunci": "Sampai beraroma harum",
+        "hint": "'Fragrant' means having a pleasant smell (harum).",
+        "langkah": [
+          "Low heat releases spice aromas without burning them.",
+          "That is the secret of rich Nusantara dishes."
+        ]
+      },
+      {
+        "tanya": "Complete the conditional sentence: 'If you leave cooked rice uncovered overnight in warm weather, it ___ spoil quickly.'",
+        "opsi": [
+          "will",
+          "was",
+          "did"
+        ],
+        "kunci": "will",
+        "hint": "First conditional ('If + present, S + will + V1') describes a real future consequence.",
+        "langkah": [
+          "'Will spoil' means akan cepat basi.",
+          "Proper food storage prevents spoilage."
+        ]
+      },
+      {
+        "tanya": "Which phrase best translates 'tanpa bahan pengawet buatan' on an English food package?",
+        "opsi": [
+          "Full of extra sugar",
+          "No artificial preservatives",
+          "Contains heavy plastic"
+        ],
+        "kunci": "No artificial preservatives",
+        "hint": "'Artificial' = buatan, 'preservatives' = bahan pengawet.",
+        "langkah": [
+          "'No artificial preservatives' clearly communicates natural freshness.",
+          "Helpful vocabulary for reading food labels."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-sains-6",
+    "soal": [
+      {
+        "tanya": "Pengawetan makanan dengan cara pasteurisasi (memanaskan susu sekitar 72 °C selama 15 detik lalu didinginkan cepat) bertujuan untuk apa?",
+        "opsi": [
+          "Mendidihkan susu sampai kering menjadi arang",
+          "Menambahkan zat kimia pewarna",
+          "Membunuh bakteri patogen berbahaya tanpa merusak rasa dan sebagian besar gizi susu"
+        ],
+        "kunci": "Membunuh bakteri patogen berbahaya tanpa merusak rasa dan sebagian besar gizi susu",
+        "hint": "Pasteurisasi ditemukan Louis Pasteur untuk keamanan susu dan jus.",
+        "langkah": [
+          "Suhu terkendali mematikan kuman penyebab penyakit sambil menjaga mutu nutrisi.",
+          "Susu pasteurisasi lalu disimpan dingin."
+        ]
+      },
+      {
+        "tanya": "Mengapa makanan yang dimasak dalam panci presto (pressure cooker) bisa melunak jauh lebih cepat daripada panci biasa?",
+        "opsi": [
+          "Tekanan uap tinggi di dalam panci menaikkan titik didih air di atas 100 °C",
+          "Panci presto membekukan air di dalamnya",
+          "Api kompor berubah warna jadi hijau"
+        ],
+        "kunci": "Tekanan uap tinggi di dalam panci menaikkan titik didih air di atas 100 °C",
+        "hint": "Pada tekanan lebih tinggi dari 1 atm, air baru mendidih di sekitar 115–120 °C.",
+        "langkah": [
+          "Suhu air yang lebih tinggi mempercepat proses pelunakan daging dan kacang.",
+          "Energi bahan bakar pun lebih hemat."
+        ]
+      },
+      {
+        "tanya": "Pada uji makanan di lab dapur, larutan lugol/iodin diteteskan pada potongan nasi atau kentang dan berubah menjadi warna biru kehitaman. Hasil ini membuktikan nasi mengandung apa?",
+        "opsi": [
+          "Garam meja murni",
+          "Amilum (karbohidrat pati)",
+          "Minyak pelumas"
+        ],
+        "kunci": "Amilum (karbohidrat pati)",
+        "hint": "Reagen iodin/lugol adalah indikator klasik keberadaan amilum (pati).",
+        "langkah": [
+          "Warna biru tua hingga ungu kehitaman menandakan kandungan pati tinggi.",
+          "Uji makanan membantu mengenali komposisi gizi."
+        ]
+      },
+      {
+        "tanya": "Ketika mentega didiamkan di panci panas lalu terjadi perubahan rasa dan bau tengik jika disimpan terlalu lama terkena udara dan cahaya, penyebab kimia utamanya adalah apa?",
+        "opsi": [
+          "Pembekuan air murni",
+          "Penguapan garam dapur",
+          "Oksidasi lemak oleh oksigen udara"
+        ],
+        "kunci": "Oksidasi lemak oleh oksigen udara",
+        "hint": "Lemak yang bereaksi dengan oksigen dan cahaya membentuk senyawa penyebab bau tengik.",
+        "langkah": [
+          "Menyimpan minyak dan mentega di wadah tertutup kedap udara menjaga kualitasnya.",
+          "Ini aplikasi kimia dalam penyimpanan pangan."
+        ]
+      },
+      {
+        "tanya": "Mengapa penggunaan garam cukup tinggi pada pembuatan telur asin mampu mengawetkan telur lebih lama?",
+        "opsi": [
+          "Garam menarik air keluar dari sel mikroba secara osmosis sehingga bakteri pembusuk terhambat",
+          "Garam mengubah cangkang telur menjadi besi",
+          "Garam membuat bakteri bertambah gemuk"
+        ],
+        "kunci": "Garam menarik air keluar dari sel mikroba secara osmosis sehingga bakteri pembusuk terhambat",
+        "hint": "Lingkungan berkadar garam tinggi bersifat hipertonik bagi bakteri.",
+        "langkah": [
+          "Cairan sel bakteri tertarik keluar (plasmolisis) sehingga pertumbuhannya berhenti.",
+          "Telur asin pun awet dan gurih."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-harmoni-6",
+    "soal": [
+      {
+        "tanya": "Di tengah krisis iklim, mengurangi sampah makanan (food waste) menjadi gerakan global (SDGs Tujuan 12). Mengapa siswa SD–SMP punya peran penting dalam gerakan ini?",
+        "opsi": [
+          "Karena siswa tidak pernah makan",
+          "Mengambil porsi pas dan mengolah sisa bahan layak dimulai dari meja makan harian",
+          "Hanya restoran mewah yang menghasilkan sampah makanan"
+        ],
+        "kunci": "Mengambil porsi pas dan mengolah sisa bahan layak dimulai dari meja makan harian",
+        "hint": "Rumah tangga dan sekolah menyumbang porsi signifikan sampah pangan.",
+        "langkah": [
+          "Kesadaran sejak dini membentuk budaya konsumsi yang bertanggung jawab.",
+          "Bumi lebih bersih dan sumber daya terjaga."
+        ]
+      },
+      {
+        "tanya": "Jika kamu menjalankan usaha kecil menjual camilan sehat buatan sendiri di bazar sekolah, prinsip perlindungan konsumen apa yang wajib dijaga?",
+        "opsi": [
+          "Mengurangi timbangan diam-diam agar untung besar",
+          "Menjual makanan yang sudah lewat kedaluwarsa",
+          "Kebersihan pengolahan, kejujuran takaran dan harga, serta transparansi bahan"
+        ],
+        "kunci": "Kebersihan pengolahan, kejujuran takaran dan harga, serta transparansi bahan",
+        "hint": "Etika wirausaha yang jujur melindungi kesehatan dan hak pembeli.",
+        "langkah": [
+          "Kejujuran membangun reputasi baik jangka panjang.",
+          "Ini nilai karakter wirausaha berintegritas."
+        ]
+      },
+      {
+        "tanya": "Menghargai keragaman pangan pokok Indonesia (nasi, sagu, jagung, tiwul, papeda) tanpa menganggap satu makanan lebih rendah dari yang lain mencerminkan nilai apa?",
+        "opsi": [
+          "Persatuan dan penghargaan terhadap keberagaman budaya Nusantara",
+          "Sikap membeda-bedakan daerah",
+          "Ketergantungan pada satu komoditas impor"
+        ],
+        "kunci": "Persatuan dan penghargaan terhadap keberagaman budaya Nusantara",
+        "hint": "Setiap pangan pokok lokal lahir dari kecerdasan adaptasi ekologi daerahnya.",
+        "langkah": [
+          "Menghargainya memperkuat jati diri dan kedaulatan pangan bangsa.",
+          "Indonesia kaya gizi dari alam sendiri."
+        ]
+      },
+      {
+        "tanya": "Dalam kelompok memasak sekolah, seorang teman kesulitan memotong sayuran dengan rapi. Apa sikap kolaboratif yang paling membangun?",
+        "opsi": [
+          "Memarahinya di depan semua kelompok",
+          "Mengajarinya teknik aman dengan sabar atau menukar peran agar semua berkontribusi nyaman",
+          "Melarangnya ikut memegang apa pun dan mengucilkannya"
+        ],
+        "kunci": "Mengajarinya teknik aman dengan sabar atau menukar peran agar semua berkontribusi nyaman",
+        "hint": "Belajar keterampilan butuh latihan dan dukungan teman.",
+        "langkah": [
+          "Saling membimbing membuat tim makin kompak dan semua anak berkembang.",
+          "Suasana belajar pun menyenangkan."
+        ]
+      },
+      {
+        "tanya": "Saat melihat sisa minyak goreng bekas (jelantah) di dapur rumah, mengapa tidak boleh dituangkan langsung ke wastafel atau tanah?",
+        "opsi": [
+          "Membuat pipa air semakin bersih",
+          "Menyuburkan tanaman hias dengan cepat",
+          "Menyumbat saluran air dan mencemari tanah serta perairan sekitar"
+        ],
+        "kunci": "Menyumbat saluran air dan mencemari tanah serta perairan sekitar",
+        "hint": "Minyak membeku di pipa dan menghalangi oksigen jika masuk ke sungai.",
+        "langkah": [
+          "Minyak jelantah sebaiknya dikumpulkan di botol tertutup untuk disalurkan ke bank sampah/pengolah biodiesel.",
+          "Tindakan kecil melindungi air bersih bersama."
+        ]
+      }
+    ]
+  }
+]

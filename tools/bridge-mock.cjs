@@ -8,7 +8,7 @@ function bridgeMock(os) {
       Preferences: ['get', 'set'],
       App: ['minimizeApp', 'addListener', 'removeListener'],
       TextToSpeech: ['speak', 'stop'],
-      KokoTools: ['save', 'savePdf', 'pulse', 'printPage'],
+      KokoTools: ['speakNeural','stopNeural','volumeNeural','setIcon', 'save', 'savePdf', 'pulse', 'printPage'],
     }).map(([name, items]) => ({
       name,
       methods: items.map((m) => ({ name: m, rtype: m === 'addListener' ? 'callback' : 'promise' })),

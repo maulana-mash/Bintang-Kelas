@@ -1,10 +1,11 @@
 function toy114(id){
+ if(upgradeWorlds.some(w=>w.id===id))return img('medali-'+id,'toy114 token200');
  const i=['orbit','laut','rimba','es','nusantara','surya','prasejarah','pertanian','bajak','robotika','kerajaan','transportasi','laboratorium','can','bowl','pot'].indexOf(id);
  return '<span class="toy114" aria-hidden="true" style="background-position:'+(i%4)*100/3+'% '+Math.floor(i/4)*100/3+'%"></span>';
 }
 const houseKey114='bk_house_v1';
 const paints114=[['Cahaya madu','#ffed9c',0],['Pagi di laut','#38ddfa',1],['Lembayung','#ce8eff',3],['Langit senja','#ff884b',5],['Aurora','#75efa0',10],['Malam bintang','#5974de',20]];
-const spaces114={lemari:['shirt','Lemari'],koleksi:['award','Rak'],ikan:['sparkles','Akuarium'],kebun:['leaf','Kebun'],hias:['sun','Dekorasi']};
+const spaces114={buku:['book-open','Buku'],lemari:['shirt','Lemari'],koleksi:['award','Rak'],ikan:['sparkles','Akuarium'],kebun:['leaf','Kebun'],hias:['sun','Dekorasi']};
 function rooms114(data){
  const result={};
  for(let i=0;i<=9;i++){
@@ -43,10 +44,14 @@ function house114(tab='lemari',gift=''){
   const display=room.display,highlight=isMine(gift)?gift:(display||owned[0]?.l.id);
   const pick=(t,action='')=>`<button type="button" class="btn soft" id="${t}114">${action}</button>`;
   const panels={
+    buku:()=>`<div class="hTitle114"><h2>Buku Ekspedisi</h2><a href="#/rumah/koleksi">Papan Kenangan</a></div><div class="books200">${table.map(row=>{
+      const key=row.l.id,open=Object.hasOwn(bag.bought,key),step=stage114(row);
+      return `<a href="#/${open?'cerita':'kostum'}/${key}">${img(open?buddy(row.l):'medali-'+key)}<span><b>${tales114[key][0]}</b><small>${open?(step+1)+' / 7 · '+(row.stamp?'Putar ulang penutup':chapter114(step)):'Buka kostum '+esc(row.l.name)}</small>${row.stamp?esc(tales114[key][7]):''}</span>${ico(open?'chevron-right':'lock',18)}</a>`
+    }).join('')}</div>`,
     lemari:()=>`<div class="hTitle114"><h2>Lemari Koko</h2><a href="#/kostum">Semua kostum ${ico('chevron-right',16)}</a></div>
     <p>Pilih kostum yang sudah kamu miliki. Teman Koko juga ikut berganti.</p>
     ${grid(looks.filter(l=>Object.hasOwn(bag.bought,l.id)).map(l=>`<button data-wear="${l.id}" aria-pressed="${l.id===id}">${img(worn(l))}<span>${esc(l.name)}</span></button>`).join('')+'<a href="#/kostum" class="more114">'+ico('shirt',32)+'<span>Buka kostum</span></a>')}`,
-    koleksi:()=>`<div class="hTitle114"><h2>Rak kenangan</h2><a href="#/medali">${owned.length}/13 medali ${ico('chevron-right',16)}</a></div>
+    koleksi:()=>`<div class="hTitle114"><h2>Rak kenangan</h2><a href="#/medali">${owned.length}/${looks.length} medali ${ico('chevron-right',16)}</a></div>
     <p>${owned.length?'Pilih satu kenangan untuk dipajang di kamar.':'Selesaikan misi akhir dunia pertamamu untuk membawa pulang kenangan.'}</p>
     ${highlight?`<div class="gift114">${toy114(highlight)}<b>${tales114[highlight][7]}</b>${pick('place',highlight===display?'Pindahkan':'Pajang')}</div>`:''}
     ${grid(table.map(({l,stamp})=>stamp?`<button data-gift="${l.id}" aria-pressed="${highlight===l.id}">${toy114(l.id)}<span>${tales114[l.id][7]}</span></button>`:`<a href="#/${Object.hasOwn(bag.bought,l.id)?finalLink(l.id,n):'kostum/'+l.id}" class="dim114">${toy114(l.id)}<span>${ico('lock',13)} ${finales[l.id][0]}</span></a>`).join(''))}`,
@@ -55,7 +60,7 @@ function house114(tab='lemari',gift=''){
     <button type="button" class="tank114" id="feed114" aria-label="Beri makan ikan">${Array.from({length:fishTotal},(_,i)=>`<span style="--y:${12+i*18}%;--delay:-${i*3}s;--hue:${i*77}deg;--x:${i*21+6}%">${palRig('laut')}</span>`).join('')}</button>
     <button type="button" class="btn primary" id="fish114">Beri makan</button>`,
     kebun:()=>`<div class="hTitle114"><h2>Kebun Tuni</h2><b>${room.water}/5 tahap</b></div><p>Setiap tujuan yang berhasil kamu selesaikan memberi satu tetes air. Bantu Tuni merawat bunga di kamar.</p><div class="garden114">${plant()}<div><b>${room.water===5?'Bungamu mekar!':(Math.min(5,count)-room.water)+' tetes tersedia'}</b>${room.water===5?pick('bloom','Sapa bunga'):room.water<count?pick('water',toy114('can')+'Siram tanaman'):link('','Kembali belajar','book-open')}</div></div>`,
-    hias:()=>`<div class="hTitle114"><h2>Lampu kamar</h2><b>${count}/65 tujuan</b></div><p>Warna baru terbuka saat kamu menyelesaikan lebih banyak tujuan di kelas ini.</p>
+    hias:()=>`<div class="hTitle114"><h2>Lampu kamar</h2><b>${count}/${totalStops200()} tujuan</b></div><p>Warna baru terbuka saat kamu menyelesaikan lebih banyak tujuan di kelas ini.</p>
     ${grid(paints114.map(([nm,hex,limit],i)=>`<button data-paint="${i}" aria-pressed="${room.color===i}" ${limit>count?'disabled':''}><i style="background:${hex}"></i><span>${nm}${limit>count?' · '+limit+' tujuan':''}</span></button>`).join(''))}`
   };
   app.innerHTML=`<section class="house114" style="--light:${color}"><div class="roomWrap114">
@@ -83,7 +88,7 @@ function house114(tab='lemari',gift=''){
    setKoMood(scene,pose);line.textContent=text;burst($('.roomK114'));beep();
   };
   $('.roomP114').onclick=()=>{
-   document.querySelector('.play114')?.remove(); const text=index++%2?finales[id][3]:palVoices[id][3];
+   document.querySelector('.play114')?.remove(); const text=voices200.companions17.find(v=>v.id===id).lines[index++%2].teks;
    react114(scene,id);giftTrick114(scene,id);setKoMood(scene,'curious');line.textContent=friend+' · '+text;palRead(id,text);
   };
   $$('[data-wear]').forEach(b=>b.onclick=()=>{

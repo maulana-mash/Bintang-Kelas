@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-detektif-angka-5",
+    "soal": [
+      {
+        "tanya": "Kasus Jejak Angka: Pin 3 digit punya digit tengah 0, digit pertama 2 kali digit ketiga, dan jumlah ketiganya 9. Berapa pin itu?",
+        "opsi": [
+          "306",
+          "405",
+          "603"
+        ],
+        "kunci": "603",
+        "hint": "Misal digit ketiga = c, maka 2c + 0 + c = 9 → 3c = 9.",
+        "langkah": [
+          "c = 3, digit pertama = 2 × 3 = 6 → pin = 603.",
+          "Pin pembuka brankas adalah 603."
+        ]
+      },
+      {
+        "tanya": "Saksi berlari dari gerbang ke menara jam sejauh 600 meter dalam 4 menit. Berapa kecepatan rata-ratanya dalam meter per menit?",
+        "opsi": [
+          "150 m/menit",
+          "120 m/menit",
+          "200 m/menit"
+        ],
+        "kunci": "150 m/menit",
+        "hint": "Kecepatan = jarak ÷ waktu.",
+        "langkah": [
+          "600 ÷ 4 = 150 m/menit.",
+          "Kecepatannya adalah 150 meter per menit."
+        ]
+      },
+      {
+        "tanya": "Di meja pesta ada 1 kue utuh. A mengambil 1/3 bagian dan B mengambil 1/6 bagian. Berapa bagian kue yang masih tersisa?",
+        "opsi": [
+          "1/3 bagian",
+          "1/2 bagian",
+          "2/3 bagian"
+        ],
+        "kunci": "1/2 bagian",
+        "hint": "Samakan penyebut ke 6: 1/3 = 2/6; total diambil = 2/6 + 1/6 = 3/6.",
+        "langkah": [
+          "Sisa = 1 − 3/6 = 3/6 = 1/2 bagian.",
+          "Masih tersisa tepat 1/2 bagian kue."
+        ]
+      },
+      {
+        "tanya": "Sebuah kotak bukti berbentuk kubus memiliki luas alas 36 cm². Berapa cm³ volume kotak kubus tersebut?",
+        "opsi": [
+          "108 cm³",
+          "144 cm³",
+          "216 cm³"
+        ],
+        "kunci": "216 cm³",
+        "hint": "Rusuk kubus = √36 = 6 cm; lalu hitung volume = 6 × 6 × 6.",
+        "langkah": [
+          "6 × 6 × 6 = 216 cm³.",
+          "Volume kotak bukti adalah 216 cm³."
+        ]
+      },
+      {
+        "tanya": "Koko patroli tiap 6 hari dan Lupi tiap 4 hari. Jika hari ini mereka patroli bersama, berapa hari lagi mereka bertemu lagi?",
+        "opsi": [
+          "12 hari lagi",
+          "10 hari lagi",
+          "24 hari lagi"
+        ],
+        "kunci": "12 hari lagi",
+        "hint": "Cari Kelipatan Persekutuan Terkecil (KPK) dari 4 dan 6.",
+        "langkah": [
+          "Kelipatan 4: 4, 8, 12; Kelipatan 6: 6, 12 → KPK = 12.",
+          "Mereka bertemu kembali 12 hari lagi."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-kata-5",
+    "soal": [
+      {
+        "tanya": "Empat sahabat duduk di kursi 1–4 dari kiri ke kanan. Koko di kursi 1, Lupi di kanan Koko, dan Cici di kursi 4. Di kursi nomor berapa Dugi duduk?",
+        "opsi": [
+          "Kursi 2",
+          "Kursi 3",
+          "Kursi 4"
+        ],
+        "kunci": "Kursi 3",
+        "hint": "Isi satu per satu: 1=Koko, 2=Lupi, 4=Cici.",
+        "langkah": [
+          "Satu-satunya kursi yang belum terisi adalah kursi nomor 3.",
+          "Jadi Dugi duduk di kursi 3."
+        ]
+      },
+      {
+        "tanya": "Dalam laporan 'Saksi akhirnya angkat bicara tentang peristiwa kemarin', apa makna ungkapan 'angkat bicara'?",
+        "opsi": [
+          "Mengangkat meja ruang rapat",
+          "Memilih diam selamanya",
+          "Mulai berbicara atau memberi keterangan"
+        ],
+        "kunci": "Mulai berbicara atau memberi keterangan",
+        "hint": "Ungkapan (idiom) punya makna kiasan, bukan arti harfiah.",
+        "langkah": [
+          "'Angkat bicara' berarti mulai menyampaikan pendapat atau keterangan.",
+          "Keterangan saksi membantu penyelidikan."
+        ]
+      },
+      {
+        "tanya": "Dari dua catatan di atas, mengapa Pesan B jauh lebih dapat dipercaya daripada Pesan A?",
+        "opsi": [
+          "Pesan B berdasar pemeriksaan langsung yang jelas waktu dan temuannya",
+          "Pesan A lebih menakutkan",
+          "Pesan B lebih pendek kata-katanya"
+        ],
+        "kunci": "Pesan B berdasar pemeriksaan langsung yang jelas waktu dan temuannya",
+        "hint": "Informasi tepercaya memuat verifikasi langsung, bukan sekadar kata orang ('katanya').",
+        "langkah": [
+          "Pemeriksaan petugas menjelaskan sumber suara di gudang secara faktual.",
+          "Rumor pun terjawab tuntas."
+        ]
+      },
+      {
+        "tanya": "Brankas Kata: Untuk membuka pintu kedua, ketikkan antonim (lawan kata) paling tepat dari kata 'SEMPIT'.",
+        "opsi": [
+          "KECIL",
+          "LUAS",
+          "SESAK"
+        ],
+        "kunci": "LUAS",
+        "hint": "Cari lawan kata yang bermakna lapang.",
+        "langkah": [
+          "Lawan kata sempit adalah luas atau lapang.",
+          "Kata pembuka pintu kedua adalah LUAS."
+        ]
+      },
+      {
+        "tanya": "Gagasan utama paragraf tentang sidik jari unik yang bahkan berbeda pada anak kembar adalah apa?",
+        "opsi": [
+          "Semua anak kembar punya sidik jari sama persis",
+          "Cara mencuci tangan setelah melukis",
+          "Keunikan sidik jari setiap manusia yang berbeda satu sama lain"
+        ],
+        "kunci": "Keunikan sidik jari setiap manusia yang berbeda satu sama lain",
+        "hint": "Kalimat pertama menjadi kalimat utama yang diperjelas kalimat kedua.",
+        "langkah": [
+          "Keunikan pola sidik jari menjadi dasar identifikasi forensik.",
+          "Pilihan pertama tepat."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-explorer-5",
+    "soal": [
+      {
+        "tanya": "Case Clues: The trophy had chalk dust on it. Alex's hands were clean, and Cara stayed in the library all afternoon. Who likely touched the trophy?",
+        "opsi": [
+          "Beni",
+          "Alex",
+          "Cara"
+        ],
+        "kunci": "Beni",
+        "hint": "Eliminate Alex (clean hands) and Cara (in library).",
+        "langkah": [
+          "By elimination, only Beni remains.",
+          "Beni is the one to interview next!"
+        ]
+      },
+      {
+        "tanya": "Case Log: 'The museum alarm rang at 10:15, and Lupi arrived 25 minutes later.' What time did Lupi arrive?",
+        "opsi": [
+          "10:35",
+          "10:40",
+          "10:50"
+        ],
+        "kunci": "10:40",
+        "hint": "Add 25 minutes to 10:15.",
+        "langkah": [
+          "15 + 25 = 40, so 10:40.",
+          "Lupi arrived at 10:40."
+        ]
+      },
+      {
+        "tanya": "Ruang Sidik Riddle: 'I follow you under the bright sun, yet I vanish completely in total darkness.' What am I?",
+        "opsi": [
+          "A backpack",
+          "A shoe",
+          "A shadow"
+        ],
+        "kunci": "A shadow",
+        "hint": "Light blocked by your body creates this dark shape.",
+        "langkah": [
+          "'Shadow' means bayangan.",
+          "The answer is a shadow."
+        ]
+      },
+      {
+        "tanya": "Secret Note: 'The clue envelope is hidden beneath the east bookshelf.' Di manakah amplop petunjuk disembunyikan?",
+        "opsi": [
+          "Di bawah rak buku timur",
+          "Di atas atap gedung",
+          "Di luar pagar barat"
+        ],
+        "kunci": "Di bawah rak buku timur",
+        "hint": "'Beneath' is a formal synonym for 'under'.",
+        "langkah": [
+          "Lupi should look underneath the east bookshelf.",
+          "Vocabulary unlocks the hiding place."
+        ]
+      },
+      {
+        "tanya": "Clue Check: The playground soil is completely dry and dusty this morning. What can Detective Koko conclude?",
+        "opsi": [
+          "It flooded five meters deep last night",
+          "It did not rain heavily last night",
+          "Rain makes soil dry and dusty"
+        ],
+        "kunci": "It did not rain heavily last night",
+        "hint": "If heavy rain causes mud, dry dusty soil rules out heavy rain.",
+        "langkah": [
+          "Logical deduction (modus tollens) eliminates the rain theory.",
+          "Great detective reasoning!"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-sains-5",
+    "soal": [
+      {
+        "tanya": "Bukti cairan tak dikenal mengubah kertas lakmus biru menjadi merah, sedangkan lakmus merah tetap merah. Sifat cairan tersebut adalah apa?",
+        "opsi": [
+          "Basa kuat (misalnya air sabun)",
+          "Netral murni",
+          "Asam (misalnya cuka atau sari jeruk)"
+        ],
+        "kunci": "Asam (misalnya cuka atau sari jeruk)",
+        "hint": "Asam selalu memerahkan lakmus biru.",
+        "langkah": [
+          "Cairan tersebut bersifat asam sehingga mempersempit asal noda (misal jus jeruk/cuka).",
+          "Uji indikator membantu investigasi."
+        ]
+      },
+      {
+        "tanya": "Pesan rahasia dari sari lemon awalnya tak tampak, lalu muncul warna cokelat saat dipanaskan perlahan. Mengapa tulisan muncul?",
+        "opsi": [
+          "Sari lemon teroksidasi dan mencokelat lebih cepat daripada kertas saat dipanaskan",
+          "Lampu menempelkan tinta spidol baru",
+          "Kertas berubah menjadi logam"
+        ],
+        "kunci": "Sari lemon teroksidasi dan mencokelat lebih cepat daripada kertas saat dipanaskan",
+        "hint": "Asam organik dan gula dalam sari lemon terurai kecokelatan pada suhu lebih rendah dari titik bakar kertas.",
+        "langkah": [
+          "Sains kimia dapur menciptakan 'tinta tak terlihat' alami.",
+          "Jangan terlalu dekat api agar kertas tidak terbakar."
+        ]
+      },
+      {
+        "tanya": "Mengapa sebongkah plastisin yang awalnya tenggelam bisa mengapung setelah dibentuk menyerupai perahu cekung?",
+        "opsi": [
+          "Berat plastisin hilang menjadi nol",
+          "Bentuk cekung memerangkap udara sehingga volume air yang dipindahkan dan gaya apungnya lebih besar",
+          "Air berubah menjadi batu"
+        ],
+        "kunci": "Bentuk cekung memerangkap udara sehingga volume air yang dipindahkan dan gaya apungnya lebih besar",
+        "hint": "Prinsip gaya apung Archimedes: makin besar volume air yang dipindahkan, makin besar gaya angkat ke atas.",
+        "langkah": [
+          "Massa jenis rata-rata perahu+udara menjadi lebih kecil dari air.",
+          "Misteri kapal baja mengapung terjawab!"
+        ]
+      },
+      {
+        "tanya": "Tiga gelas kaca sama besar diisi air berbeda lalu diketuk sendok. Mana yang menghasilkan bunyi bernada paling tinggi?",
+        "opsi": [
+          "Gelas yang penuh air sampai bibir",
+          "Semua pasti berbunyi persis sama",
+          "Gelas yang berisi air paling sedikit (hampir kosong)"
+        ],
+        "kunci": "Gelas yang berisi air paling sedikit (hampir kosong)",
+        "hint": "Saat gelas diketuk, kaca dan air di dalamnya ikut bergetar; makin sedikit air, makin ringan dan cepat getarannya (frekuensi tinggi).",
+        "langkah": [
+          "Gelas hampir kosong bergetar paling cepat → nada paling tinggi.",
+          "Sebaliknya jika ditiup dari atas, kolom udara pendek yang bernada tinggi."
+        ]
+      },
+      {
+        "tanya": "Kunci besi di taman basah berubah cokelat rapuh berkarat, sedangkan di lemari kering tetap bersih. Dua faktor utama penyebab perkaratan besi adalah apa?",
+        "opsi": [
+          "Air (kelembapan) dan gas oksigen",
+          "Cahaya bulan dan bunyi angin",
+          "Kertas dan plastik kering"
+        ],
+        "kunci": "Air (kelembapan) dan gas oksigen",
+        "hint": "Perkaratan (korosi) adalah reaksi oksidasi besi dengan oksigen yang dipercepat air.",
+        "langkah": [
+          "Mengecat atau melapisi minyak melindungi besi dari karat.",
+          "Bukti karat juga menandakan gembok lama terkena air."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-harmoni-5",
+    "soal": [
+      {
+        "tanya": "Mengapa identitas pelapor kebenaran dalam kasus perundungan di sekolah harus dilindungi dengan baik?",
+        "opsi": [
+          "Agar masalah tidak pernah diselesaikan",
+          "Melindungi keselamatan pelapor dan menumbuhkan keberanian melawan ketidakadilan",
+          "Supaya pelaku tidak perlu dibina"
+        ],
+        "kunci": "Melindungi keselamatan pelapor dan menumbuhkan keberanian melawan ketidakadilan",
+        "hint": "Perlindungan saksi membuat anak berani bersuara ketika melihat hal salah.",
+        "langkah": [
+          "Keamanan pelapor adalah bagian penting dari sistem keadilan.",
+          "Sekolah menjadi tempat yang aman."
+        ]
+      },
+      {
+        "tanya": "Menuduh siswa baru tanpa bukti hanya karena ia pendiam adalah bentuk prasangka keliru. Apa dampak buruk prasangka di masyarakat?",
+        "opsi": [
+          "Mempercepat penemuan fakta sebenarnya",
+          "Meningkatkan rasa persaudaraan",
+          "Memicu perpecahan, melukai orang tak bersalah, dan mengaburkan kebenaran"
+        ],
+        "kunci": "Memicu perpecahan, melukai orang tak bersalah, dan mengaburkan kebenaran",
+        "hint": "Prasangka membuat penilaian tidak objektif dan melanggar keadilan.",
+        "langkah": [
+          "Detektif dan warga Pancasila selalu berpegang pada bukti dan rasa hormat.",
+          "Kerukunan pun tetap terjaga."
+        ]
+      },
+      {
+        "tanya": "Jika terjadi salah paham akibat pesan teks yang singkat dan terpotong, cara paling bijak menyelesaikannya adalah apa?",
+        "opsi": [
+          "Berbicara langsung dengan tenang untuk mengklarifikasi maksud sebenarnya",
+          "Membalas dengan kata-kata kasar di grup",
+          "Memutus pertemanan tanpa bertanya"
+        ],
+        "kunci": "Berbicara langsung dengan tenang untuk mengklarifikasi maksud sebenarnya",
+        "hint": "Teks singkat sering kehilangan nada suara sehingga mudah disalahartikan.",
+        "langkah": [
+          "Klarifikasi langsung dengan kepala dingin memulihkan persahabatan.",
+          "Komunikasi baik mencegah konflik."
+        ]
+      },
+      {
+        "tanya": "Saat dugaan awal tim ternyata keliru, bagaimana sikap bertanggung jawab yang seharusnya ditunjukkan?",
+        "opsi": [
+          "Menyalahkan satu teman secara sepihak",
+          "Mengakui kekeliruan secara terbuka dan bersama-sama meninjau ulang petunjuk",
+          "Menyerah dan merusak papan permainan"
+        ],
+        "kunci": "Mengakui kekeliruan secara terbuka dan bersama-sama meninjau ulang petunjuk",
+        "hint": "Kekeliruan adalah bagian alami dari proses mencari kebenaran.",
+        "langkah": [
+          "Evaluasi jujur tanpa saling menyalahkan membawa tim pada jawaban tepat.",
+          "Karakter tangguh pun terbentuk."
+        ]
+      },
+      {
+        "tanya": "Mengapa pengumuman penting sekolah harus disampaikan jelas dan merata kepada seluruh siswa?",
+        "opsi": [
+          "Supaya hanya beberapa anak yang tahu",
+          "Agar papan pengumuman kosong",
+          "Menjamin keadilan kesempatan bagi semua siswa agar tidak ada yang dirugikan"
+        ],
+        "kunci": "Menjamin keadilan kesempatan bagi semua siswa agar tidak ada yang dirugikan",
+        "hint": "Keterbukaan informasi adalah syarat keadilan di komunitas mana pun.",
+        "langkah": [
+          "Semua siswa punya hak sama untuk bersiap dengan baik.",
+          "Aturan menjadi transparan."
+        ]
+      }
+    ]
+  }
+]

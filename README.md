@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/maulana-mash/Bintang-Kelas/releases/latest">
+  <a href="https://github.com/maulana-mash/Bintang-Kelas/releases/tag/v2.0.0-rc1">
     <img src="web/assets/logo-mark.svg" alt="Logo Bintang Kelas" width="140" />
   </a>
 </p>
@@ -8,11 +8,11 @@
 
 <p align="center">
   <strong>Petualangan Belajar Interaktif PAUD, TK, SD, dan SMP Bersama Koko</strong><br />
-  Aplikasi edukasi lintas platform berbasis Web, Android, dan iOS dengan pembahasan langkah demi langkah, enam tema dunia belajar, profil keluarga ber-PIN, serta akses penuh tanpa iklan maupun biaya langganan.
+  Aplikasi edukasi lintas platform berbasis Web, Android, dan iOS dengan pembahasan langkah demi langkah, 17 dunia belajar, profil keluarga ber-PIN, serta akses penuh tanpa iklan maupun biaya langganan.
 </p>
 
 <p align="center">
-  <a href="https://github.com/maulana-mash/Bintang-Kelas/releases/latest"><img src="https://img.shields.io/badge/Rilis%20Terbaru-v1.3-18181b?style=for-the-badge&labelColor=333333" alt="Rilis Terbaru" /></a>
+  <a href="https://github.com/maulana-mash/Bintang-Kelas/releases/tag/v2.0.0-rc1"><img src="https://img.shields.io/badge/Uji%20Internal-v2.0.0--rc1-18181b?style=for-the-badge&labelColor=333333" alt="Uji internal v2.0.0-rc1" /></a>
   <img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Web-18181b?style=for-the-badge&labelColor=333333" alt="Platform" />
   <img src="https://img.shields.io/badge/Capacitor-8.7-18181b?style=for-the-badge&labelColor=333333" alt="Capacitor 8" />
   <img src="https://img.shields.io/badge/Offline%20First-Tanpa%20Iklan-18181b?style=for-the-badge&labelColor=333333" alt="Offline First" />
@@ -30,9 +30,15 @@
 
 ---
 
+## Versi uji Android 2.0.0-rc1
+
+**4.250 soal · UJI INTERNAL (menunggu peninjauan pedagogis guru)**
+
+Tersedia 17 dunia, 85 tujuan, 17 lab, 17 medali, 250 kasus Detektif dan 18 pilihan ikon termasuk Batik. Empat peta baru menggunakan Dugi, Kubi, Cici dan Lupi. Instalasi Android memakai satu APK untuk ARM64 dan x86_64. Baca [catatan teknis dan batas pengujian](docs/Bintang-Kelas-v2.md) serta [lembar peninjauan guru](materi-v117/Lembar-Peninjauan-Guru-v2.md). [Mainkan di web](https://bintang-kelas.vercel.app/) atau [unduh APK uji Android](https://github.com/maulana-mash/Bintang-Kelas/releases/download/v2.0.0-rc1/Bintang-Kelas-2.0.0-rc1.apk). Pratinjau di bawah mendokumentasikan versi terdahulu.
+
 ## Pratinjau Antarmuka
 
-Tangkapan layar diambil langsung dari perangkat fisik **Xiaomi 11T (Android 14 / HyperOS)** pada mode layar penuh tanpa bar notifikasi putih:
+Tangkapan layar versi lama diambil langsung dari perangkat fisik **Xiaomi 11T (Android 14 / HyperOS)** pada mode layar penuh tanpa bar notifikasi putih:
 
 | Peta Petualangan Surya Koko (`15/15` Misi) | Koleksi Kostum Koko (`6/6` Dimiliki) |
 | :---: | :---: |
@@ -46,32 +52,24 @@ Tangkapan layar diambil langsung dari perangkat fisik **Xiaomi 11T (Android 14 /
 
 ## Fitur Utama
 
-- **Enam Dunia Belajar & Kostum Koko:** Jelajahi *Galaksi Ungu*, *Samudra Bintang*, *Hutan Kunang-kunang*, *Aurora Salju*, *Pesona Nusantara* (rumah adat), hingga *Istana Senja*. Setiap kostum mengubah latar peta, teman petualangan, dan cerita misi.
-- **Profil Keluarga & Area Orang Tua:** Satu perangkat mendukung banyak profil anak dengan progres, saldo bintang, kostum, dan tingkat latihan terpisah, dilengkapi proteksi PIN 4–6 angka untuk pengelolaan serta cadangan JSON.
-- **Profil Preset `Master Koko`:** Profil bawaan terpisah yang sudah membuka seluruh **6/6 kostum** dan **150 misi bintang penuh (`3★`)** di semua jenjang (PAUD/TK sampai SMP 9) tanpa menimpa progres profil anak utama.
-- **Pembelajaran Adaptif & Saran Koko:** Memantau jawaban pertama, topik yang masih keliru, dan menyesuaikan tingkat kesulitan otomatis (*Otomatis*, *Santai*, *Tantangan*).
-- **Bank Materi Luas Berstandar PPA 2025 & EYD V:** 46 bab (220 soal berjenjang L1?L3 dengan `jebakan` diagnostik yang difilter otomatis per fase), 18 aktivitas PAUD/TK (56 soal), 66 misi planet unik, 45 misi Rumah Adat Nusantara, serta 3 paket simulasi ujian (`STS`, `SAS`, dan `TKA`).
-- **Enam Lab Interaktif 100% Offline & Permainan Sentuh:** Mencakup *Jalur angka* (seret/ketuk kartu & geser roket), simulasi *Gerhana Matahari*, *Visualisasi Pecahan*, *Blok Nilai Tempat*, *Lab Jam & Waktu* (ID/EN), *Lab Rangkaian Listrik* (Seri vs Paralel), dan *Lab Kutub Magnet*.
-- **Musik & Suasana Dunia Dinamis:** Musik latar dan efek suasana alam offline yang otomatis menyesuaikan enam tema kostum Koko.
-- **Layar Penuh Nyaman di HP:** Mode *immersive fullscreen* Android dengan dukungan *display cutout* (`shortEdges`), bebas bar status putih, dan tata letak responsif anti-tumpuk untuk layar potret maupun lanskap.
-- **Privasi & Offline-First:** Tidak meminta akun daring, tidak memuat iklan, dan tidak memiliki izin akses internet pada paket Android (`id.bintangkelas.koko`).
+- **Peta belajar.** Pilih dari 17 dunia dengan 85 tujuan, teman Koko dan cerita tujuh bagian. Setiap tujuan memuat lima soal per jenjang dari PAUD/TK sampai kelas 9.
+- **Bermain bersama.** Buka kartu petunjuk Detektif, selesaikan misi akhir dan kumpulkan kenangan. Penukaran bintang untuk kostum menjaga nilai rapor.
+- **Lab interaktif.** Coba 17 eksperimen berjenjang. Pertanyaan tertentu menyediakan tombol Uji di Lab untuk mencoba dan kembali ke soal semula.
+- **Profil keluarga.** Setiap anak mempunyai progres, saldo dan kostum sendiri. Orang tua dapat mengatur PIN, meninjau rapor serta membuat cadangan.
+- **Android luring.** Musik, pembaca suara Indonesia, ilustrasi dan soal tersedia di dalam APK. Versi web dapat dimainkan langsung melalui [bintang-kelas.vercel.app](https://bintang-kelas.vercel.app/).
 
 ---
 
 ## Unduh dan Instalasi
 
-### Unduh APK Android (v1.3)
+### Unduh APK Android 2.0.0-rc1
 
-- **Tautan unduhan langsung:** [Unduh `Bintang-Kelas-Android-1.3.apk`](https://github.com/maulana-mash/Bintang-Kelas/releases/latest/download/Bintang-Kelas-Android-1.3.apk)
-- **Halaman rilis:** [GitHub Releases](https://github.com/maulana-mash/Bintang-Kelas/releases/latest)
-- **Package ID:** `id.bintangkelas.koko`
-- **Versi:** `1.3` (`versionCode: 4`)
-- **Minimal Android:** Android 7.0 (API 24) · **Target:** Android 16 (API 36)
+[Unduh APK dari GitHub (90,56 MB)](https://github.com/maulana-mash/Bintang-Kelas/releases/download/v2.0.0-rc1/Bintang-Kelas-2.0.0-rc1.apk) · [Catatan rilis](https://github.com/maulana-mash/Bintang-Kelas/releases/tag/v2.0.0-rc1)
 
-Untuk memperbarui dari versi 1.0/1.1/1.2 tanpa menghapus progres belajar, instal APK baru langsung di atas versi sebelumnya (atau gunakan ADB):
+Paket `id.bintangkelas.koko` memerlukan Android 7.0 atau lebih baru dengan sistem ARM64 atau x86_64. Instal di atas versi sebelumnya untuk mempertahankan profil dan progres. Bila tanda tangan tidak cocok, cadangkan progres sebelum mengganti pemasangan.
 
 ```powershell
-adb install -r Bintang-Kelas-Android-1.3.apk
+adb install -r Bintang-Kelas-2.0.0-rc1.apk
 ```
 
 ---
@@ -114,7 +112,7 @@ Repositori ini menyimpan source code lengkap (**web + Android + iOS**), sementar
 | **Build Command** | `npm run build` |
 | **Output Directory** | `www` |
 
-Versi web menyertakan tombol **Unduh APK Android (v1.3)** yang otomatis disembunyikan saat aplikasi dijalankan di dalam APK native (`.onPhone`).
+Tombol mengambang **Unduh APK** di peta hanya muncul di web. Tautan GitHub di bagian bawah halaman dan panduan mengikuti versi yang sama.
 
 ---
 

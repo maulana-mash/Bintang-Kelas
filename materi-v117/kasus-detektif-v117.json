@@ -1,0 +1,1807 @@
+{
+  "G-v19-detektif-angka-0#1": {
+    "judulKasus": "Loker Bintang Hilang",
+    "petunjuk": [
+      "Nomor loker ada sesudah 4.",
+      "Nomor loker ada sebelum 6."
+    ]
+  },
+  "G-v19-detektif-angka-0#2": {
+    "judulKasus": "Jejak Kaki di Taman",
+    "petunjuk": [
+      "Ada 2 jejak sepatu di dekat pintu.",
+      "Ada 3 jejak lagi di dekat bangku."
+    ]
+  },
+  "G-v19-detektif-angka-0#3": {
+    "judulKasus": "Kue Misteri Lupi",
+    "petunjuk": [
+      "Awalnya ada 6 kue di piring.",
+      "Sekarang tersisa 4 kue saja."
+    ]
+  },
+  "G-v19-detektif-angka-0#4": {
+    "judulKasus": "Kode Balok Warna",
+    "petunjuk": [
+      "Pola kartu: merah, kuning, merah, kuning.",
+      "Satu kartu terakhir hilang."
+    ],
+    "labTerkait": "paud-bentuk"
+  },
+  "G-v19-detektif-angka-0#5": {
+    "judulKasus": "Topi yang Paling Banyak",
+    "petunjuk": [
+      "Rak A berisi 3 topi.",
+      "Rak B berisi 7 topi."
+    ]
+  },
+  "G-v19-detektif-kata-0#1": {
+    "judulKasus": "Hewan Berbelalai Panjang",
+    "petunjuk": [
+      "Aku bertubuh sangat besar.",
+      "Aku punya belalai panjang dan telinga lebar."
+    ]
+  },
+  "G-v19-detektif-kata-0#2": {
+    "judulKasus": "Benda Penunjuk Waktu",
+    "petunjuk": [
+      "Aku menempel di dinding kelas.",
+      "Aku punya dua jarum yang berputar."
+    ],
+    "labTerkait": "paud-jam"
+  },
+  "G-v19-detektif-kata-0#3": {
+    "judulKasus": "Huruf Awal Misteri",
+    "petunjuk": [
+      "Bendanya dipakai saat hujan.",
+      "Namanya adalah PAYUNG."
+    ]
+  },
+  "G-v19-detektif-kata-0#4": {
+    "judulKasus": "Siapa yang Menolong?",
+    "petunjuk": [
+      "Rara meminjamkan pensil pada Budi.",
+      "Budi tersenyum lalu berterima kasih."
+    ]
+  },
+  "G-v19-detektif-kata-0#5": {
+    "judulKasus": "Buah Berkupas Kuning",
+    "petunjuk": [
+      "Kulitku kuning cerah.",
+      "Rasaku manis dan bentukku melengkung."
+    ]
+  },
+  "G-v19-detektif-explorer-0#1": {
+    "judulKasus": "Mystery Pet",
+    "petunjuk": [
+      "I say 'Meow!'.",
+      "I have soft fur and whiskers."
+    ]
+  },
+  "G-v19-detektif-explorer-0#2": {
+    "judulKasus": "Sky Clue",
+    "petunjuk": [
+      "I shine bright in the daytime.",
+      "I am hot and yellow."
+    ]
+  },
+  "G-v19-detektif-explorer-0#3": {
+    "judulKasus": "Color Mystery",
+    "petunjuk": [
+      "I am the color of grass.",
+      "Leaves on trees also have my color."
+    ],
+    "labTerkait": "paud-warna"
+  },
+  "G-v19-detektif-explorer-0#4": {
+    "judulKasus": "Round Toy",
+    "petunjuk": [
+      "You can bounce or kick me.",
+      "My shape is round like a circle."
+    ],
+    "labTerkait": "paud-bentuk"
+  },
+  "G-v19-detektif-explorer-0#5": {
+    "judulKasus": "Sweet Red Fruit",
+    "petunjuk": [
+      "I am red and crunchy.",
+      "My name starts with letter A."
+    ]
+  },
+  "G-v19-detektif-sains-0#1": {
+    "judulKasus": "Benda yang Menempel",
+    "petunjuk": [
+      "Lupi mendekatkan magnet ke 3 benda.",
+      "Hanya benda dari besi yang langsung menempel."
+    ],
+    "labTerkait": "paud-magnet"
+  },
+  "G-v19-detektif-sains-0#2": {
+    "judulKasus": "Jejak Basah Misterius",
+    "petunjuk": [
+      "Di atas meja ada genangan air dingin.",
+      "Tadi pagi di situ ditaruh segelas es batu."
+    ]
+  },
+  "G-v19-detektif-sains-0#3": {
+    "judulKasus": "Bayangan di Lapangan",
+    "petunjuk": [
+      "Saat senter menyala di belakang mainan, muncul bentuk gelap di dinding.",
+      "Saat senter mati, bentuk gelap ikut hilang."
+    ]
+  },
+  "G-v19-detektif-sains-0#4": {
+    "judulKasus": "Benda Mengapung di Baskom",
+    "petunjuk": [
+      "Kelereng kaca tenggelam ke dasar.",
+      "Bebek plastik tetap di atas permukaan air."
+    ]
+  },
+  "G-v19-detektif-sains-0#5": {
+    "judulKasus": "Suara Ketukan Pintu",
+    "petunjuk": [
+      "Mata Koko tertutup kain.",
+      "Koko tahu ada teman datang dari bunyi 'tok-tok'."
+    ]
+  },
+  "G-v19-detektif-harmoni-0#1": {
+    "judulKasus": "Penghapus yang Ditemukan",
+    "petunjuk": [
+      "Koko menemukan penghapus biru di kolong meja.",
+      "Bukan milik Koko."
+    ]
+  },
+  "G-v19-detektif-harmoni-0#2": {
+    "judulKasus": "Siapa yang Menjatuhkan Buku?",
+    "petunjuk": [
+      "Ada buku jatuh di lantai.",
+      "Jangan langsung menuduh teman tanpa bukti."
+    ]
+  },
+  "G-v19-detektif-harmoni-0#3": {
+    "judulKasus": "Giliran Memakai Kaca Pembesar",
+    "petunjuk": [
+      "Hanya ada satu kaca pembesar mainan.",
+      "Koko dan Lupi sama-sama ingin mencobanya."
+    ]
+  },
+  "G-v19-detektif-harmoni-0#4": {
+    "judulKasus": "Mengaku Saat Keliru",
+    "petunjuk": [
+      "Saat bermain bola, gelas plastik terjatuh karena tersenggol.",
+      "Ibu bertanya apa yang terjadi."
+    ]
+  },
+  "G-v19-detektif-harmoni-0#5": {
+    "judulKasus": "Menjaga Rahasia Baik",
+    "petunjuk": [
+      "Kelas sedang menyiapkan kartu kejutan ulang tahun guru.",
+      "Semua anak sepakat bekerja sama rapi."
+    ]
+  },
+  "G-v19-detektif-angka-1#1": {
+    "judulKasus": "Kode Pintu Rahasia",
+    "petunjuk": [
+      "Angkanya lebih besar dari 12.",
+      "Angkanya lebih kecil dari 15 dan merupakan bilangan genap."
+    ]
+  },
+  "G-v19-detektif-angka-1#2": {
+    "judulKasus": "Sandi Kelereng Hilang",
+    "petunjuk": [
+      "Di kotak ada 15 kelereng.",
+      "Setelah dipinjam Dito, tersisa 8 kelereng."
+    ]
+  },
+  "G-v19-detektif-angka-1#3": {
+    "judulKasus": "Jejak Lompatan Kelinci",
+    "petunjuk": [
+      "Pola angka jejak: 2, 4, 6, 8, ...",
+      "Setiap lompatan bertambah 2."
+    ]
+  },
+  "G-v19-detektif-angka-1#4": {
+    "judulKasus": "Tebak Usia Kucing",
+    "petunjuk": [
+      "Usia Kiki 3 tahun lebih tua dari 5 tahun.",
+      "Hitung penjumlahannya."
+    ]
+  },
+  "G-v19-detektif-angka-1#5": {
+    "judulKasus": "Dua Kantong Koin",
+    "petunjuk": [
+      "Jumlah koin di dua kantong adalah 12.",
+      "Kantong kiri berisi 5 koin."
+    ]
+  },
+  "G-v19-detektif-kata-1#1": {
+    "judulKasus": "Teka-Teki Benda Kelas",
+    "petunjuk": [
+      "Aku dipakai menghapus tulisan pensil.",
+      "Tubuhku terbuat dari karet lentur."
+    ]
+  },
+  "G-v19-detektif-kata-1#2": {
+    "judulKasus": "Siapa Pemilik Topi Merah?",
+    "petunjuk": [
+      "Ani memakai topi biru.",
+      "Budi tidak memakai topi merah.",
+      "Tersisa Caca."
+    ]
+  },
+  "G-v19-detektif-kata-1#3": {
+    "judulKasus": "Pesan Terbalik Singkat",
+    "petunjuk": [
+      "Bacalah huruf dari belakang ke depan: U - K - U - B.",
+      "Bendanya penuh halaman bacaan."
+    ]
+  },
+  "G-v19-detektif-kata-1#4": {
+    "judulKasus": "Teka-Teki Hewan Malam",
+    "petunjuk": [
+      "Aku burung bermata besar.",
+      "Aku sering terjaga di malam hari dan berbunyi 'huu'."
+    ]
+  },
+  "G-v19-detektif-kata-1#5": {
+    "judulKasus": "Kata Tersembunyi di Kalimat",
+    "petunjuk": [
+      "Lihat huruf pertama tiap kata: 'Pagi - Ini - Nenek - Tulis - Ulang'.",
+      "Rangkai 5 huruf awalnya."
+    ]
+  },
+  "G-v19-detektif-explorer-1#1": {
+    "judulKasus": "Who Am I? — School Tool",
+    "petunjuk": [
+      "I have sharp graphite inside wood.",
+      "You write and draw with me."
+    ]
+  },
+  "G-v19-detektif-explorer-1#2": {
+    "judulKasus": "Who Am I? — Big Animal",
+    "petunjuk": [
+      "I am very tall with a very long neck.",
+      "I eat leaves from tall trees."
+    ]
+  },
+  "G-v19-detektif-explorer-1#3": {
+    "judulKasus": "Missing Item in the Bag",
+    "petunjuk": [
+      "It is not a book.",
+      "You use it to drink water when thirsty."
+    ]
+  },
+  "G-v19-detektif-explorer-1#4": {
+    "judulKasus": "Time of Day Riddle",
+    "petunjuk": [
+      "The moon and stars are in the dark sky.",
+      "Children go to sleep."
+    ],
+    "labTerkait": "paud-jam"
+  },
+  "G-v19-detektif-explorer-1#5": {
+    "judulKasus": "Find the Odd One Out",
+    "petunjuk": [
+      "Look at three words: Apple, Banana, Chair.",
+      "Two are fruits, one is furniture."
+    ]
+  },
+  "G-v19-detektif-sains-1#1": {
+    "judulKasus": "Misteri Daun Basah Pagi",
+    "petunjuk": [
+      "Semalam tidak turun hujan deras.",
+      "Pagi hari rumput penuh titik air bening dingin."
+    ]
+  },
+  "G-v19-detektif-sains-1#2": {
+    "judulKasus": "Kunci di Dalam Kotak Tertutup",
+    "petunjuk": [
+      "Koko menempelkan magnet di luar kotak kertas.",
+      "Benda di dalam ikut bergeser mengikuti magnet."
+    ],
+    "labTerkait": "sd-magnet"
+  },
+  "G-v19-detektif-sains-1#3": {
+    "judulKasus": "Jejak Waktu dari Matahari",
+    "petunjuk": [
+      "Matahari tepat berada di atas kepala.",
+      "Bayangan tiang bendera sangat pendek."
+    ]
+  },
+  "G-v19-detektif-sains-1#4": {
+    "judulKasus": "Cairan Bening Rahasia",
+    "petunjuk": [
+      "Cairan itu bening seperti air.",
+      "Saat dicicipi setetes oleh koki, rasanya sangat asin."
+    ]
+  },
+  "G-v19-detektif-sains-1#5": {
+    "judulKasus": "Kenapa Tanaman Layu?",
+    "petunjuk": [
+      "Pot bunga ditaruh di lemari gelap tertutup seminggu.",
+      "Tanahnya juga kering tanpa air."
+    ]
+  },
+  "G-v19-detektif-harmoni-1#1": {
+    "judulKasus": "Cek Fakta Sebelum Menuduh",
+    "petunjuk": [
+      "Pensil Roni hilang.",
+      "Tiba-tiba Roni menuduh Edo tanpa memeriksa tasnya sendiri dulu."
+    ]
+  },
+  "G-v19-detektif-harmoni-1#2": {
+    "judulKasus": "Saksi yang Jujur",
+    "petunjuk": [
+      "Kaca kelas retak karena bola mengenai jendela.",
+      "Lina melihat kejadian sebenarnya."
+    ]
+  },
+  "G-v19-detektif-harmoni-1#3": {
+    "judulKasus": "Menjaga Rahasia Pribadi",
+    "petunjuk": [
+      "Orang asing di jalan menanyakan alamat rumah dan nomor HP orang tua.",
+      "Anak sedang menunggu jemputan sekolah."
+    ]
+  },
+  "G-v19-detektif-harmoni-1#4": {
+    "judulKasus": "Pembagian Hadiah Adil",
+    "petunjuk": [
+      "Tim detektif berisi 3 anak berhasil memecahkan kasus.",
+      "Mereka mendapat 6 stiker bintang."
+    ]
+  },
+  "G-v19-detektif-harmoni-1#5": {
+    "judulKasus": "Mendengar Dua Sisi",
+    "petunjuk": [
+      "Dito dan Sari bertengkar soal aturan permainan.",
+      "Koko diminta membantu menengahi."
+    ]
+  },
+  "G-v19-detektif-angka-2#1": {
+    "judulKasus": "Kode Gembok 2 Digit",
+    "petunjuk": [
+      "Jumlah kedua angkanya adalah 9.",
+      "Angka puluhannya adalah 4."
+    ]
+  },
+  "G-v19-detektif-angka-2#2": {
+    "judulKasus": "Misteri Jam Hilang",
+    "petunjuk": [
+      "Piala masih ada pukul 08.00.",
+      "Piala hilang 2 jam 30 menit kemudian."
+    ],
+    "labTerkait": "sd-jam"
+  },
+  "G-v19-detektif-angka-2#3": {
+    "judulKasus": "Pola Loker Rahasia",
+    "petunjuk": [
+      "Nomor loker berpetunjuk: 5, 10, 15, 20, ...",
+      "Setiap langkah naik 5."
+    ]
+  },
+  "G-v19-detektif-angka-2#4": {
+    "judulKasus": "Tiga Kotak Sama Berat",
+    "petunjuk": [
+      "Tiga kotak identik berat totalnya 18 kg.",
+      "Hitung berat satu kotak."
+    ]
+  },
+  "G-v19-detektif-angka-2#5": {
+    "judulKasus": "Bilangan Misteri Genap",
+    "petunjuk": [
+      "Bilanganku lebih dari 25 dan kurang dari 30.",
+      "Aku habis dibagi 4."
+    ]
+  },
+  "G-v19-detektif-kata-2#1": {
+    "judulKasus": "Teka-Teki Benda Hujan",
+    "petunjuk": [
+      "Aku mekar seperti bunga saat hujan turun.",
+      "Saat cerah, aku dilipat ramping."
+    ]
+  },
+  "G-v19-detektif-kata-2#2": {
+    "judulKasus": "Siapa yang Datang Paling Awal?",
+    "petunjuk": [
+      "Bima tiba sebelum Rara.",
+      "Tono tiba sesudah Rara."
+    ]
+  },
+  "G-v19-detektif-kata-2#3": {
+    "judulKasus": "Sandi Huruf Depan",
+    "petunjuk": [
+      "Kalimat saksi: 'Taman - Ada - Mawar - Asri - Nyaman'.",
+      "Gabungkan huruf pertama tiap kata."
+    ]
+  },
+  "G-v19-detektif-kata-2#4": {
+    "judulKasus": "Temukan Kalimat yang Aneh",
+    "petunjuk": [
+      "Saksi berkata: 'Aku melihat pelangi cerah di tengah malam yang gelap gulita.'",
+      "Pelangi butuh sinar matahari."
+    ]
+  },
+  "G-v19-detektif-kata-2#5": {
+    "judulKasus": "Teka-Teki Tempat Belajar",
+    "petunjuk": [
+      "Di dalamku berjajar ribuan buku.",
+      "Pengunjung membaca dengan tenang tanpa ribut."
+    ]
+  },
+  "G-v19-detektif-explorer-2#1": {
+    "judulKasus": "Mystery Location",
+    "petunjuk": [
+      "You can borrow books here.",
+      "People must be quiet inside."
+    ]
+  },
+  "G-v19-detektif-explorer-2#2": {
+    "judulKasus": "Who Is the Witness?",
+    "petunjuk": [
+      "Dina is taller than Edo.",
+      "Sari is shorter than Edo."
+    ]
+  },
+  "G-v19-detektif-explorer-2#3": {
+    "judulKasus": "Object Riddle",
+    "petunjuk": [
+      "I have hands, but I cannot clap.",
+      "I tell you the time every day."
+    ],
+    "labTerkait": "sd-jam"
+  },
+  "G-v19-detektif-explorer-2#4": {
+    "judulKasus": "Secret Code Word",
+    "petunjuk": [
+      "Look at the first letters: 'Big - Owl - Xylophone'.",
+      "It holds the missing trophy."
+    ]
+  },
+  "G-v19-detektif-explorer-2#5": {
+    "judulKasus": "Weather Witness",
+    "petunjuk": [
+      "Rani carried an umbrella and wore a raincoat.",
+      "The ground was wet with puddles."
+    ]
+  },
+  "G-v19-detektif-sains-2#1": {
+    "judulKasus": "Jejak Logam Non-Magnetis",
+    "petunjuk": [
+      "Lupi menguji 2 benda logam dengan magnet.",
+      "Klip baja menempel, kawat tembaga tidak menempel."
+    ],
+    "labTerkait": "sd-magnet"
+  },
+  "G-v19-detektif-sains-2#2": {
+    "judulKasus": "Teka-Teki Lampu Mati",
+    "petunjuk": [
+      "Di rangkaian seri 2 lampu, Lampu 1 dilepas.",
+      "Lampu 2 ikut padam seketika."
+    ],
+    "labTerkait": "sd-listrik"
+  },
+  "G-v19-detektif-sains-2#3": {
+    "judulKasus": "Misteri Jejak Basah di Luar Gelas",
+    "petunjuk": [
+      "Gelas berisi air es dingin dan tertutup rapat.",
+      "Permukaan luar gelas menjadi basah berembun."
+    ]
+  },
+  "G-v19-detektif-sains-2#4": {
+    "judulKasus": "Teka-Teki Cermin",
+    "petunjuk": [
+      "Koko melihat tulisan pada kaus saksi di cermin tampak terbalik kiri-kanan.",
+      "Sifat cahaya apa yang terjadi?"
+    ]
+  },
+  "G-v19-detektif-sains-2#5": {
+    "judulKasus": "Tebak Bahan dari Sifatnya",
+    "petunjuk": [
+      "Benda itu bening tembus pandang.",
+      "Jika jatuh keras ke lantai keramik, mudah pecah berkeping."
+    ]
+  },
+  "G-v19-detektif-harmoni-2#1": {
+    "judulKasus": "Verifikasi Rumor Kelas",
+    "petunjuk": [
+      "Beredar kabar burung bahwa acara pentas dibatalkan.",
+      "Guru belum mengumumkan apa pun."
+    ]
+  },
+  "G-v19-detektif-harmoni-2#2": {
+    "judulKasus": "Tanggung Jawab Kelompok",
+    "petunjuk": [
+      "Kunci lemari alat hilang setelah jadwal piket.",
+      "Semua anggota piket bersama-sama mencarinya."
+    ]
+  },
+  "G-v19-detektif-harmoni-2#3": {
+    "judulKasus": "Menjaga Amanah",
+    "petunjuk": [
+      "Teman menitipkan buku catatannya padamu sebentar.",
+      "Buku harus kembali utuh dan rapi."
+    ]
+  },
+  "G-v19-detektif-harmoni-2#4": {
+    "judulKasus": "Keadilan di Permainan",
+    "petunjuk": [
+      "Dalam lomba tebak teka-teki, ada tim yang mengintip jawaban tim lain.",
+      "Apakah itu dibenarkan?"
+    ]
+  },
+  "G-v19-detektif-harmoni-2#5": {
+    "judulKasus": "Peduli Barang Teman",
+    "petunjuk": [
+      "Kamu melihat kotak pensil teman tertinggal di bangku taman sekolah.",
+      "Bel pulang baru berbunyi."
+    ]
+  },
+  "G-v19-detektif-angka-3#1": {
+    "judulKasus": "Sandi Jam Menara",
+    "petunjuk": [
+      "Piala terlihat pukul 09.15.",
+      "Jarum menit maju 45 menit saat lampu padam."
+    ],
+    "labTerkait": "sd-jam"
+  },
+  "G-v19-detektif-angka-3#2": {
+    "judulKasus": "Pola Kode Brankas",
+    "petunjuk": [
+      "Deret angka brankas: 3, 6, 12, 24, ...",
+      "Tiap angka dikali dua."
+    ]
+  },
+  "G-v19-detektif-angka-3#3": {
+    "judulKasus": "Tiga Kunci Berbeda",
+    "petunjuk": [
+      "Jumlah nilai 3 angka kode adalah 20.",
+      "Dua angka pertama adalah 7 dan 5."
+    ]
+  },
+  "G-v19-detektif-angka-3#4": {
+    "judulKasus": "Pecahan Peta Robek",
+    "petunjuk": [
+      "Peta harta terbagi 4 bagian sama besar.",
+      "Koko sudah menemukan 3 bagian."
+    ],
+    "labTerkait": "sd-pecahan-dapur"
+  },
+  "G-v19-detektif-angka-3#5": {
+    "judulKasus": "Jumlah Roda Kendaraan",
+    "petunjuk": [
+      "Di tempat parkir ada 4 sepeda (masing-masing 2 roda) dan 1 mobil (4 roda).",
+      "Hitung total rodanya."
+    ]
+  },
+  "G-v19-detektif-kata-3#1": {
+    "judulKasus": "Deduksi 3 Ruangan",
+    "petunjuk": [
+      "Piala tidak ada di dapur.",
+      "Piala tidak ada di taman.",
+      "Ruangan tersisa: aula."
+    ]
+  },
+  "G-v19-detektif-kata-3#2": {
+    "judulKasus": "Teka-Teki Benda Sekolah",
+    "petunjuk": [
+      "Aku punya banyak lembar namun bukan pohon.",
+      "Aku menyimpan cerita dan ilmu di dalamku."
+    ]
+  },
+  "G-v19-detektif-kata-3#3": {
+    "judulKasus": "Sandi Geser 1 Huruf",
+    "petunjuk": [
+      "Setiap huruf digeser mundur 1 langkah: B → A, C → B.",
+      "Pecahkan kode: K - P - L - P."
+    ]
+  },
+  "G-v19-detektif-kata-3#4": {
+    "judulKasus": "Menemukan Keterangan Tempat",
+    "petunjuk": [
+      "Catatan saksi: 'Topi biru ditemukan di bawah bangku perpustakaan pagi tadi.'",
+      "Cari bagian penunjuk lokasi."
+    ]
+  },
+  "G-v19-detektif-kata-3#5": {
+    "judulKasus": "Pernyataan Bertentangan",
+    "petunjuk": [
+      "Saksi A: 'Saat itu hujan deras sekali.'",
+      "Saksi B: 'Jalanan kering berdebu dan matahari terik.'"
+    ]
+  },
+  "G-v19-detektif-explorer-3#1": {
+    "judulKasus": "Case of the Missing Hat",
+    "petunjuk": [
+      "Lina's hat is green.",
+      "Edo's hat is blue.",
+      "A yellow hat was found."
+    ]
+  },
+  "G-v19-detektif-explorer-3#2": {
+    "judulKasus": "Animal Footprint Riddle",
+    "petunjuk": [
+      "I have four legs and a long tail.",
+      "I bark 'Woof!' and guard the house."
+    ]
+  },
+  "G-v19-detektif-explorer-3#3": {
+    "judulKasus": "Hidden Room Clue",
+    "petunjuk": [
+      "Look at the clue: 'It is NOT upstairs. It has a big stove and pans.'",
+      "Which room is it?"
+    ]
+  },
+  "G-v19-detektif-explorer-3#4": {
+    "judulKasus": "Clock Alibi",
+    "petunjuk": [
+      "The bell rang at half past eight.",
+      "Write that time in digital numbers."
+    ],
+    "labTerkait": "sd-jam"
+  },
+  "G-v19-detektif-explorer-3#5": {
+    "judulKasus": "Opposite Code",
+    "petunjuk": [
+      "To unlock the box, give the opposite of 'OPEN'.",
+      "Choose the correct English word."
+    ]
+  },
+  "G-v19-detektif-sains-3#1": {
+    "judulKasus": "Uji Magnet 3 Kunci",
+    "petunjuk": [
+      "Kunci A (besi), Kunci B (tembaga), Kunci C (plastik).",
+      "Hanya Kunci A yang menempel magnet."
+    ],
+    "labTerkait": "sd-magnet"
+  },
+  "G-v19-detektif-sains-3#2": {
+    "judulKasus": "Arah Matahari & Bayangan",
+    "petunjuk": [
+      "Pagi hari matahari terbit di timur.",
+      "Bayangan benda jatuh ke arah berlawanan."
+    ]
+  },
+  "G-v19-detektif-sains-3#3": {
+    "judulKasus": "Misteri Es di Dua Gelas",
+    "petunjuk": [
+      "Gelas logam terasa dingin sekali di luar.",
+      "Gelas kayu tebal terasa kurang dingin."
+    ]
+  },
+  "G-v19-detektif-sains-3#4": {
+    "judulKasus": "Jejak Bunyi di Lorong",
+    "petunjuk": [
+      "Teriakan Koko di ruang kosong memantul jelas setelah selesai bicara.",
+      "Bunyi pantul itu disebut apa?"
+    ]
+  },
+  "G-v19-detektif-sains-3#5": {
+    "judulKasus": "Identifikasi Benda dari Wujud",
+    "petunjuk": [
+      "Zat ini mengisi penuh seluruh botol dan bentuknya berubah mengikuti wadah.",
+      "Volumenya tetap saat dipindahkan."
+    ]
+  },
+  "G-v19-detektif-harmoni-3#1": {
+    "judulKasus": "Asas Praduga Tak Bersalah",
+    "petunjuk": [
+      "Sebuah buku perpustakaan sobek.",
+      "Ada anak lewat di dekat rak, tetapi belum tentu ia pelakunya."
+    ]
+  },
+  "G-v19-detektif-harmoni-3#2": {
+    "judulKasus": "Jujur Meski Tidak Dilihat",
+    "petunjuk": [
+      "Lupi melihat uang Rp5.000 terjatuh di koridor sepi.",
+      "Tidak ada orang lain di sana."
+    ]
+  },
+  "G-v19-detektif-harmoni-3#3": {
+    "judulKasus": "Menghargai Perbedaan Cara Berpikir",
+    "petunjuk": [
+      "Koko memecahkan teka-teki dengan menggambar tabel, sedangkan Lupi memakai garis bilangan.",
+      "Keduanya menemukan jawaban benar."
+    ]
+  },
+  "G-v19-detektif-harmoni-3#4": {
+    "judulKasus": "Berani Melapor Perundungan",
+    "petunjuk": [
+      "Di sudut lapangan, seorang adik kelas dikerjai dan bukunya disembunyikan.",
+      "Kamu menyaksikannya."
+    ]
+  },
+  "G-v19-detektif-harmoni-3#5": {
+    "judulKasus": "Bekerja Sama Mengurai Masalah",
+    "petunjuk": [
+      "Teka-teki besar terdiri dari 5 petunjuk berbeda.",
+      "Setiap anggota regu memegang 1 petunjuk."
+    ]
+  },
+  "G-v19-detektif-angka-4#1": {
+    "judulKasus": "Sandi Dua Bilangan",
+    "petunjuk": [
+      "Jumlah dua bilangan adalah 30.",
+      "Selisih kedua bilangan adalah 6."
+    ]
+  },
+  "G-v19-detektif-angka-4#2": {
+    "judulKasus": "Deduksi Alibi Jam",
+    "petunjuk": [
+      "Kereta berangkat pukul 13.45.",
+      "Perjalanan ke stasiun butuh 35 menit."
+    ],
+    "labTerkait": "sd-jam"
+  },
+  "G-v19-detektif-angka-4#3": {
+    "judulKasus": "Keliling Taman Rahasia",
+    "petunjuk": [
+      "Taman berbentuk persegi punya keliling 36 meter.",
+      "Hitung luas taman tersebut."
+    ],
+    "labTerkait": "sd-bangun-ruang"
+  },
+  "G-v19-detektif-angka-4#4": {
+    "judulKasus": "Pola Angka Fibonacci Mini",
+    "petunjuk": [
+      "Kode berurutan: 2, 3, 5, 8, 13, ...",
+      "Tiap angka adalah jumlah dua angka sebelumnya."
+    ]
+  },
+  "G-v19-detektif-angka-4#5": {
+    "judulKasus": "Tebak Jumlah Kaki Hewan",
+    "petunjuk": [
+      "Di kandang ada 5 ekor ayam dan kucing.",
+      "Jumlah seluruh kaki hewan adalah 14."
+    ]
+  },
+  "G-v19-detektif-kata-4#1": {
+    "judulKasus": "Deduksi 3 Anak & 3 Hobi",
+    "petunjuk": [
+      "Rani tidak suka melukis dan tidak suka catur.",
+      "Bima suka catur.",
+      "Hobi tersisa: musik, melukis, catur."
+    ]
+  },
+  "G-v19-detektif-kata-4#2": {
+    "judulKasus": "Menemukan Makna Tersirat",
+    "petunjuk": [
+      "Catatan: 'Jejak sepatu berlumpur berhenti tepat di depan rak buku basah, sementara jendela di atasnya terbuka lebar.'",
+      "Apa dugaan paling masuk akal?"
+    ]
+  },
+  "G-v19-detektif-kata-4#3": {
+    "judulKasus": "Sandi Kata Tersembunyi",
+    "petunjuk": [
+      "Temukan nama hewan di dalam kalimat: 'Sore ini rUSAk benar pagar taman.'",
+      "Perhatikan huruf berurutan di tengah kata."
+    ]
+  },
+  "G-v19-detektif-kata-4#4": {
+    "judulKasus": "Membedakan Fakta dan Dugaan",
+    "petunjuk": [
+      "Kalimat 1: 'Ada serpihan kapur putih di dekat papan tulis.'",
+      "Kalimat 2: 'Pasti Edo yang melakukannya.'"
+    ]
+  },
+  "G-v19-detektif-kata-4#5": {
+    "judulKasus": "Teka-Teki Profesi",
+    "petunjuk": [
+      "Aku merancang jembatan dan gedung di atas kertas denah.",
+      "Aku memakai penggaris skala dan helm proyek."
+    ]
+  },
+  "G-v19-detektif-explorer-4#1": {
+    "judulKasus": "Case of the Three Boxes",
+    "petunjuk": [
+      "The key is NOT in the red box.",
+      "The blue box is completely empty.",
+      "Boxes: red, blue, green."
+    ]
+  },
+  "G-v19-detektif-explorer-4#2": {
+    "judulKasus": "Quarter Past Alibi",
+    "petunjuk": [
+      "The witness said: 'I arrived at a quarter past nine.'",
+      "Match to digital time."
+    ],
+    "labTerkait": "sd-jam"
+  },
+  "G-v19-detektif-explorer-4#3": {
+    "judulKasus": "Riddle of the Map",
+    "petunjuk": [
+      "I have cities, rivers, and roads, but no real cars or water.",
+      "Travelers fold me and read me."
+    ]
+  },
+  "G-v19-detektif-explorer-4#4": {
+    "judulKasus": "Spot the Contradiction",
+    "petunjuk": [
+      "Clue 1: 'Budi was in Surabaya at 08:00.'",
+      "Clue 2: 'The cookie disappeared in Bandung at 08:00.'"
+    ]
+  },
+  "G-v19-detektif-explorer-4#5": {
+    "judulKasus": "Science Object Clue",
+    "petunjuk": [
+      "It attracts iron nails.",
+      "It has North (N) and South (S) poles."
+    ],
+    "labTerkait": "sd-magnet"
+  },
+  "G-v19-detektif-sains-4#1": {
+    "judulKasus": "Uji Kutub Magnet Rahasia",
+    "petunjuk": [
+      "Ujung X magnet misteri menolak kutub Utara (U) magnet Koko.",
+      "Kutub sejenis selalu tolak-menolak."
+    ],
+    "labTerkait": "sd-magnet"
+  },
+  "G-v19-detektif-sains-4#2": {
+    "judulKasus": "Teka-Teki Lampu Paralel",
+    "petunjuk": [
+      "Pada rangkaian paralel, L1 dilepas tetapi L2 tetap menyala.",
+      "Sakelar utama tertutup."
+    ],
+    "labTerkait": "sd-listrik"
+  },
+  "G-v19-detektif-sains-4#3": {
+    "judulKasus": "Jejak Garam dan Pasir",
+    "petunjuk": [
+      "Bukti berupa campuran garam dan pasir halus.",
+      "Lupi ingin memisahkan garam dari pasir."
+    ]
+  },
+  "G-v19-detektif-sains-4#4": {
+    "judulKasus": "Bukti Pelangi Buatan",
+    "petunjuk": [
+      "Cahaya putih senter dilewatkan kaca prisma segitiga.",
+      "Muncul pita warna merah sampai ungu di dinding."
+    ],
+    "labTerkait": "paud-warna"
+  },
+  "G-v19-detektif-sains-4#5": {
+    "judulKasus": "Teka-Teki Rantai Makanan",
+    "petunjuk": [
+      "Di taman kota, populasi ular berkurang drastis.",
+      "Akibatnya jumlah tikus melonjak cepat."
+    ],
+    "labTerkait": "sd-alam-ekosistem"
+  },
+  "G-v19-detektif-harmoni-4#1": {
+    "judulKasus": "Menolak Menyebar Fitnah",
+    "petunjuk": [
+      "Ada catatan anonim menjelekkan seorang siswa di mading.",
+      "Tidak ada bukti sama sekali."
+    ]
+  },
+  "G-v19-detektif-harmoni-4#2": {
+    "judulKasus": "Kejujuran dalam Mengakui Ide",
+    "petunjuk": [
+      "Lupi memberi ide penting untuk memecahkan kasus.",
+      "Saat presentasi, Koko menyebut kontribusi Lupi."
+    ]
+  },
+  "G-v19-detektif-harmoni-4#3": {
+    "judulKasus": "Menghargai Bukti dalam Musyawarah",
+    "petunjuk": [
+      "Dua regu punya usul berbeda soal rute lomba kebersihan.",
+      "Regu A membawa peta jarak aman."
+    ]
+  },
+  "G-v19-detektif-harmoni-4#4": {
+    "judulKasus": "Menjaga Keamanan Data Diri",
+    "petunjuk": [
+      "Sebuah kuis daring tidak dikenal meminta nama lengkap, alamat rumah, dan foto kartu keluarga.",
+      "Apakah aman diisi?"
+    ]
+  },
+  "G-v19-detektif-harmoni-4#5": {
+    "judulKasus": "Keadilan Saat Menilai",
+    "petunjuk": [
+      "Kamu ditunjuk menjadi juri lomba poster kebersihan.",
+      "Salah satu peserta adalah sahabat dekatmu."
+    ]
+  },
+  "G-v19-detektif-angka-5#1": {
+    "judulKasus": "Kode 3 Digit Brankas",
+    "petunjuk": [
+      "Digit pertama adalah 2 kali digit ketiga.",
+      "Digit kedua adalah 0, dan jumlah ketiga digit = 9."
+    ]
+  },
+  "G-v19-detektif-angka-5#2": {
+    "judulKasus": "Jejak Kecepatan Pelari",
+    "petunjuk": [
+      "Jarak gerbang ke menara jam adalah 600 meter.",
+      "Saksi menempuhnya dalam 4 menit."
+    ]
+  },
+  "G-v19-detektif-angka-5#3": {
+    "judulKasus": "Misteri Pecahan Kue",
+    "petunjuk": [
+      "Awalnya ada 1 loyang kue utuh.",
+      "A mengambil 1/3 dan B mengambil 1/6."
+    ],
+    "labTerkait": "sd-pecahan-dapur"
+  },
+  "G-v19-detektif-angka-5#4": {
+    "judulKasus": "Volume Kotak Bukti",
+    "petunjuk": [
+      "Kotak bukti kubus punya luas alas 36 cm².",
+      "Cari panjang rusuk lalu volumenya."
+    ],
+    "labTerkait": "sd-bangun-ruang"
+  },
+  "G-v19-detektif-angka-5#5": {
+    "judulKasus": "Teka-Teki Tanggal Pertemuan",
+    "petunjuk": [
+      "Lupi patroli setiap 4 hari sekali.",
+      "Koko patroli setiap 6 hari sekali; hari ini mereka bertemu."
+    ]
+  },
+  "G-v19-detektif-kata-5#1": {
+    "judulKasus": "Deduksi Urutan Duduk",
+    "petunjuk": [
+      "4 kursi berderet dari kiri (1) ke kanan (4): Koko di ujung kiri (1).",
+      "Lupi tepat di sebelah kanan Koko, Cici di ujung kanan (4)."
+    ]
+  },
+  "G-v19-detektif-kata-5#2": {
+    "judulKasus": "Menyingkap Makna Ungkapan",
+    "petunjuk": [
+      "Laporan detektif: 'Saksi itu akhirnya angkat bicara setelah melihat bukti foto.'",
+      "Apa arti ungkapan 'angkat bicara'?"
+    ]
+  },
+  "G-v19-detektif-kata-5#3": {
+    "judulKasus": "Menilai Keandalan Informasi",
+    "petunjuk": [
+      "Pesan A: 'Katanya ada monster di gudang.'",
+      "Pesan B: 'Petugas memeriksa gudang pukul 09.00 dan menemukan kucing liar.'"
+    ]
+  },
+  "G-v19-detektif-kata-5#4": {
+    "judulKasus": "Teka-Teki Antonim Berpasangan",
+    "petunjuk": [
+      "Jika kode 'TERANG' membuka pintu dengan lawannya 'GELAP'.",
+      "Maka kode 'SEMPIT' dibuka dengan kata apa?"
+    ]
+  },
+  "G-v19-detektif-kata-5#5": {
+    "judulKasus": "Mencari Kalimat Utama Laporan",
+    "petunjuk": [
+      "Paragraf: 'Sidik jari setiap manusia memiliki pola lengkung dan pusaran yang unik. Tidak ada dua orang yang memiliki sidik jari identik persis, bahkan anak kembar sekalipun.'",
+      "Apa gagasan utamanya?"
+    ]
+  },
+  "G-v19-detektif-explorer-5#1": {
+    "judulKasus": "Three Suspects Riddle",
+    "petunjuk": [
+      "Only one child touched the trophy: Alex, Beni, or Cara.",
+      "Alex has clean hands; Cara was in the library the whole time."
+    ]
+  },
+  "G-v19-detektif-explorer-5#2": {
+    "judulKasus": "Time Difference Mystery",
+    "petunjuk": [
+      "The alarm rang at 10:15.",
+      "Lupi arrived 25 minutes later."
+    ],
+    "labTerkait": "sd-jam"
+  },
+  "G-v19-detektif-explorer-5#3": {
+    "judulKasus": "Riddle of the Shadow",
+    "petunjuk": [
+      "I follow you everywhere in the sunlight.",
+      "I disappear completely in a pitch-dark room."
+    ]
+  },
+  "G-v19-detektif-explorer-5#4": {
+    "judulKasus": "Decoding a Clue Sentence",
+    "petunjuk": [
+      "Read: 'Look beneath the tallest bookshelf near the east window.'",
+      "What does 'beneath' mean?"
+    ]
+  },
+  "G-v19-detektif-explorer-5#5": {
+    "judulKasus": "Find the Logical Fact",
+    "petunjuk": [
+      "Statement: 'If it rained heavily all night, the playground soil would be muddy this morning.'",
+      "The soil is dry and dusty."
+    ]
+  },
+  "G-v19-detektif-sains-5#1": {
+    "judulKasus": "Uji Lakmus Noda Cairan",
+    "petunjuk": [
+      "Noda cairan bening di meja bukti diuji kertas lakmus.",
+      "Lakmus merah tetap merah, lakmus biru berubah menjadi merah."
+    ],
+    "labTerkait": "smp-asam-basa"
+  },
+  "G-v19-detektif-sains-5#2": {
+    "judulKasus": "Misteri Kertas Pesan Rahasia",
+    "petunjuk": [
+      "Pesan ditulis memakai sari lemon di kertas putih lalu kering tak terlihat.",
+      "Saat dipanaskan lembut dekat lampu hangat, tulisan cokelat muncul."
+    ]
+  },
+  "G-v19-detektif-sains-5#3": {
+    "judulKasus": "Kasus Perahu Tenggelam",
+    "petunjuk": [
+      "Plastisin berbentuk bola padat tenggelam di air.",
+      "Saat dibentuk cekung seperti mangkuk/perahu, plastisin yang sama mengapung."
+    ]
+  },
+  "G-v19-detektif-sains-5#4": {
+    "judulKasus": "Teka-Teki Suara Gelas Air",
+    "petunjuk": [
+      "Tiga gelas kaca identik diisi air berbeda: Gelas A hampir penuh, Gelas C hampir kosong.",
+      "Ketiganya dipukul pelan dengan sendok."
+    ]
+  },
+  "G-v19-detektif-sains-5#5": {
+    "judulKasus": "Bukti Pelapukan Besi",
+    "petunjuk": [
+      "Gembok besi di gudang lembap penuh lapisan cokelat kemerahan rapuh.",
+      "Gembok di lemari kering tetap mengilap."
+    ]
+  },
+  "G-v19-detektif-harmoni-5#1": {
+    "judulKasus": "Menjaga Privasi Saksi",
+    "petunjuk": [
+      "Seorang siswa melaporkan perundungan secara jujur kepada guru BK.",
+      "Ia takut dibalas jika namanya disebar."
+    ]
+  },
+  "G-v19-detektif-harmoni-5#2": {
+    "judulKasus": "Menghindari Prasangka (Stereotip)",
+    "petunjuk": [
+      "Barang kelas hilang dan seseorang langsung menuduh siswa baru hanya karena ia pendiam.",
+      "Apakah sikap itu adil?"
+    ]
+  },
+  "G-v19-detektif-harmoni-5#3": {
+    "judulKasus": "Mengklarifikasi Kesalahpahaman",
+    "petunjuk": [
+      "Dua teman salah paham karena membaca potongan pesan singkat yang terpotong.",
+      "Mereka mulai saling marah."
+    ]
+  },
+  "G-v19-detektif-harmoni-5#4": {
+    "judulKasus": "Tanggung Jawab Atas Keputusan",
+    "petunjuk": [
+      "Dalam permainan investigasi, timmu salah menebak pintu pertama.",
+      "Masih ada kesempatan memeriksa ulang petunjuk."
+    ]
+  },
+  "G-v19-detektif-harmoni-5#5": {
+    "judulKasus": "Keadilan Akses Informasi",
+    "petunjuk": [
+      "Pengumuman perubahan jadwal ujian hanya ditempel di satu sudut tersembunyi.",
+      "Sebagian siswa jadi tidak tahu."
+    ]
+  },
+  "G-v19-detektif-angka-6#1": {
+    "judulKasus": "Brankas Bilangan Prima",
+    "petunjuk": [
+      "Kode terdiri dari hasil kali dua bilangan prima berbeda.",
+      "Hasil kalinya adalah 35."
+    ]
+  },
+  "G-v19-detektif-angka-6#2": {
+    "judulKasus": "Jejak Skala Peta Kota",
+    "petunjuk": [
+      "Jarak 2 pos di peta berskala 1 : 50.000 adalah 4 cm.",
+      "Berapa km jarak sebenarnya?"
+    ],
+    "labTerkait": "smp-geometri-skala"
+  },
+  "G-v19-detektif-angka-6#3": {
+    "judulKasus": "Teka-Teki Sudut Jarum Jam",
+    "petunjuk": [
+      "Piala hilang tepat pukul 03.00.",
+      "Berapa derajat sudut terkecil antara jarum jam dan jarum menit?"
+    ],
+    "labTerkait": "sd-jam"
+  },
+  "G-v19-detektif-angka-6#4": {
+    "judulKasus": "Misteri Rata-Rata Nilai",
+    "petunjuk": [
+      "Rata-rata 4 kode angka adalah 15.",
+      "Tiga angkanya adalah 12, 18, dan 14."
+    ]
+  },
+  "G-v19-detektif-angka-6#5": {
+    "judulKasus": "Peluang Kartu Petunjuk",
+    "petunjuk": [
+      "Ada 10 kartu bernomor 1 sampai 10 di amplop.",
+      "Diambil 1 kartu secara acak; cari peluang terambil bilangan kelipatan 3."
+    ]
+  },
+  "G-v19-detektif-kata-6#1": {
+    "judulKasus": "Teka-Teki Pernyataan Jujur & Bohong",
+    "petunjuk": [
+      "Kotak Emas bertulis: 'Piala ada di Kotak Perak.'",
+      "Diketahui semua tulisan di kedua kotak SALAH."
+    ]
+  },
+  "G-v19-detektif-kata-6#2": {
+    "judulKasus": "Menemukan Kalimat Ambigu",
+    "petunjuk": [
+      "Saksi menulis: 'Saya melihat anak memakai kacamata dari jendela.'",
+      "Maknanya bisa ganda."
+    ]
+  },
+  "G-v19-detektif-kata-6#3": {
+    "judulKasus": "Sandi Akrostik Puisi",
+    "petunjuk": [
+      "Baris 1–2: 'Bintang bersinar...' / 'Angin berembus...'",
+      "Baris 3–4: 'Taman senyap' / 'Untuk kita jaga'"
+    ]
+  },
+  "G-v19-detektif-kata-6#4": {
+    "judulKasus": "Mengevaluasi Kelogisan Alasan",
+    "petunjuk": [
+      "Klaim: 'Lampu taman mati karena cat bangku baru diganti biru.'",
+      "Apakah alasan ini relevan?"
+    ]
+  },
+  "G-v19-detektif-kata-6#5": {
+    "judulKasus": "Sinonim Kosakata Investigasi",
+    "petunjuk": [
+      "Kata 'investigasi' dalam laporan Kota Misteri.",
+      "Cari padanan kata bahasa Indonesianya."
+    ]
+  },
+  "G-v19-detektif-explorer-6#1": {
+    "judulKasus": "Alibi Timeline",
+    "petunjuk": [
+      "The trophy was moved between 14:00 and 14:30.",
+      "Dito's bus ticket proves he was on a bus from 13:45 to 14:40."
+    ]
+  },
+  "G-v19-detektif-explorer-6#2": {
+    "judulKasus": "Who Am I? — Invisible Force",
+    "petunjuk": [
+      "You cannot see me, but I pull apples down to the ground.",
+      "I am weaker on the Moon than on Earth."
+    ],
+    "labTerkait": "sd-alam-ekosistem"
+  },
+  "G-v19-detektif-explorer-6#3": {
+    "judulKasus": "Clue Vocabulary",
+    "petunjuk": [
+      "Evidence showed muddy footprints leading toward the north gate.",
+      "What does 'evidence' mean?"
+    ]
+  },
+  "G-v19-detektif-explorer-6#4": {
+    "judulKasus": "Elimination Puzzle",
+    "petunjuk": [
+      "Three lockers: A, B, C. The diary is NOT in A.",
+      "Locker C holds only sports balls."
+    ]
+  },
+  "G-v19-detektif-explorer-6#5": {
+    "judulKasus": "Passive Clue Sentence",
+    "petunjuk": [
+      "A hidden letter was found yesterday under a wooden bench.",
+      "Choose the accurate singular past passive sentence."
+    ]
+  },
+  "G-v19-detektif-sains-6#1": {
+    "judulKasus": "Jejak Gerhana di Foto",
+    "petunjuk": [
+      "Foto langit siang hari memperlihatkan piringan Matahari tertutup penuh oleh Bulan sehingga tampak korona.",
+      "Peristiwa apakah itu?"
+    ],
+    "labTerkait": "sd-alam-ekosistem"
+  },
+  "G-v19-detektif-sains-6#2": {
+    "judulKasus": "Teka-Teki Kabel Putus",
+    "petunjuk": [
+      "Di rangkaian paralel dua lampu (L1 dan L2) dan 1 sakelar utama, kedua lampu mati padahal kedua bohlam utuh.",
+      "Komponen mana yang terbuka/bermasalah?"
+    ],
+    "labTerkait": "sd-listrik"
+  },
+  "G-v19-detektif-sains-6#3": {
+    "judulKasus": "Misteri Berat di Bulan",
+    "petunjuk": [
+      "Sebuah batu bukti bermassa 6 kg di Bumi (g ≈ 9,8 m/s²).",
+      "Jika dibawa ke Bulan (g ≈ 1,6 m/s²), bagaimana massa dan beratnya?"
+    ],
+    "labTerkait": "sd-alam-ekosistem"
+  },
+  "G-v19-detektif-sains-6#4": {
+    "judulKasus": "Uji Massa Jenis Logam",
+    "petunjuk": [
+      "Koin bukti bermassa 54 g dan volumenya 20 cm³.",
+      "Massa jenis aluminium = 2,7 g/cm³; emas = 19,3 g/cm³."
+    ],
+    "labTerkait": "smp-forensik-detektif"
+  },
+  "G-v19-detektif-sains-6#5": {
+    "judulKasus": "Bukti Konduktor Listrik",
+    "petunjuk": [
+      "Untuk menyambungkan bel brankas yang putus, Lupi punya 3 bahan: kawat tembaga, pita karet, dan batang kaca.",
+      "Bahan mana yang menghantarkan arus?"
+    ],
+    "labTerkait": "sd-listrik"
+  },
+  "G-v19-detektif-harmoni-6#1": {
+    "judulKasus": "Etika Berinternet (Anti-Hoaks)",
+    "petunjuk": [
+      "Beredar video singkat yang dipotong sepotong sehingga kesannya seseorang bersalah.",
+      "Bagaimana sikap warga digital cerdas?"
+    ]
+  },
+  "G-v19-detektif-harmoni-6#2": {
+    "judulKasus": "Keadilan Prosedural di Sekolah",
+    "petunjuk": [
+      "Seorang siswa dituduh melanggar tata tertib.",
+      "Ia diberi kesempatan menjelaskan versinya di depan guru."
+    ]
+  },
+  "G-v19-detektif-harmoni-6#3": {
+    "judulKasus": "Kejujuran Akademik",
+    "petunjuk": [
+      "Saat lomba esai, seorang peserta tergoda menyalin tulisan orang lain dari internet lalu mengakuinya sebagai karya sendiri.",
+      "Apa nama pelanggaran etika itu?"
+    ]
+  },
+  "G-v19-detektif-harmoni-6#4": {
+    "judulKasus": "Menjaga Fasilitas Umum",
+    "petunjuk": [
+      "Di Kota Misteri ditemukan tembok museum dicoret vandal.",
+      "Warga muda berinisiatif mengecat ulang bersama pengurus."
+    ]
+  },
+  "G-v19-detektif-harmoni-6#5": {
+    "judulKasus": "Keberanian Berkata Benar",
+    "petunjuk": [
+      "Teman akrabmu keliru mencatat skor pertandingan sehingga timmu tampak menang padahal seri.",
+      "Kamu mengetahui skor aslinya."
+    ]
+  },
+  "G-v19-detektif-angka-7#1": {
+    "judulKasus": "Aljabar Umur Saksi",
+    "petunjuk": [
+      "Umur Kakak 3 kali umur Adik.",
+      "Selisih umur mereka adalah 12 tahun."
+    ]
+  },
+  "G-v19-detektif-angka-7#2": {
+    "judulKasus": "Sandi Himpunan Klub",
+    "petunjuk": [
+      "Dari 32 siswa, 20 ikut klub Sains, 18 ikut klub Detektif, dan 8 ikut keduanya.",
+      "Cari yang tidak ikut keduanya."
+    ]
+  },
+  "G-v19-detektif-angka-7#3": {
+    "judulKasus": "Perbandingan Waktu Alibi",
+    "petunjuk": [
+      "Jarak rumah ke museum 15 km.",
+      "Dengan kecepatan sepeda 20 km/jam, berapa menit perjalanan itu?"
+    ],
+    "labTerkait": "smp-forensik-detektif"
+  },
+  "G-v19-detektif-angka-7#4": {
+    "judulKasus": "Persamaan Kode Brankas",
+    "petunjuk": [
+      "Nilai x memenuhi persamaan 4x − 7 = 2x + 11.",
+      "Masukkan nilai x untuk membuka brankas."
+    ]
+  },
+  "G-v19-detektif-angka-7#5": {
+    "judulKasus": "Teka-Teki Suhu Ruang",
+    "petunjuk": [
+      "Suhu ruangan bukti turun seragam 2 °C tiap 15 menit dari 24 °C.",
+      "Kini termometer menunjukkan 16 °C; berapa menit AC menyala?"
+    ]
+  },
+  "G-v19-detektif-kata-7#1": {
+    "judulKasus": "Silogisme Kasus",
+    "petunjuk": [
+      "Premis 1: Semua kunci brankas terbuat dari baja.",
+      "Premis 2: Benda Z terbuat dari kayu."
+    ]
+  },
+  "G-v19-detektif-kata-7#2": {
+    "judulKasus": "Analisis Kesaksian Kontradiktif",
+    "petunjuk": [
+      "Saksi X: 'Saya melihat bayangan pelaku di sisi timur pukul 07.00 pagi.'",
+      "Matahari pukul 07.00 berada di timur."
+    ]
+  },
+  "G-v19-detektif-kata-7#3": {
+    "judulKasus": "Sandi Kata Berpola",
+    "petunjuk": [
+      "Pasangan contoh: KOTA → ATOK dan BUKU → UKUB.",
+      "Terapkan pola pembalikan yang sama untuk kata PETA."
+    ]
+  },
+  "G-v19-detektif-kata-7#4": {
+    "judulKasus": "Membedakan Fakta, Opini, dan Inferensi",
+    "petunjuk": [
+      "Kalimat: 'Karena lantai dekat dispenser basah dan ada gelas terguling, kemungkinan seseorang baru saja menumpahkan air.'",
+      "Termasuk jenis apakah kalimat itu?"
+    ]
+  },
+  "G-v19-detektif-kata-7#5": {
+    "judulKasus": "Menyunting Laporan Investigasi",
+    "petunjuk": [
+      "Kalimat: 'Setelah di periksa dengan teliti, ternyata kunci itu tertinggal di dalam laci.'",
+      "Temukan kesalahan ejaannya."
+    ]
+  },
+  "G-v19-detektif-explorer-7#1": {
+    "judulKasus": "Deduction of Four Lockers",
+    "petunjuk": [
+      "Lockers 1–4 hold a map, key, lens, and badge.",
+      "The key is in Locker 2; the map is in an odd-numbered locker greater than 1."
+    ]
+  },
+  "G-v19-detektif-explorer-7#2": {
+    "judulKasus": "Identifying Suspect by Clue",
+    "petunjuk": [
+      "Witness: 'The person who borrowed the lens was wearing glasses and carrying a blue notebook.'",
+      "Only Nanda fits both traits."
+    ]
+  },
+  "G-v19-detektif-explorer-7#3": {
+    "judulKasus": "Meaning in Context",
+    "petunjuk": [
+      "'Detective Koko scrutinized the fingerprint under a bright magnifier.'",
+      "Guess the meaning of 'scrutinized'."
+    ]
+  },
+  "G-v19-detektif-explorer-7#4": {
+    "judulKasus": "Conditional Case Check",
+    "petunjuk": [
+      "Soil near the gate was wet and muddy.",
+      "Test the Type 2 conditional hypothesis about muddy shoes."
+    ]
+  },
+  "G-v19-detektif-explorer-7#5": {
+    "judulKasus": "Short Scientific Mystery",
+    "petunjuk": [
+      "'The unknown liquid turned blue litmus paper red and tasted like lemon.'",
+      "What kind of substance is it?"
+    ],
+    "labTerkait": "smp-asam-basa"
+  },
+  "G-v19-detektif-sains-7#1": {
+    "judulKasus": "Forensik Massa Jenis Logam",
+    "petunjuk": [
+      "Batang bukti bermassa 158 g dicelup ke gelas ukur: air naik dari 40 ml menjadi 60 ml.",
+      "Tentukan jenis logamnya (Al 2,7; Fe 7,9; Cu 8,9 g/cm³)."
+    ],
+    "labTerkait": "smp-forensik-detektif"
+  },
+  "G-v19-detektif-sains-7#2": {
+    "judulKasus": "Identifikasi Larutan pH",
+    "petunjuk": [
+      "Tiga botol tak berlabel: cuka (pH 3), air murni (pH 7), air sabun (pH 10).",
+      "Sampel X tidak mengubah warna lakmus merah maupun biru."
+    ],
+    "labTerkait": "smp-asam-basa"
+  },
+  "G-v19-detektif-sains-7#3": {
+    "judulKasus": "Kromatografi Tinta Surat",
+    "petunjuk": [
+      "Tinta spidol hitam dari surat rahasia diuji pada kertas saring dicelup sedikit air.",
+      "Muncul pita warna biru, kuning, dan merah terpisah."
+    ]
+  },
+  "G-v19-detektif-sains-7#4": {
+    "judulKasus": "Teka-Teki Kalor & Es",
+    "petunjuk": [
+      "Dua balok es identik ditaruh di piring logam dan piring kayu pada suhu ruang sama.",
+      "Es di piring logam mencair jauh lebih cepat."
+    ]
+  },
+  "G-v19-detektif-sains-7#5": {
+    "judulKasus": "Jejak Fotosintesis Daun",
+    "petunjuk": [
+      "Sebagian permukaan daun ditutup kertas aluminium seharian lalu diuji iodin.",
+      "Bagian tertutup tidak berubah biru kehitaman."
+    ]
+  },
+  "G-v19-detektif-harmoni-7#1": {
+    "judulKasus": "Etika Verifikasi Sumber",
+    "petunjuk": [
+      "Sebelum menerbitkan artikel investigasi di majalah dinding sekolah, tim redaksi mengecek kebenaran 2 narasumber berbeda.",
+      "Mengapa penting?"
+    ]
+  },
+  "G-v19-detektif-harmoni-7#2": {
+    "judulKasus": "Kejujuran Data Percobaan",
+    "petunjuk": [
+      "Hasil eksperimen lab ternyata berbeda dari dugaan awal kelompok.",
+      "Apakah angka hasil boleh diubah agar sesuai dugaan?"
+    ]
+  },
+  "G-v19-detektif-harmoni-7#3": {
+    "judulKasus": "Menjaga Ruang Digital Aman",
+    "petunjuk": [
+      "Seorang teman mengajak meretas akun media sosial siswa lain sebagai 'candaan'.",
+      "Bagaimana sikap tegas warga negara patuh hukum?"
+    ]
+  },
+  "G-v19-detektif-harmoni-7#4": {
+    "judulKasus": "Keadilan Hukum untuk Semua",
+    "petunjuk": [
+      "Aturan tata tertib berlaku sama bagi pengurus OSIS maupun siswa biasa.",
+      "Prinsip negara hukum apa yang tercermin?"
+    ]
+  },
+  "G-v19-detektif-harmoni-7#5": {
+    "judulKasus": "Menyelesaikan Konflik Tanpa Kekerasan",
+    "petunjuk": [
+      "Dua kelompok suporter lomba sekolah mulai bersitegang akibat keputusan wasit.",
+      "Bagaimana peran detektif pendamai?"
+    ]
+  },
+  "G-v19-detektif-angka-8#1": {
+    "judulKasus": "Jejak Pythagoras di Denah",
+    "petunjuk": [
+      "Pelaku berjalan 9 meter ke utara lalu 12 meter ke timur dari tiang bendera.",
+      "Hitung jarak garis lurus terpendeknya."
+    ],
+    "labTerkait": "smp-geometri-skala"
+  },
+  "G-v19-detektif-angka-8#2": {
+    "judulKasus": "Sandi Sistem Persamaan",
+    "petunjuk": [
+      "Harga 2 kaca pembesar + 1 senter = Rp85.000.",
+      "Harga 1 kaca pembesar + 1 senter = Rp55.000."
+    ]
+  },
+  "G-v19-detektif-angka-8#3": {
+    "judulKasus": "Pola Sandi Aritmetika",
+    "petunjuk": [
+      "Nomor seri kartu petunjuk: 7, 11, 15, 19, ...",
+      "Cari nomor kartu ke-10."
+    ]
+  },
+  "G-v19-detektif-angka-8#4": {
+    "judulKasus": "Peluang Kunci Ganda",
+    "petunjuk": [
+      "Sebuah koin dan sebuah dadu 6 sisi dilempar sekali dalam uji peluang.",
+      "Cari peluang muncul Angka (A) dan mata dadu genap."
+    ]
+  },
+  "G-v19-detektif-angka-8#5": {
+    "judulKasus": "Statistika Tinggi Saksi",
+    "petunjuk": [
+      "Tinggi 5 orang saksi (cm): 155, 160, 158, 162, 165.",
+      "Tentukan jangkauan (range) dan mediannya."
+    ]
+  },
+  "G-v19-detektif-kata-8#1": {
+    "judulKasus": "Mendeteksi Sesat Pikir (Fallacy)",
+    "petunjuk": [
+      "Klaim: 'Setiap kali saya memakai kaus hijau, tim sekolah menang. Jadi kaus hijau pasti membuat tim menang.'",
+      "Kesalahan logika apakah ini?"
+    ]
+  },
+  "G-v19-detektif-kata-8#2": {
+    "judulKasus": "Analisis Alibi Tertulis",
+    "petunjuk": [
+      "Catatan: 'Pukul 19.30 listrik seluruh gedung padam, namun saksi mengaku membaca buku cetak di ruang gelap tanpa lampu maupun senter.'",
+      "Di mana kejanggalannya?"
+    ]
+  },
+  "G-v19-detektif-kata-8#3": {
+    "judulKasus": "Membedakan Sumber Primer & Sekunder",
+    "petunjuk": [
+      "Sumber 1: Rekaman catatan asli petugas jaga saat kejadian.",
+      "Sumber 2: Cerita ulang dari teman yang mendengar dari orang lain."
+    ]
+  },
+  "G-v19-detektif-kata-8#4": {
+    "judulKasus": "Sandi Kata Bertingkat",
+    "petunjuk": [
+      "Setiap huruf vokal (A,I,U,E,O) diganti angka 1,2,3,4,5.",
+      "Pecahkan pesan: 'K3NC2 B5L1'."
+    ]
+  },
+  "G-v19-detektif-kata-8#5": {
+    "judulKasus": "Kalimat Simpulan Deduktif",
+    "petunjuk": [
+      "Semua cairan pH di bawah 7 bersifat asam. Sampel K memiliki pH 3,5.",
+      "Tarik simpulan deduktifnya."
+    ],
+    "labTerkait": "smp-asam-basa"
+  },
+  "G-v19-detektif-explorer-8#1": {
+    "judulKasus": "Forensic Density Case",
+    "petunjuk": [
+      "Evidence: mass = 44.5 g, volume = 5 cm³.",
+      "Copper density = 8.9 g/cm³; Iron = 7.9 g/cm³."
+    ],
+    "labTerkait": "smp-forensik-detektif"
+  },
+  "G-v19-detektif-explorer-8#2": {
+    "judulKasus": "Spotting the Lie",
+    "petunjuk": [
+      "Only ONE of three statements is true: A says 'B did it'; B says 'C did it'; C says 'B is lying.'",
+      "Test each assumption carefully!"
+    ]
+  },
+  "G-v19-detektif-explorer-8#3": {
+    "judulKasus": "Inference from Reading",
+    "petunjuk": [
+      "'Despite the locked windows, fine garden soil was found near the back door, whose latch was slightly bent.'",
+      "Where did entry likely happen?"
+    ]
+  },
+  "G-v19-detektif-explorer-8#4": {
+    "judulKasus": "Grammar in Case Reports",
+    "petunjuk": [
+      "Event 1: Someone turned off the lights.",
+      "Event 2: Detective Koko reached the room afterward."
+    ]
+  },
+  "G-v19-detektif-explorer-8#5": {
+    "judulKasus": "Understanding 'Alibi'",
+    "petunjuk": [
+      "Suspect shows a timestamped ticket from another city.",
+      "Identify what this investigative term means."
+    ]
+  },
+  "G-v19-detektif-sains-8#1": {
+    "judulKasus": "Uji pH Noda Forensik",
+    "petunjuk": [
+      "Noda cair pada kain bukti menaikkan warna indikator universal menjadi biru tua (pH 10).",
+      "Tiga tersangka memegang: jus jeruk (pH 3), air mineral (pH 7), detergen cair (pH 10)."
+    ],
+    "labTerkait": "smp-asam-basa"
+  },
+  "G-v19-detektif-sains-8#2": {
+    "judulKasus": "Analisis Tuas Pintu Brankas",
+    "petunjuk": [
+      "Tuas pembuka brankas punya panjang lengan kuasa 80 cm dan lengan beban 20 cm.",
+      "Hitung keuntungan mekanisnya."
+    ],
+    "labTerkait": "smp-fisika-kuantitatif"
+  },
+  "G-v19-detektif-sains-8#3": {
+    "judulKasus": "Forensik Tekanan Jejak Kaki",
+    "petunjuk": [
+      "Dua orang bermassa sama (50 kg) berjalan di tanah lunak: Orang A bersepatu hak runcing kecil, Orang B bersepatu kets alas lebar.",
+      "Jejak siapa lebih dalam?"
+    ]
+  },
+  "G-v19-detektif-sains-8#4": {
+    "judulKasus": "Misteri Cermin Cembung Lorong",
+    "petunjuk": [
+      "Di tikungan koridor museum dipasang cermin cembung agar penjaga melihat area luas.",
+      "Bagaimana sifat bayangan pada cermin cembung?"
+    ]
+  },
+  "G-v19-detektif-sains-8#5": {
+    "judulKasus": "Kasus Gema Sonar",
+    "petunjuk": [
+      "Alat pengukur jarak ultrasonik di terowongan mengirim sinyal bunyi (v = 340 m/s) dan menerima pantulan setelah 0,5 detik.",
+      "Berapa jarak dinding terowongan?"
+    ]
+  },
+  "G-v19-detektif-harmoni-8#1": {
+    "judulKasus": "Etika Pengumpulan Bukti",
+    "petunjuk": [
+      "Seorang siswa ingin membuktikan temannya mencontek dengan diam-diam membuka tas dan ponsel pribadi temannya tanpa izin.",
+      "Apakah cara itu dibenarkan?"
+    ]
+  },
+  "G-v19-detektif-harmoni-8#2": {
+    "judulKasus": "Menolak Main Hakim Sendiri",
+    "petunjuk": [
+      "Sekelompok anak memarahi dan menyudutkan seorang terduga sebelum guru memeriksa fakta.",
+      "Mengapa main hakim sendiri berbahaya?"
+    ]
+  },
+  "G-v19-detektif-harmoni-8#3": {
+    "judulKasus": "Kritis Terhadap Disinformasi",
+    "petunjuk": [
+      "Sebuah berita daring memakai judul provokatif, tidak mencantumkan nama penulis, dan meminta segera disebarkan.",
+      "Ciri apakah itu?"
+    ]
+  },
+  "G-v19-detektif-harmoni-8#4": {
+    "judulKasus": "Transparansi Hasil Musyawarah",
+    "petunjuk": [
+      "Panitia lomba menuliskan rincian kriteria penilaian di papan pengumuman sebelum lomba dimulai.",
+      "Apa manfaat transparansi ini?"
+    ]
+  },
+  "G-v19-detektif-harmoni-8#5": {
+    "judulKasus": "Integritas Saat Diberi Wewenang",
+    "petunjuk": [
+      "Sebagai petugas pengawas ketertiban kelas, kamu mencatat keterlambatan secara objektif termasuk jika teman akrabmu terlambat.",
+      "Nilai apa yang kamu pegang?"
+    ]
+  },
+  "G-v19-detektif-angka-9#1": {
+    "judulKasus": "Kode Fungsi Kuadrat",
+    "petunjuk": [
+      "Brankas terbuka oleh dua akar persamaan kuadrat x² − 9x + 20 = 0.",
+      "Cari kedua nilai x."
+    ]
+  },
+  "G-v19-detektif-angka-9#2": {
+    "judulKasus": "Deduksi Bayangan Kesebangunan",
+    "petunjuk": [
+      "Foto bukti: Tiang 2 m berbayangan 1,5 m; di sampingnya sosok pelaku berbayangan 1,2 m.",
+      "Hitung tinggi pelaku."
+    ],
+    "labTerkait": "smp-forensik-detektif"
+  },
+  "G-v19-detektif-angka-9#3": {
+    "judulKasus": "Kombinasi Pin Rahasia",
+    "petunjuk": [
+      "Pin 2 huruf diambil dari 4 huruf berbeda {K, O, L, P} tanpa pengulangan.",
+      "Berapa banyak susunan pin berbeda yang mungkin?"
+    ]
+  },
+  "G-v19-detektif-angka-9#4": {
+    "judulKasus": "Peluang Ganda di Kasus",
+    "petunjuk": [
+      "Di kotak ada 3 kunci emas dan 2 kunci perak.",
+      "Diambil 1 kunci lalu dikembalikan, kemudian diambil lagi; berapa peluang keduanya emas?"
+    ]
+  },
+  "G-v19-detektif-angka-9#5": {
+    "judulKasus": "Rata-Rata Kecepatan Pulang-Pergi",
+    "petunjuk": [
+      "Mobil bukti melaju 60 km ke kota tetangga dengan kecepatan 60 km/jam (1 jam), lalu pulang 60 km dengan kecepatan 30 km/jam (2 jam).",
+      "Hitung kecepatan rata-rata total!"
+    ]
+  },
+  "G-v19-detektif-kata-9#1": {
+    "judulKasus": "Evaluasi Argumen Toulmin",
+    "petunjuk": [
+      "Klaim: 'Tersangka B tidak mungkin memanjat pagar.' Data: 'Ketinggian pagar 3 meter dan kaki B sedang digips.'",
+      "Apa unsur penjelasnya?"
+    ]
+  },
+  "G-v19-detektif-kata-9#2": {
+    "judulKasus": "Mendeteksi Generalisasi Tergesa-gesa",
+    "petunjuk": [
+      "Klaim: 'Dua siswa kelas 9 lupa mengembalikan buku, jadi seluruh siswa kelas 9 tidak disiplin.'",
+      "Kesalahan penalaran apakah itu?"
+    ]
+  },
+  "G-v19-detektif-kata-9#3": {
+    "judulKasus": "Analisis Koherensi Bukti Teks",
+    "petunjuk": [
+      "Dokumen A ditulis tanggal 30 Februari 2026.",
+      "Mengapa dokumen ini langsung dicurigai palsu?"
+    ]
+  },
+  "G-v19-detektif-kata-9#4": {
+    "judulKasus": "Membedakan Korelasi dan Kausalitas",
+    "petunjuk": [
+      "Data kota: 'Penjualan es krim dan jumlah pengunjung kolam renang sama-sama naik tajam di bulan kemarau.'",
+      "Apakah makan es krim menyebabkan orang berenang?"
+    ]
+  },
+  "G-v19-detektif-kata-9#5": {
+    "judulKasus": "Struktur Laporan Investigasi Objektif",
+    "petunjuk": [
+      "Laporan harus dimulai dari konteks kasus dan bukti terukur.",
+      "Simpulan hanya ditarik setelah analisis fakta."
+    ]
+  },
+  "G-v19-detektif-explorer-9#1": {
+    "judulKasus": "Classic 3-Box Label Puzzle",
+    "petunjuk": [
+      "Three sealed boxes are ALL mislabeled: 'Apples', 'Oranges', 'Mixed'.",
+      "You draw 1 fruit from the box labeled 'Mixed' and get an Apple."
+    ]
+  },
+  "G-v19-detektif-explorer-9#2": {
+    "judulKasus": "Critical Reading: Correlation",
+    "petunjuk": [
+      "'Although ice cream sales and sunburns rise together in summer, ice cream does not cause sunburn.'",
+      "What is the writer warning against?"
+    ]
+  },
+  "G-v19-detektif-explorer-9#3": {
+    "judulKasus": "Forensic pH & Circuit Clue",
+    "petunjuk": [
+      "'The alarm failed because the main fuse melted when current exceeded 5 A.'",
+      "What caused the fuse to melt?"
+    ],
+    "labTerkait": "smp-fisika-kuantitatif"
+  },
+  "G-v19-detektif-explorer-9#4": {
+    "judulKasus": "Grammar: Inversion & Deduction",
+    "petunjuk": [
+      "The safe lock shows zero scratch marks.",
+      "Express strong past certainty using 'must have + V3'."
+    ]
+  },
+  "G-v19-detektif-explorer-9#5": {
+    "judulKasus": "Evaluating Source Credibility",
+    "petunjuk": [
+      "A viral claim has no author or references.",
+      "Compare it with official peer-reviewed science sources."
+    ]
+  },
+  "G-v19-detektif-sains-9#1": {
+    "judulKasus": "Forensik Rangkaian & Hukum Ohm",
+    "petunjuk": [
+      "Sebuah bel alarm berhambatan 6 Ω dipasang pada baterai 12 V.",
+      "Sekering putus jika arus melebihi 3 A; apakah sekering putus?"
+    ],
+    "labTerkait": "smp-fisika-kuantitatif"
+  },
+  "G-v19-detektif-sains-9#2": {
+    "judulKasus": "Forensik DNA Sederhana",
+    "petunjuk": [
+      "Dalam biologi modern, analisis profil DNA digunakan untuk mencocokkan sampel biologis secara sangat akurat.",
+      "Di bagian sel mana DNA utama tersimpan?"
+    ]
+  },
+  "G-v19-detektif-sains-9#3": {
+    "judulKasus": "Identifikasi Gas Tak Berwarna",
+    "petunjuk": [
+      "Gas hasil reaksi di tabung bukti dialirkan ke air kapur jernih (Ca(OH)₂).",
+      "Air kapur langsung berubah keruh putih."
+    ],
+    "labTerkait": "smp-asam-basa"
+  },
+  "G-v19-detektif-sains-9#4": {
+    "judulKasus": "Uji Elektromagnetik",
+    "petunjuk": [
+      "Lilitan kawat berarus listrik yang dililitkan pada paku besi mampu menarik klip baja.",
+      "Jika arus baterai diputus, sifat kemagnetannya hilang."
+    ],
+    "labTerkait": "sd-magnet"
+  },
+  "G-v19-detektif-sains-9#5": {
+    "judulKasus": "Reaksi Netralisasi Tumpahan",
+    "petunjuk": [
+      "Tumpahan cuka asam (pH 3) di lantai laboratorium dinetralkan dengan larutan basa lemah baking soda.",
+      "Hasil utama reaksi asam + basa adalah apa?"
+    ],
+    "labTerkait": "smp-asam-basa"
+  },
+  "G-v19-detektif-harmoni-9#1": {
+    "judulKasus": "Etika Kecerdasan Buatan & Deepfake",
+    "petunjuk": [
+      "Saat ini foto dan suara seseorang bisa direkayasa AI (deepfake) seolah berkata hal yang tidak pernah diucapkan.",
+      "Apa sikap warga digital kritis?"
+    ]
+  },
+  "G-v19-detektif-harmoni-9#2": {
+    "judulKasus": "Integritas & Antikorupsi Sejak Dini",
+    "petunjuk": [
+      "Bendahara panitia menemukan kelebihan uang kembalian Rp50.000 dari nota belanja kegiatan sekolah.",
+      "Apa tindakan berintegritas yang benar?"
+    ]
+  },
+  "G-v19-detektif-harmoni-9#3": {
+    "judulKasus": "Hak Privasi & Perlindungan Data Pribadi",
+    "petunjuk": [
+      "Undang-Undang Perlindungan Data Pribadi melindungi data warga negara.",
+      "Mengapa menyebarkan alamat rumah dan nomor HP orang lain (doxing) adalah pelanggaran serius?"
+    ]
+  },
+  "G-v19-detektif-harmoni-9#4": {
+    "judulKasus": "Menjunjung Kebenaran Ilmiah",
+    "petunjuk": [
+      "Dalam debat publik sekolah, satu pihak memakai data resmi BPS dan jurnal, pihak lain hanya menyerang pribadi lawan bicara (ad hominem).",
+      "Mengapa argumen berbasis data lebih bermartabat?"
+    ]
+  },
+  "G-v19-detektif-harmoni-9#5": {
+    "judulKasus": "Tanggung Jawab Kolektif Penegakan Keadilan",
+    "petunjuk": [
+      "Koko dan Lupi menutup kasus Kota Misteri bukan untuk mempermalukan siapa pun, melainkan memulihkan keamanan piala dan edukasi bersama.",
+      "Apa makna keadilan restoratif di sekolah?"
+    ]
+  }
+}

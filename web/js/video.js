@@ -1,117 +1,169 @@
-// Pemutar Video Interaktif "Hitung bersama Koko" (48 dtk, 6 segmen, subtitle VTT, mode jeda sebelum jawaban).
-import { $, $$, esc, beep } from './ui.js';
+// Satu sumber waktu untuk teks, pertanyaan, dan jeda enam adegan.
+import { $, beep, stopVoice, settings } from './ui.js';
 import { ico } from './icons.js';
 
-const VIDEO_SEGMENTS = [
-  { start: 0, pauseAt: 4.8, answerAt: 5.12, title: 'Galaksi', q: '2 bintang + 3 bintang = ?', opsi: ['4', '5', '6'], kunci: '5' },
-  { start: 8, pauseAt: 12.8, answerAt: 13.12, title: 'Laut', q: '3 gelembung + 1 gelembung = ?', opsi: ['3', '4', '5'], kunci: '4' },
-  { start: 16, pauseAt: 20.8, answerAt: 21.12, title: 'Rimba', q: '1 daun + 2 daun = ?', opsi: ['2', '3', '4'], kunci: '3' },
-  { start: 24, pauseAt: 28.8, answerAt: 29.12, title: 'Es', q: '4 kristal + 2 kristal = ?', opsi: ['5', '6', '7'], kunci: '6' },
-  { start: 32, pauseAt: 36.8, answerAt: 37.12, title: 'Surya', q: '2 mentari + 2 mentari = ?', opsi: ['3', '4', '5'], kunci: '4' },
-  { start: 40, pauseAt: 44.8, answerAt: 45.12, title: 'Nusantara', q: '2 angklung + 1 angklung = ?', opsi: ['2', '3', '4'], kunci: '3' },
-];
+const videoScenes = [
+  ['Galaksi', 'bintang', 2, 3, 'Ayo, kita hitung bersama!'],
+  ['Laut', 'gelembung', 3, 1],
+  ['Rimba', 'daun', 1, 2],
+  ['Es', 'kristal', 4, 2, 'Pelan-pelan, ya!'],
+  ['Surya', 'mentari', 2, 2],
+  ['Nusantara', 'angklung', 2, 1],
+].map(([world, noun, x, y, intro], i) => {
+  const answer = x + y;
+  const options = [answer - 1, answer, answer + 1];
+  const offset = [1, 0, 2, 0, 2, 1][i];
+  return {world, answer, intro, start: i * 8, options: options.slice(offset).concat(options.slice(0, offset)),
+    question: `${x} ${noun} ditambah ${y} lagi. Berapa semuanya?`,
+    result: `${x} + ${y} = ${answer} ${noun}.${i === 5 ? ' Kamu hebat!' : ''}`};
+});
 
 export function openKokoVideo() {
-  let d = document.getElementById('videoDialog');
-  if (!d) {
-    d = document.createElement('dialog');
-    d.id = 'videoDialog';
-    d.setAttribute('aria-labelledby', 'videoTitle');
-    document.body.append(d);
-  }
+  if ($('#videoDialog')?.open) return;
+  stopVoice();
+  window.KokoBgm?.pause();
+  const d = document.createElement('dialog');
+  d.id = 'videoDialog';
+  d.className = 'videoDialog';
+  d.setAttribute('aria-labelledby', 'videoTitle');
   d.innerHTML = `
-    <div class="row">
-      <h2 id="videoTitle">Hitung bersama Koko</h2>
-      <button class="round" type="button" id="xVideo" aria-label="Tutup">${ico('x')}</button>
-    </div>
-    <p class="videoLead">Tonton 6 dunia belajar. Mode interaktif akan menjeda sebelum jawaban muncul.</p>
-    <div class="videoShell">
-      <video id="kokoVid" controls playsinline preload="metadata" aria-label="Video Hitung bersama Koko">
-        <source src="./assets/Hitung-bersama-Koko.mp4" type="video/mp4" />
-        <track kind="captions" srclang="id" label="Bahasa Indonesia" src="./assets/Hitung-bersama-Koko.vtt" default />
+    <div class="row"><h2 id="videoTitle">Hitung bersama Koko</h2>
+      <button class="round" type="button" id="closeVid" aria-label="Tutup video">${ico('x')}</button></div>
+    <div class="videoLayout">
+      <video id="kokoVideo" controls playsinline preload="metadata" aria-label="Enam latihan penjumlahan">
+        <source src="./assets/Hitung-bersama-Koko.mp4" type="video/mp4">
+        <track kind="captions" srclang="id" label="Indonesia" src="./assets/Hitung-bersama-Koko.vtt">
       </video>
-      <div id="videoQuiz" class="videoQuiz" hidden></div>
-    </div>
-    <div class="videoControls">
-      <label class="switch"><input type="checkbox" id="interactiveVid" checked /><span>Mode interaktif (jeda sebelum jawaban)</span></label>
-      <div class="videoBtns">
-        <button type="button" class="btn soft" id="vidReplay">${ico('rotate-ccw', 18)} Ulangi</button>
-        <button type="button" class="btn primary" id="vidSkip">${ico('arrow-right', 18)} Lewati segmen</button>
+      <div class="lessonPanel">
+        <strong id="vidChapter"></strong>
+        <button class="textBtn" id="vidUnmute" type="button" hidden>Nyalakan suara</button>
+        <p id="lessonCaption" aria-live="off"></p>
+        <div id="videoQuizBar" role="status"></div>
+        <div id="videoQuiz" hidden></div>
+        <div class="videoControls">
+          <button type="button" class="btn soft" id="vidText" aria-pressed="true">Teks</button>
+          <button type="button" class="btn soft" id="vidInteractive" aria-pressed="false">Kuis</button>
+          <button type="button" class="btn soft" id="vidRestart">Ulangi</button>
+          <button type="button" class="btn soft" id="vidSkip">Lanjut</button>
+        </div>
       </div>
-    </div>
-    <p id="vidNote" role="status" class="videoNote"></p>
-  `;
-  const vid = $('#kokoVid', d);
-  const quizBox = $('#videoQuiz', d);
-  const note = $('#vidNote', d);
-  const inter = $('#interactiveVid', d);
-  const asked = new Set();
-
-  const resumeAudio = () => window.KokoBgm?.resume?.();
-  const close = () => {
-    vid.pause();
-    d.close();
-    resumeAudio();
+    </div>`;
+  document.body.append(d);
+  const vid = $('#kokoVideo',d), quiz = $('#videoQuiz',d), note = $('#videoQuizBar',d);
+  const caption = $('#lessonCaption',d), chapter = $('#vidChapter',d);
+  const text = $('#vidText',d), interactive = $('#vidInteractive',d);
+  const skip = $('#vidSkip',d);
+  let loop = 0, index = -1, asked = -1, showing = false, withQuiz = false, withText = true;
+  const opts = settings();
+  vid.muted = !!opts.focus || opts.voice === false || level19('voice') === 0;
+  vid.volume = level19('voice') / 100 || 0.8;
+  const unmute = $('#vidUnmute', d);
+  vid.onvolumechange = () => { unmute.hidden = !vid.muted && vid.volume > 0; };
+  vid.onvolumechange();
+  unmute.onclick = () => {
+    vid.muted = false;
+    if (!vid.volume) vid.volume = 0.8;
   };
-  $('#xVideo', d).onclick = close;
-  d.onclose = resumeAudio;
-  d.onclick = (e) => {
-    if (e.target === d) {
-      const r = d.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-        close();
+  const nativeCaptions = () => vid.textTracks[0]?.mode === 'showing';
+  function draw() {
+    const i = Math.min(5, Math.floor(vid.currentTime / 8));
+    const scene = videoScenes[i];
+    const elapsed = vid.currentTime - scene.start;
+    if (index !== i) {
+      index = i;
+      asked = -1;
+      chapter.textContent = `${i + 1} / 6  ·  ${scene.world}`;
+      note.textContent = withQuiz ? 'Kuis AKTIF · Tebak sebelum melihat jawaban.' : '';
+      skip.textContent = i === 5 ? 'Selesai' : 'Lanjut';
     }
-  };
-  vid.onplay = () => window.KokoBgm?.pause?.();
-  vid.onerror = () => {
-    note.textContent = 'Video belum bisa diputar di perangkat ini. Kamu tetap bisa melanjutkan semua latihan di aplikasi.';
-  };
-  vid.ontimeupdate = () => {
-    if (!inter.checked || vid.paused) return;
-    const t = vid.currentTime;
-    const segIdx = VIDEO_SEGMENTS.findIndex((s) => t >= s.pauseAt && t < s.answerAt && !asked.has(s.start));
-    if (segIdx < 0) return;
-    const seg = VIDEO_SEGMENTS[segIdx];
-    asked.add(seg.start);
-    vid.pause();
-    quizBox.hidden = false;
-    quizBox.innerHTML = `
-      <b>${esc(seg.title)} · ${esc(seg.q)}</b>
-      <div class="answers three">${seg.opsi.map((o) => `<button type="button" data-vq="${esc(o)}">${esc(o)}</button>`).join('')}</div>
-    `;
-    $$('[data-vq]', quizBox).forEach((btn) => {
-      btn.onclick = () => {
-        const ok = btn.dataset.vq === seg.kunci;
-        beep(ok);
-        if (typeof bgmPlayVoice === 'function') bgmPlayVoice(ok ? 'tepat' : 'coba');
-        note.textContent = ok
-          ? `Tepat! Jawabannya ${seg.kunci}. Lanjut menonton pembahasannya.`
-          : `Hampir tepat! Coba lihat pembahasannya (${seg.kunci}).`;
-        quizBox.hidden = true;
-        vid.currentTime = seg.answerAt;
-        vid.play().catch(() => {});
-      };
+    const line = elapsed >= 5.12 ? scene.result :
+      scene.intro && elapsed < (i === 0 ? 3.8 : 2.5) ? scene.intro : scene.question;
+    if (caption.textContent !== line) caption.textContent = line;
+    caption.hidden = !withText || nativeCaptions() || showing;
+    if (withQuiz && !vid.paused && !vid.seeking && asked !== i && elapsed >= 4.45 && elapsed < 5.12) {
+      asked = i;
+      vid.pause();
+      showing = true;
+      caption.hidden = true;
+      note.textContent = scene.question;
+      quiz.hidden = false;
+      quiz.innerHTML = scene.options.map(n => `<button type="button" class="btn soft" data-ans="${n}">${n}</button>`).join('');
+      $('[data-ans]', quiz).focus({preventScroll: true});
+    }
+  }
+  function resetQuiz() {
+    showing = false;
+    quiz.hidden = true;
+    quiz.replaceChildren();
+  }
+  function play() {
+    vid.play().catch(err => {
+      if (err.name !== 'AbortError') note.textContent = 'Ketuk putar. Jika video belum tersedia, buka versi lengkap dengan folder aset.';
     });
+  }
+  function tick() {
+    draw();
+    if (!vid.paused && d.open) loop = requestAnimationFrame(tick);
+  }
+  vid.onplay = () => {
+    if (showing) { resetQuiz(); note.textContent = ''; }
+    cancelAnimationFrame(loop);
+    tick();
   };
-  $('#vidReplay', d).onclick = () => {
-    asked.clear();
-    quizBox.hidden = true;
-    note.textContent = '';
-    vid.currentTime = 0;
-    vid.play().catch(() => {});
+  vid.onpause = () => cancelAnimationFrame(loop);
+  vid.ontimeupdate = draw;
+  vid.onseeking = () => {
+    if (showing) { resetQuiz(); note.textContent = ''; }
+    if (vid.currentTime % 8 < 4.45) asked = -1;
   };
-  $('#vidSkip', d).onclick = () => {
-    quizBox.hidden = true;
-    const cur = vid.currentTime;
-    const next = VIDEO_SEGMENTS.find((s) => s.start > cur + 0.5);
-    if (next) {
-      vid.currentTime = next.start;
-      vid.play().catch(() => {});
-    } else {
-      close();
-    }
+  vid.onseeked = draw;
+  vid.textTracks.onchange = draw;
+  vid.onended = () => { note.textContent = 'Enam dunia selesai. Mau menghitung lagi?'; };
+  $('source', vid).onerror = () => { note.textContent = 'Video belum tersedia. Buka aplikasi lengkap beserta asetnya.'; };
+  quiz.onclick = e => {
+    const button = e.target.closest('[data-ans]');
+    if (!button || !showing) return;
+    const scene = videoScenes[index];
+    const correct = Number(button.dataset.ans) === scene.answer;
+    if (!vid.muted) beep(correct);
+    resetQuiz();
+    note.textContent = correct ? 'Tepat sekali!' : 'Yuk, hitung lagi bersama Koko.';
+    vid.currentTime = scene.start + 5.12;
+    vid.focus({preventScroll:true});
+    play();
   };
-
-  window.KokoBgm?.pause?.();
-  if (!d.open) d.showModal();
+  text.onclick = () => {
+    withText = !withText;
+    if (nativeCaptions()) vid.textTracks[0].mode = 'disabled';
+    text.setAttribute('aria-pressed', String(withText));
+    draw();
+  };
+  interactive.onclick = () => {
+    withQuiz = !withQuiz;
+    interactive.setAttribute('aria-pressed', String(withQuiz));
+    resetQuiz();
+    note.textContent = withQuiz ? 'Kuis AKTIF · Tebak sebelum melihat jawaban.' : '';
+    if (vid.paused) play();
+  };
+  function seek(t) {
+    resetQuiz();
+    index = asked = -1;
+    vid.currentTime = t;
+    draw();
+    play();
+  }
+  $('#vidRestart', d).onclick = () => seek(0);
+  skip.onclick = () => index < 5 ? seek((index + 1) * 8) : d.close();
+  $('#closeVid',d).onclick = () => d.close();
+  const background = () => { if (document.hidden) vid.pause(); };
+  document.addEventListener('visibilitychange',background);
+  d.onclose = () => {
+    document.removeEventListener('visibilitychange',background);
+    cancelAnimationFrame(loop);
+    vid.pause();
+    d.remove();
+    if (!document.hidden) window.KokoBgm?.resume();
+  };
+  d.showModal();
+  draw();
 }

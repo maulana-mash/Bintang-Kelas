@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-dokter-angka-1",
+    "soal": [
+      {
+        "tanya": "Di Pos Gizi ada 8 jeruk di keranjang atas dan 6 jeruk di keranjang bawah. Berapa jumlah semua jeruk?",
+        "opsi": [
+          "12 jeruk",
+          "14 jeruk",
+          "15 jeruk"
+        ],
+        "kunci": "14 jeruk",
+        "hint": "Lengkapi 8 menjadi 10 dulu lalu tambah sisanya.",
+        "langkah": [
+          "8 ditambah 2 menjadi 10, lalu ditambah 4 menjadi 14.",
+          "Jumlah seluruh jeruk adalah 14 buah."
+        ]
+      },
+      {
+        "tanya": "Dugi menyiapkan 15 plester bintang. Sebanyak 7 plester dipakai pasien. Berapa plester tersisa?",
+        "opsi": [
+          "7 plester",
+          "9 plester",
+          "8 plester"
+        ],
+        "kunci": "8 plester",
+        "hint": "Hitung mundur 7 langkah dari 15.",
+        "langkah": [
+          "15 dikurangi 7 sama dengan 8.",
+          "Sisa plester di kotak ada 8 lembar."
+        ]
+      },
+      {
+        "tanya": "Koko minum 2 gelas air di pagi hari, 3 gelas siang hari, dan 2 gelas malam hari. Berapa total gelas air Koko?",
+        "opsi": [
+          "7 gelas",
+          "6 gelas",
+          "8 gelas"
+        ],
+        "kunci": "7 gelas",
+        "hint": "Jumlahkan tiga bilangan itu secara berurutan.",
+        "langkah": [
+          "2 + 3 = 5, lalu 5 + 2 = 7.",
+          "Total air yang diminum Koko adalah 7 gelas."
+        ]
+      },
+      {
+        "tanya": "Pada nomor antrean Klinik Bintang: 11, 12, ..., 14, 15. Bilangan yang hilang adalah berapa?",
+        "opsi": [
+          "10",
+          "13",
+          "16"
+        ],
+        "kunci": "13",
+        "hint": "Cari bilangan tepat di antara 12 dan 14.",
+        "langkah": [
+          "Sesudah 12 adalah 13 sebelum 14.",
+          "Nomor antrean yang hilang adalah 13."
+        ]
+      },
+      {
+        "tanya": "Di rak obat ada 19 botol vitamin. Bilangan 19 terdiri dari berapa puluhan dan berapa satuan?",
+        "opsi": [
+          "9 puluhan dan 1 satuan",
+          "1 puluhan dan 8 satuan",
+          "1 puluhan dan 9 satuan"
+        ],
+        "kunci": "1 puluhan dan 9 satuan",
+        "hint": "Lihat angka depan sebagai puluhan dan belakang sebagai satuan.",
+        "langkah": [
+          "Angka 1 bernilai 10 dan angka 9 bernilai 9.",
+          "Jadi 19 adalah 1 puluhan dan 9 satuan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-kata-1",
+    "soal": [
+      {
+        "tanya": "Kalimat mana yang menggunakan tanda tanya dengan benar untuk bertanya kepada Dugi?",
+        "opsi": [
+          "Di mana ruang periksa?",
+          "Di mana ruang periksa.",
+          "Di mana ruang periksa!"
+        ],
+        "kunci": "Di mana ruang periksa?",
+        "hint": "Kalimat untuk menanyakan sesuatu diakhiri tanda tanya.",
+        "langkah": [
+          "Kata 'di mana' menunjukkan kalimat tanya.",
+          "Tanda baca yang tepat di akhir adalah tanda tanya (?)."
+        ]
+      },
+      {
+        "tanya": "Lawan kata dari BERSIH pada poster menjaga lingkungan klinik adalah apa?",
+        "opsi": [
+          "Rapi",
+          "Kotor",
+          "Wangi"
+        ],
+        "kunci": "Kotor",
+        "hint": "Pikirkan keadaan lantai yang penuh debu dan sampah.",
+        "langkah": [
+          "Kebalikan dari bersih adalah kotor.",
+          "Lingkungan bersih mencegah penyakit."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Rani makan bayam agar kuat.' Siapa yang makan bayam dalam kalimat itu?",
+        "opsi": [
+          "Bayam",
+          "Kuat",
+          "Rani"
+        ],
+        "kunci": "Rani",
+        "hint": "Cari nama tokoh yang melakukan kegiatan.",
+        "langkah": [
+          "Subjek atau pelaku dalam kalimat tersebut adalah Rani.",
+          "Bayam adalah makanan yang dimakan."
+        ]
+      },
+      {
+        "tanya": "Susun kata acak berikut menjadi kalimat benar: 'tangan - cuci - Koko - sebelum - makan'.",
+        "opsi": [
+          "Koko cuci tangan sebelum makan",
+          "Makan tangan cuci Koko sebelum",
+          "Sebelum Koko makan tangan cuci"
+        ],
+        "kunci": "Koko cuci tangan sebelum makan",
+        "hint": "Mulai kalimat dari nama tokohnya.",
+        "langkah": [
+          "Urutan subjek-predikat-objek-keterangan adalah Koko cuci tangan sebelum makan.",
+          "Kalimat itu jelas dan mudah dipahami."
+        ]
+      },
+      {
+        "tanya": "Kata 'stetoskop' dan 'termometer' biasa kita jumpai di tempat bernama apa?",
+        "opsi": [
+          "Kolam renang",
+          "Klinik",
+          "Garasi"
+        ],
+        "kunci": "Klinik",
+        "hint": "Pikirkan tempat dokter memeriksa pasien.",
+        "langkah": [
+          "Stetoskop dan termometer adalah alat pemeriksaan kesehatan di klinik.",
+          "Keduanya membantu dokter mengecek tubuh."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-explorer-1",
+    "soal": [
+      {
+        "tanya": "Dugi bertanya: 'How are you today?' Jawaban sopan jika badanmu sehat adalah apa?",
+        "opsi": [
+          "I am a book",
+          "Blue pencil",
+          "I am fine, thank you"
+        ],
+        "kunci": "I am fine, thank you",
+        "hint": "Pilih kalimat untuk menyatakan keadaan baik.",
+        "langkah": [
+          "'I am fine, thank you' berarti saya baik-baik saja, terima kasih.",
+          "Jawaban itu ramah dan tepat."
+        ]
+      },
+      {
+        "tanya": "Di Taman Panca Indera ada gambar lidah untuk mengecap rasa. Kata bahasa Inggris untuk mulut adalah apa?",
+        "opsi": [
+          "Mouth",
+          "Foot",
+          "Ear"
+        ],
+        "kunci": "Mouth",
+        "hint": "Kita memakai bagian ini untuk berbicara dan makan.",
+        "langkah": [
+          "Mouth berarti mulut.",
+          "Foot berarti kaki dan ear berarti telinga."
+        ]
+      },
+      {
+        "tanya": "Dokter Koko berkata: 'Wash your hands!' Arti kalimat tersebut adalah apa?",
+        "opsi": [
+          "Tutup bukumu!",
+          "Cuci tanganmu!",
+          "Buka pintumu!"
+        ],
+        "kunci": "Cuci tanganmu!",
+        "hint": "Kata 'wash' berarti mencuci dan 'hands' berarti tangan.",
+        "langkah": [
+          "'Wash your hands!' adalah ajakan mencuci tangan.",
+          "Kebiasaan ini sangat baik untuk kesehatan."
+        ]
+      },
+      {
+        "tanya": "Buah apel merah di Pos Gizi dalam bahasa Inggris disebut apa?",
+        "opsi": [
+          "Green car",
+          "Yellow hat",
+          "Red apple"
+        ],
+        "kunci": "Red apple",
+        "hint": "Gabungkan kata warna merah dan buah apel.",
+        "langkah": [
+          "Red berarti merah dan apple berarti apel.",
+          "Jadi apel merah adalah red apple."
+        ]
+      },
+      {
+        "tanya": "Berapa jumlah jari pada satu tangan? Dalam bahasa Inggris jumlah itu disebut apa?",
+        "opsi": [
+          "Five",
+          "Two",
+          "Nine"
+        ],
+        "kunci": "Five",
+        "hint": "Hitung jari pada satu telapak tanganmu.",
+        "langkah": [
+          "Satu tangan memiliki 5 jari.",
+          "Bilangan 5 dalam bahasa Inggris adalah five."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-sains-1",
+    "soal": [
+      {
+        "tanya": "Panca indera mana yang membantu kita merasakan manisnya buah pepaya?",
+        "opsi": [
+          "Telinga",
+          "Lidah",
+          "Rambut"
+        ],
+        "kunci": "Lidah",
+        "hint": "Bagian ini berada di dalam mulut.",
+        "langkah": [
+          "Lidah adalah indera pengecap rasa manis, asin, asam, dan pahit.",
+          "Pepaya terasa manis berkat lidah."
+        ]
+      },
+      {
+        "tanya": "Saat udara dingin di luar klinik, kulit kita bisa merasakan dingin karena kulit adalah indera apa?",
+        "opsi": [
+          "Penglihat",
+          "Pendengar",
+          "Peraba"
+        ],
+        "kunci": "Peraba",
+        "hint": "Kulit peka terhadap panas, dingin, halus, dan kasar.",
+        "langkah": [
+          "Kulit berfungsi sebagai indera peraba.",
+          "Kita pun tahu kapan perlu memakai jaket."
+        ]
+      },
+      {
+        "tanya": "Tidur malam yang cukup membuat tubuh anak menjadi bagaimana di pagi hari?",
+        "opsi": [
+          "Segar dan bertenaga",
+          "Semakin lemas",
+          "Sulit berkonsentrasi"
+        ],
+        "kunci": "Segar dan bertenaga",
+        "hint": "Istirahat malam membantu tubuh memulihkan energi.",
+        "langkah": [
+          "Tidur cukup membuat badan bugar dan siap belajar.",
+          "Kurang tidur justru membuat mengantuk."
+        ]
+      },
+      {
+        "tanya": "Manakah kelompok makanan sehat yang mengandung banyak vitamin dari tumbuhan?",
+        "opsi": [
+          "Permen dan soda",
+          "Bayam dan pepaya",
+          "Keripik terlalu asin"
+        ],
+        "kunci": "Bayam dan pepaya",
+        "hint": "Pilih bahan alami dari sayur dan buah.",
+        "langkah": [
+          "Sayur bayam dan buah pepaya kaya vitamin dan serat.",
+          "Keduanya baik untuk daya tahan tubuh."
+        ]
+      },
+      {
+        "tanya": "Ketika matahari bersinar cerah pagi hari, berjemur sebentar membantu tubuh mendapat vitamin apa?",
+        "opsi": [
+          "Vitamin Z",
+          "Vitamin Q",
+          "Vitamin D"
+        ],
+        "kunci": "Vitamin D",
+        "hint": "Vitamin ini terkenal membantu pertumbuhan tulang.",
+        "langkah": [
+          "Sinar matahari pagi membantu pembentukan vitamin D.",
+          "Vitamin D penting agar tulang kuat."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-harmoni-1",
+    "soal": [
+      {
+        "tanya": "Saat melihat sampah tisu jatuh di lantai ruang tunggu klinik, tindakan terpuji adalah apa?",
+        "opsi": [
+          "Membuangnya ke tempat sampah",
+          "Menendangnya ke kolong kursi",
+          "Membiarkannya berserakan"
+        ],
+        "kunci": "Membuangnya ke tempat sampah",
+        "hint": "Jaga kebersihan fasilitas bersama.",
+        "langkah": [
+          "Membuang tisu ke tempat sampah mencegah kuman menyebar.",
+          "Ruang tunggu jadi bersih dan nyaman."
+        ]
+      },
+      {
+        "tanya": "Teman sebangkumu lupa membawa bekal sehat, sedangkan bekal buahmu cukup banyak. Apa sikapmu?",
+        "opsi": [
+          "Mengejeknya karena lapar",
+          "Berbagi buah dengannya",
+          "Menyembunyikan bekalmu"
+        ],
+        "kunci": "Berbagi buah dengannya",
+        "hint": "Saling berbagi menumbuhkan persahabatan.",
+        "langkah": [
+          "Berbagi sebagian buah menunjukkan rasa peduli.",
+          "Teman pun bisa tetap bertenaga saat belajar."
+        ]
+      },
+      {
+        "tanya": "Mengapa kita harus berkata jujur kepada dokter saat perut terasa sakit?",
+        "opsi": [
+          "Agar cepat pulang main",
+          "Supaya mendapat hadiah",
+          "Agar dokter memberi obat tepat"
+        ],
+        "kunci": "Agar dokter memberi obat tepat",
+        "hint": "Dokter butuh keterangan benar untuk menolong.",
+        "langkah": [
+          "Kejujuran membantu dokter mengetahui keluhan sebenarnya.",
+          "Penanganan pun menjadi aman dan tepat."
+        ]
+      },
+      {
+        "tanya": "Ketika perawat Dugi sedang menjelaskan aturan minum air, sikap kita sebaiknya bagaimana?",
+        "opsi": [
+          "Mendengarkan dengan tenang",
+          "Memotong pembicaraan",
+          "Berlari keliling ruangan"
+        ],
+        "kunci": "Mendengarkan dengan tenang",
+        "hint": "Hargai orang yang sedang berbicara.",
+        "langkah": [
+          "Mendengarkan dengan tenang membuat kita paham petunjuknya.",
+          "Itu adalah wujud sopan santun."
+        ]
+      },
+      {
+        "tanya": "Jika ada anak yang memakai kursi roda di pintu klinik, apa yang patut kita lakukan?",
+        "opsi": [
+          "Menghalangi jalannya",
+          "Memberi jalan dan membukakan pintu",
+          "Menatap lalu tertawa"
+        ],
+        "kunci": "Memberi jalan dan membukakan pintu",
+        "hint": "Setiap orang berhak merasa nyaman dan dibantu.",
+        "langkah": [
+          "Membukakan pintu menunjukkan sikap peduli dan menghargai sesama.",
+          "Klinik pun terasa ramah bagi semua."
+        ]
+      }
+    ]
+  }
+]

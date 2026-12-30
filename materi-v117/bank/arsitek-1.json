@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-arsitek-angka-1",
+    "soal": [
+      {
+        "tanya": "Di Jembatan Lengkung, Kubi memasang 9 tiang di sisi kiri dan 7 tiang di sisi kanan. Berapa jumlah semua tiang?",
+        "opsi": [
+          "15 tiang",
+          "17 tiang",
+          "16 tiang"
+        ],
+        "kunci": "16 tiang",
+        "hint": "Tambahkan 1 ke 9 agar jadi 10, lalu tambah 6.",
+        "langkah": [
+          "9 + 7 = 16.",
+          "Total tiang penyangga ada 16 buah."
+        ]
+      },
+      {
+        "tanya": "Koko Arsitek memiliki 18 batu ubin dan sudah memasang 9 ubin. Berapa ubin yang belum terpasang?",
+        "opsi": [
+          "9 ubin",
+          "8 ubin",
+          "10 ubin"
+        ],
+        "kunci": "9 ubin",
+        "hint": "Ingat penjumlahan ganda 9 + 9 = 18.",
+        "langkah": [
+          "18 − 9 = 9.",
+          "Sisa ubin yang belum dipasang adalah 9 buah."
+        ]
+      },
+      {
+        "tanya": "Ubin lantai di Taman Simetri berbentuk persegi. Berapa banyak sisi lurus yang dimiliki sebuah persegi?",
+        "opsi": [
+          "3 sisi",
+          "4 sisi",
+          "5 sisi"
+        ],
+        "kunci": "4 sisi",
+        "hint": "Hitung pinggiran atas, bawah, kiri, dan kanan.",
+        "langkah": [
+          "Persegi memiliki tepat 4 sisi sama panjang.",
+          "Sudutnya juga berjumlah 4."
+        ]
+      },
+      {
+        "tanya": "Panjang pensil gambar Koko adalah 12 jengkal klip, sedangkan pensil Kubi 9 klip. Berapa klip lebih panjang pensil Koko?",
+        "opsi": [
+          "4 klip",
+          "2 klip",
+          "3 klip"
+        ],
+        "kunci": "3 klip",
+        "hint": "Cari selisih antara 12 dan 9.",
+        "langkah": [
+          "12 − 9 = 3.",
+          "Pensil Koko lebih panjang 3 klip."
+        ]
+      },
+      {
+        "tanya": "Urutkan tinggi 3 tiang dari yang paling pendek: 14 blok, 9 blok, 17 blok.",
+        "opsi": [
+          "9, 14, 17",
+          "17, 14, 9",
+          "14, 9, 17"
+        ],
+        "kunci": "9, 14, 17",
+        "hint": "Mulai dari bilangan paling kecil.",
+        "langkah": [
+          "9 paling kecil, lalu 14, dan 17 paling besar.",
+          "Urutannya adalah 9, 14, 17."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-kata-1",
+    "soal": [
+      {
+        "tanya": "Bentuk bangun ruang seperti kotak sepatu atau batu bata di Menara Bangun Ruang disebut apa?",
+        "opsi": [
+          "Bola",
+          "Balok",
+          "Kerucut"
+        ],
+        "kunci": "Balok",
+        "hint": "Benda ini punya sisi panjang, lebar, dan tinggi berbentuk segi empat.",
+        "langkah": [
+          "Kotak sepatu dan batu bata berbentuk balok.",
+          "Bola berbentuk bundar dan kerucut berujung runcing."
+        ]
+      },
+      {
+        "tanya": "Bacalah: 'Rumah itu memiliki taman kecil yang hijau.' Kata sifat yang menjelaskan warna taman adalah apa?",
+        "opsi": [
+          "Rumah",
+          "Memiliki",
+          "Hijau"
+        ],
+        "kunci": "Hijau",
+        "hint": "Cari kata yang menerangkan warna atau keadaan.",
+        "langkah": [
+          "'Hijau' adalah kata sifat yang menerangkan taman.",
+          "Rumah adalah kata benda."
+        ]
+      },
+      {
+        "tanya": "Lawan kata dari TINGGI pada kalimat 'Menara jam itu sangat tinggi' adalah apa?",
+        "opsi": [
+          "Rendah",
+          "Besar",
+          "Lebar"
+        ],
+        "kunci": "Rendah",
+        "hint": "Pikirkan kebalikan ukuran ke atas.",
+        "langkah": [
+          "Lawan kata tinggi adalah rendah.",
+          "Contoh: Pagar taman itu rendah."
+        ]
+      },
+      {
+        "tanya": "Susun kata berikut menjadi kalimat rapi: 'denah - Kubi - rumah - menggambar'.",
+        "opsi": [
+          "Rumah Kubi denah menggambar",
+          "Kubi menggambar denah rumah",
+          "Denah menggambar rumah Kubi"
+        ],
+        "kunci": "Kubi menggambar denah rumah",
+        "hint": "Mulai dengan nama tokoh lalu pekerjaannya.",
+        "langkah": [
+          "Subjek Kubi + predikat menggambar + objek denah rumah.",
+          "Kalimatnya jelas dan padu."
+        ]
+      },
+      {
+        "tanya": "Kalimat mana yang diakhiri tanda seru karena berupa kalimat perintah keselamatan?",
+        "opsi": [
+          "Apakah jembatan ini panjang!",
+          "Kubi suka warna kuning!",
+          "Pakailah helm proyek saat di lokasi!"
+        ],
+        "kunci": "Pakailah helm proyek saat di lokasi!",
+        "hint": "Kalimat perintah meminta seseorang melakukan tindakan.",
+        "langkah": [
+          "Kata 'pakailah' menandakan perintah dan tepat memakai tanda seru.",
+          "Pilihan lain bukan kalimat perintah."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-explorer-1",
+    "soal": [
+      {
+        "tanya": "Bentuk ubin persegi dengan empat sisi sama panjang dalam bahasa Inggris disebut apa?",
+        "opsi": [
+          "Square",
+          "Circle",
+          "Star"
+        ],
+        "kunci": "Square",
+        "hint": "Ingat kata bahasa Inggris untuk bangun kotak sama sisi.",
+        "langkah": [
+          "Square berarti persegi.",
+          "Circle adalah lingkaran dan star adalah bintang."
+        ]
+      },
+      {
+        "tanya": "Di Studio Denah, Koko menunjuk atap berbentuk segitiga. Kata bahasa Inggris untuk segitiga adalah apa?",
+        "opsi": [
+          "Rectangle",
+          "Triangle",
+          "Oval"
+        ],
+        "kunci": "Triangle",
+        "hint": "Awalan 'tri-' berarti tiga, sesuai tiga sudutnya.",
+        "langkah": [
+          "Triangle berarti segitiga.",
+          "Rectangle adalah persegi panjang."
+        ]
+      },
+      {
+        "tanya": "Kubi berkata: 'Open the window, please.' Apa arti kalimat sopan itu?",
+        "opsi": [
+          "Tolong tutup bukunya.",
+          "Tolong duduk di lantai.",
+          "Tolong buka jendelanya."
+        ],
+        "kunci": "Tolong buka jendelanya.",
+        "hint": "'Open' berarti buka dan 'window' berarti jendela.",
+        "langkah": [
+          "'Please' membuatnya menjadi permintaan sopan.",
+          "Artinya: Tolong buka jendelanya."
+        ]
+      },
+      {
+        "tanya": "Ruangan tempat keluarga berkumpul dan duduk santai di rumah dalam bahasa Inggris disebut apa?",
+        "opsi": [
+          "Living room",
+          "Kitchen",
+          "Bathroom"
+        ],
+        "kunci": "Living room",
+        "hint": "Ruangan ini memiliki sofa atau kursi tamu.",
+        "langkah": [
+          "Living room berarti ruang keluarga/ruang tamu.",
+          "Kitchen adalah dapur dan bathroom adalah kamar mandi."
+        ]
+      },
+      {
+        "tanya": "Bandingkan dua menara: menara besar disebut 'big tower'. Kata bahasa Inggris untuk 'kecil' adalah apa?",
+        "opsi": [
+          "Tall",
+          "Small",
+          "Long"
+        ],
+        "kunci": "Small",
+        "hint": "Cari lawan kata dari 'big'.",
+        "langkah": [
+          "Small berarti kecil.",
+          "Tall berarti tinggi dan long berarti panjang."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-sains-1",
+    "soal": [
+      {
+        "tanya": "Mengapa dinding rumah di daerah tropis seperti Indonesia sering diberi ventilasi udara di atas jendela?",
+        "opsi": [
+          "Supaya debu menumpuk di dalam",
+          "Agar ruangan menjadi gelap",
+          "Agar udara panas keluar dan ruangan sejuk"
+        ],
+        "kunci": "Agar udara panas keluar dan ruangan sejuk",
+        "hint": "Udara segar perlu berganti terus di dalam rumah.",
+        "langkah": [
+          "Ventilasi melancarkan sirkulasi udara sehingga rumah tidak pengap.",
+          "Penghuni rumah pun lebih nyaman."
+        ]
+      },
+      {
+        "tanya": "Jika kita menyalakan senter ke arah dinding di ruang gelap, cahaya merambat membentuk lintasan seperti apa?",
+        "opsi": [
+          "Garis lurus",
+          "Melengkung berputar",
+          "Zigzag patah"
+        ],
+        "kunci": "Garis lurus",
+        "hint": "Amati berkas cahaya senter di ruangan agak redup.",
+        "langkah": [
+          "Salah satu sifat cahaya adalah merambat lurus.",
+          "Itulah sebabnya benda buram menghasilkan bayangan."
+        ]
+      },
+      {
+        "tanya": "Bahan bangunan mana yang berasal dari alam (tumbuhan) dan sering dipakai untuk kusen pintu?",
+        "opsi": [
+          "Plastik",
+          "Kayu",
+          "Baja sintetis"
+        ],
+        "kunci": "Kayu",
+        "hint": "Pikirkan bahan yang berasal dari batang pohon.",
+        "langkah": [
+          "Kayu diperoleh dari batang pohon dan kuat untuk kusen atau meja.",
+          "Penggunaannya tetap perlu diimbangi menanam pohon kembali."
+        ]
+      },
+      {
+        "tanya": "Panel surya mini di atap Rumah Hemat Energi mengubah cahaya matahari menjadi energi apa?",
+        "opsi": [
+          "Energi batu",
+          "Energi hujan",
+          "Energi listrik"
+        ],
+        "kunci": "Energi listrik",
+        "hint": "Panel ini menyalakan lampu taman di malam hari.",
+        "langkah": [
+          "Panel surya menangkap sinar matahari dan mengubahnya menjadi listrik.",
+          "Energi surya ramah lingkungan."
+        ]
+      },
+      {
+        "tanya": "Di antara benda berikut, mana yang dapat dilipat menjadi dua bagian sama persis (simetris)?",
+        "opsi": [
+          "Kertas persegi",
+          "Batu kerikil tak beraturan",
+          "Ranting bengkok"
+        ],
+        "kunci": "Kertas persegi",
+        "hint": "Bayangkan melipat kertas tepat di tengahnya.",
+        "langkah": [
+          "Kertas persegi memiliki lipatan simetris yang saling menutupi rapat.",
+          "Konsep ini dipakai Kubi di Taman Simetri."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-harmoni-1",
+    "soal": [
+      {
+        "tanya": "Di Rumah Hemat Energi, kita mematikan keran air rapat-rapat setelah mencuci tangan. Mengapa itu penting?",
+        "opsi": [
+          "Supaya air di sungai berhenti mengalir",
+          "Menghargai sumber air bersih agar tidak terbuang sia-sia",
+          "Agar keran cepat berkarat"
+        ],
+        "kunci": "Menghargai sumber air bersih agar tidak terbuang sia-sia",
+        "hint": "Air bersih adalah kebutuhan vital banyak orang.",
+        "langkah": [
+          "Menghemat air menjaga ketersediaan air bagi semua warga.",
+          "Itu perilaku peduli lingkungan."
+        ]
+      },
+      {
+        "tanya": "Ketika berjalan di trotoar Kota Menara, siapa yang berhak menggunakan jalur trotoar?",
+        "opsi": [
+          "Sepeda motor yang ngebut",
+          "Mobil parkir sembarangan",
+          "Pejalan kaki"
+        ],
+        "kunci": "Pejalan kaki",
+        "hint": "Trotoar dibangun khusus demi keselamatan orang yang berjalan.",
+        "langkah": [
+          "Menjaga trotoar tetap aman untuk pejalan kaki adalah sikap tertib.",
+          "Setiap pengguna jalan punya jalurnya sendiri."
+        ]
+      },
+      {
+        "tanya": "Temanmu menggambar desain taman bermain yang berbeda dari gambarmu. Bagaimana sikap yang baik?",
+        "opsi": [
+          "Memuji idenya dan saling belajar",
+          "Mencoret gambarnya karena berbeda",
+          "Menertawakan desainnya"
+        ],
+        "kunci": "Memuji idenya dan saling belajar",
+        "hint": "Setiap anak punya kreativitas unik yang patut dihargai.",
+        "langkah": [
+          "Menghargai karya teman menciptakan suasana belajar yang menyenangkan.",
+          "Karya pun bisa digabungkan jadi makin bagus."
+        ]
+      },
+      {
+        "tanya": "Jika melihat lampu kelas masih menyala padahal jam sekolah sudah selesai dan kelas kosong, apa tindakanmu?",
+        "opsi": [
+          "Membiarkannya menyala sampai besok",
+          "Mematikannya sebelum pulang",
+          "Menambah lampu lain agar lebih terang"
+        ],
+        "kunci": "Mematikannya sebelum pulang",
+        "hint": "Peduli lingkungan dimulai dari kebiasaan sederhana.",
+        "langkah": [
+          "Mematikan lampu kosong menghemat listrik sekolah.",
+          "Tindakan kecil itu sangat bermanfaat."
+        ]
+      },
+      {
+        "tanya": "Saat bekerja kelompok membuat maket rumah dari kardus bekas, mengapa tugas perlu dibagi adil?",
+        "opsi": [
+          "Supaya satu anak saja yang bekerja keras",
+          "Agar bahan cepat rusak",
+          "Semua anggota ikut berperan dan karya cepat selesai"
+        ],
+        "kunci": "Semua anggota ikut berperan dan karya cepat selesai",
+        "hint": "Kerja sama membuat semua anak belajar bersama.",
+        "langkah": [
+          "Pembagian tugas adil menumbuhkan kekompakan tim.",
+          "Hasil maket pun lebih rapi."
+        ]
+      }
+    ]
+  }
+]

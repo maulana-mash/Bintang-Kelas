@@ -440,13 +440,13 @@
     "kind": "voice"
   },
   "assets/Hitung-bersama-Koko.mp4": {
-    "sha256": "9e9e8b03434cb6e597f2e954603198dd6722d76381f22df449bae91f1ef0206a",
-    "bytes": 9926847,
+    "sha256": "e65501efdf5ed348e3e36767c3f2ef6de4fe5a9400488a0ae0ac81cf68013d27",
+    "bytes": 9926745,
     "kind": "video"
   },
   "assets/Hitung-bersama-Koko.vtt": {
-    "sha256": "33fb5fc8f719ea7586ded7232b127bcc0ec3c2e3c0c673416cb24829e11a0802",
-    "bytes": 756,
+    "sha256": "a5dc2b8b6b222b9296e5b71a2be1cbb71223b6bdc8cb45a648d4697dc0af4563",
+    "bytes": 874,
     "kind": "video"
   }
 }

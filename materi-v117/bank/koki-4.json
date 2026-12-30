@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-koki-angka-4",
+    "soal": [
+      {
+        "tanya": "Resep pancake sehat untuk 4 porsi membutuhkan 200 g tepung dan 2 butir telur. Jika Cici memasak untuk 10 porsi, berapa gram tepung yang diperlukan?",
+        "opsi": [
+          "500 gram",
+          "400 gram",
+          "600 gram"
+        ],
+        "kunci": "500 gram",
+        "hint": "Hitung kebutuhan 1 porsi dulu: 200 ÷ 4 = 50 g, lalu kalikan 10.",
+        "langkah": [
+          "50 g × 10 = 500 gram.",
+          "Untuk 10 porsi dibutuhkan 500 gram tepung."
+        ]
+      },
+      {
+        "tanya": "Sebuah teko berisi 1,2 liter jus mangga. Jus dituangkan ke dalam 6 gelas sama banyak. Berapa mililiter jus di setiap gelas?",
+        "opsi": [
+          "120 ml",
+          "200 ml",
+          "250 ml"
+        ],
+        "kunci": "200 ml",
+        "hint": "Ubah dulu 1,2 liter ke satuan mililiter (kali 1.000), lalu bagi rata untuk 6 gelas.",
+        "langkah": [
+          "1.200 ml ÷ 6 = 200 ml.",
+          "Setiap gelas berisi 200 ml jus mangga."
+        ]
+      },
+      {
+        "tanya": "Koko Koki membeli 3/4 kg wortel dan 1/2 kg kentang. Berapa kg total berat kedua sayuran tersebut?",
+        "opsi": [
+          "1 kg",
+          "4/6 kg",
+          "1 1/4 kg (atau 1,25 kg)"
+        ],
+        "kunci": "1 1/4 kg (atau 1,25 kg)",
+        "hint": "Samakan penyebut: 1/2 = 2/4, lalu jumlahkan 3/4 + 2/4.",
+        "langkah": [
+          "3/4 + 2/4 = 5/4 = 1 1/4 kg.",
+          "Total berat sayuran adalah 1 1/4 kg."
+        ]
+      },
+      {
+        "tanya": "Biaya bahan untuk membuat 20 porsi puding buah adalah Rp80.000. Berapa biaya rata-rata untuk 1 porsi puding?",
+        "opsi": [
+          "Rp4.000",
+          "Rp5.000",
+          "Rp3.000"
+        ],
+        "kunci": "Rp4.000",
+        "hint": "Bagilah total biaya dengan jumlah porsi.",
+        "langkah": [
+          "80.000 ÷ 20 = 4.000.",
+          "Biaya bahan per porsi adalah Rp4.000."
+        ]
+      },
+      {
+        "tanya": "Dari 24 kue tradisional di nampan, 1/3 bagian adalah lemper dan sisanya nagasari. Berapa banyak kue nagasari?",
+        "opsi": [
+          "8 kue",
+          "16 kue",
+          "12 kue"
+        ],
+        "kunci": "16 kue",
+        "hint": "Hitung banyak lemper (1/3 × 24 = 8), lalu kurangkan dari 24.",
+        "langkah": [
+          "24 − 8 = 16 kue nagasari.",
+          "Ada 16 kue nagasari di nampan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-kata-4",
+    "soal": [
+      {
+        "tanya": "Bacalah petunjuk label: 'Simpan di lemari pendingin setelah kemasan dibuka dan habiskan dalam 3 hari.' Apa risiko jika susu dibiarkan terbuka 6 hari di suhu ruang?",
+        "opsi": [
+          "Susu berubah menjadi air tawar jernih",
+          "Susu makin manis dan awet",
+          "Susu menjadi basi dan tidak aman diminum"
+        ],
+        "kunci": "Susu menjadi basi dan tidak aman diminum",
+        "hint": "Perhatikan batas waktu aman penyimpanan pada label kemasan.",
+        "langkah": [
+          "Melebihi batas simpan memicu pertumbuhan bakteri pembusuk.",
+          "Membaca teliti melindungi kesehatan kita."
+        ]
+      },
+      {
+        "tanya": "Dalam teks deskripsi kuliner: 'Sate lilit khas Bali memadukan ikan laut cincang, parutan kelapa muda, dan bumbu genep yang wangi saat dibakar di atas bara.' Informasi yang dibahas adalah apa?",
+        "opsi": [
+          "Bahan utama dan ciri khas penyajian sate lilit Bali",
+          "Cara membuat perahu nelayan",
+          "Daftar penginapan di Bali"
+        ],
+        "kunci": "Bahan utama dan ciri khas penyajian sate lilit Bali",
+        "hint": "Identifikasi objek utama dan rincian bahan yang disebutkan.",
+        "langkah": [
+          "Kalimat mendeskripsikan bahan dan aroma sate lilit.",
+          "Pembaca dapat membayangkan kelezatan kuliner daerah."
+        ]
+      },
+      {
+        "tanya": "Kata 'fermentasi' dalam bacaan Dapur Fermentasi memiliki makna leksikal apa?",
+        "opsi": [
+          "Proses memotong buah menjadi kotak",
+          "Proses penguraian zat organik oleh mikroorganisme baik pada bahan pangan",
+          "Cara mengecat meja dapur"
+        ],
+        "kunci": "Proses penguraian zat organik oleh mikroorganisme baik pada bahan pangan",
+        "hint": "Istilah ini umum dipakai pada pembuatan tempe, yogurt, dan roti.",
+        "langkah": [
+          "Fermentasi mengubah bahan dasar menjadi produk pangan baru yang kaya rasa dan gizi.",
+          "Mikroba baik berperan besar di dalamnya."
+        ]
+      },
+      {
+        "tanya": "Perhatikan kalimat tidak efektif: 'Koki Cici sedang memasak masakan sup sayur-sayuran untuk para tamu-tamu.' Perbaikan paling efektif adalah apa?",
+        "opsi": [
+          "Koki Cici memasak-masak sup sayur-sayuran buat tamu-tamu.",
+          "Sedang memasak Koki Cici sup sayur untuk para tamu-tamu.",
+          "Koki Cici sedang memasak sup sayuran untuk para tamu."
+        ],
+        "kunci": "Koki Cici sedang memasak sup sayuran untuk para tamu.",
+        "hint": "Hilangkan pengulangan kata yang mubazir ('memasak masakan', 'para tamu-tamu').",
+        "langkah": [
+          "Kalimat pertama ringkas, jelas, dan baku.",
+          "Maknanya tetap utuh tanpa pemborosan kata."
+        ]
+      },
+      {
+        "tanya": "Jika kamu menulis cerita pengalaman memasak bersama nenek, penggunaan kata ganti 'aku' atau 'kami' menunjukkan sudut pandang apa?",
+        "opsi": [
+          "Sudut pandang orang pertama",
+          "Sudut pandang orang ketiga",
+          "Sudut pandang benda mati"
+        ],
+        "kunci": "Sudut pandang orang pertama",
+        "hint": "Penggunaan 'aku/saya/kami' berarti penulis terlibat langsung dalam cerita.",
+        "langkah": [
+          "Sudut pandang orang pertama membuat pengalaman terasa dekat dan hangat.",
+          "Pembaca seolah ikut memasak di dapur."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-explorer-4",
+    "soal": [
+      {
+        "tanya": "Read the recipe ratio: 'To make 4 glasses of ginger tea, use 2 spoons of honey.' How many spoons of honey are needed for 8 glasses?",
+        "opsi": [
+          "2 spoons",
+          "4 spoons",
+          "6 spoons"
+        ],
+        "kunci": "4 spoons",
+        "hint": "8 glasses is twice as many as 4 glasses, so double the honey.",
+        "langkah": [
+          "2 × 2 = 4 spoons of honey.",
+          "Doubling a recipe doubles every ingredient proportionally."
+        ]
+      },
+      {
+        "tanya": "Choose the correct sequence words for a recipe: '___, wash the rice. ___, add clean water. ___, cook until fluffy.'",
+        "opsi": [
+          "Finally, First, Next",
+          "Next, Finally, First",
+          "First, Next, Finally"
+        ],
+        "kunci": "First, Next, Finally",
+        "hint": "Recipes follow chronological order from start to finish.",
+        "langkah": [
+          "'First' (pertama) → 'Next' (berikutnya) → 'Finally' (terakhir).",
+          "Clear sequence words make instructions easy to follow."
+        ]
+      },
+      {
+        "tanya": "What does 'ingredients' mean on a food package?",
+        "opsi": [
+          "Daftar bahan penyusun makanan",
+          "Harga jual di pasar",
+          "Nama kota pembuat kemasan"
+        ],
+        "kunci": "Daftar bahan penyusun makanan",
+        "hint": "Every recipe lists ingredients before steps.",
+        "langkah": [
+          "'Ingredients' means bahan-bahan penyusun produk pangan.",
+          "Checking ingredients helps spot allergens and added sugar."
+        ]
+      },
+      {
+        "tanya": "Complete the sentence: 'Tempeh ___ made from fermented soybeans.'",
+        "opsi": [
+          "are",
+          "is",
+          "were"
+        ],
+        "kunci": "is",
+        "hint": "Uncountable food noun 'Tempeh' takes singular 'is' in general facts.",
+        "langkah": [
+          "'Is made from' means terbuat dari.",
+          "Correct: Tempeh is made from fermented soybeans."
+        ]
+      },
+      {
+        "tanya": "Read the warning: 'Be careful! The oven tray is extremely hot.' What does 'extremely' emphasize?",
+        "opsi": [
+          "Sedikit hangat saja",
+          "Sangat dingin",
+          "Sangat panas sekali"
+        ],
+        "kunci": "Sangat panas sekali",
+        "hint": "'Extremely' is an intensifier meaning to a very high degree.",
+        "langkah": [
+          "It warns the cook to wear oven mitts.",
+          "Safety first in the kitchen."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-sains-4",
+    "soal": [
+      {
+        "tanya": "Dalam pembuatan tempe, jamur Rhizopus oligosporus menumbuhkan benang-benang putih halus (miselium) yang mengikat biji kedelai. Mengapa protein tempe lebih mudah dicerna daripada kedelai mentah?",
+        "opsi": [
+          "Enzim jamur memecah protein kompleks kedelai menjadi bentuk lebih sederhana",
+          "Jamur menghilangkan semua protein kedelai",
+          "Kedelai berubah menjadi air murni"
+        ],
+        "kunci": "Enzim jamur memecah protein kompleks kedelai menjadi bentuk lebih sederhana",
+        "hint": "Fermentasi membantu 'pra-pencernaan' zat gizi oleh enzim mikroba.",
+        "langkah": [
+          "Tubuh manusia pun lebih mudah menyerap gizi tempe.",
+          "Tempe adalah superfood kebanggaan Nusantara."
+        ]
+      },
+      {
+        "tanya": "Saat kita memanggang kue di dalam oven, perpindahan panas dari elemen pemanas atas menuju permukaan kue secara langsung melalui pancaran disebut apa?",
+        "opsi": [
+          "Pembekuan",
+          "Radiasi",
+          "Pengembunan"
+        ],
+        "kunci": "Radiasi",
+        "hint": "Perpindahan kalor lewat pancaran gelombang panas tanpa perlu sentuhan langsung.",
+        "langkah": [
+          "Selain radiasi, udara panas di dalam oven juga memanaskan kue secara konveksi.",
+          "Kue pun matang kecokelatan di luar dan empuk di dalam."
+        ]
+      },
+      {
+        "tanya": "Cuka dapur terasa asam, sedangkan air larutan baking soda terasa agak pahit/licin. Jika kertas lakmus biru dicelupkan ke cuka dapur, warnanya berubah menjadi apa?",
+        "opsi": [
+          "Tetap biru",
+          "Hitam",
+          "Merah"
+        ],
+        "kunci": "Merah",
+        "hint": "Ingat aturan sederhana: Asam memerahkan lakmus biru.",
+        "langkah": [
+          "Cuka bersifat asam sehingga mengubah lakmus biru menjadi merah.",
+          "Sebaliknya, basa membirukan lakmus merah."
+        ]
+      },
+      {
+        "tanya": "Mengapa adonan kue sering ditambahkan sedikit baking soda (natrium bikarbonat) bersama bahan asam seperti air jeruk atau yogurt?",
+        "opsi": [
+          "Reaksi asam dan basa menghasilkan gelembung gas CO₂ yang mengembangkan kue",
+          "Agar adonan berubah menjadi es",
+          "Supaya kue menjadi keras seperti batu"
+        ],
+        "kunci": "Reaksi asam dan basa menghasilkan gelembung gas CO₂ yang mengembangkan kue",
+        "hint": "Reaksi kimia ringan antara baking soda dan asam melepaskan gas CO₂.",
+        "langkah": [
+          "Gelembung gas membuat tekstur kue empuk dan berpori.",
+          "Kimia dapur bekerja sangat rapi."
+        ]
+      },
+      {
+        "tanya": "Proses pengeringan ikan asin atau kerupuk di bawah terik matahari memanfaatkan perubahan wujud apa agar makanan lebih awet?",
+        "opsi": [
+          "Pembekuan menjadi es padat",
+          "Penguapan kadar air sehingga mikroba pembusuk sulit hidup",
+          "Pelelehan logam"
+        ],
+        "kunci": "Penguapan kadar air sehingga mikroba pembusuk sulit hidup",
+        "hint": "Mikroba pembusuk membutuhkan air untuk berkembang biak.",
+        "langkah": [
+          "Menurunkan kadar air lewat penguapan membuat bahan pangan tahan simpan lebih lama.",
+          "Ini metode pengawetan alami sejak lama."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-harmoni-4",
+    "soal": [
+      {
+        "tanya": "Gerakan 'Habiskan Makananmu' (Zero Food Waste) di kantin sekolah membantu mengatasi masalah sosial dan lingkungan apa?",
+        "opsi": [
+          "Membuat kantin tutup lebih cepat",
+          "Menambah jumlah bungkus plastik",
+          "Mengurangi sampah organik penghasil metana dan menghargai sesama yang kekurangan"
+        ],
+        "kunci": "Mengurangi sampah organik penghasil metana dan menghargai sesama yang kekurangan",
+        "hint": "Sampah makanan yang membusuk di TPA menghasilkan gas rumah kaca metana.",
+        "langkah": [
+          "Tidak membuang makanan adalah aksi nyata kepedulian kemanusiaan dan lingkungan.",
+          "Mulai dari mengambil porsi yang pas."
+        ]
+      },
+      {
+        "tanya": "Saat merencanakan acara makan bersama kelas dengan dana kas bersama, bagaimana cara menyusun menu yang adil?",
+        "opsi": [
+          "Bermusyawarah memilih menu bergizi, halal/aman untuk semua, dan sesuai anggaran kas",
+          "Membeli makanan paling mahal hanya untuk sebagian teman",
+          "Memutuskan sendiri tanpa memberi tahu kelas"
+        ],
+        "kunci": "Bermusyawarah memilih menu bergizi, halal/aman untuk semua, dan sesuai anggaran kas",
+        "hint": "Pengelolaan dana bersama harus transparan dan memperhatikan kebutuhan semua siswa.",
+        "langkah": [
+          "Musyawarah menghasilkan pilihan menu yang dapat dinikmati semua teman.",
+          "Kebersamaan pun terjaga."
+        ]
+      },
+      {
+        "tanya": "Mengapa membeli sayur dan buah segar dari pasar tradisional atau petani lokal di sekitar kita berdampak positif bagi masyarakat?",
+        "opsi": [
+          "Membuat petani kehilangan penghasilan",
+          "Membantu perekonomian petani lokal dan mengurangi jejak karbon transportasi jarak jauh",
+          "Menambah jarak pengiriman lintas benua"
+        ],
+        "kunci": "Membantu perekonomian petani lokal dan mengurangi jejak karbon transportasi jarak jauh",
+        "hint": "Rantai pasok pendek menjaga kesegaran bahan sekaligus menyejahterakan warga sekitar.",
+        "langkah": [
+          "Mendukung produk lokal adalah bentuk nyata cinta tanah air.",
+          "Ekonomi daerah tumbuh bersama."
+        ]
+      },
+      {
+        "tanya": "Bila ada teman baru dari luar pulau membawa makanan khas daerahnya yang aromanya belum familier bagimu, bagaimana sikap berbudaya yang baik?",
+        "opsi": [
+          "Menutup hidung sambil mengejek keras",
+          "Menyuruhnya makan di luar kelas",
+          "Bersikap sopan, tidak menghina, dan bertanya ramah tentang asal masakannya"
+        ],
+        "kunci": "Bersikap sopan, tidak menghina, dan bertanya ramah tentang asal masakannya",
+        "hint": "Setiap daerah punya kekhasan bumbu dan tradisi kuliner.",
+        "langkah": [
+          "Sikap sopan dan ingin tahu menumbuhkan persahabatan lintas budaya.",
+          "Keberagaman Indonesia makin terasa indah."
+        ]
+      },
+      {
+        "tanya": "Dalam kerja kelompok praktik memasak sehat, satu anggota bertugas mencuci bahan, satu memotong bersama guru, satu merapikan meja. Mengapa pembagian peran ini penting?",
+        "opsi": [
+          "Menjamin kebersihan, keselamatan, dan efisiensi kerja tim",
+          "Agar sebagian anak hanya menonton",
+          "Supaya dapur menjadi berantakan"
+        ],
+        "kunci": "Menjamin kebersihan, keselamatan, dan efisiensi kerja tim",
+        "hint": "Dapur yang rapi dan terbagi tugasnya mencegah kecelakaan kerja.",
+        "langkah": [
+          "Semua anggota belajar keterampilan sekaligus tanggung jawab bersama.",
+          "Hasil masakan pun lebih higienis."
+        ]
+      }
+    ]
+  }
+]

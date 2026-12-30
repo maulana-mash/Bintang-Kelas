@@ -42,9 +42,17 @@ function studio19(id){
       const a=values();
       $$('.light19 i').forEach((e,i)=>e.style.opacity=a[i]/100);
       if(a.every(v=>v===100))finish('Putih! Ketiga sinar bertumpuk di tengah. Sekarang coba campuran lain.');
-      else {hint.classList.remove('solved');won=false;hint.textContent=a.every(v=>!v)?'Tanpa cahaya, panggung gelap.':'Amati bagian yang bertumpuk. Merah dan hijau menghasilkan cahaya kuning.'}
+      else {hint.classList.remove('solved');won=false;const preset=mixes.find(([,levels])=>levels.every((v,i)=>v===a[i]));
+        hint.textContent=a.every(v=>!v)?'Tanpa cahaya, panggung gelap.':preset?['Merah dan hijau menghasilkan kuning.','Hijau dan biru menghasilkan sian.','Merah dan biru menghasilkan magenta.'][mixes.indexOf(preset)]:a[0]===a[1]&&a[1]===a[2]?'Ketiga sinar sama kuat. Tambah kecerahannya sampai penuh.':'Amati warna di tengah saat kamu mengubah setiap sinar.';}
     };
+    const mixes = [['Kuning',[100,100,0]],['Sian',[0,100,100]],['Magenta',[100,0,100]],['Gelap',[0,0,0]]];
+    pad.insertAdjacentHTML('beforeend','<div class="labPresets">'+mixes.map(([title],i)=>labButton('data-mix="'+i+'"',title)).join('')+'</div>');
     bind(update,'%');update();
+    $$('[data-mix]',pad).forEach(button=>button.onclick=()=>{
+      const [,levels]=mixes[Number(button.dataset.mix)];
+      $$('input',pad).forEach((range,i)=>{range.value=levels[i];$('#num'+i).textContent=levels[i]+'%'});
+      update();
+    });
   }else if(id==='tuas'){
     task.textContent='Buat jembatan mendatar. Beban kiri 2 kg dan kanan 3 kg.';
     stage.innerHTML=`<div class="beam19"><i>2 kg</i><i>3 kg</i></div><div class="pivot19"></div>`;
@@ -56,20 +64,30 @@ function studio19(id){
       if(!d)finish('Seimbang! Kedua hasil kali sama dengan '+(2*a)+'.');
       else{won=false;hint.classList.remove('solved');hint.textContent='Kiri 2 × '+a+' = '+(2*a)+' · Kanan 3 × '+b+' = '+3*b+'. Geser beban di sisi yang turun lebih dekat ke tengah.'}
     };
+    pad.insertAdjacentHTML('beforeend','<div class="labPresets">'+['Kiri','Kanan'].map((side,i)=>[-1,1].map(delta=>
+      labButton('data-weight="'+i+'" data-step="'+delta+'"',side+(delta===1?' +1 m':' −1 m'))).join('')).join('')+'</div>');
     bind(update,' m');update();
+    $$('[data-weight]',pad).forEach(button=>button.onclick=()=>{
+      const range=$('#drag'+button.dataset.weight);
+      range.value=Number(range.value)+Number(button.dataset.step);
+      range.dispatchEvent(new Event('input'));
+    });
   }else if(id==='bola'){
     task.textContent='Jatuhkan bola dari ketinggian yang sama di tiga tempat. Mana yang paling lambat?';
     const seen=new Map();
     stage.innerHTML='<div class="drop19"><div></div></div>';
     pad.innerHTML=range('Tinggi',1,6,3,0,' m')+'<div class="actions">'+['Bumi','Bulan','Mars'].map((v,i)=>`<button class="btn soft" data-grav="${i}">${v}</button>`).join('')+'</div>';
     const ball=$('.drop19>div'),names=['Bumi','Bulan','Mars'];
-    const ready=()=>{ball.getAnimations().forEach(a=>a.cancel());ball.style.bottom=values()[0]*13+'%';seen.clear();won=false;hint.classList.remove('solved');hint.textContent='Model tanpa hambatan udara. Ketuk nama tempat untuk menjatuhkan bola.'};
+    pad.insertAdjacentHTML('beforeend','<div class="gravityTimes">'+names.map(name=>'<div>'+name+'<b>—</b></div>').join('')+'</div>');
+    const times=$$('.gravityTimes b',pad);
+    const ready=()=>{times.forEach(el=>el.textContent='—');ball.getAnimations().forEach(a=>a.cancel());ball.style.bottom=values()[0]*13+'%';seen.clear();won=false;hint.classList.remove('solved');hint.textContent='Model tanpa hambatan udara. Ketuk nama tempat untuk menjatuhkan bola.'};
     bind(ready);ready();
     $$('[data-grav]').forEach((e,i)=>e.onclick=()=>{
       const h=values()[0], t=Math.sqrt(2*h/[9.81,1.62,3.71][i]);
       ball.getAnimations().forEach(a=>a.cancel());
       const done=()=>{
         if(!stage.isConnected)return;
+        times[i].textContent=t.toFixed(2).replace('.',',')+' dtk';
         seen.set(i,names[i]+' '+t.toFixed(2).replace('.',',')+' dtk');
         hint.textContent=[...seen.values()].join(' · ');
         if(seen.size===3){if(won){hint.textContent+='. Gravitasi Bulan paling kecil.';return}finish(hint.textContent+'. Gravitasi Bulan paling kecil, jadi bola jatuh paling lambat.')}

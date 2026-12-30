@@ -65,7 +65,8 @@ const bridgeMock = require('./bridge-mock.cjs');
       const p = await page(os);
       const file = { name: 'koko.json', mimeType: 'application/json', buffer: bytes };
       const open = async () => {
-        await p.click('#profile');
+        await p.waitForSelector('#launch19',{state:'detached'});
+        if(!await p.locator('#app #profil').count())await p.click('#profile');
         await p.waitForSelector('#app #profil'); if (!(await p.locator('#copyPanel[open]').count())) await p.click('#copyPanel summary');
       };
       assert.ok(await p.locator('html.onPhone.' + os).count());
@@ -131,7 +132,8 @@ const bridgeMock = require('./bridge-mock.cjs');
         }
       }
       await p.click('#speak');
-      assert.equal(await p.evaluate(() => calls['TextToSpeech.speak'].lang), 'id-ID');
+      if(os==='android')assert.ok(await p.evaluate(()=>calls['KokoTools.speakNeural']?.text?.length>0&&!calls['TextToSpeech.speak']));
+      else assert.equal(await p.evaluate(() => calls['TextToSpeech.speak'].lang), 'id-ID');
       await p.goto(url(entry(os)) + '#/bab/3/matematika/0');
       await p.click('#print');
       assert.ok(await p.evaluate(() => calls['KokoTools.printPage']));

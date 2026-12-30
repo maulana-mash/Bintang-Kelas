@@ -1,0 +1,17 @@
+Bintang Kelas 2.0.0-rc1 • Pembaca suara Indonesia untuk uji internal
+
+Android menggunakan sherpa-onnx v1.12.26 (Apache-2.0)
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/v1.12.26
+ONNX Runtime (MIT) https://github.com/microsoft/onnxruntime
+eSpeak NG dan data pelafalan (GPL-3.0-or-later) https://github.com/espeak-ng/espeak-ng
+
+Model VITS Piper id_ID-news_tts-medium (satu penutur, 22050 Hz)
+https://k2-fsa.github.io/sherpa/onnx/tts/all/Indonesian/vits-piper-id_ID-news_tts-medium.html
+https://huggingface.co/rhasspy/piper-voices/blob/main/id/id_ID/news_tts/medium/MODEL_CARD
+Sumber suara Indonesian News TTS, Sakriani Sakti dan tim
+https://github.com/s-sakti/data_indsp_news_tts
+Lisensi data yang disebut pada kartu model adalah CC BY-NC-SA 4.0.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Perubahan lokal berupa kuantisasi bobot jaringan dengan tools/pack-id.py,
+pemilihan data fonetik Indonesia dan konversi sebagian hasil sintesis ke AAC.
+Periksa izin model dan ketentuan distribusi seluruh dependensi sebelum rilis umum.

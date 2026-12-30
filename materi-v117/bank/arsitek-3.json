@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-arsitek-angka-3",
+    "soal": [
+      {
+        "tanya": "Lantai Menara Bangun Ruang berbentuk persegi dengan panjang sisi 8 meter. Berapa keliling lantai tersebut?",
+        "opsi": [
+          "64 meter",
+          "32 meter",
+          "16 meter"
+        ],
+        "kunci": "32 meter",
+        "hint": "Keliling persegi adalah jumlah keempat sisinya (4 × sisi).",
+        "langkah": [
+          "4 × 8 = 32 meter.",
+          "Keliling lantai menara adalah 32 meter."
+        ]
+      },
+      {
+        "tanya": "Kubi memotong pita pengukur sepanjang 45 meter menjadi 5 bagian sama panjang. Berapa meter setiap bagian?",
+        "opsi": [
+          "8 meter",
+          "10 meter",
+          "9 meter"
+        ],
+        "kunci": "9 meter",
+        "hint": "Bagilah 45 dengan 5.",
+        "langkah": [
+          "45 ÷ 5 = 9 meter.",
+          "Setiap potongan pita panjangnya 9 meter."
+        ]
+      },
+      {
+        "tanya": "Sebuah dinding membutuhkan 120 batu bata di baris bawah dan 135 batu bata di baris atas. Berapa total batu bata?",
+        "opsi": [
+          "255 batu bata",
+          "245 batu bata",
+          "265 batu bata"
+        ],
+        "kunci": "255 batu bata",
+        "hint": "Jumlahkan ratusan, puluhan, dan satuannya.",
+        "langkah": [
+          "120 + 135 = 255.",
+          "Total batu bata yang dipakai adalah 255 buah."
+        ]
+      },
+      {
+        "tanya": "Sudut yang terbentuk pada pojok pintu atau bingkai jendela persegi panjang berukuran tepat 90°. Jenis sudut itu disebut apa?",
+        "opsi": [
+          "Sudut lancip",
+          "Sudut siku-siku",
+          "Sudut tumpul"
+        ],
+        "kunci": "Sudut siku-siku",
+        "hint": "Sudut 90° berbentuk tegak lurus seperti huruf L.",
+        "langkah": [
+          "Sudut yang besarnya tepat 90° disebut sudut siku-siku.",
+          "Arsitek mengeceknya memakai penggaris siku."
+        ]
+      },
+      {
+        "tanya": "Sebuah kubus mainan di Menara Bangun Ruang memiliki berapa banyak sisi datar yang sama bentuknya?",
+        "opsi": [
+          "4 sisi",
+          "8 sisi",
+          "6 sisi"
+        ],
+        "kunci": "6 sisi",
+        "hint": "Hitung sisi depan, belakang, kiri, kanan, atas, dan bawah.",
+        "langkah": [
+          "Kubus tersusun dari 6 sisi berbentuk persegi.",
+          "Semua sisinya sama luas."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-kata-3",
+    "soal": [
+      {
+        "tanya": "Bacalah paragraf: 'Jembatan lengkung menyalurkan beban kendaraan ke kedua ujung tumpuan. Bentuk lengkung membuat jembatan mampu menahan beban berat.' Ide pokok paragraf itu adalah apa?",
+        "opsi": [
+          "Cara kerja dan keunggulan jembatan lengkung",
+          "Warna cat jembatan kota",
+          "Cara membuat kapal kayu"
+        ],
+        "kunci": "Cara kerja dan keunggulan jembatan lengkung",
+        "hint": "Cari inti bahasan yang didukung kedua kalimat.",
+        "langkah": [
+          "Kedua kalimat membahas bagaimana bentuk lengkung menopang beban kuat.",
+          "Itulah ide pokok paragrafnya."
+        ]
+      },
+      {
+        "tanya": "Kata 'simetris' dalam desain Taman Simetri memiliki arti apa?",
+        "opsi": [
+          "Miring ke satu sisi saja",
+          "Seimbang dan sama bentuk antara sisi kiri dan kanan",
+          "Acak tanpa pola sama sekali"
+        ],
+        "kunci": "Seimbang dan sama bentuk antara sisi kiri dan kanan",
+        "hint": "Bayangkan bentuk sayap kupu-kupu atau lipatan kertas tepat di tengah.",
+        "langkah": [
+          "Simetris berarti kedua belah bagian setangkup dan seimbang.",
+          "Desain simetris tampak rapi dan stabil."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat yang memakai awalan di- (kata kerja pasif) dan kata depan di (tempat) sekaligus dengan benar?",
+        "opsi": [
+          "Denah gedung di simpan dimeja studio.",
+          "Denah gedung disimpan dimeja studio.",
+          "Denah gedung disimpan di meja studio."
+        ],
+        "kunci": "Denah gedung disimpan di meja studio.",
+        "hint": "'Disimpan' digabung, sedangkan 'di meja' dipisah.",
+        "langkah": [
+          "Aturan EYD membedakan awalan pasif dan kata depan penunjuk tempat.",
+          "Kalimat pertama tepat."
+        ]
+      },
+      {
+        "tanya": "Dalam teks petunjuk membuat maket rumah dari karton, kata 'guntinglah', 'lipatlah', dan 'tempelkan' berfungsi sebagai apa?",
+        "opsi": [
+          "Kata kerja perintah langkah kerja",
+          "Nama tempat wisata",
+          "Kata ganti orang"
+        ],
+        "kunci": "Kata kerja perintah langkah kerja",
+        "hint": "Teks prosedur memandu pembaca melakukan langkah secara berurutan.",
+        "langkah": [
+          "Akhiran -lah dan -kan menunjukkan instruksi tindakan yang jelas.",
+          "Pembaca mudah mengikuti tahapannya."
+        ]
+      },
+      {
+        "tanya": "Lawan kata dari HEMAT pada nama lokasi 'Rumah Hemat Energi' adalah apa?",
+        "opsi": [
+          "Irit",
+          "Boros",
+          "Cermat"
+        ],
+        "kunci": "Boros",
+        "hint": "Pikirkan perilaku memakai listrik dan air secara berlebihan.",
+        "langkah": [
+          "Kebalikan dari hemat adalah boros.",
+          "Kita dilatih bijak menggunakan energi."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-explorer-3",
+    "soal": [
+      {
+        "tanya": "Read the blueprint note: 'The bridge is 20 meters long and 4 meters wide.' How wide is the bridge?",
+        "opsi": [
+          "20 meters",
+          "24 meters",
+          "4 meters"
+        ],
+        "kunci": "4 meters",
+        "hint": "Look for the number right before the word 'wide'.",
+        "langkah": [
+          "'4 meters wide' states the width of the bridge.",
+          "'20 meters long' is its length."
+        ]
+      },
+      {
+        "tanya": "Choose the correct plural noun for two buildings: 'There are two tall ___ in Tower City.'",
+        "opsi": [
+          "buildings",
+          "building",
+          "buildinges"
+        ],
+        "kunci": "buildings",
+        "hint": "Most regular nouns add '-s' for plural.",
+        "langkah": [
+          "Two + buildings (plural).",
+          "Correct: There are two tall buildings in Tower City."
+        ]
+      },
+      {
+        "tanya": "What is the English name for a 3D box shape with six equal square faces?",
+        "opsi": [
+          "Cone",
+          "Cube",
+          "Cylinder"
+        ],
+        "kunci": "Cube",
+        "hint": "Think of a dice or Rubik's toy.",
+        "langkah": [
+          "A cube (kubus) has 6 equal square faces.",
+          "A cone is kerucut and a cylinder is tabung."
+        ]
+      },
+      {
+        "tanya": "Complete the sentence: 'Solar panels ___ sunlight into electricity.'",
+        "opsi": [
+          "turns",
+          "turning",
+          "turn"
+        ],
+        "kunci": "turn",
+        "hint": "Plural subject 'Solar panels' takes the base verb without '-s'.",
+        "langkah": [
+          "'Turn ... into' means mengubah menjadi.",
+          "Correct: Solar panels turn sunlight into electricity."
+        ]
+      },
+      {
+        "tanya": "Kubi gives direction: 'Walk straight ahead, then turn left at the park.' What should you do first?",
+        "opsi": [
+          "Berjalan lurus ke depan",
+          "Langsung berbalik arah",
+          "Duduk di taman"
+        ],
+        "kunci": "Berjalan lurus ke depan",
+        "hint": "Check the action before the word 'then'.",
+        "langkah": [
+          "'Walk straight ahead' means berjalan lurus ke depan.",
+          "After that, you turn left at the park."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-sains-3",
+    "soal": [
+      {
+        "tanya": "Di Jembatan Lengkung, mengapa tiang jembatan yang menopang beban kendaraan dibuat dari beton bertulang baja?",
+        "opsi": [
+          "Agar jembatan mudah hanyut saat banjir",
+          "Kuat menahan gaya tekan dan gaya tarik sekaligus",
+          "Supaya jembatan terasa empuk"
+        ],
+        "kunci": "Kuat menahan gaya tekan dan gaya tarik sekaligus",
+        "hint": "Beton kuat menahan tekanan, sedangkan baja kuat menahan tarikan.",
+        "langkah": [
+          "Kombinasi beton dan baja menghasilkan struktur jembatan yang kokoh.",
+          "Kendaraan pun aman melintas."
+        ]
+      },
+      {
+        "tanya": "Pada siang hari yang terik, panas matahari merambat sampai ke atap rumah melalui ruang hampa angkasa secara apa?",
+        "opsi": [
+          "Konduksi lewat kabel",
+          "Aliran sungai",
+          "Radiasi (pancaran)"
+        ],
+        "kunci": "Radiasi (pancaran)",
+        "hint": "Perpindahan panas tanpa zat perantara disebut radiasi.",
+        "langkah": [
+          "Cahaya dan panas matahari sampai ke bumi melalui radiasi.",
+          "Atap berinsulasi membantu mengurangi panas masuk."
+        ]
+      },
+      {
+        "tanya": "Benda-benda di Rumah Hemat Energi yang memanfaatkan perubahan energi listrik menjadi energi gerak adalah apa?",
+        "opsi": [
+          "Kipas angin",
+          "Lampu tidur",
+          "Setrika"
+        ],
+        "kunci": "Kipas angin",
+        "hint": "Cari alat rumah tangga yang bagian dalamnya berputar.",
+        "langkah": [
+          "Kipas angin mengubah energi listrik menjadi gerak putar baling-baling.",
+          "Lampu menghasilkan cahaya dan setrika menghasilkan panas."
+        ]
+      },
+      {
+        "tanya": "Mengapa jendela rumah yang menghadap utara dan selatan umumnya lebih sejuk daripada yang menghadap langsung barat di sore hari?",
+        "opsi": [
+          "Matahari terbit dari arah selatan",
+          "Sinar matahari sore sangat menyengat dari arah barat",
+          "Angin tidak pernah bertiup dari utara"
+        ],
+        "kunci": "Sinar matahari sore sangat menyengat dari arah barat",
+        "hint": "Matahari sore berada rendah di barat dan langsung menyinari dinding barat.",
+        "langkah": [
+          "Orientasi bukaan jendela memengaruhi suhu alami ruangan.",
+          "Arsitek mengatur arah bangunan agar hemat energi."
+        ]
+      },
+      {
+        "tanya": "Salah satu ciri bahan isolator panas yang cocok untuk pegangan pintu logam di ruang terbuka adalah apa?",
+        "opsi": [
+          "Besi murni tanpa pelapis",
+          "Tembaga tipis",
+          "Kayu atau plastik agar tidak cepat panas saat dipegang"
+        ],
+        "kunci": "Kayu atau plastik agar tidak cepat panas saat dipegang",
+        "hint": "Isolator panas menghambat perpindahan kalor ke tangan.",
+        "langkah": [
+          "Kayu dan plastik lambat menghantarkan panas sehingga nyaman digenggam.",
+          "Logam adalah konduktor panas."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-harmoni-3",
+    "soal": [
+      {
+        "tanya": "Di lingkungan perumahan, warga sepakat menyisakan lahan terbuka untuk taman bermain anak. Sikap ini mencerminkan kepedulian terhadap hak siapa?",
+        "opsi": [
+          "Hak anak untuk bermain dan tumbuh di lingkungan sehat",
+          "Kepentingan parkir kendaraan saja",
+          "Keuntungan satu orang saja"
+        ],
+        "kunci": "Hak anak untuk bermain dan tumbuh di lingkungan sehat",
+        "hint": "Ruang terbuka hijau sangat dibutuhkan anak-anak.",
+        "langkah": [
+          "Menyediakan ruang bermain aman mendukung tumbuh kembang anak.",
+          "Warga saling peduli satu sama lain."
+        ]
+      },
+      {
+        "tanya": "Mengapa saat merancang gedung sekolah, tangga darurat dan jalur evakuasi tidak boleh dipakai menumpuk barang bekas?",
+        "opsi": [
+          "Hanya supaya koridor terlihat kosong",
+          "Menghambat keselamatan saat terjadi keadaan darurat",
+          "Agar barang bekas hilang"
+        ],
+        "kunci": "Menghambat keselamatan saat terjadi keadaan darurat",
+        "hint": "Jalur evakuasi harus selalu bebas hambatan setiap saat.",
+        "langkah": [
+          "Menjaga jalur darurat tetap lapang melindungi keselamatan seluruh warga sekolah.",
+          "Disiplin keselamatan adalah tanggung jawab bersama."
+        ]
+      },
+      {
+        "tanya": "Kubi menemukan gambar denah rumah adat dari berbagai provinsi di Indonesia. Sikap terbaik terhadap keberagaman arsitektur Nusantara adalah apa?",
+        "opsi": [
+          "Menganggap hanya satu daerah yang bagus",
+          "Melupakannya karena sudah tua",
+          "Bangga, menghargai, dan ikut melestarikannya"
+        ],
+        "kunci": "Bangga, menghargai, dan ikut melestarikannya",
+        "hint": "Setiap rumah adat mencerminkan kearifan lokal yang menyesuaikan iklim setempat.",
+        "langkah": [
+          "Menghargai arsitektur daerah memperkuat persatuan bangsa.",
+          "Banyak prinsip rumah adat justru sangat hemat energi."
+        ]
+      },
+      {
+        "tanya": "Bila ada kegiatan perbaikan jembatan kampung secara swadaya, bagaimana pelajar dapat ikut membantu sesuai kemampuannya?",
+        "opsi": [
+          "Membantu menyiapkan air minum atau membersihkan area aman sekitar",
+          "Mengangkat balok beton berat sendirian",
+          "Bermain di dekat alat tajam"
+        ],
+        "kunci": "Membantu menyiapkan air minum atau membersihkan area aman sekitar",
+        "hint": "Partisipasi sosial disesuaikan dengan usia dan keselamatan.",
+        "langkah": [
+          "Membantu hal ringan yang aman tetap menunjukkan semangat gotong royong.",
+          "Warga pun merasa terbantu."
+        ]
+      },
+      {
+        "tanya": "Menjaga kebersihan dinding sekolah dengan tidak menempel stiker atau coretan sembarangan adalah wujud pelaksanaan apa?",
+        "opsi": [
+          "Hak merusak barang umum",
+          "Kewajiban menjaga fasilitas bersama",
+          "Kebebasan tanpa aturan"
+        ],
+        "kunci": "Kewajiban menjaga fasilitas bersama",
+        "hint": "Setiap warga sekolah wajib merawat gedung yang dipakai belajar.",
+        "langkah": [
+          "Gedung bersih dan terawat membuat suasana belajar lebih nyaman.",
+          "Kewajiban menjaga fasilitas berlaku bagi semua."
+        ]
+      }
+    ]
+  }
+]

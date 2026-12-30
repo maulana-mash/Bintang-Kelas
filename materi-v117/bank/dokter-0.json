@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-dokter-angka-0",
+    "soal": [
+      {
+        "tanya": "Dugi menaruh 3 apel hijau dan 2 apel merah di Pos Gizi Klinik Bintang. Berapa jumlah semua apel Dugi?",
+        "opsi": [
+          "5 apel",
+          "4 apel",
+          "6 apel"
+        ],
+        "kunci": "5 apel",
+        "hint": "Gabungkan 3 jari dan 2 jari lalu hitung bersama.",
+        "langkah": [
+          "3 ditambah 2 sama dengan 5.",
+          "Semua apel Dugi berjumlah 5 buah."
+        ]
+      },
+      {
+        "tanya": "Di meja klinik ada 6 gelas air putih, lalu 2 gelas diminum pasien. Berapa gelas yang masih tersisa?",
+        "opsi": [
+          "3 gelas",
+          "4 gelas",
+          "5 gelas"
+        ],
+        "kunci": "4 gelas",
+        "hint": "Mulai dari 6 lalu kurangi 2.",
+        "langkah": [
+          "6 dikurangi 2 hasilnya 4.",
+          "Masih ada 4 gelas air putih di meja."
+        ]
+      },
+      {
+        "tanya": "Koko Dokter melihat 4 pisang kuning dan 1 pisang di keranjang sebelah. Semuanya ada berapa pisang?",
+        "opsi": [
+          "3 pisang",
+          "6 pisang",
+          "5 pisang"
+        ],
+        "kunci": "5 pisang",
+        "hint": "Tambahkan satu dari bilangan empat.",
+        "langkah": [
+          "4 ditambah 1 sama dengan 5.",
+          "Jumlah semua pisang adalah 5 buah."
+        ]
+      },
+      {
+        "tanya": "Stiker bintang klinik dipasang berurutan: biru, hijau, biru, hijau. Warna stiker selanjutnya adalah apa?",
+        "opsi": [
+          "Biru",
+          "Kuning",
+          "Merah"
+        ],
+        "kunci": "Biru",
+        "hint": "Lihat dua warna yang selalu bergantian rapi.",
+        "langkah": [
+          "Polanya selalu biru lalu hijau.",
+          "Sesudah hijau, warna berikutnya kembali biru."
+        ]
+      },
+      {
+        "tanya": "Kotak vitamin kiri berisi 7 butir dan kotak kanan berisi 5 butir. Kotak mana yang isinya lebih sedikit?",
+        "opsi": [
+          "Kotak kiri",
+          "Kotak kanan",
+          "Sama banyak"
+        ],
+        "kunci": "Kotak kanan",
+        "hint": "Bandingkan jumlah 5 dengan 7.",
+        "langkah": [
+          "5 lebih kecil daripada 7.",
+          "Jadi kotak kanan berisi vitamin lebih sedikit."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-kata-0",
+    "soal": [
+      {
+        "tanya": "Di Ruang Detak Jantung, huruf pertama pada kata SEHAT adalah huruf apa?",
+        "opsi": [
+          "H",
+          "T",
+          "S"
+        ],
+        "kunci": "S",
+        "hint": "Perhatikan huruf paling depan saat mengeja kata itu.",
+        "langkah": [
+          "Kata SEHAT diawali huruf S.",
+          "Huruf pertamanya adalah S."
+        ]
+      },
+      {
+        "tanya": "Dugi membawa buah berwarna oranye yang bagus untuk mata. Nama buah atau sayur itu adalah apa?",
+        "opsi": [
+          "Wortel",
+          "Batu",
+          "Kursi"
+        ],
+        "kunci": "Wortel",
+        "hint": "Cari nama makanan renyah berwarna oranye.",
+        "langkah": [
+          "Wortel adalah sayuran berwarna oranye yang menyehatkan mata.",
+          "Batu dan kursi bukan makanan."
+        ]
+      },
+      {
+        "tanya": "Suku kata pertama dari kata DOKTER saat diucapkan pelan adalah apa?",
+        "opsi": [
+          "Ter",
+          "Dok",
+          "Ker"
+        ],
+        "kunci": "Dok",
+        "hint": "Tepuk tangan sekali di awal kata dokter.",
+        "langkah": [
+          "Kata dokter dipenggal menjadi dok-ter.",
+          "Suku kata pertamanya adalah dok."
+        ]
+      },
+      {
+        "tanya": "Ketika teman sedang batuk di klinik, kita sebaiknya menutupi mulut dengan apa?",
+        "opsi": [
+          "Mainan kayu",
+          "Sepatu",
+          "Tisu atau siku"
+        ],
+        "kunci": "Tisu atau siku",
+        "hint": "Pilih cara bersih agar percikan tidak menyebar.",
+        "langkah": [
+          "Menutup mulut memakai tisu atau lipatan siku menjaga udara bersih.",
+          "Cara itu melindungi teman di sekitar."
+        ]
+      },
+      {
+        "tanya": "Mana pasangan kata yang bunyi akhirnya sama dengan kata GIGI?",
+        "opsi": [
+          "Pagi",
+          "Meja",
+          "Buku"
+        ],
+        "kunci": "Pagi",
+        "hint": "Dengarkan bunyi akhiran -gi di ujung kata.",
+        "langkah": [
+          "Gigi dan pagi sama-sama berakhir dengan bunyi gi.",
+          "Jadi pasangan bunyi yang cocok adalah pagi."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-explorer-0",
+    "soal": [
+      {
+        "tanya": "Di Taman Panca Indera, Dugi menunjuk mata. Dalam bahasa Inggris, mata disebut apa?",
+        "opsi": [
+          "Ear",
+          "Eye",
+          "Nose"
+        ],
+        "kunci": "Eye",
+        "hint": "Ingat kata pendek bahasa Inggris untuk alat melihat.",
+        "langkah": [
+          "Eye berarti mata dalam bahasa Inggris.",
+          "Ear berarti telinga dan nose berarti hidung."
+        ]
+      },
+      {
+        "tanya": "Koko menyentuh hidungnya sambil tersenyum. Kata bahasa Inggris untuk hidung adalah apa?",
+        "opsi": [
+          "Hand",
+          "Foot",
+          "Nose"
+        ],
+        "kunci": "Nose",
+        "hint": "Cari kata yang artinya indera penciuman.",
+        "langkah": [
+          "Nose artinya hidung.",
+          "Hand adalah tangan dan foot adalah kaki."
+        ]
+      },
+      {
+        "tanya": "Dugi mengajak anak mencuci tangan sebelum makan. Tangan dalam bahasa Inggris disebut apa?",
+        "opsi": [
+          "Hand",
+          "Head",
+          "Knee"
+        ],
+        "kunci": "Hand",
+        "hint": "Kita memakai bagian ini untuk memegang sendok.",
+        "langkah": [
+          "Hand berarti tangan.",
+          "Head berarti kepala dan knee berarti lutut."
+        ]
+      },
+      {
+        "tanya": "Saat pagi hari di Klinik Bintang, sapaan bahasa Inggris untuk selamat pagi adalah apa?",
+        "opsi": [
+          "Good night",
+          "Good morning",
+          "Goodbye"
+        ],
+        "kunci": "Good morning",
+        "hint": "Pilih sapaan saat matahari baru terbit.",
+        "langkah": [
+          "Good morning berarti selamat pagi.",
+          "Good night dipakai saat hendak tidur malam."
+        ]
+      },
+      {
+        "tanya": "Pasien kecil merasa senang setelah diperiksa Dugi. Kata bahasa Inggris untuk senang adalah apa?",
+        "opsi": [
+          "Sleepy",
+          "Hungry",
+          "Happy"
+        ],
+        "kunci": "Happy",
+        "hint": "Cari kata yang menggambarkan wajah tersenyum ceria.",
+        "langkah": [
+          "Happy berarti senang atau gembira.",
+          "Sleepy berarti mengantuk dan hungry berarti lapar."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-sains-0",
+    "soal": [
+      {
+        "tanya": "Bagian tubuh mana yang kita gunakan untuk mencium harumnya sabun di Lab Imun?",
+        "opsi": [
+          "Hidung",
+          "Siku",
+          "Lutut"
+        ],
+        "kunci": "Hidung",
+        "hint": "Ingat panca indera yang letaknya di tengah wajah.",
+        "langkah": [
+          "Hidung berfungsi untuk mencium aroma.",
+          "Sabun wangi tercium melalui hidung."
+        ]
+      },
+      {
+        "tanya": "Sebelum makan siang di klinik, apa yang harus dilakukan agar kuman di telapak hilang?",
+        "opsi": [
+          "Lompat di kasur",
+          "Cuci tangan pakai sabun",
+          "Menutup mata"
+        ],
+        "kunci": "Cuci tangan pakai sabun",
+        "hint": "Kuman menempel di jari dan larut dengan air serta busa.",
+        "langkah": [
+          "Mencuci tangan dengan sabun dan air mengalir membersihkan kuman.",
+          "Tangan bersih menjaga perut tetap sehat."
+        ]
+      },
+      {
+        "tanya": "Telinga kita di Taman Panca Indera berguna untuk melakukan kegiatan apa?",
+        "opsi": [
+          "Mengunyah roti",
+          "Berjalan cepat",
+          "Mendengar suara"
+        ],
+        "kunci": "Mendengar suara",
+        "hint": "Pikirkan fungsi dua organ di kanan dan kiri kepala.",
+        "langkah": [
+          "Telinga adalah indera pendengaran.",
+          "Kita mendengar musik dan sapaan lewat telinga."
+        ]
+      },
+      {
+        "tanya": "Agar gigi tetap kuat dan tidak berlubang, kapan sebaiknya kita menyikat gigi?",
+        "opsi": [
+          "Pagi dan sebelum tidur",
+          "Hanya saat hujan",
+          "Sebulan sekali"
+        ],
+        "kunci": "Pagi dan sebelum tidur",
+        "hint": "Lakukan rutin setiap hari sesudah sarapan dan malam.",
+        "langkah": [
+          "Menyikat gigi pagi dan malam membersihkan sisa makanan.",
+          "Gigi pun tetap bersih dan sehat."
+        ]
+      },
+      {
+        "tanya": "Minuman paling baik untuk menghilangkan haus setelah bermain bersama Dugi adalah apa?",
+        "opsi": [
+          "Air sabun",
+          "Air putih",
+          "Minyak goreng"
+        ],
+        "kunci": "Air putih",
+        "hint": "Pilih minuman bening yang dibutuhkan tubuh setiap hari.",
+        "langkah": [
+          "Air putih membantu tubuh tetap segar dan terhidrasi.",
+          "Tubuh anak perlu rutin minum air putih."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-dokter-harmoni-0",
+    "soal": [
+      {
+        "tanya": "Di ruang tunggu Klinik P3K ada barisan pasien yang datang lebih dulu. Sikap yang baik adalah apa?",
+        "opsi": [
+          "Menyerobot ke depan",
+          "Berteriak keras",
+          "Antre dengan sabar"
+        ],
+        "kunci": "Antre dengan sabar",
+        "hint": "Hormati giliran orang yang tiba lebih awal.",
+        "langkah": [
+          "Mengantre dengan tertib membuat semua pasien nyaman.",
+          "Itu contoh sikap adil di tempat umum."
+        ]
+      },
+      {
+        "tanya": "Temanmu jatuh saat berlari dan lututnya lecet. Apa yang sebaiknya kamu lakukan pertama kali?",
+        "opsi": [
+          "Menolong dan panggil guru",
+          "Menertawakannya",
+          "Lari bersembunyi"
+        ],
+        "kunci": "Menolong dan panggil guru",
+        "hint": "Tunjukkan rasa peduli saat teman terluka.",
+        "langkah": [
+          "Membantu teman berdiri dan melapor ke orang dewasa adalah sikap peduli.",
+          "Luka pun cepat dibersihkan."
+        ]
+      },
+      {
+        "tanya": "Sesudah Dugi memberi plester lucu di jarimu, ucapan santun apa yang kamu sampaikan?",
+        "opsi": [
+          "Diam saja",
+          "Terima kasih",
+          "Bukan urusanku"
+        ],
+        "kunci": "Terima kasih",
+        "hint": "Gunakan kata ajaib saat menerima bantuan.",
+        "langkah": [
+          "Mengucapkan terima kasih menghargai kebaikan orang lain.",
+          "Dugi pasti ikut senang mendengarnya."
+        ]
+      },
+      {
+        "tanya": "Jika temanmu sedang sakit dan istirahat di ruang UKS, bagaimana suaramu di dekatnya?",
+        "opsi": [
+          "Berteriak kencang",
+          "Menabuh meja",
+          "Berbicara pelan"
+        ],
+        "kunci": "Berbicara pelan",
+        "hint": "Orang yang kurang sehat butuh suasana tenang.",
+        "langkah": [
+          "Berbicara pelan membantu teman beristirahat nyaman.",
+          "Itu tanda kita menyayangi teman."
+        ]
+      },
+      {
+        "tanya": "Sesudah memakai mainan di sudut tunggu klinik, apa yang harus kita lakukan?",
+        "opsi": [
+          "Merapikan kembali",
+          "Membuang ke lantai",
+          "Membawa pulang diam-diam"
+        ],
+        "kunci": "Merapikan kembali",
+        "hint": "Jaga kerapian ruang bersama untuk anak lain.",
+        "langkah": [
+          "Merapikan mainan membuat ruang tunggu tetap rapi.",
+          "Anak berikutnya juga bisa bermain nyaman."
+        ]
+      }
+    ]
+  }
+]

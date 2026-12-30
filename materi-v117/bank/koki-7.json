@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-koki-angka-7",
+    "soal": [
+      {
+        "tanya": "Untuk membuat 15 porsi gado-gado sehat, Cici memerlukan 450 g kacang tanah. Jika akan dibuat 40 porsi, berapa kg kacang tanah yang dibutuhkan?",
+        "opsi": [
+          "1,2 kg",
+          "1,5 kg",
+          "0,9 kg"
+        ],
+        "kunci": "1,2 kg",
+        "hint": "Per porsi = 450 ÷ 15 = 30 g; untuk 40 porsi = 30 × 40 = 1.200 g.",
+        "langkah": [
+          "1.200 g ÷ 1.000 = 1,2 kg.",
+          "Dibutuhkan 1,2 kg kacang tanah."
+        ]
+      },
+      {
+        "tanya": "Seorang penjual kue tradisional membeli bahan seharga Rp240.000 dan memperoleh hasil penjualan Rp300.000. Berapa persen keuntungan terhadap modal?",
+        "opsi": [
+          "20%",
+          "25%",
+          "30%"
+        ],
+        "kunci": "25%",
+        "hint": "Untung = 300.000 − 240.000 = 60.000; persen untung = (60.000 / 240.000) × 100%.",
+        "langkah": [
+          "60.000 / 240.000 = 1/4 = 25%.",
+          "Persentase keuntungannya adalah 25%."
+        ]
+      },
+      {
+        "tanya": "Larutan garam untuk merendam bahan makanan dibuat dengan mencampur 40 g garam dan 360 g air. Berapa persen kadar garam (massa/massa) dalam larutan itu?",
+        "opsi": [
+          "11,1%",
+          "4%",
+          "10%"
+        ],
+        "kunci": "10%",
+        "hint": "Massa total larutan = 40 + 360 = 400 g; kadar = (40 / 400) × 100%.",
+        "langkah": [
+          "40 / 400 = 0,1 = 10%.",
+          "Kadar garam larutan adalah 10%."
+        ]
+      },
+      {
+        "tanya": "Suhu adonan roti mula-mula 18 °C, lalu diletakkan di ruang fermentasi sehingga naik 3 °C setiap 10 menit. Berapa suhu adonan setelah 40 menit?",
+        "opsi": [
+          "30 °C",
+          "24 °C",
+          "32 °C"
+        ],
+        "kunci": "30 °C",
+        "hint": "Dalam 40 menit terjadi 4 kali kenaikan (40 ÷ 10 = 4).",
+        "langkah": [
+          "18 + (4 × 3) = 18 + 12 = 30 °C.",
+          "Suhu adonan menjadi 30 °C."
+        ]
+      },
+      {
+        "tanya": "Dalam satu kemasan keripik buah tertera bruto 250 g dan tara (berat kemasan) 20 g. Berapa gram neto (berat bersih isi) keripik tersebut?",
+        "opsi": [
+          "270 gram",
+          "230 gram",
+          "220 gram"
+        ],
+        "kunci": "230 gram",
+        "hint": "Neto = Bruto − Tara.",
+        "langkah": [
+          "250 − 20 = 230 gram.",
+          "Berat bersih isi keripik adalah 230 gram."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-kata-7",
+    "soal": [
+      {
+        "tanya": "Bacalah kutipan teks prosedur kompleks: 'Pastikan panci pengukus sudah beruap penuh sebelum loyang bolu dimasukkan agar pori-pori kue mengembang rata.' Mengapa kalimat itu menyertakan alasan?",
+        "opsi": [
+          "Untuk memperpanjang paragraf tanpa manfaat",
+          "Karena bolu tidak butuh uap panas",
+          "Agar pembaca memahami fungsi teknis langkah dan tidak melewatkannya"
+        ],
+        "kunci": "Agar pembaca memahami fungsi teknis langkah dan tidak melewatkannya",
+        "hint": "Penjelasan sebab-akibat dalam teks prosedur mencegah kegagalan praktik.",
+        "langkah": [
+          "Pembaca mengerti pentingnya memanaskan kukusan lebih awal.",
+          "Hasil masakan pun lebih terjamin."
+        ]
+      },
+      {
+        "tanya": "Pada teks deskripsi makanan tradisional: 'Kuah rawon berwarna hitam pekat berkat biji keluak, beraroma rempah hangat, dan disajikan bersama tauge pendek segar.' Indra apa saja yang dilibatkan?",
+        "opsi": [
+          "Penglihatan dan penciuman",
+          "Pendengaran saja",
+          "Perabaan kaki"
+        ],
+        "kunci": "Penglihatan dan penciuman",
+        "hint": "Perhatikan 'hitam pekat' (mata) dan 'beraroma rempah hangat' (hidung).",
+        "langkah": [
+          "Citraan indrawi menghidupkan deskripsi kuliner Nusantara.",
+          "Pembaca dapat membayangkan hidangan dengan jelas."
+        ]
+      },
+      {
+        "tanya": "Manakah pasangan kata baku yang seluruhnya tepat untuk naskah kuliner?",
+        "opsi": [
+          "Kwalitas, komposisi, dan tehnik",
+          "Kualitas, komposisi, dan teknik",
+          "Kualitas, komposisi, dan tehnik"
+        ],
+        "kunci": "Kualitas, komposisi, dan teknik",
+        "hint": "Cek ejaan KBBI untuk kata serapan kualitas (bukan kwalitas) dan teknik (bukan tehnik).",
+        "langkah": [
+          "Ketiga kata pada pilihan pertama 100% baku EYD V.",
+          "Cocok untuk laporan maupun kemasan produk."
+        ]
+      },
+      {
+        "tanya": "Dalam teks laporan percobaan pembuatan yogurt sederhana, bagian yang membandingkan pH dan tekstur susu sebelum dan sesudah fermentasi termasuk struktur apa?",
+        "opsi": [
+          "Judul percobaan",
+          "Daftar alat",
+          "Hasil pengamatan"
+        ],
+        "kunci": "Hasil pengamatan",
+        "hint": "Data perubahan sebelum dan sesudah perlakuan dicatat di bagian temuan uji coba.",
+        "langkah": [
+          "Bagian ini menjadi dasar penarikan simpulan ilmiah.",
+          "Struktur laporan pun sistematis."
+        ]
+      },
+      {
+        "tanya": "Perhatikan kalimat: 'Rempah-rempah Nusantara tidak hanya memperkaya cita rasa, tetapi juga berpotensi menjaga daya tahan tubuh.' Konjungsi korelatif dalam kalimat tersebut adalah apa?",
+        "opsi": [
+          "tidak hanya ... tetapi juga ...",
+          "meskipun ... namun ...",
+          "baik ... maupun ..."
+        ],
+        "kunci": "tidak hanya ... tetapi juga ...",
+        "hint": "Konjungsi korelatif selalu hadir berpasangan di dalam satu kalimat.",
+        "langkah": [
+          "'Tidak hanya ... tetapi juga ...' menekankan dua peran penting sekaligus.",
+          "Penggunaannya tepat dan baku."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-explorer-7",
+    "soal": [
+      {
+        "tanya": "Read the nutrition note: 'Fermented foods like tempeh and yogurt contain beneficial microorganisms that support gut health.' What does 'beneficial' mean?",
+        "opsi": [
+          "Berbahaya / beracun",
+          "Bermanfaat / menguntungkan",
+          "Tidak terlihat sama sekali"
+        ],
+        "kunci": "Bermanfaat / menguntungkan",
+        "hint": "Think of the word 'benefit' (manfaat).",
+        "langkah": [
+          "'Beneficial' means memberi manfaat baik bagi tubuh.",
+          "Not all microbes cause disease; many are helpful."
+        ]
+      },
+      {
+        "tanya": "Choose the right sentence using 'too much' or 'too many':",
+        "opsi": [
+          "Adding too many salt can make the soup unhealthy.",
+          "Adding too much carrots can make the soup sweet.",
+          "Adding too much salt can make the soup unhealthy."
+        ],
+        "kunci": "Adding too much salt can make the soup unhealthy.",
+        "hint": "Use 'too much' for uncountable nouns (salt) and 'too many' for plural countable nouns (carrots).",
+        "langkah": [
+          "Salt is uncountable, so 'too much salt' is accurate.",
+          "Grammar matches kitchen vocabulary."
+        ]
+      },
+      {
+        "tanya": "In a science kitchen chart: 'Net weight: 450 g. Gross weight: 500 g.' What is the weight of the packaging (tare)?",
+        "opsi": [
+          "50 gram",
+          "950 gram",
+          "450 gram"
+        ],
+        "kunci": "50 gram",
+        "hint": "Subtract net weight from gross weight.",
+        "langkah": [
+          "500 g − 450 g = 50 g.",
+          "The container weighs 50 gram."
+        ]
+      },
+      {
+        "tanya": "Complete the procedural instruction: 'Store the leftover soup in an airtight container ___ keep it fresh longer.'",
+        "opsi": [
+          "because of",
+          "in order to",
+          "although"
+        ],
+        "kunci": "in order to",
+        "hint": "Pilih kata penghubung tujuan (agar/untuk) yang langsung diikuti Verb 1.",
+        "langkah": [
+          "'In order to keep it fresh longer' explains why we use an airtight container.",
+          "Clear purpose clauses strengthen instructions."
+        ]
+      },
+      {
+        "tanya": "Read the sentence: 'Cici prefers baking sweet potatoes to frying them because baking uses far less oil.' Which method does Cici choose?",
+        "opsi": [
+          "Menggoreng ubi dalam banyak minyak",
+          "Memakan ubi mentah",
+          "Memanggang ubi jalar (baking)"
+        ],
+        "kunci": "Memanggang ubi jalar (baking)",
+        "hint": "'Prefer A to B' means lebih memilih A daripada B.",
+        "langkah": [
+          "Cici chooses baking over frying to reduce oil.",
+          "Baking preserves natural sweetness."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-sains-7",
+    "soal": [
+      {
+        "tanya": "Untuk memanaskan 0,5 kg air (kalor jenis c = 4.200 J/kg°C) dari suhu 20 °C hingga 100 °C saat memasak sup, berapa kilojoule (kJ) kalor yang dibutuhkan?",
+        "opsi": [
+          "168 kJ",
+          "84 kJ",
+          "210 kJ"
+        ],
+        "kunci": "168 kJ",
+        "hint": "Gunakan rumus Q = m × c × ΔT dengan ΔT = 100 − 20 = 80 °C.",
+        "langkah": [
+          "Q = 0,5 × 4.200 × 80 = 168.000 J = 168 kJ.",
+          "Kalor yang dibutuhkan adalah 168 kJ."
+        ]
+      },
+      {
+        "tanya": "Air jeruk nipis memiliki pH sekitar 2,5, air murni pH 7, dan larutan baking soda pH 9. Urutan zat dari paling asam ke paling basa adalah apa?",
+        "opsi": [
+          "Larutan baking soda → air murni → air jeruk nipis",
+          "Air jeruk nipis → air murni → larutan baking soda",
+          "Air murni → air jeruk nipis → larutan baking soda"
+        ],
+        "kunci": "Air jeruk nipis → air murni → larutan baking soda",
+        "hint": "Skala pH di bawah 7 adalah asam, pH 7 netral, dan pH di atas 7 basa.",
+        "langkah": [
+          "Urutan menaik: 2,5 (asam) → 7 (netral) → 9 (basa).",
+          "Skala pH penting untuk mengenali sifat bahan pangan."
+        ]
+      },
+      {
+        "tanya": "Mengapa air rebusan yang diberi cukup banyak garam mendidih pada suhu sedikit lebih tinggi dari 100 °C?",
+        "opsi": [
+          "Garam menurunkan titik didih menjadi 50 °C",
+          "Air berubah menjadi minyak",
+          "Partikel zat terlarut garam menghalangi penguapan sehingga terjadi kenaikan titik didih larutan"
+        ],
+        "kunci": "Partikel zat terlarut garam menghalangi penguapan sehingga terjadi kenaikan titik didih larutan",
+        "hint": "Penambahan zat terlarut non-volatil menaikkan titik didih pelarut (sifat koligatif sederhana).",
+        "langkah": [
+          "Makanan yang direbus pun berada pada suhu sedikit lebih tinggi.",
+          "Fenomena ini mudah diamati di dapur."
+        ]
+      },
+      {
+        "tanya": "Dalam pemisahan campuran di dapur, teknik menyaring santan dari ampas parutan kelapa menggunakan kain saring memanfaatkan perbedaan sifat apa?",
+        "opsi": [
+          "Perbedaan ukuran partikel (filtrasi)",
+          "Perbedaan warna semata",
+          "Perbedaan sifat magnet"
+        ],
+        "kunci": "Perbedaan ukuran partikel (filtrasi)",
+        "hint": "Ampas kelapa berukuran besar tertahan saringan, sedangkan cairan santan lolos melewati pori.",
+        "langkah": [
+          "Pemisahan berdasarkan ukuran partikel disebut filtrasi (penyaringan).",
+          "Ini metode pemisahan campuran sehari-hari."
+        ]
+      },
+      {
+        "tanya": "Ciri perubahan kimia pada proses pemanggangan roti di oven dibandingkan pelelehan mentega adalah apa?",
+        "opsi": [
+          "Hanya berubah bentuk dari kotak menjadi bundar",
+          "Terbentuk zat baru berupa kerak kecokelatan dan aroma khas yang tak bisa balik",
+          "Bisa langsung dikembalikan menjadi tepung dengan didinginkan"
+        ],
+        "kunci": "Terbentuk zat baru berupa kerak kecokelatan dan aroma khas yang tak bisa balik",
+        "hint": "Reaksi Maillard dan karamelisasi menghasilkan senyawa rasa dan aroma baru.",
+        "langkah": [
+          "Perubahan kimia bersifat permanen (irreversible).",
+          "Pelelehan mentega adalah perubahan fisika."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-koki-harmoni-7",
+    "soal": [
+      {
+        "tanya": "Konsep 'pangan aman, bergizi, beragam, dan berimbang' (B2SA) sangat penting untuk mencegah stunting pada anak Indonesia. Mengapa pencegahan stunting menjadi tanggung jawab bersama?",
+        "opsi": [
+          "Stunting hanya masalah satu daerah saja",
+          "Gizi tidak berpengaruh pada kualitas belajar",
+          "Generasi sehat dan cerdas adalah fondasi kemajuan bangsa di masa depan"
+        ],
+        "kunci": "Generasi sehat dan cerdas adalah fondasi kemajuan bangsa di masa depan",
+        "hint": "Kualitas SDM Indonesia sangat ditentukan gizi sejak usia dini.",
+        "langkah": [
+          "Edukasi gizi di keluarga dan sekolah memperkuat masa depan bangsa.",
+          "Ini wujud nyata keadilan sosial."
+        ]
+      },
+      {
+        "tanya": "Saat membeli bahan makanan di pasar tradisional, bertransaksi dengan timbangan pas, bahasa santun, dan tidak menawar sampai merugikan petani kecil mencerminkan nilai apa?",
+        "opsi": [
+          "Keadilan ekonomi dan penghormatan terhadap martabat pekerja",
+          "Keinginan menang sendiri",
+          "Ketidakpedulian sosial"
+        ],
+        "kunci": "Keadilan ekonomi dan penghormatan terhadap martabat pekerja",
+        "hint": "Ekonomi kekeluargaan mengutamakan saling menguntungkan secara wajar.",
+        "langkah": [
+          "Menghargai keringat petani dan pedagang menumbuhkan keadilan sosial.",
+          "Pasar lokal pun tumbuh sehat."
+        ]
+      },
+      {
+        "tanya": "Ketika sekolah mengadakan program pengurangan sampah plastik kantin dengan mewajibkan siswa membawa wadah dan botol minum sendiri, sikap warga sekolah yang bijak adalah apa?",
+        "opsi": [
+          "Sengaja melupakan wadah setiap hari agar diberi plastik",
+          "Mendukung dan konsisten membawa tumbler serta kotak makan sendiri",
+          "Memprotes aturan tanpa menawarkan solusi"
+        ],
+        "kunci": "Mendukung dan konsisten membawa tumbler serta kotak makan sendiri",
+        "hint": "Perubahan ramah lingkungan butuh kedisiplinan kolektif.",
+        "langkah": [
+          "Membawa wadah sendiri mengurangi ratusan bungkus plastik setiap minggu.",
+          "Sekolah menjadi bersih dan lestari."
+        ]
+      },
+      {
+        "tanya": "Mengapa informasi halal, nomor izin edar BPOM/PIRT, dan komposisi pada kemasan produk pangan UKM sangat penting?",
+        "opsi": [
+          "Hanya untuk menaikkan biaya cetak stiker",
+          "Supaya produk sulit dibaca",
+          "Memberi kepastian hukum, keamanan pangan, dan kenyamanan bagi beragam konsumen Indonesia"
+        ],
+        "kunci": "Memberi kepastian hukum, keamanan pangan, dan kenyamanan bagi beragam konsumen Indonesia",
+        "hint": "Sertifikasi pangan melindungi kesehatan sekaligus keyakinan konsumen.",
+        "langkah": [
+          "Produk UKM lokal juga lebih mudah dipercaya dan bersaing luas.",
+          "Transparansi menguntungkan semua pihak."
+        ]
+      },
+      {
+        "tanya": "Jika dalam proyek dokumentasi resep tradisional nenek ada teman yang berasal dari suku berbeda, bagaimana cara terbaik menyusun buku resep kelas?",
+        "opsi": [
+          "Menghimpun resep khas dari seluruh latar belakang suku siswa secara setara dalam satu buku Nusantara",
+          "Hanya memilih resep dari satu suku mayoritas saja",
+          "Menghapus asal daerah dari setiap resep"
+        ],
+        "kunci": "Menghimpun resep khas dari seluruh latar belakang suku siswa secara setara dalam satu buku Nusantara",
+        "hint": "Keberagaman kuliner adalah kekayaan bersama bangsa Indonesia.",
+        "langkah": [
+          "Menampilkan semua daerah secara setara menumbuhkan kebanggaan dan persatuan.",
+          "Bhinneka Tunggal Ika terwujud dalam karya nyata."
+        ]
+      }
+    ]
+  }
+]

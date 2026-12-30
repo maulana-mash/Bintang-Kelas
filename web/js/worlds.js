@@ -57,6 +57,8 @@ const scenery = {
   nusantara: { noun: 'Rumah adat', name: 'Nusantara', icon: 'house' },
 };
 
+const totalFinds200=()=>NEW_WORLDS.reduce((v,w)=>v+w.stops.filter(p=>p.temuan).length,0);
+const totalStops200=()=>looks.reduce((v,l)=>v+journey(l.id).stops.length,0);
 export function journey(id = wallet().active.id) {
   const newWorld = NEW_WORLDS.find((w) => w.id === id);
   if (newWorld) {
@@ -83,7 +85,7 @@ export function journey(id = wallet().active.id) {
       isExpedition: true,
       meta: newWorld,
       stops,
-      heading: newWorld.name,
+      heading: upgradeWorlds.some(w=>w.id===id)?'Koko di':newWorld.name,
       highlight: newWorld.wilayah,
     };
   }

@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-arsitek-angka-9",
+    "soal": [
+      {
+        "tanya": "Sebuah menara pengawas berbentuk tabung berjari-jari 5 m dan tinggi 12 m memiliki atap kerucut berjari-jari 5 m dan tinggi 6 m (π ≈ 3,14). Berapa volume totalnya?",
+        "opsi": [
+          "942 m³",
+          "1.099 m³",
+          "157 m³"
+        ],
+        "kunci": "1.099 m³",
+        "hint": "Jumlahkan volume tabung (πr²t₁) dan volume kerucut (1/3 × πr²t₂).",
+        "langkah": [
+          "Tabung = 3,14 × 25 × 12 = 942; Kerucut = 1/3 × 3,14 × 25 × 6 = 157; Total = 1.099 m³.",
+          "Volume total menara adalah 1.099 m³."
+        ]
+      },
+      {
+        "tanya": "Sebuah kubah setengah bola di Kota Menara berjari-jari 7 m (π = 22/7). Berapa luas permukaan lengkung luar kubah tersebut?",
+        "opsi": [
+          "616 m²",
+          "154 m²",
+          "308 m²"
+        ],
+        "kunci": "308 m²",
+        "hint": "Luas permukaan bola = 4πr², jadi setengah bola = 2πr².",
+        "langkah": [
+          "2 × (22/7) × 7 × 7 = 2 × 154 = 308 m².",
+          "Luas permukaan luar kubah adalah 308 m²."
+        ]
+      },
+      {
+        "tanya": "Dua miniatur menara sebangun memiliki perbandingan tinggi 2 : 5. Jika luas permukaan miniatur kecil 80 cm², berapa luas permukaan miniatur besar?",
+        "opsi": [
+          "500 cm²",
+          "200 cm²",
+          "400 cm²"
+        ],
+        "kunci": "500 cm²",
+        "hint": "Pada bangun sebangun, perbandingan luas sama dengan kuadrat perbandingan panjang (2² : 5² = 4 : 25).",
+        "langkah": [
+          "Luas besar = (25/4) × 80 = 25 × 20 = 500 cm².",
+          "Luas permukaan miniatur besar adalah 500 cm²."
+        ]
+      },
+      {
+        "tanya": "Bayangan tiang setinggi 3 m pada pagi hari panjangnya 2 m. Pada saat yang sama, bayangan gedung panjangnya 14 m. Berapa tinggi gedung itu?",
+        "opsi": [
+          "18 meter",
+          "21 meter",
+          "24 meter"
+        ],
+        "kunci": "21 meter",
+        "hint": "Gunakan kesebangunan segitiga: tinggi gedung / 3 = 14 / 2.",
+        "langkah": [
+          "14 ÷ 2 = 7; tinggi gedung = 3 × 7 = 21 meter.",
+          "Tinggi gedung adalah 21 meter."
+        ]
+      },
+      {
+        "tanya": "Sebuah panel surya persegi panjang berukuran 2 m × 1,5 m menghasilkan daya 450 watt saat puncak. Jika atap dipasangi 8 panel serupa, berapa kW daya puncaknya?",
+        "opsi": [
+          "36 kW",
+          "2,4 kW",
+          "3,6 kW"
+        ],
+        "kunci": "3,6 kW",
+        "hint": "Kalikan 8 × 450 watt lalu ubah ke kilowatt (dibagi 1.000).",
+        "langkah": [
+          "8 × 450 = 3.600 W = 3,6 kW.",
+          "Total daya puncak adalah 3,6 kW."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-kata-9",
+    "soal": [
+      {
+        "tanya": "Bacalah kutipan laporan percobaan: 'Hasil uji menunjukkan balok kayu dengan penampang I melengkung 40% lebih kecil daripada papan datar bermassa sama.' Kalimat tersebut merupakan bagian apa?",
+        "opsi": [
+          "Hasil pengamatan dan analisis data",
+          "Alat dan bahan",
+          "Tujuan percobaan"
+        ],
+        "kunci": "Hasil pengamatan dan analisis data",
+        "hint": "Kalimat menyajikan perbandingan kuantitatif dari pengujian yang sudah dilakukan.",
+        "langkah": [
+          "Angka 40% lebih kecil adalah temuan data uji struktur.",
+          "Bagian ini mendasari simpulan percobaan."
+        ]
+      },
+      {
+        "tanya": "Dalam teks diskusi mengenai pembangunan gedung tinggi vs rumah tapak ramah lingkungan, simpulan yang baik bersifat bagaimana?",
+        "opsi": [
+          "Memihak secara emosional tanpa alasan",
+          "Menimbang kelebihan kedua sisi dan menawarkan solusi jalan tengah berbasis data",
+          "Menolak kedua ide tanpa solusi"
+        ],
+        "kunci": "Menimbang kelebihan kedua sisi dan menawarkan solusi jalan tengah berbasis data",
+        "hint": "Simpulan teks diskusi merangkum argumen pro-kontra secara objektif.",
+        "langkah": [
+          "Jalan tengah seperti hunian vertikal hijau menggabungkan efisiensi lahan dan ruang terbuka.",
+          "Tulisan menjadi matang dan berimbang."
+        ]
+      },
+      {
+        "tanya": "Manakah kalimat dengan diksi paling tepat dan baku untuk naskah presentasi arsitektur?",
+        "opsi": [
+          "Rancangan atap miring itu bikin air hujan langsung lari ke tangki.",
+          "Rancangan atap miring tersebut men-optimalkan aliran air.",
+          "Rancangan atap miring tersebut mengoptimalkan aliran air hujan ke tangki resapan."
+        ],
+        "kunci": "Rancangan atap miring tersebut mengoptimalkan aliran air hujan ke tangki resapan.",
+        "hint": "Gunakan verba baku 'mengoptimalkan' tanpa tanda hubung dan hindari ragam lisan 'bikin'.",
+        "langkah": [
+          "Kalimat pertama formal, tepat, dan jelas.",
+          "Cocok untuk laporan atau presentasi ilmiah."
+        ]
+      },
+      {
+        "tanya": "Pada argumen 'Kota wajib menambah jalur hijau karena ruang terbuka menurunkan suhu mikro perkotaan hingga 2 °C', data '2 °C' berperan sebagai apa?",
+        "opsi": [
+          "Bukti kuantitatif pendukung klaim",
+          "Kalimat pembuka cerita",
+          "Sanggahan terhadap klaim"
+        ],
+        "kunci": "Bukti kuantitatif pendukung klaim",
+        "hint": "Angka terukur memperkuat pernyataan pendapat agar tidak sekadar asumsi.",
+        "langkah": [
+          "Bukti kuantitatif membuat argumen lebih kokoh dan dapat diuji.",
+          "Ini bagian penting penalaran ilmiah."
+        ]
+      },
+      {
+        "tanya": "Penggunaan tanda baca pada penulisan daftar pustaka buku yang benar sesuai EYD V adalah apa?",
+        "opsi": [
+          "Budi Santoso, 2024, Arsitektur Tropis Hemat Energi, Surabaya.",
+          "Santoso, Budi. 2024. Arsitektur Tropis Hemat Energi. Surabaya: Pustaka Teknik.",
+          "Santoso Budi. (2024) Arsitektur Tropis Hemat Energi: Surabaya."
+        ],
+        "kunci": "Santoso, Budi. 2024. Arsitektur Tropis Hemat Energi. Surabaya: Pustaka Teknik.",
+        "hint": "Urutan baku: Nama belakang, Nama depan. Tahun. Judul. Kota: Penerbit.",
+        "langkah": [
+          "Tanda koma, titik, dan titik dua pada pilihan pertama sudah tepat.",
+          "Rujukan pun mudah ditelusuri."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-explorer-9",
+    "soal": [
+      {
+        "tanya": "Read the text: 'Passive cooling uses smart building orientation, shade, and natural airflow to keep interiors cool without heavy mechanical AC.' What is the key principle of passive cooling?",
+        "opsi": [
+          "Memasang mesin pendingin berdaya sangat besar",
+          "Menutup semua jendela dan ventilasi rapat-rapat",
+          "Mendinginkan ruangan secara alami lewat arah bangunan, naungan, dan aliran udara"
+        ],
+        "kunci": "Mendinginkan ruangan secara alami lewat arah bangunan, naungan, dan aliran udara",
+        "hint": "Look at 'without heavy mechanical AC' and the three listed features.",
+        "langkah": [
+          "Passive design relies on physics and nature rather than electricity-heavy machines.",
+          "It dramatically lowers energy bills."
+        ]
+      },
+      {
+        "tanya": "Choose the accurate sentence using a relative clause:",
+        "opsi": [
+          "The engineer who designed the solar bridge won a green innovation award.",
+          "The engineer which designed the solar bridge won an award.",
+          "The engineer where designed the solar bridge won an award."
+        ],
+        "kunci": "The engineer who designed the solar bridge won a green innovation award.",
+        "hint": "Use 'who' (not 'which' or 'where') to refer to a person.",
+        "langkah": [
+          "'The engineer who designed...' is grammatically correct.",
+          "It smoothly combines two ideas."
+        ]
+      },
+      {
+        "tanya": "In a physics-architecture report: 'When two similar models have a scale ratio of 1:3, the larger model has 27 times the volume.' Why is it 27 times?",
+        "opsi": [
+          "Karena 3 ditambah 24 sama dengan 27",
+          "Karena perbandingan volume bangun sebangun adalah pangkat tiga dari perbandingan panjang (3³ = 27)",
+          "Karena volumenya selalu tetap"
+        ],
+        "kunci": "Karena perbandingan volume bangun sebangun adalah pangkat tiga dari perbandingan panjang (3³ = 27)",
+        "hint": "Volume scales with the cube of linear dimensions (k³).",
+        "langkah": [
+          "3 × 3 × 3 = 27.",
+          "This explains why giant structures need stronger proportions."
+        ]
+      },
+      {
+        "tanya": "Complete the sentence: 'Had the bridge lacked expansion joints, the steel deck ___ during extreme heat.'",
+        "opsi": [
+          "will buckle",
+          "buckles",
+          "would have buckled"
+        ],
+        "kunci": "would have buckled",
+        "hint": "Inverted third conditional ('Had + S + V3') pairs with 'would have + V3'.",
+        "langkah": [
+          "'Would have buckled' matches this past counterfactual condition.",
+          "Expansion joints prevent thermal buckling."
+        ]
+      },
+      {
+        "tanya": "What does 'universal design' mean in public architecture?",
+        "opsi": [
+          "Desain ruang yang dapat diakses nyaman oleh semua orang termasuk anak, lansia, dan difabel",
+          "Desain bangunan yang hanya dipakai di luar angkasa",
+          "Desain rumah mewah untuk satu keluarga saja"
+        ],
+        "kunci": "Desain ruang yang dapat diakses nyaman oleh semua orang termasuk anak, lansia, dan difabel",
+        "hint": "'Universal' means usable by all people without special adaptation.",
+        "langkah": [
+          "Examples include step-free entrances, clear signs, and gentle ramps.",
+          "It promotes dignity and equality."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-sains-9",
+    "soal": [
+      {
+        "tanya": "Sebuah rumah memasang rangkaian paralel 2 lampu masing-masing berhambatan 12 Ω pada sumber tegangan 12 V (model latihan). Berapa arus total yang mengalir dari sumber?",
+        "opsi": [
+          "1 A",
+          "2 A",
+          "0,5 A"
+        ],
+        "kunci": "2 A",
+        "hint": "Hitung hambatan total paralel: 1/Rp = 1/12 + 1/12 = 2/12 → Rp = 6 Ω, lalu I = V / Rp.",
+        "langkah": [
+          "I = 12 V ÷ 6 Ω = 2 A (masing-masing cabang mengalirkan 1 A).",
+          "Arus total rangkaian paralel adalah 2 Ampere."
+        ]
+      },
+      {
+        "tanya": "Pada panel surya, energi foton cahaya matahari membebaskan elektron pada bahan semikonduktor silikon sehingga mengalir arus listrik. Efek fisika ini disebut apa?",
+        "opsi": [
+          "Efek osmosis",
+          "Efek fermentasi",
+          "Efek fotovoltaik"
+        ],
+        "kunci": "Efek fotovoltaik",
+        "hint": "Nama sel surya dalam bahasa Inggris adalah photovoltaic cell.",
+        "langkah": [
+          "Efek fotovoltaik mengubah langsung energi cahaya menjadi energi listrik searah (DC).",
+          "Inverter lalu mengubahnya untuk peralatan rumah."
+        ]
+      },
+      {
+        "tanya": "Mengapa pada transmisi listrik jarak jauh dari pembangkit menuju kota, tegangan listrik dinaikkan sangat tinggi memakai transformator step-up?",
+        "opsi": [
+          "Memperkecil arus listrik sehingga energi yang hilang sebagai panas di kabel berkurang drastis",
+          "Agar kabel cepat meleleh",
+          "Supaya tiang listrik lebih pendek"
+        ],
+        "kunci": "Memperkecil arus listrik sehingga energi yang hilang sebagai panas di kabel berkurang drastis",
+        "hint": "Daya hilang di kabel berbanding lurus dengan kuadrat arus (P_hilang = I²R).",
+        "langkah": [
+          "Dengan tegangan tinggi, arus mengecil untuk daya yang sama sehingga rugi panas minimal.",
+          "Penyaluran listrik pun jauh lebih efisien."
+        ]
+      },
+      {
+        "tanya": "Sebuah motor pompa air rumah tangga berdaya 250 watt bekerja selama 2 jam setiap hari. Berapa kWh energi listrik yang dikonsumsi dalam 30 hari?",
+        "opsi": [
+          "7,5 kWh",
+          "15 kWh",
+          "30 kWh"
+        ],
+        "kunci": "15 kWh",
+        "hint": "Hitung Wh per hari = 250 × 2 = 500 Wh = 0,5 kWh; lalu kalikan 30 hari.",
+        "langkah": [
+          "0,5 kWh × 30 = 15 kWh.",
+          "Konsumsi energi pompa selama 30 hari adalah 15 kWh."
+        ]
+      },
+      {
+        "tanya": "Dalam prinsip ramah lingkungan, pemanfaatan limbah abu terbang (fly ash) sebagai campuran beton ramah lingkungan bertujuan untuk apa?",
+        "opsi": [
+          "Membuat beton mudah larut air",
+          "Menambah sampah di tempat pembuangan akhir",
+          "Mengurangi penggunaan semen beremisi tinggi sekaligus memanfaatkan limbah industri"
+        ],
+        "kunci": "Mengurangi penggunaan semen beremisi tinggi sekaligus memanfaatkan limbah industri",
+        "hint": "Produksi semen konvensional menghasilkan emisi CO₂ besar.",
+        "langkah": [
+          "Subtitusi sebagian semen dengan bahan pozzolan menurunkan jejak karbon konstruksi.",
+          "Ini inovasi teknologi bahan berkelanjutan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-harmoni-9",
+    "soal": [
+      {
+        "tanya": "Konsep kota berkelanjutan (SDGs Tujuan 11) menekankan permukiman yang inklusif, aman, tangguh bencana, dan berkelanjutan. Mengapa ketangguhan bencana menjadi hak warga?",
+        "opsi": [
+          "Setiap warga berhak atas perlindungan keselamatan jiwa dan tempat tinggal layak",
+          "Bencana hanya terjadi di film",
+          "Hanya gedung pencakar langit yang perlu aman"
+        ],
+        "kunci": "Setiap warga berhak atas perlindungan keselamatan jiwa dan tempat tinggal layak",
+        "hint": "Indonesia berada di wilayah cincin api sehingga bangunan tangguh bencana sangat krusial.",
+        "langkah": [
+          "Perencanaan tata ruang aman melindungi seluruh lapisan masyarakat.",
+          "Keselamatan adalah hak dasar."
+        ]
+      },
+      {
+        "tanya": "Dalam tender proyek pembangunan jembatan sekolah, mengapa praktik suap untuk meloloskan bahan di bawah standar harus ditolak tegas?",
+        "opsi": [
+          "Karena harga jembatan menjadi terlalu murah",
+          "Melanggar hukum, merugikan negara, dan membahayakan nyawa pengguna jembatan",
+          "Hanya urusan administrasi kantor"
+        ],
+        "kunci": "Melanggar hukum, merugikan negara, dan membahayakan nyawa pengguna jembatan",
+        "hint": "Korupsi konstruksi secara langsung mengancam keselamatan manusia.",
+        "langkah": [
+          "Integritas dan antikorupsi adalah fondasi pembangunan yang bermartabat.",
+          "Kejujuran melindungi masyarakat luas."
+        ]
+      },
+      {
+        "tanya": "Ketika pemerintah kota merancang jalur transportasi publik terintegrasi dengan jalur pejalan kaki, dampak positif sosialnya adalah apa?",
+        "opsi": [
+          "Membuat jalanan semakin macet",
+          "Mempersulit pelajar pergi ke sekolah",
+          "Mengurangi kemacetan, menurunkan polusi, dan memberi akses mobilitas adil bagi semua warga"
+        ],
+        "kunci": "Mengurangi kemacetan, menurunkan polusi, dan memberi akses mobilitas adil bagi semua warga",
+        "hint": "Transportasi publik berkualitas melayani warga yang tidak memiliki kendaraan pribadi.",
+        "langkah": [
+          "Kualitas udara membaik dan kesetaraan akses meningkat.",
+          "Kota menjadi lebih manusiawi."
+        ]
+      },
+      {
+        "tanya": "Pelajar SMP dapat berperan dalam pelestarian lingkungan permukiman melalui audit energi sederhana di rumah. Contoh tindakan nyatanya adalah apa?",
+        "opsi": [
+          "Mencatat alat listrik siaga (standby) lalu mengajak keluarga mencabutnya saat tak dipakai",
+          "Mematikan listrik rumah tetangga diam-diam",
+          "Membuang semua lampu belajar"
+        ],
+        "kunci": "Mencatat alat listrik siaga (standby) lalu mengajak keluarga mencabutnya saat tak dipakai",
+        "hint": "Audit energi sederhana melatih berpikir kritis dan aksi hemat nyata.",
+        "langkah": [
+          "Mengajak keluarga dengan data pemakaian menumbuhkan budaya hemat bersama.",
+          "Perubahan besar dimulai dari rumah."
+        ]
+      },
+      {
+        "tanya": "Mengapa hak cipta rancangan arsitektur milik seorang perancang wajib dihormati dan tidak boleh ditiru tanpa izin?",
+        "opsi": [
+          "Supaya tidak ada orang yang boleh melihat gedung",
+          "Menghargai kerja keras intelektual dan mendorong lahirnya inovasi baru",
+          "Karena gambar denah tidak punya nilai"
+        ],
+        "kunci": "Menghargai kerja keras intelektual dan mendorong lahirnya inovasi baru",
+        "hint": "Kekayaan intelektual melindungi kreativitas dan etika profesi.",
+        "langkah": [
+          "Menghormati karya orang lain membangun budaya jujur dan saling menghargai.",
+          "Inovasi pun terus berkembang sehat."
+        ]
+      }
+    ]
+  }
+]

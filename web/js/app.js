@@ -1,7 +1,8 @@
 import { bindTransfer } from './transfer.js';
 import { journey } from './worlds.js';
 import { mapHome, planetView, closet, missionView, expeditionView } from './galaxy.js';
-import { wallet, applyLook, buddy } from './wallet.js';
+import { wallet, applyLook, buddy, facePath, skinId, hasSavedProfile19 } from './wallet.js';
+import { openKokoVideo } from './video.js';
 import { bgmInit, bgmSync, bgmToggle, bgmTrackName } from './bgm.js';
 import { dailyDialog, dailyCount, evaluateBadges, totalRelicCount, openRelicBag } from './daily.js';
 import { openParentDashboard } from './parent_report.js';
@@ -11,6 +12,7 @@ import {
   $,
   $$,
   esc,
+  assetPath,
   img,
   koko,
   label,
@@ -163,8 +165,10 @@ function controls() {
     (document.fullscreenEnabled
       ? iconButton('full', fs ? 'minimize' : 'maximize', fs ? 'Keluar dari layar penuh' : 'Layar penuh')
       : '') +
-    `<button id="profile" title="Profil dan mode fokus" aria-label="Profil dan mode fokus">${img('koko-face','avatar avatar19')}<span>${esc(profile().nama || 'Profil')}</span>${ico('chevron-right', 16)}</button>` +
+    `<button id="profile" title="Profil dan mode fokus" aria-label="Profil dan mode fokus"><img class="avatar avatar19" alt="" src="${facePath()}"><span>${esc(profile().nama || 'Profil')}</span>${ico('chevron-right', 16)}</button>` +
+    (familySlots().length>1 ? iconButton('fastChild','user','Ganti profil') : '')+
     iconButton('hamburger', 'menu', 'Buka menu');
+  if($('#fastChild'))$('#fastChild').onclick=()=>showChildren();
   $('#music').onclick = toggleMusic;
   if ($('#dailyBtn')) $('#dailyBtn').onclick = dailyDialog;
   $('#music').classList.toggle('musicOn', musicOn && !!window.KokoBgm?.state().playing);
@@ -259,7 +263,7 @@ function home() {
   const resume = last && /^#\/(bab|main)\/[a-z0-9/-]+$/.test(last.href);
   const extraHome = `<div class="v18Ribbon">
     <button type="button" class="ribbonBtn" id="homeDailyBtn">${ico('badge-check', 18)} Misi Harian <b>${dailyCount()}/3</b></button>
-    <button type="button" class="ribbonBtn" id="homeRelicsBtn">${ico('backpack', 18)} Tas Temuan <b>${totalRelicCount()}/35</b></button>
+    <button type="button" class="ribbonBtn" id="homeRelicsBtn">${ico('backpack', 18)} Tas Temuan <b>${totalRelicCount()}/${totalFinds200()}</b></button>
     <button type="button" class="ribbonBtn" id="homeVideoBtn">${ico('film', 18)} Video Koko</button>
     <button type="button" class="ribbonBtn" id="homeParentBtn">${ico('file-text', 18)} Rapor PDF A4</button>
   </div>`;
@@ -289,85 +293,13 @@ function home() {
  </div>`);
   if ($('#homeDailyBtn')) $('#homeDailyBtn').onclick = dailyDialog;
   if ($('#homeRelicsBtn')) $('#homeRelicsBtn').onclick = () => openRelicBag('prasejarah');
-  if ($('#homeVideoBtn')) $('#homeVideoBtn').onclick = openVideoDialog;
+  if ($('#homeVideoBtn')) $('#homeVideoBtn').onclick = openKokoVideo;
   if ($('#homeParentBtn')) $('#homeParentBtn').onclick = () => guardAction(openParentDashboard);
 }
 function gameInvite() {
   return `<a class="coachInvite playInvite" href="#/urutan">${img('roket')}<span><small>Permainan sentuh</small><b>Jalur angka</b></span>${ico('circle-play', 32)}</a>`;
 }
-function openVideoDialog() {
-  window.KokoBgm?.pause();
-  stopVoice();
-  const dlg = document.createElement('dialog');
-  dlg.className = 'videoDialog';
-  dlg.innerHTML = `<div class="row"><h2>Hitung bersama Koko (48 dtk)</h2><button type="button" class="round" id="closeVid" aria-label="Tutup">${ico('x')}</button></div>
-    <video id="kokoVideo" controls playsinline preload="metadata" style="width:100%;max-height:58vh;border-radius:16px;background:#090f30">
-      <source src="./assets/Hitung-bersama-Koko.mp4" type="video/mp4" />
-      <track kind="captions" srclang="id" label="Bahasa Indonesia" src="./assets/Hitung-bersama-Koko.vtt" default />
-    </video>
-    <div class="videoQuizBar" id="videoQuizBar"><strong>Mode Interaktif:</strong> Jeda otomatis sekitar 4,8 detik tiap adegan untuk menebak jumlah benda.</div>
-    <div class="videoControls">
-      <button type="button" class="btn soft" id="vidRestart">${ico('rotate-ccw', 16)} Ulangi</button>
-      <button type="button" class="btn soft" id="vidSkip">${ico('arrow-right', 16)} Lewati</button>
-      <button type="button" class="btn primary" id="vidInteractive">${ico('sparkles', 16)} Kuis Interaktif</button>
-    </div>`;
-  document.body.append(dlg);
-  const vid = dlg.querySelector('#kokoVideo');
-  const bar = dlg.querySelector('#videoQuizBar');
-  let interactive = false;
-  let lastPrompt = -1;
-  const segments = [
-    { start: 0, pauseAt: 4.8, ans: 5, opts: [4, 5, 6], label: 'Galaksi: 2 + 3 bintang' },
-    { start: 8, pauseAt: 12.8, ans: 4, opts: [3, 4, 5], label: 'Laut: 3 + 1 gelembung' },
-    { start: 16, pauseAt: 20.8, ans: 3, opts: [2, 3, 4], label: 'Rimba: 1 + 2 daun' },
-    { start: 24, pauseAt: 28.8, ans: 6, opts: [5, 6, 7], label: 'Es: 4 + 2 kristal' },
-    { start: 32, pauseAt: 36.8, ans: 4, opts: [3, 4, 5], label: 'Surya: 2 + 2 mentari' },
-  ];
-  vid.ontimeupdate = () => {
-    if (!interactive) return;
-    const seg = segments.find((s, idx) => idx !== lastPrompt && vid.currentTime >= s.pauseAt && vid.currentTime < s.pauseAt + 0.6);
-    if (seg) {
-      lastPrompt = segments.indexOf(seg);
-      vid.pause();
-      bar.innerHTML = `<b>${seg.label}:</b> ` + seg.opts.map((o) => `<button type="button" class="btn soft vOpt" data-ans="${o}">${o}</button>`).join(' ');
-      bar.querySelectorAll('.vOpt').forEach((b) => {
-        b.onclick = () => {
-          const ok = Number(b.dataset.ans) === seg.ans;
-          bar.innerHTML = ok ? '<b>Tepat!</b> Melanjutkan pembahasan…' : `<b>Coba lagi!</b> Jawabannya ${seg.ans}.`;
-          vid.play().catch(() => {});
-        };
-      });
-    }
-  };
-  dlg.querySelector('#vidRestart').onclick = () => { lastPrompt = -1; vid.currentTime = 0; vid.play().catch(() => {}); };
-  dlg.querySelector('#vidSkip').onclick = () => { dlg.close(); };
-  dlg.querySelector('#vidInteractive').onclick = () => {
-    interactive = !interactive;
-    lastPrompt = -1;
-    bar.textContent = interactive ? 'Mode Interaktif AKTIF — video akan berhenti di tiap adegan.' : 'Mode Interaktif nonaktif.';
-    vid.play().catch(() => {});
-  };
-  dlg.querySelector('#closeVid').onclick = () => dlg.close();
-  dlg.onclose = () => { vid.pause(); dlg.remove(); window.KokoBgm?.resume(); };
-  dlg.showModal();
-}
-function gallery(sub) {
-  page(
-    'Lab interaktif',
-    'Coba geser, susun, dan amati apa yang berubah.',
-    `${gallery19()}<div class="coachPair">${gameInvite()}${coachingCard()}</div><div class="labs">${LAB_LIST.map((l) => `<article class="sheet lab" id="lab-${l.id}"></article>`).join('')}</div>`,
-  );
-  mountGerhanaLab($('#lab-gerhana'));
-  mountPecahanLab($('#lab-pecahan'));
-  mountBlokLab($('#lab-blok'));
-  mountJamLab($('#lab-jam'));
-  mountListrikLab($('#lab-listrik'));
-  mountMagnetLab($('#lab-magnet'));
-  if (LAB_LIST.some((l) => l.id === sub))
-    requestAnimationFrame(() =>
-      document.getElementById('lab-' + sub)?.scrollIntoView({ block: 'center' }),
-    );
-}
+function gallery(sub) {return sub?labPage200(sub):labGallery200()}
 const info = {
   bantuan: ['Bantuan', 'Pilih pertanyaan untuk membaca jawabannya.'],
   fitur: [
@@ -422,18 +354,18 @@ function information(k) {
   page(
     title,
     desc,
-    `<div class="guideList">${k === 'bantuan' ? FAQ.map((f) => `<details class="guide"><summary>${f.t}${ico('chevron-down')}</summary><p>${f.j}</p></details>`).join('') : k === 'fitur' ? tips.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('') : ''}</div><div class="actions">${link('kelas', 'Pilih kelas')}${link('progres', 'Lihat progres', 'trophy', 'soft')}<a class="btn primary webOnly apkBtn" href="https://github.com/maulana-mash/Bintang-Kelas/releases/latest/download/Bintang-Kelas-1.15.0.apk" rel="noopener">${ico('download', 19)}Unduh APK Android (v1.15.0)</a></div>`,
+    `<div class="guideList">${k === 'bantuan' ? FAQ.map((f) => `<details class="guide"><summary>${f.t}${ico('chevron-down')}</summary><p>${f.j}</p></details>`).join('') : k === 'fitur' ? tips.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('') : ''}</div><div class="actions">${link('kelas', 'Pilih kelas')}${link('progres', 'Lihat progres', 'trophy', 'soft')}<a class="btn primary webOnly apkBtn" href="${apkSource.href}" rel="noopener noreferrer">${ico('download', 19)}Unduh APK Android (v${apkSource.dataset.version})</a></div>`,
   );
 }
 function router() {
   const profilePage=$('#profil');
   if(profilePage.parentNode===app){profilePage.hidden=true;document.body.append(profilePage);}
   if(mp3State.voiceEl)mp3State.voiceEl.pause();
-  $('#launch19')?.remove();
+  profilePage._detachHead?.();
   if(location.hash!=='#/profil')$('#profile')?.removeAttribute('aria-current');
   mobileDock();
   $('.tileGhost')?.remove();
-  $('#kokoWelcome')?.remove();
+  $('#mini200')?.remove();
   const noticeEl = $('#notice');
   if (noticeEl) noticeEl.textContent = '';
   $$('.burst').forEach((b) => b.remove());
@@ -441,6 +373,7 @@ function router() {
   stopVoice();
   $$('dialog[open]').forEach((d) => d.close());
   const [route, a, b, c] = location.hash.replace(/^#\/?/, '').split('?')[0].split('/');
+  document.body.classList.toggle('profileRoute', route === 'profil');
   const target = ['bab', 'main'].includes(route)
     ? 'kelas'
     : ['rumah','cerita','final','medali','tujuan', 'planet', 'misi', 'adat', 'jelajah', 'ekspedisi', 'galaksi', 'pratinjau'].includes(route)
@@ -451,6 +384,7 @@ function router() {
     else el.removeAttribute('aria-current');
   });
   document.body.classList.toggle('landing', !route);
+  document.body.classList.toggle('webApkHome', !!$('#getApk') && (!route || route==='galaksi'));
   if (!route || route === 'galaksi') home();
   else if (route === 'pratinjau') mapHome('', a);
   else if (route === 'planet' || route === 'adat') planetView(a, route === 'adat');
@@ -489,6 +423,42 @@ function router() {
   window.scrollTo({ top: 0, behavior: 'instant' });
   app.focus({ preventScroll: true });
 }
+const apkSource = $('.apkFooterLink');
+function installWebDownload(){
+  if(!apkSource || window.KokoDevice || document.documentElement.classList.contains('onPhone') ||
+     window.Capacitor?.isNativePlatform?.() || typeof embedded==='object')return;
+  const {version,size}=apkSource.dataset;
+  const trigger=document.createElement('button');
+  trigger.id='getApk';
+  trigger.type='button';
+  trigger.className='webOnly';
+  trigger.setAttribute('aria-label','Unduh APK Android');
+  trigger.setAttribute('aria-haspopup','dialog');
+  trigger.setAttribute('aria-controls','apkDownload');
+  trigger.innerHTML=`<span>${ico('download',22)}<small>APK</small></span>
+    <b>Unduh APK<small>Android · ${size}</small></b>`;
+  const panel=document.createElement('dialog');
+  panel.id='apkDownload';
+  panel.className='webOnly';
+  panel.setAttribute('aria-labelledby','apkTitle');
+  panel.setAttribute('aria-describedby','apkNote');
+  panel.innerHTML=`<div class="apkSky">
+    <button type="button" autofocus aria-label="Tutup unduhan">${ico('x',21)}</button>
+    <span>Versi uji · ${version}</span>
+    <h2 id="apkTitle">Bintang Kelas<br>di <em>Android</em></h2>
+    ${img('koko')}
+   </div>
+   <div class="apkBody">
+    <p id="apkNote">Belajar bersama Koko tanpa internet. Untuk Android 7.0 ke atas dengan sistem 64-bit.</p>
+    <a href="${apkSource.href}" rel="noopener noreferrer" class="apkLink">${ico('download',21)} Unduh APK <span>${size}</span></a>
+    <small>File dari GitHub · Mintalah bantuan orang tua untuk memasang aplikasi.</small>
+   </div>`;
+  trigger.onclick=()=>panel.showModal();
+  $('button',panel).onclick=()=>panel.close();
+  panel.addEventListener('click',e=>{if(e.target===panel)panel.close()});
+  $('#dock').after(trigger,panel);
+}
+installWebDownload();
 bindTransfer();
 bgmInit();
 window.addEventListener('bk-change', () => {
@@ -500,7 +470,7 @@ applySettings();
 controls();
 window.addEventListener('bk-change', controls);
 window.addEventListener('storage', (e) => {
-  if (['bk_progres_v1', 'bk_galaksi_v1'].includes(e.key)) {
+  if (['bk_progres_v1', 'bk_galaksi_v1', 'bk_options_v2'].includes(e.key)) {
     applyLook();
     controls();
     if ($('.closet') && !$('dialog[open]')) closet();
@@ -510,3 +480,93 @@ window.addEventListener('storage', (e) => {
 window.addEventListener('hashchange', router);
 router();
 bindFamily();
+function finishLaunch() {
+  const splash = $('#launch19');
+  if (!splash) return;
+  const opts = settings();
+  const lines=voices200.kokoLoadingLines;
+  const greeting=lines[Math.floor(Math.random()*lines.length)];
+  $('#launchGreeting',splash).textContent=greeting.teks;
+  const active=wallet().active;
+  splash.dataset.look=active.id;
+  splash.dataset.skin=skinId(active);
+  $('.launchKokoWrap',splash).innerHTML=liveKoko(active.id,'wave',220);
+  $$('.launchStar,.launchOrbit',splash).forEach(el=>el.innerHTML=ico('star',22));
+  const kokoImg=new Image();
+  kokoImg.src=assetPath('rig-'+skinId(active)+'.webp');
+  narrate200(greeting.teks,greeting.file);
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const skipBtn = $('#launchSkip', splash);
+  let closed = false;
+  let hardTimer = null;
+  let exitTimer = null;
+
+  const dismiss = (immediate = false) => {
+    // Lewati tetap dapat mempercepat penutupan selama transisi keluar.
+    if (!splash.isConnected || (closed && !immediate)) return;
+    closed = true;
+    clearTimeout(hardTimer);
+    clearTimeout(exitTimer);
+    document.removeEventListener('keydown', onKey);
+    const finish = () => {
+      splash.remove();
+      window.dispatchEvent(new Event('bk-launch-done'));
+    };
+    if (immediate) {
+      finish();
+      return;
+    }
+    splash.classList.add('ready');
+    exitTimer = setTimeout(finish, reduced ? 160 : 280);
+  };
+  const onKey = (e) => {
+    if (e.key === 'Escape') dismiss(false);
+  };
+  document.addEventListener('keydown', onKey);
+  splash.onclick=()=>{stopVoice();dismiss(true)};
+  if(skipBtn)skipBtn.onclick=e=>{e.stopPropagation();splash.onclick()};
+
+  requestAnimationFrame(() => splash.classList.add('live'));
+  const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const holdMs = (reduced||opts.still||opts.lite||opts.focus) ? 1250 : 1700;
+  const ready = Promise.allSettled([
+    document.fonts?.ready,
+    kokoImg?.decode?.().catch(() => {}),
+    delay(holdMs),
+  ]);
+  hardTimer = setTimeout(() => dismiss(false), reduced ? 1400 : 1900);
+  ready.then(() => dismiss(false));
+}
+finishLaunch();
+const bar = $('#header');
+function measureBar() {
+  const pixels = $('.profileStickyHead',app)?.offsetHeight || bar.offsetHeight;
+  document.documentElement.style.setProperty('--barHeight', pixels+'px');
+}
+if (typeof ResizeObserver === 'function') {
+  const size = new ResizeObserver(measureBar);
+  size.observe(bar);
+  size.observe($('.profileStickyHead'));
+}
+measureBar();
+let lastLandscape116 = innerWidth > innerHeight;
+function syncLabOrientation116() {
+  const nowLandscape = innerWidth > innerHeight;
+  if (nowLandscape === lastLandscape116) return;
+  lastLandscape116 = nowLandscape;
+  measureBar();
+  if ($('.labSingle', app)) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return;
+  }
+  const activeClock = $('#panel .exp-jam .timeStack', app);
+  if (activeClock) {
+    const topBar = Math.max(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--barHeight')) || 0, bar?.offsetHeight || 0);
+    if (activeClock.getBoundingClientRect().top < topBar + 8) {
+      activeClock.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+}
+window.addEventListener('resize', syncLabOrientation116, { passive: true });
+window.addEventListener('orientationchange', () => setTimeout(syncLabOrientation116, 40));

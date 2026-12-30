@@ -6,15 +6,44 @@
     <title>Petualangan Galaksi Koko • Bintang Kelas</title>
     <meta
       name="description"
-      content="Jelajahi 13 dunia belajar dari PAUD sampai SMP, selesaikan misi dan tukar bintang dengan kostum Koko."
+      content="Jelajahi 17 dunia belajar dari PAUD sampai SMP, selesaikan misi dan tukar bintang dengan kostum Koko."
     />
     <meta name="theme-color" content="#211958" />
     <link rel="icon" type="image/webp" href="./assets/koko-face.webp" />
+    <link rel="apple-touch-icon" href="./assets/koko-face.webp" />
     <link rel="stylesheet" href="./styles.css" />
     <script defer src="./bintang.js"></script>
   </head>
   <body>
-    <div id="launch19" role="status" aria-label="Menyiapkan petualangan"><img alt="Koko" src="./assets/koko-face.webp"></div>
+    <div id="launch19" role="status" aria-live="polite" aria-label="Bintang Kelas sedang dibuka">
+      <div class="launchBackdrop" aria-hidden="true">
+        <span class="launchStar s1"></span>
+        <span class="launchStar s2"></span>
+        <span class="launchStar s3"></span>
+        <span class="launchStar s4"></span>
+        <span class="launchStar s5"></span>
+      </div>
+      <div class="launchStage">
+        <div class="launchHero">
+          <div class="launchPlanet" aria-hidden="true">
+            <span class="launchHalo"></span>
+            <i class="launchOrbit"></i>
+            <span class="launchKokoWrap">
+              <img class="launchKokoImg" alt="Koko menyapa" src="./assets/koko-face.webp" />
+              <span class="launchWave" aria-hidden="true"></span>
+            </span>
+          </div>
+        </div>
+        <div class="launchCopy">
+          <div class="launchBubble" id="launchGreeting">Halo, Penjelajah! Koko siap!</div>
+
+          <div class="launchTrack" role="progressbar" aria-label="Memuat Bintang Kelas" aria-valuemin="0" aria-valuemax="100">
+            <span class="launchFill"></span>
+          </div>
+          <button type="button" class="launchSkip" id="launchSkip">Lewati</button>
+        </div>
+      </div>
+    </div>
     <a class="skip" href="#app">Lewati menu</a>
     <header id="header">
       <div class="wrap top">
@@ -37,14 +66,14 @@
         <nav aria-label="Informasi">
           <a href="#/fitur">Panduan</a><a href="#/akses">Akses terbuka</a><a href="#/bantuan">Bantuan</a
           ><a href="#/privasi">Privasi</a><a href="#/syarat">Ketentuan</a
-          ><a class="webOnly apkFooterLink" href="https://github.com/maulana-mash/Bintang-Kelas/releases/latest/download/Bintang-Kelas-1.15.0.apk" rel="noopener">Unduh APK</a>
+          ><a class="webOnly apkFooterLink" href="https://github.com/maulana-mash/Bintang-Kelas/releases/download/v2.0.0-rc1/Bintang-Kelas-2.0.0-rc1.apk" data-version="2.0.0-rc1" data-size="90,56 MB" rel="noopener noreferrer">Unduh APK Android</a>
         </nav>
       </div>
     </footer>
     <section id="profil" class="wrap page" aria-labelledby="profileTitle" hidden>
       <div class="row profileStickyHead">
         <a class="back" href="#/">‹ Peta</a>
-        <div class="profileStickyMeta" id="profileStickyMeta" aria-hidden="true"></div>
+        <button type="button" class="profileStickyMeta" id="profileStickyMeta" aria-label="Kembali ke bagian atas profil"></button>
         <button class="btn soft" id="chooseChild" type="button">Ganti profil</button>
       </div>
       <div id="activeKid"></div>

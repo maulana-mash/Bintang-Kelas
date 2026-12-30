@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-arsitek-angka-0",
+    "soal": [
+      {
+        "tanya": "Kubi menyusun 3 balok merah lalu menambah 3 balok kuning di Jembatan Lengkung. Berapa jumlah semua balok Kubi?",
+        "opsi": [
+          "5 balok",
+          "6 balok",
+          "7 balok"
+        ],
+        "kunci": "6 balok",
+        "hint": "Gabungkan 3 dan 3 menggunakan jari kedua tanganmu.",
+        "langkah": [
+          "3 ditambah 3 sama dengan 6.",
+          "Semua balok Kubi berjumlah 6 buah."
+        ]
+      },
+      {
+        "tanya": "Di menara mainan ada 7 kubus, lalu 3 kubus diambil Koko Arsitek. Berapa kubus yang masih menumpuk?",
+        "opsi": [
+          "3 kubus",
+          "5 kubus",
+          "4 kubus"
+        ],
+        "kunci": "4 kubus",
+        "hint": "Hitung mundur 3 langkah dari angka 7.",
+        "langkah": [
+          "7 dikurangi 3 hasilnya 4.",
+          "Masih ada 4 kubus yang tersusun."
+        ]
+      },
+      {
+        "tanya": "Atap rumah gambar Kubi berbentuk lancip dengan 3 sisi lurus. Nama bentuk bangun datar itu adalah apa?",
+        "opsi": [
+          "Segitiga",
+          "Lingkaran",
+          "Oval"
+        ],
+        "kunci": "Segitiga",
+        "hint": "Hitung jumlah sisinya yang tepat tiga.",
+        "langkah": [
+          "Bangun datar dengan tiga sisi lurus disebut segitiga.",
+          "Atap rumah sering digambar berbentuk segitiga."
+        ]
+      },
+      {
+        "tanya": "Pola batu taman di Kota Menara adalah: bulat, kotak, bulat, kotak. Bentuk batu berikutnya adalah apa?",
+        "opsi": [
+          "Segitiga",
+          "Bulat",
+          "Bintang"
+        ],
+        "kunci": "Bulat",
+        "hint": "Amati dua bentuk yang selalu berganti satu per satu.",
+        "langkah": [
+          "Polanya bulat lalu kotak.",
+          "Sesudah kotak, bentuk berikutnya adalah bulat."
+        ]
+      },
+      {
+        "tanya": "Menara A tersusun dari 8 balok dan Menara B tersusun dari 5 balok. Menara mana yang lebih tinggi?",
+        "opsi": [
+          "Menara B",
+          "Sama tinggi",
+          "Menara A"
+        ],
+        "kunci": "Menara A",
+        "hint": "Bandingkan jumlah 8 balok dengan 5 balok.",
+        "langkah": [
+          "8 lebih banyak daripada 5.",
+          "Jadi Menara A lebih tinggi."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-kata-0",
+    "soal": [
+      {
+        "tanya": "Di Menara Bangun Ruang, huruf awal kata RUMAH adalah huruf apa?",
+        "opsi": [
+          "R",
+          "M",
+          "H"
+        ],
+        "kunci": "R",
+        "hint": "Lihat huruf paling kiri saat membaca kata tersebut.",
+        "langkah": [
+          "Kata RUMAH dimulai dari huruf R.",
+          "Huruf pertamanya adalah R."
+        ]
+      },
+      {
+        "tanya": "Bagian rumah yang dibuka agar angin segar dan cahaya matahari masuk disebut apa?",
+        "opsi": [
+          "Bantal",
+          "Jendela",
+          "Sendok"
+        ],
+        "kunci": "Jendela",
+        "hint": "Bagian ini biasanya berkaca dan menempel di dinding.",
+        "langkah": [
+          "Jendela memungkinkan cahaya dan udara masuk ke kamar.",
+          "Rumah pun menjadi terang dan sejuk."
+        ]
+      },
+      {
+        "tanya": "Saat diucapkan pelan, kata PINTU memiliki berapa suku kata?",
+        "opsi": [
+          "1 suku kata",
+          "4 suku kata",
+          "2 suku kata"
+        ],
+        "kunci": "2 suku kata",
+        "hint": "Tepuk tangan mengikuti bagian bunyi pin-tu.",
+        "langkah": [
+          "Kata pintu terbagi menjadi pin dan tu.",
+          "Jumlahnya adalah 2 suku kata."
+        ]
+      },
+      {
+        "tanya": "Benda mana yang dipakai arsitek untuk menggambar garis lurus di kertas denah?",
+        "opsi": [
+          "Penggaris",
+          "Bola karet",
+          "Kapas"
+        ],
+        "kunci": "Penggaris",
+        "hint": "Cari alat bertubuh lurus dengan angka ukuran.",
+        "langkah": [
+          "Penggaris membantu menarik garis rapi dan lurus.",
+          "Garis denah pun tidak berbelok."
+        ]
+      },
+      {
+        "tanya": "Kata mana yang berakhiran bunyi sama dengan kata ATAP?",
+        "opsi": [
+          "Bola",
+          "Sayap",
+          "Kaki"
+        ],
+        "kunci": "Sayap",
+        "hint": "Dengarkan bunyi -ap di akhir kata.",
+        "langkah": [
+          "Atap dan sayap sama-sama berakhiran bunyi ap.",
+          "Pasangan yang cocok adalah sayap."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-explorer-0",
+    "soal": [
+      {
+        "tanya": "Di Taman Simetri, Kubi menunjuk rumah kecil. Dalam bahasa Inggris, rumah disebut apa?",
+        "opsi": [
+          "Tree",
+          "Shoe",
+          "House"
+        ],
+        "kunci": "House",
+        "hint": "Ingat kata bahasa Inggris tempat tinggal keluarga.",
+        "langkah": [
+          "House berarti rumah.",
+          "Tree berarti pohon dan shoe berarti sepatu."
+        ]
+      },
+      {
+        "tanya": "Bentuk jendela bulat seperti jam dinding dalam bahasa Inggris disebut apa?",
+        "opsi": [
+          "Circle",
+          "Square",
+          "Triangle"
+        ],
+        "kunci": "Circle",
+        "hint": "Bentuk ini bundar dan tidak punya sudut.",
+        "langkah": [
+          "Circle berarti lingkaran.",
+          "Square adalah persegi dan triangle adalah segitiga."
+        ]
+      },
+      {
+        "tanya": "Pintu kayu di depan kelas dalam bahasa Inggris disebut apa?",
+        "opsi": [
+          "Window",
+          "Door",
+          "Roof"
+        ],
+        "kunci": "Door",
+        "hint": "Kita membuka bagian ini saat masuk ruangan.",
+        "langkah": [
+          "Door berarti pintu.",
+          "Window berarti jendela dan roof berarti atap."
+        ]
+      },
+      {
+        "tanya": "Topi proyek Kubi berwarna kuning cerah. Kata bahasa Inggris untuk kuning adalah apa?",
+        "opsi": [
+          "Black",
+          "Purple",
+          "Yellow"
+        ],
+        "kunci": "Yellow",
+        "hint": "Cari nama warna matahari dan pisang matang.",
+        "langkah": [
+          "Yellow berarti kuning.",
+          "Topi proyek Kubi berwarna yellow."
+        ]
+      },
+      {
+        "tanya": "Koko Arsitek menunjuk ke atas menara. Kata bahasa Inggris untuk 'atas' adalah apa?",
+        "opsi": [
+          "Up",
+          "Down",
+          "Under"
+        ],
+        "kunci": "Up",
+        "hint": "Lawan kata dari turun atau bawah.",
+        "langkah": [
+          "Up berarti atas.",
+          "Down berarti bawah."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-sains-0",
+    "soal": [
+      {
+        "tanya": "Jika kita ingin membuat jendela rumah yang tembus cahaya matahari, bahan apa yang paling cocok?",
+        "opsi": [
+          "Batu bata",
+          "Kaca bening",
+          "Papan tebal"
+        ],
+        "kunci": "Kaca bening",
+        "hint": "Pilih bahan yang dapat ditembus sinar matahari.",
+        "langkah": [
+          "Kaca bening meneruskan cahaya sehingga kamar terang.",
+          "Batu bata dan papan tidak tembus cahaya."
+        ]
+      },
+      {
+        "tanya": "Kubi menyusun jembatan mainan dari kertas tipis dan balok kayu. Mana yang lebih kuat menahan mobil mainan?",
+        "opsi": [
+          "Kertas tipis",
+          "Tisu basah",
+          "Balok kayu"
+        ],
+        "kunci": "Balok kayu",
+        "hint": "Bandingkan kekerasan kayu dengan kertas.",
+        "langkah": [
+          "Balok kayu kokoh dan tidak mudah melengkung.",
+          "Kertas tipis mudah penyok bila diberi beban."
+        ]
+      },
+      {
+        "tanya": "Agar ruangan di siang hari terang tanpa menyalakan lampu listrik, apa yang bisa kita buka?",
+        "opsi": [
+          "Tirai jendela",
+          "Pintu kulkas",
+          "Keran air"
+        ],
+        "kunci": "Tirai jendela",
+        "hint": "Manfaatkan cahaya alami dari matahari.",
+        "langkah": [
+          "Membuka tirai jendela membuat sinar matahari masuk.",
+          "Kita pun ikut menghemat listrik."
+        ]
+      },
+      {
+        "tanya": "Saat hujan turun di Kota Menara, bagian rumah yang melindungi kita dari tetesan air adalah apa?",
+        "opsi": [
+          "Lantai halaman",
+          "Atap",
+          "Keset"
+        ],
+        "kunci": "Atap",
+        "hint": "Bagian ini berada paling atas pada bangunan.",
+        "langkah": [
+          "Atap menahan hujan dan terik matahari.",
+          "Bagian dalam rumah tetap kering."
+        ]
+      },
+      {
+        "tanya": "Benda mana yang bentuknya tetap keras meski dipindahkan dari meja ke lantai?",
+        "opsi": [
+          "Air di gelas",
+          "Udara di balon",
+          "Batu bata"
+        ],
+        "kunci": "Batu bata",
+        "hint": "Benda padat tidak berubah bentuk saat dipindah tempat.",
+        "langkah": [
+          "Batu bata adalah benda padat yang bentuknya tetap.",
+          "Air mengikuti bentuk wadahnya."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-arsitek-harmoni-0",
+    "soal": [
+      {
+        "tanya": "Sesudah selesai menyusun menara balok bersama teman di kelas, apa yang sebaiknya dilakukan?",
+        "opsi": [
+          "Merapikan balok ke kotaknya bersama",
+          "Menendang balok hingga berserakan",
+          "Menyuruh teman saja yang membereskan"
+        ],
+        "kunci": "Merapikan balok ke kotaknya bersama",
+        "hint": "Bermain bersama berarti merapikan bersama juga.",
+        "langkah": [
+          "Kerja sama merapikan mainan membuat kelas cepat bersih.",
+          "Semua teman pun merasa dihargai."
+        ]
+      },
+      {
+        "tanya": "Saat meninggalkan kamar yang kosong, kebiasaan baik di Rumah Hemat Energi adalah apa?",
+        "opsi": [
+          "Menyalakan semua lampu",
+          "Mematikan lampu dan kipas",
+          "Membiarkan televisi menyala"
+        ],
+        "kunci": "Mematikan lampu dan kipas",
+        "hint": "Listrik digunakan seperlunya saat ruangan dipakai.",
+        "langkah": [
+          "Mematikan lampu saat keluar menghemat energi.",
+          "Kebiasaan baik ini dimulai dari hal kecil."
+        ]
+      },
+      {
+        "tanya": "Jika taman bermain di Kota Menara baru saja dicat rapi, sikap kita sebaiknya bagaimana?",
+        "opsi": [
+          "Mencoret dinding dengan spidol",
+          "Merusak bangku taman",
+          "Menjaganya agar tidak dicoret-coret"
+        ],
+        "kunci": "Menjaganya agar tidak dicoret-coret",
+        "hint": "Fasilitas umum dinikmati bersama oleh banyak anak.",
+        "langkah": [
+          "Tidak mencoret dinding menjaga keindahan taman.",
+          "Semua pengunjung merasa senang."
+        ]
+      },
+      {
+        "tanya": "Kubi dan Koko sedang membangun jembatan mainan, tetapi teman lain ingin ikut bergabung. Sikap yang ramah adalah apa?",
+        "opsi": [
+          "Mengajaknya ikut menyusun bersama",
+          "Mengusirnya menjauh",
+          "Menyembunyikan balok"
+        ],
+        "kunci": "Mengajaknya ikut menyusun bersama",
+        "hint": "Bermain bersama jauh lebih seru dan rukun.",
+        "langkah": [
+          "Mengajak teman bergabung menumbuhkan persahabatan.",
+          "Jembatan pun selesai lebih cepat."
+        ]
+      },
+      {
+        "tanya": "Ketika menyeberangi jembatan penyeberangan bersama orang tua, sikap tertib kita adalah apa?",
+        "opsi": [
+          "Memanjat pagar jembatan",
+          "Berjalan rapi di jalur aman",
+          "Berlarian sambil mendorong"
+        ],
+        "kunci": "Berjalan rapi di jalur aman",
+        "hint": "Keselamatan adalah hal utama di fasilitas umum.",
+        "langkah": [
+          "Berjalan tenang menjaga diri dan pengguna lain tetap aman.",
+          "Aturan dibuat demi kebaikan bersama."
+        ]
+      }
+    ]
+  }
+]

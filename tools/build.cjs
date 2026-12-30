@@ -26,7 +26,7 @@ const v18 = fs.existsSync('aset-v18.json')
   ? JSON.parse(fs.readFileSync('aset-v18.json', 'utf8'))
   : {};
 
-const allFiles = fs.readdirSync('web/assets').map((n) => 'assets/' + n);
+const allFiles = require('./assets200.cjs').listAssets('web/assets').map((n) => 'assets/' + n);
 for (const mp3 of MANDATORY_NUSANTARA_MP3) {
   const fullPath = path.join('web', mp3);
   if (!allFiles.includes(mp3) || !fs.existsSync(fullPath)) {

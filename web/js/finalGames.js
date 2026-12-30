@@ -11,6 +11,7 @@ function playFinal({board,actions,n,id,name,look,start,say,finish}){
   };
   board.classList.add('game-'+id);
   const easy=n<=2;
+  if(upgradeWorlds.some(w=>w.id===id))return challenge200({board,actions,id,start,say,finish,tool,mix,easy});
   if(id==='orbit'){
     const parts=['Mesin','Badan','Sayap','Jendela','Hidung'];
     const bits=[
@@ -212,3 +213,70 @@ function playFinal({board,actions,n,id,name,look,start,say,finish}){
   }
 }
 
+
+function challenge200({board,actions,id,start,say,finish,tool,mix,easy}){
+ const art=(stop,text,sub)=>{board.innerHTML=`<div class="goal200">${img(id+'-'+stop)}<div><strong>${text}</strong><small>${sub}</small></div></div>`};
+ const choose=(labels,correct,next,wrong)=>{
+   const order=mix(labels);tool(order,j=>order[j]===correct?next():say(wrong,false));
+ };
+ if(id==='dokter'){
+   const care=['Kompres hangat','Perban bersih','Air minum & istirahat'];
+   const patients=[['Rara','Siapkan kain hangat di nampan Dugi.'],['Ari','Bantu Dugi mengambil pembalut luka yang bersih.'],['Dian','Isi gelas dan siapkan tempat rehat.']];
+   let step=0;
+   start('Siapkan tiga nampan sesuai catatan Dugi.','Aku perawatnya. Bantu ambil perlengkapan, ya!',()=>step<3?patients[step][1]:'Ikuti denyutnya. Ketuk empat kali dengan jarak yang sama.');
+   const render=()=>{
+     if(step===3){
+       let last=0,taps=0;
+       art('kata','Ikuti detak Dugi','Ketuk empat kali seirama.');board.classList.add('beat200');
+       tool(['Duk!'],()=>{
+         const now=performance.now(),dist=now-last;
+         if(last&&!calm()&&(dist<300||dist>1700)){taps=1;say('Mulai lagi dari satu. Pelan saja.',false)}
+         else if(++taps===4)return finish();
+         last=now;$('small',board).textContent=taps+' / 4 detak';beep();
+       });return;
+     }
+     art(['kata','harmoni','angka'][step],(step+1)+'/3 · '+patients[step][0],patients[step][1]);
+     choose(care,care[step],()=>{step++;say('Nampan siap!');render()},'Lihat kembali permintaan Dugi.');
+   };render();return;
+ }
+ if(id==='arsitek'){
+   const shapes=['Naik','Puncak kiri','Puncak kanan','Turun'],pieces=mix(shapes);
+   let count=0,left=0,right=0;
+   start('Buat lengkung dari kiri ke kanan.','Cocokkan bentuk jalan lalu seimbangkan panel!',()=>count<4?'Cari segmen “'+shapes[count]+'”.':'Pasang dua panel di setiap sisi.');
+   const draw=()=>{
+     board.innerHTML=`<div class="bridge200" style="--tilt:${(right-left)*4}deg">${shapes.map((shape,i)=>`<i class="${count>i?'built':''}" style="--slope:${[-24,-8,8,24][i]}deg;--rise:${i===1||i===2?-20:0}px">${i+1}</i>`).join('')}<b>${ico('panel200',20).repeat(left)}</b><b>${ico('panel200',20).repeat(right)}</b></div>`;
+     if(count<4){
+       tool(pieces,(i,b)=>{if(pieces[i]!==shapes[count])return say('Mulai dari sisi kiri dan sambungkan lengkungnya.',false);count++;say(count===4?'Sekarang pasang dua panel di setiap sisi.':'Sambung dengan bagian '+shapes[count].toLowerCase()+'.');draw()});
+       $$('button',actions).forEach((b,i)=>b.disabled=shapes.indexOf(pieces[i])<count);
+     }else tool(['Panel kiri · '+left,'Panel kanan · '+right],j=>{
+       if((j?right:left)>=2)return say('Pindah ke sisi lainnya.',false);
+       if(j)right++;else left++;draw();
+       if(left===2&&right===2){actions.innerHTML='';board.insertAdjacentHTML('beforeend',img('transportasi-angka','train200'));setTimeout(finish,calm()?0:1250)}
+       else say(left===right?'Seimbang. Tambah sepasang lagi!':'Tambahkan panel di sisi yang naik.');
+     });
+   };draw();return;
+ }
+ if(id==='koki'){
+   const dishes=[['Bubur jagung','1/2','Takar jagung','Aduk bubur','Sajikan'],['Sup sayur','1/4','Takar wortel','Masukkan kaldu','Hias sup'],['Es buah','3/4','Takar pepaya','Campur buah','Tuang ke mangkuk']];
+   let dish=0,stage=0;
+   start('Lengkapi tiga pesanan Cici.','Lihat takaran dan ikuti urutan resepku!',()=>stage?dishes[dish][stage+1]:'Pilih '+dishes[dish][1]+' gelas.');
+   const draw=()=>{
+     const [title,amount,...steps]=dishes[dish];
+     art(['angka','sains','harmoni'][dish],(dish+1)+'/3 · '+title,'Takaran '+amount+' gelas · '+steps.join(' → '));
+     choose(!stage?['1/2','1/4','3/4']:steps,!stage?amount:steps[stage-1],()=>{
+       if(++stage===4){stage=0;if(++dish===3)return finish();say('Satu pesanan siap!')}else say('Bagus, lanjutkan langkah '+stage+'.');
+       draw();
+     },stage?'Ikuti urutan dari kiri ke kanan.':'Bandingkan pembilang dan penyebutnya.');
+   };draw();return;
+ }
+ const suspects=['A · 08.00, besi, AB','B · 09.00, kayu, AB','C · 09.00, besi, AA','D · 09.00, besi, AB'];
+ const proof=['Jam menunjukkan pukul 09.00. Singkirkan yang waktunya berbeda.','Magnet menarik kunci. Singkirkan kunci kayu.','Polanya AB, AB, AB. Singkirkan kode yang berbeda.'];
+ let step=0;
+ start('Eliminasi tiga kunci yang tidak cocok.','Lihat satu bukti setiap giliran!',()=>proof[step]||'Gunakan kunci yang tersisa.');
+ const draw=()=>{
+   if(step===3){art('harmoni','Kunci D cocok','Pukul 09.00 · besi · AB');tool(['Buka brankas'],finish);return}
+   art(['sains','explorer','kata'][step],'Bukti '+(step+1)+' / 3',proof[step]);
+   tool(suspects,j=>{if(j!==step)return say('Kunci ini masih sesuai bukti. Simpan dulu.',false);step++;say('Satu kunci tersisih!');draw()});
+   $$('button',actions).forEach((b,i)=>b.disabled=i<step);
+ };draw();
+}

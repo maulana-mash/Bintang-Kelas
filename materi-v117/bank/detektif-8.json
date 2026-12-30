@@ -1,0 +1,377 @@
+[
+  {
+    "key": "G-v19-detektif-angka-8",
+    "soal": [
+      {
+        "tanya": "Peta Jejak: Dari titik awal, jejak kaki mengarah 9 m ke utara lalu berbelok 12 m ke timur. Berapa meter jarak lurus terpendek dari titik awal ke titik akhir?",
+        "opsi": [
+          "21 meter",
+          "13 meter",
+          "15 meter"
+        ],
+        "kunci": "15 meter",
+        "hint": "Gunakan Teorema Pythagoras: c = √(9² + 12²).",
+        "langkah": [
+          "√(81 + 144) = √225 = 15 meter.",
+          "Jarak garis lurusnya adalah 15 meter."
+        ]
+      },
+      {
+        "tanya": "Nota bukti di toko alat detektif: 2 kaca pembesar + 1 senter = Rp85.000, sedangkan 1 kaca pembesar + 1 senter = Rp55.000. Berapa harga 1 senter?",
+        "opsi": [
+          "Rp25.000",
+          "Rp30.000",
+          "Rp20.000"
+        ],
+        "kunci": "Rp25.000",
+        "hint": "Kurangkan kedua persamaan untuk dapat harga 1 kaca pembesar (30.000), lalu substitusikan.",
+        "langkah": [
+          "Kaca pembesar = 85.000 − 55.000 = 30.000; Senter = 55.000 − 30.000 = Rp25.000.",
+          "Harga 1 senter adalah Rp25.000."
+        ]
+      },
+      {
+        "tanya": "Kartu petunjuk bernomor mengikuti barisan aritmetika 7, 11, 15, 19, ... Berapakah nomor pada kartu petunjuk ke-10?",
+        "opsi": [
+          "39",
+          "43",
+          "47"
+        ],
+        "kunci": "43",
+        "hint": "Gunakan U_n = a + (n − 1)b dengan a = 7, b = 4, dan n = 10.",
+        "langkah": [
+          "U_10 = 7 + (9 × 4) = 7 + 36 = 43.",
+          "Nomor kartu ke-10 adalah 43."
+        ]
+      },
+      {
+        "tanya": "Dalam permainan Brankas Peluang, 1 koin dan 1 dadu dilempar bersama. Berapa peluang muncul sisi Angka pada koin DAN mata dadu genap?",
+        "opsi": [
+          "1/2",
+          "1/6",
+          "1/4"
+        ],
+        "kunci": "1/4",
+        "hint": "P(Angka) = 1/2 dan P(dadu genap: 2,4,6) = 3/6 = 1/2; kalikan keduanya.",
+        "langkah": [
+          "1/2 × 1/2 = 1/4 (3 dari 12 ruang sampel).",
+          "Peluangnya adalah 1/4."
+        ]
+      },
+      {
+        "tanya": "Data tinggi badan 5 saksi (cm): 155, 160, 158, 162, 165. Berapakah median (nilai tengah) tinggi badan kelima saksi tersebut?",
+        "opsi": [
+          "160 cm",
+          "158 cm",
+          "162 cm"
+        ],
+        "kunci": "160 cm",
+        "hint": "Urutkan dulu dari terpendek ke tertinggi: 155, 158, 160, 162, 165.",
+        "langkah": [
+          "Data tepat di urutan ke-3 adalah 160 cm.",
+          "Median tingginya adalah 160 cm."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-kata-8",
+    "soal": [
+      {
+        "tanya": "Dalam analisis logika, pernyataan 'Karena saya pakai kaus hijau lalu tim menang, berarti kaus hijau penyebab kemenangan' merupakan kekeliruan berpikir apa?",
+        "opsi": [
+          "Pembuktian ilmiah berbasis eksperimen",
+          "Menganggap dua peristiwa berurutan otomatis berhubungan sebab-akibat",
+          "Deduksi matematika murni"
+        ],
+        "kunci": "Menganggap dua peristiwa berurutan otomatis berhubungan sebab-akibat",
+        "hint": "Kemenangan tim ditentukan latihan dan strategi, bukan warna kaus penonton.",
+        "langkah": [
+          "Kesalahan ini dikenal sebagai post hoc fallacy (kebetulan dianggap sebab).",
+          "Detektif membedakan korelasi kebetulan dari sebab nyata."
+        ]
+      },
+      {
+        "tanya": "Saksi mengaku membaca buku cetak biasa dengan jelas di ruang tertutup tanpa jendela saat listrik padam tanpa senter. Kejanggalan utamanya adalah apa?",
+        "opsi": [
+          "Buku cetak tidak memiliki huruf",
+          "Pukul 19.30 adalah siang hari",
+          "Mata manusia membutuhkan pantulan cahaya untuk dapat membaca teks di ruang gelap total"
+        ],
+        "kunci": "Mata manusia membutuhkan pantulan cahaya untuk dapat membaca teks di ruang gelap total",
+        "hint": "Tanpa sumber cahaya, tidak ada cahaya yang dipantulkan halaman buku ke mata.",
+        "langkah": [
+          "Keterangan saksi bertentangan dengan hukum fisika penglihatan.",
+          "Kejanggalan terdeteksi!"
+        ]
+      },
+      {
+        "tanya": "Dalam penyelidikan fakta, mengapa catatan asli petugas yang menyaksikan langsung disebut sumber primer dan lebih kuat daripada cerita dari mulut ke mulut?",
+        "opsi": [
+          "Sumber primer berasal langsung dari pengamatan pertama sehingga risiko distorsi lebih kecil",
+          "Cerita berantai selalu lebih lengkap",
+          "Catatan asli tidak perlu dibaca"
+        ],
+        "kunci": "Sumber primer berasal langsung dari pengamatan pertama sehingga risiko distorsi lebih kecil",
+        "hint": "Pesan yang berpindah dari mulut ke mulut rentan berubah atau ditambah-tambahi.",
+        "langkah": [
+          "Sumber primer memberikan bukti paling mendekati kejadian nyata.",
+          "Ini penting dalam riset maupun investigasi."
+        ]
+      },
+      {
+        "tanya": "Sandi Vokal (A=1, I=2, U=3, E=4, O=5): Pecahkan catatan rahasia Lupi bertuliskan 'B3K3 B2R3'!",
+        "opsi": [
+          "BAKU BARU",
+          "BUKU BIRU",
+          "BOKA BIRA"
+        ],
+        "kunci": "BUKU BIRU",
+        "hint": "Ganti angka 3 dengan U dan angka 2 dengan I.",
+        "langkah": [
+          "B-U-K-U B-I-R-U.",
+          "Petunjuk tersembunyi ada di BUKU BIRU!"
+        ]
+      },
+      {
+        "tanya": "Premis: Semua larutan dengan pH kurang dari 7 bersifat asam. Sampel K di ruang bukti memiliki pH 3,5. Simpulan deduktif yang tepat adalah apa?",
+        "opsi": [
+          "Sampel K adalah air murni",
+          "Sampel K bersifat basa kuat",
+          "Sampel K bersifat asam"
+        ],
+        "kunci": "Sampel K bersifat asam",
+        "hint": "Karena 3,5 kurang dari 7, maka sampel K memenuhi syarat premis umum.",
+        "langkah": [
+          "Secara deduktif, Sampel K pasti bersifat asam.",
+          "Penalaran logis dan sains saling menguatkan."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-explorer-8",
+    "soal": [
+      {
+        "tanya": "Forensic File: A metal fragment has a mass of 44.5 g and a volume of 5 cm³. Given Copper = 8.9 g/cm³ and Iron = 7.9 g/cm³, what metal is it?",
+        "opsi": [
+          "Copper (tembaga)",
+          "Iron (besi)",
+          "Plastic"
+        ],
+        "kunci": "Copper (tembaga)",
+        "hint": "Divide 44.5 by 5 to find density.",
+        "langkah": [
+          "44.5 ÷ 5 = 8.9 g/cm³, matching copper exactly.",
+          "The evidence is copper."
+        ]
+      },
+      {
+        "tanya": "Logic Riddle: Only ONE statement is true. A: 'B took the key.' B: 'C took the key.' C: 'B is lying.' Who actually took the key?",
+        "opsi": [
+          "B took the key",
+          "A took the key",
+          "C took the key"
+        ],
+        "kunci": "A took the key",
+        "hint": "Notice B and C directly contradict each other, so one of B or C MUST be true — meaning A is false!",
+        "langkah": [
+          "If A is false (B didn't) and B is false (C didn't), then C ('B is lying') is the ONLY true statement → A took the key!",
+          "Classic knight-and-knave deduction!"
+        ]
+      },
+      {
+        "tanya": "Case Excerpt: 'All windows remained locked from inside, yet garden soil lay beside the back door with a bent latch.' What is the best inference?",
+        "opsi": [
+          "Someone broke through a locked window",
+          "No one entered the room at all",
+          "Someone entered through the back door"
+        ],
+        "kunci": "Someone entered through the back door",
+        "hint": "Connect the soil trail and bent latch at the back door.",
+        "langkah": [
+          "Locked windows rule out window entry, pointing straight to the back door.",
+          "Evidence-based inference!"
+        ]
+      },
+      {
+        "tanya": "Choose the right verb form: 'Before Koko reached the room, someone ___ already turned off the lights.'",
+        "opsi": [
+          "had",
+          "has",
+          "was"
+        ],
+        "kunci": "had",
+        "hint": "Use Past Perfect ('had + Verb 3') for an action completed earlier than another past event ('reached').",
+        "langkah": [
+          "'Had already turned off' establishes the clear timeline.",
+          "Timelines are essential in detective work."
+        ]
+      },
+      {
+        "tanya": "In detective vocabulary, what does an 'alibi' prove?",
+        "opsi": [
+          "Daftar benda yang dicuri",
+          "Bukti bahwa seseorang berada di tempat lain saat kejadian berlangsung",
+          "Rencana perjalanan liburan"
+        ],
+        "kunci": "Bukti bahwa seseorang berada di tempat lain saat kejadian berlangsung",
+        "hint": "An alibi places a person elsewhere at the exact time of an incident.",
+        "langkah": [
+          "Verifying alibis helps clear innocent suspects.",
+          "A key investigative term."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-sains-8",
+    "soal": [
+      {
+        "tanya": "Lab Forensik: Noda cairan di tas bukti menunjukkan pH 10 pada indikator universal. Manakah bahan yang paling cocok dengan bukti noda tersebut?",
+        "opsi": [
+          "Sari jeruk nipis (asam, pH 3)",
+          "Air mineral murni (netral, pH 7)",
+          "Larutan detergen / air sabun (basa, pH 10)"
+        ],
+        "kunci": "Larutan detergen / air sabun (basa, pH 10)",
+        "hint": "Nilai pH di atas 7 menunjukkan sifat basa; pH 10 cocok dengan air sabun atau detergen.",
+        "langkah": [
+          "Uji pH mempersempit asal noda secara akurat.",
+          "Tersangka pemegang jus jeruk dan air murni gugur."
+        ]
+      },
+      {
+        "tanya": "Untuk membuka tuas pengunci brankas (lengan kuasa 80 cm, lengan beban 20 cm) dengan beban 200 N, berapa gaya kuasa minimal yang dibutuhkan Koko?",
+        "opsi": [
+          "50 N",
+          "800 N",
+          "100 N"
+        ],
+        "kunci": "50 N",
+        "hint": "Hitung KM = 80 ÷ 20 = 4, lalu gaya kuasa F = W ÷ KM.",
+        "langkah": [
+          "F = 200 N ÷ 4 = 50 N.",
+          "Koko hanya butuh gaya 50 N."
+        ]
+      },
+      {
+        "tanya": "Di tanah taman yang lembek, dua orang bermassa sama lewat: A memakai sepatu beralas kecil sempit, B memakai sepatu olahraga beralas lebar. Jejak siapa yang lebih dalam?",
+        "opsi": [
+          "Jejak Orang B, karena alas lebar tekanannya paling besar",
+          "Jejak Orang A, karena luas alas lebih kecil menghasilkan tekanan lebih besar",
+          "Kedalaman keduanya pasti persis sama"
+        ],
+        "kunci": "Jejak Orang A, karena luas alas lebih kecil menghasilkan tekanan lebih besar",
+        "hint": "Ingat rumus tekanan P = F / A: untuk gaya berat F sama, luas A kecil membuat tekanan P besar.",
+        "langkah": [
+          "Tekanan besar menekan tanah lunak lebih dalam.",
+          "Prinsip tekanan membantu forensik membaca jejak sepatu!"
+        ]
+      },
+      {
+        "tanya": "Penjaga museum memasang cermin cembung di sudut lorong gelap. Mengapa cermin cembung dipilih untuk memantau area luas?",
+        "opsi": [
+          "Memperbesar benda menjadi terbalik",
+          "Menghilangkan seluruh cahaya di lorong",
+          "Menghasilkan bayangan maya, tegak, dan diperkecil sehingga jangkauan pandang sangat luas"
+        ],
+        "kunci": "Menghasilkan bayangan maya, tegak, dan diperkecil sehingga jangkauan pandang sangat luas",
+        "hint": "Cermin cembung (divergen) selalu membentuk bayangan maya, tegak, diperkecil.",
+        "langkah": [
+          "Bidang pandangnya jauh lebih lebar daripada cermin datar.",
+          "Sama seperti kaca spion kendaraan."
+        ]
+      },
+      {
+        "tanya": "Detektor bunyi Koko (cepat rambat bunyi 340 m/s) menerima pantulan gema dari dinding terowongan tepat 0,5 detik setelah dikirim. Berapa meter jarak dinding itu?",
+        "opsi": [
+          "85 meter",
+          "170 meter",
+          "340 meter"
+        ],
+        "kunci": "85 meter",
+        "hint": "Gunakan rumus jarak pantul s = (v × t) ÷ 2 karena bunyi menempuh jalan pulang-pergi.",
+        "langkah": [
+          "s = (340 × 0,5) ÷ 2 = 170 ÷ 2 = 85 meter.",
+          "Jarak dinding terowongan adalah 85 meter."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "G-v19-detektif-harmoni-8",
+    "soal": [
+      {
+        "tanya": "Mengapa menggeledah tas atau ponsel pribadi teman tanpa izin demi mencari bukti sendiri tidak dibenarkan?",
+        "opsi": [
+          "Boleh saja asal diam-diam",
+          "Melanggar privasi; dugaan pelanggaran harus ditangani guru secara prosedural",
+          "Karena tas teman selalu kosong"
+        ],
+        "kunci": "Melanggar privasi; dugaan pelanggaran harus ditangani guru secara prosedural",
+        "hint": "Cara mencari kebenaran pun harus tetap beretika dan sesuai aturan.",
+        "langkah": [
+          "Melapor ke guru menjaga prosedur tetap adil dan menghormati privasi.",
+          "Tujuan baik tidak membenarkan cara yang melanggar hak."
+        ]
+      },
+      {
+        "tanya": "Mengapa tindakan main hakim sendiri terhadap seseorang yang baru diduga bersalah bertentangan dengan nilai negara hukum?",
+        "opsi": [
+          "Membuat proses hukum tidak perlu ada",
+          "Menunjukkan kepedulian sosial tinggi",
+          "Melanggar hak asasi, berisiko menghukum orang tak bersalah, dan memicu kekerasan"
+        ],
+        "kunci": "Melanggar hak asasi, berisiko menghukum orang tak bersalah, dan memicu kekerasan",
+        "hint": "Negara hukum menetapkan pemeriksaan adil dan proporsional oleh pihak berwenang.",
+        "langkah": [
+          "Main hakim sendiri merusak keadilan dan rasa aman bersama.",
+          "Ketertiban dijaga lewat hukum, bukan emosi."
+        ]
+      },
+      {
+        "tanya": "Judul bombastis tanpa nama penulis jelas, tanpa sumber data, dan memaksa segera dibagikan merupakan ciri kuat dari apa?",
+        "opsi": [
+          "Disinformasi atau berita bohong (hoaks)",
+          "Laporan ilmiah terverifikasi",
+          "Berita resmi instansi negara"
+        ],
+        "kunci": "Disinformasi atau berita bohong (hoaks)",
+        "hint": "Ciri berita kredibel adalah adanya sumber jelas, tanggal, penulis, dan verifikasi fakta.",
+        "langkah": [
+          "Mengenali pola hoaks melindungi masyarakat dari adu domba.",
+          "Literasi informasi adalah tameng warga modern."
+        ]
+      },
+      {
+        "tanya": "Mengapa mengumumkan rubrik penilaian lomba sejak awal mencegah sengketa dan kecurigaan antarkelas?",
+        "opsi": [
+          "Agar peserta tidak perlu berlatih",
+          "Semua peserta memahami aturan yang sama sehingga hasil terasa adil dan dapat dipertanggungjawabkan",
+          "Supaya panitia bebas mengubah aturan seenaknya"
+        ],
+        "kunci": "Semua peserta memahami aturan yang sama sehingga hasil terasa adil dan dapat dipertanggungjawabkan",
+        "hint": "Keterbukaan aturan sejak awal adalah wujud keadilan prosedural.",
+        "langkah": [
+          "Kepercayaan terhadap penyelenggara pun meningkat.",
+          "Persaingan berlangsung sehat."
+        ]
+      },
+      {
+        "tanya": "Mencatat pelanggaran aturan secara objektif tanpa mengecualikan sahabat dekat mencerminkan nilai integritas apa?",
+        "opsi": [
+          "Tidak peduli pada persahabatan",
+          "Mencari-cari kesalahan orang lain",
+          "Adil, jujur, dan tidak menyalahgunakan wewenang"
+        ],
+        "kunci": "Adil, jujur, dan tidak menyalahgunakan wewenang",
+        "hint": "Aturan berlaku sama bagi siapa saja agar keadilan tegak.",
+        "langkah": [
+          "Sahabat sejati memahami tanggung jawab amanah yang sedang diemban.",
+          "Sikap adil menumbuhkan wibawa."
+        ]
+      }
+    ]
+  }
+]

@@ -154,6 +154,7 @@ function mergeLearning(raw) {
     bk_daily_v1: mergedDaily,
     bk_options_v2: {
       sound: options.sound === true,
+      nusantaraSkin: options.nusantaraSkin === 'batik' ? 'batik' : 'nusantara',
       musicVolume: level19('music',options),
       voiceVolume: level19('voice',options),
       effectVolume: level19('effect',options),
