@@ -1124,24 +1124,32 @@
         };
       }
       case 'sd-jaring': {
-        const isCube = s.shape === 'Kubus';
-        const p = Number(s.width) || 8;
-        const l = isCube ? p : Number(s.depth) || 5;
-        const t = isCube ? p : Number(s.height) || 6;
-        const area = 2 * (p * l + p * t + l * t);
-        const vol = p * l * t;
+        const shape = s.shape || 'Kubus';
+        const res = computeSingleSolid210(shape, s, extra);
+        let struktur = '6 sisi · 12 rusuk · 8 titik sudut';
+        if (shape === 'Kubus') struktur = '6 persegi sama besar · 12 rusuk · 8 titik sudut';
+        else if (shape === 'Balok') struktur = '6 sisi (3 pasang persegi panjang) · 12 rusuk · 8 titik sudut';
+        else if (shape.startsWith('Prisma ')) {
+          const n = Number(shape.split(' ')[1]) || 3;
+          struktur = `${n + 2} sisi (2 segi-${n} + ${n} persegi panjang) · ${3 * n} rusuk · ${2 * n} titik sudut`;
+        } else if (shape.startsWith('Limas ')) {
+          const n = Number(shape.split(' ')[1]) || 4;
+          struktur = `${n + 1} sisi (1 segi-${n} + ${n} segitiga) · ${2 * n} rusuk · ${n + 1} titik sudut`;
+        } else if (shape === 'Tabung') {
+          struktur = '3 bidang (2 lingkaran + 1 persegi panjang selimut) · 2 rusuk lengkung · 0 titik sudut';
+        } else if (shape === 'Kerucut') {
+          struktur = '2 bidang (1 lingkaran + 1 juring selimut) · 1 rusuk lengkung · 1 titik puncak';
+        }
         return {
+          area: res.area,
+          volume: res.volume,
           metrics: [
-            { label: 'Luas jaring-jaring / permukaan', value: `${fmtNum210(area, 2)} cm²` },
-            { label: 'Volume', value: `${fmtNum210(vol, 2)} cm³` },
-            { label: 'Status lipatan', value: `${s.fold || 0}% terbuka (6 sisi · 12 rusuk · 8 titik sudut)` },
+            { label: 'Luas jaring-jaring / permukaan', value: `${fmtNum210(res.area, 2)} cm²` },
+            { label: 'Volume', value: `${fmtNum210(res.volume, 2)} cm³` },
+            { label: 'Lipatan & struktur bangun', value: `${s.fold || 0}% terbuka (${struktur})` },
           ],
-          steps: [
-            isCube
-              ? `Kubus (s = ${p} cm): L = 6 × ${p}² = ${fmtNum210(area)} cm² · V = ${p}³ = ${fmtNum210(vol)} cm³.`
-              : `Balok (${p}×${l}×${t} cm): L = 2×(${p}×${l} + ${p}×${t} + ${l}×${t}) = ${fmtNum210(area)} cm² · V = ${fmtNum210(vol)} cm³.`,
-          ],
-          notes: [],
+          steps: res.steps,
+          notes: res.notes,
         };
       }
       case 'sd-gerhana': {
@@ -1342,19 +1350,61 @@
       }
       case 'sd-air': {
         const info = {
-          Penguapan: 'Evaporasi: panas Matahari mengubah air laut/sungai menjadi uap air yang naik ke atmosfer.',
-          Pengembunan: 'Kondensasi: uap air mendingin di ketinggian lalu membentuk titik-titik air penyusun awan.',
-          Hujan: 'Presipitasi: butiran air di awan menjadi berat lalu jatuh sebagai hujan ke permukaan Bumi.',
-          Peresapan: 'Infiltrasi: air hujan meresap melalui pori tanah dan akar pohon menjadi cadangan air tanah.',
-          Aliran: 'Limpasan permukaan mengalir melalui sungai kembali menuju danau dan laut.',
+          Evaporasi: {
+            nama: 'Evaporasi (Penguapan)',
+            arti: 'Perubahan air cair di laut, sungai, atau danau menjadi uap air akibat energi panas Matahari.',
+            contoh: 'Jemuran pakaian basah menjadi kering di bawah sinar Matahari dan genangan air cepat surut saat siang.',
+            proses: 'Panas Matahari memanaskan permukaan laut sehingga molekul air menguap dan naik ke atmosfer.',
+          },
+          Transpirasi: {
+            nama: 'Transpirasi (Penguapan Tumbuhan)',
+            arti: 'Pelepasan uap air dari daun tumbuhan ke udara melalui pori-pori halus (stomata).',
+            contoh: 'Embun tipis di dalam kantong plastik bening yang membungkus daun tanaman di bawah sinar Matahari.',
+            proses: 'Akar menyerap air tanah lalu menyalurkannya ke daun; sebagian air menguap lewat stomata dan ikut membentuk awan.',
+          },
+          Kondensasi: {
+            nama: 'Kondensasi (Pengembunan)',
+            arti: 'Perubahan uap air menjadi titik-titik air cair saat suhu udara di ketinggian makin dingin.',
+            contoh: 'Titik air di luar gelas berisi es dan embun pagi di permukaan daun.',
+            proses: 'Uap air dari evaporasi dan transpirasi mendingin di langit tinggi lalu berkumpul membentuk awan atau kabut.',
+          },
+          Presipitasi: {
+            nama: 'Presipitasi (Turunnya Hujan)',
+            arti: 'Jatuhnya butiran air dari awan ke permukaan Bumi karena sudah terlalu berat ditahan udara.',
+            contoh: 'Air hujan yang membasahi halaman, atau salju dan hujan es di wilayah bersuhu sangat dingin.',
+            proses: 'Tetes-tetes air kecil di awan menyatu menjadi lebih besar hingga gaya gravitasi menariknya turun ke darat dan laut.',
+          },
+          Infiltrasi: {
+            nama: 'Infiltrasi (Peresapan Tanah)',
+            arti: 'Masuknya air hujan melalui pori-pori tanah dan sela akar pohon menuju lapisan air tanah (akuifer).',
+            contoh: 'Air hujan meresap di kebun dan hutan sehingga sumur warga tetap memiliki cadangan air bersih saat kemarau.',
+            proses: 'Akar pepohonan menjaga struktur tanah tetap gembur agar air meresap ke akuifer dan mengurangi risiko banjir.',
+          },
+          Limpasan: {
+            nama: 'Limpasan Permukaan (Runoff)',
+            arti: 'Aliran air di atas permukaan tanah dari tempat tinggi menuju sungai, danau, hingga laut.',
+            contoh: 'Air hujan mengalir melalui selokan dan aliran sungai pegunungan yang bermuara ke laut.',
+            proses: 'Sebagian air hujan yang tidak meresap ke tanah mengalir mengikuti kemiringan lereng menuju badan air.',
+          },
+          Akumulasi: {
+            nama: 'Akumulasi / Koleksi',
+            arti: 'Terkumpulnya kembali air di wadah alami seperti laut, danau, waduk, dan rawa.',
+            contoh: 'Laut luas, danau pegunungan, dan waduk tempat menampung aliran air dari berbagai sungai.',
+            proses: 'Dari wadah akumulasi inilah panas Matahari kembali menguapkan air sehingga siklus air berlangsung terus-menerus.',
+          },
         };
+        const cur = info[s.stage] || info.Evaporasi;
         return {
           metrics: [
-            { label: 'Tahap siklus air', value: s.stage },
-            { label: 'Proses', value: info[s.stage] || info.Penguapan },
+            { label: 'Tahap & istilah ilmiah', value: cur.nama },
+            { label: 'Arti istilah ilmiah', value: cur.arti },
+            { label: 'Contoh sehari-hari', value: cur.contoh },
           ],
-          steps: ['Urutan siklus: Penguapan → Pengembunan → Hujan → Peresapan & Aliran → kembali ke laut.'],
-          notes: ['Pepohonan membantu peresapan air dan mengurangi risiko genangan.'],
+          steps: [
+            cur.proses,
+            'Urutan 7 tahap siklus air: Evaporasi & Transpirasi → Kondensasi → Presipitasi → Infiltrasi & Limpasan Permukaan → Akumulasi.',
+          ],
+          notes: ['Menjaga kelestarian hutan membantu transpirasi yang seimbang serta memperbesar infiltrasi air tanah untuk mencegah banjir.'],
         };
       }
       case 'sd-peta': {
@@ -1835,9 +1885,9 @@
       ch('c3', 'Bilangan Terbesar 3 Angka', 'Susun bilangan 999.', 'Apa bilangan terbesar yang terdiri atas tiga angka?', ['999', '900', '100'], '999', 'Geser Bilangan hingga maksimum 999.', '999 = 900 + 90 + 9 adalah bilangan cacah tiga digit terbesar.', (s, e, m) => m.acted && s.number === 999),
     ],
     'sd-jaring': [
-      ch('c1', 'Buka Jaring Kubus Penuh', 'Pilih Kubus dengan panjang sisi 6 cm lalu buka lipatan sampai 100%.', 'Berapa jumlah sisi persegi pada jaring-jaring kubus?', ['6 sisi', '4 sisi', '8 sisi'], '6 sisi', 'Pilih Bentuk = Kubus, Panjang = 6, Terbuka = 100%.', 'Kubus memiliki 6 sisi kongruen; L = 6 × 6² = 216 cm².', (s, e, m) => m.acted && s.shape === 'Kubus' && s.width === 6 && s.fold === 100),
-      ch('c2', 'Tutup Balok 10 × 6 × 4', 'Pilih Balok (panjang 10, lebar 6, tinggi 4) lalu tutup sempurna (Terbuka = 0%).', 'Berapa volume balok 10 × 6 × 4 cm?', ['240 cm³', '120 cm³', '200 cm³'], '240 cm³', 'Pilih Balok, Panjang = 10, Lebar = 6, Tinggi = 4, Terbuka = 0%.', 'V = 10 × 6 × 4 = 240 cm³ dan L = 2×(60+40+24) = 248 cm².', (s, e, m) => m.acted && s.shape === 'Balok' && s.width === 10 && s.depth === 6 && s.height === 4 && s.fold === 0),
-      ch('c3', 'Buka Sebagian Balok', 'Pilih Balok lalu atur Terbuka antara 45% sampai 65% untuk mengamati engsel sisi.', 'Saat jaring balok dibuka penuh, apakah luas permukaannya berubah?', ['Tetap sama', 'Menjadi dua kali lipat', 'Berkurang separuh'], 'Tetap sama', 'Pilih Balok dan geser Terbuka ke rentang 45–65%.', 'Membuka jaring hanya mengubah posisi bidang tanpa menambah atau mengurangi luas permukaan.', (s, e, m) => m.acted && s.shape === 'Balok' && s.fold >= 45 && s.fold <= 65),
+      ch('c1', 'Buka Jaring Kubus Penuh', 'Pilih Kubus dengan panjang sisi 6 cm lalu buka lipatan sampai 100%.', 'Berapa jumlah sisi persegi pada jaring-jaring kubus?', ['6 sisi', '4 sisi', '8 sisi'], '6 sisi', 'Pilih Bentuk = Kubus, Panjang = 6, Terbuka = 100%.', 'Kubus memiliki 6 sisi persegi kongruen; L = 6 × 6² = 216 cm².', (s, e, m) => m.acted && s.shape === 'Kubus' && s.width === 6 && s.fold === 100),
+      ch('c2', 'Tutup Balok 10 × 6 × 4', 'Pilih Balok (panjang 10, lebar 6, tinggi 4) lalu tutup sempurna (Terbuka = 0%).', 'Berapa volume balok 10 × 6 × 4 cm?', ['240 cm³', '120 cm³', '200 cm³'], '240 cm³', 'Pilih Balok, Panjang = 10, Lebar = 6, Tinggi = 4, Terbuka = 0%.', 'V = 10 × 6 × 4 = 240 cm³ dan L = 2 × (60 + 40 + 24) = 248 cm².', (s, e, m) => m.acted && s.shape === 'Balok' && s.width === 10 && s.depth === 6 && s.height === 4 && s.fold === 0),
+      ch('c3', 'Buka Jaring Limas 4 atau Tabung', 'Pilih Limas 4 atau Tabung lalu buka lipatan hingga ≥ 80% untuk mengamati bentuk sisi penyusunnya.', 'Jaring-jaring tabung tersusun dari bidang datar apa saja?', ['2 lingkaran + 1 persegi panjang', '6 persegi', '1 lingkaran + 4 segitiga'], '2 lingkaran + 1 persegi panjang', 'Pilih Bentuk = Limas 4 atau Tabung, lalu geser Terbuka (%) sampai ≥ 80%.', 'Membuka jaring menunjukkan penyusun bangun ruang: Limas 4 terdiri dari 1 persegi + 4 segitiga, sedangkan Tabung terdiri dari 2 lingkaran + 1 persegi panjang.', (s, e, m) => m.acted && (s.shape === 'Limas 4' || s.shape === 'Tabung') && s.fold >= 80),
     ],
     'sd-gerhana': [
       ch('c1', 'Tidak Terjadi Gerhana', 'Pada peristiwa Matahari, geser Pergeseran menjauh (≥ 35 atau ≤ −35) hingga tidak terjadi gerhana.', 'Mengapa gerhana matahari tidak terjadi setiap bulan baru?', ['Orbit Bulan sedikit miring sehingga tidak selalu sejajar lurus', 'Bulan menghilang setiap bulan', 'Matahari berhenti bersinar'], 'Orbit Bulan sedikit miring sehingga tidak selalu sejajar lurus', 'Pilih Peristiwa = Matahari dan geser Pergeseran sampai ≥ 35 atau ≤ −35.', 'Ketika posisi Bulan melenceng jauh dari garis lurus, bayangannya tidak jatuh ke Bumi.', (s, e, m) => m.acted && s.kind === 'Matahari' && Math.abs(s.offset) >= 35),
@@ -1895,9 +1945,9 @@
       ch('c3', 'Perbesar Alveolus', 'Ganti Tampilan ke Alveolus dengan Tarik napas ≥ 60%.', 'Proses penting apa yang berlangsung di alveolus?', ['Pertukaran O₂ dan CO₂ secara difusi', 'Pencernaan lemak', 'Penyaringan urine'], 'Pertukaran O₂ dan CO₂ secara difusi', 'Ubah Tampilan = Alveolus dan atur Tarik napas ≥ 60%.', 'Dinding tipis alveolus memudahkan difusi oksigen ke kapiler darah.', (s, e, m) => m.acted && s.zoom === 'Alveolus' && s.air >= 60),
     ],
     'sd-air': [
-      ch('c1', 'Tahap Pengembunan (Kondensasi)', 'Pilih tahap Pengembunan.', 'Pengembunan uap air di atmosfer membentuk apa?', ['Awan', 'Air tanah', 'Batu kapur'], 'Awan', 'Pilih Tahap = Pengembunan.', 'Uap air yang mendingin di udara tinggi mengembun menjadi awan.', (s, e, m) => m.acted && s.stage === 'Pengembunan'),
-      ch('c2', 'Tahap Hujan (Presipitasi)', 'Pilih tahap Hujan.', 'Turunnya air dari awan ke permukaan Bumi disebut apa?', ['Presipitasi', 'Evaporasi', 'Sublimasi'], 'Presipitasi', 'Pilih Tahap = Hujan.', 'Presipitasi mengembalikan air dari atmosfer ke darat dan laut.', (s, e, m) => m.acted && s.stage === 'Hujan'),
-      ch('c3', 'Tahap Peresapan (Infiltrasi)', 'Pilih tahap Peresapan.', 'Apa manfaat pepohonan pada tahap peresapan air?', ['Membantu air meresap menjadi cadangan air tanah', 'Membuat banjir makin cepat', 'Menghentikan awan'], 'Membantu air meresap menjadi cadangan air tanah', 'Pilih Tahap = Peresapan.', 'Akar pohon menjaga pori tanah agar air hujan meresap dengan baik.', (s, e, m) => m.acted && s.stage === 'Peresapan'),
+      ch('c1', 'Tahap Kondensasi (Pengembunan)', 'Pilih tahap Kondensasi.', 'Kondensasi uap air di udara dingin membentuk apa?', ['Awan atau kabut', 'Air tanah', 'Batu kapur'], 'Awan atau kabut', 'Ketuk awan atau pilih Tahap = Kondensasi.', 'Pada tahap kondensasi, uap air yang mendingin di ketinggian berubah menjadi titik-titik air penyusun awan.', (s, e, m) => m.acted && s.stage === 'Kondensasi'),
+      ch('c2', 'Tahap Presipitasi (Turunnya Hujan)', 'Pilih tahap Presipitasi.', 'Turunnya butiran air dari awan ke permukaan Bumi disebut apa?', ['Presipitasi', 'Evaporasi', 'Transpirasi'], 'Presipitasi', 'Ketuk area hujan atau pilih Tahap = Presipitasi.', 'Presipitasi mengembalikan air dari awan ke darat dan laut dalam bentuk hujan atau salju.', (s, e, m) => m.acted && s.stage === 'Presipitasi'),
+      ch('c3', 'Tahap Infiltrasi (Peresapan Tanah)', 'Pilih tahap Infiltrasi.', 'Apa manfaat pepohonan pada tahap infiltrasi air?', ['Membantu air meresap menjadi cadangan air tanah', 'Membuat banjir makin cepat', 'Menghentikan awan'], 'Membantu air meresap menjadi cadangan air tanah', 'Ketuk penampang tanah atau pilih Tahap = Infiltrasi.', 'Akar pohon menjaga pori tanah agar air hujan meresap ke akuifer sebagai cadangan air tanah.', (s, e, m) => m.acted && s.stage === 'Infiltrasi'),
     ],
     'sd-peta': [
       ch('c1', 'Jelajah Pulau Jawa (Zona WIB)', 'Pilih wilayah Jawa pada peta Nusantara.', 'Zona waktu apa yang berlaku di Pulau Jawa?', ['WIB (UTC+7)', 'WITA (UTC+8)', 'WIT (UTC+9)'], 'WIB (UTC+7)', 'Ketuk peta atau pilih Wilayah = Jawa.', 'Pulau Jawa dan Sumatra berada di Waktu Indonesia Barat (WIB).', (s, e, m) => m.acted && s.region === 'Jawa'),

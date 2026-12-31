@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '../..');
 const out = process.argv[2] || path.resolve(root, 'artifacts/labs210');
 fs.mkdirSync(out, { recursive: true });
 const names =
-  'lab210-play lab210-food lab210-body koko-laboratorium koko-face koko-dokter koko-koki koko-nusantara teman-orbit teman-arsitek teman-dokter uji-klip uji-kayu uji-paku uji-karet nusantara-angka nusantara-kata nusantara-harmoni nusantara-sains nusantara-explorer'
+  'lab210-play lab210-food lab210-body koko-laboratorium koko-face koko-dokter koko-dokter-lelah koko-koki koko-nusantara teman-orbit teman-arsitek teman-dokter uji-klip uji-kayu uji-paku uji-karet nusantara-angka nusantara-kata nusantara-harmoni nusantara-sains nusantara-explorer'
     .split(' ')
     .map((n) => n + '.webp')
     .concat(['fredoka.woff2', 'nunito.woff2']);

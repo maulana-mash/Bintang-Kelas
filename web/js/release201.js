@@ -47,8 +47,8 @@ function isValidReleaseApkAsset201(asset) {
 function getFallbackApkRelease201() {
   const el = document.querySelector('.apkFooterLink');
   return {
-    version: el?.dataset.version || '2.1.0',
-    tag: 'v' + (el?.dataset.version || '2.1.0'),
+    version: el?.dataset.version || '2.1.1',
+    tag: 'v' + (el?.dataset.version || '2.1.1'),
     href: el?.getAttribute('href') || APK_RELEASES_PAGE_201,
     size: el?.dataset.size || '90,79 MB',
     prerelease: false,
@@ -308,6 +308,7 @@ function enhanceSelect202(sel) {
     const lbl = sel.getAttribute('aria-label') || sel.closest('label')?.childNodes?.[0]?.textContent?.trim() || '';
     if (lbl) btn.setAttribute('aria-label', lbl + ': ' + txt.textContent);
   };
+  sel._bkSyncLabel202 = syncLabel;
   syncLabel();
 
   // Tangkap perubahan nilai via script (mis. select.value = ... + dispatchEvent('change'))

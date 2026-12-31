@@ -632,16 +632,20 @@ function classifyQuestion(q, grade, subject, clue) {
   }
 
   // 25. SIKLUS AIR
-  if (/\b(siklus air|evaporasi|kondensasi|presipitasi|infiltrasi|hujan.*awan|air tanah)\b/.test(tanya)) {
+  if (/\b(siklus air|daur air|evaporasi|transpirasi|kondensasi|presipitasi|infiltrasi|limpasan|akumulasi air|hujan.*awan|air tanah)\b/.test(tanya)) {
     const stage = /evaporasi|penguapan/.test(tanya)
-      ? 'Penguapan'
-      : /kondensasi|pengembunan|awan/.test(tanya)
-        ? 'Pengembunan'
-        : /presipitasi|hujan/.test(tanya)
-          ? 'Hujan'
-          : /infiltrasi|meresap|resap/.test(tanya)
-            ? 'Peresapan'
-            : 'Aliran';
+      ? 'Evaporasi'
+      : /transpirasi|stomata/.test(tanya)
+        ? 'Transpirasi'
+        : /kondensasi|pengembunan|awan/.test(tanya)
+          ? 'Kondensasi'
+          : /presipitasi|hujan/.test(tanya)
+            ? 'Presipitasi'
+            : /infiltrasi|meresap|resap|air tanah/.test(tanya)
+              ? 'Infiltrasi'
+              : /akumulasi|koleksi/.test(tanya)
+                ? 'Akumulasi'
+                : 'Limpasan';
     return {
       id: 'sd-air',
       mode: stage,

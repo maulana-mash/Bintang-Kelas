@@ -99,8 +99,8 @@
       'sd-jaring',
       'Jaring-Jaring',
       'Matematika',
-      'Buka kubus atau balok di ruang 3D.',
-      'shape:Bentuk:Kubus/Balok|width:Panjang:1:20:8|depth:Lebar:1:20:5|height:Tinggi:1:20:6|fold:Terbuka (%):0:100:42',
+      'Buka jaring bangun ruang di ruang 3D.',
+      'shape:Bentuk:Kubus/Balok/Prisma 3/Prisma 5/Prisma 6/Limas 3/Limas 4/Limas 5/Limas 6/Tabung/Kerucut|width:Panjang:1:20:8|depth:Lebar:1:20:5|height:Tinggi:1:20:6|radius:Jari-jari:1:20:6|piMode:Nilai π:3,14/22÷7|fold:Terbuka (%):0:100:42',
     ],
     [
       'sd-gerhana',
@@ -177,8 +177,8 @@
       'sd-air',
       'Siklus Air',
       'Alam',
-      'Ikuti satu tetes air kembali ke laut.',
-      'stage:Tahap:Penguapan/Pengembunan/Hujan/Peresapan/Aliran',
+      'Ikuti 7 tahap siklus air dari laut, awan, hingga kembali ke laut.',
+      'stage:Tahap:Evaporasi/Transpirasi/Kondensasi/Presipitasi/Infiltrasi/Limpasan/Akumulasi',
     ],
     [
       'sd-peta',

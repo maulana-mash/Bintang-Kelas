@@ -130,7 +130,7 @@
       r = s.radius || 1,
       w = s.width || 1,
       d = cube ? w : s.depth || 1,
-      h = cube ? w : room ? s.wallHeight || 3 : s.height;
+      h = cube ? w : room ? s.wallHeight || 3 : s.height || 6;
     const right = shape === 'Prisma 3' && s.prismBaseMode === 'siku-siku',
       leg = s.triHeight || 6;
     const triangle = (y) => [

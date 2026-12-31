@@ -811,13 +811,32 @@
         break;
       }
       case 'smp-energi': {
-        image('koko-dokter', 115, 151 + float, 175);
+        // Preload kedua pose agar transisi Koko bugar <-> Koko lelah langsung mulus tanpa kedip
+        picture(asset, 'koko-dokter', redraw);
+        picture(asset, 'koko-dokter-lelah', redraw);
+        const diff = s.input - s.output;
+        const tired = diff < 0;
+        image(tired ? 'koko-dokter-lelah' : 'koko-dokter', 112, 146 + (tired ? float * 0.35 : float), 172);
         [s.input, s.output].forEach((v, i) => {
-          label(i ? 'Terpakai' : 'Masuk', 214, 78 + i * 95, 20, ink, 'left');
-          box(212, 100 + i * 95, 240, 36, 16, white);
-          if (v) box(212, 100 + i * 95, v * 0.48, 36, 16, i ? red : teal);
+          const yBar = i ? 178 : 96;
+          label(i ? 'Terpakai' : 'Masuk', 214, yBar - 18, 19, ink, 'left');
+          if (!hide) label(v + ' kkal', 456, yBar - 18, 16, i ? '#b91c1c' : '#0f766e', 'right');
+          box(212, yBar, 244, 34, 15, white, '#cbd5e1', 1.5);
+          if (v) box(212, yBar, Math.min(244, v * 0.488), 34, 15, i ? red : teal);
         });
-        caption('Simulasi tokoh rekaan');
+        if (!hide) {
+          const pillText = tired
+            ? 'Kurang energi (−' + abs(diff) + ' kkal)'
+            : diff === 0
+              ? 'Seimbang (0 kkal)'
+              : 'Energi cukup (+' + diff + ' kkal)';
+          const pillFill = tired ? '#b91c1c' : diff === 0 ? '#253465' : '#0f766e';
+          c.font = '700 15px Fredoka, Nunito, sans-serif';
+          const pw = max(172, c.measureText(pillText).width + 26);
+          box(334 - pw / 2, 223, pw, 28, 14, pillFill);
+          label(pillText, 334, 238, 15, white);
+        }
+        caption('Simulasi tokoh rekaan', 250, 276);
         break;
       }
       case 'sd-wujud': {
@@ -902,48 +921,292 @@
         break;
       }
       case 'sd-air': {
-        toy(7, 69, 64, 95);
-        path(
-          [
-            [0, 238],
-            [301, 78],
-            [500, 226],
-            [500, 300],
-            [0, 300],
-          ],
-          '#51ad7e',
-        );
-        path(
-          [
-            [226, 118],
-            [301, 78],
-            [374, 131],
-            [312, 108],
-            [289, 127],
-            [275, 106],
-          ],
-          white,
-        );
-        dot(75, 301, 247, blue, 91);
-        toy(6, 214 + float, 53, 149);
         const stage = idx('stage');
-        [
-          [86, 203, 128, 98],
-          [154, 42, 226, 42],
-          [350, 66, 389, 171],
-          [389, 207, 386, 267],
-          [362, 271, 244, 272],
-        ].forEach((v, i) => {
-          arrow(...v, i === stage ? red : ink, i === stage ? 7 : 3);
-          if (i === stage) {
-            const f = t % 1;
-            ball(v[0] + f * (v[2] - v[0]), v[1] + f * (v[3] - v[1]), 10, blue);
+        const active = (n) => !hide && stage === n;
+        const rainMood = active(2) || active(3);
+
+        // 1. Langit bergradasi + atmosfer lembut di zona awan hujan
+        box(0, 0, 500, 228, 0, gradient(0, 228, rainMood ? '#88c9f2' : '#7dd3fc', '#d8f3ff', '#f2fbff'));
+        if (rainMood) {
+          const rg = c.createRadialGradient(386, 56, 18, 386, 70, 195);
+          rg.addColorStop(0, 'rgba(65, 96, 140, 0.34)');
+          rg.addColorStop(1, 'rgba(65, 96, 140, 0)');
+          c.fillStyle = rg;
+          c.fillRect(190, 0, 310, 190);
+        }
+
+        // 2. Matahari bersinar lembut (menghangatkan laut & pepohonan)
+        const sunBoost = active(0) || active(1);
+        const sg = c.createRadialGradient(54, 44, 10, 54, 44, sunBoost ? 64 : 48);
+        sg.addColorStop(0, 'rgba(255, 241, 150, 0.92)');
+        sg.addColorStop(0.55, 'rgba(255, 223, 102, 0.38)');
+        sg.addColorStop(1, 'rgba(255, 223, 102, 0)');
+        c.fillStyle = sg;
+        c.beginPath();
+        c.arc(54, 44, sunBoost ? 64 : 48, 0, tau);
+        c.fill();
+        for (let i = 0; i < 10; i++) {
+          const a = (i * tau) / 10 + t * 0.25;
+          line(
+            54 + cos(a) * 24,
+            44 + sin(a) * 24,
+            54 + cos(a) * (sunBoost ? 34 : 30),
+            44 + sin(a) * (sunBoost ? 34 : 30),
+            '#f59e0b',
+            sunBoost ? 2.8 : 2,
+          );
+        }
+        dot(54, 44, 19, '#ffd447', 19, '#f59e0b', 2);
+        dot(49, 39, 6, '#fff7cc');
+
+        // 3. Pegunungan jauh (kedalaman atmosfer)
+        path(
+          [
+            [156, 215],
+            [248, 128],
+            [302, 154],
+            [434, 102],
+            [500, 146],
+            [500, 222],
+            [156, 222],
+          ],
+          '#82b8bf',
+        );
+
+        // 4. Gunung utama dengan puncak bersalju tipis & bukit hijau berlapis
+        path(
+          [
+            [222, 206],
+            [378, 84],
+            [500, 184],
+            [500, 226],
+            [222, 226],
+          ],
+          gradient(84, 142, '#3d9968', '#5cc27a'),
+        );
+        path(
+          [
+            [343, 112],
+            [378, 84],
+            [413, 113],
+            [396, 108],
+            [378, 122],
+            [360, 107],
+          ],
+          '#f8fdff',
+        );
+        path(
+          [
+            [378, 84],
+            [413, 113],
+            [396, 108],
+            [378, 122],
+          ],
+          '#d8eef9',
+        );
+        c.beginPath();
+        c.moveTo(166, 218);
+        c.quadraticCurveTo(222, 166, 304, 182);
+        c.quadraticCurveTo(400, 174, 500, 198);
+        c.lineTo(500, 226);
+        c.lineTo(166, 226);
+        c.closePath();
+        c.fillStyle = gradient(166, 62, '#4eb867', '#3c9956');
+        c.fill();
+
+        // 5. Sungai berkelok dari gunung menuju laut (Limpasan Permukaan)
+        c.beginPath();
+        c.moveTo(366, 124);
+        c.bezierCurveTo(334, 148, 326, 166, 294, 178);
+        c.bezierCurveTo(256, 190, 226, 204, 168, 218);
+        c.lineTo(186, 230);
+        c.bezierCurveTo(240, 214, 268, 202, 308, 188);
+        c.bezierCurveTo(340, 174, 348, 152, 374, 128);
+        c.closePath();
+        c.fillStyle = active(5) ? '#0ea5e9' : '#38a3f1';
+        c.fill();
+        c.strokeStyle = active(5) ? '#e0f2fe' : '#bae6fd';
+        c.lineWidth = active(5) ? 2.4 : 1.3;
+        c.stroke();
+
+        // 6. Hutan / pepohonan (Transpirasi daun & akar bantu Infiltrasi)
+        const drawTree = (tx, ty, sc) => {
+          box(tx - 3 * sc, ty, 6 * sc, 16 * sc, 2, '#7c4d2b');
+          dot(tx - 8 * sc, ty - 2 * sc, 10 * sc, '#2f8a4b');
+          dot(tx + 8 * sc, ty - 1 * sc, 9 * sc, '#2f8a4b');
+          dot(tx, ty - 10 * sc, 12 * sc, '#47b955');
+          dot(tx - 3 * sc, ty - 13 * sc, 5 * sc, '#74dc76');
+        };
+        drawTree(192, 186, 0.92);
+        drawTree(216, 178, 1.05);
+        drawTree(240, 185, 0.88);
+        drawTree(348, 203, 0.88);
+        drawTree(456, 203, 0.94);
+
+        // 7. Laut / danau berlapis (Akumulasi & sumber Evaporasi)
+        box(0, 212, 184, 88, 0, gradient(212, 88, '#2b95ec', '#1962b8', '#0f3f82'));
+        for (let i = 0; i < 4; i++) {
+          const wy = 222 + i * 16;
+          c.beginPath();
+          for (let x = 4; x <= 176; x += 14) {
+            const yy = wy + sin(x * 0.08 + t * 2.4 + i) * 2.2;
+            if (x === 4) c.moveTo(x, yy);
+            else c.lineTo(x, yy);
           }
-        });
-        if (stage === 2)
-          for (let i = 0; i < 24; i++)
-            dot(300 + ((i * 23) % 139), 72 + ((t * 155 + i * 22) % 88), 3, blue, 7);
-        caption(s.stage, 142, 253);
+          c.strokeStyle = active(6) ? 'rgba(224, 242, 254, 0.82)' : 'rgba(224, 242, 254, 0.38)';
+          c.lineWidth = active(6) ? 2.4 : 1.5;
+          c.stroke();
+        }
+        if (active(6)) {
+          for (let i = 0; i < 3; i++) {
+            const phase = (t * 0.7 + i * 0.33) % 1;
+            dot(88, 238, 14 + phase * 48, null, 5 + phase * 13, `rgba(255, 255, 255, ${(1 - phase) * 0.75})`, 2);
+          }
+        }
+
+        // 8. Penampang lapisan tanah: rumput tepi, humus berakar, tanah liat & akuifer air tanah
+        box(184, 214, 316, 4, 0, '#368a4d');
+        path(
+          [
+            [184, 218],
+            [500, 218],
+            [500, 234],
+            [184, 234],
+          ],
+          '#6c4830',
+        );
+        // Serabut akar pohon menembus langsung dari pangkal batang di tepi penampang tanah
+        for (const rx of [348, 456]) {
+          line(rx, 218, rx - 7, 231, '#9c6e49', 1.6);
+          line(rx, 218, rx, 232, '#9c6e49', 1.5);
+          line(rx, 218, rx + 7, 231, '#9c6e49', 1.6);
+        }
+        box(184, 234, 316, 24, 0, '#a67449');
+        for (let i = 0; i < 16; i++) dot(196 + ((i * 21) % 296), 240 + ((i * 7) % 13), 2.2, '#825532');
+        box(184, 258, 316, 42, 0, gradient(258, 42, active(4) ? '#22a7f0' : '#2563eb', '#164b94'));
+        for (let i = 0; i < 18; i++) dot(195 + ((i * 19) % 296), 266 + ((i * 11) % 26), 2.8, 'rgba(186, 230, 253, 0.36)');
+        line(184, 212, 184, 300, '#3a557c', 2);
+
+        // 9. Awan lembut berlapis (Kondensasi & Presipitasi)
+        const drawCloud = (cx, cy, sc, topCol, botCol) => {
+          dot(cx - 24 * sc, cy + 7 * sc, 22 * sc, botCol, 15 * sc);
+          dot(cx + 24 * sc, cy + 7 * sc, 23 * sc, botCol, 15 * sc);
+          dot(cx, cy + 9 * sc, 30 * sc, botCol, 16 * sc);
+          dot(cx - 20 * sc, cy + 1 * sc, 19 * sc, topCol, 15 * sc);
+          dot(cx + 18 * sc, cy + 2 * sc, 20 * sc, topCol, 15 * sc);
+          dot(cx - 2 * sc, cy - 8 * sc, 23 * sc, topCol, 18 * sc);
+        };
+        drawCloud(228, 56, 0.94, active(2) ? '#ffffff' : '#f8fcff', active(2) ? '#bddaf5' : '#d5e7f7');
+        drawCloud(
+          388,
+          56,
+          1.12,
+          active(3) ? '#6e89ad' : '#9eb6d4',
+          active(3) ? '#455f85' : '#7b97b8',
+        );
+        // Aliran angin lembut antarawan
+        arrow(278, 54, 326, 54, active(2) ? '#0284c7' : '#64748b', active(2) ? 3.5 : 2);
+
+        // 10. Partikel animasi tiap tahap siklus air
+        // 10a. Evaporasi: uap naik melengkung dari laut
+        for (let i = 0; i < 4; i++) {
+          const bx = 42 + i * 32;
+          const phase = (t * 0.65 + i * 0.25) % 1;
+          c.beginPath();
+          for (let k = 0; k <= 12; k++) {
+            const u = k / 12;
+            const y = 204 - u * 96;
+            const x = bx + sin(u * 6.5 - t * 4 + i) * 5;
+            if (k === 0) c.moveTo(x, y);
+            else c.lineTo(x, y);
+          }
+          c.strokeStyle = active(0) ? '#0284c7' : 'rgba(255, 255, 255, 0.72)';
+          c.lineWidth = active(0) ? 3 : 1.8;
+          c.stroke();
+          if (active(0)) dot(bx + sin(phase * 6.5 - t * 4 + i) * 5, 204 - phase * 96, 4.2, '#38bdf8', 4.2, white, 1.2);
+        }
+
+        // 10b. Transpirasi: uap naik halus dari kanopi hutan
+        for (let i = 0; i < 3; i++) {
+          const bx = 192 + i * 24;
+          const phase = (t * 0.6 + i * 0.33) % 1;
+          c.beginPath();
+          for (let k = 0; k <= 10; k++) {
+            const u = k / 10;
+            const y = 166 - u * 66;
+            const x = bx + sin(u * 6 - t * 3.8 + i) * 4;
+            if (k === 0) c.moveTo(x, y);
+            else c.lineTo(x, y);
+          }
+          c.strokeStyle = active(1) ? '#0d9488' : 'rgba(204, 251, 241, 0.75)';
+          c.lineWidth = active(1) ? 2.8 : 1.5;
+          c.stroke();
+          if (active(1)) dot(bx + sin(phase * 6 - t * 3.8 + i) * 4, 166 - phase * 66, 3.8, '#2dd4bf', 3.8, white, 1.2);
+        }
+
+        // 10c. Kondensasi: butiran uap menyatu membentuk awan
+        if (active(2)) {
+          for (let i = 0; i < 8; i++) {
+            const a = (i * tau) / 8 + t * 2.2;
+            dot(228 + cos(a) * 26, 56 + sin(a) * 12, 3.5, '#0284c7', 3.5, white, 1);
+          }
+        }
+
+        // 10d. Presipitasi: tetes hujan jatuh dari awan mendung
+        const dropCount = active(3) ? 22 : 7;
+        for (let i = 0; i < dropCount; i++) {
+          const rx = 342 + ((i * 23) % 94);
+          const ry = 80 + ((t * (active(3) ? 165 : 95) + i * 29) % 108);
+          line(rx, ry, rx - 3, ry + (active(3) ? 10 : 7), active(3) ? '#1d4ed8' : 'rgba(37, 99, 235, 0.55)', active(3) ? 2.4 : 1.5);
+        }
+
+        // 10e. Infiltrasi: tetes air meresap ke tanah & mengalir di akuifer
+        const infCount = active(4) ? 10 : 4;
+        for (let i = 0; i < infCount; i++) {
+          const ix = 356 + ((i * 29) % 116);
+          const iy = 216 + ((t * 48 + i * 19) % 56);
+          dot(ix, iy, active(4) ? 3.4 : 2.3, active(4) ? '#38bdf8' : 'rgba(125, 211, 252, 0.72)', active(4) ? 4.4 : 3);
+        }
+        arrow(396, 282, 224, 282, active(4) ? '#7dd3fc' : 'rgba(186, 230, 253, 0.55)', active(4) ? 3.4 : 2);
+
+        // 10f. Limpasan: aliran sungai aktif ke laut
+        const riverPts = [
+          [358, 134],
+          [326, 162],
+          [286, 182],
+          [238, 200],
+          [184, 218],
+        ];
+        for (let i = 0; i < 4; i++) {
+          const u = (t * (active(5) ? 1.15 : 0.45) + i * 0.25) % 1;
+          const seg = min(3, floor(u * 4));
+          const fSeg = u * 4 - seg;
+          const px = riverPts[seg][0] + (riverPts[seg + 1][0] - riverPts[seg][0]) * fSeg;
+          const py = riverPts[seg][1] + (riverPts[seg + 1][1] - riverPts[seg][1]) * fSeg;
+          dot(px, py, active(5) ? 4.4 : 2.6, '#ffffff', active(5) ? 4.4 : 2.6, '#0284c7', active(5) ? 1.5 : 0.8);
+        }
+
+        // 11. Label nama ilmiah langsung di kanvas (kontras tinggi >= 4,5:1, disembunyikan saat hideAnswer)
+        if (!hide) {
+          const tags = [
+            ['Evaporasi', 82, 134],
+            ['Transpirasi', 210, 128],
+            ['Kondensasi', 228, 22],
+            ['Presipitasi', 398, 120],
+            ['Infiltrasi', 416, 252],
+            ['Limpasan', 286, 198],
+            ['Akumulasi', 86, 272],
+          ];
+          tags.forEach(([txt, tx, ty], i) => {
+            const on = i === stage;
+            const fs = on ? 13.5 : 12;
+            c.font = '700 ' + fs + 'px Fredoka, Nunito, sans-serif';
+            const pw = c.measureText(txt).width + (on ? 22 : 16);
+            const ph = on ? 25 : 22;
+            box(tx - pw / 2, ty - ph / 2, pw, ph, ph / 2, on ? '#1e2b58' : '#ffffffee', on ? '#ffdc5e' : '#64748b', on ? 2.6 : 1.2);
+            label(txt, tx, ty + 0.5, fs, on ? white : '#1e2b58');
+          });
+        }
         break;
       }
       case 'sd-peta': {
@@ -1526,13 +1789,26 @@
           'Kantong udara kecil ini menjadi tempat oksigen masuk ke darah dan karbon dioksida keluar dari darah.',
         ]);
       case 'sd-air':
-        return at('stage', [
-          'Panas Matahari membantu air berubah menjadi uap.',
-          'Saat udara lembap mendingin, uap air membentuk tetes kecil yang menyusun awan.',
-          'Tetes air dalam awan membesar hingga jatuh.',
-          'Sebagian air masuk melalui celah tanah.',
-          'Air mengalir dari tempat tinggi menuju sungai, danau, atau laut.',
-        ]);
+        return [
+          [
+            'Evaporasi (Penguapan)',
+            'Transpirasi (Penguapan Tumbuhan)',
+            'Kondensasi (Pengembunan)',
+            'Presipitasi (Turunnya Hujan)',
+            'Infiltrasi (Peresapan Tanah)',
+            'Limpasan Permukaan (Aliran)',
+            'Akumulasi / Koleksi',
+          ][idx('stage')],
+          [
+            'Energi panas Matahari mengubah air di laut, sungai, dan danau menjadi uap air yang ringan lalu naik ke udara — seperti pakaian basah yang mengering di jemuran.',
+            'Daun tumbuhan melepaskan uap air ke atmosfer melalui pori kecil (stomata). Hutan yang lebat ikut menyumbang uap air untuk membentuk awan.',
+            'Di udara tinggi yang lebih dingin, uap air mendingin dan berubah kembali menjadi titik-titik air cair yang berkumpul membentuk awan atau kabut.',
+            'Butiran air di dalam awan saling menyatu hingga terlalu berat ditahan udara, lalu jatuh ke permukaan Bumi sebagai hujan (atau salju di tempat sangat dingin).',
+            'Air hujan meresap melalui pori-pori tanah dan sela akar pohon menuju lapisan akuifer sebagai cadangan air tanah, sekaligus membantu mencegah banjir.',
+            'Air hujan yang tidak sempat meresap mengalir di atas permukaan daratan melalui selokan dan sungai dari tempat tinggi menuju dataran rendah dan laut.',
+            'Air kembali terkumpul di wadah alami seperti laut, danau, rawa, dan waduk. Dari sini panas Matahari memulai kembali siklus air secara terus-menerus.',
+          ][idx('stage')],
+        ];
       case 'sd-peta': {
         const provinces = K.provinces[idx('region')],
           p = provinces[cam.province || 0] || provinces[0];
@@ -1562,7 +1838,22 @@
             ? 'Dengan energi cahaya, tumbuhan menggunakan air dan karbon dioksida untuk membuat gula dan melepaskan oksigen.'
             : 'Cahaya dan air diperlukan untuk fotosintesis. Coba hadirkan kembali keduanya.',
         ];
-      case 'sd-jaring':
+      case 'sd-jaring': {
+        const netInfo = {
+          Kubus: 'Jaring-jaring kubus tersusun dari 6 persegi yang sama besar (12 rusuk, 8 titik sudut). Buka hingga 100% untuk melihat seluruh sisinya.',
+          Balok: 'Jaring-jaring balok tersusun dari 3 pasang persegi panjang yang berhadapan sama besar (6 sisi, 12 rusuk, 8 titik sudut).',
+          'Prisma 3': 'Jaring-jaring prisma segitiga tersusun dari 2 alas segitiga yang kongruen + 3 sisi tegak persegi panjang (5 sisi, 9 rusuk, 6 titik sudut).',
+          'Prisma 5': 'Jaring-jaring prisma segi lima tersusun dari 2 alas segi lima + 5 sisi tegak persegi panjang (7 sisi, 15 rusuk, 10 titik sudut).',
+          'Prisma 6': 'Jaring-jaring prisma segi enam tersusun dari 2 alas segi enam + 6 sisi tegak persegi panjang (8 sisi, 18 rusuk, 12 titik sudut).',
+          'Limas 3': 'Jaring-jaring limas segitiga tersusun dari 1 alas segitiga + 3 sisi tegak segitiga yang bertemu di 1 puncak (4 sisi, 6 rusuk, 4 titik sudut).',
+          'Limas 4': 'Jaring-jaring limas segi empat tersusun dari 1 alas persegi + 4 sisi tegak segitiga yang bertemu di 1 puncak (5 sisi, 8 rusuk, 5 titik sudut).',
+          'Limas 5': 'Jaring-jaring limas segi lima tersusun dari 1 alas segi lima + 5 sisi tegak segitiga (6 sisi, 10 rusuk, 6 titik sudut).',
+          'Limas 6': 'Jaring-jaring limas segi enam tersusun dari 1 alas segi enam + 6 sisi tegak segitiga (7 sisi, 12 rusuk, 7 titik sudut).',
+          Tabung: 'Jaring-jaring tabung tersusun dari 2 lingkaran (alas dan tutup) + 1 persegi panjang sebagai selimut lengkung (3 bidang: 2 datar, 1 lengkung).',
+          Kerucut: 'Jaring-jaring kerucut tersusun dari 1 lingkaran alas + 1 juring lingkaran sebagai selimut lengkung menuju 1 titik puncak (2 bidang: 1 datar, 1 lengkung).',
+        };
+        return [s.shape + ' · Jaring-Jaring', netInfo[s.shape] || geometry[s.shape] || s.shape];
+      }
       case 'smp-ruang':
         if (s.shape === 'Prisma 3' && s.prismBaseMode === 'siku-siku')
           return [
@@ -1626,10 +1917,20 @@
           'Jantung memompa darah ke seluruh tubuh. Semakin sering berdenyut, semakin rapat puncak pada grafik simulasi.',
         ];
       case 'smp-energi':
-        return [
-          'Energi tokoh simulasi',
-          'Batang atas menunjukkan energi masuk, batang bawah menunjukkan energi terpakai. Bandingkan panjangnya pada skala yang sama.',
-        ];
+        return s.input < s.output
+          ? [
+              'Koko tampak lelah',
+              'Saat batang bawah (Terpakai) melebihi batang atas (Masuk), Koko tampak lelah karena dalam model ini energi yang terpakai melampaui asupan. Simulasi tokoh rekaan ini hanya untuk memahami neraca energi, bukan saran diet atau medis pribadi.',
+            ]
+          : s.input === s.output
+            ? [
+                'Energi tokoh seimbang',
+                'Batang atas (Masuk) dan batang bawah (Terpakai) sama panjang pada skala yang sama. Simulasi tokoh rekaan ini bukan saran diet atau medis pribadi.',
+              ]
+            : [
+                'Energi tokoh simulasi',
+                'Batang atas menunjukkan energi masuk, batang bawah menunjukkan energi terpakai. Coba buat batang bawah melebihi batang atas untuk melihat Koko tampak lelah. Ini simulasi tokoh rekaan, bukan saran diet atau medis pribadi.',
+              ];
       case 'smp-tuas':
         return at('kind', [
           'Titik tumpu di antara beban dan kuasa, seperti jungkat-jungkit.',

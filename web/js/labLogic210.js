@@ -469,7 +469,7 @@
     else if (/\b(rantai makanan|jaring-jaring makanan|ekosistem|produsen|konsumen)\b/.test(t)) hit = { id: 'sd-ekosistem', parameters: {} };
     else if (/\b(isi piringku|gizi seimbang)\b/.test(t)) hit = { id: 'sd-gizi', parameters: {} };
     else if (/\b(fotosintesis|klorofil)\b/.test(t)) hit = { id: 'sd-foto', parameters: {} };
-    else if (/\b(siklus air|evaporasi|kondensasi|presipitasi|infiltrasi)\b/.test(t)) hit = { id: 'sd-air', parameters: {} };
+    else if (/\b(siklus air|daur air|evaporasi|transpirasi|kondensasi|presipitasi|infiltrasi|limpasan|akumulasi air)\b/.test(t)) hit = { id: 'sd-air', parameters: {} };
     else if (/\b(pencernaan|lambung|usus halus|kerongkongan|enzim)\b/.test(t)) hit = { id: 'sd-cerna', parameters: {} };
     else if (/\b(pernapasan|paru-paru|diafragma|alveolus)\b/.test(t)) hit = { id: 'sd-napas', parameters: {} };
     else if (/\b(detak jantung|denyut nadi|bilik kiri)\b/.test(t)) hit = { id: 'smp-jantung', parameters: {} };

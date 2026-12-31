@@ -39,7 +39,7 @@ fs.mkdirSync(out, { recursive: true });
     assert.equal(await page.locator('.kl-card').count(), 1);
     await click('.kl-filter [data-key="Semua"]');
     await page.fill('input[type=search]', 'Tabung');
-    assert.equal(await page.locator('.kl-card').count(), 1);
+    assert.equal(await page.locator('.kl-card').count(), 2);
     await page.fill('input[type=search]', '');
     const go = async (id) => {
       await page.goto(url + '#' + id);

@@ -105,8 +105,8 @@ for (const l of allLabs) {
     await pFail.goto(wwwEntry, { waitUntil: 'domcontentloaded' });
     await pFail.waitForSelector('#launch19', { state: 'detached' });
     await pFail.waitForTimeout(200);
-    assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-version'), '2.1.0');
-    assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-size'), '92,35 MB');
+    assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-version'), '2.1.1');
+    assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-size'), '92,38 MB');
     await pFail.close();
     console.log('PASS 1: GitHub Releases auto-update (prerelease + ignore draft/unsigned/idsig + decimal MB + sessionStorage cache + 403 fallback)');
 

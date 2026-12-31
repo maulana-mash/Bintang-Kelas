@@ -609,10 +609,10 @@
       'Oksigen bergerak ke darah, karbon dioksida bergerak keluar.',
     ],
     'sd-air': [
-      'Ketuk laut, awan, hujan, tanah, atau aliran di bawah.',
-      'Temukan saat air jatuh dari awan.',
-      { stage: 'Hujan' },
-      'Tetes air jatuh sebagai hujan.',
+      'Ketuk laut, pohon, awan, hujan, tanah, atau sungai untuk menjelajahi 7 tahap siklus air.',
+      'Temukan tahap saat air hujan jatuh dari awan (Presipitasi).',
+      { stage: 'Presipitasi' },
+      'Butiran air di awan menyatu hingga berat lalu jatuh ke Bumi sebagai hujan (presipitasi).',
     ],
     'sd-peta': [
       'Ketuk sebuah wilayah, lalu pilih provinsi untuk menyorot lokasinya.',
@@ -1045,6 +1045,7 @@
           select.innerHTML = list.map(([n], i) => '<option value="' + i + '">' + n + '</option>').join('');
         }
         select.value = cam.province || 0;
+        if (typeof select._bkSyncLabel202 === 'function') select._bkSyncLabel202();
       }
       if (s.shape)
         for (const b of extra.querySelectorAll('button'))
@@ -1188,6 +1189,7 @@
           wrap.querySelector('output').textContent = String(s[f.key]).replace('.', ',');
         }
         node.value = s[f.key];
+        if (typeof node._bkSyncLabel202 === 'function') node._bkSyncLabel202();
       }
       if (clock) {
         $('.kl-digital').value = pad(s.hour) + ':' + pad(s.minute);
@@ -1199,7 +1201,7 @@
       }
       if (moving) button('pause').textContent = paused ? 'Gerakkan' : 'Jeda';
       if (space) {
-        if (id === 'smp-ruang') {
+        if (id === 'smp-ruang' || id === 'sd-jaring') {
           const round = /bola|Bola|Kerucut|Tabung/.test(s.shape);
           button('dots').hidden = round;
           button('edges').hidden = round;
@@ -1211,6 +1213,16 @@
         for (const key of ['glass', 'edges', 'dots', 'size'])
           button(key)?.setAttribute('aria-pressed', String(cam[key] ?? key === 'edges'));
         if (id === 'smp-denah') $('.kl-tools').hidden = s.view === 'Denah';
+      }
+      if (id === 'smp-energi') {
+        const statusAria = o.hideAnswer
+          ? ''
+          : s.input < s.output
+            ? ' Koko tampak lelah karena energi terpakai lebih besar.'
+            : s.input === s.output
+              ? ' Energi masuk dan terpakai seimbang.'
+              : ' Energi masuk mencukupi kebutuhan simulasi.';
+        canvas.setAttribute('aria-label', lab.title + '.' + statusAria + ' ' + tip);
       }
       if (id === 'smp-tuas') {
         const name = $('[data-field=pivot] span').firstChild;
@@ -1723,11 +1735,13 @@
         choice(
           'stage',
           nearest([
-            [90, 167],
-            [214, 48],
-            [382, 111],
-            [401, 229],
-            [272, 272],
+            [82, 134],
+            [210, 128],
+            [228, 42],
+            [398, 120],
+            [416, 252],
+            [286, 198],
+            [86, 272],
           ]),
         );
         return;

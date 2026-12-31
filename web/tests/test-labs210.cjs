@@ -88,6 +88,33 @@ for (const exp of ruangLab.fields.find((f) => f.key === 'experiment').options) {
   assert.ok(r.metrics.length >= 2, `Eksperimen gagal: ${exp}`);
 }
 
+// sd-jaring: 11 bentuk bangun ruang konsisten dengan geometri space.js + tantangan c3 Limas 4 / Tabung
+const jaringLab = K.labs.find((l) => l.id === 'sd-jaring');
+const jaringShapes = jaringLab.fields.find((f) => f.key === 'shape').options;
+assert.equal(jaringShapes.length, 11, 'sd-jaring harus memiliki 11 bentuk bangun ruang');
+for (const shape of jaringShapes) {
+  const r = D.computeLab210('sd-jaring', { ...jaringLab.defaults, shape, fold: 100 });
+  assert.ok(Number.isFinite(r.area) && r.area > 0 && Number.isFinite(r.volume) && r.volume > 0, `sd-jaring gagal: ${shape}`);
+  assert.equal(r.metrics.length, 3);
+  assert.ok(r.steps.length >= 1);
+}
+assert.equal(D.LAB_CHALLENGES_210['sd-jaring'][2].check({ ...jaringLab.defaults, shape: 'Tabung', fold: 85 }, {}, { acted: true }), true);
+assert.equal(D.LAB_CHALLENGES_210['sd-jaring'][2].check({ ...jaringLab.defaults, shape: 'Limas 4', fold: 80 }, {}, { acted: true }), true);
+
+// sd-air: 7 tahap ilmiah lengkap + arti istilah & contoh sehari-hari
+const airLab = K.labs.find((l) => l.id === 'sd-air');
+const airStages = airLab.fields.find((f) => f.key === 'stage').options;
+assert.deepEqual(airStages, ['Evaporasi', 'Transpirasi', 'Kondensasi', 'Presipitasi', 'Infiltrasi', 'Limpasan', 'Akumulasi']);
+for (const stage of airStages) {
+  const r = D.computeLab210('sd-air', { stage });
+  assert.equal(r.metrics.length, 3, `sd-air ${stage} harus menampilkan 3 metrik edukatif`);
+  assert.equal(r.metrics[1].label, 'Arti istilah ilmiah');
+  assert.equal(r.metrics[2].label, 'Contoh sehari-hari');
+}
+assert.equal(D.LAB_CHALLENGES_210['sd-air'][0].check({ stage: 'Kondensasi' }, {}, { acted: true }), true);
+assert.equal(D.LAB_CHALLENGES_210['sd-air'][1].check({ stage: 'Presipitasi' }, {}, { acted: true }), true);
+assert.equal(D.LAB_CHALLENGES_210['sd-air'][2].check({ stage: 'Infiltrasi' }, {}, { acted: true }), true);
+
 const tak = D.computeLab210('sd-takaran', { volume: 12.5, spoon: 5 }, { capacityMl: 100 });
 assert.equal(tak.metrics[0].value, '12,5 mL = 0,0125 L');
 const pecThird = D.computeLab210('sd-pecahan', { parts: 3, taken: 1 });
@@ -699,6 +726,103 @@ function copyToScratch(rel) {
       assert.equal(await page.innerText('.question'), qBefore, 'Kembali dari mini-lab tidak boleh mengubah soal!');
       assert.equal(await page.evaluate(() => document.activeElement?.id), 'tryLab200', 'Fokus tombol soal harus kembali utuh');
       console.log('PASS E2E 5: P0-01 Mini-lab hideAnswer 3 jalur (angka, objek, waktu) + pemulihan pasca jawab + integritas soal & fokus');
+
+      // 2.5b Uji E2E pembaruan sd-jaring (11 bentuk), smp-energi (Koko lelah vs bugar), & sd-air (7 tahap ilmiah)
+      await page.evaluate(() => { location.hash = '#/lab/sd-jaring'; });
+      await page.waitForSelector('#lab-sd-jaring canvas');
+      for (const sh of ['Kubus', 'Prisma 3', 'Limas 4', 'Tabung', 'Kerucut']) {
+        await page.selectOption('#lab-sd-jaring [data-k="shape"]', sh);
+        await page.locator('#lab-sd-jaring [data-k="fold"]').evaluate((el) => {
+          el.value = 100;
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        const vis = await page.evaluate(() => ({
+          widthHidden: document.querySelector('#lab-sd-jaring [data-k="width"]').closest('label').hidden,
+          depthHidden: document.querySelector('#lab-sd-jaring [data-k="depth"]').closest('label').hidden,
+          radiusHidden: document.querySelector('#lab-sd-jaring [data-k="radius"]').closest('label').hidden,
+          piHidden: document.querySelector('#lab-sd-jaring [data-k="piMode"]').closest('label').hidden,
+          metrics: document.querySelector('#lab-sd-jaring .lb210Metrics').innerText,
+        }));
+        if (sh === 'Kubus') {
+          assert.equal(vis.widthHidden, false);
+          assert.equal(vis.radiusHidden, true);
+          assert.equal(vis.piHidden, true);
+        } else {
+          assert.equal(vis.widthHidden, true);
+          assert.equal(vis.depthHidden, true);
+          assert.equal(vis.radiusHidden, false);
+          assert.equal(vis.piHidden, !(sh === 'Tabung' || sh === 'Kerucut'));
+        }
+        assert.ok(!/NaN|undefined/.test(vis.metrics), `sd-jaring ${sh} memuat NaN/undefined`);
+      }
+
+      await page.evaluate(() => { location.hash = '#/lab/smp-energi'; });
+      await page.waitForSelector('#lab-smp-energi canvas');
+      await page.evaluate(() => {
+        const set = (k, v) => {
+          const el = document.querySelector(`#lab-smp-energi [data-k="${k}"]`);
+          el.value = v;
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+        };
+        set('input', 320);
+        set('output', 180);
+      });
+      await page.waitForTimeout(120);
+      const energyNormalAria = await page.locator('#lab-smp-energi canvas').getAttribute('aria-label');
+      const energyNormalImg = await page.locator('#lab-smp-energi canvas').screenshot();
+      assert.ok(!/lelah/i.test(energyNormalAria));
+      await page.evaluate(() => {
+        const set = (k, v) => {
+          const el = document.querySelector(`#lab-smp-energi [data-k="${k}"]`);
+          el.value = v;
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+        };
+        set('input', 120);
+        set('output', 320);
+      });
+      await page.waitForTimeout(120);
+      const energyTiredAria = await page.locator('#lab-smp-energi canvas').getAttribute('aria-label');
+      const energyTiredImg = await page.locator('#lab-smp-energi canvas').screenshot();
+      assert.match(energyTiredAria, /lelah/i, 'aria-label smp-energi harus menyebut kondisi Koko lelah saat input < output');
+      assert.equal(energyTiredImg.equals(energyNormalImg), false, 'Visual kanvas smp-energi harus berubah saat kekurangan kalori');
+      assert.match(await page.innerText('#lab-smp-energi .kl-lesson'), /lelah/i);
+
+      // Cek hideAnswer pada mini-lab smp-energi tidak membocorkan status lelah di aria-label maupun metrik
+      await page.evaluate(() => {
+        KokoLabLogic210.openMiniLab210(
+          { id: 'smp-energi', parameters: { input: 120, output: 320 }, hideAnswerUntilAttempt: true },
+          'Bandingkan energi masuk dan energi terpakai.',
+          { attempted: false },
+        );
+      });
+      await dlg.waitFor();
+      const miniEnergyAria = await dlg.locator('canvas').getAttribute('aria-label');
+      assert.ok(!/lelah|−200/i.test(miniEnergyAria), 'hideAnswer mini-lab smp-energi tidak boleh membocorkan status di aria-label');
+      assert.equal(await dlg.locator('.lb210Metrics').count(), 0);
+      await dlg.locator('header button').click();
+      await dlg.waitFor({ state: 'detached' });
+
+      await page.evaluate(() => { location.hash = '#/lab/sd-air'; });
+      await page.waitForSelector('#lab-sd-air canvas');
+      for (const stg of ['Evaporasi', 'Transpirasi', 'Kondensasi', 'Presipitasi', 'Infiltrasi', 'Limpasan', 'Akumulasi']) {
+        await page.selectOption('#lab-sd-air [data-k="stage"]', stg);
+        const mTxt = await page.innerText('#lab-sd-air .lb210Metrics');
+        assert.ok(mTxt.includes(stg) && mTxt.includes('Arti istilah ilmiah') && mTxt.includes('Contoh sehari-hari'));
+      }
+      // Cek hideAnswer pada mini-lab sd-air menyembunyikan tahap jawaban
+      await page.evaluate(() => {
+        window.__miniAir = KokoLabLogic210.openMiniLab210(
+          { id: 'sd-air', parameters: { stage: 'Presipitasi' }, hideAnswerUntilAttempt: true },
+          'Tahap turunnya hujan dari awan disebut apa?',
+          { attempted: false },
+        );
+      });
+      await dlg.waitFor();
+      assert.notEqual(await page.evaluate(() => window.__miniAir.view.get().stage), 'Presipitasi');
+      assert.equal(await dlg.locator('.lb210Metrics').count(), 0);
+      await dlg.locator('header button').click();
+      await dlg.waitFor({ state: 'detached' });
+      console.log('PASS E2E 5b: Pembaruan sd-jaring (11 bentuk), smp-energi (Koko lelah + hideAnswer), & sd-air (7 tahap ilmiah + hideAnswer)');
 
       // 2.6 Uji semua 6 Arena Permainan Koko (#/studio/*)
       for (const gid of ['cahaya', 'tuas', 'bola', 'teman', 'robot', 'air']) {
