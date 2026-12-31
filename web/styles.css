@@ -316,8 +316,7 @@ header {
   color: white;
   transition: background 0.2s;
 }
-.controls button:hover,
-.clear:hover {
+.controls button:hover {
   background: #ffffff24;
 }
 #profile {
@@ -12017,4 +12016,472 @@ body:has(#mini200[open]){overflow:hidden}
   width: 30px;
   height: 30px;
   display: block;
+}
+
+/* ===== Wadah Integrasi Laboratorium Koko v2.1 (tanpa menimpa .kl210) ===== */
+.homeBody .activities > .lb210HomeWrap {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+.homeBody .activities > .lb210HomeWrap > a {
+  min-width: 0;
+  width: 100%;
+  background: #ffffff;
+  padding-right: 62px;
+}
+.homeBody .activities > .lb210HomeWrap > a > svg:last-child {
+  display: none;
+}
+.homeBody .activities > .lb210HomeWrap > a > span {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.homeBody .activities > .lb210HomeWrap > a b {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.homeBody .activities > .lb210HomeWrap > a.clear:hover {
+  background: #ffffff;
+}
+.homeBody .activities > .lb210HomeWrap > .kl210info {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  z-index: 2;
+  background: #f5f3ff;
+  border: 1.5px solid #dfd8fb;
+  border-radius: 999px;
+}
+.labPage:has(> #labGallery210Host) > h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.lb210GalleryHost {
+  margin-top: 14px;
+  min-width: 0;
+  margin-bottom: 18px;
+}
+.lb210Badges,
+.lb210Notebook {
+  margin-top: 16px;
+  display: grid;
+  gap: 12px;
+}
+.lb210Badges h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+}
+.lb210Sub {
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+.lb210BadgeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+}
+.lb210Badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1.5px solid var(--edge);
+  background: #f8f8fe;
+  opacity: 0.56;
+  filter: grayscale(0.75);
+}
+.lb210Badge.on {
+  opacity: 1;
+  filter: none;
+  background: linear-gradient(135deg, #f3f1ff, #e8fbf3);
+  border-color: #9ed9be;
+}
+.lb210BadgeArt {
+  flex: none;
+  width: 48px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lb210BadgeArt svg {
+  width: 48px;
+  height: 54px;
+}
+.lb210Badge b {
+  display: block;
+  font-size: 0.92rem;
+}
+.lb210Badge small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.3;
+}
+.lb210NoteList {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+.lb210NoteItem {
+  padding: 12px 14px;
+  border-radius: 15px;
+  border: 1px solid var(--edge);
+  background: #fafaff;
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+.lb210NoteAct {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+.lb210PickGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.lb210PickCard {
+  display: grid;
+  gap: 6px;
+  text-decoration: none;
+  border: 1.5px solid #d5d0f5;
+}
+.lb210Shell {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.lb210StageHost,
+.lb210LogicHost {
+  min-width: 0;
+}
+.lb210Panel {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 22px;
+  background: #f9f8ff;
+  border: 1.5px solid #dfdcf5;
+}
+.lb210ModeBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lb210ModeBtns {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 16px;
+  background: #eae7fb;
+}
+.lb210ModeBtns button {
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 12px;
+  border: 0;
+  background: transparent;
+  color: #3f327d;
+  font-weight: 850;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lb210ModeBtns button.on {
+  background: #5744ce;
+  color: #ffffff;
+}
+.lb210UtilBtns {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lb210Metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 10px;
+}
+.lb210Metric {
+  padding: 11px 14px;
+  border-radius: 15px;
+  background: #ffffff;
+  border: 1.5px solid #e1dff5;
+  display: grid;
+  gap: 3px;
+}
+.lb210Metric span {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+.lb210Metric strong {
+  font-size: 1rem;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.lb210ChBox {
+  display: grid;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1.5px solid #d5cef7;
+}
+.lb210ChTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lb210ChTab {
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: 11px;
+  border: 1.5px solid #d6d3ef;
+  background: #f7f6ff;
+  color: #382e6e;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.lb210ChTab.on {
+  background: #5744ce;
+  border-color: #5744ce;
+  color: #ffffff;
+}
+.lb210ChTab.done:not(.on) {
+  background: #e6f8ef;
+  border-color: #82cfa9;
+  color: #116248;
+}
+.lb210ChBody {
+  display: grid;
+  gap: 9px;
+}
+.lb210Pred {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: #f5f4ff;
+}
+.lb210ChipRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.lb210MiniBtn {
+  min-height: 38px;
+  padding: 6px 11px;
+  border-radius: 11px;
+  border: 1.5px solid #d2cef0;
+  background: #ffffff;
+  color: #342c66;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.lb210MiniBtn.on {
+  background: #5744ce;
+  border-color: #5744ce;
+  color: #ffffff;
+}
+.lb210Banner {
+  padding: 11px 13px;
+  border-radius: 14px;
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+.lb210Banner.ok {
+  background: #e2f8ed;
+  border: 1.5px solid #6ec79e;
+  color: #0e5a42;
+}
+.lb210Banner.try {
+  background: #fff4df;
+  border: 1.5px solid #f0c271;
+  color: #7c4009;
+}
+.lb210Banner.info {
+  background: #eef2ff;
+  border: 1.5px solid #c5cdf6;
+  color: #2f286c;
+}
+.lb210HiddenNote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: #fff5e3;
+  border: 1px dashed #e6b766;
+  color: #7d450a;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+.lb210Extra {
+  display: grid;
+  gap: 9px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e0def3;
+}
+.lb210Extra h4 {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.96rem;
+}
+.lb210ExtraRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+.lb210ExtraRow label,
+.lb210Inline {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.lb210ExtraRow input,
+.lb210Inline input {
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 11px;
+  border: 1.5px solid #cdc9ec;
+  width: 96px;
+  font-weight: 800;
+}
+.lb210CheckPill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: #f1f0fa;
+  color: #554f7c;
+}
+.lb210CheckPill.done {
+  background: #dcfce7;
+  color: #166534;
+}
+.lb210Suspects {
+  display: grid;
+  gap: 7px;
+}
+.lb210SuspectBtn {
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #d4d0ef;
+  background: #faf9ff;
+  text-align: left;
+  font-weight: 750;
+}
+.lb210SuspectBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.lb210ProbGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+.lb210Compare {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #eef6ff;
+  border: 1.5px solid #bdd8fb;
+}
+.lb210CmpGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.lb210CmpGrid > div {
+  padding: 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 0.86rem;
+  display: grid;
+  gap: 4px;
+}
+.lb210SavedNotes {
+  padding-top: 8px;
+  border-top: 1px dashed #d7d4ee;
+  font-size: 0.85rem;
+  display: grid;
+  gap: 4px;
+}
+.lb210ArenaLead {
+  margin-bottom: 12px;
+  font-size: 0.94rem;
+}
+.lb210Race {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #e9f6ff, #f6f4ff);
+}
+.lb210Lane {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+.lb210Track {
+  position: relative;
+  width: 44px;
+  height: 128px;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1.5px solid #c9d7f2;
+}
+.lb210Track i {
+  position: absolute;
+  left: 50%;
+  top: 0%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd56b, #ef5a52);
+}
+.pairs19.pairs-8 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pairs19.pairs-12 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+@media (max-width: 560px) {
+  .lb210CmpGrid {
+    grid-template-columns: 1fr;
+  }
+  .lb210Panel {
+    padding: 12px;
+  }
+  .pairs19.pairs-12 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

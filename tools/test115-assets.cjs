@@ -1,4 +1,4 @@
-// Uji Konsolidasi Satu APK, 6 MP3 Nusantara Wajib, Versi 2.0.2 (versionCode 18), & Kebersihan Aset
+// Uji Konsolidasi Satu APK, 6 MP3 Nusantara Wajib, Versi 2.1.0 (versionCode 19), & Kebersihan Aset
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -20,15 +20,15 @@ const sha256 = (fp) => crypto.createHash('sha256').update(fs.readFileSync(fp)).d
 
 // 1. Versi & konfigurasi
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-assert.equal(pkg.version, '2.0.2', 'package.json harus 2.0.2');
+assert.equal(pkg.version, '2.1.0', 'package.json harus 2.1.0');
 assert.equal(pkg.scripts['build:share'], undefined, 'build:share harus sudah dihapus');
 assert.equal(pkg.scripts['verify:share'], undefined, 'verify:share harus sudah dihapus');
 
 const gradle = fs.readFileSync('android/app/build.gradle', 'utf8');
 assert.match(gradle, /applicationId\s+"id\.bintangkelas\.koko"/);
-assert.match(gradle, /versionName\s+"2\.0\.2"/);
+assert.match(gradle, /versionName\s+"2\.1\.0"/);
 const vcMatch = gradle.match(/versionCode\s+(\d+)/);
-assert.ok(vcMatch && Number(vcMatch[1]) >= 18, 'versionCode harus >= 18');
+assert.ok(vcMatch && Number(vcMatch[1]) >= 19, 'versionCode harus >= 19');
 
 // 2. Tidak ada sisa cabang varian share pada kode runtime aktif
 for (const rel of ['tools/build.cjs', 'tools/verify.cjs', 'web/js/bgm.js', 'web/js/video.js', 'aset-v18.json']) {
@@ -93,6 +93,7 @@ for(const {file} of items())assert.ok(voice.includes('voice/'+file)||voice.inclu
 const pinned=JSON.parse(fs.readFileSync('aset-v18.json','utf8'));
 for(const mp3 of nusantaraReport)assert.equal(mp3.sha256,pinned[mp3.file].sha256);
 const candidates=[
+  'artifacts/Bintang-Kelas-v2.1.0/Bintang-Kelas-2.1.0.apk',
   'artifacts/Bintang-Kelas-v2.0.2/Bintang-Kelas-2.0.2.apk',
   'artifacts/Bintang-Kelas-v2.0.1/Bintang-Kelas-2.0.1.apk',
   'android/app/build/outputs/apk/release/app-release-unsigned.apk',

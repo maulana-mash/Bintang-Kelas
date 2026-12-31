@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Laboratorium Koko · Pratinjau visual 2.1</title>
+  <style>
+    @font-face {
+      font-family: Fredoka;
+      src: url(../../web/assets/fredoka.woff2);
+      font-weight: 300 700;
+    }
+    @font-face {
+      font-family: Nunito;
+      src: url(../../web/assets/nunito.woff2);
+      font-weight: 200 1000;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f6ff;
+      color: #262054;
+      font:
+        700 16px/1.45 Nunito,
+        sans-serif;
+    }
+    main {
+      max-width: 1130px;
+      margin: auto;
+      padding: 0 clamp(10px, 3vw, 36px) 40px;
+    }
+    header,
+    nav {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+    header {
+      justify-content: space-between;
+    }
+    header a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 600 24px Fredoka;
+      color: inherit;
+      text-decoration: none;
+    }
+    header img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+    nav a,
+    header button {
+      border: 1px solid #d7d4ef;
+      border-radius: 14px;
+      padding: 10px 14px;
+      background: #fff;
+      font: 800 15px Nunito;
+      color: #443697;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    h1 {
+      font: 600 clamp(26px, 3vw, 36px) Fredoka;
+      margin: 0;
+    }
+    aside {
+      margin-top: 23px;
+      padding: 16px;
+      border-radius: 16px;
+      background: white;
+    }
+    aside:empty {
+      display: none;
+    }
+    footer {
+      color: #625f83;
+      margin-top: 28px;
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+  <main>
+    <header>
+      <a href="#"><img src="../../web/assets/koko-face.webp" alt="" />Bintang Kelas</a
+      ><button id="sound" type="button">Suara mati</button>
+    </header>
+    <nav hidden></nav>
+    <div id="screen"></div>
+    <aside aria-live="polite"></aside>
+    <details style="margin-top: 27px">
+      <summary style="cursor: pointer">Koleksi lencana ilmuwan · pratinjau desain</summary>
+      <div id="awards" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center"></div>
+    </details>
+    <footer>
+      Pratinjau visual 2.1 · 45 lab · Catatan hanya tersimpan selama halaman ini terbuka. Tantangan dan hadiah
+      mengikuti integrasi Gemini.
+    </footer>
+  </main>
+  <script src="../../web/js/labs210/catalog.js"></script>
+  <script src="../../web/js/labs210/art.js"></script>
+  <script src="../../web/js/labs210/space.js"></script>
+  <script src="../../web/js/labs210/studio.js"></script>
+  <script src="../../web/js/labs210/awards.js"></script>
+  <script>
+    document.querySelector('#awards').innerHTML = KokoLab210.badges
+      .map(
+        (b) =>
+          '<div style="width:130px;margin-top:14px;text-align:center">' + b.svg + '<br>' + b.title + '</div>',
+      )
+      .join('');
+    const root = document.querySelector('#screen'),
+      bar = document.querySelector('nav'),
+      log = document.querySelector('aside'),
+      audioButton = document.querySelector('#sound');
+    const asset = (f) => '../../web/assets/' + f,
+      favorites = new Set(),
+      notes = {},
+      states = {};
+    let instance,
+      muted = true,
+      recent,
+      scroll = 0,
+      filter;
+    function render() {
+      instance?.destroy();
+      log.textContent = '';
+      bar.replaceChildren();
+      const lab = KokoLab210.labs.find((l) => l.id === location.hash.slice(1));
+      if (!lab) {
+        bar.hidden = true;
+        bar.style.display = 'none';
+        instance = KokoLab210.gallery(root, {
+          asset,
+          recent,
+          favorite: [...favorites],
+          onFavorite: (id, active) => (active ? favorites.add(id) : favorites.delete(id)),
+          onOpen: (id) => {
+            scroll = scrollY;
+            filter = [...root.querySelectorAll('button[data-key][aria-pressed=true]')].map(
+              (b) => b.dataset.key,
+            );
+            filter.push(root.querySelector('input').value);
+            location.hash = id;
+          },
+        });
+        if (filter) {
+          root.querySelector('.kl-level button[data-key="' + filter[0] + '"]').click();
+          root.querySelector('.kl-filter button[data-key="' + filter[1] + '"]').click();
+          const q = root.querySelector('input');
+          q.value = filter[2];
+          q.dispatchEvent(new Event('input'));
+          scrollTo(0, scroll);
+        }
+        return;
+      }
+      bar.hidden = false;
+      bar.style.display = 'flex';
+      bar.innerHTML = '<a href="#">← Semua lab</a><h1>' + lab.title + '</h1>';
+      const id = (recent = lab.id);
+      let a = null;
+      const summary = (s) =>
+        lab.fields
+          .filter((f) => !root.querySelector('[data-field="' + f.key + '"]').hidden)
+          .map((f) => f.label + ' ' + s[f.key])
+          .join(' · ');
+      instance = KokoLab210.mount(root, id, {
+        asset,
+        muted,
+        state: states[id],
+        onChange: (s) => {
+          states[id] = s;
+        },
+        onAction: (action, s) => {
+          if (action === 'note') {
+            (notes[id] ??= []).push(summary(s));
+            log.textContent = notes[id].map((n, i) => i + 1 + '. ' + n).join(' / ');
+            instance.feedback(true, 'Catatan tersimpan sementara.');
+          }
+          if (action === 'compare') {
+            log.textContent = a
+              ? 'A — ' + a + ' / B — ' + summary(s)
+              : 'A — ' + summary(s) + '. Ubah pengaturan lalu tekan Bandingkan sekali lagi.';
+            a = a ? null : summary(s);
+          }
+        },
+      });
+      if (notes[id]) log.textContent = notes[id].join(' / ');
+      scrollTo(0, 0);
+    }
+    audioButton.onclick = () => {
+      muted = !muted;
+      audioButton.textContent = muted ? 'Suara mati' : 'Suara aktif';
+      render();
+    };
+    window.addEventListener('hashchange', render);
+    render();
+  </script>
+</html>

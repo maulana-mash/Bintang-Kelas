@@ -80,19 +80,37 @@ looks.sort((a, b) => {
   return (initialOrder201[a.id] ?? 0) - (initialOrder201[b.id] ?? 0) || a.name.localeCompare(b.name, 'id');
 });
 const storeKey = 'bk_galaksi_v1';
-const validStar = (n) => (Number.isFinite(n) ? Math.max(0, Math.min(3, Math.trunc(n))) : 0);
+const validStar = (n, max = 3) => (Number.isFinite(n) ? Math.max(0, Math.min(max, Math.trunc(n))) : 0);
+const validEntryStar210 = (id, n) => {
+  if (!String(id).startsWith('G-lab210-')) return validStar(n, 3);
+  const lid = String(id).slice('G-lab210-'.length);
+  const ok =
+    typeof globalThis.KokoLabLogic210?.isValidLabId210 === 'function'
+      ? globalThis.KokoLabLogic210.isValidLabId210(lid)
+      : /^(paud|sd|smp)-[a-z0-9-]+$/.test(lid);
+  return ok ? validStar(n, 1) : 0;
+};
 export function wallet() {
   const state = read(storeKey, null);
-  const best = { ...state?.best },
+  const best = {},
     bought = { orbit: 0 };
+  let changed = !state;
+  for (const [id, rawVal] of Object.entries(state?.best || {})) {
+    const cleanVal = validEntryStar210(id, rawVal);
+    if (String(id).startsWith('G-lab210-')) {
+      if (cleanVal !== rawVal) changed = true;
+      if (cleanVal > 0) best[id] = cleanVal;
+    } else {
+      best[id] = rawVal;
+    }
+  }
   for (const item of looks.slice(1)) {
     const paid = state?.bought?.[item.id];
     if (Number.isSafeInteger(paid) && paid > 0) bought[item.id] = paid;
   }
-  let changed = !state;
   for (const [id, score] of Object.entries(prog())) {
-    const high = validStar(score?.stars);
-    if (high > validStar(best[id])) {
+    const high = validEntryStar210(id, score?.stars);
+    if (high > validEntryStar210(id, best[id])) {
       best[id] = high;
       changed = true;
     }
@@ -103,7 +121,7 @@ export function wallet() {
   const webLocked = typeof isLookApkOnly201 === 'function' && isLookApkOnly201(savedActiveId);
   const active = webLocked ? looks[0] : savedActive;
   if (state?.active === 'batik' && savedActiveId === 'nusantara') changed = true;
-  const lifetime = Object.values(best).reduce((sum, n) => sum + validStar(n), 0);
+  const lifetime = Object.entries(best).reduce((sum, [id, n]) => sum + validEntryStar210(id, n), 0);
   const spent = Object.values(bought).reduce((a, b) => a + b, 0);
   if (changed) write(storeKey, { best, bought, active: savedActiveId });
   return { best, bought, active, savedActive, savedActiveId, lifetime, spent, balance: Math.max(0, lifetime - spent) };

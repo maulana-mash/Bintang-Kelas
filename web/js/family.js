@@ -17,6 +17,7 @@ const childKeys = [
   'bk_relics_v1',
   'bk_finals_v1',
   'bk_house_v1',
+  'bk_labs210_v1',
 ];
 let familyData;
 function getFamily() {
@@ -201,6 +202,7 @@ function switchChild(id, reset = false) {
   if (!changed && !reset && familyDialog().dataset.boot !== 'true') return;
   stopExam();
   stopVoice();
+  globalThis.KokoLabLogic210?.destroyActiveLabs210?.();
   window.dispatchEvent(new Event('bk-change'));
   if (location.hash !== '#/') history.replaceState(null, '', '#/');
   router();

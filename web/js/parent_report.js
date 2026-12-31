@@ -179,6 +179,10 @@ export function buildParentReportData() {
     dailyCount: Math.min(3, daily.done.length),
     relicTotal,
     relicNames,
+    labSummary:
+      typeof globalThis.KokoLabLogic210?.summarizeLabsForReport210 === 'function'
+        ? globalThis.KokoLabLogic210.summarizeLabsForReport210()
+        : null,
     history,
     recommendations,
     homeActivities,
@@ -445,6 +449,15 @@ export function buildStandalonePdfBytes(rep) {
     rep.relicNames.length ? rep.relicNames.join(', ') : 'Belum ada benda temuan yang tercatat.',
   );
 
+  // Laboratorium Koko summary
+  if (rep.labSummary) {
+    drawSection(`Laboratorium Koko (${rep.labSummary.solvedLabsCount}/${rep.labSummary.totalLabs} lab)`);
+    drawParagraph(
+      'Ringkasan eksperimen:',
+      `Tantangan tuntas: ${rep.labSummary.solvedChallengesCount} | Lencana ilmuwan: ${rep.labSummary.scientistBadgeCount}/9 | Bonus bintang lab: ${rep.labSummary.bonusStars}/${rep.labSummary.maxBonusStars} | Catatan eksperimen: ${rep.labSummary.notesCount}.`,
+    );
+  }
+
   // History
   drawSection(`Riwayat Belajar (${rep.history.length} catatan)`);
   const histRows = rep.history.map((h, idx) => [
@@ -615,6 +628,13 @@ export function renderReportDocumentHtml(rep) {
 
     <h3>Benda Temuan (${rep.relicTotal}/${totalFinds200()})</h3>
     <p>${rep.relicNames.length ? esc(rep.relicNames.join(', ')) : 'Belum ada benda temuan yang tercatat.'}</p>
+
+    ${
+      rep.labSummary
+        ? `<h3>Laboratorium Koko (${rep.labSummary.solvedLabsCount}/${rep.labSummary.totalLabs} lab)</h3>
+    <p>Tantangan lab tuntas: <b>${rep.labSummary.solvedChallengesCount}</b> · Lencana ilmuwan: <b>${rep.labSummary.scientistBadgeCount}/9</b> · Bonus bintang lab: <b>${rep.labSummary.bonusStars}/${rep.labSummary.maxBonusStars}</b> · Catatan eksperimen: <b>${rep.labSummary.notesCount}</b>.</p>`
+        : ''
+    }
 
     <h3>Riwayat Belajar (${rep.history.length} catatan)</h3>
     <table>

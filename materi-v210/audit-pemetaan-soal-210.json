@@ -1,0 +1,422 @@
+{
+  "totalScanned": 6850,
+  "bySource": {
+    "bank19": 4250,
+    "modul": 265,
+    "exam202": 2335
+  },
+  "mapped": 1330,
+  "irrelevant": 3980,
+  "ambiguous": 1540,
+  "legacyMapped": 1724,
+  "byLab": {
+    "sd-nilai": 22,
+    "sd-surya": 35,
+    "sd-takaran": 33,
+    "sd-wujud": 44,
+    "sd-magnet": 40,
+    "paud-tanaman": 8,
+    "paud-hitung": 87,
+    "sd-napas": 19,
+    "sd-ekosistem": 26,
+    "sd-pecahan": 77,
+    "sd-datar": 112,
+    "sd-jam": 82,
+    "sd-budaya": 83,
+    "sd-indra": 48,
+    "smp-optik": 26,
+    "sd-listrik": 16,
+    "smp-ruang": 99,
+    "paud-warna": 21,
+    "paud-bentuk": 14,
+    "paud-timbang": 7,
+    "paud-magnet": 2,
+    "paud-cat": 2,
+    "smp-bunyi": 26,
+    "sd-foto": 12,
+    "smp-aljabar": 48,
+    "sd-air": 7,
+    "smp-ohm": 22,
+    "sd-gravitasi": 8,
+    "smp-denah": 30,
+    "sd-jaring": 17,
+    "smp-jantung": 15,
+    "smp-statistik": 65,
+    "sd-cerna": 17,
+    "smp-suhu": 27,
+    "sd-gerhana": 6,
+    "sd-peta": 5,
+    "smp-asam-basa": 21,
+    "smp-koordinat": 31,
+    "smp-peluang": 27,
+    "smp-tuas": 13,
+    "sd-gizi": 12,
+    "sd-sehat": 2,
+    "smp-energi": 2,
+    "smp-forensik-detektif": 14
+  },
+  "fixedMisroutes": [
+    {
+      "qid": "G-v19-orbit-sains-3#3",
+      "grade": 3,
+      "tanya": "Koko meletakkan sepotong mentega di atas piring hangat. Beberapa menit kemudian mentega berubah menj",
+      "sebelum": "sd-jam",
+      "sesudah": "sd-wujud"
+    },
+    {
+      "qid": "G-v19-laut-angka-3#4",
+      "grade": 3,
+      "tanya": "Persediaan udara kapal selam cukup untuk 90 menit. Koko sudah menyelam selama 45 menit di terumbu ba",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-kerajaan-angka-3#2",
+      "grade": 3,
+      "tanya": "Para pemusik kerajaan berlatih selama 1 jam 20 menit sebelum acara dibuka. Berapa menit lama latihan",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-transportasi-angka-3#5",
+      "grade": 3,
+      "tanya": "Kereta melaju selama 55 menit dan sempat berhenti di 4 stasiun masing-masing selama 5 menit. Berapa ",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-transportasi-kata-3#2",
+      "grade": 3,
+      "tanya": "Pada papan jadwal halte tertulis: 'Bus jalur biru berangkat setiap 15 menit.' Arti kata 'berangkat' ",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-laboratorium-kata-3#1",
+      "grade": 3,
+      "tanya": "Di Mesin Catat, Koko mengetik laporan hasil percobaan. Manakah kalimat yang berisi fakta hasil penga",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-orbit-sains-0#2",
+      "grade": 0,
+      "tanya": "Koko menyentuh kapas lembut dan batu keras di laboratorium. Benda mana yang terasa lembut?",
+      "sebelum": "paud-magnet",
+      "sesudah": "sd-indra"
+    },
+    {
+      "qid": "G-v19-es-sains-0#4",
+      "grade": 0,
+      "tanya": "Jika air minum dimasukkan ke bagian pembeku kulkas selama beberapa jam, air akan berubah menjadi apa",
+      "sebelum": "paud-jam",
+      "sesudah": "sd-wujud"
+    },
+    {
+      "qid": "G-v19-prasejarah-sains-0#1",
+      "grade": 0,
+      "tanya": "Koko melihat jejak kaki di tanah liat basah. Mana yang lebih lunak ditekan jari: tanah liat basah at",
+      "sebelum": "paud-magnet",
+      "sesudah": "sd-indra"
+    },
+    {
+      "qid": "G-v19-pertanian-sains-0#1",
+      "grade": 0,
+      "tanya": "Di pagi hari, Koko melihat titik-titik air kecil menempel di kaca Rumah Embun dan di ujung daun. Tit",
+      "sebelum": "paud-magnet",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-bajak-angka-0#2",
+      "grade": 0,
+      "tanya": "Koin emas di peti berbentuk bundar pipih. Benda mana yang bentuknya juga bundar seperti koin?",
+      "sebelum": "paud-jam",
+      "sesudah": "paud-bentuk"
+    },
+    {
+      "qid": "G-v19-bajak-sains-0#2",
+      "grade": 0,
+      "tanya": "Di antara potongan kayu ringan dan kunci besi berat, benda mana yang mengapung di atas air?",
+      "sebelum": "paud-magnet",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-transportasi-angka-0#4",
+      "grade": 0,
+      "tanya": "Kereta berangkat pagi lalu tiba siang. Di antara 1 jam dan 3 jam, perjalanan mana yang lebih sebenta",
+      "sebelum": "paud-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-transportasi-kata-0#1",
+      "grade": 0,
+      "tanya": "Dengarkan bunyi kereta api melaju: 'Tut, tut, tut, jes, jes!' Kendaraan apakah yang berbunyi begitu?",
+      "sebelum": "paud-magnet",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-laboratorium-sains-0#5",
+      "grade": 0,
+      "tanya": "Koko meneteskan air ke atas tisu kertas dan ke atas tutup plastik. Benda mana yang menyerap air?",
+      "sebelum": "paud-magnet",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-surya-explorer-1#3",
+      "grade": 1,
+      "tanya": "Koko menyapa penjelajah langit pada siang hari pukul 13.00. Sapaan bahasa Inggris yang tepat adalah ",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-prasejarah-harmoni-1#2",
+      "grade": 1,
+      "tanya": "Di sekolah, teman Koko lupa membawa botol minum saat jam olahraga padahal ia sangat haus. Apa tindak",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-orbit-angka-2#5",
+      "grade": 2,
+      "tanya": "Koko membagi 18 tablet vitamin sama rata ke dalam 3 kotak untuk tiga hari perjalanan. Berapa tablet ",
+      "sebelum": "sd-gizi-indera",
+      "sesudah": "paud-hitung"
+    },
+    {
+      "qid": "G-v19-orbit-kata-2#1",
+      "grade": 2,
+      "tanya": "Di perpustakaan planet ada papan bertuliskan: 'Kapan roket Koko akan meluncur?' Kata tanya 'kapan' d",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-rimba-sains-2#3",
+      "grade": 2,
+      "tanya": "Koko mengamati tanaman putri malu di tepi jalan setapak. Ketika daunnya disentuh pelan, daun segera ",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-surya-harmoni-2#2",
+      "grade": 2,
+      "tanya": "Di kelas, dua kelompok ingin memakai lapangan olahraga di jam istirahat yang sama. Bagaimana penyele",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-surya-harmoni-2#3",
+      "grade": 2,
+      "tanya": "Saat kerja kelompok membuat jam matahari kertas, teman Koko agak kesulitan menggunting pola lingkara",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-pertanian-sains-2#4",
+      "grade": 2,
+      "tanya": "Tanaman sayur seperti bayam dan kangkung menghasilkan daun segar, sedangkan singkong dan kentang men",
+      "sebelum": "sd-gizi-indera",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-bajak-harmoni-2#4",
+      "grade": 2,
+      "tanya": "Saat membagi tugas membersihkan geladak kapal mainan di kelas, setiap anggota sepakat bekerja selama",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-robotika-explorer-2#2",
+      "grade": 2,
+      "tanya": "The drone display shows 17 minutes of flight time left. What is 17 in English?",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-kerajaan-kata-2#3",
+      "grade": 2,
+      "tanya": "Pada papan pengumuman Teater Beludru tertulis: 'Pertunjukan boneka dimulai pada hari Minggu pukul se",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-laboratorium-kata-2#1",
+      "grade": 2,
+      "tanya": "Di Mesin Catat, Koko menuliskan laporan singkat: 'Es batu di piring mencair setelah diletakkan di me",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-laboratorium-sains-2#1",
+      "grade": 2,
+      "tanya": "Di Lab Es Lumer, Koko memasukkan es batu ke gelas lalu menaruhnya di dekat jendela yang terkena mata",
+      "sebelum": "sd-jam",
+      "sesudah": "sd-wujud"
+    },
+    {
+      "qid": "G-v19-pertanian-angka-4#1",
+      "grade": 4,
+      "tanya": "Di Kincir Emas, mesin menggiling 125 kg gabah setiap jam. Berapa kilogram gabah yang digiling dalam ",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-bajak-explorer-4#5",
+      "grade": 4,
+      "tanya": "Read the compass riddle: 'If your ship faces North, which direction is on your right hand?'",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-robotika-angka-4#4",
+      "grade": 4,
+      "tanya": "Mesin perakit memproduksi 45 komponen sensor dalam 1 jam. Berapa banyak komponen yang diproduksi dal",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-transportasi-angka-4#1",
+      "grade": 4,
+      "tanya": "Kereta Tutu menempuh jarak 240 kilometer dari Surabaya ke kota tujuan dalam waktu 4 jam dengan kecep",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-transportasi-explorer-4#2",
+      "grade": 4,
+      "tanya": "Read the boarding pass note: 'Boarding time: 09.45. Please be at Gate 6 fifteen minutes earlier.' Pu",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-laboratorium-angka-4#5",
+      "grade": 4,
+      "tanya": "Data waktu mencair 4 es batu (dalam menit) adalah: es A = 8 menit, es B = 12 menit, es C = 6 menit, ",
+      "sebelum": "sd-jam",
+      "sesudah": "sd-wujud"
+    },
+    {
+      "qid": "G-v19-orbit-angka-5#3",
+      "grade": 5,
+      "tanya": "Pesawat ulang-alik melaju 360 km dalam waktu 3 jam dengan kecepatan konstan. Berapa km/jam kecepatan",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-laut-angka-5#1",
+      "grade": 5,
+      "tanya": "Koko mengisi tangki akuarium riset laut dengan selang berdebit 15 liter/menit selama 8 menit. Berapa",
+      "sebelum": "sd-jam",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-laut-sains-5#4",
+      "grade": 5,
+      "tanya": "Dalam peredaran darah manusia, organ tubuh manakah yang berfungsi memompa darah kaya oksigen ke selu",
+      "sebelum": "sd-gizi-indera",
+      "sesudah": "smp-jantung"
+    },
+    {
+      "qid": "G-v19-laut-harmoni-5#5",
+      "grade": 5,
+      "tanya": "Seorang teman sekolah berasal dari keluarga nelayan dan terkadang membantu orang tuanya mengeringkan",
+      "sebelum": "sd-gizi-indera",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "qid": "G-v19-rimba-angka-5#4",
+      "grade": 5,
+      "tanya": "Koko dan Tuni berjalan di jalur rimba sepanjang 6 km dalam waktu 1,5 jam. Berapa km/jam kecepatan ra",
+      "sebelum": "sd-jam",
+      "sesudah": "smp-statistik"
+    },
+    {
+      "qid": "G-v19-es-angka-5#3",
+      "grade": 5,
+      "tanya": "Kereta luncur es melaju menempuh jarak 45 km dengan kecepatan rata-rata 15 km/jam. Berapa jam waktu ",
+      "sebelum": "sd-jam",
+      "sesudah": "smp-statistik"
+    }
+  ],
+  "keyAuditSamples": [
+    {
+      "label": "Tekstur kapas/batu",
+      "qid": "G-v19-orbit-sains-0#2",
+      "grade": 0,
+      "tanya": "Koko menyentuh kapas lembut dan batu keras di laboratorium. Benda mana yang terasa lembut?",
+      "sebelum": "paud-magnet",
+      "sesudah": "sd-indra"
+    },
+    {
+      "label": "Tekstur kapas/batu",
+      "qid": "G-v19-prasejarah-sains-0#1",
+      "grade": 0,
+      "tanya": "Koko melihat jejak kaki di tanah liat basah. Mana yang lebih lunak ditekan jari: tanah liat basah atau batu ke",
+      "sebelum": "paud-magnet",
+      "sesudah": "sd-indra"
+    },
+    {
+      "label": "Membagi tablet",
+      "qid": "G-v19-orbit-angka-2#5",
+      "grade": 2,
+      "tanya": "Koko membagi 18 tablet vitamin sama rata ke dalam 3 kotak untuk tiga hari perjalanan. Berapa tablet vitamin di",
+      "sebelum": "sd-gizi-indera",
+      "sesudah": "paud-hitung"
+    },
+    {
+      "label": "Air membeku",
+      "qid": "G-v19-laboratorium-kata-4#4",
+      "grade": 4,
+      "tanya": "Perhatikan kalimat ini: 'Air di tabung reaksi membeku dengan cepat di ruang pendingin.' Mengapa kalimat ini di",
+      "sebelum": "sd-bangun-ruang",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "label": "Membagi tablet",
+      "qid": "G-v19-robotika-explorer-6#1",
+      "grade": 6,
+      "tanya": "Read Koko's hangar manual: 'The yellow drone is controlled wirelessly from the main tablet.' What does 'is con",
+      "sebelum": "(tidak terpetakan)",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "label": "Tabung selam pertidaksamaan",
+      "qid": "G-v19-laut-angka-7#2",
+      "grade": 7,
+      "tanya": "Persediaan tabung selam memenuhi pertidaksamaan 2x - 5 kurang dari atau sama dengan 11. Nilai x terbesar yang ",
+      "sebelum": "smp-geometri-skala",
+      "sesudah": "smp-aljabar"
+    },
+    {
+      "label": "Celsius ke Kelvin",
+      "qid": "G-v19-es-sains-7#1",
+      "grade": 7,
+      "tanya": "Di laboratorium es, termometer Celsius menunjukkan 25°C. Jika dikonversi ke skala Kelvin (satuan SI suhu), ber",
+      "sebelum": "smp-geometri-skala",
+      "sesudah": "smp-suhu"
+    },
+    {
+      "label": "Celsius ke Kelvin",
+      "qid": "G-v19-dokter-sains-7#5",
+      "grade": 7,
+      "tanya": "Pengukuran suhu badan anak menunjukkan 37 °C. Jika dinyatakan dalam skala Kelvin (pembulatan 273), berapakah n",
+      "sebelum": "smp-geometri-skala",
+      "sesudah": "smp-suhu"
+    },
+    {
+      "label": "Membagi tablet",
+      "qid": "exam-STS-6-bahasa-inggris#9",
+      "grade": 6,
+      "tanya": "If you want to borrow a friend's tablet politely, you say:",
+      "sebelum": "(tidak terpetakan)",
+      "sesudah": "(disembunyikan)"
+    },
+    {
+      "label": "Celsius ke Kelvin",
+      "qid": "exam-STS-7-ipa#4",
+      "grade": 7,
+      "tanya": "Suhu sebuah benda menunjukkan 35 °C. Jika dikonversi ke skala Kelvin menjadi ....",
+      "sebelum": "smp-geometri-skala",
+      "sesudah": "smp-suhu"
+    }
+  ]
+}

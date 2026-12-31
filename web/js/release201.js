@@ -47,8 +47,8 @@ function isValidReleaseApkAsset201(asset) {
 function getFallbackApkRelease201() {
   const el = document.querySelector('.apkFooterLink');
   return {
-    version: el?.dataset.version || '2.0.2',
-    tag: 'v' + (el?.dataset.version || '2.0.2'),
+    version: el?.dataset.version || '2.1.0',
+    tag: 'v' + (el?.dataset.version || '2.1.0'),
     href: el?.getAttribute('href') || APK_RELEASES_PAGE_201,
     size: el?.dataset.size || '90,79 MB',
     prerelease: false,

@@ -105,8 +105,8 @@ for (const l of allLabs) {
     await pFail.goto(wwwEntry, { waitUntil: 'domcontentloaded' });
     await pFail.waitForSelector('#launch19', { state: 'detached' });
     await pFail.waitForTimeout(200);
-    assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-version'), '2.0.2');
-    assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-size'), '91,08 MB');
+    assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-version'), '2.1.0');
+    assert.equal(await pFail.getAttribute('.apkFooterLink', 'data-size'), '92,35 MB');
     await pFail.close();
     console.log('PASS 1: GitHub Releases auto-update (prerelease + ignore draft/unsigned/idsig + decimal MB + sessionStorage cache + 403 fallback)');
 
@@ -246,12 +246,12 @@ for (const l of allLabs) {
     await apkDet.close();
     console.log('PASS 3: savedActive detektif terjaga Web->APK (saldo 2/36), banner ikut kostum tampil (orbit & Batik)');
 
-    // C3. Lab tanpa tanda kurung & 17 judul ringkas
+    // C3. Lab tanpa tanda kurung & judul ringkas (galeri 45 Lab v2.1)
     await p.evaluate(() => { location.hash = '#/lab'; });
-    await p.waitForSelector('.levels200 button');
-    const levelTexts = await p.locator('.levels200 button').allInnerTexts();
+    await p.waitForSelector('#labGallery210Host .kl-level button');
+    const levelTexts = await p.locator('#labGallery210Host .kl-level button').allInnerTexts();
     for (const t of levelTexts) assert.ok(!/[()]/.test(t), 'Tab jenjang lab masih punya kurung: ' + t);
-    const labTexts = await p.locator('.labChooser a b').allInnerTexts();
+    const labTexts = await p.locator('#labGallery210Host .kl-title').allInnerTexts();
     for (const t of labTexts) assert.ok(!/[()]/.test(t), 'Judul kartu lab punya kurung: ' + t);
     console.log('PASS 4: Tab Lab & kartu bebas tanda kurung:', levelTexts.join(' | '));
 

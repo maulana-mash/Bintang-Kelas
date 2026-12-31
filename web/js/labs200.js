@@ -4,6 +4,7 @@ const labLevel200=n=>+n===0?'paud':+n<7?'sd':'smp';
 const legacyLab200={'sd-jam':'jam','sd-magnet':'magnet','sd-listrik':'listrik','sd-pecahan-dapur':'pecahan','sd-bangun-ruang':'blok','sd-alam-ekosistem':'gerhana'};
 const labArt200=['laboratorium-sains','arsitek-explorer','dunia-angka','detektif-sains','uji-klip','uji-paku','detektif-sains','robotika-sains','koki-angka','arsitek-kata','dunia-sains','dokter-angka','laboratorium-angka','arsitek-sains','dokter-kata','arsitek-harmoni','detektif-explorer'];
 function labGallery200(){
+ if(globalThis.KokoLabLogic210?.mountLabGallery210?.())return;
  page('Lab interaktif','Pilih jenjang dan coba sendiri.',
   `<section class="labIndex"><div class="levels200" aria-label="Jenjang"></div><nav class="labChooser" aria-label="Meja percobaan"></nav></section>${gallery19()}<div class="coachPair">${gameInvite()}${coachingCard()}</div>`,back('','Beranda'),'labPage');
  const levels={paud:'PAUD & TK',sd:'SD Kelas 1–6',smp:'SMP Kelas 7–9'};
@@ -16,12 +17,14 @@ function labGallery200(){
  show(labLevel200(selectedGrade()));
 }
 function labPage200(id){
+ if(globalThis.KokoLabLogic210?.mountLabPage210?.(id))return;
  const lab=allLabs200.find(l=>l.id===id||legacyLab200[l.id]===id);
  if(!lab)return labGallery200();
  page(lab.judul,lab.targetUsia+' · '+lab.mapel,`<article class="sheet lab" id="lab-${legacyLab200[lab.id]||lab.id}"></article><div class="actions">${link('lab','Pilih percobaan lain','flask-conical','soft')}</div>`,back('lab','Semua lab'),'labSingle');
  mountLab200($('.labSingle .lab'),lab.id);
 }
-function labMatch200(s,grade,clue){
+function labMatch200(s,grade,clue,qid=''){
+ if(globalThis.KokoLabLogic210?.resolveQuestionLab210)return globalThis.KokoLabLogic210.resolveQuestionLab210(s,grade,clue,qid);
  const text=(' '+[s.tanya,s.hint,...(s.langkah||[])].join(' ').toLowerCase()+' ').replaceAll("'",'’');
  const rules=labPlan.eksperimenKontekstualMisi.pemetaanOtomatis;
  const rule=clue?.labTerkait?rules.find(r=>r.labId===clue.labTerkait):rules.find(r=>r.kataKunci.some(k=>new RegExp('(?:^|[^a-z])'+k.trim()+'(?=[^a-z]|$)','i').test(text)));
@@ -40,7 +43,8 @@ function labMatch200(s,grade,clue){
  if(grade>0&&grade<7&&id.startsWith('smp-')&&!clue?.labTerkait)return;
  return allLabs200.find(l=>l.id===id);
 }
-function openMini200(lab,question){
+function openMini200(lab,question,opts={}){
+ if(globalThis.KokoLabLogic210?.openMiniLab210?.(lab,question,opts))return;
  stopVoice();
  const d=document.createElement('dialog');
  d.id='mini200';d.setAttribute('aria-labelledby','miniTitle200');

@@ -75,7 +75,12 @@ function dailyRecap(key, scores) {
     const name = journey(id).stops.find((s) => s.id === stop)?.title;
     if (name) return name;
   }
-  if (key.startsWith('lab-')) return allLabs200.find((lab) => 'lab-' + lab.id === key)?.judul || 'Tantangan Lab';
+  if (key.startsWith('lab-'))
+    return (
+      globalThis.KokoLab210?.labs?.find((l) => 'lab-' + l.id === key)?.title ||
+      allLabs200.find((lab) => 'lab-' + lab.id === key)?.judul ||
+      'Tantangan Lab'
+    );
   if (key.startsWith('studio-')) return rooms19.find(([id]) => 'studio-' + id === key)?.[1] || 'Permainan Lab';
   if (key.startsWith('final-')) return 'Misi akhir dunia';
   if (key === 'irama') return 'Ikuti Irama Koko';

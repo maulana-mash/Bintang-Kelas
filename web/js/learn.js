@@ -279,8 +279,10 @@ export function training(el, items, meta, state, done) {
     revealed = state.reveal[i];
   const index200=bank19[key]?.findIndex(r=>r.tanya===s.tanya)??-1;
   const grade200=index200>=0?Number(key.split('-').at(-1)):selectedGrade();
+  const babMatch210=String(href||'').match(/^bab\/\d\/([a-z-]+)\/(\d+)$/);
+  const qid210=index200>=0?(key+'#'+(index200+1)):babMatch210?(`bab-${babMatch210[1]}-${babMatch210[2]}#${(s.sourceIndex??i)+1}`):'';
   const case200=detectiveCases[key+'#'+(index200+1)];
-  const lab200=labMatch200(s,grade200,case200);
+  const lab200=labMatch200(s,grade200,case200,qid210);
   const feedback =
     prev === undefined
       ? ''
@@ -326,7 +328,7 @@ export function training(el, items, meta, state, done) {
       speakKokoHelp201(hintSpeechText);
     };
   }
-  if(lab200)$('#tryLab200',el).onclick=()=>openMini200(lab200,s.tanya);
+  if(lab200)$('#tryLab200',el).onclick=()=>openMini200(lab200,s.tanya,{attempted:prev!==undefined});
   if(case200)$$('.case200 details',el).forEach((card,k)=>card.ontoggle=()=>{
     if(!card.isConnected)return;
     state.clues??={};state.clues[i]??={};state.clues[i][k]=card.open;
@@ -511,6 +513,7 @@ export function lesson(n, key, i) {
   write('bk_last', { href: '#/' + meta.href, title: meta.title });
   function show(tab) {
     stopVoice();
+    globalThis.KokoLabLogic210?.destroyLessonLabs210?.();
     $$('[data-ws]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ws === tab));
     el.innerHTML = '';
     if (tab === 'ringkas') {
@@ -531,7 +534,9 @@ export function lesson(n, key, i) {
       $('#goMisi').onclick = () => show('misi');
       $('#goLab').onclick = () => show('lab');
     } else if (tab === 'lab') {
-      if (lab === 'gerhana') mountGerhanaLab(el);
+      if (lab && globalThis.KokoLabLogic210?.mountLabInLesson210?.(el, lab, n)) {
+        // Menggunakan Laboratorium Koko 2.1
+      } else if (lab === 'gerhana') mountGerhanaLab(el);
       else if (lab === 'pecahan') mountPecahanLab(el);
       else if (lab === 'blok') mountBlokLab(el, n === 2 ? 35 : 235);
       else if (lab === 'jam') mountJamLab(el);

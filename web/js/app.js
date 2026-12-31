@@ -292,7 +292,7 @@ function home() {
    <h2>Yuk, coba juga!</h2>
    <div class="activities">${[
      [buddy(), 'kuis', 'Kuis cepat', 'Jawab soal bersama Koko.'],
-     ['kimia', 'lab', 'Lab interaktif', 'Coba 17 lab berjenjang bersama Koko.'],
+     ['kimia', 'lab', 'Lab interaktif', 'Coba 45 lab berjenjang bersama Koko.'],
      ['piala', 'ujian', 'Latihan ujian', 'Coba paket STS, SAS & TKA.'],
      ['bintang', 'irama', 'Ikuti irama', 'Latih ketukan musik Koko.'],
      ['planet', 'audio-latih', 'Latihan dunia', '48 soal audio & peta Koko.'],
@@ -309,6 +309,7 @@ function home() {
   if ($('#homeRelicsBtn')) $('#homeRelicsBtn').onclick = () => openRelicBag('prasejarah');
   if ($('#homeVideoBtn')) $('#homeVideoBtn').onclick = openKokoVideo;
   if ($('#homeParentBtn')) $('#homeParentBtn').onclick = () => guardAction(openParentDashboard);
+  globalThis.KokoLabLogic210?.bindHomeActivities210?.();
 }
 function gameInvite() {
   return `<a class="coachInvite playInvite" href="#/urutan">${img('roket')}<span><small>Permainan sentuh</small><b>Jalur angka</b></span>${ico('circle-play', 32)}</a>`;
@@ -385,6 +386,7 @@ function router() {
   $$('.burst').forEach((b) => b.remove());
   stopExam();
   stopVoice();
+  globalThis.KokoLabLogic210?.destroyActiveLabs210?.();
   $$('dialog[open]').forEach((d) => d.close());
   const [route, a, b, c] = location.hash.replace(/^#\/?/, '').split('?')[0].split('/');
   document.body.classList.toggle('profileRoute', route === 'profil');

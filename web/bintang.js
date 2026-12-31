@@ -8736,19 +8736,37 @@ looks.sort((a, b) => {
   return (initialOrder201[a.id] ?? 0) - (initialOrder201[b.id] ?? 0) || a.name.localeCompare(b.name, 'id');
 });
 const storeKey = 'bk_galaksi_v1';
-const validStar = (n) => (Number.isFinite(n) ? Math.max(0, Math.min(3, Math.trunc(n))) : 0);
+const validStar = (n, max = 3) => (Number.isFinite(n) ? Math.max(0, Math.min(max, Math.trunc(n))) : 0);
+const validEntryStar210 = (id, n) => {
+  if (!String(id).startsWith('G-lab210-')) return validStar(n, 3);
+  const lid = String(id).slice('G-lab210-'.length);
+  const ok =
+    typeof globalThis.KokoLabLogic210?.isValidLabId210 === 'function'
+      ? globalThis.KokoLabLogic210.isValidLabId210(lid)
+      : /^(paud|sd|smp)-[a-z0-9-]+$/.test(lid);
+  return ok ? validStar(n, 1) : 0;
+};
 function wallet() {
   const state = read(storeKey, null);
-  const best = { ...state?.best },
+  const best = {},
     bought = { orbit: 0 };
+  let changed = !state;
+  for (const [id, rawVal] of Object.entries(state?.best || {})) {
+    const cleanVal = validEntryStar210(id, rawVal);
+    if (String(id).startsWith('G-lab210-')) {
+      if (cleanVal !== rawVal) changed = true;
+      if (cleanVal > 0) best[id] = cleanVal;
+    } else {
+      best[id] = rawVal;
+    }
+  }
   for (const item of looks.slice(1)) {
     const paid = state?.bought?.[item.id];
     if (Number.isSafeInteger(paid) && paid > 0) bought[item.id] = paid;
   }
-  let changed = !state;
   for (const [id, score] of Object.entries(prog())) {
-    const high = validStar(score?.stars);
-    if (high > validStar(best[id])) {
+    const high = validEntryStar210(id, score?.stars);
+    if (high > validEntryStar210(id, best[id])) {
       best[id] = high;
       changed = true;
     }
@@ -8759,7 +8777,7 @@ function wallet() {
   const webLocked = typeof isLookApkOnly201 === 'function' && isLookApkOnly201(savedActiveId);
   const active = webLocked ? looks[0] : savedActive;
   if (state?.active === 'batik' && savedActiveId === 'nusantara') changed = true;
-  const lifetime = Object.values(best).reduce((sum, n) => sum + validStar(n), 0);
+  const lifetime = Object.entries(best).reduce((sum, [id, n]) => sum + validEntryStar210(id, n), 0);
   const spent = Object.values(bought).reduce((a, b) => a + b, 0);
   if (changed) write(storeKey, { best, bought, active: savedActiveId });
   return { best, bought, active, savedActive, savedActiveId, lifetime, spent, balance: Math.max(0, lifetime - spent) };
@@ -8975,7 +8993,12 @@ function dailyRecap(key, scores) {
     const name = journey(id).stops.find((s) => s.id === stop)?.title;
     if (name) return name;
   }
-  if (key.startsWith('lab-')) return allLabs200.find((lab) => 'lab-' + lab.id === key)?.judul || 'Tantangan Lab';
+  if (key.startsWith('lab-'))
+    return (
+      globalThis.KokoLab210?.labs?.find((l) => 'lab-' + l.id === key)?.title ||
+      allLabs200.find((lab) => 'lab-' + lab.id === key)?.judul ||
+      'Tantangan Lab'
+    );
   if (key.startsWith('studio-')) return rooms19.find(([id]) => 'studio-' + id === key)?.[1] || 'Permainan Lab';
   if (key.startsWith('final-')) return 'Misi akhir dunia';
   if (key === 'irama') return 'Ikuti Irama Koko';
@@ -9551,6 +9574,10 @@ function buildParentReportData() {
     dailyCount: Math.min(3, daily.done.length),
     relicTotal,
     relicNames,
+    labSummary:
+      typeof globalThis.KokoLabLogic210?.summarizeLabsForReport210 === 'function'
+        ? globalThis.KokoLabLogic210.summarizeLabsForReport210()
+        : null,
     history,
     recommendations,
     homeActivities,
@@ -9817,6 +9844,15 @@ function buildStandalonePdfBytes(rep) {
     rep.relicNames.length ? rep.relicNames.join(', ') : 'Belum ada benda temuan yang tercatat.',
   );
 
+  // Laboratorium Koko summary
+  if (rep.labSummary) {
+    drawSection(`Laboratorium Koko (${rep.labSummary.solvedLabsCount}/${rep.labSummary.totalLabs} lab)`);
+    drawParagraph(
+      'Ringkasan eksperimen:',
+      `Tantangan tuntas: ${rep.labSummary.solvedChallengesCount} | Lencana ilmuwan: ${rep.labSummary.scientistBadgeCount}/9 | Bonus bintang lab: ${rep.labSummary.bonusStars}/${rep.labSummary.maxBonusStars} | Catatan eksperimen: ${rep.labSummary.notesCount}.`,
+    );
+  }
+
   // History
   drawSection(`Riwayat Belajar (${rep.history.length} catatan)`);
   const histRows = rep.history.map((h, idx) => [
@@ -9987,6 +10023,13 @@ function renderReportDocumentHtml(rep) {
 
     <h3>Benda Temuan (${rep.relicTotal}/${totalFinds200()})</h3>
     <p>${rep.relicNames.length ? esc(rep.relicNames.join(', ')) : 'Belum ada benda temuan yang tercatat.'}</p>
+
+    ${
+      rep.labSummary
+        ? `<h3>Laboratorium Koko (${rep.labSummary.solvedLabsCount}/${rep.labSummary.totalLabs} lab)</h3>
+    <p>Tantangan lab tuntas: <b>${rep.labSummary.solvedChallengesCount}</b> · Lencana ilmuwan: <b>${rep.labSummary.scientistBadgeCount}/9</b> · Bonus bintang lab: <b>${rep.labSummary.bonusStars}/${rep.labSummary.maxBonusStars}</b> · Catatan eksperimen: <b>${rep.labSummary.notesCount}</b>.</p>`
+        : ''
+    }
 
     <h3>Riwayat Belajar (${rep.history.length} catatan)</h3>
     <table>
@@ -13522,8 +13565,10 @@ function training(el, items, meta, state, done) {
     revealed = state.reveal[i];
   const index200=bank19[key]?.findIndex(r=>r.tanya===s.tanya)??-1;
   const grade200=index200>=0?Number(key.split('-').at(-1)):selectedGrade();
+  const babMatch210=String(href||'').match(/^bab\/\d\/([a-z-]+)\/(\d+)$/);
+  const qid210=index200>=0?(key+'#'+(index200+1)):babMatch210?(`bab-${babMatch210[1]}-${babMatch210[2]}#${(s.sourceIndex??i)+1}`):'';
   const case200=detectiveCases[key+'#'+(index200+1)];
-  const lab200=labMatch200(s,grade200,case200);
+  const lab200=labMatch200(s,grade200,case200,qid210);
   const feedback =
     prev === undefined
       ? ''
@@ -13569,7 +13614,7 @@ function training(el, items, meta, state, done) {
       speakKokoHelp201(hintSpeechText);
     };
   }
-  if(lab200)$('#tryLab200',el).onclick=()=>openMini200(lab200,s.tanya);
+  if(lab200)$('#tryLab200',el).onclick=()=>openMini200(lab200,s.tanya,{attempted:prev!==undefined});
   if(case200)$$('.case200 details',el).forEach((card,k)=>card.ontoggle=()=>{
     if(!card.isConnected)return;
     state.clues??={};state.clues[i]??={};state.clues[i][k]=card.open;
@@ -13754,6 +13799,7 @@ function lesson(n, key, i) {
   write('bk_last', { href: '#/' + meta.href, title: meta.title });
   function show(tab) {
     stopVoice();
+    globalThis.KokoLabLogic210?.destroyLessonLabs210?.();
     $$('[data-ws]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ws === tab));
     el.innerHTML = '';
     if (tab === 'ringkas') {
@@ -13774,7 +13820,9 @@ function lesson(n, key, i) {
       $('#goMisi').onclick = () => show('misi');
       $('#goLab').onclick = () => show('lab');
     } else if (tab === 'lab') {
-      if (lab === 'gerhana') mountGerhanaLab(el);
+      if (lab && globalThis.KokoLabLogic210?.mountLabInLesson210?.(el, lab, n)) {
+        // Menggunakan Laboratorium Koko 2.1
+      } else if (lab === 'gerhana') mountGerhanaLab(el);
       else if (lab === 'pecahan') mountPecahanLab(el);
       else if (lab === 'blok') mountBlokLab(el, n === 2 ? 35 : 235);
       else if (lab === 'jam') mountJamLab(el);
@@ -16075,6 +16123,7 @@ const childKeys = [
   'bk_relics_v1',
   'bk_finals_v1',
   'bk_house_v1',
+  'bk_labs210_v1',
 ];
 let familyData;
 function getFamily() {
@@ -16259,6 +16308,7 @@ function switchChild(id, reset = false) {
   if (!changed && !reset && familyDialog().dataset.boot !== 'true') return;
   stopExam();
   stopVoice();
+  globalThis.KokoLabLogic210?.destroyActiveLabs210?.();
   window.dispatchEvent(new Event('bk-change'));
   if (location.hash !== '#/') history.replaceState(null, '', '#/');
   router();
@@ -16508,6 +16558,7 @@ function collectSlotLearning201(slotData) {
     medals: slotData?.bk_finals_v1 || {},
     house: rooms114(slotData?.bk_house_v1 || {}),
     relics: slotData?.bk_relics_v1 || {},
+    labs210: slotData?.bk_labs210_v1 || null,
     last: slotData?.bk_last || null,
   };
 }
@@ -16525,6 +16576,7 @@ function collectLearning(includeFamily = false) {
     medals: read(finalKey, {}),
     house: rooms114(read(houseKey114, {})),
     relics: read('bk_relics_v1', {}),
+    labs210: read('bk_labs210_v1', null),
     last: read('bk_last', null),
   };
   const f = includeFamily ? getFamily() : null;
@@ -16545,6 +16597,7 @@ function collectLearning(includeFamily = false) {
             bk_finals_v1: payload.medals,
             bk_house_v1: payload.house,
             bk_relics_v1: payload.relics,
+            bk_labs210_v1: payload.labs210,
             bk_last: payload.last,
           } : c.data),
         })),
@@ -16552,7 +16605,7 @@ function collectLearning(includeFamily = false) {
   }
   return payload;
 }
-function mergeLearning(raw, baseOwn = null) {
+function mergeLearning(raw, baseOwn = null, targetProfileId = null) {
   const assert = (ok) => {
     if (!ok) throw Error('Cadangan tidak cocok. Gunakan berkas JSON dari Bintang Kelas.');
   };
@@ -16562,6 +16615,14 @@ function mergeLearning(raw, baseOwn = null) {
     /^(?:K[0-9]-[a-z-]+-[0-9]+|latihan-[0-9]-[a-z-]+|(?:N|G|A)-[A-Za-z0-9-]{1,64}|PAUD-[a-z0-9-]+|kuis-[0-9]|ujian-[A-Za-z0-9-]+|irama|audio-[a-z0-9-]+)$/.test(
       k,
     );
+  const labLogic = typeof KokoLabLogic210 !== 'undefined' ? KokoLabLogic210 : globalThis.KokoLabLogic210;
+  const labKeyOk = (k) => {
+    if (!k.startsWith('G-lab210-')) return true;
+    const lid = k.slice('G-lab210-'.length);
+    return typeof labLogic?.isValidLabId210 === 'function'
+      ? labLogic.isValidLabId210(lid)
+      : /^(paud|sd|smp)-[a-z0-9-]+$/.test(lid);
+  };
   assert(obj(raw) && raw.format === 'bintang-kelas' && [1, 2].includes(raw.version));
   const { profile: who, options, scores, bag, last } = raw;
   assert(obj(who) && typeof who.nama === 'string' && who.nama.length <= 50 && whole(who.kelas, 9));
@@ -16571,14 +16632,19 @@ function mergeLearning(raw, baseOwn = null) {
     best = { ...own.bag.best },
     bought = { ...own.bag.bought };
   for (const [key, r] of Object.entries(scores)) {
+    const isLabKey = key.startsWith('G-lab210-');
     assert(
       keyOk(key) &&
+        labKeyOk(key) &&
         obj(r) &&
         whole(r.total, 1000) &&
         r.total > 0 &&
         whole(r.benar, r.total) &&
-        whole(r.stars, 3),
+        whole(r.stars, isLabKey ? 1 : 3),
     );
+    if (isLabKey) {
+      assert(r.benar === 0 || Math.max(1, Math.round((r.benar * 3) / r.total)) <= 1);
+    }
     const rec = {
       total: r.total,
       benar: r.benar,
@@ -16592,7 +16658,7 @@ function mergeLearning(raw, baseOwn = null) {
     if (r.href !== undefined) {
       assert(
         typeof r.href === 'string' &&
-          /^(?:urutan|irama|audio-latih|(?:bab|main|kuis|ujian|misi|jelajah|tujuan|ekspedisi|latih|latihan)\/[a-zA-Z0-9/-]{1,120})$/.test(
+          /^(?:urutan|irama|audio-latih|(?:bab|main|kuis|ujian|misi|jelajah|tujuan|ekspedisi|latih|latihan|lab)\/[a-zA-Z0-9/-]{1,120})$/.test(
             r.href,
           ),
       );
@@ -16602,9 +16668,18 @@ function mergeLearning(raw, baseOwn = null) {
     best[key] = Math.max(best[key] || 0, r.stars);
   }
   for (const [key, n] of Object.entries(bag.best)) {
-    assert(keyOk(key) && whole(n, 3));
+    const isLabKey = key.startsWith('G-lab210-');
+    assert(keyOk(key) && labKeyOk(key) && whole(n, isLabKey ? 1 : 3));
     best[key] = Math.max(best[key] || 0, n);
   }
+  // Jaga ketat batas bonus Laboratorium Koko: maks 1 bintang per lab kanonikal dan maks 45 total
+  let labBestSum = 0;
+  for (const [key, n] of Object.entries(best)) {
+    if (!key.startsWith('G-lab210-')) continue;
+    assert(labKeyOk(key) && whole(n, 1));
+    labBestSum += n;
+  }
+  assert(labBestSum <= 45);
   for (const [id, n] of Object.entries(bag.bought)) {
     assert(looks.some((l) => l.id === id && (l.cost === n || l.oldCost === n)));
     bought[id] ??= n;
@@ -16676,6 +16751,12 @@ function mergeLearning(raw, baseOwn = null) {
       stamps[key]=Math.min(stamps[key]||ts,ts);
     }
   }
+  const targetPid =
+    targetProfileId || (typeof getFamily === 'function' ? getFamily()?.active : null) || 'awal';
+  const mergedLabs210 =
+    typeof labLogic?.mergeLabStore210 === 'function'
+      ? labLogic.mergeLabStore210(own.labs210, raw.labs210, targetPid, best)
+      : own.labs210 || null;
   const data = {
     bk_finals_v1: stamps,
     bk_house_v1: houseMerge114(own.house,raw.house),
@@ -16685,6 +16766,7 @@ function mergeLearning(raw, baseOwn = null) {
     bk_profil_v1: { nama: who.nama, kelas: who.kelas },
     bk_relics_v1: mergedRelics,
     bk_daily_v1: mergedDaily,
+    bk_labs210_v1: mergedLabs210,
     bk_options_v2: {
       sound: options.sound === true,
       nusantaraSkin: options.nusantaraSkin === 'batik' ? 'batik' : 'nusantara',
@@ -16775,6 +16857,7 @@ async function importWebProfileFile201(file, { direct = false, statusEl = null, 
       medals: {},
       house: rooms114({}),
       relics: {},
+      labs210: null,
       last: null,
     });
     const isFresh = !hasSavedProfile19() && !protectedFamily();
@@ -16787,10 +16870,10 @@ async function importWebProfileFile201(file, { direct = false, statusEl = null, 
       const children = [];
       for (let idx = 0; idx < raw.family.children.length; idx++) {
         const entry = raw.family.children[idx];
-        const mergedChild = mergeLearning(entry, emptyBase());
         const cid = typeof entry?.id === 'string' && /^[a-zA-Z0-9_-]{1,32}$/.test(entry.id)
           ? entry.id
           : 'anak-' + (idx + 1);
+        const mergedChild = mergeLearning(entry, emptyBase(), cid);
         if (seenIds.has(cid)) throw Error('Cadangan keluarga memuat ID profil ganda.');
         seenIds.add(cid);
         const nm = (mergedChild.bk_profil_v1.nama || '').trim().toLowerCase();
@@ -78306,169 +78389,8975 @@ function renderProfile19(){
 
 
 // js/studio19.js
-// Simulasi dan permainan mandiri. Hanya aktivitas selesai yang masuk misi harian.
-const rooms19=[
-  ['cahaya','Panggung cahaya','laboratorium-sains','Campur sinar merah, hijau, dan biru.','#d9d7ff'],
-  ['tuas','Jembatan seimbang','laboratorium-angka','Geser beban di kedua sisi tuas.','#ffe4a9'],
-  ['bola','Jatuh bebas','dunia-sains','Bandingkan gravitasi tiga dunia.','#c5f1ff'],
-  ['teman','Teman kembar','teman-prasejarah','Balik kartu dan ingat letak teman.','#c3f5dc'],
-  ['robot','Antar paket Bip','teman-robotika','Rancang rute robot ke kotak hadiah.','#ffdbda'],
-  ['air','Misi air','laut-sains','Tuang air sampai jumlahnya pas.','#cce5ff']
+// Arena Permainan Koko (6 permainan terpisah dari 45 Lab). Hanya aktivitas selesai yang masuk misi harian.
+const rooms19 = [
+  ['cahaya', 'Studio Cahaya RGB', 'laboratorium-sains', 'Cocokkan warna target dengan mengatur intensitas sinar RGB.', '#d9d7ff'],
+  ['tuas', 'Jembatan dan Keseimbangan Beban', 'laboratorium-angka', 'Tentukan posisi beban untuk menyeimbangkan jembatan.', '#ffe4a9'],
+  ['bola', 'Balapan Gravitasi Antarplanet', 'dunia-sains', 'Jatuhkan tiga bola bersamaan di Bumi, Bulan, dan Mars.', '#c5f1ff'],
+  ['teman', 'Mencari Pasangan Teman Koko', 'teman-prasejarah', 'Balik kartu dengan pilihan 4, 6, 8, atau 12 pasangan.', '#c3f5dc'],
+  ['robot', 'Petualangan Coding Bersama Bip', 'teman-robotika', 'Susun perintah berulang, hindari rintangan, dan cari jalur terpendek.', '#ffdbda'],
+  ['air', 'Teka-Teki Takaran Air', 'laut-sains', 'Pecahkan variasi kapasitas wadah dan target volume air.', '#cce5ff'],
 ];
-function gallery19(){
-  const group=(start,title)=>`<h2>${title}</h2><div class="roomList">${rooms19.slice(start,start+3).map(([id,name,art,desc,color])=>`<a href="#/studio/${id}" style="--tint:${color}">${img(art)}<span><b>${name}</b><small>${desc}</small></span>${ico('chevron-right')}</a>`).join('')}</div>`;
-  return `<section class="studioIndex">${group(0,'Percobaan baru')}${group(3,'Arena permainan')}<div class="actions">${link('irama','Ikuti irama','music','soft')}${link('audio-latih','Latihan dunia','headphones','soft')}</div></section>`;
+function gallery19() {
+  const cards = rooms19
+    .map(
+      ([id, name, art, desc, color]) =>
+        `<a href="#/studio/${id}" style="--tint:${color}">${img(art)}<span><b>${name}</b><small>${desc}</small></span>${ico('chevron-right')}</a>`,
+    )
+    .join('');
+  return `<section class="studioIndex" aria-label="Arena Permainan Koko"><h2>Arena Permainan Koko</h2><p class="lb210ArenaLead">Enam permainan tantangan terpisah dari 45 Laboratorium Koko.</p><div class="roomList">${cards}</div><div class="actions">${link('irama', 'Ikuti irama', 'music', 'soft')}${link('audio-latih', 'Latihan dunia', 'headphones', 'soft')}</div></section>`;
 }
-function studio19(id){
-  const spec=rooms19.find(r=>r[0]===id);
-  if(!spec)return unknown();
-  const [,name,art,desc,tint]=spec;
-  page(name,desc,`<article class="sheet desk19" style="--tint:${tint}">
+function studio19(id) {
+  const spec = rooms19.find((r) => r[0] === id);
+  if (!spec) return unknown();
+  const [, name, art, desc, tint] = spec;
+  page(
+    name,
+    desc,
+    `<article class="sheet desk19" style="--tint:${tint}">
     <div class="brief19">${img(worn())}<strong id="task19"></strong></div>
     <div id="scene19"></div><div id="pad19"></div><div id="hint19" role="status"></div>
-    <div class="row"><button class="textBtn" id="reset19">${ico('rotate-ccw',18)} Mulai ulang</button>${link('lab','Lab lainnya','flask-conical','soft')}</div>
-    </article>`, back('lab','Kembali ke Lab'),'narrow');
-  const stage=$('#scene19'),pad=$('#pad19'),hint=$('#hint19'),task=$('#task19');
-  $('#reset19').onclick=()=>studio19(id);
-  let won=false;
-  const finish=(msg)=>{
-    if(won||!stage.isConnected)return;
-    won=true;
-    hint.textContent=msg;
+    <div class="row"><button class="textBtn" id="reset19">${ico('rotate-ccw', 18)} Mulai ulang</button>${link('lab', 'Kembali ke Lab', 'flask-conical', 'soft')}</div>
+    </article>`,
+    back('lab', 'Kembali ke Lab'),
+    'narrow',
+  );
+  const stage = $('#scene19'),
+    pad = $('#pad19'),
+    hint = $('#hint19'),
+    task = $('#task19');
+  $('#reset19').onclick = () => studio19(id);
+  let won = false;
+  const finish = (msg) => {
+    if (won || !stage.isConnected) return;
+    won = true;
+    hint.textContent = msg;
     hint.classList.add('solved');
-    recordDailyActivity('studio-'+id);
-    pulseKoko(true);burst(hint);bgmStinger('win');
+    recordDailyActivity('studio-' + id);
+    pulseKoko(true);
+    burst(hint);
+    bgmStinger('win');
   };
-  const range=(title,min,max,value,key,unit='')=>`<label>${title} <output id="num${key}">${value}${unit}</output><input type="range" aria-label="${title}" id="drag${key}" min="${min}" max="${max}" value="${value}"></label>`;
-  const bind=(fn,unit='')=>$$('input',pad).forEach((el,i)=>el.oninput=()=>{ $('#num'+i).textContent=el.value+unit;fn() });
-  const values=()=>$$('input',pad).map(v=>Number(v.value));
-  if(id==='cahaya'){
-    task.textContent='Buat cahaya putih dengan menyalakan ketiga lampu sampai penuh.';
-    stage.innerHTML='<div class="light19"><i></i><i></i><i></i></div>';
-    pad.innerHTML=['Merah','Hijau','Biru'].map((t,i)=>range(t,0,100,i===0?100:35,i,'%')).join('');
-    const update=()=>{
-      const a=values();
-      $$('.light19 i').forEach((e,i)=>e.style.opacity=a[i]/100);
-      if(a.every(v=>v===100))finish('Putih! Ketiga sinar bertumpuk di tengah. Sekarang coba campuran lain.');
-      else {hint.classList.remove('solved');won=false;const preset=mixes.find(([,levels])=>levels.every((v,i)=>v===a[i]));
-        hint.textContent=a.every(v=>!v)?'Tanpa cahaya, panggung gelap.':preset?['Merah dan hijau menghasilkan kuning.','Hijau dan biru menghasilkan sian.','Merah dan biru menghasilkan magenta.'][mixes.indexOf(preset)]:a[0]===a[1]&&a[1]===a[2]?'Ketiga sinar sama kuat. Tambah kecerahannya sampai penuh.':'Amati warna di tengah saat kamu mengubah setiap sinar.';}
-    };
-    const mixes = [['Kuning',[100,100,0]],['Sian',[0,100,100]],['Magenta',[100,0,100]],['Gelap',[0,0,0]]];
-    pad.insertAdjacentHTML('beforeend','<div class="labPresets">'+mixes.map(([title],i)=>labButton('data-mix="'+i+'"',title)).join('')+'</div>');
-    bind(update,'%');update();
-    $$('[data-mix]',pad).forEach(button=>button.onclick=()=>{
-      const [,levels]=mixes[Number(button.dataset.mix)];
-      $$('input',pad).forEach((range,i)=>{range.value=levels[i];$('#num'+i).textContent=levels[i]+'%'});
-      update();
-    });
-  }else if(id==='tuas'){
-    task.textContent='Buat jembatan mendatar. Beban kiri 2 kg dan kanan 3 kg.';
-    stage.innerHTML=`<div class="beam19"><i>2 kg</i><i>3 kg</i></div><div class="pivot19"></div>`;
-    pad.innerHTML=range('Jarak kiri',1,6,2,0,' m')+range('Jarak kanan',1,6,4,1,' m');
-    const update=()=>{
-      const [a,b]=values(),d=3*b-2*a;
-      $('.beam19').style.transform='rotate('+Math.max(-18,Math.min(18,d*3))+'deg)';
-      $$('.beam19 i').forEach((e,i)=>e.style.left=50+(i?b:-a)*7+'%');
-      if(!d)finish('Seimbang! Kedua hasil kali sama dengan '+(2*a)+'.');
-      else{won=false;hint.classList.remove('solved');hint.textContent='Kiri 2 × '+a+' = '+(2*a)+' · Kanan 3 × '+b+' = '+3*b+'. Geser beban di sisi yang turun lebih dekat ke tengah.'}
-    };
-    pad.insertAdjacentHTML('beforeend','<div class="labPresets">'+['Kiri','Kanan'].map((side,i)=>[-1,1].map(delta=>
-      labButton('data-weight="'+i+'" data-step="'+delta+'"',side+(delta===1?' +1 m':' −1 m'))).join('')).join('')+'</div>');
-    bind(update,' m');update();
-    $$('[data-weight]',pad).forEach(button=>button.onclick=()=>{
-      const range=$('#drag'+button.dataset.weight);
-      range.value=Number(range.value)+Number(button.dataset.step);
-      range.dispatchEvent(new Event('input'));
-    });
-  }else if(id==='bola'){
-    task.textContent='Jatuhkan bola dari ketinggian yang sama di tiga tempat. Mana yang paling lambat?';
-    const seen=new Map();
-    stage.innerHTML='<div class="drop19"><div></div></div>';
-    pad.innerHTML=range('Tinggi',1,6,3,0,' m')+'<div class="actions">'+['Bumi','Bulan','Mars'].map((v,i)=>`<button class="btn soft" data-grav="${i}">${v}</button>`).join('')+'</div>';
-    const ball=$('.drop19>div'),names=['Bumi','Bulan','Mars'];
-    pad.insertAdjacentHTML('beforeend','<div class="gravityTimes">'+names.map(name=>'<div>'+name+'<b>—</b></div>').join('')+'</div>');
-    const times=$$('.gravityTimes b',pad);
-    const ready=()=>{times.forEach(el=>el.textContent='—');ball.getAnimations().forEach(a=>a.cancel());ball.style.bottom=values()[0]*13+'%';seen.clear();won=false;hint.classList.remove('solved');hint.textContent='Model tanpa hambatan udara. Ketuk nama tempat untuk menjatuhkan bola.'};
-    bind(ready);ready();
-    $$('[data-grav]').forEach((e,i)=>e.onclick=()=>{
-      const h=values()[0], t=Math.sqrt(2*h/[9.81,1.62,3.71][i]);
-      ball.getAnimations().forEach(a=>a.cancel());
-      const done=()=>{
-        if(!stage.isConnected)return;
-        times[i].textContent=t.toFixed(2).replace('.',',')+' dtk';
-        seen.set(i,names[i]+' '+t.toFixed(2).replace('.',',')+' dtk');
-        hint.textContent=[...seen.values()].join(' · ');
-        if(seen.size===3){if(won){hint.textContent+='. Gravitasi Bulan paling kecil.';return}finish(hint.textContent+'. Gravitasi Bulan paling kecil, jadi bola jatuh paling lambat.')}
+  const range = (title, min, max, value, key, unit = '') =>
+    `<label>${title} <output id="num${key}">${value}${unit}</output><input type="range" aria-label="${title}" id="drag${key}" min="${min}" max="${max}" value="${value}"></label>`;
+  const bind = (fn, unit = '') =>
+    $$('input', pad).forEach((el, i) => {
+      el.oninput = () => {
+        $('#num' + i).textContent = el.value + unit;
+        fn();
       };
-      if(calm()){ball.style.bottom='0%';done();return}
-      const frames=Array.from({length:41},(_,j)=>({bottom:(13*h*(1-(j/40)**2))+'%'}));
-      ball.animate(frames,{duration:t*1000,fill:'forwards'}).onfinish=done;
     });
-  }else if(id==='teman'){
-    const pool=shuffleCards(NEW_WORLDS.slice()).slice(0,6);
-    const deck=[...pool,...pool];
-    for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
-    task.textContent='Temukan enam pasang teman Koko. Tidak perlu terburu-buru.';
-    stage.innerHTML='<div class="pairs19">'+deck.map((w,i)=>`<button aria-label="Kartu ${i+1}"><span>${i+1}</span>${img('teman-'+w.id)}</button>`).join('')+'</div>';
-    let last=-1,busy=false,pairs=0,turns=0;
-    const cards=$$('.pairs19 button');
-    cards.forEach((b,i)=>b.onclick=()=>{
-      if(busy||b.disabled||i===last||!stage.isConnected)return;
-      b.classList.add('open');b.setAttribute('aria-label',deck[i].buddy);
-      if(last===-1){last=i;hint.textContent=deck[i].buddy+' muncul. Cari kembarannya.';return}
-      const j=last;last=-1; turns++;
-      if(deck[j].id===deck[i].id){
-        b.disabled=cards[j].disabled=true;pairs++;beep();
-        if(pairs===6)return finish('Enam pasangan ditemukan dalam '+turns+' giliran!');
-      }else{
-        busy=true;setTimeout(()=>{for(const k of [j,i]){cards[k].classList.remove('open');cards[k].setAttribute('aria-label','Kartu '+(k+1))}busy=false},900);
+  const values = () => $$('input', pad).map((v) => Number(v.value));
+
+  if (id === 'cahaya') {
+    const targets = [
+      ['Putih Terang', [100, 100, 100], 'Semua sinar penuh bergabung menjadi putih.'],
+      ['Kuning Cerah', [100, 100, 0], 'Merah dan hijau tanpa biru menghasilkan kuning.'],
+      ['Sian Laut', [0, 100, 100], 'Hijau dan biru menghasilkan sian.'],
+      ['Magenta Galaksi', [100, 0, 100], 'Merah dan biru menghasilkan magenta.'],
+    ];
+    let tIdx = 0;
+    stage.innerHTML = '<div class="light19"><i></i><i></i><i></i></div>';
+    pad.innerHTML =
+      `<div class="labPresets" id="rgbTargets">${targets.map(([n], i) => labButton(`data-t="${i}"`, n)).join('')}</div>` +
+      ['Merah', 'Hijau', 'Biru'].map((t, i) => range(t, 0, 100, i === 0 ? 100 : 35, i, '%')).join('');
+    const update = () => {
+      const a = values();
+      const [tName, goal, noteTxt] = targets[tIdx];
+      task.textContent = `Cocokkan warna target: ${tName} (R ${goal[0]}% · G ${goal[1]}% · B ${goal[2]}%).`;
+      $$('.light19 i').forEach((e, i) => (e.style.opacity = a[i] / 100));
+      $$('[data-t]', pad).forEach((b, i) => b.setAttribute('aria-pressed', String(i === tIdx)));
+      const match = goal.every((g, i) => Math.abs(a[i] - g) <= 5);
+      if (match) finish(`Cocok! ${tName} tercapai. ${noteTxt}`);
+      else {
+        hint.classList.remove('solved');
+        won = false;
+        hint.textContent = a.every((v) => !v)
+          ? 'Tanpa cahaya, panggung gelap.'
+          : `Saat ini R ${a[0]}% · G ${a[1]}% · B ${a[2]}%. Sesuaikan hingga mendekati target ${tName}.`;
       }
-      hint.textContent=pairs+'/6 pasang · '+turns+' giliran';
+    };
+    bind(update, '%');
+    $$('[data-t]', pad).forEach((b) => {
+      b.onclick = () => {
+        tIdx = Number(b.dataset.t);
+        won = false;
+        update();
+      };
     });
-  }else if(id==='robot'){
-    task.textContent='Susun panah agar Bip mencapai bintang. Hindari batu ungu!';
-    const walls=[1,5,7,10,12],moves=[],dirs=['↑','→','↓','←'];
-    stage.innerHTML='<div class="grid19">'+Array.from({length:16},(_,i)=>`<div class="${walls.includes(i)?'rock':''}">${i===15?img('bintang'):''}</div>`).join('')+img('teman-robotika','bip19')+'</div>';
-    pad.innerHTML='<div class="actions">'+dirs.map((d,i)=>`<button class="btn soft" aria-label="${['Atas','Kanan','Bawah','Kiri'][i]}" data-direction="${i}">${d}</button>`).join('')+'</div><div class="actions"><button class="btn soft" id="undo19">Hapus satu</button><button id="run19" class="btn primary">Jalankan</button></div>';
-    pad.before(hint);
-    const bip=$('.bip19'),set=i=>bip.style.transform=`translate(${i%4*100}%,${Math.floor(i/4)*100}%)`;
-    const show=()=>{set(0);hint.textContent=moves.map(d=>dirs[d]).join(' ')||'Ketuk panah untuk memberi perintah.'};
-    show();
-    $$('[data-direction]').forEach((b,i)=>b.onclick=()=>{if(moves.length<14)moves.push(i);show()});
-    $('#undo19').onclick=()=>{moves.pop();show()};
-    $('#run19').onclick=async()=>{
-      const controls=$$('button',pad);controls.forEach(b=>b.disabled=true);
-      set(0);let pos=0;
-      hint.textContent='Bip bergerak…';
-      for(const dir of moves){
-        if(!calm())await new Promise(r=>setTimeout(r,380));
-        if(!stage.isConnected)return;
-        const n=pos+[-4,1,4,-1][dir];
-        if(n<0||n>=16||walls.includes(n)||Math.abs(n%4-pos%4)>1){hint.textContent='Jalan tertutup. Hapus langkah terakhir atau mulai ulang.';break}
-        pos=n;set(n);
-        if(pos===15){finish('Paket sampai! Kamu baru saja membuat program untuk Bip.');return}
-      }
-      if(hint.textContent==='Bip bergerak…')hint.textContent='Belum sampai. Tambahkan panah lagi.';
-      controls.forEach(b=>b.disabled=false);
-    };
-  }else{
-    task.textContent='Sisakan tepat 4 liter di tabung besar. Air mengalir sampai tabung penuh atau kosong.';
-    let a=0,b=0,turn=0;
-    stage.innerHTML='<div class="jugs19"><div><i></i><b></b></div><div><i></i><b></b></div></div>';
-    const update=()=>{
-      $$('.jugs19>div').forEach((e,i)=>{const val=i?b:a,cap=i?3:5;$('i',e).style.height=val/cap*100+'%';$('b',e).textContent=val+' / '+cap+' L'});
-      if(a===4){finish('Tepat 4 liter dalam '+turn+' langkah!');$$('button',pad).forEach(b=>b.disabled=true)}
-      else hint.textContent='Langkah '+turn+' · Coba isi tabung besar, lalu tuang ke tabung kecil.';
-    };
-    const ops=[['Isi besar',()=>a=5],['Isi kecil',()=>b=3],['Besar → kecil',()=>{const v=Math.min(a,3-b);a-=v;b+=v}],['Kecil → besar',()=>{const v=Math.min(b,5-a);b-=v;a+=v}],['Kosongkan besar',()=>a=0],['Kosongkan kecil',()=>b=0]];
-    pad.className='jugActions';
-    for(const [name,op] of ops){
-      const btn=document.createElement('button');btn.className='btn soft';btn.textContent=name;pad.append(btn);
-      btn.onclick=()=>{const before=a+10*b;op();if(before!==a+10*b)turn++;update()};
-    }
     update();
+  } else if (id === 'tuas') {
+    const puzzles = [
+      { leftW: 2, rightW: 3, label: 'Level 1 · 2 kg vs 3 kg' },
+      { leftW: 4, rightW: 2, label: 'Level 2 · 4 kg vs 2 kg' },
+      { leftW: 3, rightW: 5, label: 'Level 3 · 3 kg vs 5 kg' },
+    ];
+    let pIdx = 0;
+    const renderBridge = () => {
+      const { leftW, rightW } = puzzles[pIdx];
+      won = false;
+      hint.classList.remove('solved');
+      task.textContent = `Seimbangkan jembatan! Beban kiri ${leftW} kg dan kanan ${rightW} kg.`;
+      stage.innerHTML = `<div class="beam19"><i>${leftW} kg</i><i>${rightW} kg</i></div><div class="pivot19"></div>`;
+      pad.innerHTML =
+        `<div class="labPresets">${puzzles.map((p, i) => labButton(`data-lv="${i}" aria-pressed="${i === pIdx}"`, p.label)).join('')}</div>` +
+        range('Jarak kiri', 1, 6, 2, 0, ' m') +
+        range('Jarak kanan', 1, 6, 4, 1, ' m') +
+        '<div class="labPresets">' +
+        ['Kiri', 'Kanan']
+          .map((side, i) =>
+            [-1, 1]
+              .map((delta) => labButton(`data-weight="${i}" data-step="${delta}"`, side + (delta === 1 ? ' +1 m' : ' −1 m')))
+              .join(''),
+          )
+          .join('') +
+        '</div>';
+      const update = () => {
+        const [a, b] = values(),
+          d = rightW * b - leftW * a;
+        $('.beam19').style.transform = 'rotate(' + Math.max(-18, Math.min(18, d * 2.4)) + 'deg)';
+        $$('.beam19 i').forEach((e, i) => (e.style.left = 50 + (i ? b : -a) * 7 + '%'));
+        if (!d) finish(`Seimbang! Kiri ${leftW} × ${a} = ${leftW * a} dan Kanan ${rightW} × ${b} = ${rightW * b}.`);
+        else {
+          won = false;
+          hint.classList.remove('solved');
+          hint.textContent = `Kiri ${leftW} × ${a} = ${leftW * a} · Kanan ${rightW} × ${b} = ${rightW * b}. Geser beban di sisi yang turun lebih dekat ke tengah.`;
+        }
+      };
+      bind(update, ' m');
+      $$('[data-lv]', pad).forEach((b) => {
+        b.onclick = () => {
+          pIdx = Number(b.dataset.lv);
+          renderBridge();
+        };
+      });
+      $$('[data-weight]', pad).forEach((button) => {
+        button.onclick = () => {
+          const r = $('#drag' + button.dataset.weight);
+          r.value = Math.max(1, Math.min(6, Number(r.value) + Number(button.dataset.step)));
+          r.dispatchEvent(new Event('input'));
+        };
+      });
+      update();
+    };
+    renderBridge();
+  } else if (id === 'bola') {
+    task.textContent = 'Jatuhkan tiga bola secara bersamaan di Bumi, Bulan, dan Mars! Mana yang paling lambat?';
+    const names = ['Bumi', 'Bulan', 'Mars'];
+    const gs = [9.81, 1.62, 3.71];
+    stage.innerHTML = `<div class="lb210Race">${names.map((n, i) => `<div class="lb210Lane"><span>${n}</span><div class="lb210Track"><i data-rball="${i}"></i></div><b data-rtime="${i}">—</b></div>`).join('')}</div>`;
+    pad.innerHTML =
+      range('Tinggi jatuh', 1, 20, 10, 0, ' m') +
+      '<div class="actions"><button type="button" class="btn primary" id="raceAll19">Jatuhkan Serentak!</button></div>';
+    const balls = $$('[data-rball]', stage);
+    const times = $$('[data-rtime]', stage);
+    const resetRace = () => {
+      // Bersihkan hasil lama tiap kali ketinggian berubah!
+      times.forEach((el) => (el.textContent = '—'));
+      balls.forEach((b) => {
+        b.getAnimations().forEach((a) => a.cancel());
+        b.style.top = '0%';
+      });
+      won = false;
+      hint.classList.remove('solved');
+      hint.textContent = 'Model tanpa hambatan udara. Tekan Jatuhkan Serentak untuk memulai balapan.';
+    };
+    bind(resetRace, ' m');
+    resetRace();
+    $('#raceAll19', pad).onclick = () => {
+      const h = values()[0];
+      let finished = 0;
+      const summary = [];
+      balls.forEach((b, i) => {
+        const t = Math.sqrt((2 * h) / gs[i]);
+        b.getAnimations().forEach((a) => a.cancel());
+        const done = () => {
+          if (!stage.isConnected) return;
+          const labelT = t.toFixed(2).replace('.', ',') + ' dtk';
+          times[i].textContent = labelT;
+          summary[i] = `${names[i]} ${labelT}`;
+          if (++finished === 3) {
+            finish(`Selesai (h = ${h} m): ${summary.join(' · ')}. Bulan paling lambat karena gravitasinya paling kecil (1,62 m/s²).`);
+          }
+        };
+        if (calm()) {
+          b.style.top = '82%';
+          done();
+          return;
+        }
+        const frames = Array.from({ length: 41 }, (_, j) => ({ top: 82 * (j / 40) ** 2 + '%' }));
+        b.animate(frames, { duration: Math.min(3200, t * 700), fill: 'forwards' }).onfinish = done;
+      });
+    };
+  } else if (id === 'teman') {
+    const pairSizes = [4, 6, 8, 12];
+    let targetPairs = 6;
+    const allPals = [...looks.map((l) => ({ id: l.id, buddy: l.pet })), ...NEW_WORLDS.map((w) => ({ id: w.id, buddy: w.buddy }))].filter(
+      (v, i, arr) => arr.findIndex((x) => x.id === v.id) === i,
+    );
+    const buildPairs = () => {
+      won = false;
+      hint.classList.remove('solved');
+      const pool = shuffleCards(allPals.slice()).slice(0, targetPairs);
+      const deck = shuffleCards([...pool, ...pool]);
+      task.textContent = `Temukan ${targetPairs} pasang teman Koko. Pilih tingkat kesulitan sesukamu.`;
+      pad.innerHTML = `<div class="labPresets" aria-label="Pilih jumlah pasangan">${pairSizes.map((n) => labButton(`data-psize="${n}" aria-pressed="${n === targetPairs}"`, `${n} pasang`)).join('')}</div>`;
+      stage.innerHTML = `<div class="pairs19 pairs-${targetPairs}">${deck.map((w, i) => `<button type="button" aria-label="Kartu ${i + 1}"><span>${i + 1}</span>${img('teman-' + w.id)}</button>`).join('')}</div>`;
+      $$('[data-psize]', pad).forEach((b) => {
+        b.onclick = () => {
+          targetPairs = Number(b.dataset.psize);
+          buildPairs();
+        };
+      });
+      let last = -1,
+        busy = false,
+        pairs = 0,
+        turns = 0;
+      const cards = $$('.pairs19 button', stage);
+      hint.textContent = `0/${targetPairs} pasang · 0 giliran`;
+      cards.forEach((b, i) => {
+        b.onclick = () => {
+          if (busy || b.disabled || i === last || !stage.isConnected) return;
+          b.classList.add('open');
+          b.setAttribute('aria-label', deck[i].buddy);
+          if (last === -1) {
+            last = i;
+            hint.textContent = deck[i].buddy + ' muncul. Cari kembarannya.';
+            return;
+          }
+          const j = last;
+          last = -1;
+          turns++;
+          if (deck[j].id === deck[i].id) {
+            b.disabled = cards[j].disabled = true;
+            pairs++;
+            beep();
+            if (pairs === targetPairs) return finish(`${targetPairs} pasangan ditemukan dalam ${turns} giliran!`);
+          } else {
+            busy = true;
+            setTimeout(() => {
+              for (const k of [j, i]) {
+                cards[k].classList.remove('open');
+                cards[k].setAttribute('aria-label', 'Kartu ' + (k + 1));
+              }
+              busy = false;
+            }, 820);
+          }
+          hint.textContent = `${pairs}/${targetPairs} pasang · ${turns} giliran`;
+        };
+      });
+    };
+    buildPairs();
+  } else if (id === 'robot') {
+    const levels = [
+      { name: 'Level 1', walls: [1, 5, 7, 10, 12], best: 6 },
+      { name: 'Level 2', walls: [2, 4, 6, 9, 13], best: 6 },
+    ];
+    let lv = 0;
+    const dirs = ['↑', '→', '↓', '←'];
+    const dirNames = ['Atas', 'Kanan', 'Bawah', 'Kiri'];
+    const renderRobot = () => {
+      const { walls, best } = levels[lv];
+      const moves = [];
+      let mult = 1;
+      won = false;
+      hint.classList.remove('solved');
+      task.textContent = `Susun perintah (boleh pakai ulang 2×/3×) agar Bip mencapai bintang! Jalur terpendek: ${best} langkah.`;
+      stage.innerHTML =
+        '<div class="grid19">' +
+        Array.from({ length: 16 }, (_, i) => `<div class="${walls.includes(i) ? 'rock' : ''}">${i === 15 ? img('bintang') : ''}</div>`).join('') +
+        img('teman-robotika', 'bip19') +
+        '</div>';
+      pad.innerHTML =
+        `<div class="labPresets">${levels.map((l, i) => labButton(`data-rlv="${i}" aria-pressed="${i === lv}"`, l.name)).join('')} ${[1, 2, 3].map((m) => labButton(`data-rmult="${m}" aria-pressed="${m === mult}"`, m === 1 ? '1×' : `Ulang ${m}×`)).join('')}</div>` +
+        '<div class="actions">' +
+        dirs.map((d, i) => `<button type="button" class="btn soft" aria-label="${dirNames[i]}" data-direction="${i}">${d}</button>`).join('') +
+        '</div><div class="actions"><button type="button" class="btn soft" id="undo19">Hapus satu</button><button type="button" id="run19" class="btn primary">Jalankan</button></div>';
+      pad.before(hint);
+      const bip = $('.bip19', stage),
+        set = (i) => (bip.style.transform = `translate(${(i % 4) * 100}%,${Math.floor(i / 4) * 100}%)`);
+      const expand = () => moves.flatMap((m) => Array(m.count).fill(m.dir));
+      const show = () => {
+        set(0);
+        const totalSteps = expand().length;
+        hint.textContent =
+          moves.map((m) => (m.count > 1 ? `${m.count}×${dirs[m.dir]}` : dirs[m.dir])).join(' ') +
+            (totalSteps ? ` (${totalSteps} langkah)` : '') || 'Ketuk panah atau Ulang 2×/3× untuk menyusun program Bip.';
+      };
+      show();
+      $$('[data-rlv]', pad).forEach((b) => {
+        b.onclick = () => {
+          lv = Number(b.dataset.rlv);
+          renderRobot();
+        };
+      });
+      $$('[data-rmult]', pad).forEach((b) => {
+        b.onclick = () => {
+          mult = Number(b.dataset.rmult);
+          $$('[data-rmult]', pad).forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.rmult) === mult)));
+        };
+      });
+      $$('[data-direction]', pad).forEach((b, i) => {
+        b.onclick = () => {
+          if (expand().length + mult <= 16) moves.push({ dir: i, count: mult });
+          show();
+        };
+      });
+      $('#undo19', pad).onclick = () => {
+        moves.pop();
+        show();
+      };
+      $('#run19', pad).onclick = async () => {
+        const controls = $$('button', pad);
+        controls.forEach((b) => (b.disabled = true));
+        set(0);
+        let pos = 0;
+        const steps = expand();
+        hint.textContent = 'Bip bergerak…';
+        for (const dir of steps) {
+          if (!calm()) await new Promise((r) => setTimeout(r, 320));
+          if (!stage.isConnected) return;
+          const n = pos + [-4, 1, 4, -1][dir];
+          if (n < 0 || n >= 16 || walls.includes(n) || Math.abs((n % 4) - (pos % 4)) > 1) {
+            hint.textContent = 'Jalan tertutup batu! Hapus langkah terakhir atau mulai ulang.';
+            break;
+          }
+          pos = n;
+          set(n);
+          if (pos === 15) {
+            const bonus = steps.length <= best ? ' Hebat, jalur terpendek!' : ` (${steps.length} langkah · terpendek ${best}).`;
+            finish('Paket sampai!' + bonus);
+            controls.forEach((b) => (b.disabled = false));
+            return;
+          }
+        }
+        if (hint.textContent === 'Bip bergerak…') hint.textContent = 'Belum sampai bintang. Tambahkan perintah lagi.';
+        controls.forEach((b) => (b.disabled = false));
+      };
+    };
+    renderRobot();
+  } else {
+    const puzzles = [
+      { capA: 5, capB: 3, goal: 4, label: '5 L & 3 L → 4 L' },
+      { capA: 7, capB: 4, goal: 6, label: '7 L & 4 L → 6 L' },
+      { capA: 8, capB: 5, goal: 2, label: '8 L & 5 L → 2 L' },
+    ];
+    let pIdx = 0;
+    const renderJugs = () => {
+      const { capA, capB, goal } = puzzles[pIdx];
+      let a = 0,
+        b = 0,
+        turn = 0;
+      won = false;
+      hint.classList.remove('solved');
+      task.textContent = `Sisakan tepat ${goal} liter di tabung besar (${capA} L) memakai tabung kecil (${capB} L).`;
+      stage.innerHTML = '<div class="jugs19"><div><i></i><b></b></div><div><i></i><b></b></div></div>';
+      pad.innerHTML = `<div class="labPresets">${puzzles.map((p, i) => labButton(`data-jp="${i}" aria-pressed="${i === pIdx}"`, p.label)).join('')}</div><div class="jugActions" id="jugOps19"></div>`;
+      $$('[data-jp]', pad).forEach((btn) => {
+        btn.onclick = () => {
+          pIdx = Number(btn.dataset.jp);
+          renderJugs();
+        };
+      });
+      const update = () => {
+        $$('.jugs19>div', stage).forEach((e, i) => {
+          const val = i ? b : a,
+            cap = i ? capB : capA;
+          $('i', e).style.height = (val / cap) * 100 + '%';
+          $('b', e).textContent = `${val} / ${cap} L`;
+        });
+        if (a === goal) {
+          finish(`Tepat ${goal} liter di tabung besar dalam ${turn} langkah!`);
+          $$('#jugOps19 button', pad).forEach((btn) => (btn.disabled = true));
+        } else {
+          hint.textContent = `Langkah ${turn} · Target ${goal} L pada tabung ${capA} L.`;
+        }
+      };
+      const ops = [
+        [`Isi ${capA} L`, () => (a = capA)],
+        [`Isi ${capB} L`, () => (b = capB)],
+        ['Besar → kecil', () => { const v = Math.min(a, capB - b); a -= v; b += v; }],
+        ['Kecil → besar', () => { const v = Math.min(b, capA - a); b -= v; a += v; }],
+        ['Kosongkan besar', () => (a = 0)],
+        ['Kosongkan kecil', () => (b = 0)],
+      ];
+      const opHost = $('#jugOps19', pad);
+      for (const [labelOp, op] of ops) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn soft';
+        btn.textContent = labelOp;
+        opHost.append(btn);
+        btn.onclick = () => {
+          const before = a * 100 + b;
+          op();
+          if (before !== a * 100 + b) turn++;
+          update();
+        };
+      }
+      update();
+    };
+    renderJugs();
   }
 }
+
+// js/labs210/catalog.js
+// Single public catalogue shared by the gallery, the studio and the integration adapter.
+// Each field = key:label:min:max:initial[:step] OR key:label:choice1/choice2/...
+(() => {
+  const rows = [
+    [
+      'paud-warna',
+      'Cahaya RGB',
+      'Sains',
+      'Satukan tiga berkas cahaya.',
+      'r:Merah:0:255:240|g:Hijau:0:255:185|b:Biru:0:255:65',
+    ],
+    [
+      'paud-cat',
+      'Campur Cat',
+      'Seni',
+      'Aduk dua warna di palet.',
+      'a:Cat pertama:Kuning/Merah/Biru|b:Cat kedua:Biru/Kuning/Merah|mix:Campuran (%):0:100:50',
+    ],
+    [
+      'paud-bentuk',
+      'Bentuk dan Pola',
+      'Matematika',
+      'Temukan keping berikutnya.',
+      'pattern:Pola:AB/AAB/ABB/ABC|piece:Keping:Bintang/Bulat/Kotak/Oval/Persegi panjang/Segitiga',
+    ],
+    [
+      'paud-timbang',
+      'Berat dan Ringan',
+      'Sains',
+      'Seimbangkan dua keranjang apel.',
+      'left:Apel kiri:0:5:2|right:Apel kanan:0:5:3',
+    ],
+    ['paud-jam', 'Sehari Bersama Koko', 'Tubuh', 'Coba cari waktu sarapan.', 'hour:Pukul:0:23:7'],
+    [
+      'paud-magnet',
+      'Benda yang Menempel',
+      'Sains',
+      'Dekatkan magnet ke benda.',
+      'item:Benda:Klip/Kayu/Paku/Karet|distance:Jarak:0:100:60',
+    ],
+    [
+      'paud-hitung',
+      'Berhitung Bersama',
+      'Matematika',
+      'Bagikan apel ke beberapa keranjang.',
+      'count:Apel:1:20:12|groups:Keranjang:1:5:3',
+    ],
+    [
+      'paud-tanaman',
+      'Kebun Kecil',
+      'Alam',
+      'Amati biji menjadi tanaman.',
+      'day:Hari:0:30:12|water:Air:0:10:6|light:Cahaya:0:10:7',
+    ],
+
+    [
+      'sd-magnet',
+      'Kutub Magnet',
+      'Sains',
+      'Balik magnet dan amati arahnya.',
+      'poles:Kutub berhadapan:U–S/U–U/S–S|distance:Jarak:0:100:45',
+    ],
+    [
+      'sd-jam',
+      'Jam Dua Bahasa',
+      'Matematika',
+      'Putar jarum sampai ke menit tujuan.',
+      'hour:Jam:0:23:8|minute:Menit:0:59:17|format:Format:24 jam/12 jam',
+    ],
+    [
+      'sd-listrik',
+      'Seri dan Paralel',
+      'Sains',
+      'Uji dua lampu dengan sakelar.',
+      'wiring:Rangkaian:Seri/Paralel|power:Sakelar:Tutup/Buka|bulb:Lampu kedua:Utuh/Putus',
+    ],
+    [
+      'sd-pecahan',
+      'Pecahan Kue',
+      'Matematika',
+      'Bagi kue dan pilih potongannya.',
+      'parts:Jumlah potongan:2:12:6|taken:Diambil:0:12:2',
+    ],
+    [
+      'sd-takaran',
+      'Takaran Dapur',
+      'Matematika',
+      'Tuang air dan baca skalanya.',
+      'volume:Isi (ml):0:1000:375:5|spoon:Sendok (ml):5:30:15:5',
+    ],
+    [
+      'sd-nilai',
+      'Nilai Tempat',
+      'Matematika',
+      'Susun keping satuan hingga ratusan.',
+      'number:Bilangan:0:999:234',
+    ],
+    [
+      'sd-jaring',
+      'Jaring-Jaring',
+      'Matematika',
+      'Buka kubus atau balok di ruang 3D.',
+      'shape:Bentuk:Kubus/Balok|width:Panjang:1:20:8|depth:Lebar:1:20:5|height:Tinggi:1:20:6|fold:Terbuka (%):0:100:42',
+    ],
+    [
+      'sd-gerhana',
+      'Gerhana',
+      'Alam',
+      'Sejajarkan Matahari, Bumi, dan Bulan.',
+      'kind:Peristiwa:Matahari/Bulan|offset:Pergeseran:-60:60:0',
+    ],
+    [
+      'sd-gravitasi',
+      'Jatuh Bebas',
+      'Sains',
+      'Bandingkan tiga tempat tanpa udara.',
+      'height:Ketinggian (m):1:50:10|time:Waktu (detik):0:8:1:0.05',
+    ],
+    ['sd-ekosistem', 'Rantai Makanan', 'Alam', 'Ikuti perjalanan energi di sawah.', 'step:Tingkat:1:4:3'],
+    [
+      'sd-gizi',
+      'Isi Piringku',
+      'Tubuh',
+      'Susun empat kelompok makanan.',
+      'staple:Pokok:Nasi/Jagung/Kentang/Singkong/Sagu/Kosong|veg:Sayur:Brokoli/Wortel/Bayam/Kangkung/Kosong|protein:Lauk:Telur/Ikan/Ayam/Tahu/Tempe/Kosong|fruit:Buah:Jeruk/Pisang/Pepaya/Semangka/Kosong',
+    ],
+    [
+      'sd-indra',
+      'Pancaindra',
+      'Tubuh',
+      'Kenali lima indra dan fungsinya.',
+      'sense:Indra:Mata/Telinga/Hidung/Lidah/Kulit',
+    ],
+    [
+      'sd-sehat',
+      'Kebiasaan Sehat',
+      'Tubuh',
+      'Ikuti urutan mencuci tangan.',
+      'step:Langkah:Basahi/Sabuni/Gosok/Bilas/Keringkan',
+    ],
+    [
+      'sd-wujud',
+      'Perubahan Wujud',
+      'Sains',
+      'Amati susunan partikel materi.',
+      'phase:Wujud:Padat/Cair/Gas|energy:Gerak partikel:1:10:5',
+    ],
+    [
+      'sd-datar',
+      'Bangun Datar dan Sudut',
+      'Matematika',
+      'Geser titik dan ukur sisi bangun.',
+      'shape:Bentuk:Segitiga/Persegi/Persegi panjang/Lingkaran/Setengah lingkaran/Jajar genjang/Trapesium/Belah ketupat/Layang-layang/Segi lima/Segi enam/Gabungan|width:Alas:2:16:10|height:Tinggi:2:12:7|x:Puncak:0:16:4',
+    ],
+    [
+      'sd-cerna',
+      'Perjalanan Makanan',
+      'Tubuh',
+      'Telusuri jalur makanan di tubuh.',
+      'step:Bagian:Mulut/Kerongkongan/Lambung/Usus halus/Usus besar/Rektum',
+    ],
+    [
+      'sd-surya',
+      'Tata Surya 3D',
+      'Alam',
+      'Jelajahi orbit delapan planet.',
+      'planet:Planet:Bumi/Merkurius/Venus/Mars/Jupiter/Saturnus/Uranus/Neptunus|speed:Kecepatan:0:10:2',
+    ],
+    [
+      'sd-napas',
+      'Cara Kita Bernapas',
+      'Tubuh',
+      'Gerakkan paru-paru dan diafragma.',
+      'air:Tarik napas (%):0:100:60|zoom:Tampilan:Paru-paru/Alveolus',
+    ],
+    [
+      'sd-air',
+      'Siklus Air',
+      'Alam',
+      'Ikuti satu tetes air kembali ke laut.',
+      'stage:Tahap:Penguapan/Pengembunan/Hujan/Peresapan/Aliran',
+    ],
+    [
+      'sd-peta',
+      'Jelajah Indonesia',
+      'Nusantara',
+      'Jelajahi pulau dan zona waktu.',
+      'region:Wilayah:Sumatra/Jawa/Kalimantan/Sulawesi/Bali dan Nusa Tenggara/Maluku/Papua',
+    ],
+    [
+      'sd-budaya',
+      'Budaya Nusantara',
+      'Nusantara',
+      'Jelajahi rumah dan tradisi daerah.',
+      'region:Daerah:Sumatera Barat/Jawa Tengah/Papua/Sulawesi Selatan/Kalimantan Tengah',
+    ],
+    [
+      'sd-foto',
+      'Fotosintesis',
+      'Alam',
+      'Ikuti air, cahaya, dan gas pada daun.',
+      'light:Cahaya:0:10:8|water:Air:0:10:7',
+    ],
+
+    [
+      'smp-asam-basa',
+      'Asam, Basa, dan pH',
+      'Sains',
+      'Amati warna indikator universal.',
+      'ph:pH:0:14:4:0.5|drop:Tetes:0:5:3',
+    ],
+    [
+      'smp-ruang',
+      'Geometri 3D',
+      'Matematika',
+      'Putar, ukur, dan belah bangun ruang.',
+      'shape:Bentuk:Tabung/Kerucut/Bola/Setengah bola/Kubus/Balok/Prisma 3/Prisma 5/Prisma 6/Limas 3/Limas 4/Limas 5/Limas 6/Kerucut terpancung/Tabung berongga|radius:Jari-jari:1:20:7|height:Tinggi:1:30:20|width:Panjang:1:30:12|depth:Lebar:1:30:8|inner:Radius kedua:0.5:19:3:0.5|piMode:Nilai π:3,14/22÷7|fold:Terbuka (%):0:100:0|fill:Isi (%):0:100:0|prismBaseMode:Alas prisma:beraturan/siku-siku|triHeight:Tinggi segitiga:1:30:6:0.5|experiment:Percobaan:Model/Gabungan/Berlubang/Perbandingan/Pemotongan/Irisan/Kapasitas|section:Ketinggian irisan (%):1:99:50|other:Bentuk pembanding:Kerucut/Tabung/Bola/Setengah bola/Kubus/Balok/Prisma 3/Prisma 5/Prisma 6/Limas 3/Limas 4/Limas 5/Limas 6/Kerucut terpancung/Tabung berongga',
+    ],
+    [
+      'smp-denah',
+      'Studio Denah',
+      'Matematika',
+      'Buat ruang dan lihat dalam 3D.',
+      'view:Tampilan:Denah/Bangunan|width:Panjang (m):2:20:8|depth:Lebar (m):2:20:5|scale:Skala 1 banding:10:1000:100:10|wallHeight:Tinggi dinding (m):2:6:3:0.5|x:Posisi X (%):0:100:60|y:Posisi Y (%):0:100:50|furniture:Perabot:Meja/Kursi/Tempat tidur|door:Posisi pintu (%):0:100:80|window:Posisi jendela (%):0:100:40',
+    ],
+    [
+      'smp-jantung',
+      'Detak Jantung',
+      'Tubuh',
+      'Amati denyut dan pemulihan.',
+      'bpm:Denyut per menit:50:180:90',
+    ],
+    [
+      'smp-energi',
+      'Energi Tubuh',
+      'Tubuh',
+      'Bandingkan energi pada tokoh rekaan.',
+      'input:Energi masuk (kkal):0:500:250:5|output:Energi terpakai (kkal):0:500:180:5',
+    ],
+    [
+      'smp-tuas',
+      'Tuas dan Momen Gaya',
+      'Sains',
+      'Geser titik tumpu sampai seimbang.',
+      'kind:Jenis:I/II/III|pivot:Titik tumpu:1:9:5|load:Beban (N):1:20:8|force:Kuasa (N):1:20:6',
+    ],
+    [
+      'smp-ohm',
+      'Hukum Ohm',
+      'Sains',
+      'Uji tegangan dan hambatan.',
+      'voltage:Tegangan (V):0:24:9|resistance:Hambatan R₁ (Ω):1:100:15|r2:Hambatan R₂ (Ω):1:100:10|circuitMode:Rangkaian:tunggal/seri/paralel',
+    ],
+    [
+      'smp-forensik-detektif',
+      'Detektif Bukti',
+      'Sains',
+      'Periksa benda dan catat petunjuk.',
+      'clue:Bukti:Massa/Volume/Noda/Waktu|mass:Massa (g):1:200:84|volume:Volume (ml):1:100:42|ph:pH:0:14:6|hour:Jam:0:23:10|minute:Menit:0:59:23',
+    ],
+    ['smp-suhu', 'Suhu dan Termometer', 'Sains', 'Bandingkan empat skala suhu.', 'temp:Suhu (°C):-50:150:27'],
+    [
+      'smp-aljabar',
+      'Aljabar dan Persamaan',
+      'Matematika',
+      'Seimbangkan kedua ruas persamaan.',
+      'a:Koefisien:1:5:2|b:Konstanta:0:9:3|rhs:Ruas kanan:1:30:11|x:Nilai x:0:12:3',
+    ],
+    [
+      'smp-optik',
+      'Cahaya, Cermin, dan Lensa',
+      'Sains',
+      'Arahkan sinar dan perhatikan jalurnya.',
+      'mode:Alat:Cermin datar/Lensa cembung/Lensa cekung/Prisma|angle:Sudut datang:0:75:35|focus:Fokus:40:125:80',
+    ],
+    [
+      'smp-statistik',
+      'Statistika dan Diagram',
+      'Matematika',
+      'Ubah data dan amati diagram.',
+      'a:A:0:20:6|b:B:0:20:12|c:C:0:20:8|d:D:0:20:15|e:E:0:20:9',
+    ],
+    [
+      'smp-peluang',
+      'Peluang',
+      'Matematika',
+      'Bandingkan hasil lemparan.',
+      'kind:Benda:Dadu/Koin|face:Hasil:1:6:4',
+    ],
+    [
+      'smp-koordinat',
+      'Koordinat dan Transformasi',
+      'Matematika',
+      'Pindahkan titik pada bidang Kartesius.',
+      'x:X:-8:8:4|y:Y:-5:5:3|mode:Transformasi:Refleksi X/Refleksi Y/Rotasi 180°/Translasi kanan 1',
+    ],
+    [
+      'smp-bunyi',
+      'Bunyi dan Gelombang',
+      'Sains',
+      'Ubah frekuensi dan amplitudo.',
+      'frequency:Frekuensi (Hz):100:1000:440:10|amplitude:Amplitudo:0:100:55',
+    ],
+  ];
+  const labs = rows.map(([id, title, category, description, params]) => {
+    const fields = params.split('|').map((raw) => {
+      const [key, label, a, b, v, inc] = raw.split(':');
+      if (b === undefined) {
+        const options = a.split('/').map((s) => s.replace('÷', '/'));
+        return { key, label, options, value: options[0] };
+      }
+      return { key, label, min: +a, max: +b, value: +v, step: +inc || 1 };
+    });
+    return {
+      id,
+      level: id.split('-')[0],
+      title,
+      category,
+      description,
+      fields,
+      defaults: Object.fromEntries(fields.map((f) => [f.key, f.value])),
+    };
+  });
+  globalThis.KokoLab210 = { labs };
+})();
+
+// js/labs210/art.js
+// Indonesia outline, Natural Earth 1:50m, public domain.
+(() => {
+  const K = globalThis.KokoLab210;
+  const islands =
+    'M44,96 46,99 47,100 48,101 48,102 48,105 47,105 46,105 45,103 44,102 43,102 43,100 42,99 40,97 41,97 42,96 43,96 44,96ZM61,129 60,129 58,128 57,127 57,126 55,124 55,123 56,121 58,120 58,121 59,122 60,123 60,124 60,125 61,127 62,127 62,128 61,129ZM235,197 234,199 235,200 233,200 232,200 231,200 229,200 228,199 228,198 228,199 229,199 230,198 230,197 230,195 231,194 232,193 233,193 235,194 236,194 236,195 235,197ZM223,193 224,193 226,195 225,196 222,197 222,198 221,199 220,199 220,198 220,197 219,196 217,195 216,195 215,195 215,194 214,194 214,193 214,192 215,192 217,193 218,193 219,193 221,192 222,192 223,193ZM129,128 130,128 130,129 131,130 131,133 133,136 137,137 136,137 136,138 135,140 136,141 136,142 135,142 134,142 134,141 133,141 132,140 130,140 129,139 128,138 128,137 128,136 128,135 127,134 127,133 126,132 125,132 122,132 121,132 120,131 121,130 122,130 123,129 123,128 123,127 124,127 125,126 125,127 126,128 127,128 126,126 127,126 128,126 129,126 129,127 129,128ZM301,157 301,159 300,158 299,159 299,160 299,161 299,162 299,163 300,163 301,164 300,165 299,165 298,165 298,166 298,167 297,168 296,167 296,168 295,168 295,166 295,165 296,164 297,163 297,162 297,161 297,160 297,159 298,157 298,155 299,155 300,155 301,157ZM295,164 295,165 294,165 293,164 293,165 292,165 292,164 292,162 293,162 293,161 292,159 293,159 294,158 296,157 296,158 297,160 295,162 295,164ZM152,74 151,74 150,74 151,73 150,72 149,72 149,71 151,69 152,69 153,71 153,72 153,73 152,74ZM151,141 151,142 150,143 149,143 148,142 147,142 147,143 146,143 145,143 145,142 145,141 145,140 145,139 145,138 146,137 147,136 148,137 150,137 151,138 152,139 151,141ZM423,118 425,118 426,118 427,118 428,118 430,120 431,121 432,122 433,122 432,123 431,123 430,123 429,123 428,123 427,122 427,121 426,119 425,120 424,119 423,119 423,118ZM424,127 428,127 429,127 431,128 433,128 436,128 437,129 438,129 436,129 435,130 434,130 432,130 431,130 429,129 428,129 424,128 424,127ZM377,111 379,111 382,112 382,113 382,114 382,115 381,115 381,114 380,114 379,115 378,114 377,113 376,112 375,112 376,113 377,114 378,114 378,115 377,115 376,115 376,114 375,114 375,115 374,114 372,114 371,113 372,113 372,112 373,112 374,112 375,111 376,111 377,111ZM354,90 352,91 352,90 351,88 352,86 354,85 355,85 356,86 355,89 354,90ZM351,128 350,128 348,128 346,128 345,128 344,128 343,127 344,126 345,125 345,124 346,125 348,125 349,126 350,127 351,128ZM330,136 329,136 329,135 328,134 328,133 328,132 328,131 329,131 329,133 330,135 330,136ZM329,129 332,129 332,130 329,130 327,130 324,130 323,130 323,129 324,129 326,129 329,129ZM319,128 320,128 321,128 321,129 322,129 322,130 320,130 319,130 317,130 315,131 314,131 313,131 312,130 313,128 314,127 316,127 319,128ZM382,191 381,191 380,191 380,190 380,189 380,188 381,188 381,187 382,186 382,185 383,184 384,184 384,183 385,182 386,182 386,183 385,184 386,185 385,187 385,188 384,188 384,189 383,190 382,190 382,191ZM337,188 336,189 335,189 334,190 334,191 332,190 331,190 330,190 329,190 327,191 327,190 327,189 329,188 330,188 331,188 333,188 334,187 335,187 336,188 337,188ZM315,192 315,193 316,193 317,193 318,193 320,193 320,194 320,195 313,195 313,194 313,193 314,192 315,192ZM379,124 377,124 376,123 376,122 376,121 378,120 379,120 380,121 379,123 379,124ZM34,59 35,59 37,58 39,58 40,59 41,59 44,59 45,59 46,61 48,62 49,63 49,64 49,65 51,67 52,68 51,69 52,70 54,71 56,72 56,73 57,73 58,74 61,75 64,78 66,79 68,81 69,82 69,83 70,85 72,86 73,87 73,88 74,88 74,89 75,90 76,90 77,91 78,92 78,90 77,90 77,89 78,88 79,88 81,90 82,91 83,92 83,93 84,94 85,94 86,94 87,95 89,97 90,97 91,98 91,100 91,101 93,103 94,103 95,104 97,104 98,104 99,105 100,106 99,107 97,108 94,109 97,109 98,108 99,108 100,107 102,106 103,106 104,106 105,107 106,108 106,109 107,111 106,111 105,112 103,113 103,114 103,115 104,115 104,116 103,116 103,117 104,119 105,119 106,120 108,121 110,121 111,122 112,122 113,121 113,122 113,124 113,125 114,127 114,128 114,129 115,130 116,131 117,131 117,132 117,133 117,134 116,135 115,135 115,136 116,137 118,135 119,135 122,135 123,135 124,135 125,136 128,140 129,142 130,143 129,144 128,145 128,146 127,147 128,148 128,149 128,150 127,152 127,153 128,157 128,158 128,159 128,161 127,168 126,169 125,169 125,168 124,168 122,166 122,167 120,168 119,168 118,168 115,166 115,167 116,169 116,170 115,170 114,169 113,168 111,166 110,165 107,162 107,161 103,159 102,159 101,158 100,157 98,156 94,153 93,151 91,148 90,147 87,145 85,143 83,140 83,139 82,138 81,138 80,137 78,134 78,133 77,132 78,130 74,124 73,122 72,119 70,117 69,116 68,115 68,114 66,111 65,110 62,109 61,108 61,107 60,106 60,104 58,101 57,96 56,94 55,92 50,89 49,89 48,88 47,88 46,87 46,86 45,84 45,83 43,81 42,80 41,79 41,78 39,75 38,74 37,74 34,73 33,73 32,71 31,70 29,68 25,64 24,63 23,62 23,61 21,58 21,57 21,56 21,55 22,55 23,55 24,55 25,55 26,55 27,56 29,57 30,58 32,58 34,59ZM297,197 295,197 295,198 294,198 293,198 292,198 291,198 290,198 287,200 286,200 285,200 285,199 284,199 283,199 282,200 281,200 280,200 279,200 277,199 275,199 272,199 270,199 269,199 268,200 268,199 267,199 267,198 267,197 267,196 268,196 268,195 269,195 270,195 271,194 273,194 273,193 274,194 275,193 276,194 277,194 278,194 279,195 280,195 282,196 283,197 284,197 285,196 286,196 288,196 289,196 290,196 292,197 293,197 294,197 294,196 295,195 297,195 298,194 298,193 297,193 297,192 298,192 299,193 299,194 299,195 298,195 297,196 297,197ZM269,205 270,205 271,206 272,207 273,208 273,207 274,208 275,208 275,209 276,210 277,211 277,212 276,213 275,213 273,214 272,213 270,213 270,212 269,211 268,211 267,210 265,209 264,209 263,209 260,208 259,208 259,207 259,206 259,205 261,205 262,205 263,205 265,205 267,205 268,205 268,204 269,204 269,205ZM251,194 252,195 253,194 254,194 255,194 256,194 256,195 256,194 257,194 258,194 259,194 259,196 259,197 260,197 260,198 259,198 258,198 257,198 256,198 257,199 256,199 254,200 253,200 253,199 253,198 251,199 250,200 248,200 247,200 246,200 244,201 243,201 242,201 241,201 241,202 240,202 239,202 238,201 237,201 237,200 237,199 237,198 237,197 237,196 238,196 239,196 240,195 241,195 243,195 245,195 245,196 246,197 247,198 248,198 249,198 250,198 251,198 251,197 251,196 250,196 249,196 247,194 246,193 247,192 248,192 250,192 251,193 251,194ZM318,101 316,103 315,104 314,105 313,106 313,107 312,107 311,107 310,107 307,108 305,108 304,108 302,108 301,107 300,106 299,106 298,106 292,106 290,106 287,107 286,106 285,106 284,106 283,106 279,107 278,107 276,106 275,106 274,106 272,107 271,108 270,109 270,111 269,112 269,113 269,114 269,115 270,117 271,120 272,120 273,121 274,121 275,124 276,125 277,125 278,125 279,125 280,124 281,123 282,122 283,120 284,120 285,119 286,120 288,120 289,120 290,120 290,119 291,119 292,119 294,119 296,119 298,119 298,118 297,118 298,117 299,117 301,117 302,117 303,117 303,118 303,119 303,121 302,121 301,121 301,120 299,120 298,120 297,121 296,122 296,123 294,124 292,126 292,127 291,127 288,128 287,129 286,130 285,130 284,130 283,129 283,130 282,130 283,131 284,131 285,133 286,133 287,133 287,134 289,136 289,138 290,138 292,140 292,141 292,142 293,142 293,143 292,144 292,145 292,146 292,147 292,148 293,148 294,150 295,150 295,151 296,152 297,152 298,152 298,153 298,154 298,155 297,155 296,154 296,155 295,155 294,155 291,156 290,156 290,157 290,158 290,159 289,159 288,159 286,159 285,159 284,158 284,157 284,154 285,153 285,152 284,151 283,151 282,150 278,147 278,146 278,145 279,143 280,143 280,141 280,140 280,139 279,138 278,137 277,137 276,138 274,138 272,140 272,142 272,143 273,143 273,144 273,148 273,150 273,152 273,155 273,157 273,158 272,161 272,162 273,165 273,166 273,167 272,166 271,167 270,167 269,167 268,167 267,168 266,168 265,167 264,166 263,165 263,164 263,163 263,162 264,160 264,158 264,157 265,156 265,155 265,151 264,149 264,148 264,147 264,146 263,146 261,146 259,146 258,146 258,145 257,144 257,143 257,141 258,140 257,140 257,139 257,138 258,138 258,137 259,137 260,136 260,135 260,134 261,132 261,131 262,130 262,129 262,128 262,127 262,126 262,125 263,123 264,120 266,118 267,119 267,120 267,119 267,118 267,116 266,112 267,112 267,111 268,111 267,109 268,107 269,106 269,105 270,104 271,103 271,102 272,101 273,102 273,103 274,103 275,102 276,102 276,101 277,101 277,100 278,98 279,98 280,98 281,98 282,99 283,98 283,99 284,99 284,100 285,100 288,100 290,101 293,101 294,101 296,102 297,102 297,103 298,103 299,102 300,102 302,102 307,103 308,102 312,101 313,99 314,99 315,98 315,97 316,97 317,96 318,95 318,94 319,94 320,94 321,95 321,96 320,97 319,99 319,100 318,101ZM143,171 144,172 145,173 146,173 147,173 148,173 149,174 150,174 151,174 152,174 153,175 154,176 155,178 156,179 157,179 158,179 159,179 162,180 163,180 164,179 165,179 167,180 168,180 170,180 171,180 172,180 173,180 174,180 175,179 175,178 176,177 176,176 177,175 179,175 179,176 181,178 182,178 183,178 184,178 184,177 185,178 186,178 186,179 189,179 190,180 192,180 193,180 194,180 195,182 195,183 197,184 197,185 197,187 199,188 201,188 204,188 206,188 208,188 209,187 210,187 213,189 213,190 213,191 213,194 213,195 213,197 214,197 215,198 215,199 214,198 213,198 212,197 211,197 208,197 206,196 202,194 200,194 199,194 198,195 197,195 196,195 195,195 193,195 190,194 184,194 182,194 180,193 177,193 175,192 169,190 168,189 162,188 161,188 159,188 158,188 156,188 155,188 154,188 154,189 152,189 151,189 148,188 147,188 146,187 145,187 144,186 142,186 140,185 135,185 134,185 133,184 133,183 134,182 131,180 128,180 127,179 126,179 125,180 124,180 123,179 122,179 121,179 122,178 123,178 123,179 124,179 125,178 125,177 126,176 127,176 128,172 128,171 129,170 130,170 131,171 132,171 134,171 135,171 136,171 137,172 138,172 139,171 139,170 141,171 142,171 143,171ZM165,91 164,92 164,93 165,93 166,95 166,96 167,97 168,97 168,98 169,98 169,99 170,99 172,101 173,102 174,102 175,102 178,101 179,101 180,100 182,101 184,101 185,101 186,101 187,101 188,100 190,100 190,99 191,98 191,97 192,96 194,95 198,95 199,96 199,97 200,97 203,98 204,98 205,99 206,98 207,98 207,97 208,97 209,96 210,96 212,96 213,96 214,96 215,96 215,95 216,94 216,93 216,92 217,92 217,91 217,90 217,89 217,88 219,87 220,87 221,86 221,85 220,85 220,84 220,83 220,82 221,81 222,81 223,81 224,81 224,80 224,79 224,78 224,77 225,77 225,76 224,75 225,74 225,72 225,71 225,70 226,69 227,68 228,68 229,68 230,67 231,67 232,67 233,68 234,67 235,67 235,68 236,67 237,68 240,68 242,68 244,69 245,69 244,70 245,71 245,72 246,73 247,74 246,75 245,75 245,74 244,74 244,75 242,75 241,75 240,75 241,75 242,77 243,77 242,79 243,79 244,80 245,80 245,81 245,82 246,82 245,83 246,83 247,84 248,86 249,87 250,88 249,89 248,90 247,91 248,91 248,92 250,94 251,95 254,97 255,98 258,100 259,101 258,102 257,103 254,103 252,103 251,102 250,102 249,101 248,100 249,101 249,102 248,103 247,103 246,104 245,108 244,109 244,113 244,114 244,117 245,118 245,119 244,119 243,120 241,120 240,121 240,122 239,123 238,123 237,123 237,122 236,121 236,122 236,123 237,123 237,124 236,125 235,125 235,126 234,127 232,128 232,129 233,129 233,130 234,130 233,132 232,132 233,133 234,133 235,134 234,135 234,136 233,136 232,137 233,137 233,138 233,139 232,140 232,141 231,141 231,140 231,141 232,142 231,142 231,143 230,144 229,145 229,146 229,147 222,150 216,153 215,152 215,148 214,146 214,145 213,146 212,145 212,143 212,144 211,145 210,144 209,145 207,146 206,146 205,145 205,144 205,143 204,143 203,143 202,143 199,140 199,143 197,144 195,145 193,145 192,144 190,145 189,146 188,147 187,146 187,145 187,144 187,142 187,141 187,140 186,140 185,141 184,141 183,140 182,141 179,142 178,142 178,141 177,141 178,140 177,140 176,141 175,140 173,140 172,141 171,140 171,138 170,133 170,131 170,130 169,130 169,128 169,127 169,126 169,125 169,124 168,123 168,122 167,121 166,120 164,120 162,120 162,119 162,118 163,118 163,117 162,117 161,116 160,115 160,114 160,113 161,112 161,111 162,111 161,110 160,109 160,108 158,107 158,106 158,103 158,102 159,100 159,99 160,99 160,98 160,99 159,99 160,97 160,96 161,95 162,94 162,93 163,92 165,91ZM346,103 347,103 348,103 348,102 349,101 350,100 351,99 351,98 351,97 353,96 354,95 356,95 356,96 356,97 356,100 354,101 352,102 352,103 352,104 353,105 355,106 356,106 356,107 356,108 357,108 358,108 358,109 354,108 353,107 352,107 351,107 350,106 349,106 348,107 348,108 348,109 348,111 349,113 350,116 352,118 352,119 353,120 352,120 351,119 349,118 348,115 346,114 346,113 346,112 346,111 346,110 346,108 345,107 345,106 344,105 344,104 345,104 345,103 344,102 343,100 343,98 344,96 344,95 345,95 345,94 345,93 346,91 348,90 349,89 349,90 348,92 348,93 349,94 349,95 349,96 349,98 348,99 346,101 345,101 345,102 346,102 346,103ZM367,140 369,141 370,141 372,141 373,141 375,142 375,143 375,144 376,145 377,145 377,146 378,147 377,150 375,148 373,147 372,147 369,146 369,145 367,144 365,144 364,144 364,145 364,146 362,145 361,145 360,144 359,144 359,143 358,143 357,144 356,145 355,145 354,145 353,145 352,143 351,143 350,143 349,144 349,145 348,146 348,145 348,144 348,143 350,140 351,140 355,139 357,140 358,139 359,139 360,139 360,140 361,140 362,140 363,139 364,139 365,139 367,140ZM338,142 339,143 340,143 340,144 341,144 341,145 341,146 341,147 340,148 338,149 337,149 336,149 334,149 333,148 331,147 330,146 330,145 329,145 329,143 330,142 331,142 332,142 335,142 337,142 338,142ZM318,200 318,201 318,202 319,202 320,201 320,202 320,203 319,203 319,204 319,205 320,206 319,207 319,208 317,209 316,210 315,211 314,212 313,212 312,213 311,213 309,214 308,214 306,214 305,214 305,213 306,212 305,211 305,209 306,208 306,207 308,206 309,205 309,204 310,205 312,205 313,204 313,203 315,203 315,202 316,202 318,201 318,200ZM416,168 416,169 417,170 416,170 417,172 417,173 416,173 416,174 415,175 413,174 412,173 411,172 411,171 412,171 412,169 411,168 412,168 414,167 414,166 414,165 415,165 415,166 416,166 415,167 416,167 416,168ZM414,175 414,176 414,177 413,178 413,179 412,179 411,180 410,179 410,176 411,176 410,175 410,174 410,173 411,173 412,174 413,175 414,175ZM454,194 452,195 449,195 448,195 446,195 446,194 447,190 449,187 450,187 451,186 452,185 454,185 457,185 458,186 459,187 459,188 458,190 457,192 455,193 454,194ZM479,137 479,138 479,139 479,141 479,143 479,145 479,147 479,149 479,151 479,153 479,155 479,157 479,159 479,161 479,163 479,165 479,167 479,170 479,172 479,174 478,176 478,177 478,178 478,179 479,180 479,182 479,184 479,186 479,188 479,190 479,192 479,194 479,196 479,198 479,200 479,202 478,202 477,201 476,199 475,198 474,197 470,194 469,193 469,192 470,190 469,191 468,192 467,192 465,192 464,193 463,193 462,193 462,192 462,191 461,191 461,192 460,192 458,194 458,193 458,192 458,191 458,190 459,189 459,188 460,187 459,186 458,186 458,185 458,184 457,184 456,184 457,183 458,183 459,183 460,183 461,183 460,183 459,183 457,182 456,182 455,180 456,180 458,180 457,179 456,178 456,177 455,177 454,176 453,174 453,172 452,170 453,169 452,169 451,169 451,168 452,168 451,168 450,168 450,167 450,166 449,165 448,165 448,164 447,165 447,164 442,161 442,160 441,161 440,161 440,160 439,160 438,160 435,159 433,158 431,158 430,157 429,156 426,156 424,155 423,155 422,156 421,156 417,153 416,152 416,151 418,150 417,150 416,150 415,151 414,151 414,150 413,150 412,150 411,150 411,149 410,149 409,149 408,149 408,148 407,148 406,147 406,146 406,144 406,143 407,142 407,141 406,142 406,143 406,145 405,145 404,145 404,146 404,147 403,148 403,149 403,150 401,152 400,152 399,152 398,152 398,151 397,150 397,149 397,148 398,147 397,145 397,144 395,142 392,141 392,140 390,140 389,140 389,139 390,139 391,138 392,138 395,138 396,139 398,138 399,136 400,136 401,135 402,136 403,136 404,136 405,136 406,137 406,136 407,136 407,135 408,135 408,134 407,134 407,133 408,133 408,132 406,133 404,133 403,133 401,133 399,134 398,134 395,133 394,133 393,133 392,133 391,133 390,132 390,131 389,131 389,130 388,128 388,127 387,127 386,126 382,125 381,125 380,126 380,125 379,125 379,124 380,123 381,123 382,121 382,120 382,119 384,119 387,118 388,118 389,117 389,116 390,116 393,115 394,114 395,115 398,115 400,116 402,117 404,118 406,118 408,118 409,118 409,119 410,119 410,120 410,121 410,122 411,123 411,124 412,125 411,126 410,127 410,128 410,129 410,131 410,132 411,133 411,134 413,137 414,139 414,138 414,137 414,136 415,136 415,137 415,138 416,140 417,140 418,141 418,142 418,143 419,144 420,144 422,145 423,145 424,144 425,144 425,143 428,141 428,140 429,139 429,138 431,137 432,136 432,135 433,134 435,133 437,133 440,132 441,131 440,130 440,129 441,129 443,128 445,127 447,126 448,126 449,127 450,127 455,129 456,129 457,130 458,131 459,131 460,131 462,132 464,133 467,134 468,135 471,135 472,135 475,135 476,136 476,137 479,137ZM458,195 457,195 455,195 455,194 456,193 457,193 458,194 458,195ZM86,90 87,91 87,92 86,92 86,93 85,94 84,94 84,93 83,92 83,91 84,90 85,90 86,90ZM93,101 92,101 92,100 91,98 92,97 93,98 93,99 93,100 93,101ZM94,96 94,98 93,97 92,96 91,96 90,96 89,95 94,96ZM99,104 97,103 96,103 94,103 94,102 94,101 94,100 95,100 96,101 97,101 98,102 99,102 99,104ZM101,102 100,103 99,102 98,101 97,101 96,101 96,100 96,99 97,99 99,100 100,101 101,102ZM102,106 101,106 100,106 101,105 101,104 102,105 102,106ZM104,104 103,104 102,103 103,102 103,103 104,103 104,104ZM109,99 110,100 110,99 110,100 110,101 109,101 108,101 108,100 109,100 109,99ZM115,99 115,100 116,101 115,102 115,103 114,102 113,101 114,101 113,100 112,101 111,100 112,100 113,99 114,99 115,99ZM117,113 117,112 118,113 119,114 118,114 116,113 115,113 114,113 113,113 114,112 114,111 115,111 116,112 117,113ZM114,114 115,115 115,116 114,116 114,117 113,117 113,118 112,116 112,115 113,115 114,114ZM106,114 105,115 104,115 104,114 104,113 105,113 106,114 107,114 106,114ZM166,123 164,124 163,123 164,121 165,121 166,121 167,122 166,123ZM207,182 206,182 204,183 201,183 200,183 199,183 197,182 196,182 197,181 198,180 200,180 209,180 210,181 208,181 207,182ZM419,122 418,122 417,121 418,120 418,121 419,121 419,122ZM341,116 340,116 340,115 340,114 341,114 342,114 342,115 341,116ZM345,114 346,116 345,117 346,118 347,118 348,119 347,119 347,120 346,119 345,119 344,119 343,118 344,117 343,117 342,116 342,115 342,114 343,114 344,115 344,114 345,114ZM398,170 397,171 398,169 398,168 399,167 400,164 401,164 400,167 399,168 398,170ZM397,170 396,170 396,168 395,167 396,167 396,168 397,169 397,170ZM352,148 351,148 350,148 351,148 350,148 349,149 348,148 349,147 350,147 352,146 352,147 352,148ZM337,71 336,71 336,70 337,69 337,68 336,68 336,67 337,66 338,66 338,67 338,68 337,69 337,71ZM326,77 325,77 324,76 324,75 324,74 325,75 325,76 326,77ZM378,194 377,194 379,192 380,192 381,192 379,193 378,193 378,194ZM367,191 366,191 365,190 365,189 366,189 367,189 367,190 367,191ZM347,192 349,192 350,192 350,193 349,194 347,193 347,192ZM373,128 373,129 373,130 373,131 372,131 371,131 370,132 370,131 368,131 367,130 366,130 369,129 370,128 371,128 372,128 373,128ZM93,166 92,166 90,165 90,164 91,164 93,165 93,166ZM73,143 74,144 72,143 72,142 71,141 71,139 74,141 74,142 73,142 73,143ZM71,138 70,139 69,139 69,137 69,136 71,138ZM67,134 67,135 66,134 65,134 64,133 65,132 65,131 66,132 66,133 67,134ZM54,116 53,117 52,116 53,115 53,114 53,113 52,111 53,111 54,113 54,114 54,115 54,116ZM34,87 33,87 32,87 29,85 28,85 27,84 26,83 27,82 28,82 29,83 30,84 31,84 33,86 34,87ZM289,165 289,166 288,165 287,164 287,163 288,163 288,162 289,162 289,163 290,163 289,165ZM301,123 301,124 301,125 302,124 303,123 304,124 304,125 303,126 302,125 301,127 300,127 301,126 301,124 300,124 299,126 298,127 298,126 297,125 297,124 298,123 299,123 301,123ZM288,115 288,116 287,116 286,116 286,115 287,115 288,115ZM274,174 274,176 274,175 274,174 273,173 274,172 273,170 274,169 274,170 274,171 274,174ZM223,181 222,181 221,181 221,180 223,179 224,180 223,180 223,181ZM232,150 230,152 230,151 230,149 229,148 229,147 230,146 230,144 231,144 232,144 232,145 232,146 232,148 232,149 232,150ZM298,220 297,220 297,219 300,218 300,217 302,216 303,216 303,217 303,218 302,218 301,219 299,220 298,220ZM312,194 311,195 311,196 310,196 310,197 309,195 308,195 309,195 309,194 310,194 310,195 311,193 312,193 312,194ZM308,194 307,194 306,195 305,195 305,196 305,197 304,196 303,197 302,196 301,196 302,195 304,195 304,194 303,194 304,194 305,194 307,193 308,193 308,194ZM302,195 299,195 299,194 300,194 301,193 302,194 302,195ZM416,176 416,177 415,176 416,176ZM103,101 102,100 103,100 103,101ZM107,103 106,103 106,102 107,102 107,103ZM111,103 110,102 111,102 111,103ZM116,110 116,111 116,110 115,110 114,109 116,110ZM132,79 132,80 131,80 131,79 132,79ZM127,82 126,82 126,81 126,80 126,81 127,81 127,82ZM158,82 157,82 158,81 158,82ZM159,127 157,128 157,127 158,126 159,127ZM144,140 143,140 143,139 144,139 144,140ZM138,141 137,141 136,141 136,140 137,140 138,140 138,141ZM213,182 213,183 212,183 212,182 213,182ZM196,169 195,169 195,168 196,168 196,169ZM122,177 121,178 120,177 121,176 122,176 122,177ZM42,90 41,89 40,89 41,89 42,89 42,90ZM23,53 22,53 21,52 22,52 23,52 23,53ZM305,128 304,128 304,126 305,127 305,128ZM301,152 300,153 299,152 299,151 301,151 301,152ZM307,131 308,131 307,131 307,130 307,131ZM301,129 300,130 300,129 301,129ZM264,198 263,199 263,198 263,197 263,196 263,195 264,196 265,196 265,197 264,197 263,198 264,198ZM260,193 259,193 260,192 260,193ZM225,199 224,198 225,198 225,199ZM245,69 246,69 248,69 248,70 246,71 245,70 245,69ZM246,78 245,79 245,78 244,77 245,77 246,77 246,78ZM310,171 309,171 309,170 310,171ZM305,164 305,165 305,164 304,164 305,163 305,164ZM277,182 276,182 275,182 275,181 276,182 277,182ZM245,195 244,195 244,194 244,193 246,192 246,193 245,195ZM233,146 233,147 232,146 233,145 233,146ZM343,103 342,103 342,102 343,103ZM413,132 412,132 413,131 413,132ZM405,153 405,154 404,154 402,153 402,152 404,153 405,153ZM378,119 377,120 373,120 374,120 374,119 375,119 376,119 377,119 378,119ZM375,116 374,116 374,115 375,115 376,115 376,116 375,116ZM364,113 364,112 363,112 362,111 364,112 364,113ZM344,111 343,111 343,110 344,111ZM343,105 343,104 343,105ZM342,119 341,119 341,117 342,117 342,119ZM356,146 356,147 355,147 355,146 356,146ZM355,147 353,147 353,146 354,146 355,147ZM336,72 336,73 336,72 335,71 336,71 336,72ZM338,73 337,73 337,72 338,73ZM323,84 323,85 323,84 323,83 323,84ZM389,183 389,184 388,183 387,183 387,182 388,182 389,183ZM356,183 355,183 354,182 355,182 356,182 356,183ZM343,187 343,186 344,186 344,187 343,187ZM303,214 302,214 303,213 304,212 304,213 303,213 303,214ZM288,217 287,217 286,217 287,216 288,215 289,215 289,216 288,217ZM417,175 417,174 418,174 417,175ZM416,178 416,179 415,178 416,178 416,177 416,178ZM349,140 348,141 347,141 348,141 349,140ZM345,144 345,145 344,144 345,144ZM299,196 298,197 298,196 299,195 300,195 300,196 301,196 299,196Z';
+  const PI = Math.PI,
+    tau = 2 * PI,
+    { cos, sin, min, max, abs, round, floor, sqrt } = Math;
+  const ink = '#253465',
+    teal = '#00a795',
+    blue = '#237de6',
+    gold = '#ffb420',
+    red = '#f05854',
+    purple = '#7654de',
+    leaf = '#47b955',
+    white = '#fff';
+  const colors = [teal, blue, gold, red, purple, leaf];
+  const star = (x, y, r) =>
+    Array.from({ length: 10 }, (_, i) => [
+      x + sin((i * PI) / 5) * r * (i % 2 ? 0.51 : 1),
+      y - cos((i * PI) / 5) * r * (i % 2 ? 0.51 : 1),
+    ]);
+  K.organs = [
+    [153, 26],
+    [164, 60],
+    [197, 89],
+    [168, 175],
+    [235, 158],
+    [167, 245],
+  ];
+  const cache = new Map();
+  function picture(asset, file, redraw) {
+    let img = cache.get(file);
+    if (!img) {
+      img = new Image();
+      cache.set(file, img);
+      img.src = asset(file + '.webp');
+    }
+    if (!img.complete && redraw) img.addEventListener('load', redraw, { once: true });
+    return img;
+  }
+  function pen(c, asset, redraw) {
+    function paint(fill, stroke, w = 2) {
+      if (fill) {
+        c.fillStyle = fill;
+        c.fill();
+      }
+      if (stroke) {
+        c.lineWidth = w;
+        c.strokeStyle = stroke;
+        c.stroke();
+      }
+    }
+    function path(points, fill, stroke, w, closed = true) {
+      c.beginPath();
+      points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+      if (closed) c.closePath();
+      paint(fill, stroke, w);
+    }
+    const line = (x, y, a, b, col = ink, w = 3) =>
+      path(
+        [
+          [x, y],
+          [a, b],
+        ],
+        null,
+        col,
+        w,
+        false,
+      );
+    function box(x, y, w, h, r, col, stroke, l) {
+      c.beginPath();
+      c.roundRect(x, y, w, h, r);
+      paint(col, stroke, l);
+    }
+    function dot(x, y, r, col, ry = r, stroke, l) {
+      c.beginPath();
+      c.ellipse(x, y, max(0, r), max(0, ry), 0, 0, tau);
+      paint(col, stroke, l);
+    }
+    function label(s, x, y, size = 20, color = ink, align = 'center') {
+      c.textAlign = align;
+      c.textBaseline = 'middle';
+      c.font = '700 ' + size + 'px Fredoka, Nunito, sans-serif';
+      c.fillStyle = color;
+      c.fillText(s, x, y);
+    }
+    function gradient(y, h, ...stops) {
+      const g = c.createLinearGradient(0, y, 0, y + h);
+      stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s));
+      return g;
+    }
+    function ball(x, y, r, col, ry = r) {
+      let g = c.createRadialGradient(x - r * 0.32, y - ry * 0.37, 0, x, y, max(r, ry) * 1.05);
+      g.addColorStop(0, white);
+      g.addColorStop(0.27, col);
+      g.addColorStop(0.7, col);
+      g.addColorStop(1, ink);
+      dot(x, y, r, g, ry);
+    }
+    function image(file, x, y, w, h = w, index = 0, n = 1) {
+      const im = picture(asset, file, redraw);
+      if (!im.naturalWidth) return;
+      const a = im.naturalWidth / n,
+        b = im.naturalHeight / n,
+        k = min(w / a, h / b);
+      c.drawImage(
+        im,
+        (index % n) * a,
+        floor(index / n) * b,
+        a,
+        b,
+        x - (a * k) / 2,
+        y - (b * k) / 2,
+        a * k,
+        b * k,
+      );
+    }
+    function arrow(x, y, u, v, col = ink, w = 4) {
+      const a = Math.atan2(v - y, u - x);
+      line(x, y, u, v, col, w);
+      path(
+        [
+          [u, v],
+          [u - 13 * cos(a - 0.45), v - 13 * sin(a - 0.45)],
+          [u - 13 * cos(a + 0.45), v - 13 * sin(a + 0.45)],
+        ],
+        col,
+      );
+    }
+    function apple(x, y, r) {
+      image('lab210-play', x, y, r * 2.3, r * 2.3, 8, 4);
+    }
+    function caption(s, x = 250, y = 271) {
+      c.font = '700 18px Fredoka, Nunito, sans-serif';
+      const w = c.measureText(s).width + 32;
+      box(x - w / 2, y - 16, w, 32, 16, '#ffffffee');
+      label(s, x, y + 1, 18);
+    }
+    return { c, line, path, box, dot, label, gradient, ball, image, arrow, apple, caption };
+  }
+  K.draw = function (c, lab, s, t, asset, redraw, cam = {}, hide = false) {
+    const { id, fields } = lab;
+    const P = pen(c, asset, redraw),
+      { line, path, box, dot, label, gradient, ball, image, arrow, apple, caption } = P;
+    const idx = (key) => fields.find((f) => f.key === key).options.indexOf(s[key]);
+    const body = (i, x, y, w, h = w) => image('lab210-body', x, y, w, h, i, 3);
+    const item = (name, x, y, w) => image('uji-' + name.toLowerCase(), x, y, w);
+    const night =
+      ['sd-surya', 'sd-gerhana', 'paud-warna', 'smp-optik'].includes(id) ||
+      (id === 'paud-jam' && (s.hour < 6 || s.hour > 17));
+    const bg = {
+      Sains: '#b5ebff',
+      Matematika: '#d5d0ff',
+      Seni: '#ffdfc4',
+      Alam: '#a0e5f6',
+      Tubuh: '#ffdfcf',
+      Nusantara: '#a2e2fc',
+    }[lab.category];
+    c.save();
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    box(0, 0, 500, 300, 0, night ? gradient(0, 300, '#152350', '#403986') : gradient(0, 300, bg, '#fffefa'));
+    if (night) {
+      for (let i = 0; i < 68; i++) dot((i * 137) % 500, (i * i * 71) % 300, (i % 3) * 0.55 + 0.55, '#fffc');
+    } else {
+      for (let i = 0; i < 8; i++)
+        dot(
+          [18, 460, 412, 70, 150, 348, 35, 475][i],
+          [42, 76, 238, 175, 12, 97, 262, 214][i],
+          i % 2 ? 10 : 20,
+          '#ffffff56',
+        );
+      path(star(62, 54, 12), '#ffffffcf');
+      path(star(446, 191, 14), '#ffffffcc');
+    }
+    const toy = (i, x, y, w) => image('lab210-play', x, y, w, w, i, 4);
+    const pulse = cam.pop || 0;
+    const wave = sin(t * 3),
+      float = wave * 4;
+    const shadow = (x, y, w) => dot(x, y, w, '#35487120', w * 0.095);
+    function dial(x, y, r) {
+      dot(x, y + 6, r, ink);
+      dot(x, y, r, gradient(y - r, r * 2, '#64dfff', blue));
+      dot(x, y, r - 11, white);
+      for (let i = 0; i < 60; i++) {
+        const a = (i * PI) / 30,
+          dx = sin(a),
+          dy = -cos(a),
+          m = i % 5 === 0;
+        line(
+          x + dx * (r - 16),
+          y + dy * (r - 16),
+          x + dx * (r - (m ? 24 : 19)),
+          y + dy * (r - (m ? 24 : 19)),
+          m ? ink : '#a3b4ca',
+          m ? 3 : 1.5,
+        );
+        if (m) label(i / 5 || 12, x + dx * (r - 37), y + dy * (r - 37), r * 0.155);
+      }
+      const hand = (a, l, col, w) => {
+        line(x, y, x + sin(a) * l, y - cos(a) * l, col, w);
+        dot(x + sin(a) * l, y - cos(a) * l, w * 0.64, col);
+      };
+      hand(((s.hour + (s.minute || 0) / 60) * PI) / 6, r * 0.46, ink, 10);
+      hand(((s.minute || 0) * PI) / 30, r * 0.73, red, 6);
+      ball(x, y, 9, gold);
+    }
+    function vessel(x, y, w, h, p, col) {
+      box(x - w / 2, y - h, w, h, 12, '#ffffff88', '#678fbe', 4);
+      const a = max(0, (h - 10) * min(1, p));
+      if (a > 0) box(x - w / 2 + 5, y - 5 - a, w - 10, a, 6, col);
+      for (let i = 1; i <= 10; i++)
+        line(
+          x - w / 2,
+          y - 5 - ((h - 10) * i) / 10,
+          x - w / 2 + (i % 5 ? 13 : 25),
+          y - 5 - ((h - 10) * i) / 10,
+          ink,
+          2,
+        );
+      box(x + w * 0.23, y - h + 10, 8, h * 0.6, 4, '#ffffff99');
+      line(x - w * 0.55, y - h, x + w * 0.55, y - h, '#567cac', 6);
+    }
+    function bridge(a, b, l, r, angle) {
+      path(
+        [
+          [250, 151],
+          [218, 233],
+          [282, 233],
+        ],
+        gold,
+        '#d28521',
+        4,
+      );
+      box(194, 228, 112, 16, 8, ink);
+      angle += pulse * 0.036;
+      const y1 = 149 - 155 * angle,
+        y2 = 149 + 155 * angle;
+      line(92, y1, 408, y2, ink, 13);
+      ball(250, 149, 13, teal);
+      for (const [x, y, q, txt] of [
+        [95, y1, a, l],
+        [405, y2, b, r],
+      ]) {
+        box(x - 66, y - 11, 132, 13, 6, blue);
+        if (txt) box(x - 59, y - 63, 118, 51, 10, white, blue, 3);
+        if (txt) label(txt, x, y - 36, 23);
+        else
+          for (let i = 0; i < q; i++)
+            apple(x + ((i % 3) - min(2, q - 1) / 2) * 38, y - 30 - floor(i / 3) * 41, 18);
+      }
+    }
+    switch (id) {
+      case 'paud-warna': {
+        box(0, 0, 500, 300, 0, '#000');
+        c.save();
+        c.globalCompositeOperation = 'lighter';
+        for (const [i, color] of [
+          'rgb(' + s.r + ',0,0)',
+          'rgb(0,' + s.g + ',0)',
+          'rgb(0,0,' + s.b + ')',
+        ].entries()) {
+          const x = [201, 299, 250][i],
+            y = [120, 120, 199][i];
+          dot(x, y, 87, color);
+        }
+        c.restore();
+        for (const [x, y, k, col] of [
+          [71, 85, 'r', red],
+          [429, 85, 'g', leaf],
+          [90, 217, 'b', blue],
+        ]) {
+          dot(x, y, 18, col);
+          dot(x, y, 8, white);
+          box(x - 31, y + 26, 62, 6, 3, '#ffffff66');
+          if (s[k]) box(x - 31, y + 26, (s[k] / 255) * 62, 6, 3, col);
+        }
+        break;
+      }
+      case 'paud-cat': {
+        let a = idx('a'),
+          b = (idx('b') + 2) % 3;
+        const paints = ['#ffce1a', '#fc454f', '#3179ec'],
+          out = [
+            [paints[0], '#ff8317', '#4ab949'],
+            ['#ff8317', paints[1], '#9b4ac6'],
+            ['#4ab949', '#9b4ac6', paints[2]],
+          ];
+        const blend = (a, b, p) =>
+          'rgb(' +
+          [1, 3, 5]
+            .map((i) =>
+              round(parseInt(a.slice(i, i + 2), 16) * (1 - p) + parseInt(b.slice(i, i + 2), 16) * p),
+            )
+            .join(',') +
+          ')';
+        const col =
+          s.mix < 50 ? blend(paints[a], out[a][b], s.mix / 50) : blend(out[a][b], paints[b], s.mix / 50 - 1);
+        shadow(250, 234, 190);
+        dot(250, 160, 210, '#dfab77', 91);
+        dot(250, 149, 210, '#ffe1aa', 92);
+        [
+          [112, paints[a], 37],
+          [250, col, 76],
+          [388, paints[b], 37],
+        ].forEach(([x, f, r]) => {
+          dot(x, 150, r, f, r * 0.84);
+          dot(x - 8, 122, r * 0.32, '#fff7', 6);
+        });
+        line(254 + cos(t * 3) * 29, 147 + sin(t * 3) * 21, 309 + cos(t * 3) * 14, 31, ink, 13);
+        break;
+      }
+      case 'paud-bentuk': {
+        const piece = (i, x, y, r) => {
+          if (i === 0) path(star(x, y, r), gold, '#cd791e', 3);
+          if (i === 1) ball(x, y, r * 0.84, blue);
+          if ([2, 4].includes(i))
+            box(
+              x - r * 0.81,
+              y - r * (i === 2 ? 0.81 : 0.52),
+              1.62 * r,
+              (i === 2 ? 1.62 : 1.04) * r,
+              8,
+              teal,
+            );
+          if (i === 3) ball(x, y, r, purple, r * 0.65);
+          if (i === 5)
+            path(
+              [
+                [x, y - r],
+                [x + r, y + r * 0.8],
+                [x - r, y + r * 0.8],
+              ],
+              red,
+            );
+        };
+        for (let i = 0; i < 5; i++)
+          piece('ABC'.indexOf(s.pattern[i % s.pattern.length]), 57 + 76 * i, 96, 34);
+        box(403, 64, 66, 66, 15, '#fff9', purple, 3);
+        if (!cam.picked) label('?', 436, 99, 35);
+        for (let i = 0; i < 6; i++) {
+          const x = 50 + i * 80;
+          box(
+            x - 35,
+            179,
+            70,
+            73,
+            16,
+            i === idx('piece') ? '#fff4bd' : '#fff9',
+            i === idx('piece') ? gold : white,
+            3,
+          );
+          piece(i, x, 215 + (i === idx('piece') ? float : 0), 30);
+        }
+        if (cam.picked) piece(idx('piece'), 436, 96, 30 + 6 * pulse);
+        break;
+      }
+      case 'paud-timbang':
+        bridge(s.left, s.right, '', '', Math.tanh((s.right - s.left) / 3) * 0.23);
+        break;
+      case 'smp-aljabar':
+        bridge(0, 0, s.a + 'x + ' + s.b, String(s.rhs), Math.tanh((s.rhs - s.a * s.x - s.b) / 6) * 0.26);
+        box(163, 25, 174, 49, 16, ink);
+        label('−     x = ' + s.x + '     +', 250, 50, 23, white);
+        break;
+      case 'paud-jam':
+        if (!night) toy(7, 399, 62, 79);
+        else dot(395, 58, 32, '#fff3c9');
+        image(s.hour >= 6 && s.hour < 9 ? 'koko-koki' : 'koko-laboratorium', 372, 180 + float, 179);
+        dial(149, 148, 117);
+        if (!hide)
+          caption(
+            s.hour < 5
+              ? 'Dini hari'
+              : s.hour < 11
+                ? 'Pagi'
+                : s.hour < 15
+                  ? 'Siang'
+                  : s.hour < 18
+                    ? 'Sore'
+                    : 'Malam',
+            372,
+          );
+        break;
+      case 'sd-jam':
+        dial(250, 148, 133);
+        break;
+      case 'paud-magnet':
+      case 'sd-magnet': {
+        const gap = s.distance * 1.38 + 15;
+        const magnet = (x, flip) => {
+          box(x, 120, 141, 62, 10, flip ? blue : red);
+          box(x + 71, 120, 70, 62, 9, flip ? red : blue);
+          box(x + 7, 125, 127, 8, 4, '#ffffff55');
+          label(flip ? 'S' : 'U', x + 35, 154, 28, white);
+          label(flip ? 'U' : 'S', x + 106, 154, 28, white);
+        };
+        const x = 250 - gap / 2,
+          y = 250 + gap / 2;
+        if (s.poles) {
+          for (let j = 0; j < 5; j++)
+            for (const d of [-1, 1]) {
+              c.beginPath();
+              c.moveTo(x - 28, 151);
+              const h = d * (50 + j * 18);
+              if (s.poles === 'U–S') c.bezierCurveTo(x - 5, 151 + h, y + 5, 151 + h, y + 28, 151);
+              else {
+                c.bezierCurveTo(x + 22, 151 + h, x - 100, 151 + h, x - 111, 151);
+                c.moveTo(y + 28, 151);
+                c.bezierCurveTo(y - 22, 151 + h, y + 100, 151 + h, y + 111, 151);
+              }
+              c.lineWidth = 2;
+              c.strokeStyle = '#4285bf80';
+              c.stroke();
+            }
+          magnet(x - 141, s.poles !== 'S–S');
+          magnet(y, s.poles !== 'U–U');
+          const u = s.poles === 'U–S' ? 1 : -1;
+          arrow(100, 240, 100 + u * 60, 240);
+          arrow(400, 240, 400 - u * 60, 240);
+        } else {
+          magnet(x - 141, true);
+          item(
+            s.item,
+            ['Klip', 'Paku'].includes(s.item) && s.distance < 25 ? x + 35 : y + 57,
+            151 + float,
+            100,
+          );
+        }
+        break;
+      }
+      case 'paud-hitung': {
+        const per = floor(s.count / s.groups),
+          col = 430 / s.groups,
+          r = min(16, col / 9);
+        for (let i = 0; i < s.groups; i++) {
+          const x = 35 + col * (i + 0.5);
+          box(x - col * 0.44, 62, col * 0.88, 158, 12, '#ffdfa1', '#d58a47', 3);
+          for (let j = 0; j < per; j++)
+            apple(x + ((j % 4) - min(3, per - 1) * 0.5) * r * 1.88, 197 - floor(j / 4) * 32, r * 0.87);
+        }
+        for (let j = 0; j < s.count % s.groups; j++) apple(189 + j * 40, 258, 16);
+        break;
+      }
+      case 'sd-foto':
+      case 'paud-tanaman': {
+        dot(250, 287, 340, '#7bc960', 78);
+        toy(7, 408, 62, 46 + s.light * 6);
+        toy(4, 82, 91 + float, 110);
+        if (s.day === undefined) {
+          body(8, 241, 134, 196);
+          if (s.light) arrow(370, 80, 306, 98, gold, 7);
+          c.save();
+          if (!s.light || !s.water) c.globalAlpha = 0.22;
+          arrow(112, 110, 184, 124);
+          arrow(273, 173, 368, 177, teal);
+          label('CO₂', 85, 105, 24);
+          label('O₂', 398, 177, 24);
+          c.restore();
+          if (s.water) arrow(170, 245, 195, 200, blue, 2 + s.water * 0.6);
+          label('Air', 144, 251);
+          for (let i = 0; i < s.water; i++) dot(119 - (i % 2) * 11, 238 - i * 7, 3, blue, 5);
+        } else {
+          const h = min(1, s.day / 23) * min(1, s.light / 4, s.water / 4);
+          shadow(249, 270, 102);
+          if (!h) {
+            box(194, 214, 112, 51, 15, '#cf593a');
+            box(185, 203, 130, 22, 8, '#f48052');
+            ball(250, 201, 12, '#926237');
+          } else if (h < 0.85) {
+            const w = 104 + 142 * h;
+            toy(10, 250, 272 - w * 0.46, w);
+          } else toy(11, 247, 152 + float * 0.4, 258);
+          for (let i = 0; i < s.water; i++)
+            dot(142 + (i % 3) * 13, 79 + ((i * 19 + t * 72) % 95), 3, blue, 6);
+          label('Hari ' + s.day, 410, 229, 20);
+        }
+        break;
+      }
+      case 'smp-ohm':
+        K.drawOhm(P, s, t, cam, hide);
+        break;
+      case 'sd-listrik': {
+        const par = s.wiring === 'Paralel',
+          on = s.power === 'Tutup',
+          ok = s.bulb !== 'Putus';
+        const wire = (x, y, a, b, active) => {
+          line(x, y, a, b, ink, 6);
+          if (active)
+            for (let j = 0; j < 6; j++) {
+              const p = (j / 6 + t * 0.4) % 1;
+              dot(x + (a - x) * p, y + (b - y) * p, 4, gold);
+            }
+        };
+        const live = on && (ok || par);
+        wire(82, 235, 82, 83, live);
+        wire(82, 83, 417, 83, live);
+        wire(417, 83, 417, 235, live);
+        wire(417, 235, 82, 235, live);
+        if (par) wire(82, 160, 417, 160, on && ok);
+        box(54, 112, 55, 96, 11, '#354677');
+        box(54, 112, 55, 37, 9, gold);
+        label('+', 82, 131, 25);
+        label('−', 82, 188, 26, white);
+        {
+          for (let i = 0; i < 2; i++) {
+            const x = par ? 250 : 185 + 135 * i,
+              y = par ? 83 + i * 77 : 83,
+              lit = i ? on && ok : live;
+            if (lit) dot(x, y, 39 + wave, '#ffce394d');
+            toy(lit ? 12 : 13, x, y, 77);
+            if (i && !ok) label('×', x, y, 28);
+          }
+          line(210, 235, 290, 235, '#f1fcff', 14);
+          line(215, 235, cam.wire?.[0] ?? 285, cam.wire?.[1] ?? (on ? 235 : 190), red, 8);
+          if (!on) dot(285, 235, 18 + wave * 3, null, 18 + wave * 3, teal, 3);
+          label(on ? 'Lepas kabel' : 'Sambungkan kabel', 250, 272, 17);
+          ball(215, 235, 8, ink);
+          ball(285, 235, 8, ink);
+        }
+        break;
+      }
+      case 'sd-pecahan': {
+        shadow(250, 250, 155);
+        dot(250, 152, 142, white, 124);
+        dot(250, 157, 116, '#c9662f', 110);
+        for (let i = 0; i < s.parts; i++) {
+          const a = (tau * i) / s.parts - PI / 2,
+            b = a + tau / s.parts,
+            m = (a + b) / 2,
+            sel = i < s.taken;
+          c.beginPath();
+          const dist = i === s.taken - 1 ? 7 + 10 * pulse : 7;
+          const dx = sel ? cos(m) * dist : 0,
+            dy = sel ? sin(m) * dist : 0;
+          c.moveTo(250 + dx, 145 + dy);
+          c.arc(250 + dx, 145 + dy, 112, a, b);
+          c.closePath();
+          c.fillStyle = sel ? '#ff8586' : '#ffcf75';
+          c.fill();
+          c.strokeStyle = white;
+          c.lineWidth = 3;
+          c.stroke();
+          ball(250 + cos(m) * 79 + dx, 145 + sin(m) * 79 + dy, 11, sel ? red : '#c07636');
+        }
+        break;
+      }
+      case 'sd-takaran':
+        vessel(226, 261, 176, 222, s.volume / 1000, gradient(49, 210, '#78edfc', blue));
+        for (let i = 0; i <= 2; i++) label(i * 500 + ' ml', 80, 257 - 106 * i, 17);
+        dot(388, 99, 17 + s.spoon * 0.47, '#8faece', 32);
+        line(388, 125, 388, 223, ink, 12);
+        label(s.spoon + ' ml', 388, 252);
+        break;
+      case 'sd-nilai': {
+        const digits = String(s.number).padStart(3, '0');
+        for (let i = 0; i < 3; i++) {
+          const x = 100 + i * 150;
+          box(x - 68, 28, 136, 238, 21, '#fff9');
+          label(['Ratusan', 'Puluhan', 'Satuan'][i], x, 60, 18);
+          for (let j = 0; j < digits[i]; j++) {
+            const a = x + (j % 3) * 40 - 50,
+              b = 173 - floor(j / 3) * 38,
+              n = [10, 1, 1][i],
+              m = i === 2 ? 1 : 10;
+            for (let u = 0; u < n; u++)
+              for (let v = 0; v < m; v++)
+                box(a + u * 3, b + v * 3, n === 1 ? 9 : 2.5, m === 1 ? 9 : 2.5, 0.5, [purple, blue, teal][i]);
+          }
+          label(digits[i], x, 235, 28);
+        }
+        break;
+      }
+      case 'sd-gerhana': {
+        const solar = s.kind === 'Matahari',
+          x = solar ? 253 : 405,
+          b = solar ? 405 : 253;
+        dot(72, 144, 76, '#ffcb3e20');
+        ball(72, 144, 57, gold);
+        ball(b, 144, 43, blue);
+        dot(b - 19, 130, 15, leaf, 8);
+        dot(b, 154, 10, leaf, 18);
+        ball(x, 144 + s.offset, 17, '#c1c7d7');
+        const y = 144 + (solar ? s.offset : 0),
+          z = solar ? x : b,
+          r = solar ? 17 : 43;
+        path(
+          [
+            [z, y - r],
+            [500, y - r * 0.42 + ((y - 144) * (500 - z)) / (z - 72)],
+            [500, y + r * 0.42 + ((y - 144) * (500 - z)) / (z - 72)],
+            [z, y + r],
+          ],
+          '#10183eab',
+        );
+        label('Bumi', b, 225, 17, white);
+        label('Bulan', x, 225, 17, white);
+        caption('Ilustrasi tanpa skala');
+        break;
+      }
+      case 'sd-gravitasi':
+        [9.81, 1.62, 3.71].forEach((g, i) => {
+          const x = 95 + 155 * i;
+          label(['Bumi', 'Bulan', 'Mars'][i], x, 34);
+          line(x, 66, x, 228, '#91b2d8', 2);
+          box(x - 61, 244, 122, 15, 7, [leaf, ink, red][i]);
+          ball(x, 66 + 162 * min(1, (0.5 * g * s.time ** 2) / s.height), 16, [blue, purple, red][i]);
+        });
+        break;
+      case 'sd-ekosistem': {
+        toy(7, 68, 52, 73);
+        toy(6, 387 + wave * 9, 38, 100);
+        dot(250, 305, 428, '#9fda80', 122);
+        dot(36, 308, 301, '#74c783', 100);
+        for (let i = 0; i < 4; i++) {
+          const x = 70 + i * 120,
+            y = 142 + sin(t * 2 + i) * 4,
+            selected = s.step === i + 1;
+          if (selected) dot(x, 143, 58, '#fffac5', 57, gold, 3);
+          shadow(x, 190, 44);
+          toy(i, x, y, selected ? 112 : 93);
+          box(x - 43, 207, 86, 32, 16, selected ? ink : '#fffe');
+          label(['Padi', 'Ulat', 'Burung', 'Ular'][i], x, 223, 17, selected ? white : ink);
+          if (i < 3) {
+            arrow(x + 44, 145, x + 75, 145, ink, 4);
+            if (i + 1 < s.step) ball(x + 45 + ((t * 30) % 26), 145, 6, gold);
+          }
+        }
+        break;
+      }
+      case 'sd-gizi': {
+        shadow(207, 264, 144);
+        dot(207, 151, 139, '#b0c9de');
+        dot(207, 145, 139, white);
+        dot(207, 145, 124, '#e1edf5');
+        let a = -PI / 2;
+        for (const [i, key] of ['staple', 'protein', 'veg', 'fruit'].entries()) {
+          const b = a + (PI * (i % 2 ? 1 : 2)) / 3,
+            m = (a + b) / 2;
+          c.beginPath();
+          c.moveTo(207, 145);
+          c.arc(207, 145, 119, a, b);
+          c.closePath();
+          c.fillStyle = ['#ffe5b6', '#ffd2cb', '#b5eab7', '#ffe69c'][i];
+          c.fill();
+          c.lineWidth = 4;
+          c.strokeStyle = white;
+          c.stroke();
+          const j = idx(key),
+            x = 207 + cos(m) * (i % 2 ? 79 : 62),
+            y = 145 + sin(m) * (i % 2 ? 79 : 62);
+          if (s[key] === 'Kosong') label('+', x, y, 34);
+          else if (j === 4) {
+            box(x - 30, y - 21, 60, 42, 10, key === 'staple' ? '#fffefa' : '#ecac54', '#c08751');
+            label(s[key], x, y, 15);
+          } else
+            image(
+              'lab210-food',
+              x,
+              y - (cam.food === key ? pulse * 10 : 0),
+              i % 2 ? 80 : 108,
+              i % 2 ? 80 : 108,
+              [0, 8, 4, 12][i] + j,
+              4,
+            );
+          a = b;
+        }
+        vessel(411, 204, 78, 123, 0.8, '#89dcff');
+        label('Air putih', 411, 234, 18);
+        break;
+      }
+      case 'sd-indra': {
+        const i = idx('sense');
+        body(i, 180, cam.example ? 98 : 143 + float, cam.example ? 146 : 206);
+        if (cam.example) {
+          if (i === 0) for (let j = 0; j < 3; j++) ball(120 + j * 60, 212, 23, [red, leaf, blue][j]);
+          if (i === 1)
+            path(
+              Array.from({ length: 155 }, (_, j) => [103 + j, 202 + sin(j * 0.21 - t * 4) * 22]),
+              null,
+              blue,
+              5,
+              false,
+            );
+          if (i === 2) image('lab210-food', 183, 209, 92, 92, 12, 4);
+          if (i === 3) toy(8, 183, 209, 83);
+          if (i === 4) {
+            for (let j = 0; j < 40; j++) dot(132 + ((j * 23) % 100), 185 + ((j * 19) % 46), 17, white);
+          }
+          caption(['Warna', 'Bunyi', 'Aroma jeruk', 'Rasa apel', 'Tekstur lembut'][i], 180, 272);
+        }
+        for (let j = 0; j < 5; j++) {
+          const y = 39 + j * 55;
+          box(330, y - 23, 138, 46, 15, i === j ? ink : '#fff9');
+          body(j, 357, y, 40);
+          label(fields[0].options[j], 416, y, 17, j === i ? white : ink);
+        }
+        break;
+      }
+      case 'sd-sehat': {
+        const n = idx('step');
+        box(35, 29, 223, 28, 13, '#7a95b2');
+        box(228, 31, 36, 42, 10, '#718baa');
+        for (let j = 0; j < 18; j++)
+          if (n === 0 || n === 3) dot(232 + (j % 5) * 7, 78 + ((j * 31 + t * 140) % 153), 3, blue, 7);
+        body(4, 202 + wave * 8, 175, 150);
+        if (n === 1 || n === 2) {
+          body(4, 284 - wave * 8, 171, 150);
+          for (let i = 0; i < 30; i++)
+            dot(
+              197 + ((i * 31) % 108),
+              132 + ((i * 13) % 92) + float,
+              5 + (i % 11),
+              '#ffffffa9',
+              6 + (i % 10),
+              '#9bdafe',
+            );
+        }
+        if (n === 4) box(226, 133, 109, 113, 16, teal);
+        caption(s.step);
+        if (n === 2) {
+          box(351, 66, 22, 156, 10, white);
+          box(351, 222 - (cam.scrub || 0) * 156, 22, (cam.scrub || 0) * 156, 10, teal);
+          label('Usap', 363, 242, 17);
+        }
+        break;
+      }
+      case 'sd-cerna': {
+        const i = idx('step'),
+          p = K.organs[i];
+        body(7, 173, 154, 208);
+        body(3, 152, 26, 43);
+        for (const [j, [a, b]] of K.organs.entries()) {
+          if (i !== j) dot(a, b, 6, white, 6, ink, 2);
+        }
+        if (i > 0) {
+          const [a, b] = K.organs[i - 1],
+            u = t % 1;
+          const cx = [0, 155, 167, 113, 163, 252][i],
+            cy = [0, 47, 95, 115, 121, 221][i];
+          ball(
+            a * (1 - u) ** 2 + 2 * u * (1 - u) * cx + p[0] * u * u,
+            b * (1 - u) ** 2 + 2 * u * (1 - u) * cy + p[1] * u * u,
+            6,
+            gold,
+          );
+        }
+        dot(...p, 13 + wave * 2, '#fff9', 13 + wave * 2, red, 3);
+        ball(...p, 7, gold);
+        line(p[0] + 16, p[1], 300, 139, ink, 2);
+        box(293, 113, 189, 54, 18, white);
+        label(s.step, 387, 140, 19);
+        break;
+      }
+      case 'sd-napas': {
+        const v = s.air / 100;
+        if (s.zoom === 'Paru-paru') {
+          body(6, 250, 121 + v * 10, 180 + v * 55, 180 + v * 55);
+          c.beginPath();
+          c.moveTo(124, 258 + v * 10);
+          c.quadraticCurveTo(250, 183 + v * 106, 376, 258 + v * 10);
+          c.strokeStyle = purple;
+          c.lineWidth = 9;
+          c.stroke();
+          arrow(84, 206, 84, 225 + v * 48, purple);
+          label('Diafragma', 250, 282, 17);
+        } else {
+          for (let i = 0; i < 10; i++)
+            ball(
+              135 + cos(i * 2.4) * sqrt(i) * 24,
+              149 + sin(i * 2.4) * sqrt(i) * 24,
+              24 + v * 13,
+              '#ff9488',
+            );
+          box(350, 37, 61, 220, 30, gradient(37, 220, blue, purple, red));
+          arrow(219, 117, 341, 117, blue);
+          arrow(341, 192, 219, 192, red);
+          label('O₂', 282, 95);
+          label('CO₂', 282, 171);
+          for (let i = 0; i < 3; i++) {
+            const u = (t * 0.56 + i / 3) % 1;
+            ball(220 + 120 * u, 117, 7, blue);
+            ball(340 - 120 * u, 192, 7, red);
+          }
+        }
+        break;
+      }
+      case 'smp-jantung': {
+        const u = ((t * s.bpm) / 60) % 1,
+          pulse = Math.exp(-(((u - 0.22) * 16) ** 2));
+        body(5, 144, 150, 193 + pulse * 12);
+        for (let i = 0; i < 9; i++) {
+          const a = (u / 3 + i / 9) * tau;
+          ball(137 + cos(a) * 100, 148 + sin(a) * 119, 5, cos(a) > 0 ? red : blue);
+        }
+        box(253, 70, 217, 140, 18, ink);
+        for (let i = 0; i < 8; i++) line(268 + i * 26, 82, 268 + i * 26, 198, '#ffffff20', 1);
+        const pulseAt = (a) =>
+          Math.exp(-(((a - 0.22) * 28) ** 2)) -
+          0.35 * Math.exp(-(((a - 0.31) * 19) ** 2)) +
+          0.14 * Math.exp(-(((a - 0.58) * 13) ** 2));
+        path(
+          Array.from({ length: 188 }, (_, i) => [268 + i, 149 - 54 * pulseAt((u + 2 - (187 - i) / 100) % 1)]),
+          null,
+          '#4dffe8',
+          3,
+          false,
+        );
+        label(s.bpm + ' denyut/menit', 362, 237, 19);
+        break;
+      }
+      case 'smp-energi': {
+        image('koko-dokter', 115, 151 + float, 175);
+        [s.input, s.output].forEach((v, i) => {
+          label(i ? 'Terpakai' : 'Masuk', 214, 78 + i * 95, 20, ink, 'left');
+          box(212, 100 + i * 95, 240, 36, 16, white);
+          if (v) box(212, 100 + i * 95, v * 0.48, 36, 16, i ? red : teal);
+        });
+        caption('Simulasi tokoh rekaan');
+        break;
+      }
+      case 'sd-wujud': {
+        box(85, 29, 330, 215, 24, '#ffffff88', '#93b4d8', 4);
+        const n = idx('phase');
+        for (let i = 0; i < 48; i++) {
+          const a = i * 6.7 + t * s.energy * 0.4;
+          const x = n === 2 ? 250 + sin(a * 0.68 + i) * 142 : 121 + (i % 8) * 36 + sin(a) * (n ? 10 : 1);
+          const y =
+            n === 2
+              ? 135 + cos(a * 0.96 + i) * 90
+              : 223 - floor(i / 8) * (n ? 20 : 30) - abs(sin(a)) * (n ? 13 : 2);
+          ball(x, y, n === 2 ? 7 : 12, [blue, teal, purple][n]);
+        }
+        caption(s.phase);
+        break;
+      }
+      case 'sd-datar': {
+        const n = idx('shape'),
+          w = 18 * s.width,
+          h = 18 * s.height,
+          x = 250 - w / 2,
+          y = 145 + h / 2;
+        let pts = [
+          [x, y],
+          [x + w, y],
+          [x + s.x * 18, y - h],
+        ];
+        if (n === 1) {
+          const a = min(231, w) / 2;
+          pts = [
+            [250 - a, 145 - a],
+            [250 + a, 145 - a],
+            [250 + a, 145 + a],
+            [250 - a, 145 + a],
+          ];
+        }
+        if (n === 2)
+          pts = [
+            [x, y],
+            [x + w, y],
+            [x + w, y - h],
+            [x, y - h],
+          ];
+        if (n === 3 || n === 4)
+          pts = Array.from({ length: 101 }, (_, i) => [
+            250 + cos((i * PI * (n === 3 ? 2 : 1)) / 100) * min(w / 2, 114),
+            (n === 3 ? 145 : 190) - sin((i * PI * (n === 3 ? 2 : 1)) / 100) * min(w / 2, 114),
+          ]);
+        if (n === 5 || n === 6)
+          pts = [
+            [x - 25, y],
+            [x + w - 25, y],
+            [x + w + (n === 5 ? 25 : -w * 0.18), y - h],
+            [x + (n === 5 ? 25 : w * 0.18), y - h],
+          ];
+        if (n === 7 || n === 8)
+          pts = [
+            [x, 145],
+            [250, y - h],
+            [x + w, 145],
+            [250, n === 7 ? y : 145 + h * 0.24],
+          ];
+        if (n === 9 || n === 10)
+          pts = Array.from({ length: n - 4 }, (_, i) => [
+            250 + sin((i * tau) / (n - 4)) * min(115, w / 2),
+            145 - cos((i * tau) / (n - 4)) * min(115, w / 2),
+          ]);
+        if (n === 11)
+          pts = [
+            [x, y],
+            [x + w, y],
+            [x + w, y - h / 2],
+            [250, y - h / 2],
+            [250, y - h],
+            [x, y - h],
+          ];
+        for (let i = 0; i < 27; i++) line(16 + i * 18, 19, 16 + i * 18, 271, '#8069be33', 1);
+        for (let i = 0; i < 15; i++) line(16, 19 + i * 18, 484, 19 + i * 18, '#8069be33', 1);
+        path(pts, '#7561e8a6', purple, 4);
+        if (pts.length < 20) pts.forEach((p) => dot(...p, 8, white, 8, purple, 4));
+        break;
+      }
+      case 'sd-air': {
+        toy(7, 69, 64, 95);
+        path(
+          [
+            [0, 238],
+            [301, 78],
+            [500, 226],
+            [500, 300],
+            [0, 300],
+          ],
+          '#51ad7e',
+        );
+        path(
+          [
+            [226, 118],
+            [301, 78],
+            [374, 131],
+            [312, 108],
+            [289, 127],
+            [275, 106],
+          ],
+          white,
+        );
+        dot(75, 301, 247, blue, 91);
+        toy(6, 214 + float, 53, 149);
+        const stage = idx('stage');
+        [
+          [86, 203, 128, 98],
+          [154, 42, 226, 42],
+          [350, 66, 389, 171],
+          [389, 207, 386, 267],
+          [362, 271, 244, 272],
+        ].forEach((v, i) => {
+          arrow(...v, i === stage ? red : ink, i === stage ? 7 : 3);
+          if (i === stage) {
+            const f = t % 1;
+            ball(v[0] + f * (v[2] - v[0]), v[1] + f * (v[3] - v[1]), 10, blue);
+          }
+        });
+        if (stage === 2)
+          for (let i = 0; i < 24; i++)
+            dot(300 + ((i * 23) % 139), 72 + ((t * 155 + i * 22) % 88), 3, blue, 7);
+        caption(s.stage, 142, 253);
+        break;
+      }
+      case 'sd-peta': {
+        const map = new Path2D(islands);
+        c.fillStyle = '#348b75';
+        c.fill(map);
+        c.strokeStyle = '#246b5a';
+        c.lineWidth = 0.8;
+        c.stroke(map);
+        const list = K.provinces[idx('region')],
+          sel = list[cam.province || 0] || list[0];
+        for (const group of K.provinces)
+          for (const [, lon, lat] of group) {
+            const x = (lon - 95) * 10 + 19,
+              y = (6 - lat) * 10 + 51;
+            dot(
+              x,
+              y,
+              group === list ? 4 : 2.2,
+              group === list ? gold : white,
+              group === list ? 4 : 2.2,
+              ink,
+              1,
+            );
+          }
+        const x = 19 + (sel[1] - 95) * 10,
+          y = 51 + (6 - sel[2]) * 10;
+        dot(x, y, 11 + wave * 1.6, null, 11 + wave * 1.6, red, 3);
+        ball(x, y, 5, red);
+        const ay = 21;
+        if (!hide) {
+          line(x, y - 10, x, ay + 15, ink, 1.6);
+          caption(sel[0], max(119, min(381, x)), ay);
+        }
+        caption(s.region);
+        break;
+      }
+      case 'sd-budaya': {
+        const i = idx('region');
+        image('nusantara-' + ['angka', 'sains', 'explorer', 'kata', 'harmoni'][i], 250, 134 + float, 254);
+        caption(['Rumah Gadang', 'Joglo', 'Honai', 'Tongkonan', 'Rumah Betang'][i]);
+        if (cam.lens) {
+          const [x, y] = cam.lens;
+          c.save();
+          dot(x, y, 71, white, 71, ink, 6);
+          c.clip();
+          image(
+            'nusantara-' + ['angka', 'sains', 'explorer', 'kata', 'harmoni'][i],
+            x + (250 - x) * 2.2,
+            y + (134 + float - y) * 2.2,
+            559,
+          );
+          c.restore();
+          line(x + 50, y + 50, x + 88, y + 88, ink, 12);
+        }
+        break;
+      }
+      case 'smp-asam-basa':
+      case 'smp-forensik-detektif': {
+        if (s.clue) toy(14, 431, 47 + float, 79);
+        if (s.clue === 'Massa') {
+          box(112, 146, 276, 97, 21, ink);
+          box(145, 171, 210, 48, 12, '#b0f8dc');
+          label(s.mass + ' g', 250, 195, 28);
+          ball(250, 97, 50, purple);
+        } else if (s.clue === 'Volume') vessel(250, 256, 128, 219, s.volume / 100, '#47bef7');
+        else if (s.clue === 'Waktu') dial(250, 142, 117);
+        else {
+          const col = (i) => 'hsl(' + (i <= 7 ? (i * 120) / 7 : 120 + ((i - 7) * 155) / 7) + ' 77% 44%)';
+          vessel(207, 224, 157, 144, 0.66, (s.drop ?? 1) > 0 ? col(s.ph) : '#9dcfe9');
+          line(309, 26, 245, 90, ink, 14);
+          line(311, 24, 284, 51, purple, 25);
+          if (s.drop) {
+            for (let j = 0; j < s.drop; j++)
+              dot(186 + j * 10, 196 - ((t * 40 + j * 17) % 60), 4, '#ffffff88');
+            dot(240, 93 + ((t * 55) % 35), 5, col(s.ph), 8);
+          }
+          for (let i = 0; i <= 14; i++) {
+            box(41 + i * 28, 245, 27, 19, 4, col(i));
+            if (i % 2 === 0) label(i, 54 + i * 28, 279, 14);
+          }
+          if (!hide) label('pH ' + s.ph, 379, 153, 26);
+        }
+        break;
+      }
+      case 'smp-suhu': {
+        const h = (s.temp + 50) * 0.94;
+        box(82, 22, 44, 227, 22, white, ink, 4);
+        dot(104, 246, 29, red, 29, ink, 4);
+        box(94, 229 - h, 20, h + 17, 10, red);
+        for (let i = 0; i < 9; i++) {
+          const y = 229 - i * 23.5;
+          line(122, y, 136, y, ink);
+          if (i % 2 === 0) label(i * 25 - 50, 167, y, 16);
+        }
+        vessel(333, 238, 173, 158, 0.74, s.temp <= 0 ? '#c1e9ff' : s.temp < 65 ? '#48c5ff' : '#ff9872');
+        if (s.temp <= 0)
+          for (let i = 0; i < 3; i++)
+            box(263 + 46 * i, 107 + sin(i) * 13, 46, 47, 9, '#e6f9ff', '#82c3ec', 3);
+        if (s.temp >= 100)
+          for (let i = 0; i < 15; i++)
+            dot(285 + ((i * 17) % 102), 101 - ((i * 18 + t * 57) % 88), 6 + (i % 8), '#fff9');
+        caption(s.temp + ' °C', 331);
+        break;
+      }
+      case 'smp-tuas': {
+        const kind = idx('kind'),
+          x = kind ? 60 : 60 + s.pivot * 38,
+          a = kind === 1 ? 60 + s.pivot * 38 : kind ? 440 : 60,
+          b = kind === 2 ? 60 + s.pivot * 38 : 440;
+        const slope = Math.tanh((s.load * (a - x) + (kind ? -1 : 1) * s.force * (b - x)) / 900) * 0.17;
+        const y = (p) => 166 + (p - x) * slope;
+        path(
+          [
+            [x, 166],
+            [x - 31, 258],
+            [x + 31, 258],
+          ],
+          gold,
+        );
+        line(56, y(56), 444, y(444), ink, 13);
+        ball(x, 166, 12, teal);
+        box(a - 38, y(a) - 54, 76, 46, 8, red);
+        label(s.load + ' N', a, y(a) - 29, 17, white);
+        arrow(b, y(b) + (kind ? -9 : -78), b, y(b) + (kind ? -78 : -9), blue, 7);
+        label(s.force + ' N', b, max(14, y(b) - 96), 18);
+        break;
+      }
+      case 'smp-optik': {
+        const n = idx('mode'),
+          a = (s.angle * PI) / 180;
+        if (!n) {
+          line(29, 220, 471, 220, white, 9);
+          c.setLineDash([7, 6]);
+          line(250, 22, 250, 225, '#fffc', 2);
+          c.setLineDash([]);
+          for (const j of [-1, 1]) {
+            const p = [250 + j * 190 * sin(a), 220 - 190 * cos(a)];
+            if (j < 0) {
+              arrow(...p, 250, 220, gold);
+              ball(...p, 14, gold);
+              if (!hide) label(s.angle + '°', 205, 174, 17, white);
+            } else arrow(250, 220, ...p, gold);
+            const w = j < 0 ? 1 - (t % 1) : t % 1;
+            dot(250 + (p[0] - 250) * w, 220 + (p[1] - 220) * w, 5, white);
+          }
+        } else if (n < 3) {
+          line(12, 150, 488, 150, '#fff8', 2);
+          c.beginPath();
+          c.moveTo(228, 38);
+          c.quadraticCurveTo(n === 1 ? 186 : 261, 150, 228, 262);
+          c.lineTo(272, 262);
+          c.quadraticCurveTo(n === 1 ? 314 : 239, 150, 272, 38);
+          c.closePath();
+          c.fillStyle = '#89e5ffae';
+          c.fill();
+          for (const y of [-1, 1]) {
+            const h = y * (15 + s.angle * 0.52);
+            arrow(26, 150 + h, 250, 150 + h, gold);
+            const w = min(215, s.focus * 1.65);
+            arrow(250, 150 + h, 250 + w, 150 + h * (1 + ((n === 1 ? -1 : 1) * w) / s.focus), gold);
+          }
+          dot(250 + (n === 1 ? 1 : -1) * s.focus, 150, 6, white);
+        } else {
+          path(
+            [
+              [240, 32],
+              [129, 237],
+              [352, 237],
+            ],
+            '#97dcff66',
+            white,
+            3,
+          );
+          line(24, 110 + s.angle, 189, 126, white, 6);
+          for (let i = 0; i < 7; i++) {
+            const col = 'hsl(' + i * 42 + ' 100% 65%)';
+            line(189, 126, 301, 134 + i * 4, col, 3);
+            line(301, 134 + i * 4, 473, 152 + i * 19, col, 5);
+          }
+        }
+        break;
+      }
+      case 'smp-statistik': {
+        line(36, 246, 468, 246, ink);
+        for (let i = 0; i < 5; i++) {
+          const v = s['abcde'[i]],
+            x = 76 + i * 87;
+          if (v) box(x - 28, 246 - v * 10, 56, v * 10, 8, gradient(246 - v * 10, v * 10, colors[i], ink));
+          label('ABCDE'[i], x, 269);
+          label(v, x, 226 - v * 10, 17);
+        }
+        break;
+      }
+      case 'smp-peluang': {
+        shadow(250, 253, 113);
+        if (cam.history?.length && !hide)
+          caption(
+            cam.history.map((n) => (s.kind === 'Koin' ? (n === 1 ? '1' : '★') : n)).join('   ·   '),
+            250,
+            276,
+          );
+        const y = 144 + float;
+        if (s.kind === 'Koin') {
+          dot(250, y + 7, 94, '#b77017');
+          dot(250, y, 93, gold, 93, '#ffe393', 7);
+          if (s.face === 1) label('1', 250, y, 75);
+          else path(star(250, y, 60), white);
+        } else {
+          box(155, y - 84, 190, 190, 33, purple);
+          box(155, y - 95, 190, 190, 33, white);
+          const dots = [
+            [0, 0],
+            [-1, -1],
+            [1, 1],
+            [1, -1],
+            [-1, 1],
+            [-1, 0],
+            [1, 0],
+          ];
+          [[0], [1, 2], [1, 0, 2], [1, 2, 3, 4], [0, 1, 2, 3, 4], [1, 2, 3, 4, 5, 6]][s.face - 1].forEach(
+            (i) => ball(250 + dots[i][0] * 55, y + dots[i][1] * 55, 15, purple),
+          );
+        }
+        break;
+      }
+      case 'smp-koordinat': {
+        for (let i = -9; i <= 9; i++)
+          line(250 + i * 24, 12, 250 + i * 24, 288, i ? '#30227e22' : ink, i ? 1 : 3);
+        for (let i = -5; i <= 5; i++)
+          line(24, 150 + i * 24, 476, 150 + i * 24, i ? '#30227e22' : ink, i ? 1 : 3);
+        const a = 250 + s.x * 24,
+          b = 150 - s.y * 24,
+          u = [
+            [a, 300 - b],
+            [500 - a, b],
+            [500 - a, 300 - b],
+            [a + 24, b],
+          ][idx('mode')];
+        if (!hide) {
+          arrow(a, b, ...u, teal, 3);
+          ball(...u, 9, teal);
+        }
+        ball(a, b, 11, purple);
+        label('x', 484, 168, 15);
+        label('y', 266, 15, 15);
+        break;
+      }
+      case 'smp-bunyi': {
+        box(30, 42, 440, 209, 20, ink);
+        for (let i = 0; i < 10; i++) line(50 + i * 44, 57, 50 + i * 44, 236, '#ffffff25', 1);
+        line(47, 146, 453, 146, white, 1);
+        path(
+          Array.from({ length: 407 }, (_, i) => [
+            47 + i,
+            146 + s.amplitude * 0.82 * sin((i * tau * s.frequency) / 40600 - t * 4),
+          ]),
+          null,
+          '#59ffde',
+          5,
+          false,
+        );
+        caption(s.frequency + ' Hz');
+        break;
+      }
+      default:
+        K.space(P, lab, s, t, cam, hide);
+    }
+    c.restore();
+  };
+})();
+
+// Short contextual reading for free exploration. Mission mode can suppress it entirely.
+// Planet references: NASA Science, https://science.nasa.gov/solar-system/planets/
+// Regional dots are approximate places to explore, not administrative boundaries.
+(() => {
+  const K = globalThis.KokoLab210;
+  K.provinces = [
+    [
+      ['Aceh', 96.8, 4.4],
+      ['Sumatera Utara', 99, 2.5],
+      ['Sumatera Barat', 100.5, -0.8],
+      ['Riau', 101.5, 0.5],
+      ['Kepulauan Riau', 104.45, 0.95],
+      ['Jambi', 103, -1.6],
+      ['Bengkulu', 102.4, -3.7],
+      ['Sumatera Selatan', 104, -3.3],
+      ['Kepulauan Bangka Belitung', 106, -2.2],
+      ['Lampung', 105, -5],
+    ],
+    [
+      ['Banten', 106.1, -6.4],
+      ['DKI Jakarta', 106.83, -6.2],
+      ['Jawa Barat', 107.65, -6.92],
+      ['Jawa Tengah', 110.1, -7.1],
+      ['DI Yogyakarta', 110.4, -7.9],
+      ['Jawa Timur', 112.5, -7.55],
+    ],
+    [
+      ['Kalimantan Barat', 110, 0.05],
+      ['Kalimantan Tengah', 113.4, -1.8],
+      ['Kalimantan Selatan', 115.2, -3],
+      ['Kalimantan Timur', 116.8, -0.5],
+      ['Kalimantan Utara', 116.7, 3.3],
+    ],
+    [
+      ['Sulawesi Utara', 124.8, 1.4],
+      ['Gorontalo', 123, 0.6],
+      ['Sulawesi Tengah', 120, -1.2],
+      ['Sulawesi Barat', 119.3, -2.6],
+      ['Sulawesi Selatan', 119.9, -4.6],
+      ['Sulawesi Tenggara', 122.4, -4.1],
+    ],
+    [
+      ['Bali', 115.2, -8.45],
+      ['Nusa Tenggara Barat', 117.4, -8.6],
+      ['Nusa Tenggara Timur', 121.65, -8.75],
+    ],
+    [
+      ['Maluku Utara', 127.8, 0.75],
+      ['Maluku', 128.2, -3.65],
+    ],
+    [
+      ['Papua Barat Daya', 131.3, -0.9],
+      ['Papua Barat', 133.85, -1.1],
+      ['Papua Tengah', 136.6, -3.7],
+      ['Papua Pegunungan', 138.95, -4],
+      ['Papua', 140.5, -2.6],
+      ['Papua Selatan', 140, -7.3],
+    ],
+  ];
+  const planets = {
+    Merkurius:
+      'Planet paling kecil dan paling dekat dengan Matahari. Satu putaran mengelilingi Matahari hanya memerlukan sekitar 88 hari Bumi.',
+    Venus:
+      'Planet kedua dari Matahari. Atmosfernya yang tebal memerangkap panas, sehingga permukaannya lebih panas daripada Merkurius.',
+    Bumi: 'Planet ketiga dari Matahari adalah rumah kita. Laut menutupi sebagian besar permukaannya. Bumi berputar pada porosnya sekitar sekali sehari, sehingga kita mengalami siang dan malam.',
+    Mars: 'Planet keempat ini tampak merah karena mineral besi yang berkarat pada debunya. Mars memiliki dua bulan kecil, Fobos dan Deimos.',
+    Jupiter:
+      'Planet kelima ini adalah planet terbesar. Bintik Merah Besar yang tampak di awannya merupakan badai raksasa.',
+    Saturnus:
+      'Planet keenam ini dikelilingi banyak cincin. Dari jauh tampak utuh, tetapi sebenarnya tersusun dari potongan es dan batuan.',
+    Uranus:
+      'Planet ketujuh ini berputar dengan sumbu yang sangat miring. Bayangkan bola yang menggelinding sambil mengitari Matahari.',
+    Neptunus:
+      'Planet kedelapan dan terjauh dari Matahari. Satu tahun di sana berlangsung sekitar 165 tahun Bumi.',
+  };
+  const geometry = {
+    Tabung:
+      'Dua lingkaran sejajar menjadi alas dan tutup. Buka selimut lengkungnya untuk menemukan persegi panjang.',
+    Kerucut:
+      'Satu alas lingkaran dan satu puncak. Selimut yang dibuka berbentuk juring lingkaran, seperti potongan kue.',
+    Bola: 'Semua titik di permukaannya berjarak sama dari pusat. Irisan yang melewati pusat menghasilkan lingkaran paling besar.',
+    'Setengah bola':
+      'Belah bola tepat melalui pusatnya. Tiap bagian mempunyai satu bidang lingkaran dan satu permukaan lengkung.',
+    Kubus: 'Enam sisinya berbentuk persegi yang sama besar. Coba putar dan hitung delapan titik sudutnya.',
+    Balok:
+      'Setiap sisi berhadapan memiliki ukuran yang sama. Perhatikan bagaimana panjang, lebar, dan tinggi mengubah bentuknya.',
+    'Kerucut terpancung':
+      'Bayangkan puncak kerucut dipotong sejajar alas. Kini ada dua bidang lingkaran dengan ukuran berbeda.',
+    'Tabung berongga':
+      'Bayangkan pipa. Ada permukaan luar dan dalam. Selisih dua jari-jari menentukan tebal dindingnya.',
+  };
+  const flat = [
+    'Tiga sisi bertemu di tiga titik sudut. Geser puncak mendatar dan perhatikan tinggi yang tetap.',
+    'Empat sisinya sama panjang dan setiap sudutnya siku-siku.',
+    'Dua pasang sisinya sama panjang dan keempat sudutnya siku-siku.',
+    'Semua titik di tepi lingkaran berjarak sama dari pusat.',
+    'Sebuah diameter membagi lingkaran menjadi dua bagian yang sama.',
+    'Dua pasang sisi berhadapan sejajar. Tinggi diukur tegak lurus alas.',
+    'Perhatikan dua sisi sejajar yang panjangnya berbeda.',
+    'Empat sisinya sama panjang. Kedua diagonalnya saling tegak lurus.',
+    'Ada dua pasang sisi bersebelahan yang sama panjang.',
+    'Lima sisi sama panjang membentuk segi lima beraturan.',
+    'Enam sisi sama panjang membentuk segi enam beraturan.',
+    'Bayangkan garis yang memisahkan bentuk ini menjadi dua persegi panjang.',
+  ];
+  K.describe = (lab, s, cam = {}) => {
+    const f = lab.fields,
+      idx = (k) => f.find((v) => v.key === k).options.indexOf(s[k]),
+      at = (k, a) => [s[k], a[idx(k)]];
+    switch (lab.id) {
+      case 'sd-surya':
+        return [s.planet, planets[s.planet]];
+      case 'paud-warna':
+        return [
+          'Cahaya bertemu',
+          s.r === s.g && s.r === s.b
+            ? s.r === 0
+              ? 'Semua lampu padam.'
+              : s.r === 255
+                ? 'Ketiga warna sama terang. Di tengah terlihat putih.'
+                : 'Ketiganya sama kuat. Coba naikkan semuanya sampai penuh.'
+            : 'Perhatikan bagian yang bertumpuk. Cahaya merah dan hijau bersama-sama tampak kuning.',
+        ];
+      case 'paud-cat':
+        return [
+          s.a + ' + ' + s.b,
+          s.a === s.b
+            ? 'Warna yang sama tetap sama saat diaduk.'
+            : 'Semakin dekat kuas ke cat kanan, semakin banyak warna ' +
+              s.b.toLowerCase() +
+              ' yang dicampurkan.',
+        ];
+      case 'paud-bentuk':
+        return at('piece', [
+          'Ada lima ujung runcing. Coba hitung satu per satu.',
+          'Bentuk bulat bisa menggelinding. Rodamu juga bulat!',
+          'Ada empat sisi sama panjang.',
+          'Seperti lingkaran yang ditarik lebih panjang.',
+          'Dua sisi panjang dan dua sisi pendek saling berhadapan.',
+          'Coba ikuti tiga sisinya dengan jari.',
+        ]);
+      case 'paud-timbang':
+        return [
+          s.left === s.right ? 'Seimbang' : 'Mana yang lebih berat?',
+          s.left === s.right
+            ? 'Jumlah apel sama di kedua sisi.'
+            : 'Sisi ' +
+              (s.left > s.right ? 'kiri' : 'kanan') +
+              ' turun karena apelnya lebih banyak. Setiap apel di sini sama berat.',
+        ];
+      case 'paud-jam':
+        return [
+          s.hour < 5
+            ? 'Dini hari'
+            : s.hour < 11
+              ? 'Pagi'
+              : s.hour < 15
+                ? 'Siang'
+                : s.hour < 18
+                  ? 'Sore'
+                  : 'Malam',
+          s.hour >= 6 && s.hour < 9
+            ? 'Koko bersiap untuk sarapan. Kamu sarapan pukul berapa?'
+            : s.hour >= 19 || s.hour < 5
+              ? 'Langit gelap. Koko beristirahat.'
+              : 'Jarum pendek menunjukkan jam. Kegiatan apa yang kamu lakukan saat ini?',
+        ];
+      case 'paud-magnet':
+        return [
+          s.item,
+          ['Klip', 'Paku'].includes(s.item)
+            ? 'Benda contoh ini terbuat dari baja yang tertarik magnet.'
+            : 'Benda contoh ini tidak tertarik magnet meskipun didekatkan.',
+        ];
+      case 'paud-hitung':
+        return [
+          'Berbagi apel',
+          s.count +
+            ' apel dibagi ke ' +
+            s.groups +
+            ' keranjang. Masing-masing mendapat ' +
+            Math.floor(s.count / s.groups) +
+            ' apel.' +
+            (s.count % s.groups ? ' Sisa ' + (s.count % s.groups) + ' di bawah.' : ' Tidak ada sisa!'),
+        ];
+      case 'paud-tanaman':
+        return [
+          'Hari ke-' + s.day,
+          !s.light || !s.water
+            ? 'Tanaman memerlukan air dan cahaya untuk tumbuh sehat.'
+            : s.day < 6
+              ? 'Akar dan tunas mulai muncul.'
+              : 'Perhatikan daun dan batang. Apa yang berubah setelah beberapa hari?',
+        ];
+      case 'sd-magnet':
+        return [
+          s.poles,
+          s.poles === 'U–S'
+            ? 'Kutub utara dan selatan saling menarik. Panah mengarah ke dalam.'
+            : 'Dua kutub sejenis saling menolak. Perhatikan arah panah.',
+        ];
+      case 'sd-jam':
+        return [
+          'Jarum panjang di menit ' + s.minute,
+          'Sekali putaran jarum panjang berarti 60 menit. Dalam waktu itu jarum pendek bergerak ke angka berikutnya.',
+        ];
+      case 'sd-listrik':
+        return [
+          s.wiring,
+          s.power === 'Buka'
+            ? 'Kabel belum tersambung. Arus tidak dapat mengalir.'
+            : s.wiring === 'Seri'
+              ? 'Dua lampu berbagi satu jalur. Jika satu putus, kedua lampu padam.'
+              : 'Setiap lampu punya jalurnya sendiri. Putuskan lampu kedua dan amati lampu pertama.',
+        ];
+      case 'sd-pecahan':
+        return [
+          s.taken + ' dari ' + s.parts + ' potong',
+          'Semua potongan sama besar. Banyaknya potongan yang dipilih menjadi pembilang. Jumlah seluruh potongan menjadi penyebut.',
+        ];
+      case 'sd-takaran':
+        return [
+          s.volume + ' ml',
+          'Satu liter memuat 1.000 mililiter. Sendok ini menambah ' +
+            s.spoon +
+            ' ml setiap kali dituang sampai gelas penuh.',
+        ];
+      case 'sd-nilai':
+        return [
+          String(s.number),
+          Math.floor(s.number / 100) +
+            ' ratusan, ' +
+            (Math.floor(s.number / 10) % 10) +
+            ' puluhan, dan ' +
+            (s.number % 10) +
+            ' satuan. Sepuluh satuan bisa ditukar dengan satu puluhan.',
+        ];
+      case 'sd-gerhana':
+        return [
+          'Gerhana ' + s.kind,
+          s.kind === 'Matahari'
+            ? 'Jika Bulan di antara Matahari dan Bumi, bayangan Bulan bisa jatuh di permukaan Bumi.'
+            : 'Jika Bumi berada di tengah dan ketiganya sejajar, Bulan masuk ke bayangan Bumi.',
+        ];
+      case 'sd-gravitasi':
+        return [
+          'Jatuh dari ' + s.height + ' meter',
+          'Di ruang tanpa udara, gravitasi menentukan percepatan jatuh. Gravitasi di Bulan lebih lemah daripada di Bumi.',
+        ];
+      case 'sd-ekosistem':
+        return [
+          ['Padi', 'Ulat', 'Burung', 'Ular'][s.step - 1],
+          [
+            'Padi membuat makanan dengan bantuan cahaya Matahari.',
+            'Ulat memakan daun padi dan mendapatkan energi.',
+            'Burung pemakan ulat memperoleh energi dari mangsanya.',
+            'Ular ini memangsa burung. Panah menunjukkan arah perpindahan energi.',
+          ][s.step - 1],
+        ];
+      case 'sd-gizi': {
+        const k = cam.food || 'staple';
+        return [
+          s[k] === 'Kosong' ? 'Bagian kosong' : s[k],
+          {
+            staple: 'Makanan pokok merupakan sumber karbohidrat untuk energi.',
+            veg: 'Sayuran menyediakan serat, vitamin, dan mineral.',
+            protein: 'Lauk menyediakan protein yang membantu pertumbuhan tubuh.',
+            fruit: 'Buah memberi kita serat dan berbagai vitamin.',
+          }[k],
+        ];
+      }
+      case 'sd-indra':
+        return at('sense', [
+          'Cahaya masuk ke mata sehingga kita dapat melihat warna dan bentuk.',
+          'Getaran bunyi menggerakkan gendang telinga. Otak membantu mengenali suaranya.',
+          'Hidung mengenali zat pembawa aroma yang ikut masuk bersama udara.',
+          'Kuncup pengecap membantu mengenali manis, asin, asam, pahit, dan umami.',
+          'Ujung saraf di kulit membantu kita merasakan sentuhan, tekanan, dan suhu.',
+        ]);
+      case 'sd-sehat':
+        return at('step', [
+          'Basahi kedua tangan dengan air bersih yang mengalir.',
+          'Gunakan sabun dan ratakan pada kedua tangan.',
+          'Gosok telapak, punggung tangan, sela jari, dan bagian sekitar kuku.',
+          'Bilas dengan air mengalir sampai busa hilang.',
+          'Gunakan handuk bersih atau biarkan tangan kering.',
+        ]);
+      case 'sd-wujud':
+        return at('phase', [
+          'Partikel berdekatan dan bergetar di sekitar posisinya.',
+          'Partikel berdekatan tetapi dapat bergeser. Cairan mengikuti bentuk wadah.',
+          'Partikel berjauhan dan bergerak bebas memenuhi wadah.',
+        ]);
+      case 'sd-datar':
+        return at('shape', flat);
+      case 'sd-cerna':
+        return at('step', [
+          'Gigi mengunyah dan air liur membantu memulai pencernaan.',
+          'Otot kerongkongan mendorong makanan menuju lambung.',
+          'Lambung mengaduk makanan dan mencampurnya dengan cairan pencernaan.',
+          'Di sini pencernaan berlanjut dan sebagian besar nutrisi diserap.',
+          'Air diserap dari sisa makanan dan feses mulai terbentuk.',
+          'Bagian akhir usus besar ini menyimpan feses sementara sebelum dikeluarkan.',
+        ]);
+      case 'sd-napas':
+        return at('zoom', [
+          'Saat menarik napas, diafragma bergerak turun. Rongga dada membesar dan udara masuk.',
+          'Kantong udara kecil ini menjadi tempat oksigen masuk ke darah dan karbon dioksida keluar dari darah.',
+        ]);
+      case 'sd-air':
+        return at('stage', [
+          'Panas Matahari membantu air berubah menjadi uap.',
+          'Saat udara lembap mendingin, uap air membentuk tetes kecil yang menyusun awan.',
+          'Tetes air dalam awan membesar hingga jatuh.',
+          'Sebagian air masuk melalui celah tanah.',
+          'Air mengalir dari tempat tinggi menuju sungai, danau, atau laut.',
+        ]);
+      case 'sd-peta': {
+        const provinces = K.provinces[idx('region')],
+          p = provinces[cam.province || 0] || provinces[0];
+        return [
+          p[0],
+          s.region +
+            ' · ' +
+            provinces.length +
+            ' provinsi dalam kelompok ini. Titik menunjukkan perkiraan lokasi, bukan batas provinsi.',
+        ];
+      }
+      case 'sd-budaya':
+        return [
+          ['Rumah Gadang', 'Joglo', 'Honai', 'Tongkonan', 'Rumah Betang'][idx('region')],
+          [
+            'Rumah Minangkabau ini memiliki ujung atap runcing bernama gonjong.',
+            'Bagian tengah atap Joglo lebih tinggi. Empat tiang utama disebut saka guru.',
+            'Contoh rumah masyarakat Dani di pegunungan Papua ini memiliki dinding melingkar dan atap jerami tebal.',
+            'Tongkonan adalah rumah adat masyarakat Toraja. Kedua ujung atapnya menjulang seperti perahu.',
+            'Rumah Betang berbentuk panjang dan berdiri di atas tiang. Beberapa keluarga dapat tinggal bersama di dalamnya.',
+          ][idx('region')],
+        ];
+      case 'sd-foto':
+        return [
+          'Fotosintesis',
+          s.light && s.water
+            ? 'Dengan energi cahaya, tumbuhan menggunakan air dan karbon dioksida untuk membuat gula dan melepaskan oksigen.'
+            : 'Cahaya dan air diperlukan untuk fotosintesis. Coba hadirkan kembali keduanya.',
+        ];
+      case 'sd-jaring':
+      case 'smp-ruang':
+        if (s.shape === 'Prisma 3' && s.prismBaseMode === 'siku-siku')
+          return [
+            'Prisma segitiga siku-siku',
+            'Dua sisi alas yang saling tegak lurus panjangnya ' +
+              s.radius +
+              ' dan ' +
+              s.triHeight +
+              '. Buka jaring-jaring dan cari dua segitiga yang sama.',
+          ];
+        if (s.experiment === 'Gabungan')
+          return [
+            'Gabungan tabung dan kerucut',
+            'Kedua bangun memiliki jari-jari alas yang sama. Lingkaran tempat keduanya bertemu berada di dalam bangun gabungan.',
+          ];
+        if (s.experiment === 'Kapasitas')
+          return [
+            s.shape + ' · tinggi air ' + s.fill + '%',
+            'Garis air menunjukkan tinggi isi. Pada bangun yang melebar atau menyempit, setengah tinggi belum tentu berarti setengah volume.',
+          ];
+        if (s.experiment === 'Perbandingan')
+          return [
+            s.shape + ' dan ' + s.other,
+            'Kedua gambar diperbesar agar mudah dilihat. Bandingkan ukuran sebenarnya melalui jari-jari, panjang sisi, dan tinggi.',
+          ];
+        if (s.experiment === 'Irisan')
+          return [
+            'Irisan ' + s.shape.toLowerCase(),
+            'Inilah bidang yang terlihat jika kita membelah bangun mendatar pada ' +
+              s.section +
+              '% tingginya. Coba ubah tinggi irisan.',
+          ];
+        if (s.experiment === 'Pemotongan')
+          return [
+            'Potongan ' + s.shape.toLowerCase(),
+            'Bagian di atas bidang potong diangkat. Perhatikan bidang baru berwarna jingga yang tadinya ada di dalam bangun.',
+          ];
+        return [
+          s.shape,
+          geometry[s.shape] ||
+            (s.shape.startsWith('Prisma')
+              ? 'Dua alas berbentuk segi ' +
+                s.shape.slice(-1) +
+                ' yang sama besar dihubungkan oleh sisi tegak berbentuk persegi panjang.'
+              : 'Alasnya berbentuk segi ' +
+                s.shape.slice(-1) +
+                '. Semua segitiga di sisinya bertemu pada satu puncak.'),
+        ];
+      case 'smp-denah':
+        return [
+          s.view + ' · ' + s.furniture,
+          'Pada skala 1 banding ' +
+            s.scale +
+            ', satu sentimeter di denah mewakili ' +
+            s.scale +
+            ' cm di ruangan sebenarnya.',
+        ];
+      case 'smp-jantung':
+        return [
+          s.bpm + ' denyut per menit',
+          'Jantung memompa darah ke seluruh tubuh. Semakin sering berdenyut, semakin rapat puncak pada grafik simulasi.',
+        ];
+      case 'smp-energi':
+        return [
+          'Energi tokoh simulasi',
+          'Batang atas menunjukkan energi masuk, batang bawah menunjukkan energi terpakai. Bandingkan panjangnya pada skala yang sama.',
+        ];
+      case 'smp-tuas':
+        return at('kind', [
+          'Titik tumpu di antara beban dan kuasa, seperti jungkat-jungkit.',
+          'Beban di antara titik tumpu dan kuasa, seperti gerobak dorong.',
+          'Kuasa di antara titik tumpu dan beban, seperti pinset.',
+        ]).map((v, i) => (i ? v : 'Tuas jenis ' + v));
+      case 'smp-ohm':
+        return K.ohmLesson(s, cam);
+      case 'smp-asam-basa':
+        return [
+          'pH ' + s.ph,
+          s.ph === 7
+            ? 'Pada suhu ruang, pH 7 menunjukkan larutan netral.'
+            : s.ph < 7
+              ? 'Di bawah pH 7, larutan bersifat asam.'
+              : 'Di atas pH 7, larutan bersifat basa.',
+        ];
+      case 'smp-forensik-detektif':
+        return at('clue', [
+          'Timbangan mengukur massa benda dalam gram.',
+          'Gelas ukur membantu kita mengukur volume cairan.',
+          'Warna indikator memberi petunjuk sifat asam atau basa.',
+          'Bandingkan posisi jarum dengan waktu pada catatan saksi.',
+        ]);
+      case 'smp-suhu':
+        return [
+          s.temp + ' °C',
+          'Suhu menunjukkan seberapa panas atau dingin suatu benda. Perubahan tinggi kolom merah mewakili perubahan suhu.',
+        ];
+      case 'smp-aljabar':
+        return [
+          'Kotak misteri x',
+          'Nilai x adalah bilangan yang dicari. Saat nilai kedua ruas sama, lengan timbangan mendatar.',
+        ];
+      case 'smp-optik':
+        return at('mode', [
+          'Garis putus-putus yang tegak lurus cermin disebut garis normal. Sudut datang dan sudut pantul diukur terhadap garis ini.',
+          'Berkas sejajar yang melalui lensa ini berkumpul di titik fokus.',
+          'Berkas sejajar menyebar setelah melewati lensa, seolah berasal dari titik fokus.',
+          'Prisma membelokkan warna-warna dalam cahaya putih dengan besar yang berbeda.',
+        ]);
+      case 'smp-statistik':
+        return [
+          'Diagram batang',
+          'Tinggi batang menunjukkan banyaknya data pada setiap kelompok. Batang mana yang paling tinggi sekarang?',
+        ];
+      case 'smp-peluang':
+        return at('kind', [
+          'Dadu seimbang memiliki enam sisi yang sama mungkin muncul. Hasil berikutnya tidak ditentukan oleh hasil sebelumnya.',
+          'Koin seimbang memiliki dua sisi yang sama mungkin muncul. Hasil beberapa lemparan belum tentu terbagi rata.',
+        ]);
+      case 'smp-koordinat':
+        return at('mode', [
+          'Pencerminan terhadap sumbu X mengubah tanda koordinat y.',
+          'Pencerminan terhadap sumbu Y mengubah tanda koordinat x.',
+          'Setengah putaran mengelilingi pusat mengubah tanda kedua koordinat.',
+          'Geser satu satuan ke kanan. Nilai x bertambah satu dan y tetap.',
+        ]);
+      case 'smp-bunyi':
+        return [
+          s.frequency + ' Hz',
+          'Frekuensi menunjukkan banyak getaran tiap detik. Frekuensi lebih tinggi menghasilkan nada lebih tinggi. Amplitudo mengatur kuat bunyi dalam simulasi.',
+        ];
+    }
+  };
+})();
+
+// DC workbench. All coordinates are in the same 500 × 300 space used by pointer hit testing.
+(() => {
+  const K = globalThis.KokoLab210;
+  const fmt = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 3 });
+  const value = (n, unit) =>
+    (Math.abs(n - Math.round(n * 1000) / 1000) > 1e-8 ? '≈ ' : '') + fmt.format(n) + ' ' + unit;
+  const labels = { tunggal: 'Tunggal', seri: 'Seri', paralel: 'Paralel' };
+  K.ohmValue = value;
+  K.ohmModes = labels;
+  K.ohmState = (s) => {
+    const mode = s.circuitMode || 'tunggal',
+      parallel = mode === 'paralel',
+      series = mode === 'seri';
+    const V = s.voltage,
+      r = s.resistance,
+      b = s.r2 ?? 10;
+    // The standalone HTML also works without the app's learning engine.
+    const data = globalThis.KokoLabData210?.computeOhm210?.(s, { circuitMode: mode, r2: b });
+    const R = data?.Rtotal ?? (series ? r + b : parallel ? (r * b) / (r + b) : r);
+    const I = data?.I ?? V / R;
+    const part = (key, n, x, y) => ({
+      key,
+      n,
+      x,
+      y,
+      current: parallel ? V / n : I,
+      volts: series ? I * n : V,
+      name: key === 'r2' ? 'R₂' : 'R₁',
+    });
+    const parts = [part('resistance', r, series ? 193 : 279, parallel ? 68 : 111)];
+    if (series || parallel) parts.push(part('r2', b, series ? 362 : 279, parallel ? 184 : 111));
+    return { mode, V, I, R, parallel, series, parts };
+  };
+  K.ohmLesson = (s, cam) => {
+    const { mode, V, I, R, parts, series, parallel } = K.ohmState(s);
+    const probe = parts.find((p) => p.key === cam.probe);
+    if (cam.probe === 'voltage')
+      return [
+        'Sumber tegangan',
+        V
+          ? 'Baterai menyediakan beda potensial ' +
+            value(V, 'V') +
+            '. Usap ke bawah hingga nol dan amati titik cahaya.'
+          : 'Tegangan nol. Arus berhenti meskipun kabel tetap tersambung. Usap baterai ke atas untuk mengalirkan arus lagi.',
+      ];
+    if (cam.probe === 'meter')
+      return [
+        'Amperemeter',
+        'Alat berhuruf A mengukur arus total. ' +
+          (parallel
+            ? 'Setelah cabang bertemu, kedua arus dijumlahkan. '
+            : 'Arus yang sama melewati seluruh jalur. ') +
+          'Bacaannya ' +
+          value(I, 'A') +
+          '.',
+      ];
+    if (probe)
+      return [
+        'Mengukur ' + probe.name,
+        'Hambatan ' +
+          value(probe.n, 'Ω') +
+          ' ini dilalui arus ' +
+          value(probe.current, 'A') +
+          '. Beda tegangan di kedua ujungnya ' +
+          value(probe.volts, 'V') +
+          '. ' +
+          (parallel
+            ? 'Tegangan di kedua cabang sama.'
+            : series
+              ? 'Arus yang melewati kedua resistor sama.'
+              : 'Naikkan hambatan dan amati perubahan arus.'),
+      ];
+    return {
+      tunggal: [
+        'Satu resistor',
+        V
+          ? 'Arus mengalir dari kutub positif ke kutub negatif melalui satu resistor. Geser R₁ ke kanan. Pada tegangan tetap, arus akan mengecil.'
+          : 'Baterai tidak memberikan tegangan. Usap baterai ke atas untuk memulai percobaan.',
+      ],
+      seri: [
+        'Seri · satu jalur',
+        'Arus yang sama melewati R₁ lalu R₂. Hambatannya dijumlahkan menjadi ' +
+          value(R, 'Ω') +
+          '. Tegangan terbagi di antara keduanya.',
+      ],
+      paralel: [
+        'Paralel · dua cabang',
+        'Arus terbagi di titik kiri dan bergabung lagi di kanan. Kedua cabang mendapat tegangan yang sama. Cabang dengan hambatan lebih kecil dilalui arus lebih besar.',
+      ],
+    }[mode];
+  };
+  // A continuous phase per wire lets the user adjust a resistor without jumping particles.
+  // The rate is a qualitative proxy for current and deliberately compressed for legibility.
+  function trace(P, points, current, key, t, cam, hidden) {
+    const { c, path, dot } = P;
+    path(points, null, '#0b183a', 13, false);
+    path(points, null, '#41769c', 8, false);
+    path(points, null, '#91bfd1', 3, false);
+    let distance = 0;
+    const segments = points.slice(1).map(([x, y], i) => {
+      const [u, v] = points[i],
+        len = Math.hypot(x - u, y - v),
+        start = distance;
+      distance += len;
+      return { x, y, u, v, len, start };
+    });
+    const phases = (cam.flows ??= {});
+    const phase = (phases[key] ??= { time: t, offset: 9 });
+    const dt = Math.max(0, Math.min(0.12, t - phase.time));
+    phase.time = t;
+    if (!current || hidden) return;
+    const gap = 34;
+    phase.offset = (phase.offset + dt * (12 + 38 * Math.log1p(current * 4))) % gap;
+    for (let i = phase.offset; i < distance; i += gap) {
+      const seg = segments.find((a) => i < a.start + a.len);
+      if (!seg) continue;
+      const k = (i - seg.start) / seg.len,
+        x = seg.u + (seg.x - seg.u) * k,
+        y = seg.v + (seg.y - seg.v) * k;
+      dot(x, y, 7, '#fbc63344');
+      dot(x, y, 4.2, '#ffd343');
+      dot(x - 1, y - 1, 1.8, '#fff8cd');
+    }
+  }
+  function chip(P, x, y, w, str, col = '#fff', background = '#11244b') {
+    const { box, label } = P;
+    box(x - w / 2, y - 14, w, 28, 11, background);
+    label(str, x, y + 0.5, str.length > 8 ? 17 : 20, col);
+  }
+  function resistor(P, part, model, cam, hidden) {
+    const { x, y, key, n, volts, current, name } = part,
+      { parallel, series } = model;
+    const { c, box, gradient, line, dot, label, path } = P;
+    const active = cam.probe === key,
+      cyan = key === 'resistance';
+    const fill = cyan ? ['#b1fff4', '#3fe3cf', '#11aaae'] : ['#ffedb8', '#ffbf56', '#ed823c'];
+    const accent = fill[1],
+      w = series ? 120 : 146;
+    const a = x - w / 2,
+      b = x + w / 2;
+    if (active) {
+      box(a - 13, y - 34, w + 26, 68, 24, '#ffffff15', accent, 2.4);
+    }
+    // Two voltage sense leads touch the terminals of this resistor only.
+    if (!hidden) {
+      const dy = parallel ? 44 : 59;
+      const vbox = value(volts, 'V');
+      c.save();
+      c.setLineDash([4, 4]);
+      path(
+        [
+          [a - 7, y],
+          [a - 7, y - dy],
+          [b + 7, y - dy],
+          [b + 7, y],
+        ],
+        null,
+        accent,
+        2,
+        false,
+      );
+      c.restore();
+      chip(P, x, y - dy, series ? 110 : 120, vbox, accent, '#101e40');
+      for (const u of [a - 7, b + 7]) dot(u, y, 5, accent, 5, '#112749', 1.8);
+    }
+    box(a, y - 17, w, 39, 11, '#0a173a');
+    box(a, y - 19, w, 38, 10, gradient(y - 19, 38, '#d9f0fc', '#819fbe', '#425373'));
+    box(a + 7, y - 24, w - 14, 51, 14, '#081833');
+    box(a + 7, y - 25, w - 14, 48, 14, gradient(y - 25, 48, ...fill));
+    box(a + 13, y - 21, w - 26, 5, 3, '#ffffff76');
+    box(a + 14, y + 15, w - 28, 4, 2, '#42134724');
+    label(name + '  ' + n + ' Ω', x, y + 1, series ? (n === 100 ? 18 : 21) : 23, '#12284a');
+    if (!hidden) {
+      if (parallel) chip(P, 170, y + 32, 108, value(current, 'A'), accent);
+      else if (series) chip(P, x, y + 45, 114, value(current, 'A'), accent);
+      else chip(P, x, y + 48, 124, value(current, 'A'), accent);
+    }
+  }
+  K.drawOhm = (P, s, t, cam, hide) => {
+    const { c, line, box, dot, path, label, gradient } = P;
+    const key = [s.circuitMode, s.voltage, s.resistance, s.r2].join(':');
+    if (cam.modelKey !== key) {
+      cam.modelKey = key;
+      cam.model = K.ohmState(s);
+    }
+    const model = cam.model,
+      { V, R, I, parallel, parts } = model;
+    const pale = '#e7f4ff',
+      mint = '#4bfae0',
+      gold = '#ffda65';
+    box(0, 0, 500, 300, 0, gradient(0, 300, '#18224e', '#183965', '#11274d'));
+    for (let x = 11; x < 500; x += 22) for (let y = 10; y < 300; y += 22) dot(x, y, 1.1, '#b9dcff28');
+    const y = parts[0].y;
+    const wire = (p, amps, id) => trace(P, p, amps, id, t, cam, hide);
+    wire(
+      [
+        [52, 137],
+        [52, y],
+        [113, y],
+      ],
+      I,
+      'start',
+    );
+    wire(
+      parallel
+        ? [
+            [113, y],
+            [447, y],
+            [447, 184],
+          ]
+        : [
+            [113, y],
+            [447, y],
+          ],
+      parts[0].current,
+      'upper',
+    );
+    if (parallel)
+      wire(
+        [
+          [113, y],
+          [113, 184],
+          [447, 184],
+        ],
+        parts[1].current,
+        'lower',
+      );
+    wire(
+      [
+        [447, parallel ? 184 : y],
+        [447, 262],
+        [52, 262],
+        [52, parallel ? 194 : 218],
+      ],
+      I,
+      'end',
+    );
+    if (parallel)
+      for (const [x, cy] of [
+        [113, y],
+        [447, 184],
+      ]) {
+        dot(x, cy, 10, pale, 10, '#0b1d39', 3);
+        dot(x, cy, 5, '#57708b');
+      }
+    // Conventional current direction, also available when reduced motion is enabled.
+    if (I && !hide) {
+      for (const [x, cy, sign] of [
+        [86, y, 1],
+        [390, 262, -1],
+        ...(parallel
+          ? [
+              [155, 184, 1],
+              [155, 68, 1],
+            ]
+          : []),
+      ]) {
+        path(
+          [
+            [x + sign * 8, cy],
+            [x - sign * 6, cy - 8],
+            [x - sign * 6, cy + 8],
+          ],
+          gold,
+          '#8c6018',
+          1,
+        );
+      }
+    }
+    for (const part of parts) resistor(P, part, model, cam, hide);
+    // Enamel battery case with an integrated voltage gauge and brass contacts.
+    const by = parallel ? 148 : 171;
+    line(52, by - 48, 52, by - 24, '#f78a66', 8);
+    if (cam.probe === 'voltage') box(12, by - 61, 80, 127, 23, '#ffde6926', gold, 2.5);
+    box(37, by - 56, 30, 18, 5, gradient(by - 56, 18, '#fff7cc', '#cb942a'));
+    box(20, by - 48, 64, 103, 14, '#081a39');
+    box(21, by - 48, 62, 96, 12, gradient(by - 48, 96, '#fff7c9', '#ffcf63', '#ee8d2f'));
+    box(21, by - 48, 62, 26, 10, gradient(by - 48, 26, '#ff9177', '#ed4a54'));
+    box(21, by - 32, 62, 10, 0, '#ed4a54');
+    label('+', 52, by - 35, 25, '#fff');
+    box(21, by + 23, 62, 25, 10, '#3d5793');
+    box(21, by + 22, 62, 10, 0, '#3d5793');
+    label('−', 52, by + 34, 24, pale);
+    label(V + ' V', 52, by - 4, 20, '#172752');
+    box(29, by + 10, 46, 6, 3, '#9b591f');
+    if (V) box(29, by + 10, (46 * V) / 24, 6, 3, '#fffad0');
+    // A series ammeter belongs on the common return, never across the source.
+    box(162, 237, 206, 52, 18, '#091634', cam.probe === 'meter' ? mint : '#5278a5', 2);
+    dot(191, 263, 17, mint);
+    label('A', 191, 264, 22, '#112142');
+    label(hide ? 'Arus total' : value(I, 'A'), 282, 264, 23, mint);
+    if (!parallel && !hide) chip(P, 279, 207, 182, 'R total  ' + value(R, 'Ω'), pale);
+    if (cam.dragging === 'voltage') {
+      for (const side of [-1, 1]) P.arrow(11, by + side * 6, 11, by + side * 32, gold, 3);
+    }
+    for (const part of parts)
+      if (cam.dragging === part.key) {
+        for (const side of [-1, 1]) {
+          const x = part.x + side * (model.series ? 43 : 55);
+          P.path(
+            [
+              [x, part.y - 5],
+              [x + side * 6, part.y],
+              [x, part.y + 5],
+            ],
+            '#183652',
+          );
+        }
+      }
+    if (!V && !hide) chip(P, parallel ? 380 : 279, parallel ? 126 : 18, 114, 'Arus nol', gold);
+  };
+})();
+
+// js/labs210/space.js
+// Right-handed world (x right, y up, z towards viewer). CPU projection works in offline WebView.
+(() => {
+  const { sin, cos, PI, atan2, hypot, min, max, abs } = Math,
+    TAU = 2 * PI;
+  const list = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  const minus = (a, b) => a.map((v, i) => v - b[i]);
+  const cross = ([a, b, c], [x, y, z]) => [b * z - c * y, c * x - a * z, a * y - b * x];
+  const ring = (r, y, n = 48) => list(n, (i) => [r * sin((i * TAU) / n), y, r * cos((i * TAU) / n)]);
+  const ink = '#183768',
+    cyan = '#39dce9',
+    gold = '#ffd258',
+    snow = '#ffffff';
+  function rotate([x, y, z], a, b) {
+    const u = x * cos(a) + z * sin(a),
+      v = z * cos(a) - x * sin(a);
+    return [u, v * sin(b) - y * cos(b), v * cos(b) + y * sin(b)];
+  }
+  function solar(P, s, t, cam) {
+    const { c, path, ball, dot, label, line } = P,
+      zoom = cam.zoom || 1,
+      turn = cam.yaw ?? 0.1,
+      tilt = cam.pitch ?? 0.56;
+    const names = ['Merkurius', 'Venus', 'Bumi', 'Mars', 'Jupiter', 'Saturnus', 'Uranus', 'Neptunus'];
+    const j = names.indexOf(s.planet);
+    if (cam.close) return globalThis.KokoLab210.globe(P, s, cam, j);
+    const proj = (p) => {
+      const [x, y, z] = rotate(p, turn, tilt);
+      return [250 + x * zoom, 145 + y * zoom, z];
+    };
+    const pts = [{ p: proj([0, 0, 0]), r: 19, col: '#ffc533', i: -1 }];
+    const phase = cam.orbit ?? t * s.speed;
+    for (let i = 0; i < 8; i++) {
+      const r = 40 + i * 26,
+        a = (phase * 0.25) / [0.241, 0.615, 1, 1.881, 11.86, 29.46, 84, 164.8][i] + i * 2.2;
+      path(ring(r, 0, 100).map(proj), null, i === j ? gold : '#a3cdf371', i === j ? 2 : 1);
+      const pos = [r * sin(a), 0, r * cos(a)];
+      pts.push({
+        p: proj(pos),
+        i,
+        col: ['#afa4a0', '#ffb956', '#2aa1ff', '#ed6947', '#d29460', '#f2cc85', '#98f2eb', '#5682ff'][i],
+        r: [5, 8, 9, 6, 15, 13, 10, 10][i],
+      });
+      if (i === 2)
+        pts.push({
+          p: proj([pos[0] + cos(phase) * 15, sin(phase) * 6, pos[2] + sin(phase) * 15]),
+          i: 8,
+          r: 3,
+          col: '#b8c6d8',
+        });
+    }
+    cam.planets = [];
+    for (const {
+      p: [x, y],
+      i,
+      r,
+      col,
+    } of pts.sort((a, b) => a.p[2] - b.p[2])) {
+      const size = r * min(zoom, 1.6);
+      if (i === -1) dot(x, y, size * 1.47, '#ffb74a40');
+      if (i === j) dot(x, y, size + 5, null, size + 5, gold, 2);
+      ball(x, y, size, col);
+      if (i === 2) {
+        dot(x - 2, y - 2, 3 * zoom, '#5cbb6b', 2 * zoom);
+        dot(x + 2, y + 2, 2 * zoom, '#6ccc80', 3 * zoom);
+      }
+      if (i === 5) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(-0.36);
+        dot(0, 0, size * 1.6, null, size * 0.32, '#e8d5b3', 3);
+        c.restore();
+      }
+      if (i >= 0 && i < 8) cam.planets.push([x, y, names[i]]);
+      if (i === j) {
+        const u = max(52, min(448, x)),
+          v = max(22, min(238, y - 36));
+        line(x, y - size - 5, u, v + 11, gold, 1);
+        label(names[j], u, v, 16, snow);
+      }
+    }
+    label('Orbit ilustratif · ukuran dan jarak tanpa skala', 250, 281, 15, snow);
+  }
+  const furniture = (s) =>
+    s.furniture === 'Kursi' ? [0.58, 0.58] : s.furniture === 'Tempat tidur' ? [1.15, 1.9] : [1.4, 0.8];
+  globalThis.KokoLab210.furniture = furniture;
+  function slice(pts, y) {
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i],
+        q = pts[(i + 1) % pts.length];
+      if (p[1] <= y) out.push(p);
+      if (p[1] <= y !== q[1] <= y) {
+        const u = (y - p[1]) / (q[1] - p[1]);
+        out.push(p.map((x, j) => x + u * (q[j] - x)));
+      }
+    }
+    return out;
+  }
+  function studio(P, lab, s, t, cam, hide) {
+    const { c, box, path, line, dot, label, caption } = P;
+    if (lab.id === 'sd-surya') return solar(P, s, t, cam);
+    if (s.experiment === 'Perbandingan') {
+      [s.shape, s.other].forEach((shape, i) => {
+        c.save();
+        c.translate(8 + 245 * i, 40);
+        c.scale(0.48, 0.48);
+        // Uniform scale preserves angles and proportions on both subjects.
+        studio(P, lab, { ...s, experiment: 'Model', shape }, t, { ...cam, size: false }, hide);
+        c.restore();
+        label(shape, 128 + i * 245, 215, 17);
+      });
+      caption('Tiap objek disesuaikan ke bingkai', 250, 259);
+      return;
+    }
+    const scene = [],
+      guides = [],
+      vertices = [],
+      solarBlue = 207;
+    const shape = s.shape || '',
+      room = lab.id === 'smp-denah',
+      cube = shape === 'Kubus',
+      cuboid = cube || shape === 'Balok';
+    const sphere = shape.includes('bola') || shape === 'Bola',
+      half = shape === 'Setengah bola',
+      pyramid = shape.startsWith('Limas');
+    const curved = shape.startsWith('Tabung') || shape.startsWith('Kerucut'),
+      hole = shape === 'Tabung berongga',
+      cone = shape.startsWith('Kerucut');
+    const n = curved ? 64 : +shape.slice(-1) || 4,
+      r = s.radius || 1,
+      w = s.width || 1,
+      d = cube ? w : s.depth || 1,
+      h = cube ? w : room ? s.wallHeight || 3 : s.height;
+    const right = shape === 'Prisma 3' && s.prismBaseMode === 'siku-siku',
+      leg = s.triHeight || 6;
+    const triangle = (y) => [
+      [-r / 2, y, leg / 2],
+      [r / 2, y, leg / 2],
+      [-r / 2, y, -leg / 2],
+    ];
+    const f = s.fold / 100 || 0,
+      fill = (s.fill || 0) / 100,
+      inner = min(s.inner || 1, r - 0.01);
+    function face(pts, hue = solarBlue, edge = true, opacity = 1) {
+      scene.push({ pts, hue, edge, opacity });
+    }
+    const measure = (from, to, text) => guides.push({ from, to, text });
+    function solid(x, y, z, a, b, k, hue) {
+      const v = [
+          [x, y, z],
+          [x + a, y, z],
+          [x + a, y, z + k],
+          [x, y, z + k],
+        ],
+        u = v.map(([X, Y, Z]) => [X, Y + b, Z]);
+      face(u, hue);
+      face(v, hue);
+      v.forEach((p, i) => face([p, v[(i + 1) % 4], u[(i + 1) % 4], u[i]], hue));
+    }
+    if (room) {
+      const [fw, fd] = furniture(s),
+        mx = (s.x / 100) * (w - fw),
+        mz = (s.y / 100) * (d - fd);
+      const wx = ((w - 1.3) * s.window) / 100,
+        dz = ((d - 0.85) * s.door) / 100;
+      if (s.view === 'Denah') {
+        const k = min(390 / w, 201 / d),
+          a = 250 - (w * k) / 2,
+          b = 145 - (d * k) / 2;
+        box(a, b, w * k, d * k, 1, '#fffdf0', ink, 5);
+        for (let x = 1; x < w; x++) line(a + x * k, b, a + x * k, b + d * k, '#52459f30', 1);
+        for (let z = 1; z < d; z++) line(a, b + z * k, a + w * k, b + z * k, '#52459f30', 1);
+        box(a + mx * k, b + mz * k, fw * k, fd * k, 3, gold, ink, 2);
+        if (s.furniture === 'Tempat tidur')
+          box(a + mx * k + fw * k * 0.1, b + mz * k + fd * k * 0.08, fw * k * 0.8, 0.35 * k, 4, snow);
+        if (s.furniture === 'Kursi') line(a + mx * k, b + mz * k, a + (mx + fw) * k, b + mz * k, ink, 5);
+        line(a, b + dz * k, a, b + (dz + 0.85) * k, snow, 6);
+        line(a, b + dz * k, a + 0.65 * k, b + (dz + 0.54) * k, ink, 3);
+        line(a + wx * k, b, a + (wx + 1.3) * k, b, cyan, 6);
+        label(w + ' m', 250, b - 18, 17);
+        label(d + ' m', a - 27, 145, 15);
+        cam.room = [a, b, k];
+        if (!hide)
+          caption(
+            '1 : ' +
+              s.scale +
+              '   ·   ' +
+              Number(((w * 100) / s.scale).toFixed(2)).toLocaleString('id-ID') +
+              ' cm pada denah',
+          );
+        return;
+      }
+      solid(0, -0.15, 0, w, 0.15, d, 37);
+      if (dz > 0) solid(0, 0, 0, 0.09, h, dz, 204);
+      if (d > dz + 0.85) solid(0, 0, dz + 0.85, 0.09, h, d - dz - 0.85, 204);
+      const dh = min(2.15, h - 0.15),
+        wh = min(1.35, h - 1.2);
+      solid(0, dh, dz, 0.09, h - dh, 0.85, 204);
+      solid(0, 0, dz, 0.65, dh, 0.08, 29);
+      solid(0, 0, 0, w, 1, 0.09, 199);
+      solid(0, 1 + wh, 0, w, h - 1 - wh, 0.09, 199);
+      if (wx > 0) solid(0, 1, 0, wx, wh, 0.09, 199);
+      if (wx + 1.3 < w) solid(wx + 1.3, 1, 0, w - wx - 1.3, wh, 0.09, 199);
+      const seat = s.furniture === 'Meja' ? 0.74 : 0.43;
+      solid(mx, seat, mz, fw, 0.1, fd, 31);
+      if (s.furniture === 'Kursi') solid(mx, seat, mz, fw, 0.61, 0.08, 34);
+      if (s.furniture === 'Tempat tidur') {
+        solid(mx, seat + 0.1, mz, fw, 0.15, fd, 260);
+        solid(mx + 0.1, seat + 0.25, mz + 0.08, fw - 0.2, 0.11, 0.33, 186);
+      }
+      for (const x of [mx + 0.04, mx + fw - 0.15])
+        for (const z of [mz + 0.04, mz + fd - 0.15]) solid(x, 0, z, 0.1, seat, 0.1, 25);
+      measure([0, 0, d], [w, 0, d], w + ' m');
+      measure([w, 0, 0], [w, 0, d], d + ' m');
+    } else if (sphere) {
+      // A sphere has no isometric planar net. Separate latitude bands as sections instead.
+      const start = half ? 0 : -PI / 2,
+        N = half ? 12 : 24,
+        ny = 36;
+      for (let j = 0; j < N; j++) {
+        const a = start + (j * PI) / 24,
+          b = a + PI / 24,
+          off = (j - N / 2) * r * f * 0.08;
+        const low = ring(r * cos(a), r * sin(a) + off, ny),
+          high = ring(r * cos(b), r * sin(b) + off, ny);
+        for (let i = 0; i < ny; i++) {
+          const k = (i + 1) % ny;
+          face([low[i], low[k], high[k], high[i]], 196 + j * 0.8, false);
+        }
+        if (f || (half && !j)) face(low, 177, false);
+        if (f) face(high, 171, false);
+      }
+      measure([0, 0, 0], [r, 0, 0], 'r = ' + r);
+      if (fill && !f) {
+        const y = (half ? fill : 2 * fill - 1) * r;
+        face(ring(Math.sqrt(max(0, r * r - y * y)), y), 171, false);
+      }
+    } else if (pyramid) {
+      const base = ring(r, 0, n),
+        apothem = r * cos(PI / n),
+        slant = hypot(h, apothem);
+      face(base, 187);
+      vertices.push(...base, [0, h, 0]);
+      for (let i = 0; i < n; i++) {
+        const a = ((i + 0.5) * TAU) / n,
+          b = atan2(h, -apothem) * (1 - f),
+          k = apothem + slant * cos(b);
+        face([base[i], base[(i + 1) % n], [k * sin(a), slant * sin(b), k * cos(a)]], 209 + i * 9);
+      }
+      if (!f && fill) face(ring(r * (1 - fill), h * fill, n), 169);
+      measure([0, 0, 0], [0, h, 0], 't = ' + h);
+      measure([0, 0, 0], base[0], 'r = ' + r);
+    } else if (cone) {
+      // Isometric development of a truncated cone. Constant generator length and arc length.
+      const top = shape === 'Kerucut' ? 0 : inner,
+        L = hypot(h, r - top),
+        ratio = (r - top) / L,
+        angle = Math.acos(ratio) * (1 - f),
+        k = cos(angle) / ratio;
+      const edge = (rho, y) =>
+        list(n + 1, (i) => {
+          const a = ((i / n - 0.5) * TAU) / k;
+          return [rho * k * sin(a), y, k * (rho * cos(a) - r)];
+        });
+      const base = edge(r, 0),
+        up = edge(top, L * sin(angle));
+      for (let i = 0; i < n; i++) face([base[i], base[i + 1], up[i + 1], up[i]], 202, false);
+      // Discs turn on tangents. At full opening they lie outside the annular sector.
+      const b = f * PI;
+      face(
+        ring(r, 0).map(([x, , z]) => [x, (z - r) * sin(b), (z - r) * cos(b)]),
+        172,
+        false,
+      );
+      if (top)
+        face(
+          ring(top, 0).map(([x, , z]) => [x, L * sin(angle), -L * cos(angle) + (z - top)]),
+          171,
+          false,
+        );
+      if (fill && !f)
+        face(
+          ring(r + (top - r) * fill, h * fill).map(([x, y, z]) => [x, y, z - r]),
+          168,
+          false,
+        );
+      measure([0, 0, -r], [0, h, -r], 't = ' + h);
+      measure([0, 0, -r], [r, 0, -r], 'r = ' + r);
+      measure([-r, 0, -r], [-top, h, -r], 's ≈ ' + L.toFixed(1).replace('.', ','));
+    } else {
+      const base = right
+        ? triangle(0)
+        : cuboid
+          ? [
+              [-w / 2, 0, d / 2],
+              [w / 2, 0, d / 2],
+              [w / 2, 0, -d / 2],
+              [-w / 2, 0, -d / 2],
+            ]
+          : list(n, (i) => [r * sin(((i - 0.5) * TAU) / n), 0, r * cos(((i - 0.5) * TAU) / n)]);
+      const a = base[0][2],
+        b = (f * PI) / 2;
+      // Hinge each lateral face about the preceding vertical edge. Caps hinge on face zero.
+      const strip = (scale, hue) => {
+        let p = base[0].map((v) => v * scale);
+        if (hole && scale < 1) p[0] -= f * (TAU * inner + r * 1.25);
+        for (let j = 0; j < n; j++) {
+          const length = hypot(...minus(base[j], base[(j + 1) % n])) * scale,
+            angle = (right ? [0, PI - atan2(leg, r), 1.5 * PI][j] : (j * TAU) / n) * (1 - f);
+          const q = [p[0] + length * cos(angle), 0, p[2] - length * sin(angle)];
+          face([p, q, [q[0], h, q[2]], [p[0], h, p[2]]], hue + (curved ? 0 : (j % 3) * 15), !curved);
+          if (!curved) vertices.push(p, [p[0], h, p[2]]);
+          p = q;
+        }
+      };
+      strip(1, 201);
+      if (hole) strip(inner / r, 258);
+      for (const side of [-1, 1]) {
+        const cap = (scale) =>
+          base.map(([x, , z]) => [
+            x * scale,
+            (side === 1 ? h : 0) + side * (a - z * scale) * sin(b),
+            a + (z * scale - a) * cos(b),
+          ]);
+        const outer = cap(1);
+        if (!hole) face(outer, 174, !curved);
+        else {
+          const inside = cap(inner / r);
+          for (let i = 0; i < n; i++) {
+            const j = (i + 1) % n;
+            face([outer[i], outer[j], inside[j], inside[i]], 169, false);
+          }
+        }
+      }
+      if (fill && !f && !hole) {
+        const surface = base.map(([x, , z]) => [x, h * fill, z]);
+        face(surface, 170, false);
+        for (let i = 0; i < n; i++) {
+          const j = (i + 1) % n;
+          face([base[i], base[j], surface[j], surface[i]], 180, false, 0.82);
+        }
+      }
+      measure(base[0], [base[0][0], h, a], 't = ' + h);
+      if (cuboid) {
+        measure(base[0], base[1], 'p = ' + w);
+        measure(base[1], base[2], 'l = ' + d);
+      } else if (right) {
+        measure(base[0], base[1], 'a = ' + r);
+        measure(base[0], base[2], 't△ = ' + leg);
+      } else measure([0, 0, 0], base[0], 'r = ' + r);
+    }
+    if (s.experiment === 'Gabungan') {
+      const edge = ring(r, h, 64);
+      for (let i = 0; i < 64; i++) face([edge[i], edge[(i + 1) % 64], [0, h + r, 0]], 32, false);
+      caption('Tabung + kerucut setinggi jari-jari', 250, 278);
+    }
+    const section = s.experiment === 'Irisan',
+      cut = s.experiment === 'Pemotongan';
+    if (section || cut || (fill && !f)) {
+      const u = section || cut ? s.section / 100 : fill;
+      const y = sphere ? (half ? u : 2 * u - 1) * r : h * u;
+      const rc = sphere
+        ? Math.sqrt(max(0, r * r - y * y))
+        : pyramid
+          ? r * (1 - u)
+          : cone
+            ? r * (1 - u) + (shape === 'Kerucut' ? 0 : inner) * u
+            : r;
+      const sectionPts = right
+        ? triangle(y)
+        : cuboid
+          ? [
+              [-w / 2, y, d / 2],
+              [w / 2, y, d / 2],
+              [w / 2, y, -d / 2],
+              [-w / 2, y, -d / 2],
+            ]
+          : ring(rc, y, sphere ? 64 : n).map(([x, y, z], i) =>
+              cone
+                ? [x, y, z - r]
+                : !pyramid && !sphere
+                  ? [rc * sin(((i - 0.5) * TAU) / n), y, rc * cos(((i - 0.5) * TAU) / n)]
+                  : [x, y, z],
+            );
+      if (cut || section) {
+        if (section) scene.length = 0;
+        else for (const item of scene) item.pts = slice(item.pts, y);
+        vertices.length = 0;
+        guides.length = 0;
+        if (!hole) face(sectionPts, 36, true);
+        else {
+          const ri = sectionPts.map(([x, y, z]) => [(x * inner) / r, y, (z * inner) / r]);
+          for (let i = 0; i < n; i++) {
+            const j = (i + 1) % n;
+            face([sectionPts[i], sectionPts[j], ri[j], ri[i]], 36, false);
+          }
+        }
+        caption((section ? 'Irisan' : 'Potongan') + ' pada ' + s.section + '% tinggi', 250, 277);
+      } else if (sphere || pyramid || cone) {
+        const wet = scene.filter((item) => item.hue >= 190).map((item) => slice(item.pts, y));
+        for (const part of wet) face(part, 174, false, 0.76);
+      }
+    }
+    for (let i = scene.length - 1; i >= 0; i--) if (scene[i].pts.length < 3) scene.splice(i, 1);
+    const yaw = section ? 0 : (cam.yaw ?? (room ? -0.55 : -0.57) * (1 - f)),
+      pitch = section
+        ? PI / 2
+        : (cam.pitch ?? 0.44 * (1 - f) + (cone || pyramid ? PI / 2 : sphere ? 0.3 : 0) * f);
+    const rot = (p) => rotate(p, yaw, pitch);
+    let minX = Infinity,
+      maxX = -Infinity,
+      minY = Infinity,
+      maxY = -Infinity;
+    for (const item of scene) {
+      item.v = item.pts.map(rot);
+      item.z = 0;
+      for (const [x, y, z] of item.v) {
+        minX = min(x, minX);
+        minY = min(y, minY);
+        maxX = max(x, maxX);
+        maxY = max(y, maxY);
+        item.z += z / item.v.length;
+      }
+    }
+    // Keep cross sections on a fixed scale so changing their height visibly changes area.
+    const k =
+      (section
+        ? min(390 / (right ? r : cuboid ? w : 2 * r), 224 / (right ? leg : cuboid ? d : 2 * r))
+        : min(390 / max(0.01, maxX - minX), 224 / max(0.01, maxY - minY))) * (cam.zoom || 1);
+    const xy = ([x, y]) => [250 + (x - (maxX + minX) / 2) * k, 144 + (y - (maxY + minY) / 2) * k];
+    dot(250, 263, min(185, (maxX - minX) * k * 0.52), '#3529791c', 11);
+    for (const { v, hue, edge, opacity } of scene.sort((a, b) => a.z - b.z)) {
+      const norm = cross(minus(v[1], v[0]), minus(v[2], v[0])),
+        len = hypot(...norm) || 1;
+      const light = abs((norm[0] * -0.41 - norm[1] * 0.67 + norm[2] * 0.6) / len);
+      const color = 'hsl(' + hue + ' 81% ' + (39 + light * 32) + '%)';
+      c.globalAlpha = opacity * (cam.glass || (fill && !f && hue >= 190) ? 0.42 : 1);
+      path(
+        v.map(xy),
+        color,
+        edge && cam.edges !== false ? '#253465ad' : color,
+        edge && cam.edges !== false ? 1.6 : 0.68,
+      );
+    }
+    c.globalAlpha = 1;
+    if (cam.dots) for (const v of vertices) dot(...xy(rot(v)), 4, gold, 4, ink, 1);
+    if (cam.size && !f && !hide)
+      for (const { from, to, text } of guides) {
+        const [x, y] = xy(rot(from)),
+          [u, v] = xy(rot(to));
+        c.setLineDash([5, 3]);
+        line(x, y, u, v, ink, 2);
+        c.setLineDash([]);
+        const a = max(34, min(466, (x + u) / 2)),
+          b = max(13, min(287, (y + v) / 2));
+        box(a - 32, b - 11, 64, 22, 8, snow);
+        label(text, a, b, 15);
+      }
+    if (f && sphere) caption('Irisan lintang', 250, 279);
+    if (f && hole) caption('Permukaan luar dan dalam', 250, 279);
+  }
+  globalThis.KokoLab210.space = studio;
+})();
+
+// Natural Earth, 1:110m land polygons. Public domain.
+(() => {
+  const earthPath =
+    'M241,340 240,341 240,342 235,342 231,342 229,341 227,341 232,341 236,341 238,340 239,339 241,340ZM42,339 38,339 35,339 34,338 33,337 34,336 38,337 40,337 41,338 42,339ZM270,336 272,337 273,338 273,339 273,340 270,341 267,341 263,342 259,342 254,342 252,341 252,340 256,340 258,339 259,338 260,338 261,337 263,336 264,336 267,336 270,336ZM118,327 120,327 123,327 121,328 120,328 117,328 115,327 118,327ZM109,327 112,328 111,328 108,327 105,327 107,326 109,327ZM162,324 164,324 166,324 168,325 166,325 164,325 161,325 158,325 156,325 155,324 157,323 159,324 162,324ZM223,322 223,323 223,324 222,324 220,325 218,325 215,325 216,324 214,324 212,325 210,324 210,323 212,323 214,322 216,322 216,321 217,321 217,319 218,318 219,318 221,319 222,320 223,321 223,322ZM243,308 242,309 240,308 239,309 237,309 236,310 235,310 235,311 235,312 236,312 234,313 233,313 231,314 230,314 229,315 229,316 229,317 230,317 232,318 234,318 234,319 235,320 235,321 236,321 237,322 237,324 238,325 238,326 239,326 238,327 237,328 236,329 233,329 233,330 231,331 228,331 226,332 223,332 220,332 219,333 216,333 212,333 209,333 206,333 206,334 209,335 211,335 213,336 210,336 207,336 204,337 204,338 206,339 207,340 209,341 214,341 217,341 220,342 224,343 229,343 233,343 237,344 241,345 243,346 244,346 246,346 249,345 253,345 257,344 260,343 265,343 270,344 274,344 276,343 278,343 284,343 287,342 291,342 295,342 300,341 303,341 301,340 301,339 297,339 293,339 289,339 288,338 288,337 289,336 292,336 296,335 298,335 300,334 302,333 305,333 308,333 309,333 312,332 315,332 318,332 320,331 322,331 325,330 327,330 329,329 329,328 327,328 328,327 329,326 331,326 333,325 335,325 337,324 338,323 339,323 342,323 343,323 345,323 346,322 348,322 349,323 351,323 354,323 356,322 359,322 360,323 362,323 364,322 366,322 368,322 370,321 373,321 374,320 375,320 377,320 379,320 380,321 382,322 384,321 385,320 387,320 389,320 390,321 392,320 394,320 396,320 399,320 401,320 403,320 404,321 405,321 407,321 410,321 412,321 414,321 416,321 418,320 420,320 422,320 424,319 426,319 427,318 428,317 430,317 431,318 432,318 434,318 436,319 437,320 439,319 440,318 442,318 444,317 446,317 448,317 450,316 451,316 453,315 455,315 457,315 458,314 460,314 462,314 462,313 464,312 465,312 467,312 469,312 471,312 473,312 474,312 475,313 476,314 477,315 480,315 481,315 483,316 485,316 486,316 488,315 490,315 492,315 494,316 496,316 498,316 499,318 499,319 497,320 496,321 498,321 498,322 497,323 496,324 497,324 500,325 502,324 503,323 504,323 505,322 506,321 507,321 508,320 509,320 511,319 513,319 515,319 516,318 517,317 518,317 520,316 522,316 523,315 524,315 526,314 528,315 529,314 531,314 534,314 535,314 536,312 537,313 538,314 539,314 541,314 543,314 545,314 547,314 548,314 550,314 552,315 553,314 556,314 557,314 559,314 561,314 562,313 563,313 566,311 567,311 568,312 570,313 572,314 574,314 576,314 578,314 580,313 582,313 583,312 586,312 587,312 589,312 590,313 591,313 593,313 595,314 597,314 600,315 602,314 603,314 605,313 606,313 608,313 610,313 612,313 614,313 616,313 618,314 619,313 622,313 624,313 626,313 628,313 630,312 630,311 631,311 632,312 632,313 633,314 635,314 637,314 640,314 642,314 644,314 646,314 649,314 651,314 652,314 652,315 653,316 655,316 658,317 660,317 663,317 665,318 667,318 669,317 670,318 672,318 674,319 676,319 678,319 679,320 682,320 683,321 685,321 688,321 690,322 692,322 695,322 697,322 699,322 701,323 702,323 702,324 701,325 700,326 699,327 696,328 695,328 692,329 691,330 690,330 688,331 688,332 687,332 687,333 687,334 688,335 689,336 693,337 694,338 690,338 687,338 684,338 682,339 681,340 681,341 680,342 682,343 683,343 685,344 687,345 690,345 693,346 698,347 699,348 705,348 706,349 712,348 717,349 720,349 720,360 0,360 0,349 2,348 5,349 6,349 7,348 8,348 11,349 14,348 20,348 22,348 23,348 26,349 32,350 36,350 44,351 50,350 58,351 63,351 68,351 74,350 74,349 66,349 60,349 58,348 53,347 53,346 54,346 55,345 54,344 51,344 49,343 46,342 51,342 56,342 59,343 62,342 66,341 67,341 66,340 64,339 61,339 57,339 53,338 49,338 48,337 45,337 44,336 43,334 44,334 46,335 49,334 53,334 54,335 57,335 60,334 63,334 65,333 68,333 68,332 67,331 68,331 70,330 71,331 74,331 77,330 80,330 82,330 85,329 87,329 90,329 91,329 93,329 95,329 98,329 101,329 104,329 106,329 109,329 112,329 115,329 118,329 121,329 123,328 125,328 128,328 130,328 132,327 133,328 134,329 135,329 137,329 140,330 143,330 145,330 148,330 150,330 153,330 156,330 159,331 160,330 158,329 157,328 155,328 154,327 153,327 153,325 154,326 157,326 159,326 162,326 164,326 165,327 167,327 170,327 173,327 175,326 177,327 180,327 182,325 183,326 185,326 188,326 190,327 192,327 195,327 197,328 199,327 199,326 201,327 204,327 206,327 208,328 210,328 212,327 214,327 217,327 220,326 222,326 224,326 225,325 226,324 225,323 225,322 224,322 224,321 223,320 223,319 224,318 225,317 225,316 225,315 225,314 227,313 228,312 229,312 231,311 232,310 233,310 234,309 236,309 237,309 239,308 240,308 242,307 243,307 244,307 246,307 245,308 243,308ZM225,288 227,289 230,289 229,290 227,291 226,290 225,291 224,291 222,291 220,290 218,290 215,289 213,288 211,286 212,286 215,287 218,288 219,287 219,286 221,285 223,285 224,286 225,288ZM243,282 245,283 244,284 241,284 240,284 239,285 238,284 240,283 242,283 243,282ZM501,279 497,280 497,278 498,278 498,277 499,278 501,278 501,279ZM651,262 653,262 654,262 655,262 657,262 657,264 656,265 656,266 655,266 654,267 653,267 652,267 651,265 651,264 649,262 649,261 651,262ZM706,262 706,263 708,262 708,263 708,264 706,266 705,267 706,268 705,268 703,268 702,270 701,272 700,273 699,273 697,273 696,273 693,272 694,270 697,268 698,268 699,267 701,266 702,265 703,264 704,263 704,262 706,261 706,262ZM709,252 711,254 711,253 712,254 712,255 714,256 715,256 716,255 717,255 717,257 716,258 714,258 714,259 714,260 713,261 712,263 710,263 709,263 710,261 710,260 708,259 708,258 709,258 709,256 709,255 709,253 708,252 706,250 705,249 706,249 707,250 709,251 709,252ZM694,224 693,225 692,224 691,223 690,222 688,221 688,220 689,220 690,221 691,222 692,222 693,223 694,224ZM717,215 717,216 716,217 715,216 715,215 716,215 717,215ZM719,214 717,214 717,213 718,213 719,213 720,212 720,213 719,214ZM0,213 0,212 0,213ZM696,213 695,213 694,212 696,213ZM694,210 695,211 694,211 693,211 693,209 694,210ZM460,207 460,210 461,210 461,211 460,212 460,211 459,211 460,213 460,214 459,214 459,216 458,218 457,221 456,225 455,228 454,230 453,230 451,231 450,231 448,230 448,229 447,227 447,226 447,224 447,223 448,222 449,220 449,219 448,218 448,217 448,215 449,214 449,212 450,212 451,212 452,212 453,212 454,210 455,209 456,208 456,207 457,208 458,206 458,205 458,204 459,205 460,206 460,207ZM647,208 648,209 649,208 650,209 651,210 651,211 651,213 651,214 652,214 652,216 652,217 653,218 655,219 656,220 658,221 657,221 659,223 659,225 660,224 661,225 662,227 663,228 664,229 666,231 666,232 666,233 666,235 667,236 667,238 667,239 666,241 666,242 666,243 665,245 663,246 663,248 662,249 661,250 661,251 660,253 660,254 660,255 659,256 657,256 655,256 654,257 653,258 651,257 650,257 650,256 649,256 647,258 645,257 644,257 643,257 641,256 640,255 640,253 639,252 638,251 636,251 637,250 636,249 635,250 634,251 635,249 635,248 636,247 636,246 634,248 633,248 632,250 630,249 630,248 629,246 628,246 629,245 626,244 625,244 623,243 619,243 616,244 614,245 612,244 610,245 608,246 608,247 607,248 606,248 604,248 603,248 601,248 600,248 599,249 598,249 597,249 596,250 595,250 593,250 591,249 590,248 590,247 591,247 591,246 592,244 591,243 590,241 590,240 590,239 589,238 589,237 588,236 588,235 587,233 587,232 588,233 587,231 588,232 588,233 588,232 587,230 587,229 587,228 587,227 588,226 587,225 588,224 588,225 589,224 591,223 592,222 593,221 594,221 595,221 596,221 598,221 598,220 599,220 600,220 602,219 603,218 603,217 604,216 605,216 605,215 606,213 607,215 608,214 607,213 608,212 609,213 609,211 610,210 610,209 611,209 611,208 612,209 612,208 613,208 614,208 616,209 617,210 618,210 619,210 619,209 620,207 621,207 620,206 621,205 622,204 623,205 625,204 625,203 624,203 625,202 626,203 627,204 629,204 631,204 632,204 633,204 634,205 633,206 633,207 632,207 632,208 631,209 631,210 633,211 634,212 635,212 637,214 638,214 639,215 640,215 642,215 642,214 643,213 643,212 643,210 643,209 643,207 643,206 644,205 643,205 644,204 644,203 644,202 645,201 646,202 646,204 646,205 647,206 647,207 647,208ZM684,201 685,202 683,202 683,200 684,201ZM601,200 601,201 598,199 600,199 601,199 602,200 601,200ZM682,200 681,200 680,200 679,199 679,198 681,199 682,200ZM683,199 683,200 682,198 681,197 682,197 683,198 683,199ZM609,200 607,201 607,200 608,199 610,198 610,197 612,197 613,197 614,197 615,197 614,197 612,198 610,199 609,200ZM596,196 597,197 598,197 596,198 595,198 593,198 594,197 595,197 596,196ZM606,196 606,197 603,198 600,198 600,197 601,196 603,197 604,197 606,196ZM680,197 678,196 677,196 676,195 677,195 678,195 679,196 680,197ZM675,195 674,194 673,194 673,193 674,194 675,195ZM577,194 581,194 582,193 585,194 586,195 589,196 591,197 589,198 587,197 585,197 583,197 581,196 579,195 577,195 577,196 573,195 573,194 571,194 572,192 575,192 576,193 577,193 577,194ZM629,192 628,194 628,192 629,192 629,191 629,192ZM672,194 671,194 670,193 669,192 669,190 670,191 671,192 672,193 672,194ZM664,191 663,191 663,192 662,192 660,193 659,193 658,192 657,191 659,191 660,191 660,190 660,191 662,191 662,190 663,190 663,188 664,188 665,189 665,190 664,191ZM614,187 614,188 612,187 612,186 614,186 614,187ZM621,186 622,188 620,187 618,187 617,187 616,187 616,186 619,186 621,186ZM666,189 666,190 665,188 664,187 663,186 661,185 662,185 663,186 664,186 665,187 666,188 666,189ZM628,182 629,186 631,187 633,185 635,183 637,183 638,184 640,185 642,185 645,187 649,188 651,189 652,190 652,191 655,192 656,193 654,193 654,195 656,196 657,198 659,198 659,199 660,199 659,200 662,201 661,201 660,201 658,201 656,200 654,199 653,198 652,196 649,195 648,196 647,196 647,198 645,199 644,198 642,198 640,197 638,196 638,197 635,197 636,195 637,195 637,192 636,191 632,189 630,189 627,187 627,188 626,188 626,187 624,186 626,185 628,185 627,184 624,184 624,183 622,183 621,182 624,181 625,181 628,182ZM610,177 609,179 607,180 605,179 602,179 600,180 600,181 602,183 603,182 607,181 607,182 606,182 605,183 603,184 605,186 605,187 606,189 606,191 605,191 604,191 605,189 603,190 603,189 603,188 602,187 602,185 601,186 601,188 601,191 600,191 599,191 599,189 599,187 598,187 598,186 598,184 599,183 600,180 600,179 602,177 603,178 606,178 608,178 610,177ZM617,178 617,179 616,179 616,181 617,182 616,182 615,181 615,178 615,176 616,176 616,177 617,177 617,178ZM572,192 569,192 568,190 565,188 564,187 563,186 562,184 560,181 559,180 558,178 557,176 555,175 554,173 553,172 551,170 551,169 552,169 555,170 557,171 558,173 559,174 561,176 563,176 565,177 566,179 568,180 567,181 568,182 569,182 569,184 570,185 571,185 572,186 572,189 572,192ZM596,176 598,178 596,178 595,180 595,182 593,183 593,185 592,188 592,187 590,188 589,187 588,187 587,186 584,187 583,186 582,186 580,186 580,183 579,183 578,181 578,179 578,177 579,176 581,177 582,176 583,175 584,174 586,174 587,172 588,171 589,170 591,169 592,168 593,166 594,166 595,167 595,168 597,169 598,169 598,170 597,170 597,171 596,172 595,174 596,175 596,176ZM613,163 613,164 613,166 612,167 612,165 611,166 611,168 611,169 608,168 608,166 608,165 607,164 607,165 606,165 604,166 605,164 606,163 607,163 608,164 609,163 610,162 611,162 611,160 612,161 613,162 613,163ZM522,168 521,168 520,166 519,164 520,160 522,161 523,163 524,165 523,167 522,168ZM238,160 236,160 237,159 237,158 238,158 238,160ZM608,159 607,160 607,161 606,162 605,161 605,160 606,159 606,158 607,158 607,159 608,158 608,159ZM597,161 594,163 595,162 597,161 598,159 599,157 599,159 598,160 597,161ZM604,156 605,157 606,157 606,158 605,159 604,159 604,158 604,157 604,156ZM611,156 612,158 610,157 610,158 611,159 610,160 610,158 609,158 609,157 610,157 610,156 609,155 610,155 611,156ZM603,154 603,156 602,155 601,153 602,153 603,154ZM603,143 604,144 604,143 605,144 604,144 605,146 605,147 603,148 603,150 603,151 605,152 605,151 608,152 608,154 608,155 607,154 606,153 605,154 604,152 602,153 601,152 601,151 602,151 601,150 601,151 600,150 600,149 600,147 601,148 601,145 601,143 603,143ZM229,144 228,144 227,144 226,144 226,143 227,143 228,143 229,144ZM206,144 206,145 204,144 203,144 204,143 205,143 206,143 207,144 208,144 206,144ZM215,140 217,141 217,140 218,140 220,141 222,141 221,142 222,142 223,143 223,144 222,143 221,143 220,143 220,144 219,144 219,143 218,143 217,145 217,144 215,144 214,144 213,144 212,144 211,143 213,143 215,143 214,142 214,141 213,141 214,140 215,140ZM581,143 579,144 577,143 577,141 578,140 580,140 582,140 582,141 581,141 581,143ZM49,142 48,142 48,141 48,140 48,139 48,140 49,140 50,140 50,141 50,142 49,142ZM48,139 47,139 47,138 48,138 48,139ZM46,138 45,138 46,138ZM45,137 44,137 43,137 44,137 45,137ZM41,136 40,136 41,136ZM201,134 201,135 203,135 204,135 206,137 207,138 208,138 209,138 209,139 210,139 212,139 211,140 210,140 209,140 207,140 204,140 206,139 205,139 204,139 203,138 203,137 201,137 200,136 199,136 196,136 196,135 194,135 193,136 192,136 191,136 190,136 191,136 192,135 192,134 193,134 195,134 197,134 199,134 201,134ZM205,132 204,133 204,131 203,131 204,130 205,131 205,132ZM602,134 601,136 600,134 600,133 601,131 603,129 604,130 604,131 602,134ZM204,127 202,127 202,126 203,126 204,126 204,127ZM206,127 206,128 205,128 205,127 204,126 206,127ZM629,112 630,112 628,114 628,113 627,113 626,115 625,114 625,113 626,112 627,112 628,111 629,112ZM429,109 428,110 426,111 425,111 425,110 426,110 426,109 427,109 429,109ZM407,109 408,109 410,109 412,109 411,110 413,109 412,110 409,110 407,109ZM391,104 390,105 391,106 390,107 389,106 388,106 385,105 385,104 387,104 390,104 391,104ZM378,98 380,99 379,102 378,102 377,102 377,99 376,98 377,98 378,98ZM642,106 641,107 642,108 641,110 638,111 634,111 632,113 630,112 630,111 627,111 624,112 622,112 624,114 623,117 621,118 620,117 621,115 620,115 619,113 621,113 622,112 624,111 625,109 629,109 631,109 633,105 635,106 638,104 639,104 640,101 640,99 641,98 643,97 644,100 644,102 642,104 642,106ZM379,96 378,97 377,95 379,94 379,96ZM648,92 649,92 651,91 651,93 648,94 646,96 643,95 642,97 640,97 640,95 641,93 643,93 643,90 644,89 646,91 648,92ZM233,87 234,87 236,87 235,88 234,88 232,87 231,87 232,86 233,87ZM236,82 235,82 233,81 231,80 232,80 234,81 236,81 236,82ZM113,83 112,83 109,82 108,82 106,81 106,80 104,80 103,79 103,78 105,79 107,79 108,79 109,80 110,81 112,82 113,83ZM248,79 246,80 248,80 249,80 248,81 250,81 251,81 253,82 252,83 254,83 254,84 255,85 254,87 253,87 252,86 252,85 252,84 249,86 248,86 249,85 247,85 245,85 241,85 241,84 242,83 243,82 245,79 247,77 248,77 249,77 248,79ZM95,72 97,72 96,74 98,76 97,76 96,75 95,74 94,73 94,72 95,72ZM647,79 649,82 646,81 645,84 647,86 647,88 645,87 644,88 644,86 644,84 644,82 644,81 644,78 643,76 643,73 645,72 644,72 645,71 646,73 647,75 646,76 647,79ZM346,75 343,77 340,76 342,74 341,72 343,71 345,70 347,70 349,71 348,72 348,74 346,75ZM385,69 384,70 382,69 382,68 385,68 385,69ZM54,66 52,67 51,66 51,65 52,64 54,64 55,64 56,65 54,66ZM354,63 352,65 354,65 356,65 356,66 354,68 356,68 358,71 359,71 360,73 361,74 363,75 363,76 362,76 363,77 361,78 358,78 355,79 354,79 353,80 351,79 350,80 348,80 351,78 353,77 350,77 349,76 352,75 350,74 351,73 354,73 354,72 353,71 350,70 351,69 350,68 349,69 349,67 348,66 348,64 350,63 352,63 354,63ZM29,60 28,60 26,60 25,60 27,59 29,59 29,60ZM201,56 201,57 200,57 199,56 200,55 201,55 201,56ZM196,55 194,56 192,56 192,55 193,54 196,54 196,55ZM17,52 18,53 19,53 21,53 23,53 22,54 21,54 19,54 19,53 17,53 16,53 17,52ZM190,49 190,50 191,49 192,50 194,50 197,51 197,52 198,52 200,53 198,53 195,53 194,52 192,53 189,54 188,53 186,53 187,52 188,50 188,49 190,49ZM331,47 331,48 333,50 330,51 324,53 323,53 320,53 314,52 316,51 312,50 316,50 316,49 311,49 313,47 316,47 319,49 322,47 324,48 328,47 331,47ZM208,46 206,46 206,45 206,44 208,43 210,44 210,45 208,46ZM10,47 11,47 11,46 16,46 20,48 18,49 15,49 15,51 14,51 12,51 11,51 8,50 8,49 6,49 3,49 2,49 3,48 0,48 1,49 0,50 0,42 5,44 10,46 10,47ZM169,42 167,42 165,42 163,42 160,41 162,41 164,40 166,40 167,41 169,42ZM720,38 718,38 717,38 720,37 720,38ZM3,38 0,38 0,37 2,37 5,37 5,38 3,38ZM179,41 179,43 182,41 184,43 183,44 185,46 187,44 189,42 189,40 192,40 195,41 197,42 198,43 196,44 197,45 197,46 193,47 191,47 188,47 188,48 186,50 185,50 183,52 180,52 179,53 178,54 176,54 174,56 172,58 171,60 171,62 174,62 174,64 175,66 178,65 182,66 184,67 185,68 188,69 190,69 193,70 195,70 195,71 196,73 197,76 200,78 202,77 203,75 202,72 200,71 204,70 206,68 207,67 207,66 205,64 203,62 205,60 204,58 204,55 205,55 209,55 211,56 212,55 214,56 217,57 217,58 221,58 221,60 221,62 223,62 225,64 228,62 230,60 231,59 232,61 235,64 237,66 236,67 239,68 241,70 244,70 245,71 246,72 248,73 249,76 247,76 246,77 242,78 240,80 237,80 232,79 229,79 227,80 226,81 223,82 220,85 218,86 219,86 223,83 227,82 230,82 232,83 230,84 230,86 231,88 234,89 237,88 239,86 239,87 240,88 238,89 233,91 232,91 229,93 228,93 228,91 231,89 228,89 226,90 224,91 222,92 220,93 219,94 218,94 218,95 219,96 220,96 220,97 219,97 218,97 216,97 215,97 214,98 213,98 216,98 213,99 212,99 212,98 211,99 212,99 212,101 210,102 209,101 209,102 210,102 210,103 209,104 208,106 208,105 209,104 208,103 207,102 207,103 207,104 206,104 207,104 207,106 208,106 208,107 209,109 207,110 205,111 204,112 203,112 202,113 202,114 199,115 198,116 197,117 197,119 197,120 198,122 199,123 199,124 200,126 200,128 199,130 198,130 197,129 197,128 196,127 195,125 194,124 195,123 194,122 193,120 192,120 190,121 189,121 188,120 187,119 185,119 183,119 182,119 181,120 181,121 182,121 181,122 180,121 180,122 178,122 177,121 175,121 174,120 172,121 171,121 169,123 167,123 166,124 165,125 165,127 165,128 166,128 165,130 165,131 164,134 164,135 165,136 165,137 166,139 167,140 167,141 168,142 170,143 171,144 173,143 174,143 176,143 177,142 178,141 179,140 179,139 179,138 181,137 183,137 185,137 186,137 186,138 185,139 185,141 185,142 184,143 183,143 184,143 184,144 183,145 184,145 183,146 184,146 183,147 183,148 182,148 183,149 183,148 184,149 184,148 185,148 186,148 187,148 188,148 189,148 190,148 191,148 192,149 193,149 194,150 193,151 194,151 193,152 193,153 193,154 193,155 193,156 193,157 192,157 192,158 193,158 193,159 194,160 195,161 196,162 197,162 198,162 199,162 200,161 201,161 202,161 203,161 204,162 205,162 205,163 206,163 208,161 209,161 209,160 209,159 210,158 211,158 212,157 213,158 215,157 216,156 216,155 217,155 218,156 217,156 217,157 216,157 217,158 217,159 216,160 217,162 218,160 217,160 217,158 220,157 219,156 220,156 221,157 222,157 224,158 224,159 225,159 228,159 229,160 230,160 231,159 234,159 236,159 235,159 235,160 237,160 238,161 239,163 240,163 242,164 243,165 243,166 244,166 245,167 246,168 248,168 250,168 252,168 253,169 254,169 256,171 257,172 258,173 259,176 260,177 260,178 259,180 263,180 263,182 264,181 267,182 270,183 271,184 271,185 273,185 277,186 280,186 283,187 286,190 287,190 289,190 290,191 290,193 291,195 290,198 289,199 286,202 285,204 283,206 282,208 282,211 282,214 281,216 281,217 280,219 278,222 278,224 276,225 276,226 274,226 271,227 269,228 267,228 265,230 263,232 263,233 263,234 263,236 262,237 261,238 259,242 257,244 255,244 255,246 253,248 252,249 250,250 249,250 248,250 246,249 244,249 243,248 243,249 246,251 245,252 247,253 246,254 245,256 242,257 238,258 235,258 236,259 235,260 236,261 235,262 232,262 231,262 230,262 230,264 231,265 232,264 233,265 231,266 230,267 229,269 229,270 227,270 225,271 225,273 227,274 229,274 228,276 226,277 224,280 223,281 222,281 222,284 224,285 223,285 221,285 220,285 218,286 218,288 217,288 215,287 213,286 210,285 209,283 210,282 209,281 209,277 210,275 212,274 209,273 211,272 211,268 214,269 215,265 213,264 213,267 211,266 212,264 213,260 214,259 213,257 213,254 214,254 215,251 216,248 217,245 217,242 217,240 217,238 218,235 219,231 219,227 220,223 220,220 219,217 217,216 217,215 213,213 210,211 208,209 207,208 207,207 206,204 204,201 202,197 201,196 200,194 199,193 198,192 198,191 197,189 198,188 199,187 200,185 200,184 199,185 198,184 198,182 199,182 199,181 200,179 200,178 201,178 202,177 203,176 203,175 204,175 205,173 206,172 205,172 205,171 205,169 205,168 205,167 204,166 204,165 203,164 204,163 203,163 202,162 201,162 200,163 199,163 199,164 200,165 199,165 198,166 198,164 198,165 197,165 197,164 196,164 195,163 194,163 194,164 193,163 193,162 192,161 191,161 191,160 190,160 190,161 189,160 188,160 188,159 189,158 188,158 189,158 188,157 187,156 186,155 185,154 185,153 184,153 184,154 183,154 182,153 181,153 180,153 179,152 178,152 177,152 176,151 173,149 172,148 171,148 169,148 168,148 167,149 165,148 164,148 162,147 161,147 158,146 157,145 156,144 155,144 153,143 152,143 150,141 149,140 149,139 149,138 149,137 149,136 149,135 148,134 146,132 144,131 143,130 141,129 141,128 141,127 140,127 139,126 139,124 138,124 136,123 136,122 135,121 134,120 134,118 132,117 130,116 130,117 130,118 131,120 133,122 134,123 134,124 135,125 136,126 137,127 137,129 138,129 139,130 139,131 140,131 140,132 141,133 141,134 140,134 139,133 138,132 137,131 136,131 136,129 135,128 134,127 133,126 133,127 132,126 131,126 130,125 130,124 131,125 132,124 132,123 130,121 129,121 128,120 127,118 127,117 126,115 125,114 124,113 123,113 123,112 122,112 121,111 119,111 119,110 117,108 115,105 115,104 114,104 113,102 112,100 111,99 112,98 112,96 111,94 112,93 112,89 112,86 111,85 111,84 111,83 114,84 115,86 115,85 115,84 114,82 110,80 109,79 105,78 104,77 104,75 102,74 101,73 99,71 99,70 98,70 96,69 96,67 93,66 92,64 90,64 87,64 84,63 80,61 78,61 75,60 72,60 68,59 66,58 64,59 64,60 63,60 61,61 59,61 57,62 56,61 57,59 59,58 59,57 56,59 55,60 52,61 53,62 52,64 49,65 47,65 47,66 44,67 43,68 41,69 39,69 38,69 36,70 34,71 30,71 32,70 34,69 36,68 39,68 40,67 43,66 45,65 45,63 46,62 44,63 43,62 42,63 41,62 40,63 39,62 37,63 36,63 36,61 35,60 32,60 31,59 29,59 29,58 28,57 29,56 30,55 31,54 32,54 34,54 35,53 37,53 38,52 37,51 38,50 37,50 35,51 34,51 33,51 30,51 27,51 26,50 24,49 27,48 31,47 33,47 32,48 37,48 35,47 33,46 31,45 29,44 26,43 28,42 31,42 34,41 34,40 36,39 38,39 42,38 44,38 47,37 50,38 51,39 52,38 56,38 55,39 59,39 61,39 65,40 69,40 70,40 73,40 76,40 78,41 82,41 85,42 87,42 89,41 91,41 94,41 97,40 100,40 102,40 103,40 104,39 105,39 108,41 111,40 111,41 114,41 115,40 117,40 120,41 125,42 128,42 130,42 132,43 129,44 133,45 138,44 140,44 142,45 144,44 142,43 144,43 146,43 148,42 149,43 151,44 154,44 157,45 160,44 163,44 163,43 165,43 168,44 168,45 169,44 171,44 172,42 169,41 167,40 167,38 170,36 172,36 174,37 177,40 175,41 179,41ZM132,34 131,35 135,34 138,35 140,34 142,35 144,37 145,36 143,34 145,34 147,34 149,35 150,37 151,38 154,39 158,40 158,41 155,41 156,42 155,42 152,42 148,42 146,42 142,42 136,43 133,43 132,42 130,41 128,42 125,40 127,40 130,40 133,40 135,39 131,39 127,39 124,39 123,38 128,37 125,37 121,37 123,35 124,35 130,33 132,34ZM151,33 149,34 146,33 147,33 149,33 151,33ZM207,34 205,34 203,34 201,35 200,34 198,33 199,32 204,33 207,34ZM187,34 188,35 190,33 195,32 199,35 199,36 202,35 204,35 209,36 212,36 212,37 216,37 218,38 222,39 224,40 226,42 222,43 227,44 230,44 233,46 236,46 236,48 232,50 230,49 227,47 224,47 224,49 226,50 229,51 231,53 230,55 227,54 222,53 225,54 227,55 228,56 222,55 218,54 216,53 213,52 210,51 205,52 203,51 204,49 208,49 212,49 211,48 212,47 215,45 214,45 213,44 210,43 206,42 208,42 205,40 204,40 202,40 201,40 197,41 190,40 186,39 183,39 181,38 183,38 180,38 180,36 181,34 183,33 188,32 187,34ZM159,32 162,33 165,32 166,33 164,34 167,35 167,37 163,37 161,37 160,37 155,35 155,34 159,35 157,33 159,32ZM647,34 644,34 640,33 642,32 644,32 647,33 647,34ZM174,34 171,36 169,36 168,34 168,33 169,32 171,32 175,32 179,32 176,34 174,34ZM119,37 114,38 113,37 108,36 109,36 110,34 112,33 110,31 117,31 120,32 125,32 127,32 129,33 126,34 122,35 119,36 119,37ZM661,30 659,31 656,30 652,30 653,29 656,29 661,30ZM173,30 172,31 169,31 166,30 167,29 170,29 172,29 173,30ZM650,29 649,30 641,30 638,31 634,29 635,28 638,28 643,28 650,29ZM163,27 165,27 165,29 164,30 160,30 158,30 158,29 155,29 155,27 157,27 160,27 163,27ZM144,28 146,28 148,28 149,29 147,30 141,30 136,31 133,31 132,31 136,30 127,30 125,30 127,28 129,27 135,28 138,29 142,29 139,27 141,26 143,27 144,28ZM475,39 474,39 467,38 463,37 463,36 465,36 465,34 469,33 467,33 472,31 471,30 476,29 482,27 489,27 492,26 496,26 498,27 496,28 489,29 483,29 477,31 474,33 471,35 471,37 475,39ZM171,26 173,26 177,26 179,27 178,28 180,28 182,29 184,29 187,29 190,29 194,28 198,29 200,29 200,30 199,31 196,31 194,31 188,31 184,31 180,31 175,30 174,29 174,28 172,27 168,27 166,26 167,26 171,26ZM128,25 127,26 126,27 124,27 120,28 117,28 114,28 118,26 122,25 125,25 128,25ZM574,26 574,27 576,27 582,27 587,28 588,28 588,29 586,30 580,31 579,32 581,32 584,32 586,32 587,33 588,33 591,32 598,33 598,34 606,34 607,33 611,33 614,33 617,34 618,35 617,36 619,38 623,38 625,36 628,37 631,37 635,37 636,37 640,37 638,35 641,34 659,36 661,37 666,38 674,38 678,38 680,39 679,41 682,41 685,41 688,41 692,41 696,41 699,43 702,42 700,41 701,40 707,40 711,40 717,41 720,42 720,50 717,51 715,51 717,52 718,53 719,54 719,55 718,55 715,55 709,56 707,57 704,58 701,59 701,60 698,59 693,60 692,60 690,61 687,60 686,62 684,64 686,65 686,68 684,68 683,69 684,70 681,71 680,74 677,74 676,76 674,78 673,77 672,74 671,69 672,66 674,65 674,64 677,64 680,61 684,59 687,58 689,55 687,55 685,57 680,59 679,56 673,57 668,60 670,62 666,62 663,62 663,61 660,61 657,62 651,61 644,62 638,66 630,71 633,71 634,72 636,72 638,71 640,72 643,74 643,76 641,78 641,80 640,83 637,86 636,87 634,90 631,92 630,93 627,94 626,94 625,93 622,95 622,96 621,95 620,96 619,97 619,98 618,99 617,100 616,100 615,100 615,101 615,102 616,102 617,103 618,105 619,106 619,109 618,110 616,110 615,111 613,111 613,110 613,109 612,107 614,106 612,105 611,104 611,105 610,104 609,104 610,103 610,102 611,101 609,101 609,100 606,101 604,102 602,102 603,101 603,100 604,99 603,98 602,99 599,100 598,101 596,102 595,103 596,104 598,104 598,105 599,106 602,104 603,105 605,105 605,106 602,107 601,108 599,109 598,110 600,111 601,113 602,115 604,117 604,118 603,119 603,120 604,120 604,122 603,124 602,124 601,126 599,129 597,131 595,133 592,134 590,135 588,136 588,135 586,136 584,137 582,137 581,139 580,139 579,138 580,137 577,137 576,137 573,139 572,140 571,142 573,144 575,147 577,148 578,149 579,153 578,157 577,158 574,159 573,161 570,163 570,162 570,160 569,159 567,159 566,158 565,156 563,155 562,155 562,153 560,153 560,155 559,158 558,160 558,162 560,162 561,163 561,165 562,166 563,167 564,168 565,168 566,169 567,170 567,172 567,173 567,174 568,175 568,177 567,178 565,176 563,174 563,173 561,172 561,170 560,169 561,168 560,167 559,166 559,165 558,164 557,163 557,164 556,163 557,162 557,160 557,159 558,157 557,156 557,154 556,153 556,150 555,148 554,146 553,147 551,149 550,148 548,148 549,145 549,144 547,141 546,140 545,139 544,138 544,137 544,136 543,134 541,134 541,135 541,136 540,136 539,136 538,136 538,137 536,137 534,137 534,139 533,140 530,141 528,143 526,145 524,146 524,147 523,147 522,148 521,148 520,150 520,152 521,154 520,156 520,159 519,159 518,161 518,162 517,162 516,163 515,164 513,162 512,159 511,157 511,156 510,155 509,152 509,151 507,148 506,144 506,142 506,139 505,137 502,138 501,138 498,136 499,135 499,134 496,133 495,132 494,131 493,129 489,130 486,130 483,130 479,129 477,129 475,129 474,126 473,126 471,126 469,127 467,126 465,125 463,124 462,122 460,120 459,120 458,119 457,120 456,120 456,121 457,123 458,125 459,125 459,126 460,127 460,128 460,129 461,129 461,130 462,130 461,129 462,128 463,128 463,130 463,131 463,132 464,131 464,132 465,132 467,132 468,132 469,130 471,129 472,128 473,127 473,128 473,129 473,130 474,132 475,132 476,133 477,133 478,134 479,135 480,135 479,137 478,138 477,139 476,139 476,140 475,141 476,142 475,142 474,142 473,143 473,144 471,144 471,145 471,146 470,146 468,146 467,147 466,147 465,147 464,148 464,149 462,150 459,151 457,152 456,152 455,153 453,153 452,153 451,153 451,154 450,154 450,155 449,155 448,155 447,155 446,154 447,152 446,152 446,150 445,150 446,149 445,149 446,148 446,147 445,146 445,145 444,144 442,143 442,141 440,140 440,139 438,137 438,136 438,135 437,133 436,132 435,131 434,130 434,129 433,128 432,127 431,125 430,124 429,124 430,123 430,122 430,121 429,122 429,123 428,124 428,125 427,124 426,123 425,120 425,123 427,125 428,128 429,129 430,130 431,132 431,134 433,136 434,136 434,138 434,140 435,143 436,143 437,144 438,146 439,148 440,149 442,151 443,152 445,153 445,154 446,155 447,155 447,156 445,157 446,157 447,157 447,158 448,159 449,159 451,159 453,158 455,158 456,158 457,157 458,157 459,157 461,157 461,156 462,156 462,157 462,158 462,159 461,162 460,164 459,166 457,169 455,172 453,174 451,176 448,178 446,179 444,182 444,183 443,183 442,184 441,185 440,187 439,189 438,189 437,192 438,193 439,194 438,195 439,196 438,197 439,198 440,200 441,201 441,202 441,204 441,205 441,208 442,209 441,211 440,212 439,213 437,214 435,215 433,217 432,218 430,219 430,220 429,221 430,223 431,224 431,226 431,227 431,228 430,229 428,230 426,231 425,231 425,232 426,232 426,233 425,235 425,237 424,238 423,239 422,240 421,241 420,242 418,244 416,246 415,246 413,247 412,247 412,248 410,248 409,248 407,248 406,248 405,248 403,249 401,249 400,250 399,250 398,249 397,248 396,248 397,247 396,245 396,243 395,241 394,240 393,237 391,236 390,234 390,232 389,231 389,228 389,225 389,224 388,223 387,222 386,219 385,218 384,216 383,215 383,213 384,212 384,210 384,209 385,207 385,206 387,205 387,204 387,203 387,201 386,200 386,198 386,197 386,195 385,194 384,193 385,192 384,192 384,190 382,188 380,186 379,184 378,182 378,181 379,179 379,178 379,175 380,174 379,173 378,172 377,171 377,170 375,171 374,171 373,172 372,171 371,170 370,169 369,167 367,167 365,167 364,168 362,168 359,169 358,170 356,171 354,170 353,170 352,170 351,170 348,170 347,171 345,171 344,171 342,170 340,169 338,168 337,166 335,165 334,164 334,162 333,161 332,160 331,160 331,159 330,158 329,157 328,157 327,156 327,155 326,154 327,153 326,151 325,151 326,150 327,149 327,148 327,147 327,146 328,144 327,142 327,141 327,140 327,139 326,138 326,137 326,136 327,136 327,135 327,134 328,133 329,131 330,131 330,130 330,129 331,127 332,127 334,125 335,124 337,124 338,122 339,122 341,120 340,118 341,116 341,115 343,114 345,113 346,112 348,110 348,108 350,108 351,109 353,109 355,110 356,110 358,109 360,108 361,107 363,107 366,106 370,106 371,107 373,106 375,106 377,106 379,105 380,106 380,107 382,106 381,107 381,108 382,109 382,110 380,111 381,112 382,112 382,113 383,114 385,114 386,114 388,115 390,115 391,117 393,118 396,118 398,119 399,119 400,118 400,116 402,115 403,114 406,115 406,116 407,116 408,116 410,116 410,117 413,117 415,117 417,118 418,118 419,118 420,117 422,117 423,117 424,118 424,117 426,118 428,118 429,118 429,117 430,116 430,114 431,112 432,111 432,109 432,108 432,107 431,107 429,106 428,108 425,108 423,107 421,107 419,108 417,107 415,107 414,105 413,104 414,102 412,101 415,99 418,99 418,98 422,98 425,97 427,96 430,96 434,97 437,98 439,98 441,98 443,97 443,96 443,95 442,94 441,94 440,93 437,91 435,91 433,90 435,89 436,88 435,87 438,86 438,85 436,86 435,86 434,87 432,87 430,87 430,89 431,89 433,89 433,90 430,90 428,91 427,91 427,90 425,89 427,88 423,87 421,87 421,88 419,89 419,90 418,90 417,93 416,93 415,95 416,96 416,97 418,97 418,98 415,98 414,99 413,100 412,99 412,98 411,98 410,98 407,99 409,100 408,100 407,100 406,99 405,99 406,101 407,102 406,102 407,103 408,104 408,105 406,104 407,105 406,105 406,107 405,107 403,106 403,105 402,103 401,102 400,101 400,100 399,99 399,97 399,96 398,96 398,95 397,95 395,94 394,94 392,93 390,92 391,91 390,91 390,90 389,90 388,90 387,90 387,89 388,89 386,89 385,89 385,90 385,91 385,92 387,93 388,94 390,96 392,96 392,97 394,98 395,98 397,99 397,100 395,99 394,99 393,100 394,101 394,102 393,102 392,104 391,104 392,102 391,101 391,100 390,100 389,99 388,98 387,98 386,97 384,97 382,95 381,94 380,92 379,92 378,91 377,92 376,92 375,93 373,94 369,93 366,94 366,95 366,96 364,98 362,98 361,99 360,100 359,101 360,103 359,103 359,105 357,105 356,107 353,107 351,107 350,107 349,108 348,108 348,107 347,106 345,106 344,106 343,106 342,106 343,105 342,103 341,103 341,101 342,100 342,98 342,97 342,96 342,95 341,94 344,93 346,93 349,93 351,93 353,93 356,93 357,92 358,88 356,86 354,85 351,84 351,83 353,82 357,83 356,80 358,81 363,80 363,78 365,78 367,77 368,77 369,74 372,73 374,73 376,73 378,72 377,71 377,70 376,69 376,67 377,66 379,66 380,65 381,65 381,66 381,67 382,67 381,68 379,69 380,70 380,71 382,71 382,72 384,72 385,71 387,72 388,72 390,72 393,71 395,70 397,71 399,71 400,70 403,70 402,68 402,66 403,65 405,64 407,66 408,66 409,64 409,63 408,63 407,63 407,62 409,61 412,61 414,61 416,61 418,60 416,59 413,59 409,60 406,60 405,59 403,59 403,57 402,55 403,54 405,52 409,50 411,50 411,49 408,48 404,49 402,50 403,51 400,53 396,55 394,57 396,59 398,60 396,62 394,63 393,66 392,68 389,68 388,69 386,69 385,67 384,65 382,62 381,61 377,63 374,64 371,63 371,61 370,56 372,55 377,53 381,51 385,48 390,44 393,43 398,40 403,39 406,40 409,38 413,38 416,38 423,39 420,40 422,41 424,40 428,41 433,42 441,44 442,45 442,46 440,47 437,48 428,46 426,47 430,48 430,51 432,52 434,52 434,51 433,50 434,50 439,51 441,50 440,49 444,47 446,47 448,48 449,46 447,45 448,44 447,43 453,43 454,45 451,45 451,46 453,47 456,46 456,45 460,44 467,42 469,42 467,44 469,44 471,43 475,43 478,42 480,43 482,42 480,41 481,40 487,41 490,42 497,44 498,43 496,42 496,41 494,41 495,40 493,39 493,38 497,36 498,34 500,34 505,34 506,36 504,37 505,38 506,39 505,42 507,43 506,45 503,47 505,48 506,47 508,46 508,45 510,44 509,43 510,42 508,42 507,41 509,39 506,37 510,36 509,34 510,34 511,35 511,37 513,38 512,36 515,35 519,35 523,36 521,35 521,33 525,32 529,32 534,32 532,31 534,30 537,30 541,29 546,28 552,28 553,28 558,27 562,27 562,26 564,25 569,25 572,25 569,26 574,26ZM458,97 459,99 460,99 461,99 459,100 459,101 458,102 458,103 458,105 460,105 462,106 465,107 468,106 467,104 468,102 466,101 467,100 465,100 466,98 468,99 469,98 468,97 467,96 466,96 466,98 465,96 465,95 465,94 463,94 462,92 461,91 463,91 463,90 464,89 466,89 466,88 466,86 464,86 462,86 460,87 458,87 457,88 455,89 453,91 455,93 455,94 457,96 458,97ZM172,25 171,25 168,25 167,24 171,24 173,25 172,25ZM140,25 136,25 133,25 135,24 137,24 140,24 140,25ZM409,24 405,25 401,25 403,24 402,23 406,23 407,24 409,24ZM141,23 138,23 135,23 137,22 138,22 141,23ZM168,24 165,24 164,24 163,23 163,22 165,22 166,22 169,23 168,24ZM160,23 161,24 157,24 154,23 150,23 152,23 149,22 149,21 153,22 158,22 160,23ZM570,23 559,24 563,22 564,21 566,21 571,23 570,23ZM397,21 403,22 398,23 397,24 395,25 394,26 392,26 388,25 389,25 386,24 382,22 381,21 386,20 387,21 390,21 391,20 394,20 397,21ZM411,19 415,20 412,21 406,21 400,21 400,20 397,20 395,19 401,19 404,19 406,19 411,19ZM462,19 460,19 458,19 458,20 455,20 453,20 454,19 450,19 454,18 457,18 457,19 458,18 460,18 463,19 462,19ZM560,22 556,22 550,22 547,21 545,20 542,19 548,18 552,17 556,19 560,20 560,22ZM186,21 188,21 186,22 182,23 178,24 174,23 172,22 174,21 170,21 168,21 167,20 168,19 169,18 171,18 175,17 178,19 181,19 184,19 186,21ZM223,14 228,14 233,14 236,15 231,16 226,17 225,17 229,17 224,18 221,19 218,20 214,21 212,21 206,21 209,22 208,22 209,23 207,24 204,24 203,25 200,26 201,26 204,26 199,28 194,27 188,27 185,27 181,27 181,26 184,26 183,24 185,24 190,25 187,24 184,23 186,22 189,22 190,21 187,21 186,19 192,20 193,20 196,19 192,19 185,19 181,18 180,17 177,17 177,16 180,16 182,16 186,15 189,15 191,15 194,15 195,14 198,14 201,14 208,14 209,14 214,14 219,14 223,14ZM306,13 318,15 315,15 307,15 296,16 297,16 304,16 310,16 314,16 316,17 314,18 319,17 328,16 334,17 336,17 327,19 326,19 320,20 325,20 322,21 321,22 321,25 323,26 320,26 317,27 320,28 321,30 319,30 321,31 317,32 319,32 318,33 316,33 313,33 315,35 315,36 311,35 310,35 313,36 316,37 316,39 313,39 311,38 309,37 310,38 307,40 313,40 315,40 310,41 305,43 299,44 296,44 294,45 292,47 287,48 286,48 283,49 280,49 279,50 279,52 278,53 274,55 275,56 274,58 273,60 270,60 267,58 263,58 262,57 260,55 257,53 256,51 255,50 253,48 253,46 252,46 254,43 257,43 258,42 258,40 256,41 255,41 253,41 251,41 250,39 251,38 253,38 257,39 254,38 252,37 250,37 248,37 251,35 249,34 248,33 245,31 243,30 243,29 237,28 233,28 228,28 223,28 221,27 217,26 222,25 226,25 218,25 213,24 214,23 221,22 229,21 229,20 224,20 226,19 233,18 236,17 235,16 239,16 246,16 252,16 254,16 259,15 264,16 267,16 271,17 266,16 266,15 273,14 280,14 283,13 290,13 306,13Z';
+
+  const K = globalThis.KokoLab210,
+    { PI, cos, sin, asin, atan2, sqrt, abs, floor, max, min } = Math;
+  // Cache a single sphere projection and one texture per planet. Sampling a longitude
+  // offset keeps per-frame work small on Android. No external image requests.
+  const textures = new Map();
+  const size = 288;
+  let view = null;
+  function texture(i) {
+    if (textures.has(i)) return textures.get(i);
+    const image = document.createElement('canvas');
+    image.width = 720;
+    image.height = 360;
+    const ctx = image.getContext('2d', { willReadFrequently: true });
+    const palette = [
+      ['#685952', '#bdb5a8'],
+      ['#d27533', '#ffe6a4'],
+      ['#0c5ba5', '#16c8dd'],
+      ['#9d362a', '#fc974c'],
+      ['#b35f3e', '#ffe6be'],
+      ['#bf814c', '#ffe4a8'],
+      ['#3abcc4', '#befaf7'],
+      ['#2245bc', '#63bbff'],
+    ][i];
+    const grad = ctx.createLinearGradient(0, 0, 0, 360);
+    grad.addColorStop(0, palette[0]);
+    grad.addColorStop(0.52, palette[1]);
+    grad.addColorStop(1, palette[0]);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 720, 360);
+    let seed = i + 17;
+    const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    function oval(x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(x, y, w, h, 0, 0, PI * 2);
+      ctx.fill();
+    }
+    if (i === 2) {
+      const earth = new Path2D(earthPath);
+      const land = ctx.createLinearGradient(0, 0, 0, 360);
+      for (const [u, c] of [
+        [0, '#ffffff'],
+        [0.2, '#70be7b'],
+        [0.37, '#d5ba6c'],
+        [0.5, '#279862'],
+        [0.68, '#9cb759'],
+        [0.93, '#fff'],
+      ])
+        land.addColorStop(u, c);
+      ctx.fillStyle = land;
+      ctx.fill(earth, 'evenodd');
+      ctx.lineWidth = 0.85;
+      ctx.strokeStyle = '#b4ffdf';
+      ctx.stroke(earth);
+      for (let n = 0; n < 52; n++) {
+        const x = rand() * 720,
+          y = rand() * 360;
+        for (let k = 0; k < 12; k++) oval(x + k * 2, y + sin(k * 0.3) * 3, rand() * 6, rand() * 3, '#fff3');
+      }
+    } else if (i === 0 || i === 3) {
+      for (let n = 0; n < 820; n++) {
+        const x = rand() * 720,
+          y = rand() * 360,
+          r = rand() ** 4 * 12 + 1;
+        oval(x, y + 1, r, r * 0.85, '#fff3');
+        oval(x, y, r, r * 0.85, '#32181640');
+      }
+      if (i === 3) {
+        oval(350, 1, 430, 26, '#ffeedd');
+        oval(350, 360, 410, 20, '#fff2de');
+      }
+    } else {
+      for (let n = 0; n < 150; n++) {
+        const y = rand() * 360;
+        ctx.strokeStyle = rand() > 0.52 ? palette[0] : palette[1];
+        ctx.globalAlpha = rand() * (i === 6 ? 0.12 : 0.7);
+        ctx.lineWidth = 1 + rand() * 12;
+        ctx.beginPath();
+        for (let j = 0; j <= 720; j += 4)
+          ctx.lineTo(j, y + sin((j * PI) / 90 + y * 0.18) * (i === 1 ? 9 : 1.7) + cos((j * PI) / 36) * 1.1);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      if (i === 4) {
+        oval(395, 215, 41, 17, '#ffdfac');
+        oval(395, 215, 31, 13, '#c44c2c');
+        oval(399, 215, 20, 8, '#f98c56');
+      }
+      if (i === 7) oval(331, 223, 27, 9, '#13349698');
+    }
+    const pixels = ctx.getImageData(0, 0, 720, 360).data;
+    textures.set(i, pixels);
+    return pixels;
+  }
+  function projection() {
+    if (view) return view;
+    const image = document.createElement('canvas');
+    image.width = image.height = size;
+    const ctx = image.getContext('2d'),
+      frame = ctx.createImageData(size, size),
+      map = new Int32Array(size * size * 3);
+    let n = 0;
+    for (let j = 0; j < size * size; j++) {
+      const u = (((j % size) + 0.5) / size) * 2 - 1,
+        v = ((floor(j / size) + 0.5) / size) * 2 - 1,
+        z = sqrt(1 - u * u - v * v);
+      if (!Number.isFinite(z)) continue;
+      map[n++] = j * 4;
+      map[n++] = floor(180 + (asin(v) * 360) / PI) * 720;
+      map[n++] = floor(360 + (atan2(u, z) * 360) / PI);
+    }
+    return (view = { ctx, image, frame, map, n });
+  }
+  K.globe = (P, s, cam, i) => {
+    const { image, ctx, frame, map, n } = projection(),
+      pix = texture(i),
+      dst = frame.data;
+    const shift = (((floor(((cam.spin || 0) * 720) / (2 * PI)) + (i === 2 ? 232 : 0)) % 720) + 720) % 720;
+    for (let j = 0; j < n; j += 3) {
+      const p = map[j],
+        a = (map[j + 1] + ((map[j + 2] + shift) % 720)) * 4;
+      dst[p] = pix[a];
+      dst[p + 1] = pix[a + 1];
+      dst[p + 2] = pix[a + 2];
+      dst[p + 3] = 255;
+    }
+    ctx.putImageData(frame, 0, 0);
+    const { c, dot, label } = P,
+      r = (i === 5 ? 92 : 111) * (cam.zoom || 1);
+    c.save();
+    c.translate(250, 136);
+    c.rotate((cam.tilt || 0) + (i === 6 ? 1.48 : -0.26));
+    function rings(start) {
+      for (let j = 0; j < 20; j++) {
+        c.beginPath();
+        c.ellipse(0, 0, r * (1.22 + j * 0.055), r * (0.27 + j * 0.012), 0, start, start + PI);
+        c.strokeStyle = ['#ffdeb4', '#f2b177', '#a96d43', '#ffe8aa'][j % 4];
+        c.lineWidth = r * 0.045;
+        c.globalAlpha = j === 12 ? 0.06 : 0.84;
+        c.stroke();
+      }
+      c.globalAlpha = 1;
+    }
+    if (i === 5) rings(PI);
+    const halo = c.createRadialGradient(0, 0, r * 0.88, 0, 0, r * 1.15);
+    halo.addColorStop(0, '#9fd9ffb0');
+    halo.addColorStop(1, '#9fd9ff00');
+    dot(0, 0, r * 1.15, halo);
+    c.drawImage(image, -r, -r, r * 2, r * 2);
+    const sh = c.createRadialGradient(-r * 0.45, -r * 0.4, 0, -r * 0.27, -r * 0.22, r * 1.34);
+    sh.addColorStop(0, '#ffffff38');
+    sh.addColorStop(0.44, '#ffffff00');
+    sh.addColorStop(0.75, '#131a594c');
+    sh.addColorStop(1, '#060829f0');
+    dot(0, 0, r, sh, r, '#ffffff55', 1.2);
+    if (i === 5) rings(0);
+    c.restore();
+    label('Planet ke-' + (i + 1) + ' dari Matahari', 250, 277, 17, 'white');
+  };
+})();
+
+// js/labs210/studio.js
+(() => {
+  const K = globalThis.KokoLab210;
+  const css = `
+.kl210{--kl-ink:#262054;--kl-accent:#5744ce;--kl-paper:#f1f0fe;container-type:inline-size;width:100%;min-width:0;text-align:left;color:var(--kl-ink);font:700 16px/1.45 Nunito,system-ui,sans-serif}
+.kl210 *{box-sizing:border-box;min-width:0}
+.kl210 [hidden]{display:none!important}
+.kl210 :is(button,select,input){margin:0;font:inherit;color:inherit;cursor:pointer;appearance:auto;min-height:44px;max-width:100%}
+.kl210 button,.kl210 select,.kl210 input:not([type=range]),.kl210info{border:1px solid #dfddf5;border-radius:15px;padding:9px 14px;background:white;box-shadow:0 3px 0 #30206c0c;font-weight:800;transition:transform .17s,background .2s}
+.kl210 button{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.28}
+.kl210 :is(button,select,input):focus-visible,.kl210info:focus-visible{outline:3px solid #fa9a1c;outline-offset:3px}
+.kl210 button:active{transform:scale(.97)}
+.kl210 button[aria-pressed=true],.kl210 .kl-primary{background:#5744ce;color:white;border-color:#5744ce;box-shadow:0 3px 0 #382991}
+.kl210 :is(h2,h3,p,figure){margin:0;color:inherit;letter-spacing:normal}
+.kl210 h2,.kl210 h3,.kl210 .kl-title,.kl210 .kl-big{font:600 26px/1.13 Fredoka,Nunito,sans-serif}
+.kl210 .kl-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.kl210 .kl-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:32px;background:radial-gradient(ellipse at 80% 92%,#7963eb,transparent 54%),linear-gradient(117deg,#261e66,#4735b0);color:white;padding:33px 5%;min-height:183px;display:grid;align-content:center;box-shadow:inset 0 -6px #19125932}
+.kl210 .kl-hero:before,.kl210 .kl-hero:after{content:"";position:absolute;z-index:-1;right:-65px;top:14%;width:49%;height:79%;border:2px solid #ffffff38;border-radius:50%;transform:rotate(-19deg)}
+.kl210 .kl-hero:after{transform:rotate(21deg)}
+.kl210 .kl-hero h2{font-size:clamp(28px,5cqw,54px);color:white;max-width:69%;text-wrap:balance}
+.kl210 .kl-hero p{color:#eae8ff;font-size:clamp(15px,2.2cqw,19px);max-width:66%;margin-top:8px}
+.kl210 .kl-hero img{position:absolute;right:5%;bottom:-5%;height:108%;width:31%;object-fit:contain;filter:drop-shadow(0 8px 6px #17134a45);animation:klBob 4s ease-in-out infinite}
+.kl210 .kl-hero svg{position:absolute;right:0;width:45%;height:100%;pointer-events:none}
+.kl210 .kl-find{margin:20px 0 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kl210 .kl-find label{flex:1 1 230px;position:relative}
+.kl210 .kl-find svg{position:absolute;left:15px;top:13px}
+.kl210 .kl-find input{width:100%;padding:13px 18px 13px 48px!important;cursor:text}
+.kl210 .kl-level{flex:auto;display:flex;gap:5px;padding:5px;border-radius:19px;background:#e5e2fa}
+.kl210 .kl-level button{flex:auto;border:0;background:transparent;box-shadow:none;font-size:15px;padding:8px 5px}
+.kl210 .kl-level button[aria-pressed=true]{background:#5744ce;box-shadow:0 3px 0 #382991}
+.kl210 .kl-filter button{font-size:14px;padding:7px 13px}
+.kl210 .kl-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:23px 0 15px}
+.kl210 .kl-count{font-size:15px;color:#615987}
+.kl210 .kl-grid{display:grid;gap:19px;grid-template-columns:repeat(auto-fill,minmax(min(222px,100%),1fr))}
+.kl210 .kl-card{position:relative;display:grid;background:white;border-radius:24px;box-shadow:0 5px 0 #dcdaf5,0 8px 24px #382a7a0b}
+.kl210 .kl-card .kl-link{display:flex;flex-direction:column;gap:0;justify-content:flex-start;text-align:left;align-items:stretch;width:100%;padding:7px 7px 19px;overflow:hidden;border-radius:24px;border:1px solid #e1dff6}
+.kl210 .kl-card .kl-fav{position:absolute;top:13px;right:13px;border-radius:50%;width:44px;height:44px;background:#fffefaed;color:#695cb0;padding:0}
+.kl210 .kl-fav[aria-pressed=true]{color:#df285d;background:white;border-color:#ffc3d1;box-shadow:0 3px 0 #efdde3}
+.kl210 .kl-fav[aria-pressed=true] svg{fill:currentColor}
+.kl210 .kl-card figure{border-radius:18px;overflow:hidden;background:#ebeaff}
+.kl210 canvas{display:block;aspect-ratio:5/3;width:100%;height:auto;max-width:100%;transition:transform .28s}
+.kl210 .kl-title{font-size:21px;margin:7px 10px 5px}
+.kl210 .kl-desc{font-size:15px;line-height:1.4;color:#625f82;margin:0 10px;font-weight:700}
+.kl210 .kl-cat{font-size:13px;color:#5945bf;margin:14px 10px 0;font-weight:900}
+.kl210 .kl-progress{margin:13px 10px 0;color:#207360;font-size:14px}
+.kl210 .kl-split{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:18px;align-items:start}
+.kl210 .kl-visual,.kl210 .kl-controls{background:white;padding:14px;border-radius:24px;border:1px solid #dfdef0;box-shadow:0 5px 0 #dedcf5}
+.kl210 .kl-controls{display:grid;gap:16px;padding:20px}
+.kl210 .kl-controls label[data-field=experiment]{grid-row:2}
+@container (min-width:711px){.kl210 .kl-visual:not(.kl-full){position:sticky;top:14px}}
+@container (min-width:311px) and (max-width:710px){
+.kl210 .kl-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kl210 .kl-controls :is(h3,.kl-row,label:has(select),label:has(.kl-digital)){grid-column:1/-1}
+}
+.kl210 .kl-hint[data-ok=no] img{animation:klBob 4.4s ease-in-out infinite}
+.kl210 .kl-controls .kl-row{margin-top:4px}
+.kl210 .kl-controls input[type=time]{font-size:20px}
+.kl210 .kl-controls [data-field=experiment] select{background:#e8e5ff}
+.kl210 .kl-controls label{display:grid;gap:5px;font-size:15px}
+.kl210 .kl-controls select{width:100%;background:#f6f5ff}
+.kl210 .kl-controls label>span{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.kl210 .kl-controls output{font:600 18px Fredoka,Nunito,sans-serif;color:#4431bb;background:var(--kl-paper);padding:4px 10px;border-radius:9px}
+.kl210 input[type=range]{width:100%;padding:0;accent-color:var(--kl-accent);min-height:32px;touch-action:pan-y}
+.kl210 .kl-stage{position:relative;border-radius:17px;overflow:hidden}
+.kl210 .kl-stage canvas{touch-action:pan-y}
+.kl210 .kl-stage .kl-touch{touch-action:none;cursor:grab}
+.kl210 .kl-tools{margin-top:12px;gap:7px}
+.kl210 .kl-time + .kl-tools,.kl210 .kl-alternatives summary + .kl-tools:has([data-act=next]){display:grid;grid-template-columns:repeat(4,1fr)}
+.kl210 .kl-time + .kl-tools button:nth-child(-n+2),.kl210 .kl-alternatives .kl-tools:has([data-act=next]) button:nth-child(-n+2){grid-column:span 2}
+.kl210 .kl-tools button,.kl210 .kl-bar button{font-size:14px;padding:8px 11px}
+.kl210 .kl-bar{margin:14px 0 6px;justify-content:space-between}
+.kl210 .kl-hint{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:15px;color:#4b437d;background:#f2f0ff;border-radius:16px;padding:9px 14px}
+.kl210 .kl-hint img{height:55px;width:55px;object-fit:contain;flex-shrink:0}
+.kl210 .kl-hint[data-ok=yes]{background:#dcf8e9;color:#10694f}
+.kl210 .kl-hint[data-ok=yes] img{animation:klJump .48s ease-out 2}
+.kl210 .kl-time{font:600 34px Fredoka,Nunito,sans-serif;text-align:center;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.kl210 .kl-full{position:fixed;inset:0;z-index:2147483600;overflow:auto;background:#f3f4ff;padding:16px max(12px,env(safe-area-inset-left));padding-top:max(16px,env(safe-area-inset-top))}
+.kl210 .kl-full canvas{max-height:68dvh;width:auto;max-width:100%;margin:auto}
+.kl210info{cursor:pointer;color:#4b3e97;min-width:44px;min-height:44px}
+.kl210pop{z-index:2147483640;position:fixed;max-width:min(315px,91vw);padding:16px;border-radius:18px;background:#28235e;color:white;box-shadow:0 10px 30px #18114e33;font:700 16px/1.45 Nunito,sans-serif}
+.kl210pop strong{display:block;color:#ffdc5e}
+.kl210home{transition:transform .22s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .kl210 .kl-card .kl-link:hover,.kl210home:hover{transform:translateY(-4px) scale(1.025)}
+ .kl210 .kl-link:hover canvas,.kl210home:hover img{transform:scale(1.1)}
+ .kl210 button:not([aria-pressed=true]):hover{border-color:#a697f2}
+}
+@container (max-width:710px){
+ .kl210 .kl-split{grid-template-columns:1fr}
+ .kl210 .kl-hero{min-height:152px;padding:21px 5%;border-radius:23px}
+ .kl210 .kl-hero img{right:1%;width:35%}
+ .kl210 .kl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .kl210 .kl-title{font-size:18px;margin:7px 5px}
+ .kl210 .kl-desc,.kl210 .kl-progress{font-size:14px;margin:0 5px}
+ .kl210 .kl-cat{font-size:12px;margin:10px 5px 0}
+ .kl210 .kl-filter{gap:6px}
+ .kl210 .kl-filter button{padding:6px 10px}
+ .kl210 .kl-card .kl-fav{top:auto;bottom:calc(100% - 40px);right:1px;transform:scale(.78)}
+ .kl210 .kl-heading h3{font-size:21px}
+ .kl210 .kl-controls{padding:15px;gap:11px}
+ .kl210 .kl-visual{padding:8px}
+ .kl210 .kl-hint{font-size:14px}
+}
+@container (max-width:310px){.kl210 .kl-grid{grid-template-columns:1fr}.kl210 .kl-level{flex-wrap:wrap}}
+.kl210 .kl-circuits{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+.kl210 .kl-circuits button{display:grid;justify-items:center;align-content:center;gap:3px;transition:background .17s,border-color .17s,transform .17s;font-size:15px;padding:7px 2px;line-height:1.2;color:#393572;background:#f3f2ff;box-shadow:none}
+.kl210 .kl-circuits button[aria-pressed=true]{background:#5744ce;color:white;border-color:#5143c9}
+.kl210 .kl-circuits button[aria-pressed=true] svg{color:#ffdf65}
+.kl210 .kl-meterline{display:flex;align-items:stretch;margin:12px 0 6px;gap:4px}
+.kl210 .kl-meterline span{flex:1;text-align:center;font-size:clamp(12px,2.7cqw,14px);color:#585482}
+.kl210 .kl-meterline span+span{border-left:1px solid #d7d6ed}
+.kl210 .kl-meterline strong{display:block;color:#25245b;font:600 clamp(16px,3.5cqw,22px)/1.3 Fredoka,Nunito,sans-serif}
+.kl210 .kl-meterline span:nth-child(2) strong{color:#047565}
+.kl210 .kl-share{margin:10px 8px 0}
+.kl210 .kl-share-labels{display:flex;justify-content:space-between;gap:3px;font-weight:900;font-size:15px;color:#006b67}
+.kl210 .kl-share-labels span+span{color:#9d4b12}
+.kl210 .kl-track{height:12px;border-radius:10px;overflow:hidden;background:#ffa556;margin-top:4px}
+.kl210 .kl-track i{display:block;height:100%;background:#10b8aa;border-right:2px solid white;transition:width .26s ease-out}
+.kl210 .kl-traces{font-size:13px;text-align:center;color:#57537b;padding:6px 6px 0}
+.kl210.kl-electric .kl-controls label{grid-column:1/-1}
+.kl210.kl-electric [data-field="resistance"] input{accent-color:#00897e}
+.kl210.kl-electric [data-field="r2"] input{accent-color:#d16b1d}
+.kl210 .kl-lesson{padding:16px 6px 0}
+.kl210 .kl-lesson strong{display:block;font:600 24px/1.2 Fredoka,Nunito,sans-serif;color:#403398}
+.kl210 .kl-lesson p{font:700 16px/1.48 Nunito,sans-serif;margin-top:5px}
+.kl210 .kl-alternatives summary{font-size:14px;color:#51438c;cursor:pointer;padding:13px 6px 3px;min-height:44px}
+.lb210Shell:has(.lb210ChBox) .kl210 .kl-idea{display:none}
+.kl210 .kl-idea{margin:10px 4px 0;padding:8px 12px;border-left:4px solid #f6ba37;background:#fff8e1;color:#6c4619;font-size:15px;border-radius:4px 12px 12px 4px}
+.kl210 .kl-found{background:#e5fcf0;color:#17593a;border-color:#1ba66b}
+.kl210 .kl-extra label{display:flex;gap:9px;align-items:center;margin:10px 4px 0}
+.kl210 .kl-extra select{flex:1;width:100%}
+.kl210 .kl-shapes{display:flex;overflow-x:auto;gap:7px;scroll-snap-type:x proximity;padding:10px 0 5px}
+.kl210 .kl-shapes button{max-width:98px;flex:0 0 25%;display:block;align-self:stretch;padding:4px 4px 8px;font-size:14px;scroll-snap-align:center}
+.kl210 .kl-shapes canvas{width:100%;border-radius:10px}
+.kl210 .kl-shapes small{font-weight:900;line-height:1.1;display:block;margin-top:5px}
+.kl210 .kl-planets{display:flex;overflow:auto;gap:4px;padding:7px 0 3px;scroll-snap-type:x proximity}
+.kl210 .kl-planets button{flex:1 0 72px;display:grid;align-items:end;padding:4px 2px 6px;gap:5px;border:0;box-shadow:none;scroll-snap-align:center;grid-template-rows:38px auto;place-items:center}
+.kl210 .kl-planets button span{border-radius:50%;height:var(--d);width:var(--d);background:radial-gradient(circle at 30% 30%,white,var(--p) 37%,#211f50);position:relative}
+.kl210 .kl-planets button:nth-child(6) span:after{content:"";width:142%;height:28%;position:absolute;inset:30% -28%;border:2px solid #ffc675;border-radius:50%;transform:rotate(-20deg)}
+.kl210 .kl-planets small{font:800 12px Nunito}
+@container(max-width:990px){.kl210 .kl-planets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.kl210 .kl-planets button{padding:2px 0;gap:1px;grid-template-rows:34px auto}}
+.kl210 .kl-planets button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.kl210 .kl-ripple,.kl210 .kl-pop{position:absolute;pointer-events:none;color:#ffbb22;animation:klRipple .46s ease-out forwards;border:3px solid #fff;border-radius:50%;width:32px;height:32px;box-shadow:0 0 0 2px #4934956b}
+.kl210 .kl-pop{animation:klWin .94s ease-out forwards;font-size:44px;text-shadow:0 2px 1px #96440e;white-space:nowrap;width:auto;height:auto;border:0;box-shadow:none}
+@keyframes klRipple{from{transform:translate(-50%,-50%) scale(.3)}to{transform:translate(-50%,-50%) scale(2);opacity:0}}
+@keyframes klWin{0%{transform:translate(-50%,30%) scale(.5)}55%{transform:translate(-50%,-50%) scale(1.3)}100%{transform:translate(-50%,-120%);opacity:0}}
+@keyframes klBob{50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes klJump{45%{transform:translateY(-7px) rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){.kl210 *,.kl210home{transition:none!important;animation:none!important}}
+`;
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (n, l, h) => Math.max(l, Math.min(h, n));
+  const esc = (s) =>
+    String(s)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  const icons = {
+    heart: 'M12 21S2 15 2 8a5.5 5.5 0 0 1 10-3A5.5 5.5 0 0 1 22 8c0 7-10 13-10 13Z',
+    search: 'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',
+    reset: 'M3 11a9 9 0 1 1 2 7M3 4v7h7',
+    expand: 'M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6',
+    note: 'M4 3h16v18H4zM8 8h8m-8 4h8m-8 4h4',
+    compare: 'M3 5h7v14H3zM14 5h7v14h-7z',
+  };
+  function icon(key) {
+    return (
+      '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+      icons[key] +
+      '"/></svg>'
+    );
+  }
+  function install() {
+    if (document.getElementById('kl210-style')) return;
+    const style = document.createElement('style');
+    style.id = 'kl210-style';
+    style.textContent = css;
+    document.head.append(style);
+  }
+  const instances = new WeakMap();
+  function start(host, o) {
+    install();
+    instances.get(host)?.destroy();
+    const el = document.createElement('section');
+    el.className = 'kl210';
+    host.replaceChildren(el);
+    const ctrl = new AbortController(),
+      on = (node, type, fn) => node.addEventListener(type, fn, { signal: ctrl.signal });
+    const asset = o.asset || ((file) => 'assets/' + file);
+    const end = () => {
+      ctrl.abort();
+      el.remove();
+      instances.delete(host);
+    };
+    return { el, asset, on, end, $: (q) => el.querySelector(q), all: (q) => [...el.querySelectorAll(q)] };
+  }
+  K.home = (button, title, description) => {
+    install();
+    button.classList.add('kl210home');
+    const info = document.createElement('button'),
+      pop = document.createElement('div'),
+      head = document.createElement('strong');
+    head.textContent = title;
+    pop.append(head, document.createTextNode(description));
+    pop.className = 'kl210pop';
+    pop.hidden = true;
+    info.type = 'button';
+    info.textContent = 'ⓘ';
+    info.className = 'kl210info';
+    info.setAttribute('aria-label', 'Info ' + title);
+    button.after(info);
+    document.body.append(pop);
+    const ctrl = new AbortController(),
+      on = (e, t, f) => e.addEventListener(t, f, { signal: ctrl.signal });
+    function show(visible) {
+      pop.hidden = !visible;
+      info.setAttribute('aria-expanded', String(visible));
+      if (!visible) return;
+      const b = button.getBoundingClientRect();
+      pop.style.left = clamp(b.left, 8, innerWidth - pop.offsetWidth - 8) + 'px';
+      pop.style.top = clamp(b.bottom + 6, 8, innerHeight - pop.offsetHeight - 8) + 'px';
+    }
+    on(info, 'click', (e) => {
+      e.stopPropagation();
+      show(pop.hidden);
+    });
+    on(button, 'pointerenter', (e) => {
+      if (e.pointerType === 'mouse') show(true);
+    });
+    on(button, 'pointerleave', () => show(false));
+    on(document, 'pointerdown', (e) => {
+      if (e.target !== info) show(false);
+    });
+    on(window, 'scroll', () => show(false));
+    on(document, 'keydown', (e) => {
+      if (e.key === 'Escape') show(false);
+    });
+    return () => {
+      ctrl.abort();
+      button.classList.remove('kl210home');
+      info.remove();
+      pop.remove();
+    };
+  };
+  const levels = { all: 'Semua', paud: 'PAUD & TK', sd: 'SD', smp: 'SMP' };
+  K.gallery = (host, o = {}) => {
+    const { el, asset, on, end, $, all } = start(host, o);
+    let level = Object.hasOwn(levels, o.level) ? o.level : 'all',
+      category = 'Semua',
+      favorites = new Set(o.favorite || []),
+      gone = false,
+      frame = 0;
+    const tabs = (keys, labels) =>
+      keys
+        .map((k) => '<button type="button" data-key="' + k + '">' + (labels?.[k] || k) + '</button>')
+        .join('');
+    el.innerHTML =
+      '<div class="kl-hero"><svg viewBox="0 0 360 170" aria-hidden="true"><g fill="#ffda54"><path d="M62 29l5 16 14 4-14 5-5 16-5-16-14-5 14-4zM306 107l5 13 13 4-13 4-5 14-4-14-12-4 12-4z"/><circle cx="113" cy="120" r="5"/><circle cx="332" cy="43" r="5"/></g></svg><img alt="Koko Ilmuwan"><h2>Laboratorium Koko</h2><p>Yuk, pilih percobaan pertamamu!</p></div>' +
+      '<div class="kl-find"><label>' +
+      icon('search') +
+      '<input type="search" placeholder="Cari percobaan…" aria-label="Cari percobaan"></label><div class="kl-level">' +
+      tabs(Object.keys(levels), levels) +
+      '</div></div><div class="kl-row kl-filter">' +
+      tabs(['Semua', ...new Set(K.labs.map((l) => l.category)), 'Favorit']) +
+      '</div><div class="kl-heading"><h3>Meja percobaan</h3><span class="kl-count" role="status"></span></div><div class="kl-grid"></div>';
+    $('.kl-hero img').src = asset('koko-laboratorium.webp');
+    if (
+      host.id === 'labGallery210Host' &&
+      host.parentElement?.querySelector('h1')?.textContent === $('.kl-hero h2').textContent
+    )
+      $('.kl-hero h2').setAttribute('aria-hidden', 'true');
+    const grid = $('.kl-grid'),
+      search = $('input'),
+      recent = K.labs.find((l) => l.id === o.recent);
+    if (recent) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kl-primary';
+      b.textContent = 'Lanjutkan · ' + recent.title;
+      $('.kl-find').before(b);
+      b.style.marginTop = '14px';
+      on(b, 'click', () => o.onOpen?.(recent.id));
+    }
+    function render() {
+      cancelAnimationFrame(frame);
+      const q = search.value.toLocaleLowerCase().trim();
+      for (const b of all('[data-key]'))
+        b.setAttribute(
+          'aria-pressed',
+          b.dataset.key === (b.parentElement.classList.contains('kl-level') ? level : category),
+        );
+      const labs = K.labs.filter(
+        (l) =>
+          (level === 'all' || level === l.level) &&
+          (category === 'Semua' ||
+            category === l.category ||
+            (category === 'Favorit' && favorites.has(l.id))) &&
+          [
+            l.title,
+            l.category,
+            l.description,
+            l.id,
+            ...l.fields.flatMap((f) => [f.label, ...(f.options || [])]),
+          ]
+            .join(' ')
+            .toLowerCase()
+            .includes(q),
+      );
+      $('.kl-count').textContent = labs.length + ' lab';
+      grid.innerHTML =
+        labs
+          .map((l) => {
+            const p = o.progress?.[l.id];
+            return (
+              '<article class="kl-card"><button type="button" class="kl-link" data-open="' +
+              l.id +
+              '"><figure><canvas aria-hidden="true" width="500" height="300"></canvas></figure><span class="kl-cat">' +
+              levels[l.level] +
+              '  ·  ' +
+              l.category +
+              '</span><span class="kl-title">' +
+              l.title +
+              '</span><span class="kl-desc">' +
+              l.description +
+              '</span>' +
+              (p
+                ? '<span class="kl-progress">' +
+                  (p.done >= p.total ? '✓ Selesai' : esc(p.done) + '/' + esc(p.total) + ' tantangan') +
+                  '</span>'
+                : '') +
+              '</button><button type="button" class="kl-fav" data-fav="' +
+              l.id +
+              '" aria-label="Favorit ' +
+              l.title +
+              '" aria-pressed="' +
+              favorites.has(l.id) +
+              '">' +
+              icon('heart') +
+              '</button></article>'
+            );
+          })
+          .join('') || '<p>Belum ada yang cocok. Coba jenjang atau kata lain.</p>';
+      all('canvas').forEach((canvas, i) => {
+        const lab = labs[i],
+          ctx = canvas.getContext('2d');
+        function draw() {
+          if (!gone && el.contains(canvas)) K.draw(ctx, lab, lab.defaults, 0, asset, draw);
+        }
+        draw();
+        const card = canvas.closest('button');
+        card.onmouseenter = () => {
+          if (reduced()) return;
+          const start = performance.now();
+          const loop = (now) => {
+            if (gone || !card.matches(':hover')) return;
+            const t = (now - start) / 1000;
+            K.draw(ctx, lab, lab.defaults, t, asset, draw, { yaw: t - 0.57 });
+            frame = requestAnimationFrame(loop);
+          };
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(loop);
+        };
+        card.onmouseleave = () => {
+          cancelAnimationFrame(frame);
+          draw();
+        };
+      });
+    }
+    on(search, 'input', render);
+    on(el, 'click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const { key, open, fav } = b.dataset;
+      if (open) o.onOpen?.(open);
+      if (key) {
+        if (b.parentElement.classList.contains('kl-level')) level = key;
+        else category = key;
+        render();
+        b.focus();
+      }
+      if (fav) {
+        if (favorites.has(fav)) favorites.delete(fav);
+        else favorites.add(fav);
+        b.setAttribute('aria-pressed', favorites.has(fav));
+        if (category === 'Favorit') render();
+        o.onFavorite?.(fav, favorites.has(fav));
+      }
+    });
+    render();
+    const api = {
+      destroy() {
+        if (!gone) {
+          gone = true;
+          cancelAnimationFrame(frame);
+          end();
+        }
+      },
+    };
+    instances.set(host, api);
+    return api;
+  };
+  const pad = (v) => String(v).padStart(2, '0');
+  const actions = (a, txt, ico) =>
+    '<button type="button" data-act="' + a + '">' + (ico ? icon(ico) : '') + txt + '</button>';
+  const moves = [
+    'sd-takaran',
+    'sd-gravitasi',
+    'sd-napas',
+    'sd-cerna',
+    'sd-air',
+    'paud-tanaman',
+    'sd-ekosistem',
+    'sd-sehat',
+    'sd-wujud',
+    'smp-peluang',
+    'smp-bunyi',
+    'sd-jaring',
+    'smp-ruang',
+    'paud-hitung',
+    'sd-pecahan',
+  ];
+  const changes = [
+    'paud-cat',
+    'paud-tanaman',
+    'paud-bentuk',
+    'paud-jam',
+    'paud-magnet',
+    'sd-surya',
+    'sd-ekosistem',
+    'sd-air',
+    'sd-budaya',
+    'sd-sehat',
+    'sd-wujud',
+    'sd-listrik',
+    'smp-jantung',
+    'smp-energi',
+    'smp-ohm',
+    'smp-suhu',
+    'smp-asam-basa',
+    'smp-peluang',
+    'smp-bunyi',
+    'sd-napas',
+    'sd-cerna',
+    'sd-foto',
+    'sd-indra',
+    'sd-gerhana',
+    'sd-magnet',
+    'sd-peta',
+    'smp-optik',
+  ];
+
+  // Optional, unscored observation prompts. These never write to profile or award currency.
+  const playbook = {
+    'paud-warna': [
+      'Geser tiga lampu naik atau turun.',
+      'Buat bagian tengah putih.',
+      { r: 255, g: 255, b: 255 },
+      'Tiga cahaya terang bertemu di tengah!',
+    ],
+    'paud-cat': [
+      'Geser kuas ke arah cat yang kamu suka.',
+      'Pakai cat kedua saja.',
+      { mix: 100 },
+      'Sekarang warna di tengah sama dengan cat kanan.',
+    ],
+    'paud-bentuk': [
+      'Ketuk salah satu keping untuk mengisi kotak.',
+      'Pilih keping bulat.',
+      { piece: 'Bulat' },
+      'Bulat tidak punya sudut.',
+    ],
+    'paud-timbang': [
+      'Ketuk sisi yang ringan atau pindahkan satu apel.',
+      'Buat kedua sisi berisi tiga apel.',
+      { left: 3, right: 3 },
+      'Kedua sisi sama berat!',
+    ],
+    'paud-jam': [
+      'Ketuk jam untuk maju. Ketuk langit untuk berganti siang dan malam.',
+      'Temukan pukul delapan pagi.',
+      { hour: 8 },
+      'Hari masih pagi.',
+    ],
+    'paud-magnet': [
+      'Geser benda mendekati ujung magnet.',
+      'Dekatkan klip sampai menempel.',
+      { item: 'Klip', distance: 0 },
+      'Klip bergerak ke magnet.',
+    ],
+    'paud-hitung': [
+      'Ketuk keranjang untuk menambah apel. Ketuk celah di bawah untuk menambah keranjang.',
+      'Bagikan 12 apel ke empat keranjang.',
+      { count: 12, groups: 4 },
+      'Tiap keranjang berisi tiga apel.',
+    ],
+    'paud-tanaman': [
+      'Ketuk pot untuk maju sehari. Ketuk penyiram atau matahari untuk mengubah kondisinya.',
+      'Majukan waktu ke hari ke-30.',
+      { day: 30 },
+      'Bandingkan hasilnya saat jumlah air berubah.',
+    ],
+    'sd-magnet': [
+      'Ketuk magnet untuk membalik kutub. Geser untuk mengatur jarak.',
+      'Hadapkan dua kutub utara.',
+      { poles: 'U–U' },
+      'Dua kutub sejenis saling menolak.',
+    ],
+    'sd-jam': [
+      'Tarik ujung jarum merah untuk menit dan jarum biru untuk jam.',
+      'Tunjukkan pukul 08.30.',
+      { hour: 8, minute: 30 },
+      'Jarum pendek tepat di antara 8 dan 9.',
+    ],
+    'sd-listrik': [
+      'Tarik ujung kabel merah ke kontak. Ketuk lampu kedua untuk memutusnya. Ketuk baterai untuk ganti rangkaian.',
+      'Buat hanya lampu atas yang menyala.',
+      { wiring: 'Paralel', power: 'Tutup', bulb: 'Putus' },
+      'Cabang atas punya jalur arus sendiri.',
+    ],
+    'sd-pecahan': [
+      'Ketuk potongan kue searah jarum jam dari atas.',
+      'Pilih setengah dari enam potong.',
+      { parts: 6, taken: 3 },
+      'Tiga per enam sama dengan setengah.',
+    ],
+    'sd-takaran': [
+      'Geser permukaan air atau ketuk sendok untuk menambah satu takaran.',
+      'Isi air sampai setengah liter.',
+      { volume: 500 },
+      'Setengah liter sama dengan 500 ml.',
+    ],
+    'sd-nilai': [
+      'Ketuk kolom untuk menambah satu keping. Usap turun untuk mengambilnya.',
+      'Susun bilangan 235.',
+      { number: 235 },
+      'Ada dua ratusan, tiga puluhan, dan lima satuan.',
+    ],
+    'sd-jaring': [
+      'Ketuk bangun untuk membuka atau melipatnya. Geser untuk memutar.',
+      'Bentangkan kubus sampai rata.',
+      { shape: 'Kubus', fold: 100 },
+      'Ada enam persegi yang sama besar.',
+    ],
+    'sd-gerhana': [
+      'Geser Bulan naik atau turun. Ketuk Matahari untuk menukar susunan.',
+      'Susun gerhana Bulan dengan ketiga benda segaris.',
+      { kind: 'Bulan', offset: 0 },
+      'Bumi berada di antara Matahari dan Bulan.',
+    ],
+    'sd-gravitasi': [
+      'Ketuk arena untuk menjatuhkan bola. Geser ke kanan untuk menelusuri waktu.',
+      'Amati posisi ketiga bola pada detik kedua dari 10 m.',
+      { height: 10, time: 2 },
+      'Di Bumi bola sudah mendarat lebih dahulu.',
+    ],
+    'sd-ekosistem': [
+      'Ketuk makhluk hidup dari padi hingga pemangsa.',
+      'Pilih hewan setelah burung.',
+      { step: 4 },
+      'Energi berpindah saat ular memakan burung.',
+    ],
+    'sd-gizi': [
+      'Ketuk bagian piring yang ingin kamu ganti.',
+      'Masukkan pisang dan wortel.',
+      { fruit: 'Pisang', veg: 'Wortel' },
+      'Kamu menemukan kelompok buah dan sayuran.',
+    ],
+    'sd-indra': [
+      'Pilih organ, lalu ketuk gambar besarnya untuk melihat contohnya.',
+      'Temukan indra pendengaran.',
+      { sense: 'Telinga' },
+      'Telinga membantu kita mendengar bunyi.',
+    ],
+    'sd-sehat': [
+      'Ketuk untuk maju. Saat sabun berbusa, usap kedua tangan.',
+      'Ikuti langkah sampai tangan kering.',
+      { step: 'Keringkan' },
+      'Coba ceritakan kembali urutannya.',
+    ],
+    'sd-wujud': [
+      'Ketuk wadah untuk mengganti wujud. Geser ke atas untuk mempercepat partikel.',
+      'Amati wujud dengan partikel paling berjauhan.',
+      { phase: 'Gas' },
+      'Partikel gas bebas bergerak mengisi wadah.',
+    ],
+    'sd-datar': [
+      'Geser puncak segitiga. Pada bentuk lain, geser tepi untuk mengubah ukuran.',
+      'Letakkan puncak tepat di tengah alas 10.',
+      { shape: 'Segitiga', width: 10, x: 5 },
+      'Dua sisi miringnya sama panjang.',
+    ],
+    'sd-cerna': [
+      'Sentuh organ atau ketuk kartu di kanan untuk mengikuti perjalanan makanan.',
+      'Temukan usus halus.',
+      { step: 'Usus halus' },
+      'Sebagian besar nutrisi diserap di sini.',
+    ],
+    'sd-surya': [
+      'Geser orbit atau pilih planet. Buka tampilan dekat untuk menjelajah permukaannya.',
+      'Cari Saturnus di antara planet lain.',
+      { planet: 'Saturnus' },
+      'Cincin lebar mengelilingi Saturnus.',
+    ],
+    'sd-napas': [
+      'Geser ke bawah untuk menarik napas. Ketuk paru-paru untuk melihat alveolus.',
+      'Perbesar tempat pertukaran gas.',
+      { zoom: 'Alveolus' },
+      'Oksigen bergerak ke darah, karbon dioksida bergerak keluar.',
+    ],
+    'sd-air': [
+      'Ketuk laut, awan, hujan, tanah, atau aliran di bawah.',
+      'Temukan saat air jatuh dari awan.',
+      { stage: 'Hujan' },
+      'Tetes air jatuh sebagai hujan.',
+    ],
+    'sd-peta': [
+      'Ketuk sebuah wilayah, lalu pilih provinsi untuk menyorot lokasinya.',
+      'Jelajahi wilayah Papua.',
+      { region: 'Papua' },
+      'Perhatikan letaknya di bagian timur Indonesia.',
+    ],
+    'sd-budaya': [
+      'Ketuk rumah untuk berpindah. Geser kaca pembesar untuk mengamati detail.',
+      'Temukan atap Honai.',
+      { region: 'Papua' },
+      'Atapnya membulat seperti kubah.',
+    ],
+    'sd-foto': [
+      'Geser naik atau turun di kiri untuk air dan di kanan untuk cahaya.',
+      'Coba hilangkan cahaya.',
+      { light: 0 },
+      'Tanpa cahaya, fotosintesis tidak berlangsung.',
+    ],
+    'smp-asam-basa': [
+      'Pilih warna skala pH, lalu ketuk pipet untuk meneteskan indikator.',
+      'Pilih pH netral pada suhu ruang.',
+      { ph: 7 },
+      'Indikator universal tampak hijau di sekitar pH 7.',
+    ],
+    'smp-ruang': [
+      'Geser untuk memutar. Ketuk model untuk membuka lipatan atau irisan.',
+      'Buka selimut dan kedua alas tabung.',
+      { shape: 'Tabung', fold: 100, experiment: 'Model' },
+      'Terlihat dua lingkaran dan satu persegi panjang.',
+    ],
+    'smp-denah': [
+      'Geser perabot di denah. Ketuk ruang 3D untuk kembali ke denah.',
+      'Lihat kursi di dalam bangunan.',
+      { furniture: 'Kursi', view: 'Bangunan' },
+      'Bandingkan posisi kursi dengan denah.',
+    ],
+    'smp-jantung': [
+      'Ketuk jantung beberapa kali mengikuti iramamu atau geser grafik naik turun.',
+      'Atur satu denyut setiap detik.',
+      { bpm: 60 },
+      'Satu menit memuat 60 detik.',
+    ],
+    'smp-energi': [
+      'Geser ujung batang energi masuk dan terpakai.',
+      'Samakan kedua batang pada 250 kkal.',
+      { input: 250, output: 250 },
+      'Kedua batang tokoh simulasi sama panjang.',
+    ],
+    'smp-tuas': [
+      'Geser titik tumpu atau posisi gaya. Usap beban naik turun.',
+      'Seimbangkan tuas jenis I dengan dua gaya 6 N di jarak sama.',
+      { kind: 'I', pivot: 5, load: 6, force: 6 },
+      'Momen kedua gaya sama besar dan berlawanan arah.',
+    ],
+    'smp-ohm': [
+      'Usap baterai naik atau turun. Geser resistor ke kanan atau kiri. Ketuk komponen untuk mengenalnya.',
+      'Pada rangkaian tunggal, pasangkan 9 V dengan 9 Ω.',
+      { voltage: 9, resistance: 9, circuitMode: 'tunggal' },
+      'Arus dalam model ini sebesar satu ampere.',
+    ],
+    'smp-forensik-detektif': [
+      'Ketuk kaca pembesar untuk memilih bukti lain. Geser alat untuk mengatur bacaan.',
+      'Periksa volume 50 ml.',
+      { clue: 'Volume', volume: 50 },
+      'Bacalah permukaan cairan sejajar dengan mata.',
+    ],
+    'smp-suhu': [
+      'Geser kolom termometer dari bawah ke atas.',
+      'Temukan titik beku air murni pada tekanan normal.',
+      { temp: 0 },
+      'Air murni dapat membeku pada 0 °C.',
+    ],
+    'smp-aljabar': [
+      'Ketuk tanda tambah atau kurang untuk mengubah isi kotak x.',
+      'Seimbangkan 2x + 3 = 11.',
+      { a: 2, b: 3, rhs: 11, x: 4 },
+      'Dua kali empat ditambah tiga sama dengan sebelas.',
+    ],
+    'smp-optik': [
+      'Geser sumber cahaya. Pada lensa, geser titik fokus.',
+      'Arahkan sinar ke cermin datar dengan sudut datang 45°.',
+      { mode: 'Cermin datar', angle: 45 },
+      'Sudut pantul juga 45° terhadap garis normal.',
+    ],
+    'smp-statistik': [
+      'Geser tinggi setiap batang diagram.',
+      'Samakan A dan B pada angka 12.',
+      { a: 12, b: 12 },
+      'Frekuensi A dan B sekarang sama.',
+    ],
+    'smp-peluang': [
+      'Ketuk benda untuk melempar. Amati jejak hasilmu di bawahnya.',
+      'Coba gunakan koin.',
+      { kind: 'Koin' },
+      'Amati kedua sisi koin dalam beberapa lemparan.',
+    ],
+    'smp-koordinat': [
+      'Geser titik ungu pada bidang. Perhatikan bayangannya.',
+      'Bawa titik ke pusat koordinat.',
+      { x: 0, y: 0 },
+      'Di sini kedua sumbu berpotongan.',
+    ],
+    'smp-bunyi': [
+      'Geser mendatar untuk frekuensi, vertikal untuk amplitudo. Ketuk gelombang untuk mendengar.',
+      'Turunkan amplitudo sampai nol.',
+      { amplitude: 0 },
+      'Saat amplitudo nol, garisnya datar dan bunyi hilang.',
+    ],
+  };
+
+  function valid(lab, s, patch) {
+    const v = { ...s };
+    for (const f of lab.fields) {
+      const n = patch[f.key];
+      if (n === undefined) continue;
+      if (f.options) {
+        if (f.options.includes(n)) v[f.key] = n;
+      } else if (Number.isFinite(+n))
+        v[f.key] = +clamp(f.min + Math.round((+n - f.min) / f.step) * f.step, f.min, f.max).toFixed(5);
+    }
+    if (lab.id === 'sd-pecahan') v.taken = Math.min(v.parts, v.taken);
+    if (v.kind === 'Koin') v.face = Math.min(2, v.face);
+    if (v.experiment === 'Berlubang') v.shape = 'Tabung berongga';
+    if (v.experiment === 'Gabungan') v.shape = 'Tabung';
+    if (v.experiment && v.experiment !== 'Model') v.fold = 0;
+    if (v.experiment && v.experiment !== 'Kapasitas' && v.experiment !== 'Model') v.fill = 0;
+    if (v.shape === 'Tabung berongga' && v.experiment === 'Kapasitas') v.shape = 'Tabung';
+    if (v.shape === 'Tabung berongga') v.fill = 0;
+    if (v.inner) v.inner = Math.min(v.inner, v.radius - 0.5);
+    if (v.shape === 'Segitiga') v.x = Math.min(v.x, v.width);
+    return v;
+  }
+  function available(k, s) {
+    const shape = s.shape;
+    if (!shape) return true;
+    if (k === 'prismBaseMode' || k === 'triHeight')
+      return (
+        (shape === 'Prisma 3' || (s.experiment === 'Perbandingan' && s.other === 'Prisma 3')) &&
+        (k === 'prismBaseMode' || s.prismBaseMode === 'siku-siku')
+      );
+    if (k === 'experiment') return true;
+    if (k === 'other') return s.experiment === 'Perbandingan';
+    if (k === 'section') return ['Irisan', 'Pemotongan'].includes(s.experiment);
+    if (k === 'shape') return !['Gabungan', 'Berlubang'].includes(s.experiment);
+    if (k === 'fold' && s.experiment !== 'Model' && s.experiment !== undefined) return false;
+    if (k === 'fill' && !['Model', 'Kapasitas'].includes(s.experiment)) return false;
+    if (
+      s.experiment === 'Perbandingan' &&
+      ['radius', 'height', 'depth', 'width', 'inner', 'piMode'].includes(k)
+    )
+      return true;
+    const block = ['Kubus', 'Balok'].includes(shape),
+      sphere = shape.toLowerCase().includes('bola');
+    if ('radius inner piMode fill fold'.split(' ').includes(k)) {
+      if (k === 'radius') return !block;
+      if (k === 'piMode') return sphere || /Tabung|Kerucut/.test(shape);
+      if (k === 'inner') return /berongga|terpancung/.test(shape);
+      if (k === 'fill') return !s.fold && !/berongga/.test(shape);
+      return true;
+    }
+    if (k === 'width') return block;
+    if (k === 'depth') return shape === 'Balok';
+    if (k === 'height') return !sphere && shape !== 'Kubus';
+    return true;
+  }
+  K.mount = (host, id, o = {}) => {
+    const lab = K.labs.find((l) => l.id === id);
+    if (!lab) throw Error('Lab tidak dikenal: ' + id);
+    const { el, asset, on, end, $, all } = start(host, o);
+    const ohm = id === 'smp-ohm',
+      clock = id === 'sd-jam',
+      space = ['sd-jaring', 'smp-ruang', 'smp-denah', 'sd-surya'].includes(id);
+    const [tip, goal, target, discovery] = playbook[id];
+    const showLesson = !o.hideAnswer && o.explain !== false;
+    const ideas = showLesson && o.ideas !== false;
+    const matches = () => Object.entries(target).every(([k, v]) => s[k] === v);
+    let solved = false,
+      previousBeat = 0,
+      tween = null;
+    const moving = changes.includes(id);
+    let s = valid(lab, lab.defaults, o.state || {}),
+      cam = {},
+      raf = 0,
+      last = 0,
+      t = 0,
+      gone = false,
+      paused = reduced(),
+      visible = true,
+      run = null,
+      audio,
+      compare = null,
+      full = false;
+    const fields = lab.fields
+      .map(
+        (f) =>
+          '<label data-field="' +
+          f.key +
+          '"><span>' +
+          f.label +
+          (f.options ? '' : '<output></output>') +
+          '</span>' +
+          (f.options
+            ? '<select data-k="' +
+              f.key +
+              '">' +
+              f.options.map((v) => '<option>' + esc(v) + '</option>').join('') +
+              '</select>'
+            : '<input type="range" data-k="' +
+              f.key +
+              '" min="' +
+              f.min +
+              '" max="' +
+              f.max +
+              '" step="' +
+              f.step +
+              '">') +
+          '</label>',
+      )
+      .join('');
+    const camera = space
+      ? '<div class="kl-row kl-tools">' +
+        [
+          ['out', '−'],
+          ['in', '+'],
+          ['front', 'Depan'],
+          ['top', 'Atas'],
+          ['side', 'Samping'],
+          ['iso', 'Serong'],
+          ['rotate', 'Putar 30°'],
+          ...(!['sd-surya', 'smp-denah'].includes(id)
+            ? [
+                ['glass', 'Transparan'],
+                ['edges', 'Rusuk'],
+                ['dots', 'Titik'],
+                ['size', 'Ukuran'],
+              ]
+            : []),
+        ]
+          .map(([a, b]) => actions(a, b))
+          .join('') +
+        '</div>'
+      : '';
+    const timer = clock
+      ? '<div class="kl-time"></div><div class="kl-row kl-tools">' +
+        actions('prev', '−1 menit') +
+        actions('next', '+1 menit') +
+        [0, 15, 30, 45].map((m) => actions('m' + m, ':' + pad(m))).join('') +
+        '</div>'
+      : '';
+    el.innerHTML =
+      '<div class="kl-split"><div class="kl-visual"><div class="kl-stage"><canvas width="1000" height="600" role="img" aria-label="' +
+      lab.title +
+      '"></canvas></div>' +
+      (clock ? '<div class="kl-time"></div>' : '') +
+      '<div class="kl-extra"></div><div class="kl-lesson"><strong></strong><p></p></div><div class="kl-hint"><img alt=""><span role="status"></span></div><div class="kl-idea"></div><details class="kl-alternatives"><summary>Alat bantu</summary>' +
+      timer.replace('<div class="kl-time"></div>', '') +
+      camera +
+      '<div class="kl-row kl-bar">' +
+      (moves.includes(id) ? actions('run', 'Mulai') : '') +
+      (moving ? actions('pause', 'Jeda') : '') +
+      actions('reset', 'Ulang', 'reset') +
+      actions('expand', 'Perbesar', 'expand') +
+      '</div>' +
+      '</details></div>' +
+      '<div class="kl-controls"><h3>Atur percobaan</h3>' +
+      (clock ? '<label>Jam digital (24 jam)<input type="time" step="60" class="kl-digital"></label>' : '') +
+      fields +
+      '<div class="kl-row">' +
+      actions('compare', 'Bandingkan', 'compare') +
+      actions('note', 'Catat', 'note') +
+      '</div></div></div>';
+    const canvas = $('canvas');
+    const quality =
+      o.quality === 'low'
+        ? 1
+        : o.quality === 'high'
+          ? 2
+          : clamp(Math.ceil(((canvas.clientWidth || 500) * devicePixelRatio) / 500), 1, 2);
+    canvas.width = 500 * quality;
+    canvas.height = 300 * quality;
+    const c = canvas.getContext('2d'),
+      visual = $('.kl-visual'),
+      hint = $('.kl-hint span');
+    const pal =
+      {
+        'sd-surya': 'teman-orbit',
+        'sd-jam': 'koko-laboratorium',
+        'smp-denah': 'teman-arsitek',
+        'smp-ruang': 'teman-arsitek',
+        'sd-jaring': 'teman-arsitek',
+        'sd-gizi': 'koko-koki',
+        'sd-budaya': 'koko-nusantara',
+        'sd-peta': 'koko-nusantara',
+      }[id] || (lab.category === 'Tubuh' ? 'teman-dokter' : 'koko-laboratorium');
+    $('.kl-hint img').src = asset(pal + '.webp');
+    canvas.className = 'kl-touch';
+    canvas.setAttribute('aria-label', lab.title + '. ' + tip);
+    canvas.tabIndex = 0;
+    const lesson = $('.kl-lesson'),
+      prompt = $('.kl-idea'),
+      tools = $('.kl-alternatives');
+    lesson.hidden = !showLesson;
+    prompt.hidden = !ideas;
+    const extra = $('.kl-extra');
+    if (ohm) {
+      el.classList.add('kl-electric');
+      const tiny = {
+        tunggal: 'M3 14H20M40 14H57M20 8H40V20H20Z',
+        seri: 'M2 14H9M9 8H24V20H9ZM24 14H36M36 8H51V20H36ZM51 14H58',
+        paralel:
+          'M1 14H12M12 6V22M12 6H22M12 22H22M22 2H38V10H22ZM22 18H38V26H22ZM38 6H48M38 22H48M48 6V22M48 14H59',
+      };
+      const row = document.createElement('div');
+      row.className = 'kl-circuits';
+      row.setAttribute('role', 'group');
+      row.setAttribute('aria-label', 'Pilih rangkaian');
+      row.innerHTML = Object.entries(K.ohmModes)
+        .map(
+          ([mode, name]) =>
+            '<button type="button" data-circuit="' +
+            mode +
+            '" data-exset="circuitMode:' +
+            mode +
+            '"><svg viewBox="0 0 60 28" width="49" height="23" aria-hidden="true"><path d="' +
+            tiny[mode] +
+            '" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" /></svg>' +
+            name +
+            '</button>',
+        )
+        .join('');
+      $('.kl-stage').before(row);
+      on(row, 'click', (e) => {
+        const b = e.target.closest('[data-circuit]');
+        if (!b) return;
+        change({ circuitMode: b.dataset.circuit }, 'circuitMode');
+      });
+      extra.innerHTML =
+        '<div class="kl-meterline" aria-label="Pembacaan alat ukur"></div><div class="kl-share"><div class="kl-share-labels"><span></span><span></span></div><div class="kl-track"><i></i></div></div><p class="kl-traces"></p>';
+      extra.hidden = !!o.hideAnswer;
+      $('[data-k="r2"]').dataset.ex = 'r2';
+    }
+    if (['sd-datar', 'sd-jaring', 'smp-ruang'].includes(id) && showLesson) {
+      const shapes = lab.fields.find((f) => f.key === 'shape').options;
+      extra.innerHTML =
+        '<div class="kl-shapes" aria-label="Pilih gambar bangun">' +
+        shapes
+          .map(
+            (shape) =>
+              '<button type="button" aria-label="' +
+              shape +
+              '" data-shape="' +
+              shape +
+              '"><canvas width="200" height="120" aria-hidden="true"></canvas><small>' +
+              shape +
+              '</small></button>',
+          )
+          .join('') +
+        '</div>';
+      for (const b of extra.querySelectorAll('button')) {
+        const c = b.firstElementChild.getContext('2d');
+        c.scale(0.4, 0.4);
+        K.draw(c, lab, { ...lab.defaults, shape: b.dataset.shape, fold: 0 }, 0, asset, null, {});
+      }
+      on(extra, 'click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        run = null;
+        change(
+          {
+            shape: b.dataset.shape,
+            ...(['Gabungan', 'Berlubang'].includes(s.experiment) ? { experiment: 'Model' } : {}),
+          },
+          'shape',
+        );
+      });
+    }
+    if (id === 'sd-peta' && showLesson) {
+      extra.innerHTML = '<label>Provinsi <select aria-label="Provinsi"></select></label>';
+      on(extra.querySelector('select'), 'change', (e) => {
+        cam.province = +e.target.value;
+        sync();
+      });
+    }
+    if (id === 'sd-surya' && showLesson) {
+      const order = ['Merkurius', 'Venus', 'Bumi', 'Mars', 'Jupiter', 'Saturnus', 'Uranus', 'Neptunus'];
+      extra.innerHTML =
+        '<div class="kl-planets">' +
+        order
+          .map(
+            (name, i) =>
+              '<button type="button" data-planet="' +
+              name +
+              '" aria-label="' +
+              name +
+              '"><span style="--p:' +
+              ['#998776', '#de8420', '#157aba', '#e3552b', '#c38451', '#ebaf48', '#50bcce', '#2940ca'][i] +
+              ';--d:' +
+              [20, 26, 27, 21, 36, 30, 28, 27][i] +
+              'px"></span><small>' +
+              name +
+              '</small></button>',
+          )
+          .join('') +
+        '</div>';
+      const selectPlanet = (e) => {
+        const b = e.target.closest('[data-planet]');
+        if (!b) return;
+        if (e.type === 'pointerup' && e.pointerType !== 'touch') return;
+        if (e.type === 'click' && e.detail && e.pointerType === 'touch') return;
+        cam.close = true;
+        cam.spin = 0;
+        cam.tilt = 0;
+        cam.zoom = 1;
+        change({ planet: b.dataset.planet }, 'planet');
+      };
+      on(extra, 'pointerup', selectPlanet);
+      on(extra, 'click', selectPlanet);
+    }
+    function context() {
+      if (!showLesson) return;
+      const [title, text] = K.describe(lab, s, cam);
+      if (lesson.firstChild.textContent !== title) lesson.firstChild.textContent = title;
+      if (lesson.lastChild.textContent !== text) lesson.lastChild.textContent = text;
+      if (id === 'sd-peta') {
+        const list = K.provinces[lab.fields[0].options.indexOf(s.region)],
+          select = extra.querySelector('select');
+        if (select.dataset.region !== s.region) {
+          select.dataset.region = s.region;
+          select.innerHTML = list.map(([n], i) => '<option value="' + i + '">' + n + '</option>').join('');
+        }
+        select.value = cam.province || 0;
+      }
+      if (s.shape)
+        for (const b of extra.querySelectorAll('button'))
+          b.setAttribute('aria-pressed', b.dataset.shape === s.shape);
+      if (id === 'sd-surya')
+        for (const btn of extra.querySelectorAll('button'))
+          btn.setAttribute('aria-pressed', btn.dataset.planet === s.planet);
+      if (ideas) {
+        const next = solved
+          ? '✓ Berhasil! ' +
+            (matches() ? discovery : 'Kamu sudah mencoba ide Koko. Sekarang coba caramu sendiri.')
+          : 'Coba yuk! ' + goal;
+        if (prompt.textContent !== next) prompt.textContent = next;
+        prompt.classList.toggle('kl-found', solved);
+      }
+    }
+    function ripple(x, y, win = false) {
+      if (reduced() || (paused && moving)) return;
+      const dot = document.createElement('i');
+      dot.className = win ? 'kl-pop' : 'kl-ripple';
+      dot.style.left = x / 5 + '%';
+      dot.style.top = y / 3 + '%';
+      if (win) dot.innerHTML = '<b>✦</b> ✧ <b>✦</b>';
+      $('.kl-stage').append(dot);
+      dot.addEventListener('animationend', () => dot.remove(), { once: true });
+    }
+    on(canvas, 'keydown', (e) => {
+      if (e.key === 'Enter') {
+        tools.open = true;
+        tools.querySelector('button')?.focus();
+      }
+    });
+
+    const entries = lab.fields.map((f) => [f, $('[data-k="' + f.key + '"]')]);
+    const get = () => ({ ...s }),
+      button = (a) => $('[data-act="' + a + '"]');
+    function say(str, success = false) {
+      hint.textContent = str;
+      $('.kl-hint').dataset.ok = success ? 'yes' : 'no';
+    }
+    const welcome = () =>
+      say(
+        id === 'sd-surya'
+          ? cam.close
+            ? 'Usap planet untuk memutarnya. Ketuk sekali untuk kembali ke orbit.'
+            : 'Ketuk planet untuk melihatnya dari dekat. Geser atau cubit untuk menjelajahi orbit.'
+          : tip,
+      );
+    function draw() {
+      if (gone) return;
+      c.setTransform(quality, 0, 0, quality, 0, 0);
+      let frame = s;
+      if (tween) {
+        const u = clamp((performance.now() - tween.start) / tween.duration, 0, 1);
+        cam.pop = Math.sin(u * Math.PI);
+        frame = { ...s };
+        for (const k of tween.keys) frame[k] = tween.from[k] + (s[k] - tween.from[k]) * (1 - (1 - u) ** 3);
+        if (u >= 1) {
+          tween = null;
+          cam.pop = 0;
+        }
+      }
+      K.draw(c, lab, frame, t, asset, draw, cam, !!o.hideAnswer);
+    }
+    function sync() {
+      if (ohm) {
+        const m = K.ohmState(s);
+        for (const b of all('[data-circuit]'))
+          b.setAttribute('aria-pressed', String(b.dataset.circuit === s.circuitMode));
+        if (!o.hideAnswer) {
+          const v = K.ohmValue;
+          const values = [
+            ['Hambatan total', v(m.R, 'Ω')],
+            ['Arus total', v(m.I, 'A')],
+            ['Daya', v(m.V * m.I, 'W')],
+          ];
+          const bar = $('.kl-meterline');
+          const share = $('.kl-share');
+          share.hidden = !(m.series || m.parallel) || !m.V;
+          if (!share.hidden) {
+            const unit = m.parallel ? 'A' : 'V';
+            const key = m.parallel ? 'current' : 'volts';
+            const amounts = m.parts.map((part) => part[key]);
+            all('.kl-share-labels span').forEach(
+              (label, i) => (label.textContent = m.parts[i].name + ' · ' + v(amounts[i], unit)),
+            );
+            $('.kl-track i').style.width = (100 * amounts[0]) / (amounts[0] + amounts[1]) + '%';
+          }
+          $('.kl-traces').textContent = !m.V
+            ? 'Tegangan nol, tidak ada arus.'
+            : m.parallel
+              ? 'Pembagian arus di dua cabang'
+              : m.series
+                ? 'Pembagian tegangan pada dua resistor'
+                : 'Titik kuning menunjukkan arah arus konvensional.';
+          bar.innerHTML = values
+            .map(([name, value]) => '<span>' + name + '<strong>' + value + '</strong></span>')
+            .join('');
+          canvas.setAttribute(
+            'aria-label',
+            lab.title +
+              '. Rangkaian ' +
+              m.mode +
+              '. ' +
+              m.parts.map((p) => p.name + ' ' + p.n + ' ohm').join(', ') +
+              (o.hideAnswer ? '. ' : '. Arus total ' + v(m.I, 'A') + '. ') +
+              tip,
+          );
+        }
+      }
+      context();
+      for (const [f, node] of entries) {
+        const wrap = node.closest('label');
+        if (ohm) wrap.hidden = f.key === 'circuitMode' || (f.key === 'r2' && s.circuitMode === 'tunggal');
+        if (['smp-ruang', 'sd-jaring'].includes(id)) wrap.hidden = !available(f.key, s);
+        if (o.linkedControls && ['wallHeight', 'prismBaseMode', 'triHeight'].includes(f.key))
+          wrap.hidden = true;
+        if (id === 'smp-ruang' && f.key === 'radius')
+          wrap.querySelector('span').firstChild.nodeValue =
+            s.shape === 'Prisma 3' && s.prismBaseMode === 'siku-siku' ? 'Alas segitiga' : f.label;
+        if (id === 'sd-datar')
+          wrap.hidden =
+            (f.key === 'x' && s.shape !== 'Segitiga') ||
+            (f.key === 'height' &&
+              ['Persegi', 'Lingkaran', 'Setengah lingkaran', 'Segi lima', 'Segi enam'].includes(s.shape));
+        if (id === 'smp-forensik-detektif')
+          wrap.hidden =
+            f.key !== 'clue' &&
+            !{ Massa: ['mass'], Volume: ['volume'], Noda: ['ph'], Waktu: ['hour', 'minute'] }[
+              s.clue
+            ].includes(f.key);
+        if (id === 'smp-optik') wrap.hidden = f.key === 'focus' && !s.mode.startsWith('Lensa');
+        if (!f.options) {
+          const limit = {
+            taken: s.parts,
+            face: s.kind === 'Koin' ? 2 : 6,
+            inner: s.radius - 0.5,
+            x: id === 'sd-datar' ? s.width : f.max,
+          }[f.key];
+          node.max = limit ?? f.max;
+          wrap.querySelector('output').textContent = String(s[f.key]).replace('.', ',');
+        }
+        node.value = s[f.key];
+      }
+      if (clock) {
+        $('.kl-digital').value = pad(s.hour) + ':' + pad(s.minute);
+        $('.kl-time').textContent = o.hideAnswer
+          ? ''
+          : s.format === '12 jam'
+            ? pad(s.hour % 12 || 12) + ':' + pad(s.minute) + (s.hour < 12 ? ' AM' : ' PM')
+            : pad(s.hour) + ':' + pad(s.minute);
+      }
+      if (moving) button('pause').textContent = paused ? 'Gerakkan' : 'Jeda';
+      if (space) {
+        if (id === 'smp-ruang') {
+          const round = /bola|Bola|Kerucut|Tabung/.test(s.shape);
+          button('dots').hidden = round;
+          button('edges').hidden = round;
+          button('size').hidden =
+            !!s.fold || ['Irisan', 'Pemotongan', 'Perbandingan'].includes(s.experiment) || !!o.hideAnswer;
+          for (const k of ['rotate', 'front', 'top', 'side', 'iso', 'glass'])
+            button(k).hidden = s.experiment === 'Irisan';
+        }
+        for (const key of ['glass', 'edges', 'dots', 'size'])
+          button(key)?.setAttribute('aria-pressed', String(cam[key] ?? key === 'edges'));
+        if (id === 'smp-denah') $('.kl-tools').hidden = s.view === 'Denah';
+      }
+      if (id === 'smp-tuas') {
+        const name = $('[data-field=pivot] span').firstChild;
+        name.nodeValue = s.kind === 'I' ? 'Titik tumpu' : s.kind === 'II' ? 'Posisi beban' : 'Posisi kuasa';
+      }
+      if (clock && o.hideAnswer) $('.kl-digital').closest('label').hidden = true;
+      if (id === 'smp-ruang') button('run').hidden = !['Model', 'Kapasitas'].includes(s.experiment);
+      if (button('run'))
+        button('run').textContent = run
+          ? 'Hentikan'
+          : id === 'smp-peluang'
+            ? 'Lempar'
+            : id === 'smp-bunyi'
+              ? 'Putar nada'
+              : 'Mulai';
+      draw();
+    }
+    function change(patch, key, emit = true) {
+      const prev = s;
+      s = valid(lab, s, patch);
+      if (ohm) {
+        if (s.circuitMode !== prev.circuitMode) {
+          cam.probe = null;
+          cam.flows = {};
+          if (!paused && !reduced())
+            canvas.animate([{ opacity: 0.62 }, { opacity: 1 }], { duration: 210, easing: 'ease-out' });
+        }
+        if (['voltage', 'resistance', 'r2'].includes(key)) cam.probe = key;
+
+        if (key === 'external') cam.probe = null;
+      }
+      if (s.region !== prev.region && key !== 'pin') cam.province = 0;
+      if (id === 'sd-gizi' && ['staple', 'protein', 'fruit', 'veg'].includes(key)) cam.food = key;
+      if (id === 'sd-surya' && key === 'planet') welcome();
+      if (id === 'sd-surya' && key === 'external') {
+        cam.close = false;
+        welcome();
+      }
+      if (id === 'paud-bentuk' && key === 'piece') cam.picked = true;
+      if (key === 'pattern') cam.picked = false;
+      if (key === 'kind') cam.history = [];
+      if (key === 'reset' || key === 'external') solved = false;
+      if (
+        ideas &&
+        !solved &&
+        !el.closest('.lb210Shell')?.querySelector('.lb210ChBox') &&
+        emit &&
+        key !== 'reset' &&
+        matches() &&
+        Object.keys(target).some((k) => prev[k] !== s[k])
+      ) {
+        solved = true;
+        ripple(50 * 5, 94, true);
+        sound(590, 0.19, 0.018);
+      }
+      if (['shape', 'view'].includes(key)) cam = {};
+      if (key === 'shape') {
+        s.fold = 0;
+        if ('fill' in s) s.fill = 0;
+      }
+      if (key === 'experiment') {
+        cam = {};
+        if (s.experiment === 'Kapasitas') {
+          if (s.shape === 'Tabung berongga') s.shape = 'Tabung';
+          s.fill = 50;
+        }
+      }
+      if (s.fold && s.fill) s.fill = 0;
+      tween = null;
+      cam.pop = 0;
+      if (emit && !run && !paused && !reduced() && key !== 'reset' && prev[key] !== s[key]) {
+        // Only interpolate continuous visual properties. Counters and learning state stay discrete.
+        const continuous = {
+          'paud-warna': ['r', 'g', 'b'],
+          'paud-cat': ['mix'],
+          'sd-magnet': ['distance'],
+          'paud-magnet': ['distance'],
+          'sd-takaran': ['volume'],
+          'sd-gerhana': ['offset'],
+          'sd-napas': ['air'],
+          'sd-foto': ['light', 'water'],
+          'smp-energi': ['input', 'output'],
+          'sd-datar': ['height', 'width', 'x'],
+          'smp-denah': ['x', 'y'],
+        };
+        const keys = (continuous[id] || []).filter((k) => prev[k] !== s[k]);
+        if (
+          keys.length ||
+          ['sd-pecahan', 'sd-gizi', 'paud-bentuk', 'paud-timbang', 'smp-aljabar'].includes(id)
+        ) {
+          tween = { keys, from: prev, start: performance.now(), duration: keys.length ? 160 : 310 };
+        }
+        schedule();
+      }
+      sync();
+      if (ohm) schedule();
+      if (emit) o.onChange?.(get(), key);
+    }
+    function tick(now) {
+      raf = 0;
+      if (gone || !visible || document.hidden) return;
+      const delta = last ? Math.min(0.09, (now - last) / 1000) : 0;
+      if (delta < 0.032 && last) {
+        schedule();
+        return;
+      }
+      last = now;
+      if (!paused && moving) {
+        if (id === 'sd-surya' && cam.close) cam.spin = (cam.spin || 0) + delta * 0.18;
+        if (id === 'sd-surya') cam.orbit = (cam.orbit || 0) + delta * s.speed;
+        t += delta;
+      }
+      if (run) {
+        run.elapsed += delta;
+        const { key, from, to, elapsed, duration } = run,
+          p = Math.min(1, elapsed / duration);
+        if (p === 1) run = null;
+        change({ [key]: from + (to - from) * p }, key);
+      } else draw();
+      schedule();
+    }
+    function schedule() {
+      if (
+        !gone &&
+        !raf &&
+        visible &&
+        !document.hidden &&
+        (run || tween || (moving && !paused && (!ohm || (s.voltage > 0 && !o.hideAnswer))))
+      )
+        raf = requestAnimationFrame(tick);
+    }
+    const obs = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      last = 0;
+      schedule();
+    });
+    obs.observe(canvas);
+    on(document, 'visibilitychange', () => {
+      last = 0;
+      schedule();
+    });
+    on(el, 'input', (e) => {
+      if (e.target.classList.contains('kl-digital') && e.target.value) {
+        const [hour, minute] = e.target.value.split(':').map(Number);
+        change({ hour, minute }, 'minute');
+        return;
+      }
+      const key = e.target.dataset.k;
+      if (!key) return;
+      run = null;
+      welcome();
+      change({ [key]: e.target.value }, key);
+    });
+    function sound(hz, length = 0.13, gain = 0.025) {
+      if (o.muted) return;
+      try {
+        audio ??= new AudioContext();
+        audio.resume().catch(() => {});
+        // A rapid series of taps cannot stack simultaneous tones.
+        if (audio._klVoice) audio._klVoice.stop();
+
+        const osc = audio.createOscillator(),
+          amp = audio.createGain(),
+          a = audio.currentTime;
+        audio._klVoice = osc;
+        osc.onended = () => {
+          if (audio?._klVoice === osc) audio._klVoice = null;
+        };
+        osc.frequency.value = hz;
+        amp.gain.setValueAtTime(0, a);
+        amp.gain.linearRampToValueAtTime(gain, a + 0.018);
+        amp.gain.linearRampToValueAtTime(0, a + length);
+        osc.connect(amp).connect(audio.destination);
+        osc.start();
+        osc.stop(a + length + 0.01);
+      } catch {}
+    }
+    function startRun() {
+      if (run) {
+        run = null;
+        sync();
+        return;
+      }
+      if (id === 'smp-bunyi') {
+        sound(s.frequency, 0.7, s.amplitude * 0.00045);
+        say(o.muted ? 'Suara dinonaktifkan.' : 'Frekuensi ' + s.frequency + ' Hz');
+        return;
+      }
+      if (id === 'smp-peluang') {
+        const face = 1 + Math.floor(Math.random() * (s.kind === 'Koin' ? 2 : 6));
+        cam.history = [...(cam.history || []), face].slice(-9);
+        if (!reduced() && !paused)
+          canvas.animate(
+            [{ transform: 'scale(1)' }, { transform: 'scale(.83) rotate(-7deg)' }, { transform: 'scale(1)' }],
+            { duration: 290 },
+          );
+        change({ face }, 'face');
+        return;
+      }
+      const key = {
+        'sd-gravitasi': 'time',
+        'sd-takaran': 'volume',
+        'sd-napas': 'air',
+        'sd-cerna': 'step',
+        'sd-air': 'stage',
+        'paud-tanaman': 'day',
+        'sd-ekosistem': 'step',
+        'sd-sehat': 'step',
+        'sd-wujud': 'phase',
+        'sd-jaring': 'fold',
+        'smp-ruang': 'fold',
+        'sd-pecahan': 'taken',
+        'paud-hitung': 'groups',
+      }[id];
+      if (s.experiment === 'Kapasitas') {
+        if (reduced()) {
+          change({ fill: s.fill === 100 ? 0 : 100 }, 'fill');
+          return;
+        }
+        run = { key: 'fill', from: s.fill, to: s.fill === 100 ? 0 : 100, elapsed: 0, duration: 2 };
+        sync();
+        schedule();
+        return;
+      }
+      if (!key) return;
+      const f = lab.fields.find((f) => f.key === key);
+      if (f.options) {
+        change({ [key]: f.options[(f.options.indexOf(s[key]) + 1) % f.options.length] }, key);
+        return;
+      }
+      const last =
+        key === 'time'
+          ? Math.ceil(Math.sqrt((2 * s.height) / 1.62) * 20) / 20
+          : key === 'taken'
+            ? s.parts
+            : f.max;
+      const back = s[key] === last && key !== 'time',
+        from = key === 'time' ? 0 : s[key],
+        to = back ? f.min : last;
+      if (reduced()) {
+        change({ [key]: to }, key);
+        return;
+      }
+      run = { key, from, to, elapsed: 0, duration: key === 'time' ? last : 2.1 };
+      sync();
+      schedule();
+    }
+    function toggle() {
+      full = !full;
+      visual.classList.toggle('kl-full', full);
+      button('expand').innerHTML = icon('expand') + (full ? 'Kembali' : 'Perbesar');
+      button('expand').focus({ preventScroll: true });
+    }
+    on(document, 'keydown', (e) => {
+      if (e.key === 'Escape' && full) {
+        e.preventDefault();
+        toggle();
+      }
+    });
+    on(el, 'click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const a = b.dataset.act;
+      if (!a) return;
+      if (a === 'run') startRun();
+      if (a === 'pause') {
+        tween = null;
+        cam.pop = 0;
+        paused = !paused;
+        run = null;
+        sync();
+        schedule();
+      }
+      if (a === 'reset') {
+        cam = {};
+        previousBeat = 0;
+        compare = null;
+        run = null;
+        paused = reduced();
+        t = 0;
+        welcome();
+        change(lab.defaults, 'reset');
+        schedule();
+      }
+      if (a === 'expand') toggle();
+      if (a === 'note' && !o.onAction) say('Catatan tersedia setelah integrasi profil.');
+      if (a === 'compare' && !o.onAction) {
+        say(
+          compare
+            ? lab.fields
+                .map((f) =>
+                  compare[f.key] !== s[f.key] ? f.label + ' ' + compare[f.key] + ' → ' + s[f.key] : '',
+                )
+                .filter(Boolean)
+                .join(' · ') || 'Kedua pengaturan sama.'
+            : 'Ubah pengaturan, lalu bandingkan lagi.',
+        );
+        compare = compare ? null : get();
+      }
+      if (clock) {
+        if (a === 'next' || a === 'prev') {
+          const m = (s.hour * 60 + s.minute + (a === 'next' ? 1 : -1) + 1440) % 1440;
+          change({ hour: Math.floor(m / 60), minute: m % 60 }, 'minute');
+        }
+        if (/^m\d+$/.test(a)) change({ minute: +a.slice(1) }, 'minute');
+      }
+      if (space) {
+        if (['front', 'top', 'side', 'iso'].includes(a))
+          [cam.yaw, cam.pitch] = {
+            front: [0, 0],
+            top: [0, Math.PI / 2],
+            side: [Math.PI / 2, 0],
+            iso: [-0.57, 0.44],
+          }[a];
+        if (a === 'rotate') cam.yaw = (cam.yaw ?? -0.57) + Math.PI / 6;
+        if (['glass', 'edges', 'dots', 'size'].includes(a)) cam[a] = !(cam[a] ?? a === 'edges');
+        if (['in', 'out'].includes(a))
+          cam.zoom = clamp((cam.zoom || 1) * (a === 'in' ? 1.2 : 1 / 1.2), 0.55, 3);
+        sync();
+      }
+      o.onAction?.(a, get());
+    });
+    const pointers = new Map();
+    let drag = null,
+      pinch = null;
+    function pos(e) {
+      const r = canvas.getBoundingClientRect();
+      return [((e.clientX - r.left) * 500) / r.width, ((e.clientY - r.top) * 300) / r.height];
+    }
+    function spread() {
+      const [[x, y], [a, b]] = [...pointers.values()];
+      return Math.hypot(x - a, y - b) || 1;
+    }
+    const dialAngle = (x, y) => ((Math.atan2(x - 250, 148 - y) / Math.PI) * 30 + 60) % 60;
+    const circular = (a, b, m) => ((a - b + 1.5 * m) % m) - m / 2;
+    on(canvas, 'pointerdown', (e) => {
+      if (!canvas.classList.contains('kl-touch')) return;
+      const [x, y] = pos(e);
+      if (!pinch) ripple(x, y);
+      canvas.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, [x, y]);
+      run = null;
+      if (pointers.size === 2 && space) {
+        pinch = { spread: spread(), zoom: cam.zoom || 1 };
+        return;
+      }
+      drag = {
+        x,
+        y,
+        yaw: cam.yaw ?? (id === 'sd-surya' ? 0.1 : id === 'smp-denah' ? -0.55 : -0.57),
+        pitch: cam.pitch ?? (id === 'sd-surya' ? 0.56 : 0.44),
+        moved: false,
+        spin: cam.spin || 0,
+        base: get(),
+        scrub: 0,
+        lastX: x,
+      };
+      if (clock) {
+        const a = dialAngle(x, y),
+          d = Math.hypot(x - 250, y - 148),
+          u = Math.abs(circular(a, s.minute, 60)),
+          v = Math.abs(circular(a, (s.hour % 12) * 5 + s.minute / 12, 60));
+        drag.minute = d > 77 || u + 2 < v;
+        drag.previous = a;
+      }
+    });
+    function cycle(key) {
+      const opts = lab.fields.find((f) => f.key === key).options;
+      change({ [key]: opts[(opts.indexOf(s[key]) + 1) % opts.length] }, key);
+    }
+    function interact(x, y, tap) {
+      const set = (key, v) => change({ [key]: v }, key);
+      if (clock) {
+        const a = dialAngle(x, y);
+        if (drag.minute) {
+          const m = Math.round(a) % 60,
+            delta = circular(m, s.minute, 60);
+          const val = (s.hour * 60 + s.minute + delta + 1440) % 1440;
+          change({ hour: Math.floor(val / 60), minute: m }, 'minute');
+        } else
+          set('hour', (s.hour + circular(Math.round((a - s.minute / 12) / 5), s.hour % 12, 12) + 24) % 24);
+        return;
+      }
+      const choice = (key, i) => set(key, lab.fields.find((f) => f.key === key).options[i]);
+      const nearest = (points) =>
+        points.map(([a, b], i) => [Math.hypot(a - x, b - y), i]).sort((p, q) => p[0] - q[0])[0][1];
+      const dx = x - drag.x,
+        dy = y - drag.y;
+      if (id === 'sd-surya' && cam.close) {
+        if (tap) {
+          cam.close = false;
+          cam.zoom = 1;
+          welcome();
+        } else {
+          cam.spin = drag.spin + dx / 90;
+          cam.tilt = clamp(dy / 125, -0.8, 0.8);
+        }
+        draw();
+        return;
+      }
+      if (tap && id === 'smp-denah' && s.view === 'Bangunan') {
+        set('view', 'Denah');
+        return;
+      }
+      if (tap && id === 'smp-denah' && (y < 38 || y > 250)) {
+        set('view', 'Bangunan');
+        return;
+      }
+      if (tap && (id === 'smp-ruang' || id === 'sd-jaring')) {
+        if (s.experiment === 'Pemotongan' || s.experiment === 'Irisan') set('section', 100 - y / 3);
+        else if (s.experiment === 'Perbandingan') cycle('other');
+        else if (s.experiment === 'Gabungan' || s.experiment === 'Berlubang') set('experiment', 'Model');
+        else startRun();
+        return;
+      }
+      if (id === 'smp-denah' && s.view === 'Denah') {
+        const [a, b, k] = cam.room;
+        const [w, d] = K.furniture(s);
+        change(
+          {
+            x: (((x - a) / k - w / 2) / (s.width - w)) * 100,
+            y: (((y - b) / k - d / 2) / (s.depth - d)) * 100,
+          },
+          'x',
+        );
+        return;
+      }
+      if (space) {
+        if (tap && cam.planets) {
+          const candidates = cam.planets
+            .slice()
+            .sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y));
+          const p = candidates[0];
+          if (p && Math.hypot(p[0] - x, p[1] - y) < 27) {
+            cam.close = true;
+            cam.spin = 0;
+            cam.zoom = 1;
+            set('planet', p[2]);
+          } else {
+            cam.zoom = 1;
+            cam.yaw = 0.1;
+            cam.pitch = 0.56;
+            draw();
+          }
+        } else {
+          cam.yaw = drag.yaw + (x - drag.x) * 0.012;
+          cam.pitch = clamp(drag.pitch + (y - drag.y) * 0.012, -Math.PI / 2, Math.PI / 2);
+          draw();
+        }
+        return;
+      }
+      if (id === 'sd-datar') {
+        if (s.shape === 'Segitiga') change({ x: (x - 250) / 18 + s.width / 2, height: (145 - y) / 9 }, 'x');
+        else if (['Persegi', 'Lingkaran', 'Setengah lingkaran', 'Segi lima', 'Segi enam'].includes(s.shape))
+          set('width', Math.abs(x - 250) / 9);
+        else change({ width: Math.abs(x - 250) / 9, height: Math.abs(145 - y) / 9 }, 'width');
+        return;
+      }
+      if (id === 'sd-gerhana') {
+        if (tap && x < 150) cycle('kind');
+        else set('offset', y - 144);
+        return;
+      }
+      if (id === 'sd-gravitasi') {
+        if (tap) startRun();
+        else set('time', (x / 500) * 8);
+        return;
+      }
+      if (id === 'sd-listrik') {
+        if (tap) {
+          if (x < 140) cycle('wiring');
+          else if (y < 197) cycle('bulb');
+          else cycle('power');
+        } else if (drag.y > 150) {
+          cam.wire = [x, y];
+          draw();
+        }
+        return;
+      }
+      if (id === 'sd-napas') {
+        if (tap) cycle('zoom');
+        else set('air', (y - 40) / 2);
+        return;
+      }
+      if (id === 'sd-wujud') {
+        if (tap) cycle('phase');
+        else set('energy', (265 - y) / 22);
+        return;
+      }
+      if (id === 'sd-cerna') {
+        if (tap && x > 279) cycle('step');
+        else choice('step', nearest(K.organs));
+        return;
+      }
+      if (id === 'sd-sehat') {
+        if (tap) cycle('step');
+        else if (s.step === 'Gosok') {
+          drag.scrub += Math.abs(x - drag.lastX);
+          drag.lastX = x;
+          cam.scrub = clamp(drag.scrub / 320, 0, 1);
+          draw();
+          if (cam.scrub >= 1) {
+            cam.scrub = 0;
+            set('step', 'Bilas');
+          }
+        }
+        return;
+      }
+      if (id === 'sd-air') {
+        choice(
+          'stage',
+          nearest([
+            [90, 167],
+            [214, 48],
+            [382, 111],
+            [401, 229],
+            [272, 272],
+          ]),
+        );
+        return;
+      }
+      if (id === 'sd-ekosistem') {
+        set('step', 1 + Math.round((x - 70) / 120));
+        return;
+      }
+      if (id === 'sd-indra') {
+        if (tap && x < 315) {
+          cam.example = !cam.example;
+          draw();
+        } else {
+          cam.example = false;
+          choice('sense', clamp(Math.round((y - 39) / 55), 0, 4));
+        }
+        return;
+      }
+      if (id === 'sd-budaya') {
+        if (tap) {
+          cam.lens = null;
+          cycle('region');
+        } else {
+          cam.lens = [x, y];
+          draw();
+        }
+        return;
+      }
+      if (id === 'sd-peta') {
+        const pts = K.provinces.flatMap((a, i) =>
+          a.map(([, lon, lat], j) => [(lon - 95) * 10 + 19, (6 - lat) * 10 + 51, i, j]),
+        );
+        const [, , i, j] = pts[nearest(pts)];
+        cam.province = j;
+        change({ region: lab.fields[0].options[i] }, 'pin');
+        return;
+      }
+      if (id === 'sd-nilai') {
+        const amount = drag.x < 175 ? 100 : drag.x < 325 ? 10 : 1;
+        set('number', tap ? (s.number + amount) % 1000 : drag.base.number - Math.round(dy / 45) * amount);
+        return;
+      }
+      if (id === 'paud-hitung') {
+        if (tap) {
+          if (y > 230) set('groups', (s.groups % 5) + 1);
+          else set('count', (s.count % 20) + 1);
+        }
+        return;
+      }
+      if (id === 'paud-bentuk') {
+        if (y > 143) choice('piece', clamp(Math.round((x - 50) / 80), 0, 5));
+        else if (tap) cycle('pattern');
+        return;
+      }
+      if (id === 'paud-jam') {
+        if (tap) set('hour', (s.hour + (x > 285 ? 12 : 1)) % 24);
+        else
+          set(
+            'hour',
+            (Math.round(((Math.atan2(x - 149, 148 - y) / Math.PI) * 6 + 12) % 12) % 12) +
+              (s.hour >= 12 ? 12 : 0),
+          );
+        return;
+      }
+      if (id === 'paud-tanaman' || id === 'sd-foto') {
+        if (id === 'paud-tanaman' && drag.x > 150 && drag.x < 352)
+          set('day', tap ? (s.day + 1) % 31 : drag.base.day + dx / 8);
+        else {
+          const k = drag.x < 250 ? 'water' : 'light';
+          set(k, tap ? (s[k] + 1) % 11 : (265 - y) / 22);
+        }
+        return;
+      }
+      if (id === 'sd-magnet' && tap) {
+        cycle('poles');
+        return;
+      }
+      if (id === 'paud-magnet' && tap && x > 250) {
+        cycle('item');
+        return;
+      }
+      if (id === 'sd-takaran' && tap && x > 330) {
+        set('volume', s.volume + s.spoon);
+        return;
+      }
+      if (id === 'smp-bunyi') {
+        if (tap) startRun();
+        else
+          change(
+            { frequency: 100 + ((x - 47) / 406) * 900, amplitude: Math.abs(146 - y) / 0.82 },
+            'frequency',
+          );
+        return;
+      }
+      if (id === 'smp-tuas') {
+        if (!tap && drag.y < 138 && Math.abs(dy) > Math.abs(dx)) {
+          const k = drag.x < 250 ? 'load' : 'force';
+          set(k, drag.base[k] - dy / 8);
+        } else set('pivot', (x - 60) / 38);
+        return;
+      }
+      if (id === 'smp-jantung') {
+        if (tap && x < 245) {
+          const n = performance.now(),
+            gap = n - previousBeat;
+          previousBeat = n;
+          set('bpm', gap > 300 && gap < 1350 ? 60000 / gap : s.bpm >= 165 ? 60 : s.bpm + 10);
+        } else set('bpm', 50 + ((210 - y) * 130) / 140);
+        return;
+      }
+      if (id === 'smp-energi') {
+        set(drag.y < 155 ? 'input' : 'output', (x - 212) / 0.48);
+        return;
+      }
+      if (ohm) {
+        const m = K.ohmState(s);
+        if (drag.x < 105) {
+          if (!tap) cam.dragging = 'voltage';
+          if (tap) {
+            cam.probe = 'voltage';
+            context();
+            draw();
+          } else set('voltage', drag.base.voltage + Math.round((drag.y - y) / 5));
+        } else if (drag.y > 229) {
+          cam.probe = 'meter';
+          context();
+          draw();
+        } else {
+          const part = m.parts[m.series ? Number(drag.x > 277) : m.parallel ? Number(drag.y > 125) : 0];
+          if (tap) {
+            cam.probe = part.key;
+            context();
+            draw();
+          } else {
+            cam.dragging = part.key;
+            set(part.key, drag.base[part.key] + Math.round((x - drag.x) / 2.8));
+          }
+        }
+        return;
+      }
+      if (id === 'smp-asam-basa') {
+        if (y > 210) set('ph', (x - 54) / 28);
+        else if (tap) set('drop', (s.drop + 1) % 6);
+        return;
+      }
+      if (id === 'smp-forensik-detektif') {
+        if (tap && x > 360) {
+          cycle('clue');
+          return;
+        }
+        if (s.clue === 'Massa') set('mass', (265 - y) / 1.15);
+        if (s.clue === 'Volume') set('volume', (251 - y) / 2.09);
+        if (s.clue === 'Noda') set('ph', (x - 54) / 28);
+        if (s.clue === 'Waktu') set('minute', Math.round(dialAngle(x, y)) % 60);
+        return;
+      }
+      if (id === 'smp-aljabar') {
+        set('x', tap ? s.x + (x > 250 ? 1 : -1) : drag.base.x + dx / 25);
+        return;
+      }
+      if (id === 'smp-optik') {
+        if (s.mode.startsWith('Lensa') && drag.x > 260) set('focus', Math.abs(x - 250));
+        else
+          set(
+            'angle',
+            s.mode === 'Cermin datar'
+              ? (Math.atan2(Math.abs(x - 250), Math.max(1, 220 - y)) * 180) / Math.PI
+              : s.mode === 'Prisma'
+                ? y - 110
+                : (Math.abs(y - 150) - 15) / 0.52,
+          );
+        return;
+      }
+      if (id === 'smp-koordinat') {
+        change({ x: (x - 250) / 24, y: (150 - y) / 24 }, 'x');
+        return;
+      }
+      if (id === 'smp-statistik') set('abcde'[clamp(Math.round((x - 76) / 87), 0, 4)], (246 - y) / 10);
+      if (id === 'smp-suhu') set('temp', (229 - y) / 0.94 - 50);
+      if (id === 'sd-takaran') set('volume', (256 - y) / 0.212);
+      if (id.endsWith('-magnet')) set('distance', Math.max(0, (Math.abs(x - 250) - 42) * 1.45));
+      if (id === 'paud-cat') set('mix', (x - 110) / 2.8);
+      if (id === 'paud-warna') {
+        const k = drag.y > 179 ? 'b' : drag.x < 250 ? 'r' : 'g';
+        set(k, tap ? (s[k] === 255 ? 0 : 255) : drag.base[k] - dy * 1.8);
+      }
+      if (!tap) return;
+      if (id === 'sd-gizi') {
+        const a = (Math.atan2(y - 145, x - 207) + 2.5 * Math.PI) % (2 * Math.PI);
+        if (Math.hypot(y - 145, x - 207) < 130)
+          cycle(
+            a < (2 * Math.PI) / 3
+              ? 'staple'
+              : a < Math.PI
+                ? 'protein'
+                : a < (5 * Math.PI) / 3
+                  ? 'veg'
+                  : 'fruit',
+          );
+      }
+      if (id === 'sd-pecahan')
+        set(
+          'taken',
+          Math.floor(
+            (((Math.atan2(y - 145, x - 250) + 2.5 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI)) * s.parts,
+          ) + 1,
+        );
+      if (id === 'paud-timbang') {
+        const k = x < 250 ? 'left' : 'right';
+        set(k, (s[k] + 1) % 6);
+      }
+      if (id === 'smp-peluang') startRun();
+    }
+    on(canvas, 'pointermove', (e) => {
+      if (!pointers.has(e.pointerId) || !drag) return;
+      const [x, y] = pos(e);
+      pointers.set(e.pointerId, [x, y]);
+      if (pinch && pointers.size >= 2) {
+        cam.zoom = clamp((pinch.zoom * spread()) / pinch.spread, 0.55, 3);
+        drag.moved = true;
+        draw();
+        return;
+      }
+      if (Math.hypot(x - drag.x, y - drag.y) > 3) drag.moved = true;
+      if (drag.moved) interact(x, y, false);
+    });
+    function release(e) {
+      if (!pointers.delete(e.pointerId)) return;
+      if (ohm && cam.dragging) {
+        cam.dragging = null;
+        draw();
+      }
+      if (cam.wire) {
+        const [x, y] = cam.wire;
+        cam.wire = null;
+        if (e.type === 'pointerup')
+          change({ power: Math.hypot(x - 285, y - 235) < 46 ? 'Tutup' : 'Buka' }, 'power');
+        else draw();
+      }
+      if (drag && e.type === 'pointerup' && !pinch) {
+        const [x, y] = pos(e);
+        if (!drag.moved) interact(x, y, true);
+        else if (id === 'paud-timbang' && drag.x < 250 !== x < 250) {
+          const d = x < 250 ? 1 : -1;
+          if (s.left + d >= 0 && s.right - d >= 0 && s.left + d <= 5 && s.right - d <= 5)
+            change({ left: s.left + d, right: s.right - d }, 'left');
+        }
+      }
+      drag = null;
+      pinch = null;
+    }
+    on(canvas, 'pointerup', release);
+    on(canvas, 'pointercancel', release);
+    on(canvas, 'lostpointercapture', release);
+    welcome();
+    sync();
+    schedule();
+    const api = {
+      get,
+      set(patch) {
+        if (gone) return;
+        run = null;
+        change(patch, 'external', false);
+      },
+      feedback(ok, message) {
+        if (gone) return;
+        say(message || (ok ? 'Berhasil!' : 'Coba lagi, yuk.'), ok);
+        if (ok) {
+          sound(660);
+          if (id === 'smp-forensik-detektif') {
+            ripple(250, 144, true);
+            if (!reduced() && !paused)
+              canvas.animate(
+                [
+                  { filter: 'brightness(1)' },
+                  { filter: 'brightness(1.15) saturate(1.5)' },
+                  { filter: 'brightness(1)' },
+                ],
+                { duration: 450 },
+              );
+          }
+        }
+      },
+      destroy() {
+        if (gone) return;
+        gone = true;
+        cancelAnimationFrame(raf);
+        obs.disconnect();
+        audio?.close().catch(() => {});
+        end();
+      },
+    };
+    instances.set(host, api);
+    return api;
+  };
+})();
+
+// js/labs210/awards.js
+// Pure SVG artwork for the rewards UI. No write access to wallet, progress or storage.
+(() => {
+  const api = globalThis.KokoLab210;
+  const badges = [
+    ['Ilmuwan Pemula', '#00848a', 'M26 17h12m-9 0v9l-9 16q-1 3 4 3h16q5 0 4-3l-9-16v-9M25 34h14'],
+    ['Peneliti Cilik', '#5a40c9', 'M34 19l-8 13m3-16l10 6m-15 7l7 4m4-7a10 10 0 0 1-1 19H20m1-8h13m-2 0v8'],
+    ['Ahli Matematika', '#ba4f18', 'M19 26h12m-6-6v12m9 7h12m-12-6h12M21 45l22-26'],
+    ['Sahabat Alam', '#148458', 'M23 41Q12 20 45 18Q47 49 23 41Zm-4 5l18-19'],
+    ['Penjelajah Antariksa', '#3852c7', 'M43 31a11 11 0 1 1-22 0 11 11 0 1 1 22 0M21 31Q8 45 32 35T43 28'],
+    [
+      'Dokter Cilik',
+      '#bd315b',
+      'M32 44Q9 29 23 21Q29 19 32 25Q39 14 45 24Q50 31 32 44ZM17 32h10l3-4 4 9 3-5h10',
+    ],
+    ['Arsitek Hebat', '#704bb4', 'M19 28l13-11 13 11v16H19zm9 16V33h8v11'],
+    ['Detektif Andal', '#156993', 'M38 28a10 10 0 1 1-20 0 10 10 0 1 1 20 0m-3 8 10 10M24 27q1-3 4-3'],
+    ['Profesor Koko', '#884199', 'M15 26l17-8 17 8-17 8zM22 31v9q10 7 20 0v-9m6-4v12'],
+  ];
+  api.badges = badges.map(([title, color, d], index) => ({
+    id: 'scientist-' + (index + 1),
+    title,
+    svg:
+      '<svg viewBox="0 0 64 72" width="66" height="74" role="img" aria-label="' +
+      title +
+      '"><path fill="' +
+      color +
+      '" d="M16 44h32v26l-16-8-16 8z"/><circle cx="32" cy="33" r="30" fill="#c97919"/><circle cx="32" cy="30" r="29" fill="#ffe372"/><circle cx="32" cy="30" r="24" fill="' +
+      color +
+      '" stroke="#f6b83d" stroke-width="3"/><path d="' +
+      d +
+      '" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/><path fill="#fff4a7" d="M11 6l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>',
+  }));
+})();
+
+// js/labMap210.js
+// Metadata pemetaan soal terverifikasi -> 45 Lab (Bintang Kelas v2.1).
+// Dihasilkan dari materi-v210/lab-question-map-210.json oleh materi-v210/generate-map-210.cjs.
+const LAB_QUESTION_MAP_210 = {"G-v19-orbit-angka-3#1":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":450},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-3#2":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-3#4":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-3#1":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-3#3":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-3#4":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-3#5":{"id":"paud-tanaman","mode":"kebun","parameters":{"day":12,"water":6,"light":7},"objective":"rawat-tanaman","hideAnswerUntilAttempt":true},"G-v19-laut-angka-3#3":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":4},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-laut-sains-3#1":{"id":"sd-napas","mode":"Paru-paru","parameters":{"air":60,"zoom":"Paru-paru"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"G-v19-laut-sains-3#3":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-3#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-es-angka-3#3":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-es-angka-3#4":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-es-angka-3#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-es-kata-3#4":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":16,"minute":0,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-es-sains-3#1":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-3#1":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-3#2":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-3#3":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-3#4":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":4},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-3#5":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-3#1":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-3#2":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-3#3":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-3#4":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-3#5":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-3#5":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-surya-angka-3#3":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":6,"minute":15,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-surya-explorer-3#2":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-surya-sains-3#1":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-surya-sains-3#5":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":7,"minute":30,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-3#4":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":20,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-3#3":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-3#3":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-3#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-pertanian-sains-3#3":{"id":"paud-tanaman","mode":"kebun","parameters":{"day":12,"water":6,"light":7},"objective":"rawat-tanaman","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-3#1":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":4},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-bajak-sains-3#3":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-3#3":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-3#1":{"id":"sd-listrik","mode":"seri","parameters":{"wiring":"Seri","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-3#1":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":13,"minute":15,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-3#3":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":9,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-3#4":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-3#5":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":18,"minute":30,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-3#3":{"id":"smp-optik","mode":"Prisma","parameters":{"mode":"Prisma","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-3#1":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":7,"minute":10,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-3#4":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":9,"minute":40,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-transportasi-kata-3#5":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":6,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-3#1":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–U","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-3#2":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–U","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-3#3":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-3#4":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-3#3":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-3#4":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-3#3":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-3#4":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-3#5":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-0#2":{"id":"paud-hitung","mode":"hitung","parameters":{"count":2,"groups":3},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-0#4":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-0#5":{"id":"paud-hitung","mode":"hitung","parameters":{"count":5,"groups":2},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-0#2":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-laut-sains-0#2":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-0#1":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-0#2":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-0#1":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-0#3":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-0#5":{"id":"sd-indra","mode":"hidung","parameters":{"sense":"Hidung"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-es-angka-0#2":{"id":"paud-bentuk","mode":"AB","parameters":{"pattern":"AB","piece":"Bintang"},"objective":"lanjut-pola","hideAnswerUntilAttempt":true},"G-v19-es-angka-0#3":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-es-angka-0#4":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-es-sains-0#1":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-es-sains-0#4":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-0#1":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-0#2":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-0#3":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-0#4":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-0#5":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-0#1":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-0#2":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-0#3":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-0#4":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-0#5":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-surya-angka-0#3":{"id":"paud-bentuk","mode":"AB","parameters":{"pattern":"AB","piece":"Bulat"},"objective":"lanjut-pola","hideAnswerUntilAttempt":true},"G-v19-surya-angka-0#5":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-surya-sains-0#5":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-0#2":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-0#1":{"id":"sd-indra","mode":"mata","parameters":{"sense":"Mata"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-0#4":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-0#3":{"id":"paud-timbang","mode":"timbang","parameters":{"left":2,"right":3},"objective":"banding-berat","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-0#5":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-0#2":{"id":"paud-bentuk","mode":"AB","parameters":{"pattern":"AB","piece":"Bulat"},"objective":"lanjut-pola","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-0#4":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-0#2":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-0#3":{"id":"paud-bentuk","mode":"AB","parameters":{"pattern":"AB","piece":"Bintang"},"objective":"lanjut-pola","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-0#2":{"id":"paud-hitung","mode":"hitung","parameters":{"count":5,"groups":1},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-0#3":{"id":"paud-bentuk","mode":"AB","parameters":{"pattern":"AB","piece":"Segitiga"},"objective":"kenal-bentuk","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-0#1":{"id":"paud-magnet","mode":"uji","parameters":{"item":"Paku","distance":55},"objective":"benda-magnet","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-0#1":{"id":"paud-timbang","mode":"timbang","parameters":{"left":2,"right":3},"objective":"banding-berat","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-0#2":{"id":"paud-timbang","mode":"timbang","parameters":{"left":2,"right":3},"objective":"banding-berat","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-0#4":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-0#5":{"id":"paud-hitung","mode":"hitung","parameters":{"count":8,"groups":3},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-0#1":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-0#2":{"id":"paud-cat","mode":"campur","parameters":{"a":"Kuning","b":"Biru","mix":50},"objective":"campur-cat","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-0#3":{"id":"paud-cat","mode":"campur","parameters":{"a":"Kuning","b":"Biru","mix":50},"objective":"campur-cat","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-1#1":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":14},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-1#3":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-1#3":{"id":"sd-indra","mode":"lidah","parameters":{"sense":"Lidah"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-1#4":{"id":"paud-bentuk","mode":"AB","parameters":{"pattern":"AB","piece":"Bintang"},"objective":"lanjut-pola","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-1#4":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-es-angka-1#3":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-es-angka-1#4":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-es-sains-1#4":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-1#1":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-1#2":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-1#3":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-1#4":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-1#5":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-1#1":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-1#2":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-1#3":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-1#5":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-surya-angka-1#1":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":16},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"G-v19-surya-angka-1#4":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-1#3":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-1#4":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-1#2":{"id":"paud-hitung","mode":"bagi","parameters":{"count":15,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-1#3":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-pertanian-sains-1#2":{"id":"paud-tanaman","mode":"kebun","parameters":{"day":12,"water":6,"light":7},"objective":"rawat-tanaman","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-1#1":{"id":"paud-hitung","mode":"bagi","parameters":{"count":10,"groups":2},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-1#4":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-1#4":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":20},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-1#4":{"id":"sd-listrik","mode":"seri","parameters":{"wiring":"Seri","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-1#1":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":9,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-1#4":{"id":"paud-bentuk","mode":"AB","parameters":{"pattern":"AB","piece":"Bulat"},"objective":"lanjut-pola","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-1#5":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":16,"minute":0,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-1#1":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-1#1":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-1#1":{"id":"paud-timbang","mode":"timbang","parameters":{"left":2,"right":3},"objective":"banding-berat","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-1#2":{"id":"paud-hitung","mode":"bagi","parameters":{"count":9,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-1#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-1#1":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-1#5":{"id":"paud-timbang","mode":"timbang","parameters":{"left":2,"right":3},"objective":"banding-berat","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-2#1":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-2#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":18,"groups":3},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-2#1":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-laut-angka-2#3":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-laut-angka-2#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":4},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-laut-sains-2#1":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-laut-sains-2#4":{"id":"paud-timbang","mode":"timbang","parameters":{"left":2,"right":3},"objective":"banding-berat","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-2#3":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-2#4":{"id":"paud-bentuk","mode":"AB","parameters":{"pattern":"AB","piece":"Bintang"},"objective":"lanjut-pola","hideAnswerUntilAttempt":true},"G-v19-es-angka-2#3":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":30,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-es-angka-2#4":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-es-sains-2#1":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-2#1":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-2#2":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-2#3":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":4},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-2#4":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-2#5":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-2#1":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-2#2":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-2#3":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-2#5":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-2#5":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-surya-angka-2#4":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":18,"minute":0,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-surya-angka-2#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":3},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-2#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":4},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-2#4":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-2#2":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-2#3":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-pertanian-sains-2#1":{"id":"sd-wujud","mode":"gas","parameters":{"phase":"Gas","energy":9},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-2#1":{"id":"paud-hitung","mode":"bagi","parameters":{"count":15,"groups":3},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-2#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-2#3":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":4},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-2#3":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-2#1":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":15,"minute":0,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-2#2":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":16,"minute":0,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-2#4":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-2#1":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":7,"minute":30,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-2#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":4},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-transportasi-kata-2#3":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":15,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-2#1":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-2#2":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"S–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-2#3":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-2#1":{"id":"paud-timbang","mode":"timbang","parameters":{"left":2,"right":3},"objective":"banding-berat","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-2#4":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":50,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-2#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-2#1":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-2#2":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-4#1":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-4#2":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":6,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-4#3":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-4#4":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-4#5":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-orbit-explorer-4#4":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-4#1":{"id":"sd-wujud","mode":"gas","parameters":{"phase":"Gas","energy":9},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-4#4":{"id":"sd-foto","mode":"fotosintesis","parameters":{"light":8,"water":7},"objective":"proses-fotosintesis","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-4#5":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-laut-angka-4#1":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-laut-angka-4#2":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":8,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-laut-angka-4#3":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-laut-angka-4#4":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-laut-explorer-4#3":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-laut-sains-4#4":{"id":"sd-air","mode":"Aliran","parameters":{"stage":"Aliran"},"objective":"tahap-siklus-air","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-4#1":{"id":"paud-hitung","mode":"bagi","parameters":{"count":18,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-4#2":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-4#1":{"id":"sd-foto","mode":"fotosintesis","parameters":{"light":8,"water":7},"objective":"proses-fotosintesis","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-4#2":{"id":"sd-foto","mode":"fotosintesis","parameters":{"light":8,"water":7},"objective":"proses-fotosintesis","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-4#5":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"G-v19-es-angka-4#1":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-es-angka-4#2":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-es-angka-4#3":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-es-explorer-4#2":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-es-sains-4#1":{"id":"sd-wujud","mode":"gas","parameters":{"phase":"Gas","energy":9},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-es-sains-4#3":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-4#1":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-4#2":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-4#3":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-4#4":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-4#1":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-4#2":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-4#3":{"id":"sd-budaya","mode":"Papua","parameters":{"region":"Papua"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-4#5":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-4#2":{"id":"paud-hitung","mode":"bagi","parameters":{"count":4,"groups":3},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-4#3":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-4#4":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-surya-angka-4#1":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":7,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-surya-angka-4#2":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-surya-angka-4#3":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":2,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-surya-angka-4#4":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"G-v19-surya-angka-4#5":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":3,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-surya-explorer-4#2":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-surya-sains-4#3":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-surya-sains-4#5":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-4#1":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":8,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-4#3":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-4#4":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":6,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-4#1":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-4#2":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-4#3":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-4#4":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-4#1":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-4#2":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":6,"taken":5},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-4#3":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-bajak-explorer-4#4":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-bajak-sains-4#3":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-4#2":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-robotika-explorer-4#4":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-4#1":{"id":"sd-listrik","mode":"seri","parameters":{"wiring":"Seri","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-4#2":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-4#3":{"id":"sd-listrik","mode":"seri","parameters":{"wiring":"Seri","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-4#1":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":10,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-4#2":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-4#3":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-4#4":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":10,"taken":7},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-4#5":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":4,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-explorer-4#2":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-4#1":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-4#2":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-4#2":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":6,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-4#3":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":14,"minute":35,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-4#4":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-4#5":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-4#1":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–U","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-4#2":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-4#3":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-4#3":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-4#4":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-4#5":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-laboratorium-explorer-4#4":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-4#1":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-4#3":{"id":"sd-gravitasi","mode":"bandingkan","parameters":{"height":10,"time":0},"objective":"banding-gravitasi","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-4#5":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-5#1":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-5#2":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":5,"height":4,"width":5,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-5#4":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":250},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-5#1":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-5#2":{"id":"sd-indra","mode":"mata","parameters":{"sense":"Mata"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-5#3":{"id":"sd-napas","mode":"Alveolus","parameters":{"air":60,"zoom":"Alveolus"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-5#4":{"id":"smp-optik","mode":"Prisma","parameters":{"mode":"Prisma","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-laut-angka-5#2":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-laut-angka-5#3":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":500,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-laut-angka-5#4":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":30},"objective":"struktur-bangun","hideAnswerUntilAttempt":true},"G-v19-laut-angka-5#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-laut-sains-5#1":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"G-v19-laut-sains-5#2":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"G-v19-laut-sains-5#4":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-5#1":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":6,"taken":5},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-5#3":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":30},"objective":"struktur-bangun","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-5#4":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-5#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-5#1":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-5#2":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-5#3":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-5#4":{"id":"sd-air","mode":"Hujan","parameters":{"stage":"Hujan"},"objective":"tahap-siklus-air","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-5#5":{"id":"sd-cerna","mode":"Mulut","parameters":{"step":"Mulut"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"G-v19-es-angka-5#1":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":5,"height":3,"width":5,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-es-angka-5#2":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-es-angka-5#3":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-es-angka-5#5":{"id":"smp-ruang","mode":"Kubus","parameters":{"shape":"Kubus","radius":20,"height":12,"width":20,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-es-sains-5#2":{"id":"sd-napas","mode":"Paru-paru","parameters":{"air":60,"zoom":"Paru-paru"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"G-v19-es-sains-5#5":{"id":"sd-indra","mode":"telinga","parameters":{"sense":"Telinga"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-5#1":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":100,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-5#2":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-5#3":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":2,"height":3,"width":2,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-5#4":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":5,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-5#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-5#1":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-5#2":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-5#3":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-5#5":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-5#3":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-5#4":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-surya-angka-5#1":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-surya-angka-5#2":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":5,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-surya-angka-5#3":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":400,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-surya-angka-5#4":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":8,"height":12,"width":8,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-surya-angka-5#5":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"G-v19-surya-explorer-5#3":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-surya-sains-5#2":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-surya-sains-5#3":{"id":"sd-indra","mode":"mata","parameters":{"sense":"Mata"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-surya-sains-5#4":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-5#3":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":15,"height":10,"width":15,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-5#4":{"id":"paud-hitung","mode":"bagi","parameters":{"count":3,"groups":4},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-5#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-5#1":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-5#3":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-5#4":{"id":"sd-wujud","mode":"gas","parameters":{"phase":"Gas","energy":9},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-5#5":{"id":"sd-indra","mode":"telinga","parameters":{"sense":"Telinga"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-5#3":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":200,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-5#4":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-5#5":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":30},"objective":"struktur-bangun","hideAnswerUntilAttempt":true},"G-v19-pertanian-sains-5#1":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"G-v19-pertanian-sains-5#3":{"id":"sd-cerna","mode":"Lambung","parameters":{"step":"Lambung"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-5#1":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":8,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-5#3":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":20,"height":30,"width":20,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-5#4":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":500,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-5#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":4,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-bajak-sains-5#5":{"id":"sd-napas","mode":"Paru-paru","parameters":{"air":60,"zoom":"Paru-paru"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-5#2":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":30},"objective":"struktur-bangun","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-5#4":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":5,"taken":4},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-5#5":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":40},"objective":"jaring-bangun","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-5#1":{"id":"sd-listrik","mode":"seri","parameters":{"wiring":"Seri","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-5#2":{"id":"sd-listrik","mode":"paralel","parameters":{"wiring":"Paralel","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-5#3":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-5#4":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-5#1":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-5#2":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":6,"height":1,"width":6,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-5#5":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-kerajaan-explorer-5#3":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":19,"minute":30,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-5#1":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-5#4":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-5#2":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":500,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-5#4":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":2,"height":2,"width":2,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-5#1":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-5#2":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-5#3":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-5#4":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":24},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-5#5":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-5#1":{"id":"sd-wujud","mode":"gas","parameters":{"phase":"Gas","energy":9},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-5#4":{"id":"smp-optik","mode":"Lensa cembung","parameters":{"mode":"Lensa cembung","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-6#1":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":-18},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-6#3":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":7,"height":10,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-6#4":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-6#5":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-6#1":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-6#2":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-6#4":{"id":"sd-surya","mode":"Merkurius","parameters":{"planet":"Merkurius","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-laut-angka-6#2":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-laut-angka-6#3":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-laut-angka-6#4":{"id":"smp-ruang","mode":"Prisma 3","parameters":{"shape":"Prisma 3","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-laut-sains-6#4":{"id":"sd-gravitasi","mode":"bandingkan","parameters":{"height":10,"time":0},"objective":"banding-gravitasi","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-6#1":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-6#2":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":-2},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-6#3":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":10,"height":4,"width":10,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-6#4":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-6#5":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":3,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-6#1":{"id":"sd-indra","mode":"mata","parameters":{"sense":"Mata"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-6#2":{"id":"sd-cerna","mode":"Lambung","parameters":{"step":"Lambung"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"G-v19-es-angka-6#1":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":14},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-es-angka-6#2":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-es-angka-6#3":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":7,"height":20,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-es-angka-6#4":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":-4},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-es-sains-6#2":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-es-sains-6#3":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-6#1":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-6#2":{"id":"smp-ruang","mode":"Limas 4","parameters":{"shape":"Limas 4","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-6#3":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-6#4":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":20,"height":30,"width":20,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-6#5":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-6#1":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-6#2":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-6#3":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-6#5":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-6#2":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-6#3":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-6#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":6,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-surya-angka-6#2":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-surya-angka-6#3":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-surya-angka-6#5":{"id":"sd-datar","mode":"Setengah lingkaran","parameters":{"shape":"Setengah lingkaran","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-surya-sains-6#1":{"id":"sd-gerhana","mode":"Bulan","parameters":{"kind":"Bulan","offset":0},"objective":"posisi-gerhana","hideAnswerUntilAttempt":true},"G-v19-surya-sains-6#2":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-6#2":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":7,"height":9,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-6#4":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-6#5":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":2,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-6#4":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-6#1":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-6#2":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-6#3":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-6#4":{"id":"smp-ruang","mode":"Limas 3","parameters":{"shape":"Limas 3","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-6#5":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":5,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-pertanian-sains-6#1":{"id":"paud-tanaman","mode":"kebun","parameters":{"day":12,"water":6,"light":7},"objective":"rawat-tanaman","hideAnswerUntilAttempt":true},"G-v19-pertanian-sains-6#2":{"id":"paud-tanaman","mode":"kebun","parameters":{"day":12,"water":6,"light":7},"objective":"rawat-tanaman","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-6#2":{"id":"smp-ruang","mode":"Bola","parameters":{"shape":"Bola","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-6#4":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":14,"height":10,"width":14,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-6#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-bajak-sains-6#2":{"id":"sd-cerna","mode":"Lambung","parameters":{"step":"Lambung"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-6#2":{"id":"smp-ruang","mode":"Kubus","parameters":{"shape":"Kubus","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-6#3":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":-15},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-6#4":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-6#5":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":3,"height":10,"width":3,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-6#1":{"id":"sd-listrik","mode":"paralel","parameters":{"wiring":"Paralel","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-6#4":{"id":"sd-listrik","mode":"paralel","parameters":{"wiring":"Paralel","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-6#1":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-6#2":{"id":"smp-ruang","mode":"Limas 4","parameters":{"shape":"Limas 4","radius":4,"height":6,"width":4,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-6#3":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-6#4":{"id":"smp-ruang","mode":"Prisma 3","parameters":{"shape":"Prisma 3","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-kerajaan-kata-6#5":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":19,"minute":0,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-explorer-6#4":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":19,"minute":0,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-6#2":{"id":"sd-gerhana","mode":"Matahari","parameters":{"kind":"Matahari","offset":0},"objective":"posisi-gerhana","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-6#3":{"id":"sd-indra","mode":"mata","parameters":{"sense":"Mata"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-6#2":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":2,"height":12,"width":2,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-6#3":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":26},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-6#4":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-6#1":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-6#4":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-6#2":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":4},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-6#3":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-6#4":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-6#5":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-6#1":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-6#2":{"id":"sd-peta","mode":"Papua","parameters":{"region":"Papua"},"objective":"jelajah-wilayah","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-6#3":{"id":"smp-optik","mode":"Prisma","parameters":{"mode":"Prisma","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-6#4":{"id":"sd-wujud","mode":"gas","parameters":{"phase":"Gas","energy":9},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-6#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-7#1":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":3,"b":8,"rhs":29,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-7#2":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-7#3":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-7#1":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-7#5":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-laut-angka-7#2":{"id":"smp-aljabar","mode":"pertidaksamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-laut-angka-7#5":{"id":"sd-datar","mode":"Belah ketupat","parameters":{"shape":"Belah ketupat","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-laut-sains-7#1":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":20},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-laut-sains-7#3":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"G-v19-laut-sains-7#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-7#2":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":500,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-7#4":{"id":"sd-datar","mode":"Trapesium","parameters":{"shape":"Trapesium","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-7#4":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"G-v19-es-angka-7#1":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":3},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-es-angka-7#5":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-es-sains-7#1":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":25},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-es-sains-7#2":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":40},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-es-sains-7#3":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-es-sains-7#4":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":0},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-es-sains-7#5":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-7#1":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-7#2":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-7#3":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-7#4":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-7#1":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-7#2":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-7#3":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-7#4":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-7#5":{"id":"sd-budaya","mode":"Papua","parameters":{"region":"Papua"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-7#2":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-7#4":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-7#5":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-surya-angka-7#1":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-surya-angka-7#3":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-surya-angka-7#5":{"id":"sd-datar","mode":"Layang-layang","parameters":{"shape":"Layang-layang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-surya-explorer-7#4":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":9,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-7#2":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-7#4":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-7#1":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-7#3":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-7#4":{"id":"paud-hitung","mode":"bagi","parameters":{"count":3,"groups":1},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-7#5":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-7#5":{"id":"sd-datar","mode":"Trapesium","parameters":{"shape":"Trapesium","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-bajak-sains-7#1":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"G-v19-bajak-sains-7#4":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":60,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-7#2":{"id":"smp-aljabar","mode":"pertidaksamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-7#4":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-7#5":{"id":"sd-datar","mode":"Belah ketupat","parameters":{"shape":"Belah ketupat","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-7#1":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":100,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-7#2":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":25},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-7#5":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":20},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-7#1":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":2,"minute":30,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-7#4":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-7#5":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-7#4":{"id":"sd-gravitasi","mode":"bandingkan","parameters":{"height":10,"time":0},"objective":"banding-gravitasi","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-7#5":{"id":"sd-napas","mode":"Paru-paru","parameters":{"air":60,"zoom":"Paru-paru"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-7#3":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":500,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-7#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-7#2":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-7#3":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-7#4":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":50},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-7#5":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-7#2":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-7#3":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-7#1":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":-10},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-7#2":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":200},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-7#5":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-8#1":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-8#2":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":2,"y":1,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-8#5":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-8#1":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-8#5":{"id":"sd-gravitasi","mode":"bandingkan","parameters":{"height":10,"time":0},"objective":"banding-gravitasi","hideAnswerUntilAttempt":true},"G-v19-laut-angka-8#2":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-laut-angka-8#3":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"G-v19-laut-angka-8#4":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-laut-sains-8#1":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":100,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-laut-sains-8#2":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-8#4":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":4,"y":3,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-8#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-8#2":{"id":"smp-tuas","mode":"I","parameters":{"kind":"I","pivot":5,"load":8,"force":6},"objective":"seimbangkan-tuas","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-8#3":{"id":"smp-tuas","mode":"I","parameters":{"kind":"I","pivot":5,"load":8,"force":6},"objective":"seimbangkan-tuas","hideAnswerUntilAttempt":true},"G-v19-rimba-sains-8#4":{"id":"sd-cerna","mode":"Mulut","parameters":{"step":"Mulut"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"G-v19-es-angka-8#2":{"id":"smp-ruang","mode":"Prisma 3","parameters":{"shape":"Prisma 3","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-es-angka-8#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-es-sains-8#3":{"id":"sd-napas","mode":"Paru-paru","parameters":{"air":60,"zoom":"Paru-paru"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"G-v19-es-sains-8#4":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-8#1":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-8#2":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-8#3":{"id":"smp-ruang","mode":"Limas 4","parameters":{"shape":"Limas 4","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-8#4":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-8#1":{"id":"smp-tuas","mode":"I","parameters":{"kind":"I","pivot":5,"load":8,"force":6},"objective":"seimbangkan-tuas","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-8#2":{"id":"sd-peta","mode":"Jawa","parameters":{"region":"Jawa"},"objective":"jelajah-wilayah","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-8#3":{"id":"sd-foto","mode":"fotosintesis","parameters":{"light":8,"water":7},"objective":"proses-fotosintesis","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-8#3":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-surya-angka-8#3":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-surya-angka-8#5":{"id":"smp-peluang","mode":"Koin","parameters":{"kind":"Koin","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"G-v19-surya-sains-8#1":{"id":"smp-optik","mode":"Lensa cembung","parameters":{"mode":"Lensa cembung","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-surya-sains-8#2":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-surya-sains-8#3":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-surya-sains-8#5":{"id":"sd-gravitasi","mode":"bandingkan","parameters":{"height":20,"time":0},"objective":"banding-gravitasi","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-8#1":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":-4,"y":5,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-8#2":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-8#4":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-8#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-8#1":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-8#2":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":100,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-8#4":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-8#5":{"id":"sd-napas","mode":"Paru-paru","parameters":{"air":60,"zoom":"Paru-paru"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-8#1":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":3},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-8#2":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-8#5":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"G-v19-pertanian-sains-8#1":{"id":"smp-tuas","mode":"I","parameters":{"kind":"I","pivot":5,"load":8,"force":6},"objective":"seimbangkan-tuas","hideAnswerUntilAttempt":true},"G-v19-pertanian-sains-8#2":{"id":"sd-foto","mode":"fotosintesis","parameters":{"light":8,"water":7},"objective":"proses-fotosintesis","hideAnswerUntilAttempt":true},"G-v19-pertanian-sains-8#4":{"id":"sd-cerna","mode":"Usus besar","parameters":{"step":"Usus besar"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-8#2":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-8#4":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":-3,"y":-2,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-8#5":{"id":"smp-peluang","mode":"Koin","parameters":{"kind":"Koin","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"G-v19-bajak-sains-8#2":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-bajak-sains-8#3":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-bajak-sains-8#4":{"id":"sd-gizi","mode":"piring","parameters":{"staple":"Nasi","veg":"Bayam","protein":"Telur","fruit":"Jeruk"},"objective":"susun-gizi","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-8#2":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":1,"y":2,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-8#3":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-8#5":{"id":"smp-ruang","mode":"Kubus","parameters":{"shape":"Kubus","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-8#1":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-8#2":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":100,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-8#3":{"id":"smp-tuas","mode":"I","parameters":{"kind":"I","pivot":5,"load":8,"force":6},"objective":"seimbangkan-tuas","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-8#4":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-8#1":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-8#2":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":9,"height":8,"width":9,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-8#5":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"G-v19-kerajaan-kata-8#3":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":19,"minute":0,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-8#1":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-8#2":{"id":"smp-optik","mode":"Lensa cembung","parameters":{"mode":"Lensa cembung","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-8#3":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":500,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-8#4":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-8#5":{"id":"smp-optik","mode":"Lensa cembung","parameters":{"mode":"Lensa cembung","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-8#5":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-8#3":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-8#4":{"id":"smp-ruang","mode":"Prisma 3","parameters":{"shape":"Prisma 3","radius":7,"height":10,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-8#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-8#2":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":78},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-8#3":{"id":"smp-tuas","mode":"I","parameters":{"kind":"I","pivot":5,"load":8,"force":6},"objective":"seimbangkan-tuas","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-8#5":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-9#1":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-9#2":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-9#3":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":5,"b":9,"rhs":1,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-9#4":{"id":"smp-koordinat","mode":"Translasi kanan 1","parameters":{"x":3,"y":-2,"mode":"Translasi kanan 1"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-orbit-angka-9#5":{"id":"smp-ruang","mode":"Bola","parameters":{"shape":"Bola","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-orbit-kata-9#5":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":6,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-9#1":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":12,"resistance":12},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-9#2":{"id":"smp-ohm","mode":"paralel","parameters":{"voltage":12,"resistance":6},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"G-v19-orbit-sains-9#4":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":37},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-laut-angka-9#1":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-laut-angka-9#2":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":7,"height":10,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-laut-angka-9#3":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-laut-angka-9#4":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":5,"b":9,"rhs":1,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-laut-angka-9#5":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":4,"y":-3,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-laut-sains-9#3":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-laut-sains-9#4":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-9#4":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":2,"y":3,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-rimba-angka-9#5":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"G-v19-es-angka-9#1":{"id":"smp-ruang","mode":"Setengah bola","parameters":{"shape":"Setengah bola","radius":3,"height":12,"width":3,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-es-angka-9#2":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-es-angka-9#3":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":7,"height":8,"width":7,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-es-angka-9#4":{"id":"smp-koordinat","mode":"Rotasi 180°","parameters":{"x":2,"y":5,"mode":"Rotasi 180°"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-es-angka-9#5":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":9,"rhs":1,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-es-sains-9#1":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"G-v19-es-sains-9#2":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-es-sains-9#5":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-9#1":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-9#2":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-9#3":{"id":"smp-koordinat","mode":"Refleksi Y","parameters":{"x":-3,"y":4,"mode":"Refleksi Y"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-9#4":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":4,"y":3,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-nusantara-angka-9#5":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":3,"taken":2},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-9#1":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-9#4":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"G-v19-nusantara-sains-9#5":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-nusantara-harmoni-9#4":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-surya-angka-9#3":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-surya-angka-9#4":{"id":"smp-koordinat","mode":"Rotasi 180°","parameters":{"x":5,"y":-1,"mode":"Rotasi 180°"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-surya-angka-9#5":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"G-v19-surya-sains-9#2":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"G-v19-surya-sains-9#3":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-surya-sains-9#4":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-9#2":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-9#3":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":5,"b":3,"rhs":1,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-9#4":{"id":"smp-ruang","mode":"Bola","parameters":{"shape":"Bola","radius":6,"height":12,"width":6,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-prasejarah-angka-9#5":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":-2,"y":5,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-prasejarah-sains-9#4":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-9#1":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":14,"height":12,"width":14,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-pertanian-angka-9#5":{"id":"smp-koordinat","mode":"Translasi kanan 1","parameters":{"x":3,"y":2,"mode":"Translasi kanan 1"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-pertanian-sains-9#3":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":6.5,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-9#1":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":4,"y":3,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-9#2":{"id":"smp-ruang","mode":"Setengah bola","parameters":{"shape":"Setengah bola","radius":7,"height":10,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-9#4":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":5,"b":9,"rhs":1,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-bajak-angka-9#5":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":6,"y":-4,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-bajak-sains-9#1":{"id":"sd-cerna","mode":"Lambung","parameters":{"step":"Lambung"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"G-v19-bajak-sains-9#2":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":24,"resistance":40},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"G-v19-bajak-sains-9#3":{"id":"sd-cerna","mode":"Lambung","parameters":{"step":"Lambung"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-9#2":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-9#4":{"id":"smp-koordinat","mode":"Rotasi 180°","parameters":{"x":4,"y":1,"mode":"Rotasi 180°"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-robotika-angka-9#5":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":1,"height":5,"width":1,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-9#1":{"id":"smp-ohm","mode":"seri","parameters":{"voltage":24,"resistance":4},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-9#2":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-robotika-sains-9#5":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-9#1":{"id":"smp-ruang","mode":"Setengah bola","parameters":{"shape":"Setengah bola","radius":20,"height":12,"width":20,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-9#4":{"id":"smp-koordinat","mode":"Translasi kanan 1","parameters":{"x":-4,"y":2,"mode":"Translasi kanan 1"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-kerajaan-angka-9#5":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-9#1":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":3,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-kerajaan-sains-9#2":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":24,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-9#2":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-9#4":{"id":"smp-koordinat","mode":"Translasi kanan 1","parameters":{"x":-5,"y":3,"mode":"Translasi kanan 1"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"G-v19-transportasi-angka-9#5":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":1,"height":4,"width":1,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-transportasi-kata-9#5":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":7,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-9#2":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-transportasi-sains-9#3":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":24,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-9#2":{"id":"smp-ruang","mode":"Setengah bola","parameters":{"shape":"Setengah bola","radius":1,"height":10,"width":1,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-9#3":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":1,"b":9,"rhs":1,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-9#4":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"G-v19-laboratorium-angka-9#5":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-9#1":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":2,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-laboratorium-sains-9#5":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":-5},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-0#1":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-0#3":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-0#4":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-0#3":{"id":"sd-indra","mode":"telinga","parameters":{"sense":"Telinga"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-0#4":{"id":"sd-sehat","mode":"cuci-tangan","parameters":{"step":"Sabuni"},"objective":"urutan-sehat","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-1#5":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":19},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-1#1":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-1#4":{"id":"sd-gizi","mode":"piring","parameters":{"staple":"Nasi","veg":"Bayam","protein":"Telur","fruit":"Jeruk"},"objective":"susun-gizi","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-1#5":{"id":"sd-gizi","mode":"piring","parameters":{"staple":"Nasi","veg":"Bayam","protein":"Telur","fruit":"Jeruk"},"objective":"susun-gizi","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-2#2":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-2#4":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-2#2":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-3#2":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-3#4":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":600,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-3#5":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":7,"minute":15,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-3#2":{"id":"sd-cerna","mode":"Mulut","parameters":{"step":"Mulut"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-4#1":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-4#2":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-4#3":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":6,"taken":2},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-4#5":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-4#2":{"id":"sd-indra","mode":"telinga","parameters":{"sense":"Telinga"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-5#1":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-5#2":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":2,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-5#4":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-5#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-5#1":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-5#2":{"id":"sd-napas","mode":"Alveolus","parameters":{"air":60,"zoom":"Alveolus"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-5#3":{"id":"sd-cerna","mode":"Lambung","parameters":{"step":"Lambung"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-5#5":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-6#1":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":500,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-6#3":{"id":"smp-ruang","mode":"Kubus","parameters":{"shape":"Kubus","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-6#4":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-6#5":{"id":"sd-sehat","mode":"cuci-tangan","parameters":{"step":"Sabuni"},"objective":"urutan-sehat","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-6#3":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-7#1":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":0,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-7#4":{"id":"smp-energi","mode":"neraca","parameters":{"input":250,"output":180},"objective":"banding-energi","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-7#5":{"id":"sd-gizi","mode":"piring","parameters":{"staple":"Nasi","veg":"Bayam","protein":"Telur","fruit":"Jeruk"},"objective":"susun-gizi","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-7#2":{"id":"sd-foto","mode":"fotosintesis","parameters":{"light":8,"water":7},"objective":"proses-fotosintesis","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-7#5":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":37},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-8#2":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-8#3":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-8#4":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":3,"height":10,"width":3,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-8#5":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-8#1":{"id":"sd-cerna","mode":"Mulut","parameters":{"step":"Mulut"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-8#2":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-8#3":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-8#4":{"id":"sd-napas","mode":"Paru-paru","parameters":{"air":60,"zoom":"Paru-paru"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-9#3":{"id":"paud-hitung","mode":"bagi","parameters":{"count":10,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-dokter-angka-9#4":{"id":"smp-ruang","mode":"Bola","parameters":{"shape":"Bola","radius":6,"height":10,"width":6,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-dokter-sains-9#4":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-0#1":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-0#4":{"id":"paud-bentuk","mode":"AB","parameters":{"pattern":"AB","piece":"Bintang"},"objective":"lanjut-pola","hideAnswerUntilAttempt":true},"G-v19-arsitek-sains-0#5":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-1#3":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-arsitek-sains-2#2":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":100,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-3#1":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-3#4":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-3#5":{"id":"smp-ruang","mode":"Kubus","parameters":{"shape":"Kubus","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-arsitek-harmoni-3#3":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":100,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-4#1":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-4#2":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-4#3":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":100,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-4#5":{"id":"sd-jaring","mode":"Balok","parameters":{"shape":"Balok","width":8,"depth":5,"height":6,"fold":30},"objective":"struktur-bangun","hideAnswerUntilAttempt":true},"G-v19-arsitek-sains-4#1":{"id":"smp-tuas","mode":"I","parameters":{"kind":"I","pivot":5,"load":8,"force":6},"objective":"seimbangkan-tuas","hideAnswerUntilAttempt":true},"G-v19-arsitek-sains-4#2":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-5#1":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":5,"height":4,"width":5,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-5#2":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":200,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-5#3":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":30},"objective":"struktur-bangun","hideAnswerUntilAttempt":true},"G-v19-arsitek-sains-5#3":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":30},"objective":"struktur-bangun","hideAnswerUntilAttempt":true},"G-v19-arsitek-sains-5#4":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-6#1":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":40},"objective":"jaring-bangun","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-6#3":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-6#4":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":500,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-6#5":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":7,"height":20,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-7#1":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":250,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-7#5":{"id":"sd-datar","mode":"Trapesium","parameters":{"shape":"Trapesium","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"G-v19-arsitek-sains-7#2":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-arsitek-sains-7#4":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"G-v19-arsitek-sains-7#5":{"id":"sd-air","mode":"Aliran","parameters":{"stage":"Aliran"},"objective":"tahap-siklus-air","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-8#4":{"id":"smp-ruang","mode":"Limas 4","parameters":{"shape":"Limas 4","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-arsitek-sains-8#1":{"id":"smp-tuas","mode":"I","parameters":{"kind":"I","pivot":5,"load":8,"force":6},"objective":"seimbangkan-tuas","hideAnswerUntilAttempt":true},"G-v19-arsitek-sains-8#2":{"id":"smp-tuas","mode":"I","parameters":{"kind":"I","pivot":5,"load":8,"force":6},"objective":"seimbangkan-tuas","hideAnswerUntilAttempt":true},"G-v19-arsitek-sains-8#5":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-9#1":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":5,"height":12,"width":5,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-arsitek-angka-9#2":{"id":"smp-ruang","mode":"Setengah bola","parameters":{"shape":"Setengah bola","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"G-v19-arsitek-sains-9#1":{"id":"sd-listrik","mode":"paralel","parameters":{"wiring":"Paralel","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"G-v19-arsitek-sains-9#4":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"G-v19-koki-angka-0#1":{"id":"paud-hitung","mode":"hitung","parameters":{"count":4,"groups":3},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-koki-angka-0#2":{"id":"paud-hitung","mode":"hitung","parameters":{"count":8,"groups":3},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-koki-sains-0#1":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-koki-sains-0#2":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-koki-angka-1#2":{"id":"paud-hitung","mode":"bagi","parameters":{"count":16,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-koki-angka-1#3":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":3},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-koki-angka-1#4":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":6,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-koki-sains-1#3":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-koki-angka-2#4":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-koki-angka-3#1":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-koki-angka-3#2":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-koki-angka-3#3":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":14,"minute":20,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-koki-angka-3#4":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-koki-angka-3#5":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":750,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-koki-sains-3#1":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-koki-angka-4#2":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":2},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-koki-angka-4#3":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-koki-angka-4#4":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-koki-angka-4#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":1},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-koki-sains-4#1":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-koki-sains-4#3":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-koki-sains-4#4":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-koki-sains-4#5":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-koki-angka-5#1":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-koki-angka-5#2":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-koki-angka-5#4":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-koki-angka-5#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-koki-sains-5#3":{"id":"sd-gizi","mode":"piring","parameters":{"staple":"Nasi","veg":"Bayam","protein":"Telur","fruit":"Jeruk"},"objective":"susun-gizi","hideAnswerUntilAttempt":true},"G-v19-koki-sains-5#5":{"id":"sd-listrik","mode":"seri","parameters":{"wiring":"Seri","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"G-v19-koki-angka-6#4":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-koki-sains-7#1":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":20},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"G-v19-koki-sains-7#2":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-koki-angka-8#1":{"id":"smp-energi","mode":"neraca","parameters":{"input":250,"output":180},"objective":"banding-energi","hideAnswerUntilAttempt":true},"G-v19-koki-angka-8#3":{"id":"smp-ruang","mode":"Prisma 3","parameters":{"shape":"Prisma 3","radius":7,"height":6,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-koki-angka-8#4":{"id":"paud-hitung","mode":"bagi","parameters":{"count":5,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-koki-sains-8#1":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-koki-sains-8#4":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-koki-angka-9#4":{"id":"paud-hitung","mode":"bagi","parameters":{"count":8,"groups":2},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-koki-angka-9#5":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":7,"height":15,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-koki-sains-9#2":{"id":"sd-foto","mode":"fotosintesis","parameters":{"light":8,"water":7},"objective":"proses-fotosintesis","hideAnswerUntilAttempt":true},"G-v19-koki-sains-9#3":{"id":"sd-indra","mode":"mata","parameters":{"sense":"Mata"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"G-v19-koki-sains-9#4":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":12,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-koki-sains-9#5":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-0#3":{"id":"paud-hitung","mode":"hitung","parameters":{"count":6,"groups":4},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-0#4":{"id":"paud-warna","mode":"rgb","parameters":{"r":240,"g":185,"b":65},"objective":"campur-cahaya","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-0#1":{"id":"paud-magnet","mode":"uji","parameters":{"item":"Paku","distance":55},"objective":"benda-magnet","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-0#2":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-1#2":{"id":"paud-hitung","mode":"bagi","parameters":{"count":15,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-1#2":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-1#3":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-2#2":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-2#1":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-2#4":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-2#5":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-3#1":{"id":"sd-listrik","mode":"seri","parameters":{"wiring":"Seri","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-3#4":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"G-v19-detektif-kata-3#5":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":10,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-detektif-explorer-3#4":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-3#1":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-3#5":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":100,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-4#2":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":13,"minute":20,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-4#3":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":100,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"G-v19-detektif-explorer-4#2":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-4#1":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-4#5":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-5#3":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":1},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-5#4":{"id":"smp-ruang","mode":"Kubus","parameters":{"shape":"Kubus","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"G-v19-detektif-explorer-5#2":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":10,"minute":15,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-5#1":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-6#3":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":3,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-6#4":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-6#5":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-6#2":{"id":"sd-listrik","mode":"paralel","parameters":{"wiring":"Paralel","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-6#3":{"id":"sd-gravitasi","mode":"bandingkan","parameters":{"height":10,"time":0},"objective":"banding-gravitasi","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-6#4":{"id":"smp-forensik-detektif","mode":"Volume","parameters":{"clue":"Volume"},"objective":"analisis-bukti","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-7#3":{"id":"smp-forensik-detektif","mode":"Waktu","parameters":{"clue":"Waktu"},"objective":"analisis-bukti","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-7#4":{"id":"smp-forensik-detektif","mode":"Massa","parameters":{"clue":"Massa"},"objective":"analisis-bukti","hideAnswerUntilAttempt":true},"G-v19-detektif-kata-7#1":{"id":"smp-forensik-detektif","mode":"Massa","parameters":{"clue":"Massa"},"objective":"analisis-bukti","hideAnswerUntilAttempt":true},"G-v19-detektif-kata-7#2":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":7,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-7#1":{"id":"smp-forensik-detektif","mode":"Volume","parameters":{"clue":"Volume"},"objective":"analisis-bukti","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-7#2":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-7#4":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-8#4":{"id":"smp-forensik-detektif","mode":"Massa","parameters":{"clue":"Massa"},"objective":"analisis-bukti","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-8#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"G-v19-detektif-explorer-8#1":{"id":"smp-forensik-detektif","mode":"Volume","parameters":{"clue":"Volume"},"objective":"analisis-bukti","hideAnswerUntilAttempt":true},"G-v19-detektif-explorer-8#5":{"id":"smp-forensik-detektif","mode":"Waktu","parameters":{"clue":"Waktu"},"objective":"analisis-bukti","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-8#1":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":10,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-8#2":{"id":"smp-forensik-detektif","mode":"Massa","parameters":{"clue":"Massa"},"objective":"analisis-bukti","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-8#4":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-8#5":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-9#1":{"id":"smp-forensik-detektif","mode":"Massa","parameters":{"clue":"Massa"},"objective":"analisis-bukti","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-9#2":{"id":"smp-forensik-detektif","mode":"Waktu","parameters":{"clue":"Waktu"},"objective":"analisis-bukti","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-9#3":{"id":"smp-forensik-detektif","mode":"Massa","parameters":{"clue":"Massa"},"objective":"analisis-bukti","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-9#4":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"G-v19-detektif-angka-9#5":{"id":"smp-forensik-detektif","mode":"Waktu","parameters":{"clue":"Waktu"},"objective":"analisis-bukti","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-9#2":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-9#4":{"id":"smp-forensik-detektif","mode":"Massa","parameters":{"clue":"Massa"},"objective":"analisis-bukti","hideAnswerUntilAttempt":true},"G-v19-detektif-sains-9#5":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"bab-matematika-0#3":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":234},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"bab-matematika-1#2":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"bab-matematika-1#3":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"bab-matematika-1#4":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":9,"taken":2},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"bab-matematika-3#2":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"bab-matematika-3#3":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"bab-matematika-3#4":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":500,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"bab-matematika-3#5":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"bab-matematika-4#3":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":18,"minute":0,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"bab-matematika-4#4":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"bab-matematika-5#2":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":15,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"bab-matematika-6#2":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"bab-matematika-6#4":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"bab-matematika-6#5":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"bab-matematika-7#1":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":30},"objective":"struktur-bangun","hideAnswerUntilAttempt":true},"bab-matematika-7#2":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":30},"objective":"struktur-bangun","hideAnswerUntilAttempt":true},"bab-matematika-7#5":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":250,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"bab-matematika-8#1":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":4},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"bab-matematika-8#5":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"bab-matematika-10#1":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":5,"b":9,"rhs":1,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"bab-matematika-10#3":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"bab-matematika-11#2":{"id":"paud-bentuk","mode":"AB","parameters":{"pattern":"AB","piece":"Bintang"},"objective":"lanjut-pola","hideAnswerUntilAttempt":true},"bab-matematika-11#3":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"bab-matematika-12#3":{"id":"paud-hitung","mode":"bagi","parameters":{"count":6,"groups":2},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"bab-matematika-12#4":{"id":"paud-hitung","mode":"bagi","parameters":{"count":4,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"bab-matematika-13#1":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":42},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"bab-matematika-13#3":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":234},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"bab-matematika-15#1":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"bab-matematika-15#2":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"bab-matematika-15#3":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"bab-matematika-15#4":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"bab-matematika-16#1":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":2,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"bab-matematika-16#2":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":8,"taken":6},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"bab-matematika-16#3":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":5,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"bab-matematika-16#4":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":6,"taken":2},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"bab-matematika-17#1":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"bab-matematika-17#2":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"bab-matematika-17#3":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"bab-matematika-17#4":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"bab-matematika-18#1":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":15,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"bab-matematika-18#2":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":5,"b":7,"rhs":18,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"bab-matematika-19#1":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"bab-matematika-19#2":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"bab-matematika-19#3":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"bab-matematika-20#1":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"bab-matematika-20#4":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"bab-ipas-0#1":{"id":"sd-gerhana","mode":"Matahari","parameters":{"kind":"Matahari","offset":0},"objective":"posisi-gerhana","hideAnswerUntilAttempt":true},"bab-ipas-0#3":{"id":"sd-gerhana","mode":"Matahari","parameters":{"kind":"Matahari","offset":0},"objective":"posisi-gerhana","hideAnswerUntilAttempt":true},"bab-ipas-0#4":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"bab-ipas-1#2":{"id":"sd-napas","mode":"Alveolus","parameters":{"air":60,"zoom":"Alveolus"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"bab-ipas-1#5":{"id":"sd-indra","mode":"hidung","parameters":{"sense":"Hidung"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"bab-ipas-2#1":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–U","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"bab-ipas-2#2":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"bab-ipas-2#4":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"bab-ipas-3#2":{"id":"sd-foto","mode":"fotosintesis","parameters":{"light":8,"water":7},"objective":"proses-fotosintesis","hideAnswerUntilAttempt":true},"bab-ipas-3#5":{"id":"paud-tanaman","mode":"kebun","parameters":{"day":12,"water":6,"light":7},"objective":"rawat-tanaman","hideAnswerUntilAttempt":true},"bab-ipas-4#2":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"bab-ipas-4#3":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"bab-ipas-5#1":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"bab-ipas-5#3":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"bab-ipas-5#4":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"bab-ipas-6#3":{"id":"sd-listrik","mode":"paralel","parameters":{"wiring":"Paralel","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"bab-ipas-7#1":{"id":"sd-air","mode":"Pengembunan","parameters":{"stage":"Pengembunan"},"objective":"tahap-siklus-air","hideAnswerUntilAttempt":true},"bab-ipas-7#3":{"id":"sd-peta","mode":"Jawa","parameters":{"region":"Jawa"},"objective":"jelajah-wilayah","hideAnswerUntilAttempt":true},"bab-ipas-8#2":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":10,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"bab-ipas-8#5":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"bab-ipas-9#2":{"id":"smp-tuas","mode":"I","parameters":{"kind":"I","pivot":5,"load":8,"force":6},"objective":"seimbangkan-tuas","hideAnswerUntilAttempt":true},"bab-ipas-9#3":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":18,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"bab-ipas-9#4":{"id":"smp-ohm","mode":"paralel","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"bab-ipas-10#1":{"id":"sd-foto","mode":"fotosintesis","parameters":{"light":8,"water":7},"objective":"proses-fotosintesis","hideAnswerUntilAttempt":true},"bab-ipas-10#2":{"id":"sd-napas","mode":"Alveolus","parameters":{"air":60,"zoom":"Alveolus"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"bab-ipas-10#4":{"id":"sd-napas","mode":"Paru-paru","parameters":{"air":60,"zoom":"Paru-paru"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"bab-bahasa-inggris-1#1":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"bab-bahasa-inggris-1#2":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"bab-pendidikan-pancasila-2#2":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"exam-STS-1-matematika#1":{"id":"paud-hitung","mode":"bagi","parameters":{"count":6,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-STS-1-matematika#6":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":18},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"exam-STS-1-matematika#7":{"id":"paud-bentuk","mode":"AB","parameters":{"pattern":"AB","piece":"Segitiga"},"objective":"lanjut-pola","hideAnswerUntilAttempt":true},"exam-STS-1-matematika#10":{"id":"paud-bentuk","mode":"AB","parameters":{"pattern":"AB","piece":"Bintang"},"objective":"lanjut-pola","hideAnswerUntilAttempt":true},"exam-STS-1-matematika#15":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-STS-2-matematika#1":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":348},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"exam-STS-2-matematika#11":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":234},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"exam-STS-3-matematika#8":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":450},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"exam-STS-3-matematika#10":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":14,"minute":20,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-STS-3-matematika#11":{"id":"paud-hitung","mode":"bagi","parameters":{"count":7,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-STS-3-matematika#13":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":54},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"exam-STS-3-matematika#18":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-STS-3-matematika#22":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":120},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"exam-STS-3-ipas#3":{"id":"sd-indra","mode":"lidah","parameters":{"sense":"Lidah"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"exam-STS-3-ipas#11":{"id":"paud-tanaman","mode":"kebun","parameters":{"day":12,"water":6,"light":7},"objective":"rawat-tanaman","hideAnswerUntilAttempt":true},"exam-STS-3-ipas#12":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"exam-STS-3-ipas#13":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"exam-STS-3-ipas#15":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"exam-STS-3-ipas#17":{"id":"sd-napas","mode":"Paru-paru","parameters":{"air":60,"zoom":"Paru-paru"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"exam-STS-3-ipas#19":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"exam-STS-3-ipas#20":{"id":"sd-gizi","mode":"piring","parameters":{"staple":"Nasi","veg":"Bayam","protein":"Telur","fruit":"Jeruk"},"objective":"susun-gizi","hideAnswerUntilAttempt":true},"exam-STS-3-pendidikan-pancasila#1":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"exam-STS-3-pendidikan-pancasila#7":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"exam-STS-3-pendidikan-pancasila#8":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"exam-STS-3-pendidikan-pancasila#19":{"id":"sd-budaya","mode":"Papua","parameters":{"region":"Papua"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"exam-STS-3-pendidikan-pancasila#20":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"exam-STS-4-matematika#4":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":5,"taken":2},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-4-matematika#6":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":8,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-4-matematika#7":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":682},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"exam-STS-4-matematika#8":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":58},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"exam-STS-4-matematika#10":{"id":"sd-datar","mode":"Segi lima","parameters":{"shape":"Segi lima","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-STS-4-matematika#11":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-4-matematika#12":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-STS-4-matematika#16":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":384},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"exam-STS-4-matematika#17":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-STS-4-matematika#18":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":5,"taken":2},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-4-matematika#19":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-STS-4-matematika#21":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-4-matematika#24":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-STS-4-ipas#1":{"id":"sd-foto","mode":"fotosintesis","parameters":{"light":8,"water":7},"objective":"proses-fotosintesis","hideAnswerUntilAttempt":true},"exam-STS-4-ipas#3":{"id":"sd-foto","mode":"fotosintesis","parameters":{"light":8,"water":7},"objective":"proses-fotosintesis","hideAnswerUntilAttempt":true},"exam-STS-4-ipas#10":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"exam-STS-4-ipas#11":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"exam-STS-4-ipas#22":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":500,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"exam-STS-4-ipas#25":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":25},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"exam-STS-5-matematika#1":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":3,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-5-matematika#2":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":2,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-5-matematika#3":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-5-matematika#4":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":6,"taken":5},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-5-matematika#9":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":500,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"exam-STS-5-matematika#10":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-5-matematika#12":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":0,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"exam-STS-5-matematika#16":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-5-matematika#17":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":500,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"exam-STS-5-matematika#19":{"id":"sd-jaring","mode":"Balok","parameters":{"shape":"Balok","width":8,"depth":5,"height":6,"fold":30},"objective":"struktur-bangun","hideAnswerUntilAttempt":true},"exam-STS-5-matematika#22":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":3,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-5-matematika#25":{"id":"sd-takaran","mode":"takaran","parameters":{"volume":600,"spoon":15},"objective":"ukur-volume","hideAnswerUntilAttempt":true},"exam-STS-5-ipas#3":{"id":"smp-optik","mode":"Prisma","parameters":{"mode":"Prisma","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"exam-STS-5-ipas#5":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"exam-STS-5-ipas#6":{"id":"sd-indra","mode":"mata","parameters":{"sense":"Mata"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"exam-STS-5-ipas#7":{"id":"sd-indra","mode":"mata","parameters":{"sense":"Mata"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"exam-STS-5-ipas#8":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"exam-STS-5-ipas#10":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"exam-STS-5-ipas#12":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"exam-STS-5-ipas#13":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"exam-STS-5-ipas#16":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"exam-STS-5-ipas#17":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"exam-STS-5-ipas#20":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"exam-STS-5-ipas#21":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"exam-STS-6-matematika#4":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-STS-6-matematika#5":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-STS-6-matematika#6":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-6-matematika#7":{"id":"sd-datar","mode":"Setengah lingkaran","parameters":{"shape":"Setengah lingkaran","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-STS-6-matematika#12":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":234},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"exam-STS-6-matematika#13":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":5,"taken":2},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-6-matematika#16":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-STS-6-matematika#20":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":5,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-6-matematika#22":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-STS-6-matematika#23":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-STS-7-matematika#5":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-STS-7-matematika#7":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":5,"b":7,"rhs":3,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-STS-7-matematika#8":{"id":"smp-aljabar","mode":"pertidaksamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-STS-7-matematika#12":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-STS-7-matematika#18":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-STS-7-matematika#20":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":3,"taken":2},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-7-matematika#23":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-STS-7-matematika#24":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-7-matematika#25":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":7,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-STS-7-ipa#4":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":35},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"exam-STS-7-ipa#5":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":100,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"exam-STS-7-ipa#6":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":25},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"exam-STS-7-ipa#7":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"exam-STS-7-ipa#12":{"id":"sd-listrik","mode":"seri","parameters":{"wiring":"Seri","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"exam-STS-7-ipa#13":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"exam-STS-7-ipa#14":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"exam-STS-7-ipa#15":{"id":"smp-suhu","mode":"konversi","parameters":{"temp":25},"objective":"konversi-suhu","hideAnswerUntilAttempt":true},"exam-STS-7-ipa#20":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-STS-7-ipa#22":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"exam-STS-7-bahasa-inggris#19":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-STS-8-matematika#3":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":4,"y":3,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"exam-STS-8-matematika#10":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-STS-8-matematika#19":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":8,"y":2,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"exam-STS-8-matematika#22":{"id":"smp-koordinat","mode":"Refleksi Y","parameters":{"x":4,"y":3,"mode":"Refleksi Y"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"exam-STS-8-ipa#4":{"id":"sd-cerna","mode":"Usus halus","parameters":{"step":"Usus halus"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"exam-STS-8-ipa#5":{"id":"sd-cerna","mode":"Lambung","parameters":{"step":"Lambung"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"exam-STS-8-ipa#6":{"id":"sd-cerna","mode":"Lambung","parameters":{"step":"Lambung"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"exam-STS-8-ipa#9":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"exam-STS-8-ipa#10":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"exam-STS-8-ipa#11":{"id":"sd-napas","mode":"Paru-paru","parameters":{"air":60,"zoom":"Paru-paru"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"exam-STS-8-ipa#13":{"id":"sd-foto","mode":"fotosintesis","parameters":{"light":8,"water":7},"objective":"proses-fotosintesis","hideAnswerUntilAttempt":true},"exam-STS-8-ipa#14":{"id":"sd-gizi","mode":"piring","parameters":{"staple":"Nasi","veg":"Bayam","protein":"Telur","fruit":"Jeruk"},"objective":"susun-gizi","hideAnswerUntilAttempt":true},"exam-STS-8-ipa#17":{"id":"smp-tuas","mode":"I","parameters":{"kind":"I","pivot":5,"load":8,"force":6},"objective":"seimbangkan-tuas","hideAnswerUntilAttempt":true},"exam-STS-8-ipa#18":{"id":"smp-tuas","mode":"I","parameters":{"kind":"I","pivot":5,"load":8,"force":6},"objective":"seimbangkan-tuas","hideAnswerUntilAttempt":true},"exam-STS-8-ipa#20":{"id":"smp-tuas","mode":"II","parameters":{"kind":"II","pivot":5,"load":8,"force":6},"objective":"seimbangkan-tuas","hideAnswerUntilAttempt":true},"exam-STS-8-ipa#23":{"id":"sd-gravitasi","mode":"bandingkan","parameters":{"height":10,"time":0},"objective":"banding-gravitasi","hideAnswerUntilAttempt":true},"exam-STS-8-ipa#24":{"id":"sd-gizi","mode":"piring","parameters":{"staple":"Nasi","veg":"Bayam","protein":"Telur","fruit":"Jeruk"},"objective":"susun-gizi","hideAnswerUntilAttempt":true},"exam-STS-8-ipa#25":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"exam-STS-9-matematika#5":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":5,"b":9,"rhs":1,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-STS-9-matematika#6":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":5,"b":9,"rhs":1,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-STS-9-matematika#7":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":5,"b":6,"rhs":1,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-STS-9-matematika#10":{"id":"smp-koordinat","mode":"Rotasi 180°","parameters":{"x":3,"y":5,"mode":"Rotasi 180°"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"exam-STS-9-matematika#11":{"id":"smp-koordinat","mode":"Translasi kanan 1","parameters":{"x":4,"y":3,"mode":"Translasi kanan 1"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"exam-STS-9-matematika#12":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-9-matematika#14":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":5,"b":9,"rhs":1,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-STS-9-matematika#15":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-STS-9-matematika#17":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":4,"y":3,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"exam-STS-9-matematika#19":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":3,"taken":2},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-STS-9-matematika#21":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-STS-9-matematika#23":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":5,"y":2,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"exam-STS-9-ipa#4":{"id":"paud-tanaman","mode":"kebun","parameters":{"day":12,"water":6,"light":7},"objective":"rawat-tanaman","hideAnswerUntilAttempt":true},"exam-STS-9-ipa#13":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"exam-STS-9-ipa#14":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"exam-STS-9-ipa#15":{"id":"smp-ohm","mode":"seri","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"exam-STS-9-ipa#16":{"id":"smp-ohm","mode":"paralel","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"exam-STS-9-ipa#18":{"id":"smp-ohm","mode":"seri","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"exam-STS-9-ipa#20":{"id":"smp-ohm","mode":"ohm","parameters":{"voltage":12,"resistance":15},"objective":"hitung-arus","hideAnswerUntilAttempt":true},"exam-SAS-1-matematika#3":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":52},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"exam-SAS-1-matematika#8":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-SAS-1-matematika#9":{"id":"paud-bentuk","mode":"AB","parameters":{"pattern":"AB","piece":"Bintang"},"objective":"lanjut-pola","hideAnswerUntilAttempt":true},"exam-SAS-1-matematika#10":{"id":"sd-nilai","mode":"nilai-tempat","parameters":{"number":234},"objective":"susun-bilangan","hideAnswerUntilAttempt":true},"exam-SAS-1-matematika#11":{"id":"paud-hitung","mode":"bagi","parameters":{"count":18,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-SAS-1-matematika#15":{"id":"paud-hitung","mode":"bagi","parameters":{"count":3,"groups":4},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-SAS-1-matematika#22":{"id":"paud-hitung","mode":"bagi","parameters":{"count":6,"groups":2},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-SAS-1-matematika#23":{"id":"paud-hitung","mode":"bagi","parameters":{"count":8,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-SAS-1-matematika#24":{"id":"paud-hitung","mode":"bagi","parameters":{"count":8,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-SAS-2-matematika#4":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-SAS-2-matematika#5":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-SAS-2-matematika#6":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-SAS-2-matematika#8":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":16,"minute":0,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-SAS-2-matematika#9":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-2-matematika#11":{"id":"paud-hitung","mode":"bagi","parameters":{"count":3,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-SAS-2-matematika#13":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-2-matematika#14":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":30},"objective":"struktur-bangun","hideAnswerUntilAttempt":true},"exam-SAS-2-matematika#16":{"id":"paud-hitung","mode":"bagi","parameters":{"count":18,"groups":3},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-SAS-2-matematika#18":{"id":"paud-bentuk","mode":"AB","parameters":{"pattern":"AB","piece":"Bintang"},"objective":"lanjut-pola","hideAnswerUntilAttempt":true},"exam-SAS-2-matematika#19":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":4},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-SAS-2-matematika#20":{"id":"smp-ruang","mode":"Limas 4","parameters":{"shape":"Limas 4","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-2-pendidikan-pancasila#13":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"exam-SAS-2-pendidikan-pancasila#22":{"id":"sd-budaya","mode":"Jawa Tengah","parameters":{"region":"Jawa Tengah"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"exam-SAS-2-pendidikan-pancasila#25":{"id":"sd-budaya","mode":"Sumatera Barat","parameters":{"region":"Sumatera Barat"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#1":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":3,"taken":2},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#2":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":8,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#3":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":10,"taken":9},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#5":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":3,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#6":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#7":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#8":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#9":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":3,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#10":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#11":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#12":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":45,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#14":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#15":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":12,"taken":5},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#19":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#22":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":9,"taken":5},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#24":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":8,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-SAS-3-matematika#25":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-SAS-3-ipas#2":{"id":"sd-wujud","mode":"gas","parameters":{"phase":"Gas","energy":9},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"exam-SAS-3-ipas#11":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"exam-SAS-3-ipas#15":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"exam-SAS-3-ipas#17":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":100,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"exam-SAS-3-ipas#23":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"exam-SAS-3-bahasa-inggris#11":{"id":"sd-jam","mode":"dwibahasa","parameters":{"hour":7,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-SAS-3-pendidikan-pancasila#21":{"id":"sd-budaya","mode":"Papua","parameters":{"region":"Papua"},"objective":"kenal-budaya","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#1":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#9":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#11":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#14":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#15":{"id":"sd-datar","mode":"Belah ketupat","parameters":{"shape":"Belah ketupat","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#17":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#18":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":5,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#20":{"id":"smp-ruang","mode":"Prisma 3","parameters":{"shape":"Prisma 3","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#21":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#24":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#26":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":5,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#27":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#29":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#30":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":11,"minute":40,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-SAS-4-matematika#33":{"id":"sd-datar","mode":"Trapesium","parameters":{"shape":"Trapesium","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-4-ipas#9":{"id":"sd-air","mode":"Pengembunan","parameters":{"stage":"Pengembunan"},"objective":"tahap-siklus-air","hideAnswerUntilAttempt":true},"exam-SAS-4-ipas#10":{"id":"sd-air","mode":"Pengembunan","parameters":{"stage":"Pengembunan"},"objective":"tahap-siklus-air","hideAnswerUntilAttempt":true},"exam-SAS-4-ipas#11":{"id":"sd-air","mode":"Hujan","parameters":{"stage":"Hujan"},"objective":"tahap-siklus-air","hideAnswerUntilAttempt":true},"exam-SAS-4-ipas#16":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-4-ipas#23":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"exam-SAS-4-ipas#24":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"exam-SAS-4-ipas#26":{"id":"sd-listrik","mode":"seri","parameters":{"wiring":"Seri","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"exam-SAS-4-ipas#27":{"id":"sd-listrik","mode":"seri","parameters":{"wiring":"Seri","power":"Tutup","bulb":"Utuh"},"objective":"uji-rangkaian","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#1":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":30},"objective":"struktur-bangun","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#2":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#3":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":30},"objective":"struktur-bangun","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#4":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":10,"height":12,"width":10,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#7":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#8":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#9":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#12":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":40},"objective":"jaring-bangun","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#13":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#14":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":500,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#17":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#19":{"id":"sd-jaring","mode":"Kubus","parameters":{"shape":"Kubus","width":8,"depth":5,"height":6,"fold":30},"objective":"struktur-bangun","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#21":{"id":"sd-datar","mode":"Trapesium","parameters":{"shape":"Trapesium","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#22":{"id":"sd-datar","mode":"Layang-layang","parameters":{"shape":"Layang-layang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#24":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#25":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#30":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":5,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#31":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#32":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":8,"taken":7},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#33":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#34":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":0,"y":0,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"exam-SAS-5-matematika#35":{"id":"smp-ruang","mode":"Limas 3","parameters":{"shape":"Limas 3","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#1":{"id":"sd-napas","mode":"Paru-paru","parameters":{"air":60,"zoom":"Paru-paru"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#2":{"id":"sd-indra","mode":"hidung","parameters":{"sense":"Hidung"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#3":{"id":"sd-napas","mode":"Alveolus","parameters":{"air":60,"zoom":"Alveolus"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#4":{"id":"sd-napas","mode":"Paru-paru","parameters":{"air":60,"zoom":"Paru-paru"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#5":{"id":"sd-cerna","mode":"Lambung","parameters":{"step":"Lambung"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#6":{"id":"sd-cerna","mode":"Mulut","parameters":{"step":"Mulut"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#7":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#9":{"id":"sd-cerna","mode":"Usus besar","parameters":{"step":"Usus besar"},"objective":"jalur-pencernaan","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#13":{"id":"sd-peta","mode":"Jawa","parameters":{"region":"Jawa"},"objective":"jelajah-wilayah","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#15":{"id":"sd-peta","mode":"Jawa","parameters":{"region":"Jawa"},"objective":"jelajah-wilayah","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#16":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":9,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#17":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":14,"minute":0,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#25":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#26":{"id":"sd-gizi","mode":"piring","parameters":{"staple":"Nasi","veg":"Bayam","protein":"Telur","fruit":"Jeruk"},"objective":"susun-gizi","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#27":{"id":"sd-gizi","mode":"piring","parameters":{"staple":"Nasi","veg":"Bayam","protein":"Telur","fruit":"Jeruk"},"objective":"susun-gizi","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#28":{"id":"sd-gizi","mode":"piring","parameters":{"staple":"Nasi","veg":"Bayam","protein":"Telur","fruit":"Jeruk"},"objective":"susun-gizi","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#32":{"id":"sd-napas","mode":"Paru-paru","parameters":{"air":60,"zoom":"Paru-paru"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"exam-SAS-5-ipas#33":{"id":"sd-gizi","mode":"piring","parameters":{"staple":"Nasi","veg":"Bayam","protein":"Telur","fruit":"Jeruk"},"objective":"susun-gizi","hideAnswerUntilAttempt":true},"exam-SAS-5-bahasa-inggris#9":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":9,"minute":0,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#1":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":14,"height":10,"width":14,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#2":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#3":{"id":"smp-ruang","mode":"Limas 4","parameters":{"shape":"Limas 4","radius":7,"height":18,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#4":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":7,"height":15,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#5":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#6":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#8":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#9":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":4,"y":3,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#10":{"id":"smp-koordinat","mode":"Refleksi Y","parameters":{"x":4,"y":3,"mode":"Refleksi Y"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#13":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#15":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#16":{"id":"smp-ruang","mode":"Bola","parameters":{"shape":"Bola","radius":3,"height":12,"width":3,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#17":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":3,"taken":2},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#18":{"id":"smp-ruang","mode":"Kubus","parameters":{"shape":"Kubus","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#19":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":14,"height":20,"width":14,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#21":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":400,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#22":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#25":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#27":{"id":"smp-ruang","mode":"Kubus","parameters":{"shape":"Kubus","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#28":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":2,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#30":{"id":"paud-hitung","mode":"bagi","parameters":{"count":2,"groups":1},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#31":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#32":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#33":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#34":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-SAS-6-matematika#35":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":1,"b":9,"rhs":30,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#1":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#3":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#4":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#6":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#7":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#8":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#9":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#10":{"id":"sd-surya","mode":"Mars","parameters":{"planet":"Mars","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#12":{"id":"sd-gerhana","mode":"Matahari","parameters":{"kind":"Matahari","offset":0},"objective":"posisi-gerhana","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#13":{"id":"sd-gerhana","mode":"Bulan","parameters":{"kind":"Bulan","offset":0},"objective":"posisi-gerhana","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#15":{"id":"sd-gravitasi","mode":"bandingkan","parameters":{"height":10,"time":0},"objective":"banding-gravitasi","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#19":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#26":{"id":"sd-napas","mode":"Paru-paru","parameters":{"air":60,"zoom":"Paru-paru"},"objective":"mekanisme-napas","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#28":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#29":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#31":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#32":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"exam-SAS-6-ipas#34":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"exam-SAS-7-matematika#8":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":500,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"exam-SAS-7-matematika#10":{"id":"sd-datar","mode":"Jajar genjang","parameters":{"shape":"Jajar genjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-7-matematika#11":{"id":"sd-datar","mode":"Layang-layang","parameters":{"shape":"Layang-layang","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-7-matematika#12":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-7-matematika#14":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-7-matematika#17":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":3,"minute":30,"format":"12 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-SAS-7-matematika#19":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-7-matematika#20":{"id":"sd-datar","mode":"Trapesium","parameters":{"shape":"Trapesium","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-7-matematika#21":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":200,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"exam-SAS-7-matematika#23":{"id":"sd-datar","mode":"Segi enam","parameters":{"shape":"Segi enam","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-7-matematika#29":{"id":"smp-aljabar","mode":"pertidaksamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-SAS-7-matematika#30":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-7-ipa#2":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-7-ipa#17":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"exam-SAS-7-ipa#25":{"id":"sd-surya","mode":"Bumi","parameters":{"planet":"Bumi","speed":2},"objective":"amati-orbit","hideAnswerUntilAttempt":true},"exam-SAS-7-ipa#30":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#1":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#3":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#4":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#5":{"id":"sd-datar","mode":"Lingkaran","parameters":{"shape":"Lingkaran","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#8":{"id":"smp-ruang","mode":"Kubus","parameters":{"shape":"Kubus","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#9":{"id":"smp-ruang","mode":"Kubus","parameters":{"shape":"Kubus","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#11":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#12":{"id":"smp-ruang","mode":"Prisma 3","parameters":{"shape":"Prisma 3","radius":7,"height":15,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#14":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#15":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#16":{"id":"smp-peluang","mode":"Koin","parameters":{"kind":"Koin","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#19":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#20":{"id":"smp-ruang","mode":"Kubus","parameters":{"shape":"Kubus","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#21":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#22":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#24":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#25":{"id":"smp-ruang","mode":"Prisma 5","parameters":{"shape":"Prisma 5","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#27":{"id":"smp-ruang","mode":"Prisma 3","parameters":{"shape":"Prisma 3","radius":7,"height":10,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#28":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#29":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-8-matematika#30":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#1":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#2":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":100,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#3":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#4":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":200,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#5":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#6":{"id":"smp-bunyi","mode":"gelombang","parameters":{"frequency":440,"amplitude":55},"objective":"karakter-gelombang","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#7":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#8":{"id":"smp-optik","mode":"Cermin datar","parameters":{"mode":"Cermin datar","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#9":{"id":"smp-optik","mode":"Lensa cembung","parameters":{"mode":"Lensa cembung","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#10":{"id":"smp-optik","mode":"Lensa cembung","parameters":{"mode":"Lensa cembung","angle":35,"focus":80},"objective":"jalur-sinar","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#15":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#17":{"id":"smp-asam-basa","mode":"uji-ph","parameters":{"ph":4,"drop":3},"objective":"identifikasi-ph","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#20":{"id":"smp-jantung","mode":"nadi","parameters":{"bpm":90},"objective":"amati-detak","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#25":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":100,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#27":{"id":"sd-wujud","mode":"padat","parameters":{"phase":"Padat","energy":2},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"exam-SAS-8-ipa#29":{"id":"sd-wujud","mode":"cair","parameters":{"phase":"Cair","energy":5},"objective":"amati-wujud","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#1":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#2":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":10,"height":15,"width":10,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#3":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":6,"height":8,"width":6,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#4":{"id":"smp-ruang","mode":"Bola","parameters":{"shape":"Bola","radius":20,"height":12,"width":20,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#6":{"id":"smp-ruang","mode":"Setengah bola","parameters":{"shape":"Setengah bola","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#7":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":7,"height":18,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#8":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":5,"height":12,"width":5,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#9":{"id":"smp-ruang","mode":"Bola","parameters":{"shape":"Bola","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#11":{"id":"sd-datar","mode":"Persegi panjang","parameters":{"shape":"Persegi panjang","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#12":{"id":"smp-peluang","mode":"Koin","parameters":{"kind":"Koin","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#13":{"id":"smp-peluang","mode":"Koin","parameters":{"kind":"Koin","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#14":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#15":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#16":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":14,"height":12,"width":14,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#20":{"id":"smp-ruang","mode":"Bola","parameters":{"shape":"Bola","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#24":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#26":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":7,"height":10,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#27":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#28":{"id":"sd-datar","mode":"Persegi","parameters":{"shape":"Persegi","width":10,"height":7,"x":4},"objective":"keliling-datar","hideAnswerUntilAttempt":true},"exam-SAS-9-matematika#30":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-SAS-9-ipa#1":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"exam-SAS-9-ipa#2":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"exam-SAS-9-ipa#4":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"exam-SAS-9-ipa#8":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"exam-SAS-9-ipa#18":{"id":"sd-indra","mode":"kulit","parameters":{"sense":"Kulit"},"objective":"fungsi-indra","hideAnswerUntilAttempt":true},"exam-SAS-9-ipa#23":{"id":"sd-ekosistem","mode":"rantai","parameters":{"step":2},"objective":"alur-energi","hideAnswerUntilAttempt":true},"exam-SAS-9-ipa#30":{"id":"sd-magnet","mode":"kutub","parameters":{"poles":"U–S","distance":45},"objective":"interaksi-kutub","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#4":{"id":"sd-jam","mode":"baca-jam","parameters":{"hour":18,"minute":10,"format":"24 jam"},"objective":"baca-waktu","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#5":{"id":"paud-hitung","mode":"bagi","parameters":{"count":20,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#6":{"id":"paud-hitung","mode":"bagi","parameters":{"count":3,"groups":5},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#7":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#8":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":100,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#9":{"id":"smp-ruang","mode":"Balok","parameters":{"shape":"Balok","radius":20,"height":30,"width":20,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#12":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#13":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#15":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#17":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":1},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#18":{"id":"smp-ruang","mode":"Kubus","parameters":{"shape":"Kubus","radius":7,"height":12,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#23":{"id":"smp-koordinat","mode":"Refleksi X","parameters":{"x":2,"y":3,"mode":"Refleksi X"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#25":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":100,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#27":{"id":"sd-pecahan","mode":"pecahan","parameters":{"parts":4,"taken":3},"objective":"banding-pecahan","hideAnswerUntilAttempt":true},"exam-TKA-6-matematika#28":{"id":"smp-ruang","mode":"Tabung","parameters":{"shape":"Tabung","radius":7,"height":20,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#3":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#6":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":5,"b":9,"rhs":1,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#8":{"id":"sd-datar","mode":"Segitiga","parameters":{"shape":"Segitiga","width":10,"height":7,"x":4},"objective":"luas-datar","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#9":{"id":"smp-koordinat","mode":"Translasi kanan 1","parameters":{"x":4,"y":3,"mode":"Translasi kanan 1"},"objective":"transformasi-titik","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#11":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":7,"height":24,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#12":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#13":{"id":"smp-statistik","mode":"diagram","parameters":{"a":6,"b":12,"c":8,"d":15,"e":9},"objective":"analisis-data","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#14":{"id":"smp-peluang","mode":"Dadu","parameters":{"kind":"Dadu","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#16":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#19":{"id":"paud-hitung","mode":"bagi","parameters":{"count":5,"groups":3},"objective":"operasi-hitung","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#21":{"id":"smp-ruang","mode":"Kerucut","parameters":{"shape":"Kerucut","radius":7,"height":30,"width":7,"depth":6,"piMode":"22/7","fold":0,"fill":0},"objective":"volume","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#23":{"id":"smp-aljabar","mode":"pertidaksamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#26":{"id":"smp-ruang","mode":"Bola","parameters":{"shape":"Bola","radius":10,"height":12,"width":10,"depth":6,"piMode":"3,14","fold":0,"fill":0},"objective":"luas-permukaan","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#28":{"id":"smp-peluang","mode":"Koin","parameters":{"kind":"Koin","face":1},"objective":"peluang-eksperimen","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#29":{"id":"smp-denah","mode":"Denah","parameters":{"view":"Denah","width":8,"depth":5,"scale":100,"x":60,"y":50},"objective":"skala-denah","hideAnswerUntilAttempt":true},"exam-TKA-9-matematika#30":{"id":"smp-aljabar","mode":"persamaan","parameters":{"a":2,"b":3,"rhs":11,"x":1},"objective":"selesaikan-x","hideAnswerUntilAttempt":true}};
+if (typeof globalThis !== "undefined") globalThis.LAB_QUESTION_MAP_210 = LAB_QUESTION_MAP_210;
+
+// js/labData210.js
+// Mesin rumus, konversi, data materi terverifikasi, alias migrasi, dan 135 tantangan (45 Lab × 3)
+// Bintang Kelas v2.1 — Laboratorium Koko. Tanpa import eksternal, aman di Node & bundle browser.
+(() => {
+  'use strict';
+
+  const gcd210 = (a, b) => {
+    a = Math.abs(Math.round(a));
+    b = Math.abs(Math.round(b));
+    while (b) {
+      const t = b;
+      b = a % b;
+      a = t;
+    }
+    return a || 1;
+  };
+
+  function simplifyFrac210(num, den) {
+    if (!Number.isFinite(num) || !Number.isFinite(den) || den === 0) return { n: 0, d: 1, exactDecimal: true };
+    const sign = num * den < 0 ? -1 : 1;
+    let a = Math.abs(num);
+    let b = Math.abs(den);
+    let scale = 1;
+    while (
+      scale < 1e6 &&
+      (Math.abs(a * scale - Math.round(a * scale)) > 1e-9 || Math.abs(b * scale - Math.round(b * scale)) > 1e-9)
+    ) {
+      scale *= 10;
+    }
+    a = Math.round(a * scale);
+    b = Math.round(b * scale);
+    if (b === 0) return { n: 0, d: 1, exactDecimal: true };
+    const g = gcd210(a, b);
+    const n = sign * Math.round(a / g);
+    const d = Math.round(b / g);
+    let tmp = d;
+    while (tmp % 2 === 0) tmp /= 2;
+    while (tmp % 5 === 0) tmp /= 5;
+    return { n, d, exactDecimal: tmp === 1 };
+  }
+
+  function fmtNum210(val, maxDec = 2, fixed = false) {
+    if (!Number.isFinite(val)) return '0';
+    const clean = Math.abs(val) < 1e-10 ? 0 : val;
+    if (fixed) {
+      return clean.toLocaleString('id-ID', { minimumFractionDigits: maxDec, maximumFractionDigits: maxDec });
+    }
+    return Number(clean.toFixed(maxDec)).toLocaleString('id-ID', { maximumFractionDigits: maxDec });
+  }
+
+  // Format angka rasional dengan penanda '=' bila eksak dan '≈' bila dibulatkan
+  function fmtRational210(num, den, maxDec = 4) {
+    const { n, d, exactDecimal } = simplifyFrac210(num, den);
+    const val = n / d;
+    if (Number.isInteger(val)) return { sign: '=', text: val.toLocaleString('id-ID'), val, n, d, exact: true };
+    const rounded = Number(val.toFixed(maxDec));
+    const isExact = exactDecimal && Math.abs(val - rounded) < 1e-12;
+    return {
+      sign: isExact ? '=' : '≈',
+      text: rounded.toLocaleString('id-ID', { maximumFractionDigits: maxDec }),
+      val,
+      n,
+      d,
+      exact: isExact,
+    };
+  }
+
+  // =========================================================================
+  // 1. ALIAS & MIGRASI ID LAB LAMA -> 45 LAB KANONIKAL
+  // =========================================================================
+  const LAB_ALIASES_210 = {
+    jam: 'sd-jam',
+    magnet: 'sd-magnet',
+    listrik: 'sd-listrik',
+    pecahan: 'sd-pecahan',
+    blok: 'sd-nilai',
+    gerhana: 'sd-gerhana',
+    'paud-campur-warna': 'paud-warna',
+    'paud-bentuk-pola': 'paud-bentuk',
+    'paud-timbang-benda': 'paud-timbang',
+    'paud-jam-harian': 'paud-jam',
+    'paud-coba-magnet': 'paud-magnet',
+    'sd-jaring-jaring': 'sd-jaring',
+    'sd-nilai-tempat': 'sd-nilai',
+    'sd-rantai-makanan': 'sd-ekosistem',
+    'sd-jatuh-bebas': 'sd-gravitasi',
+    'smp-geometri': 'smp-ruang',
+    'smp-skala-denah': 'smp-denah',
+    'smp-detak-jantung': 'smp-jantung',
+    'smp-energi-tubuh': 'smp-energi',
+    'smp-tuas-gaya': 'smp-tuas',
+    'smp-hukum-ohm': 'smp-ohm',
+    'smp-detektif': 'smp-forensik-detektif',
+  };
+
+  const LAB_SPLITS_210 = {
+    'sd-pecahan-dapur': {
+      title: 'Pecahan dan Takaran Dapur',
+      options: ['sd-pecahan', 'sd-takaran'],
+      pick: (q) => (/liter|ml|resep|takaran|sendok|gelas ukur/i.test(q) ? 'sd-takaran' : /kue|pecahan|pembilang|penyebut|\d+\/\d+/i.test(q) ? 'sd-pecahan' : null),
+    },
+    'sd-bangun-ruang': {
+      title: 'Nilai Tempat dan Jaring-Jaring Bangun Ruang',
+      options: ['sd-nilai', 'sd-jaring'],
+      pick: (q) => (/jaring|kubus|balok|lipat|rusuk|titik sudut/i.test(q) && !/nilai tempat/i.test(q) ? 'sd-jaring' : /nilai tempat|ratusan|puluhan|satuan|ribuan/i.test(q) ? 'sd-nilai' : null),
+    },
+    'sd-alam-ekosistem': {
+      title: 'Gerhana, Gravitasi, dan Rantai Makanan',
+      options: ['sd-gerhana', 'sd-gravitasi', 'sd-ekosistem'],
+      pick: (q) => (/rantai|konsumen|produsen|ekosistem/i.test(q) ? 'sd-ekosistem' : /gravitasi|jatuh/i.test(q) ? 'sd-gravitasi' : /gerhana|bulan|matahari/i.test(q) ? 'sd-gerhana' : null),
+    },
+    'sd-gizi-indera': {
+      title: 'Gizi, Pancaindra, dan Kebiasaan Sehat',
+      options: ['sd-gizi', 'sd-indra', 'sd-sehat'],
+      pick: (q) => (/cuci tangan|gosok gigi|kebersihan|sehat/i.test(q) ? 'sd-sehat' : /indera|indra|mata|telinga|hidung|lidah|kulit|tekstur/i.test(q) ? 'sd-indra' : /gizi|piring|makanan|lauk|sayur|buah/i.test(q) ? 'sd-gizi' : null),
+    },
+    'smp-geometri-skala': {
+      title: 'Geometri 3D dan Studio Denah',
+      options: ['smp-ruang', 'smp-denah'],
+      pick: (q) => (/denah|skala|peta|ruang kelas/i.test(q) ? 'smp-denah' : /tabung|kerucut|bola|prisma|limas|kubus|balok|volume|luas permukaan/i.test(q) ? 'smp-ruang' : null),
+    },
+    'smp-jantung-kalori': {
+      title: 'Detak Jantung dan Energi Tubuh',
+      options: ['smp-jantung', 'smp-energi'],
+      pick: (q) => (/kalori|kkal|energi|neraca/i.test(q) ? 'smp-energi' : /jantung|nadi|bpm|detak/i.test(q) ? 'smp-jantung' : null),
+    },
+    'smp-fisika-kuantitatif': {
+      title: 'Tuas, Momen Gaya, dan Hukum Ohm',
+      options: ['smp-tuas', 'smp-ohm'],
+      pick: (q) => (/ohm|volt|arus|hambatan|seri|paralel|ampere/i.test(q) ? 'smp-ohm' : /tuas|pengungkit|momen|tumpu|lengan/i.test(q) ? 'smp-tuas' : null),
+    },
+  };
+
+  function getCatalogLab210(id) {
+    const labs = globalThis.KokoLab210?.labs || [];
+    return labs.find((l) => l.id === id) || null;
+  }
+
+  function resolveLabAlias210(rawId, hintText = '') {
+    const clean = String(rawId || '').trim().toLowerCase();
+    if (!clean) return { canonical: null, ambiguous: null, migratedFrom: null };
+    if (getCatalogLab210(clean)) return { canonical: clean, ambiguous: null, migratedFrom: null };
+    if (Object.hasOwn(LAB_ALIASES_210, clean)) {
+      return { canonical: LAB_ALIASES_210[clean], ambiguous: null, migratedFrom: clean };
+    }
+    if (Object.hasOwn(LAB_SPLITS_210, clean)) {
+      const split = LAB_SPLITS_210[clean];
+      const picked = hintText ? split.pick(hintText) : null;
+      if (picked) return { canonical: picked, ambiguous: null, migratedFrom: clean };
+      return { canonical: null, ambiguous: { legacyId: clean, title: split.title, options: split.options }, migratedFrom: clean };
+    }
+    return { canonical: null, ambiguous: null, migratedFrom: null };
+  }
+
+  // =========================================================================
+  // 2. JAM DUA BAHASA 00–59 & DURASI LEWAT TENGAH MALAM
+  // =========================================================================
+  const ID_NUMS = [
+    'nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan',
+    'sepuluh', 'sebelas', 'dua belas', 'tiga belas', 'empat belas', 'lima belas', 'enam belas',
+    'tujuh belas', 'delapan belas', 'sembilan belas', 'dua puluh', 'dua puluh satu',
+    'dua puluh dua', 'dua puluh tiga', 'dua puluh empat', 'dua puluh lima', 'dua puluh enam',
+    'dua puluh tujuh', 'dua puluh delapan', 'dua puluh sembilan', 'tiga puluh',
+  ];
+  const EN_NUMS = [
+    'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+    'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
+    'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two',
+    'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six', 'twenty-seven',
+    'twenty-eight', 'twenty-nine', 'thirty',
+  ];
+
+  const capFirst = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
+
+  function formatTime210(hour, minute, format = '24 jam') {
+    const h24 = ((Math.round(Number(hour) || 0) % 24) + 24) % 24;
+    const m = ((Math.round(Number(minute) || 0) % 60) + 60) % 60;
+    const h12 = h24 % 12 || 12;
+    const next12 = (h12 % 12) + 1;
+    const pad = (v) => String(v).padStart(2, '0');
+    const periodId = h24 < 4 ? 'dini hari' : h24 < 11 ? 'pagi' : h24 < 15 ? 'siang' : h24 < 18 ? 'sore' : 'malam';
+    const digital24 = `${pad(h24)}.${pad(m)}`;
+    const digital12 = `${pad(h12)}:${pad(m)} ${h24 < 12 ? 'AM' : 'PM'}`;
+
+    let idNatural = '';
+    if (m === 0) idNatural = `Pukul ${ID_NUMS[h12]} tepat`;
+    else if (m === 15) idNatural = `Pukul ${ID_NUMS[h12]} lewat seperempat`;
+    else if (m === 30) idNatural = `Setengah ${ID_NUMS[next12]}`;
+    else if (m === 45) idNatural = `Pukul ${ID_NUMS[next12]} kurang seperempat`;
+    else if (m < 30) idNatural = `Pukul ${ID_NUMS[h12]} lewat ${ID_NUMS[m]} menit`;
+    else idNatural = `Pukul ${ID_NUMS[next12]} kurang ${ID_NUMS[60 - m]} menit`;
+
+    const idFormal = m === 0 ? `Pukul ${h24} tepat (${periodId})` : `Pukul ${pad(h24)}.${pad(m)} (${periodId})`;
+
+    let enNatural = '';
+    if (m === 0) enNatural = `${capFirst(EN_NUMS[h12])} o’clock`;
+    else if (m === 15) enNatural = `A quarter past ${EN_NUMS[h12]}`;
+    else if (m === 30) enNatural = `Half past ${EN_NUMS[h12]}`;
+    else if (m === 45) enNatural = `A quarter to ${EN_NUMS[next12]}`;
+    else if (m < 30) {
+      const unit = m === 1 ? 'minute' : 'minutes';
+      enNatural = `${capFirst(EN_NUMS[m])} ${unit} past ${EN_NUMS[h12]}`;
+    } else {
+      const rem = 60 - m;
+      const unit = rem === 1 ? 'minute' : 'minutes';
+      enNatural = `${capFirst(EN_NUMS[rem])} ${unit} to ${EN_NUMS[next12]}`;
+    }
+
+    return {
+      h24,
+      h12,
+      m,
+      digital: format === '12 jam' ? digital12 : digital24,
+      digital24,
+      digital12,
+      periodId,
+      idNatural,
+      idFormal,
+      enNatural,
+      hourAngle: (h12 % 12) * 30 + m * 0.5,
+      minuteAngle: m * 6,
+    };
+  }
+
+  function durationAcrossMidnight210(h1, m1, h2, m2) {
+    const start = ((Math.round(h1) % 24) + 24) % 24 * 60 + (((Math.round(m1) % 60) + 60) % 60);
+    const end = ((Math.round(h2) % 24) + 24) % 24 * 60 + (((Math.round(m2) % 60) + 60) % 60);
+    const crossesMidnight = end < start;
+    const totalMinutes = crossesMidnight ? 1440 - start + end : end - start;
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    const text =
+      hours && minutes
+        ? `${hours} jam ${minutes} menit`
+        : hours
+          ? `${hours} jam`
+          : `${minutes} menit`;
+    return { totalMinutes, hours, minutes, crossesMidnight, text };
+  }
+
+  // =========================================================================
+  // 3. GEOMETRI 3D (15 BANGUN + 6 EKSPERIMEN LANJUTAN + π 3,14 / 22/7)
+  // =========================================================================
+  function getPi210(piMode) {
+    const is227 = piMode === '22/7';
+    return {
+      mode: is227 ? '22/7' : '3,14',
+      val: is227 ? 22 / 7 : 3.14,
+      label: is227 ? '22/7' : '3,14',
+    };
+  }
+
+  function regularPolyAreaAndPerim(n, circumR) {
+    // Alas segi-n beraturan dengan jari-jari lingkaran luar R (cocok dengan space.js!)
+    const side = 2 * circumR * Math.sin(Math.PI / n);
+    const apothem = circumR * Math.cos(Math.PI / n);
+    const perim = n * side;
+    const area = 0.5 * perim * apothem;
+    return { side, apothem, perim, area };
+  }
+
+  function computeSingleSolid210(shape, params, extra = {}) {
+    const pi = getPi210(params.piMode);
+    const r = Math.max(0.5, Number(params.radius) || 7);
+    const h = Math.max(0.5, Number(params.height) || 20);
+    const w = Math.max(0.5, Number(params.width) || 12);
+    const d = Math.max(0.5, Number(params.depth) || 8);
+    const inner = Math.min(r - 0.5, Math.max(0.5, Number(params.inner) || 3));
+    const prismBaseMode = extra.prismBaseMode || params.prismBaseMode || 'beraturan';
+    const triH = Math.max(1, Number(extra.triHeight ?? params.triHeight) || 6);
+
+    let area = 0;
+    let volume = 0;
+    let baseArea = 0;
+    let notes = [];
+    let steps = [];
+    let usesPi = false;
+    let heightRef = h;
+
+    if (shape === 'Tabung') {
+      usesPi = true;
+      baseArea = pi.val * r * r;
+      area = 2 * pi.val * r * (r + h);
+      volume = pi.val * r * r * h;
+      steps = [
+        `L = 2 × π × r × (r + t) ≈ 2 × ${pi.label} × ${fmtNum210(r)} × (${fmtNum210(r)} + ${fmtNum210(h)}) = ${fmtNum210(area, 2)} cm²`,
+        `V = π × r² × t ≈ ${pi.label} × ${fmtNum210(r)}² × ${fmtNum210(h)} = ${fmtNum210(volume, 2)} cm³`,
+      ];
+      if (r % 7 === 0 && pi.mode === '3,14') {
+        notes.push('Jari-jari kelipatan 7. Coba pilih π = 22/7 agar hasilnya bulat lebih mudah dihitung!');
+      }
+    } else if (shape === 'Kerucut') {
+      usesPi = true;
+      const s = Math.hypot(r, h);
+      baseArea = pi.val * r * r;
+      area = pi.val * r * (r + s);
+      volume = (1 / 3) * pi.val * r * r * h;
+      steps = [
+        `Garis pelukis s = √(r² + t²) = √(${fmtNum210(r)}² + ${fmtNum210(h)}²) ≈ ${fmtNum210(s, 2)} cm`,
+        `L = π × r × (r + s) ≈ ${fmtNum210(area, 2)} cm²`,
+        `V = ⅓ × π × r² × t ≈ ${fmtNum210(volume, 2)} cm³`,
+      ];
+    } else if (shape === 'Bola') {
+      usesPi = true;
+      heightRef = 2 * r;
+      baseArea = pi.val * r * r;
+      area = 4 * pi.val * r * r;
+      volume = (4 / 3) * pi.val * r * r * r;
+      steps = [
+        `L = 4 × π × r² ≈ 4 × ${pi.label} × ${fmtNum210(r)}² = ${fmtNum210(area, 2)} cm²`,
+        `V = ⁴⁄₃ × π × r³ ≈ ⁴⁄₃ × ${pi.label} × ${fmtNum210(r)}³ ≈ ${fmtNum210(volume, 2)} cm³`,
+      ];
+      notes.push('Bola menggunakan irisan lintang karena tidak memiliki jaring-jaring datar tanpa distorsi.');
+    } else if (shape === 'Setengah bola') {
+      usesPi = true;
+      heightRef = r;
+      baseArea = pi.val * r * r;
+      const areaPejal = 3 * pi.val * r * r;
+      const areaTanpaAlas = 2 * pi.val * r * r;
+      area = areaPejal;
+      volume = (2 / 3) * pi.val * r * r * r;
+      steps = [
+        `L permukaan pejal (dengan alas) = 3 × π × r² ≈ ${fmtNum210(areaPejal, 2)} cm²`,
+        `L lengkung (tanpa alas) = 2 × π × r² ≈ ${fmtNum210(areaTanpaAlas, 2)} cm²`,
+        `V = ⅔ × π × r³ ≈ ${fmtNum210(volume, 2)} cm³`,
+      ];
+    } else if (shape === 'Kubus') {
+      // Kubus memakai field width sesuai catalog.js & space.js
+      heightRef = w;
+      baseArea = w * w;
+      area = 6 * w * w;
+      volume = w * w * w;
+      const diagRuang = w * Math.sqrt(3);
+      steps = [
+        `Rusuk s = ${fmtNum210(w)} cm (6 sisi, 12 rusuk, 8 titik sudut)`,
+        `L = 6 × s² = 6 × ${fmtNum210(w)}² = ${fmtNum210(area, 2)} cm²`,
+        `V = s³ = ${fmtNum210(w)}³ = ${fmtNum210(volume, 2)} cm³ · Diagonal ruang ≈ ${fmtNum210(diagRuang, 2)} cm`,
+      ];
+    } else if (shape === 'Balok') {
+      baseArea = w * d;
+      area = 2 * (w * d + w * h + d * h);
+      volume = w * d * h;
+      steps = [
+        `Ukuran p = ${fmtNum210(w)} cm, l = ${fmtNum210(d)} cm, t = ${fmtNum210(h)} cm`,
+        `L = 2 × (p×l + p×t + l×t) = ${fmtNum210(area, 2)} cm²`,
+        `V = p × l × t = ${fmtNum210(volume, 2)} cm³`,
+      ];
+    } else if (shape === 'Prisma 3' && prismBaseMode === 'siku-siku') {
+      // Varian eksplisit prisma segitiga siku-siku (alas = r, tinggi segitiga = triH)
+      const hyp = Math.hypot(r, triH);
+      baseArea = (r * triH) / 2;
+      const perim = r + triH + hyp;
+      area = 2 * baseArea + perim * h;
+      volume = baseArea * h;
+      steps = [
+        `Varian alas segitiga siku-siku: a = ${fmtNum210(r)} cm, t_segitiga = ${fmtNum210(triH)} cm, sisi miring ≈ ${fmtNum210(hyp, 2)} cm`,
+        `L_alas = ½ × a × t_segitiga = ${fmtNum210(baseArea, 2)} cm²`,
+        `L = 2 × L_alas + K_alas × t_prisma ≈ ${fmtNum210(area, 2)} cm² · V = L_alas × t_prisma = ${fmtNum210(volume, 2)} cm³`,
+      ];
+    } else if (shape.startsWith('Prisma ')) {
+      const n = Number(shape.split(' ')[1]) || 3;
+      const poly = regularPolyAreaAndPerim(n, r);
+      baseArea = poly.area;
+      area = 2 * baseArea + poly.perim * h;
+      volume = baseArea * h;
+      steps = [
+        `Alas segi-${n} beraturan dengan jari-jari lingkaran luar R = ${fmtNum210(r)} cm (sisi a ≈ ${fmtNum210(poly.side, 2)} cm)`,
+        `L_alas ≈ ${fmtNum210(baseArea, 2)} cm² · Keliling alas ≈ ${fmtNum210(poly.perim, 2)} cm`,
+        `L = 2 × L_alas + K_alas × t ≈ ${fmtNum210(area, 2)} cm² · V = L_alas × t ≈ ${fmtNum210(volume, 2)} cm³`,
+      ];
+    } else if (shape.startsWith('Limas ')) {
+      const n = Number(shape.split(' ')[1]) || 4;
+      const poly = regularPolyAreaAndPerim(n, r);
+      const slant = Math.hypot(h, poly.apothem);
+      baseArea = poly.area;
+      const lateral = 0.5 * poly.perim * slant;
+      area = baseArea + lateral;
+      volume = (1 / 3) * baseArea * h;
+      steps = [
+        `Alas segi-${n} beraturan (R = ${fmtNum210(r)} cm, sisi a ≈ ${fmtNum210(poly.side, 2)} cm, apotema ≈ ${fmtNum210(poly.apothem, 2)} cm)`,
+        `Tinggi sisi tegak s_tegak = √(t² + apotema²) ≈ ${fmtNum210(slant, 2)} cm`,
+        `L = L_alas + L_sisi tegak ≈ ${fmtNum210(area, 2)} cm² · V = ⅓ × L_alas × t ≈ ${fmtNum210(volume, 2)} cm³`,
+      ];
+    } else if (shape === 'Kerucut terpancung') {
+      usesPi = true;
+      const R = r;
+      const r2 = inner;
+      const s = Math.hypot(h, R - r2);
+      baseArea = pi.val * R * R;
+      area = pi.val * (R * R + r2 * r2 + (R + r2) * s);
+      volume = (1 / 3) * pi.val * h * (R * R + R * r2 + r2 * r2);
+      steps = [
+        `R = ${fmtNum210(R)} cm, r₂ = ${fmtNum210(r2)} cm (r₂ < R), t = ${fmtNum210(h)} cm, s = √(t² + (R − r₂)²) ≈ ${fmtNum210(s, 2)} cm`,
+        `L = π × (R² + r₂² + (R + r₂) × s) ≈ ${fmtNum210(area, 2)} cm²`,
+        `V = ⅓ × π × t × (R² + R×r₂ + r₂²) ≈ ${fmtNum210(volume, 2)} cm³`,
+      ];
+    } else if (shape === 'Tabung berongga') {
+      usesPi = true;
+      const R = r;
+      const r2 = inner;
+      baseArea = pi.val * (R * R - r2 * r2);
+      area = 2 * baseArea + 2 * pi.val * (R + r2) * h;
+      volume = baseArea * h;
+      steps = [
+        `Radius luar R = ${fmtNum210(R)} cm, radius lubang r₂ = ${fmtNum210(r2)} cm (r₂ < R), t = ${fmtNum210(h)} cm`,
+        `L_cincin = π × (R² − r₂²) ≈ ${fmtNum210(baseArea, 2)} cm²`,
+        `L = 2 × L_cincin + 2 × π × (R + r₂) × t ≈ ${fmtNum210(area, 2)} cm² · V = L_cincin × t ≈ ${fmtNum210(volume, 2)} cm³`,
+      ];
+    }
+
+    return { shape, area, volume, baseArea, heightRef, usesPi, pi, steps, notes };
+  }
+
+  // Hitung volume parsial berdasarkan % KETINGGIAN (fill dalam 0..100%)
+  function partialVolumeAtHeightRatio210(shape, params, ratio, single) {
+    const f = Math.max(0, Math.min(1, ratio));
+    if (f <= 0) return 0;
+    if (f >= 1) return single.volume;
+    const pi = getPi210(params.piMode).val;
+    const r = Math.max(0.5, Number(params.radius) || 7);
+    const h = Math.max(0.5, Number(params.height) || 20);
+    const inner = Math.min(r - 0.5, Math.max(0.5, Number(params.inner) || 3));
+    if (shape === 'Kerucut') {
+      // Dari alas menuju puncak: sisa kerucut atas punya rasio tinggi (1 - f)
+      return single.volume * (1 - Math.pow(1 - f, 3));
+    }
+    if (shape.startsWith('Limas ')) {
+      return single.volume * (1 - Math.pow(1 - f, 3));
+    }
+    if (shape === 'Kerucut terpancung') {
+      const hFill = h * f;
+      const rTop = r + (inner - r) * f;
+      return (1 / 3) * pi * hFill * (r * r + r * rTop + rTop * rTop);
+    }
+    if (shape === 'Bola') {
+      const y = 2 * r * f;
+      return (pi * y * y * (3 * r - y)) / 3;
+    }
+    if (shape === 'Setengah bola') {
+      const y = r * f;
+      // Dari bidang datar (y=0) naik ke puncak (y=r): integral pi*(r^2 - u^2) du dari 0..y
+      return pi * (r * r * y - (y * y * y) / 3);
+    }
+    // Prisma, Kubus, Balok, Tabung: luas penampang seragam -> linear terhadap tinggi
+    return single.volume * f;
+  }
+
+  function crossSectionAreaAtRatio210(shape, params, ratio, single) {
+    const f = Math.max(0.01, Math.min(0.99, ratio));
+    const pi = getPi210(params.piMode).val;
+    const r = Math.max(0.5, Number(params.radius) || 7);
+    const inner = Math.min(r - 0.5, Math.max(0.5, Number(params.inner) || 3));
+    if (shape === 'Kerucut' || shape.startsWith('Limas ')) return single.baseArea * Math.pow(1 - f, 2);
+    if (shape === 'Kerucut terpancung') {
+      const rk = r + (inner - r) * f;
+      return pi * rk * rk;
+    }
+    if (shape === 'Bola') {
+      const y = (2 * f - 1) * r;
+      return pi * Math.max(0, r * r - y * y);
+    }
+    if (shape === 'Setengah bola') {
+      const y = f * r;
+      return pi * Math.max(0, r * r - y * y);
+    }
+    return single.baseArea;
+  }
+
+  function computeGeometry3D210(state, extra = {}) {
+    const exp = state.experiment || 'Model';
+    const shape = exp === 'Berlubang' ? 'Tabung berongga' : exp === 'Gabungan' ? 'Tabung' : state.shape || 'Tabung';
+    const base = computeSingleSolid210(shape, state, extra);
+    const pi = base.pi;
+    const r = Math.max(0.5, Number(state.radius) || 7);
+    const h = Math.max(0.5, Number(state.height) || 20);
+    const metrics = [];
+    const steps = [...base.steps];
+    const notes = [...base.notes];
+
+    if (exp === 'Gabungan') {
+      // Sesuai kontrak Codex: Gabungan = Tabung (r, t) + Kerucut di atas dengan tinggi = r
+      const coneH = r;
+      const coneS = Math.hypot(r, coneH);
+      const vTab = pi.val * r * r * h;
+      const vKer = (1 / 3) * pi.val * r * r * coneH;
+      const vTot = vTab + vKer;
+      const lTot = pi.val * r * r + 2 * pi.val * r * h + pi.val * r * coneS;
+      metrics.push(
+        { label: 'Volume gabungan', value: `${fmtNum210(vTot, 2)} cm³` },
+        { label: 'Luas permukaan luar', value: `${fmtNum210(lTot, 2)} cm²` },
+        { label: 'Kapasitas', value: `${fmtNum210(vTot / 1000, 3)} L` },
+      );
+      steps.length = 0;
+      steps.push(
+        `Tabung (r = ${fmtNum210(r)} cm, t = ${fmtNum210(h)} cm): V₁ ≈ ${fmtNum210(vTab, 2)} cm³`,
+        `Kerucut atap (r = ${fmtNum210(r)} cm, t_kerucut = r = ${fmtNum210(coneH)} cm, s ≈ ${fmtNum210(coneS, 2)} cm): V₂ ≈ ${fmtNum210(vKer, 2)} cm³`,
+        `V_total = V₁ + V₂ ≈ ${fmtNum210(vTot, 2)} cm³ · L_luar = L_alas + L_selimut tabung + L_selimut kerucut ≈ ${fmtNum210(lTot, 2)} cm²`,
+      );
+    } else if (exp === 'Perbandingan') {
+      const otherShape = state.other || 'Kerucut';
+      const other = computeSingleSolid210(otherShape, state, extra);
+      const ratio = other.volume > 0 ? base.volume / other.volume : 0;
+      metrics.push(
+        { label: `Volume ${shape}`, value: `${fmtNum210(base.volume, 2)} cm³` },
+        { label: `Volume ${otherShape}`, value: `${fmtNum210(other.volume, 2)} cm³` },
+        { label: 'Rasio volume', value: `${fmtNum210(ratio, 2)} ×` },
+      );
+      steps.push(
+        `Pembanding ${otherShape}: V₂ ≈ ${fmtNum210(other.volume, 2)} cm³`,
+        `Perbandingan asli V₁ ÷ V₂ ≈ ${fmtNum210(ratio, 2)} (dihitung dari dimensi sebenarnya, bukan skala bingkai).`,
+      );
+    } else if (exp === 'Pemotongan' || exp === 'Irisan') {
+      const secPct = Math.max(1, Math.min(99, Number(state.section) || 50));
+      const secRatio = secPct / 100;
+      const cutArea = crossSectionAreaAtRatio210(shape, state, secRatio, base);
+      const bottomVol = partialVolumeAtHeightRatio210(shape, state, secRatio, base);
+      const topVol = Math.max(0, base.volume - bottomVol);
+      metrics.push(
+        { label: 'Tinggi irisan', value: `${fmtNum210(base.heightRef * secRatio, 2)} cm (${secPct}%)` },
+        { label: 'Luas bidang irisan', value: `${fmtNum210(cutArea, 2)} cm²` },
+        { label: 'Volume bawah / atas', value: `${fmtNum210(bottomVol, 2)} / ${fmtNum210(topVol, 2)} cm³` },
+      );
+      steps.push(
+        `Irisan mendatar pada ${secPct}% ketinggian (${fmtNum210(base.heightRef * secRatio, 2)} cm): luas penampang ≈ ${fmtNum210(cutArea, 2)} cm².`,
+        `Bagian bawah ≈ ${fmtNum210(bottomVol, 2)} cm³ (${fmtNum210((bottomVol / base.volume) * 100, 1)}%), bagian atas ≈ ${fmtNum210(topVol, 2)} cm³.`,
+      );
+    } else {
+      const fillPct = Math.max(0, Math.min(100, Number(state.fill) || 0));
+      const fillVol = partialVolumeAtHeightRatio210(shape, state, fillPct / 100, base);
+      const exactTab227 = shape === 'Tabung' && pi.mode === '22/7' && r % 7 === 0;
+      const exactTab314 = shape === 'Tabung' && pi.mode === '3,14';
+      const areaFmt = exactTab227 ? fmtNum210(base.area, 0) : fmtNum210(base.area, 2, exactTab314);
+      const volFmt = exactTab227 ? fmtNum210(base.volume, 0) : fmtNum210(base.volume, 2, exactTab314);
+      metrics.push(
+        { label: 'Luas permukaan', value: `${areaFmt} cm²` },
+        { label: 'Volume penuh', value: `${volFmt} cm³` },
+      );
+      if (fillPct > 0 || exp === 'Kapasitas') {
+        metrics.push(
+          { label: `Isi (${fillPct}% tinggi)`, value: `${fmtNum210(fillVol, 2)} cm³ (${fmtNum210(fillVol, 2)} mL)` },
+          { label: 'Dalam liter', value: `${fmtNum210(fillVol / 1000, 4)} L` },
+        );
+        steps.push(`Ketinggian cairan ${fillPct}% dari tinggi bangun menghasilkan isi ≈ ${fmtNum210(fillVol, 2)} mL = ${fmtNum210(fillVol / 1000, 4)} L.`);
+      } else {
+        metrics.push({ label: 'Kapasitas penuh', value: `${fmtNum210(base.volume / 1000, 4)} L` });
+      }
+    }
+
+    return {
+      mode: exp,
+      shape,
+      area: base.area,
+      volume: base.volume,
+      piMode: pi.mode,
+      metrics,
+      steps,
+      notes,
+    };
+  }
+
+  // =========================================================================
+  // 4. STUDIO DENAH (SKALA PANJANG VS SKALA LUAS + VOLUME RUANG)
+  // =========================================================================
+  function computeDenah210(state, extra = {}) {
+    const w = Math.max(1, Number(state.width) || 8); // meter
+    const d = Math.max(1, Number(state.depth) || 5); // meter
+    const scale = Math.max(1, Number(extra.customScale) || Number(state.scale) || 100);
+    const wallH = Math.max(2, Math.min(6, Number(extra.wallHeight ?? state.wallHeight) || 3));
+    const drawWcm = (w * 100) / scale;
+    const drawDcm = (d * 100) / scale;
+    const realPerim = 2 * (w + d);
+    const realAreaM2 = w * d;
+    const realAreaCm2 = realAreaM2 * 10000;
+    const drawAreaCm2 = drawWcm * drawDcm;
+    const roomVolM3 = realAreaM2 * wallH;
+    const areaScaleFactor = scale * scale;
+
+    return {
+      drawWcm,
+      drawDcm,
+      realAreaM2,
+      drawAreaCm2,
+      scale,
+      areaScaleFactor,
+      metrics: [
+        { label: 'Ukuran pada denah', value: `${fmtNum210(drawWcm, 2)} cm × ${fmtNum210(drawDcm, 2)} cm` },
+        { label: 'Luas denah / asli', value: `${fmtNum210(drawAreaCm2, 2)} cm² → ${fmtNum210(realAreaM2, 2)} m²` },
+        { label: 'Keliling / Volume ruang', value: `${fmtNum210(realPerim, 1)} m · ${fmtNum210(roomVolM3, 1)} m³ (t=${fmtNum210(wallH, 1)} m)` },
+      ],
+      steps: [
+        `Skala panjang 1 : ${scale.toLocaleString('id-ID')} → panjang denah = (${w} × 100) ÷ ${scale} = ${fmtNum210(drawWcm, 2)} cm; lebar denah = (${d} × 100) ÷ ${scale} = ${fmtNum210(drawDcm, 2)} cm.`,
+        `Skala luas = 1 : ${scale}² = 1 : ${areaScaleFactor.toLocaleString('id-ID')} (bukan 1 : ${scale}!).`,
+        `Luas asli = ${fmtNum210(drawAreaCm2, 2)} cm² × ${areaScaleFactor.toLocaleString('id-ID')} = ${fmtNum210(realAreaCm2, 0)} cm² = ${fmtNum210(realAreaM2, 2)} m².`,
+      ],
+      notes: [`Perabot aktif: ${state.furniture || 'Meja'} · Pintu ${state.door ?? 80}% · Jendela ${state.window ?? 40}%.`],
+    };
+  }
+
+  // =========================================================================
+  // 5. BANGUN DATAR 2D (12 BENTUK)
+  // =========================================================================
+  function compute2D210(state) {
+    const shape = state.shape || 'Segitiga';
+    const w = Math.max(1, Number(state.width) || 10);
+    const h = Math.max(1, Number(state.height) || 7);
+    const x = Math.max(0, Math.min(w, Number(state.x) || 4));
+    const pi = 3.14;
+    let area = 0;
+    let perim = 0;
+    let extraInfo = '';
+    let steps = [];
+
+    if (shape === 'Segitiga') {
+      const sLeft = Math.hypot(x, h);
+      const sRight = Math.hypot(w - x, h);
+      area = 0.5 * w * h;
+      perim = w + sLeft + sRight;
+      const aA = (Math.atan2(h, x) * 180) / Math.PI;
+      const aB = (Math.atan2(h, w - x) * 180) / Math.PI;
+      const aC = 180 - aA - aB;
+      const maxAng = Math.max(aA, aB, aC);
+      const kind = Math.abs(maxAng - 90) < 0.8 ? 'Segitiga siku-siku' : maxAng > 90 ? 'Segitiga tumpul' : 'Segitiga lancip';
+      extraInfo = `${kind} · Sudut ≈ ${fmtNum210(aA, 1)}°, ${fmtNum210(aB, 1)}°, ${fmtNum210(aC, 1)}° (jumlah = 180°)`;
+      steps = [
+        `Luas segitiga = ½ × alas × tinggi = ½ × ${w} × ${h} = ${fmtNum210(area, 2)} satuan² (setengah luas persegi panjang ${w} × ${h}).`,
+        `Keliling ≈ ${w} + ${fmtNum210(sLeft, 2)} + ${fmtNum210(sRight, 2)} = ${fmtNum210(perim, 2)} satuan.`,
+      ];
+    } else if (shape === 'Persegi') {
+      area = w * w;
+      perim = 4 * w;
+      steps = [`L = s² = ${w}² = ${fmtNum210(area)} satuan²`, `K = 4 × s = 4 × ${w} = ${fmtNum210(perim)} satuan`];
+    } else if (shape === 'Persegi panjang') {
+      area = w * h;
+      perim = 2 * (w + h);
+      steps = [`L = p × l = ${w} × ${h} = ${fmtNum210(area)} satuan²`, `K = 2 × (p + l) = ${fmtNum210(perim)} satuan`];
+    } else if (shape === 'Lingkaran') {
+      const r = w / 2;
+      area = pi * r * r;
+      perim = pi * w;
+      steps = [`Diameter d = ${w}, jari-jari r = ${fmtNum210(r, 2)}`, `L ≈ 3,14 × r² ≈ ${fmtNum210(area, 2)} satuan² · K ≈ 3,14 × d ≈ ${fmtNum210(perim, 2)} satuan`];
+    } else if (shape === 'Setengah lingkaran') {
+      const r = w / 2;
+      area = 0.5 * pi * r * r;
+      perim = 0.5 * pi * w + w;
+      steps = [`L = ½ × π × r² ≈ ${fmtNum210(area, 2)} satuan²`, `K = ½ × π × d + d ≈ ${fmtNum210(perim, 2)} satuan`];
+    } else if (shape === 'Jajar genjang') {
+      const side = Math.hypot(h, 2);
+      area = w * h;
+      perim = 2 * (w + side);
+      steps = [`L = alas × tinggi = ${w} × ${h} = ${fmtNum210(area)} satuan²`, `K ≈ 2 × (${w} + ${fmtNum210(side, 2)}) ≈ ${fmtNum210(perim, 2)} satuan`];
+    } else if (shape === 'Trapesium') {
+      const top = w * 0.64;
+      const side = Math.hypot(h, (w - top) / 2);
+      area = 0.5 * (w + top) * h;
+      perim = w + top + 2 * side;
+      steps = [`Sisi sejajar bawah = ${w}, atas ≈ ${fmtNum210(top, 2)}`, `L = ½ × (a + b) × t ≈ ${fmtNum210(area, 2)} satuan² · K ≈ ${fmtNum210(perim, 2)} satuan`];
+    } else if (shape === 'Belah ketupat') {
+      area = 0.5 * w * h;
+      const side = Math.hypot(w / 2, h / 2);
+      perim = 4 * side;
+      steps = [`Diagonal d₁ = ${w}, d₂ = ${h}`, `L = ½ × d₁ × d₂ = ${fmtNum210(area, 2)} satuan² · K = 4 × s ≈ ${fmtNum210(perim, 2)} satuan`];
+    } else if (shape === 'Layang-layang') {
+      area = 0.5 * w * h;
+      const s1 = Math.hypot(w / 2, h * 0.35);
+      const s2 = Math.hypot(w / 2, h * 0.65);
+      perim = 2 * (s1 + s2);
+      steps = [`L = ½ × d₁ × d₂ = ½ × ${w} × ${h} = ${fmtNum210(area, 2)} satuan²`, `K = 2 × (s₁ + s₂) ≈ ${fmtNum210(perim, 2)} satuan`];
+    } else if (shape === 'Segi lima' || shape === 'Segi enam') {
+      const n = shape === 'Segi lima' ? 5 : 6;
+      const poly = regularPolyAreaAndPerim(n, w / 2);
+      area = poly.area;
+      perim = poly.perim;
+      steps = [`Segi-${n} beraturan (R = ${fmtNum210(w / 2, 2)}, sisi ≈ ${fmtNum210(poly.side, 2)})`, `L ≈ ${fmtNum210(area, 2)} satuan² · K ≈ ${fmtNum210(perim, 2)} satuan`];
+    } else {
+      // Bangun gabungan bentuk L (sesuai art.js)
+      area = 0.75 * w * h;
+      perim = 2 * (w + h);
+      steps = [`Bangun gabungan L = persegi panjang penuh − ¼ sudut`, `L = ¾ × ${w} × ${h} = ${fmtNum210(area, 2)} satuan² · K = 2 × (${w} + ${h}) = ${fmtNum210(perim, 2)} satuan`];
+    }
+
+    return {
+      area,
+      perim,
+      metrics: [
+        { label: 'Luas', value: `${fmtNum210(area, 2)} satuan²` },
+        { label: 'Keliling', value: `${fmtNum210(perim, 2)} satuan` },
+      ],
+      steps,
+      notes: extraInfo ? [extraInfo] : [],
+    };
+  }
+
+  // =========================================================================
+  // 6. DATA VERIFIKASI NUSANTARA & FORENSIK DETEKTIF ACAK
+  // =========================================================================
+  const INDONESIA_REGIONS_210 = {
+    Sumatra: {
+      zona: 'WIB (UTC+7)',
+      provinsi: '10 provinsi (Aceh, Sumatra Utara, Sumatra Barat, Riau, Kep. Riau, Jambi, Sumatra Selatan, Bangka Belitung, Bengkulu, Lampung)',
+      alam: 'Pegunungan Bukit Barisan, Danau Toba, Sungai Musi, Gunung Kerinci',
+      budaya: 'Tari Saman, Rumah Gadang, Kain Ulos, Pempek, Rendang',
+    },
+    Jawa: {
+      zona: 'WIB (UTC+7)',
+      provinsi: '6 provinsi (Banten, DKI Jakarta, Jawa Barat, Jawa Tengah, DI Yogyakarta, Jawa Timur)',
+      alam: 'Gunung Semeru, Gunung Merapi, Sungai Bengawan Solo, Sungai Brantas',
+      budaya: 'Batik, Angklung, Wayang Kulit, Gamelan, Rumah Joglo',
+    },
+    Kalimantan: {
+      zona: 'WIB (Kalbar, Kalteng) & WITA (Kalsel, Kaltim, Kaltara)',
+      provinsi: '5 provinsi (Kalimantan Barat, Tengah, Selatan, Timur, Utara)',
+      alam: 'Sungai Kapuas, Sungai Mahakam, Hutan Hujan Tropis, Garis Khatulistiwa di Pontianak',
+      budaya: 'Rumah Betang/Lamin, Tari Hudoq, Pasar Terapung, Kain Sasirangan',
+    },
+    Sulawesi: {
+      zona: 'WITA (UTC+8)',
+      provinsi: '6 provinsi (Sulawesi Utara, Gorontalo, Sulawesi Tengah, Barat, Selatan, Tenggara)',
+      alam: 'Danau Poso, Taman Nasional Bunaken, Fauna peralihan (Anoa, Babirusa, Tarsius)',
+      budaya: 'Rumah Tongkonan, Kapal Pinisi, Alat musik Kolintang, Tari Kipas Pakarena',
+    },
+    'Bali dan Nusa Tenggara': {
+      zona: 'WITA (UTC+8)',
+      provinsi: '3 provinsi (Bali, Nusa Tenggara Barat, Nusa Tenggara Timur)',
+      alam: 'Gunung Rinjani, Gunung Agung, Pulau Komodo, Danau Kelimutu',
+      budaya: 'Sistem irigasi Subak, Tari Kecak, Tenun Ikat, Alat musik Sasando',
+    },
+    Maluku: {
+      zona: 'WIT (UTC+9)',
+      provinsi: '2 provinsi (Maluku, Maluku Utara)',
+      alam: 'Kepulauan rempah (cengkih & pala), Laut Banda, Gunung Gamalama',
+      budaya: 'Tradisi konservasi Sasi, Tari Cakalele, Musik Tifa dan Totobuang, Papeda',
+    },
+    Papua: {
+      zona: 'WIT (UTC+9)',
+      provinsi: '6 provinsi (Papua, Papua Barat, Papua Selatan, Papua Tengah, Papua Pegunungan, Papua Barat Daya)',
+      alam: 'Puncak Jaya, Sungai Mamberamo, Raja Ampat, Burung Cenderawasih',
+      budaya: 'Rumah Honai, Tas Noken (warisan UNESCO), Ukiran Asmat, Papeda',
+    },
+  };
+
+  const CULTURE_DATA_210 = {
+    'Sulawesi Selatan': {
+      rumah: 'Tongkonan',
+      ciri: 'Atap melengkung dengan kedua ujung menjulang, ditopang tiang kayu.',
+      tradisi: 'Masyarakat Toraja menghias Tongkonan dengan ukiran bermotif dan berwarna.',
+    },
+    'Kalimantan Tengah': {
+      rumah: 'Rumah Betang',
+      ciri: 'Rumah panggung yang panjang dengan banyak ruang untuk keluarga.',
+      tradisi: 'Ruang bersama menjadi tempat keluarga berkumpul dan bermusyawarah.',
+    },
+    'Sumatera Barat': {
+      rumah: 'Rumah Gadang',
+      ciri: 'Atap melengkung runcing (gonjong) tahan hujan tropis, rumah panggung berukiran motif alam.',
+      tradisi: 'Tari Piring, Randai, musik Talempong, kuliner Rendang.',
+    },
+    'Jawa Tengah': {
+      rumah: 'Rumah Joglo',
+      ciri: 'Atap limasan bertingkat ditopang empat tiang utama (soko guru) dengan pendopo terbuka untuk musyawarah.',
+      tradisi: 'Gamelan, Wayang Kulit, Batik, Sekaten.',
+    },
+    Papua: {
+      rumah: 'Rumah Honai',
+      ciri: 'Berbentuk bulat beratap jerami tebal dan berpintu rendah untuk menjaga kehangatan di dataran tinggi.',
+      tradisi: 'Anyaman Noken, Tari Perang/Yospan, alat musik Tifa, pangan sagu.',
+    },
+  };
+
+  const FORENSIC_CASES_210 = [
+    {
+      id: 'case-alu',
+      title: 'Kasus Kunci Brankas Sekolah',
+      mass: 81,
+      volume: 30,
+      density: 2.7,
+      material: 'Aluminium',
+      ph: 3,
+      acidKind: 'Asam',
+      hour: 9,
+      minute: 15,
+      suspects: [
+        { id: 'A', label: 'Berkas A · Besi (7,87 g/cm³), Asam (pH 3), Pukul 09.15' },
+        { id: 'B', label: 'Berkas B · Aluminium (2,7 g/cm³), Asam (pH 3), Pukul 09.15' },
+        { id: 'C', label: 'Berkas C · Aluminium (2,7 g/cm³), Basa (pH 10), Pukul 14.30' },
+      ],
+      answer: 'B',
+    },
+    {
+      id: 'case-tembaga',
+      title: 'Kasus Lencana Laboratorium',
+      mass: 179,
+      volume: 20,
+      density: 8.95,
+      material: 'Tembaga',
+      ph: 10,
+      acidKind: 'Basa',
+      hour: 14,
+      minute: 40,
+      suspects: [
+        { id: 'A', label: 'Berkas A · Tembaga (≈8,95 g/cm³), Basa (pH 10), Pukul 14.40' },
+        { id: 'B', label: 'Berkas B · Kaca (2,5 g/cm³), Basa (pH 10), Pukul 14.40' },
+        { id: 'C', label: 'Berkas C · Tembaga (≈8,95 g/cm³), Netral (pH 7), Pukul 08.10' },
+      ],
+      answer: 'A',
+    },
+    {
+      id: 'case-besi',
+      title: 'Kasus Bandul Ruang Musik',
+      mass: 157,
+      volume: 20,
+      density: 7.85,
+      material: 'Besi',
+      ph: 7,
+      acidKind: 'Netral',
+      hour: 11,
+      minute: 5,
+      suspects: [
+        { id: 'A', label: 'Berkas A · Aluminium (2,7 g/cm³), Netral (pH 7), Pukul 11.05' },
+        { id: 'B', label: 'Berkas B · Besi (≈7,85 g/cm³), Asam (pH 4), Pukul 16.00' },
+        { id: 'C', label: 'Berkas C · Besi (≈7,85 g/cm³), Netral (pH 7), Pukul 11.05' },
+      ],
+      answer: 'C',
+    },
+  ];
+
+  // Satu sumber kebenaran perhitungan Hukum Ohm (dipakai panel hitung, diagram visual, maupun pemeriksa tantangan)
+  function computeOhm210(state = {}, extra = {}) {
+    const s = state || {};
+    const e = extra || {};
+    const V = Math.max(0, Number(s.voltage) || 0);
+    const R1 = Math.max(1, Number(s.resistance) || 15);
+    const rawMode = e.circuitMode ?? s.circuitMode;
+    const mode = ['tunggal', 'seri', 'paralel'].includes(rawMode) ? rawMode : 'tunggal';
+    const R2 = Math.max(1, Number(e.r2 ?? s.r2) || 10);
+    let rNum = R1;
+    let rDen = 1;
+    if (mode === 'seri') {
+      rNum = R1 + R2;
+      rDen = 1;
+    } else if (mode === 'paralel') {
+      rNum = R1 * R2;
+      rDen = R1 + R2;
+    }
+    const rRat = fmtRational210(rNum, rDen, 3);
+    const iRat = fmtRational210(V * rDen, rNum, 4);
+    const pRat = fmtRational210(V * V * rDen, rNum, 3);
+    return {
+      mode,
+      V,
+      R1,
+      R2,
+      rNum,
+      rDen,
+      Rtotal: rRat.val,
+      I: iRat.val,
+      P: pRat.val,
+      rRat,
+      iRat,
+      pRat,
+    };
+  }
+
+  // =========================================================================
+  // 7. MESIN HITUNG TERPADU UNTUK SELURUH 45 LAB
+  // =========================================================================
+  function computeLab210(id, state = {}, extra = {}) {
+    const s = state || {};
+    switch (id) {
+      case 'paud-warna': {
+        const { r = 0, g = 0, b = 0 } = s;
+        const name =
+          r > 200 && g > 200 && b > 200
+            ? 'Putih (cahaya merah + hijau + biru)'
+            : r < 40 && g < 40 && b < 40
+              ? 'Gelap (tidak ada cahaya)'
+              : r > 180 && g > 180 && b < 90
+                ? 'Kuning (cahaya merah + hijau)'
+                : g > 180 && b > 180 && r < 90
+                  ? 'Sian (cahaya hijau + biru)'
+                  : r > 180 && b > 180 && g < 90
+                    ? 'Magenta (cahaya merah + biru)'
+                    : 'Campuran cahaya RGB';
+        return {
+          metrics: [
+            { label: 'Hasil cahaya (aditif)', value: name },
+            { label: 'Kode RGB', value: `R ${r} · G ${g} · B ${b}` },
+          ],
+          steps: ['Cahaya bersifat aditif: mencampur merah, hijau, dan biru terang menghasilkan cahaya putih (berbeda dari campuran cat).'],
+          notes: ['Untuk campuran cat di palet, gunakan lab Campur Cat agar mekanismenya tidak tertukar.'],
+        };
+      }
+      case 'paud-cat': {
+        const pair = [s.a, s.b].sort().join('+');
+        const map = {
+          'Biru+Kuning': 'Hijau',
+          'Kuning+Merah': 'Jingga (Oranye)',
+          'Biru+Merah': 'Ungu',
+          'Kuning+Kuning': 'Kuning',
+          'Merah+Merah': 'Merah',
+          'Biru+Biru': 'Biru',
+        };
+        const res = map[pair] || s.a;
+        return {
+          metrics: [
+            { label: 'Warna campuran cat', value: s.mix === 0 ? s.a : s.mix === 100 ? s.b : res },
+            { label: 'Perbandingan', value: `${100 - (s.mix || 0)}% ${s.a} + ${s.mix || 0}% ${s.b}` },
+          ],
+          steps: [`Campuran pigmen cat bersifat subtraktif: ${s.a} + ${s.b} menghasilkan ${res}.`],
+          notes: ['Campuran cat berbeda dengan campuran cahaya RGB pada layar.'],
+        };
+      }
+      case 'paud-bentuk': {
+        const seqs = {
+          AB: ['Lingkaran', 'Segitiga', 'Lingkaran', 'Segitiga'],
+          AAB: ['Kotak', 'Kotak', 'Bintang', 'Kotak', 'Kotak', 'Bintang'],
+          ABB: ['Bulat', 'Oval', 'Oval', 'Bulat', 'Oval', 'Oval'],
+          ABC: ['Segitiga', 'Kotak', 'Bintang', 'Segitiga', 'Kotak', 'Bintang'],
+        };
+        const seq = seqs[s.pattern] || seqs.AB;
+        const expected = seq[seq.length - 1];
+        return {
+          metrics: [
+            { label: 'Pola aktif', value: s.pattern || 'AB' },
+            { label: 'Keping dipilih', value: s.piece || 'Bintang' },
+          ],
+          steps: [`Amati bagian yang berulang pada pola ${s.pattern}.`, `Keping pengisi untuk melengkapi contoh pola ${s.pattern} adalah ${expected}.`],
+          notes: ['Bentuk dapat diulang teratur untuk membuat pola indah.'],
+        };
+      }
+      case 'paud-timbang': {
+        const diff = (s.right || 0) - (s.left || 0);
+        const status = diff === 0 ? 'Seimbang!' : diff > 0 ? 'Sisi kanan lebih berat' : 'Sisi kiri lebih berat';
+        return {
+          metrics: [
+            { label: 'Keadaan timbangan', value: status },
+            { label: 'Selisih', value: `${Math.abs(diff)} apel` },
+          ],
+          steps: [`Keranjang kiri = ${s.left} apel, kanan = ${s.right} apel.`, diff === 0 ? 'Kedua sisi sama banyak sehingga palang mendatar.' : 'Tambahkan apel di sisi yang lebih ringan atau kurangi sisi yang turun.'],
+          notes: ['Model simulasi menganggap setiap apel memiliki massa yang sama.'],
+        };
+      }
+      case 'paud-jam': {
+        const h = Number(s.hour) || 0;
+        const act =
+          h < 5
+            ? 'Tidur malam'
+            : h <= 7
+              ? 'Bangun pagi & sarapan'
+              : h <= 11
+                ? 'Belajar di sekolah'
+                : h <= 14
+                  ? 'Makan siang & istirahat'
+                  : h <= 17
+                    ? 'Bermain & belajar sore'
+                    : h <= 20
+                      ? 'Makan malam bersama keluarga'
+                      : 'Bersiap tidur malam';
+        const period = h < 6 || h >= 18 ? 'Malam' : h < 11 ? 'Pagi' : h < 15 ? 'Siang' : 'Sore';
+        return {
+          metrics: [
+            { label: 'Waktu', value: `${String(h).padStart(2, '0')}.00 (${period})` },
+            { label: 'Kegiatan Koko', value: act },
+          ],
+          steps: [`Pukul ${String(h).padStart(2, '0')}.00 termasuk waktu ${period.toLowerCase()}.`],
+          notes: [],
+        };
+      }
+      case 'paud-magnet': {
+        const mag = s.item === 'Klip' || s.item === 'Paku';
+        const pulled = mag && (s.distance ?? 60) <= 50;
+        return {
+          metrics: [
+            { label: 'Sifat benda', value: mag ? 'Feromagnetik (tertarik magnet)' : 'Nonmagnetik (tidak menempel)' },
+            { label: 'Hasil uji jarak', value: pulled ? 'Menempel pada magnet!' : mag ? 'Belum menempel — dekatkan jarak ≤ 50' : 'Tetap diam walau didekatkan' },
+          ],
+          steps: [`${s.item} terbuat dari bahan ${mag ? 'logam besi/baja' : 'bukan logam magnetis'}.`],
+          notes: [],
+        };
+      }
+      case 'paud-hitung': {
+        const c = Math.max(1, Number(s.count) || 12);
+        const g = Math.max(1, Number(s.groups) || 3);
+        const each = Math.floor(c / g);
+        const rem = c % g;
+        return {
+          metrics: [
+            { label: 'Isi tiap keranjang', value: `${each} apel` },
+            { label: 'Sisa pembagian', value: `${rem} apel` },
+          ],
+          steps: [
+            `${c} ÷ ${g} = ${each}${rem ? ` sisa ${rem}` : ' (habis dibagi)'}.`,
+            `Periksa balik: ${g} × ${each}${rem ? ` + ${rem}` : ''} = ${c}.`,
+          ],
+          notes: [],
+        };
+      }
+      case 'paud-tanaman': {
+        const d = Number(s.day) || 0;
+        const w = Number(s.water) || 0;
+        const l = Number(s.light) || 0;
+        const healthy = w >= 4 && w <= 8 && l >= 4 && l <= 9;
+        const stage =
+          d === 0
+            ? 'Biji'
+            : d < 5
+              ? 'Berkecambah'
+              : d < 12
+                ? 'Tunas muda'
+                : d < 20
+                  ? 'Tanaman muda'
+                  : d < 26
+                    ? 'Tanaman dewasa'
+                    : 'Berbunga & berbuah';
+        return {
+          metrics: [
+            { label: 'Tahap pertumbuhan', value: stage },
+            { label: 'Kondisi tumbuh', value: healthy ? 'Subur (air & cahaya seimbang)' : w < 4 ? 'Kekurangan air' : l < 4 ? 'Kurang cahaya' : 'Air terlalu berlebih' },
+          ],
+          steps: [`Hari ke-${d} · Air ${w}/10 · Cahaya ${l}/10 → ${stage}.`],
+          notes: ['Model konseptual: tanaman membutuhkan air, cahaya matahari, dan waktu.'],
+        };
+      }
+      case 'sd-magnet': {
+        const attract = s.poles === 'U–S';
+        const dist = Number(s.distance) || 45;
+        const strength = dist <= 25 ? 'Kuat' : dist <= 60 ? 'Sedang' : 'Lemah';
+        return {
+          metrics: [
+            { label: 'Arah gaya magnet', value: attract ? 'Tarik-menarik (kutub berbeda)' : 'Tolak-menolak (kutub senama)' },
+            { label: 'Kekuatan relatif', value: `${strength} (jarak ${dist})` },
+          ],
+          steps: ['Kutub berbeda (U–S) saling menarik; kutub senama (U–U atau S–S) saling menolak.', 'Semakin kecil jaraknya, semakin kuat gaya magnet (kualitatif).'],
+          notes: [],
+        };
+      }
+      case 'sd-jam': {
+        const tm = formatTime210(s.hour, s.minute, s.format);
+        const metrics = [
+          { label: 'Bahasa Indonesia', value: tm.idNatural },
+          { label: 'Bahasa Inggris', value: tm.enNatural },
+          { label: 'Format 24 jam / 12 jam', value: `${tm.digital24} · ${tm.digital12}` },
+        ];
+        const steps = [
+          `Jarum jam berada pada sudut ${fmtNum210(tm.hourAngle, 1)}°, jarum menit pada ${fmtNum210(tm.minuteAngle, 0)}° (6° per menit).`,
+          `${tm.idFormal} — "${tm.enNatural}".`,
+        ];
+        if (extra.durationTarget) {
+          const dur = durationAcrossMidnight210(s.hour, s.minute, extra.durationTarget.h, extra.durationTarget.m);
+          metrics.push({ label: 'Durasi ke waktu tujuan', value: dur.text + (dur.crossesMidnight ? ' (lewat tengah malam)' : '') });
+          steps.push(`Selisih waktu menuju ${String(extra.durationTarget.h).padStart(2, '0')}.${String(extra.durationTarget.m).padStart(2, '0')} = ${dur.text} (${dur.totalMinutes} menit).`);
+        }
+        return { metrics, steps, notes: [], timeInfo: tm };
+      }
+      case 'sd-listrik': {
+        const closed = s.power === 'Tutup';
+        const intact = s.bulb === 'Utuh';
+        const parallel = s.wiring === 'Paralel';
+        const lamp1 = closed && (parallel || intact);
+        const lamp2 = closed && intact;
+        return {
+          metrics: [
+            { label: 'Lampu 1', value: lamp1 ? 'Menyala' : 'Padam' },
+            { label: 'Lampu 2', value: lamp2 ? 'Menyala' : intact ? 'Padam (sakelar buka)' : 'Padam (putus)' },
+          ],
+          steps: [
+            parallel
+              ? 'Pada rangkaian paralel, setiap lampu punya cabang arus sendiri. Jika lampu 2 putus, lampu 1 tetap menyala.'
+              : 'Pada rangkaian seri, arus melewati satu jalur tunggal. Jika satu lampu putus atau sakelar dibuka, semua lampu padam.',
+          ],
+          notes: [],
+        };
+      }
+      case 'sd-pecahan': {
+        const d = Math.max(2, Number(s.parts) || 6);
+        const n = Math.max(0, Math.min(d, Number(s.taken) || 0));
+        const rat = fmtRational210(n, d, 4);
+        const pct = fmtRational210(n * 100, d, 2);
+        const simp = `${rat.n}/${rat.d}`;
+        const eqv = `${n * 2}/${d * 2}`;
+        return {
+          metrics: [
+            { label: 'Pecahan & bentuk sederhana', value: `${n}/${d} = ${simp} (senilai ${eqv})` },
+            { label: 'Desimal & persen', value: `${rat.sign} ${rat.text} · ${pct.sign} ${pct.text}%` },
+          ],
+          steps: [
+            `FPB(${n}, ${d}) = ${gcd210(n, d)} → bentuk paling sederhana ${simp}.`,
+            `Desimal: ${n} ÷ ${d} ${rat.sign} ${rat.text}. Persen: (${n}/${d}) × 100% ${pct.sign} ${pct.text}%.`,
+          ],
+          notes: ['Simbol “=” dipakai hanya untuk desimal eksak; simbol “≈” dipakai bila dibulatkan.'],
+          rat,
+        };
+      }
+      case 'sd-takaran': {
+        const vol = Math.max(0, Number(s.volume) || 0); // mL eksak
+        const spoon = Math.max(5, Number(s.spoon) || 15);
+        const litRat = fmtRational210(vol, 1000, 4);
+        const spoonRat = fmtRational210(vol, spoon, 2);
+        const cap = Math.max(100, Number(extra.capacityMl) || 1000);
+        const fracOfCap = fmtRational210(vol, cap, 4);
+        return {
+          metrics: [
+            { label: 'Volume dalam mL & liter', value: `${fmtNum210(vol, 2)} mL = ${litRat.text} L` },
+            { label: `Setara sendok (${spoon} mL)`, value: `${spoonRat.sign} ${spoonRat.text} sendok` },
+            { label: `Bagian dari wadah ${cap} mL`, value: `${fracOfCap.n}/${fracOfCap.d} (${fmtNum210((vol / cap) * 100, 2)}%)` },
+          ],
+          steps: [
+            `1 liter = 1.000 mL → ${fmtNum210(vol, 2)} mL ÷ 1.000 = ${litRat.text} L (presisi penuh sebelum pembulatan).`,
+            `Jumlah sendok = ${fmtNum210(vol, 2)} ÷ ${spoon} ${spoonRat.sign} ${spoonRat.text} sendok.`,
+          ],
+          notes: ['Contoh verifikasi audit: ⅛ × 100 mL = 12,5 mL = 0,0125 L.'],
+        };
+      }
+      case 'sd-nilai': {
+        const num = Math.max(0, Math.min(999, Math.round(Number(s.number) || 0)));
+        const r = Math.floor(num / 100);
+        const p = Math.floor((num % 100) / 10);
+        const sa = num % 10;
+        return {
+          metrics: [
+            { label: 'Nilai tempat', value: `${r} ratusan · ${p} puluhan · ${sa} satuan` },
+            { label: 'Bentuk panjang', value: `${r * 100} + ${p * 10} + ${sa} = ${num}` },
+          ],
+          steps: [`10 satuan = 1 puluhan; 10 puluhan = 1 ratusan.`, `Angka ${num} tersusun dari ${r}×100 + ${p}×10 + ${sa}×1.`],
+          notes: [],
+        };
+      }
+      case 'sd-jaring': {
+        const isCube = s.shape === 'Kubus';
+        const p = Number(s.width) || 8;
+        const l = isCube ? p : Number(s.depth) || 5;
+        const t = isCube ? p : Number(s.height) || 6;
+        const area = 2 * (p * l + p * t + l * t);
+        const vol = p * l * t;
+        return {
+          metrics: [
+            { label: 'Luas jaring-jaring / permukaan', value: `${fmtNum210(area, 2)} cm²` },
+            { label: 'Volume', value: `${fmtNum210(vol, 2)} cm³` },
+            { label: 'Status lipatan', value: `${s.fold || 0}% terbuka (6 sisi · 12 rusuk · 8 titik sudut)` },
+          ],
+          steps: [
+            isCube
+              ? `Kubus (s = ${p} cm): L = 6 × ${p}² = ${fmtNum210(area)} cm² · V = ${p}³ = ${fmtNum210(vol)} cm³.`
+              : `Balok (${p}×${l}×${t} cm): L = 2×(${p}×${l} + ${p}×${t} + ${l}×${t}) = ${fmtNum210(area)} cm² · V = ${fmtNum210(vol)} cm³.`,
+          ],
+          notes: [],
+        };
+      }
+      case 'sd-gerhana': {
+        const off = Math.abs(Number(s.offset) || 0);
+        const status = off <= 5 ? 'Gerhana Total' : off <= 25 ? 'Gerhana Sebagian' : 'Tidak terjadi gerhana';
+        const order = s.kind === 'Bulan' ? 'Matahari — Bumi — Bulan' : 'Matahari — Bulan — Bumi';
+        return {
+          metrics: [
+            { label: 'Status gerhana', value: `${status} (${s.kind})` },
+            { label: 'Susunan garis lurus', value: order },
+          ],
+          steps: [
+            s.kind === 'Bulan'
+              ? 'Gerhana Bulan terjadi saat Bumi berada di antara Matahari dan Bulan sehingga Bulan masuk bayangan umbra Bumi.'
+              : 'Gerhana Matahari terjadi saat Bulan berada di antara Matahari dan Bumi sehingga bayangan Bulan jatuh ke Bumi.',
+          ],
+          notes: ['Ilustrasi konseptual: ukuran dan jarak Matahari–Bumi–Bulan tidak berskala nyata.'],
+        };
+      }
+      case 'sd-gravitasi': {
+        const h = Math.max(1, Number(s.height) || 10);
+        const tNow = Math.max(0, Number(s.time) || 0);
+        const worlds = [
+          { name: 'Bumi', g: 9.81 },
+          { name: 'Bulan', g: 1.62 },
+          { name: 'Mars', g: 3.71 },
+        ].map((w) => {
+          const tFall = Math.sqrt((2 * h) / w.g);
+          const fallen = Math.min(h, 0.5 * w.g * tNow * tNow);
+          const vNow = tNow >= tFall ? Math.sqrt(2 * w.g * h) : w.g * tNow;
+          return { ...w, tFall, fallen, remaining: Math.max(0, h - fallen), vNow };
+        });
+        return {
+          worlds,
+          metrics: worlds.map((w) => ({
+            label: `${w.name} (g = ${fmtNum210(w.g, 2)} m/s²)`,
+            value: `t_jatuh ≈ ${fmtNum210(w.tFall, 2)} s (y = ${fmtNum210(w.remaining, 1)} m)`,
+          })),
+          steps: [
+            `Rumus jatuh bebas tanpa hambatan udara: t = √(2h ÷ g) untuk h = ${h} m.`,
+            `Bumi ≈ ${fmtNum210(worlds[0].tFall, 2)} s < Mars ≈ ${fmtNum210(worlds[2].tFall, 2)} s < Bulan ≈ ${fmtNum210(worlds[1].tFall, 2)} s.`,
+          ],
+          notes: ['Model vakum tanpa hambatan udara. Mengubah ketinggian otomatis membersihkan catatan pengukuran lama yang usang.'],
+        };
+      }
+      case 'sd-ekosistem': {
+        const levels = [
+          { n: 1, role: 'Produsen (Padi)', energy: '100% energi cahaya → kimia', ket: 'Membuat makanan sendiri lewat fotosintesis.' },
+          { n: 2, role: 'Konsumen I (Ulat / Herbivor)', energy: '≈ 10% energi tersimpan', ket: 'Memakan tumbuhan produsen.' },
+          { n: 3, role: 'Konsumen II (Burung)', energy: '≈ 1% energi tersimpan', ket: 'Memangsa konsumen tingkat I.' },
+          { n: 4, role: 'Konsumen III (Ular)', energy: '≈ 0,1% energi tersimpan', ket: 'Predator puncak pada rantai sawah ini.' },
+        ];
+        const cur = levels[Math.max(0, Math.min(3, (Number(s.step) || 1) - 1))];
+        return {
+          metrics: [
+            { label: `Tingkat trofik ${cur.n}`, value: cur.role },
+            { label: 'Aliran energi (aturan 10%)', value: cur.energy },
+          ],
+          steps: [cur.ket, 'Jika satu tingkat trofik hilang, populasi mangsa melonjak dan predator kekurangan makanan.'],
+          notes: [],
+        };
+      }
+      case 'sd-gizi': {
+        const groups = [
+          ['Makanan pokok (⅓ piring)', s.staple],
+          ['Sayuran (⅓ piring)', s.veg],
+          ['Lauk-pauk (⅙ piring)', s.protein],
+          ['Buah-buahan (⅙ piring)', s.fruit],
+        ];
+        const filled = groups.filter(([, v]) => v && v !== 'Kosong');
+        const missing = groups.filter(([, v]) => !v || v === 'Kosong').map(([l]) => l.split(' (')[0]);
+        return {
+          filledCount: filled.length,
+          metrics: [
+            { label: 'Kelengkapan Isi Piringku', value: `${filled.length}/4 kelompok (+ air putih)` },
+            { label: 'Komposisi saat ini', value: filled.length ? filled.map(([, v]) => v).join(', ') : 'Piring masih kosong' },
+          ],
+          steps: [
+            'Acuan Pedoman Gizi Seimbang & Isi Piringku Kemenkes RI: ⅓ makanan pokok, ⅓ sayuran, ⅙ lauk-pauk, ⅙ buah-buahan, ditambah air putih.',
+            missing.length ? `Yuk lengkapi kelompok yang belum ada: ${missing.join(', ')}.` : 'Piringmu sudah beragam dan seimbang!',
+          ],
+          notes: ['Edukasi variasi pangan bergizi umum — bukan saran diet atau penilaian berat badan pribadi.'],
+        };
+      }
+      case 'sd-indra': {
+        const info = {
+          Mata: { fungsi: 'Penglihatan — menangkap cahaya, warna, bentuk, dan jarak', contoh: 'Membaca buku dan melihat pelangi' },
+          Telinga: { fungsi: 'Pendengaran & keseimbangan — menangkap getaran bunyi', contoh: 'Mendengar suara hujan dan musik' },
+          Hidung: { fungsi: 'Penciuman — mengenali zat aroma di udara', contoh: 'Mencium aroma bunga dan masakan' },
+          Lidah: { fungsi: 'Pengecap — mengenali rasa manis, asin, asam, pahit, umami', contoh: 'Mengecap manisnya mangga matang' },
+          Kulit: { fungsi: 'Peraba — merasakan tekstur halus/kasar, panas, dingin, dan tekanan', contoh: 'Membedakan kapas lembut dan batu keras' },
+        };
+        const cur = info[s.sense] || info.Mata;
+        return {
+          metrics: [
+            { label: `Organ: ${s.sense}`, value: cur.fungsi },
+            { label: 'Contoh pengalaman', value: cur.contoh },
+          ],
+          steps: [`Indra ${s.sense} mengirim sinyal rangsang ke otak untuk diterjemahkan.`],
+          notes: [],
+        };
+      }
+      case 'sd-sehat': {
+        const order = ['Basahi', 'Sabuni', 'Gosok', 'Bilas', 'Keringkan'];
+        const idx = Math.max(0, order.indexOf(s.step));
+        const desc = [
+          'Basahi seluruh telapak dan punggung tangan dengan air mengalir.',
+          'Tuangkan sabun secukupnya hingga merata.',
+          'Gosok telapak, punggung tangan, sela jari, dan ujung kuku minimal 20 detik.',
+          'Bilas bersih menggunakan air mengalir.',
+          'Keringkan dengan handuk bersih atau tisu agar kuman tidak menempel kembali.',
+        ];
+        return {
+          metrics: [
+            { label: `Langkah ${idx + 1} dari 5`, value: s.step },
+            { label: 'Panduan', value: desc[idx] },
+          ],
+          steps: [`Urutan benar: ${order.join(' → ')}.`],
+          notes: [],
+        };
+      }
+      case 'sd-wujud': {
+        const info = {
+          Padat: { susun: 'Sangat rapat & teratur, hanya bergetar di tempat', sifat: 'Bentuk dan volume tetap' },
+          Cair: { susun: 'Agak renggang & dapat saling meluncur', sifat: 'Volume tetap, bentuk mengikuti wadah' },
+          Gas: { susun: 'Sangat berjauhan & bergerak bebas cepat ke segala arah', sifat: 'Bentuk dan volume mengisi ruang' },
+        };
+        const cur = info[s.phase] || info.Padat;
+        const massG = Number(extra.massG) || 200;
+        const dT = Number(extra.deltaT) || 20;
+        const qAir = (massG / 1000) * 4200 * dT;
+        return {
+          metrics: [
+            { label: `Wujud ${s.phase}`, value: cur.sifat },
+            { label: 'Susunan partikel', value: cur.susun },
+            { label: 'Kalor air (model SMP)', value: `Q = m×c×ΔT = ${fmtNum210(qAir, 0)} J (${massG} g, ΔT=${dT}°C)` },
+          ],
+          steps: [
+            'Menyerap kalor: Padat → Cair (mencair), Cair → Gas (menguap), Padat → Gas (menyublim).',
+            'Melepas kalor: Gas → Cair (mengembun), Cair → Padat (membeku), Gas → Padat (deposisi/mengkristal).',
+          ],
+          notes: ['Simulasi gerak partikel bersifat konseptual.'],
+        };
+      }
+      case 'sd-datar':
+        return compute2D210(s);
+      case 'sd-cerna': {
+        const organs = {
+          Mulut: { proses: 'Pencernaan mekanis (gigi) & kimiawi (enzim ptialin/amilase ubah amilum → maltosa).' },
+          Kerongkongan: { proses: 'Gerak peristaltik mendorong bolus makanan menuju lambung.' },
+          Lambung: { proses: 'Asam klorida (HCl) membunuh kuman; enzim pepsin memecah protein menjadi pepton.' },
+          'Usus halus': { proses: 'Enzim pankreas (amilase, tripsin, lipase) & empedu mencerna tuntas lalu vili menyerap sari makanan.' },
+          'Usus besar': { proses: 'Penyerapan kembali air dan garam mineral serta pembentukan feses dibantu bakteri baik.' },
+          Rektum: { proses: 'Penyimpanan sementara sisa pencernaan sebelum dikeluarkan melalui anus.' },
+        };
+        const cur = organs[s.step] || organs.Mulut;
+        return {
+          metrics: [
+            { label: 'Organ aktif', value: s.step },
+            { label: 'Proses utama', value: cur.proses },
+          ],
+          steps: ['Urutan saluran pencernaan: Mulut → Kerongkongan → Lambung → Usus halus → Usus besar → Rektum → Anus.'],
+          notes: ['Ilustrasi organ bersifat edukatif ramah anak.'],
+        };
+      }
+      case 'sd-surya': {
+        const pInfo = {
+          Merkurius: { rev: '88 hari', rot: '58,6 hari', jenis: 'Planet dalam (berbatu), terdekat Matahari' },
+          Venus: { rev: '225 hari', rot: '243 hari (retrograde)', jenis: 'Terpanas karena efek rumah kaca CO₂ tebal' },
+          Bumi: { rev: '365,25 hari', rot: '23 jam 56 menit', jenis: 'Satu-satunya planet berair cair & kehidupan' },
+          Mars: { rev: '687 hari', rot: '24 jam 37 menit', jenis: 'Planet Merah (oksida besi), dua satelit kecil' },
+          Jupiter: { rev: '11,86 tahun', rot: '9,9 jam (tercepat)', jenis: 'Planet terbesar, raksasa gas' },
+          Saturnus: { rev: '29,46 tahun', rot: '10,7 jam', jenis: 'Cincin es dan batuan paling mencolok' },
+          Uranus: { rev: '84 tahun', rot: '17,2 jam', jenis: 'Raksasa es, sumbu rotasi sangat miring' },
+          Neptunus: { rev: '164,8 tahun', rot: '16,1 jam', jenis: 'Planet terjauh ke-8, angin supersonik' },
+        };
+        const cur = pInfo[s.planet] || pInfo.Bumi;
+        return {
+          metrics: [
+            { label: `Planet ${s.planet}`, value: cur.jenis },
+            { label: 'Kala revolusi / rotasi', value: `${cur.rev} · ${cur.rot}` },
+          ],
+          steps: ['Empat planet dalam (berbatu): Merkurius, Venus, Bumi, Mars. Empat planet luar (gas/es): Jupiter, Saturnus, Uranus, Neptunus.'],
+          notes: ['Visual 3D bersifat ilustratif: ukuran planet dan jarak orbit tidak menggunakan skala sebenarnya.'],
+        };
+      }
+      case 'sd-napas': {
+        const air = Number(s.air) || 0;
+        const phase = air >= 65 ? 'Inspirasi (menarik napas)' : air <= 35 ? 'Ekspirasi (mengembuskan napas)' : 'Peralihan napas';
+        return {
+          metrics: [
+            { label: 'Fase pernapasan', value: `${phase} (${air}%)` },
+            { label: 'Diafragma & gas', value: s.zoom === 'Alveolus' ? 'Difusi: O₂ masuk kapiler darah, CO₂ keluar ke alveolus' : air >= 50 ? 'Diafragma berkontraksi mendatar, rongga dada membesar' : 'Diafragma relaksasi melengkung, udara didorong keluar' },
+          ],
+          steps: ['Alur udara: Hidung → Faring → Laring → Trakea → Bronkus → Bronkiolus → Alveolus.'],
+          notes: ['Ilustrasi paru-paru dan alveolus bersifat konseptual.'],
+        };
+      }
+      case 'sd-air': {
+        const info = {
+          Penguapan: 'Evaporasi: panas Matahari mengubah air laut/sungai menjadi uap air yang naik ke atmosfer.',
+          Pengembunan: 'Kondensasi: uap air mendingin di ketinggian lalu membentuk titik-titik air penyusun awan.',
+          Hujan: 'Presipitasi: butiran air di awan menjadi berat lalu jatuh sebagai hujan ke permukaan Bumi.',
+          Peresapan: 'Infiltrasi: air hujan meresap melalui pori tanah dan akar pohon menjadi cadangan air tanah.',
+          Aliran: 'Limpasan permukaan mengalir melalui sungai kembali menuju danau dan laut.',
+        };
+        return {
+          metrics: [
+            { label: 'Tahap siklus air', value: s.stage },
+            { label: 'Proses', value: info[s.stage] || info.Penguapan },
+          ],
+          steps: ['Urutan siklus: Penguapan → Pengembunan → Hujan → Peresapan & Aliran → kembali ke laut.'],
+          notes: ['Pepohonan membantu peresapan air dan mengurangi risiko genangan.'],
+        };
+      }
+      case 'sd-peta': {
+        const reg = INDONESIA_REGIONS_210[s.region] || INDONESIA_REGIONS_210.Jawa;
+        return {
+          metrics: [
+            { label: `Wilayah: ${s.region}`, value: reg.zona },
+            { label: 'Cakupan provinsi', value: reg.provinsi },
+          ],
+          steps: [`Kenampakan alam utama: ${reg.alam}.`, `Keragaman budaya: ${reg.budaya}.`],
+          notes: ['Garis pantai disederhanakan dari Natural Earth 1:50m (domain publik). Indonesia memiliki 38 provinsi dan 3 zona waktu (WIB, WITA, WIT).'],
+        };
+      }
+      case 'sd-budaya': {
+        const cur = CULTURE_DATA_210[s.region] || CULTURE_DATA_210['Sumatera Barat'];
+        return {
+          metrics: [
+            { label: `${s.region} · ${cur.rumah}`, value: cur.ciri },
+            { label: 'Tradisi & kesenian', value: cur.tradisi },
+          ],
+          steps: ['Setiap arsitektur tradisional Nusantara dirancang selaras dengan iklim, bahan lokal, dan nilai sosial daerahnya.'],
+          notes: ['Menampilkan 3 contoh daerah Nusantara; materi lengkap tersedia di peta Nusantara.'],
+        };
+      }
+      case 'sd-foto': {
+        const light = Number(s.light) || 0;
+        const water = Number(s.water) || 0;
+        const rate = Math.min(light, water) * 10;
+        return {
+          metrics: [
+            { label: 'Laju fotosintesis simulasi', value: `${rate}% (${rate >= 70 ? 'Optimal' : rate >= 30 ? 'Sedang' : 'Sangat rendah'})` },
+            { label: 'Faktor pembatas', value: light < water ? 'Cahaya matahari kurang' : water < light ? 'Pasokan air kurang' : 'Cahaya dan air seimbang' },
+          ],
+          steps: ['Persamaan ringkas: 6CO₂ + 6H₂O + cahaya (klorofil) → C₆H₁₂O₆ (glukosa) + 6O₂ (oksigen).'],
+          notes: ['Air diangkut oleh pembuluh xilem dari akar; hasil fotosintesis diedarkan floem.'],
+        };
+      }
+      case 'smp-asam-basa': {
+        const ph = Number(s.ph) ?? 7;
+        const drop = Number(s.drop) || 0;
+        const kind = ph < 7 ? 'Asam' : ph > 7 ? 'Basa' : 'Netral';
+        const litRed = ph > 7 ? 'Berubah biru' : 'Tetap merah';
+        const litBlue = ph < 7 ? 'Berubah merah' : 'Tetap biru';
+        return {
+          metrics: [
+            { label: 'Sifat larutan', value: drop > 0 ? `${kind} (pH ${fmtNum210(ph, 1)})` : 'Belum ditetesi indikator' },
+            { label: 'Lakmus merah / biru', value: `${litRed} · ${litBlue}` },
+          ],
+          steps: ['pH < 7 = Asam (melepas H⁺), pH = 7 = Netral, pH > 7 = Basa (melepas OH⁻).', 'Teteskan indikator ≥ 1 tetes untuk membaca warna indikator universal.'],
+          notes: ['Seluruh pengujian berlangsung secara virtual yang aman tanpa bahan kimia berbahaya.'],
+        };
+      }
+      case 'smp-ruang':
+        return computeGeometry3D210(s, extra);
+      case 'smp-denah':
+        return computeDenah210(s, extra);
+      case 'smp-jantung': {
+        const bpm = Number(s.bpm) || 90;
+        const act = bpm < 70 ? 'Istirahat / tidur' : bpm < 100 ? 'Duduk belajar / santai' : bpm < 135 ? 'Jalan cepat / bersepeda' : 'Lari / olahraga intens';
+        const volPerMin = (bpm * 70) / 1000; // stroke volume ilustrasi 70 mL
+        return {
+          metrics: [
+            { label: 'Simulasi aktivitas tokoh', value: `${act} (${bpm} denyut/menit)` },
+            { label: 'Curah jantung ilustratif', value: `≈ ${fmtNum210(volPerMin, 2)} L/menit` },
+          ],
+          steps: ['Saat beraktivitas lebih berat, otot membutuhkan oksigen lebih banyak sehingga jantung memompa lebih cepat.', 'Setelah selesai berolahraga, denyut berangsur turun menuju denyut istirahat (pemulihan).'],
+          notes: ['Data tokoh rekaan untuk memahami fisiologi — bukan alat diagnosis atau nasihat medis pribadi.'],
+        };
+      }
+      case 'smp-energi': {
+        const inp = Number(s.input) || 0;
+        const out = Number(s.output) || 0;
+        const diff = inp - out;
+        return {
+          metrics: [
+            { label: 'Selisih energi (Masuk − Terpakai)', value: `${diff > 0 ? '+' : ''}${diff} kkal` },
+            { label: 'Status model neraca', value: diff === 0 ? 'Seimbang' : diff > 0 ? 'Surplus energi simulasi' : 'Energi terpakai lebih besar' },
+          ],
+          steps: [`${inp} kkal − ${out} kkal = ${diff} kkal (1 kkal ≈ 4,184 kJ → ${fmtNum210(Math.abs(diff) * 4.184, 1)} kJ).`],
+          notes: ['Model perhitungan tokoh rekaan, bukan target diet atau sasaran berat badan pribadi.'],
+        };
+      }
+      case 'smp-tuas': {
+        // Mengikuti space/art.js Codex: panjang batang 10 satuan.
+        // Jenis I: tumpu di pivot (1..9), beban di 0 (Lb = pivot), kuasa di 10 (Lk = 10 - pivot)
+        // Jenis II: tumpu di 0, beban di pivot (Lb = pivot), kuasa di 10 (Lk = 10)
+        // Jenis III: tumpu di 0, kuasa di pivot (Lk = pivot), beban di 10 (Lb = 10)
+        const kind = s.kind || 'I';
+        const piv = Number(s.pivot) || 5;
+        const W = Number(s.load) || 8;
+        const F = Number(s.force) || 6;
+        const Lb = kind === 'III' ? 10 : piv;
+        const Lk = kind === 'I' ? 10 - piv : kind === 'II' ? 10 : piv;
+        const mBeban = W * Lb;
+        const mKuasa = F * Lk;
+        const fNeededRat = fmtRational210(mBeban, Lk, 2);
+        const kmRat = fmtRational210(Lk, Lb, 2);
+        const balanced = Math.abs(mBeban - mKuasa) < 1e-9;
+        const forceField = getCatalogLab210('smp-tuas')?.fields?.find((f) => f.key === 'force');
+        const fMin = Number.isFinite(forceField?.min) ? forceField.min : 1;
+        const fMax = Number.isFinite(forceField?.max) ? forceField.max : 20;
+        const fStep = Number.isFinite(forceField?.step) && forceField.step > 0 ? forceField.step : 1;
+        const inRange = fNeededRat.val >= fMin && fNeededRat.val <= fMax;
+        // Gunakan aritmetika bilangan bulat eksak saat langkah 1 agar tidak ada galat floating-point
+        const onControlStep =
+          fStep === 1
+            ? mBeban % Lk === 0
+            : Number.isInteger((fNeededRat.val - fMin) / fStep);
+        const achievable = inRange && onControlStep;
+        const achievableReason = achievable
+          ? 'ok'
+          : fNeededRat.val < fMin
+            ? 'below_min'
+            : fNeededRat.val > fMax
+              ? 'above_max'
+              : 'non_integer_step';
+        const fracLabel = fNeededRat.d === 1 ? `${fNeededRat.n} N` : `${fNeededRat.n}/${fNeededRat.d} (${fNeededRat.sign} ${fNeededRat.text}) N`;
+        const lowFloor = Math.floor(fNeededRat.val);
+        const highCeil = Math.ceil(fNeededRat.val);
+        const notes = [];
+        if (achievableReason === 'below_min') {
+          notes.push(
+            `Secara matematis butuh F = ${fracLabel}, lebih kecil dari batas minimum penggeser kuasa (${fMin} N). Perbesar beban atau geser posisi beban agar tuas dapat diseimbangkan dengan kontrol yang tersedia.`,
+          );
+        } else if (achievableReason === 'above_max') {
+          notes.push(
+            `Secara matematis butuh F = ${fracLabel}, melebihi batas maksimum penggeser kuasa (${fMax} N). Geser titik tumpu atau kurangi beban agar tuas dapat diseimbangkan dengan kontrol yang tersedia.`,
+          );
+        } else if (achievableReason === 'non_integer_step') {
+          notes.push(
+            `Secara matematis butuh F = ${fracLabel} (di antara ${lowFloor} N dan ${highCeil} N), sedangkan penggeser kuasa melangkah per ${fStep} N (${fMin}–${fMax} N). Ubah posisi tumpu atau besar beban agar gaya seimbang menjadi bilangan bulat yang dapat dipilih.`,
+          );
+        }
+        return {
+          Lb,
+          Lk,
+          mBeban,
+          mKuasa,
+          fNeeded: fNeededRat.val,
+          fNeededNumerator: fNeededRat.n,
+          fNeededDenominator: fNeededRat.d,
+          inRange,
+          onControlStep,
+          achievableReason,
+          balanced,
+          achievable,
+          metrics: [
+            { label: `Tuas Jenis ${kind}`, value: balanced ? 'Seimbang!' : mBeban > mKuasa ? 'Sisi beban masih lebih berat' : 'Gaya kuasa terlalu besar' },
+            { label: 'Momen beban / kuasa', value: `${mBeban} N·satuan vs ${mKuasa} N·satuan` },
+            {
+              label: 'KM & gaya seimbang',
+              value: `KM ${kmRat.sign} ${kmRat.text} · Butuh F ${fNeededRat.sign} ${fNeededRat.text} N${achievable ? '' : ' (tidak tersedia di langkah penggeser)'}`,
+            },
+          ],
+          steps: [
+            `Lengan beban Lb = ${Lb} satuan, lengan kuasa Lk = ${Lk} satuan → KM = Lk ÷ Lb ${kmRat.sign} ${kmRat.text}.`,
+            `Syarat setimbang: F × Lk = W × Lb → F = (${W} × ${Lb}) ÷ ${Lk} = ${fracLabel}.`,
+          ],
+          notes,
+        };
+      }
+      case 'smp-ohm': {
+        const res = computeOhm210(s, extra);
+        return {
+          mode: res.mode,
+          I: res.I,
+          Rtotal: res.Rtotal,
+          P: res.P,
+          metrics: [
+            { label: 'Kuat arus (I = V ÷ R)', value: `I ${res.iRat.sign} ${res.iRat.text} A` },
+            { label: 'Hambatan total & Daya', value: `R ${res.rRat.sign} ${res.rRat.text} Ω · P ${res.pRat.sign} ${res.pRat.text} W` },
+          ],
+          steps: [
+            res.mode === 'seri'
+              ? `Rangkaian seri: R_total = R₁ + R₂ = ${res.R1} + ${res.R2} = ${res.rRat.text} Ω.`
+              : res.mode === 'paralel'
+                ? `Rangkaian paralel: 1/R_total = 1/${res.R1} + 1/${res.R2} → R_total = (${res.R1}×${res.R2}) ÷ (${res.R1}+${res.R2}) ${res.rRat.sign} ${res.rRat.text} Ω.`
+                : `Rangkaian tunggal: R = ${res.R1} Ω.`,
+            `Hukum Ohm: I = V ÷ R_total = ${res.V} ÷ ${res.rRat.text} ${res.iRat.sign} ${res.iRat.text} A (tanpa pembulatan prematur).`,
+          ],
+          notes:
+            res.mode === 'tunggal'
+              ? ['Daya listrik dihitung dari P = V × I menggunakan nilai penuh sebelum dibulatkan.']
+              : [
+                  'Daya listrik dihitung dari P = V × I menggunakan nilai penuh sebelum dibulatkan.',
+                  'Ketuk R₁ atau R₂ untuk mengamati arus dan tegangan pada resistor itu. Tantangan Hukum Ohm menggunakan rangkaian tunggal.',
+                ],
+        };
+      }
+      case 'smp-forensik-detektif': {
+        const m = Math.max(1, Number(s.mass) || 84);
+        const v = Math.max(1, Number(s.volume) || 42);
+        const rho = fmtRational210(m, v, 2);
+        const materials = [
+          [2.5, 'Kaca'],
+          [2.7, 'Aluminium'],
+          [7.87, 'Besi'],
+          [8.5, 'Kuningan'],
+          [8.96, 'Tembaga'],
+        ];
+        const near = materials.find(([d]) => Math.abs(d - rho.val) <= 0.18);
+        const ph = Number(s.ph) ?? 6;
+        const tm = formatTime210(s.hour ?? 10, s.minute ?? 23, '24 jam');
+        return {
+          rho: rho.val,
+          material: near ? near[1] : 'Belum cocok logam standar',
+          metrics: [
+            { label: 'Massa jenis (ρ = m ÷ V)', value: `${m} ÷ ${v} ${rho.sign} ${rho.text} g/cm³ (${near ? near[1] : 'uji ulang'})` },
+            { label: 'pH noda & waktu', value: `pH ${ph} (${ph < 7 ? 'Asam' : ph > 7 ? 'Basa' : 'Netral'}) · ${tm.digital24}` },
+          ],
+          steps: [`Ukur setiap bukti pada papan kasus secara aktif: Massa, Volume, Noda pH, dan Waktu, lalu eliminasi berkas tersangka.`],
+          notes: ['Tidak ada bukti yang tercatat otomatis saat membuka lab — setiap pengukuran harus diperiksa langsung.'],
+        };
+      }
+      case 'smp-suhu': {
+        const c = Number(s.temp) || 0;
+        const fRat = fmtRational210(c * 9 + 160, 5, 2);
+        const rRat = fmtRational210(c * 4, 5, 2);
+        const kSchool = c + 273;
+        const kExact = c + 273.15;
+        return {
+          c,
+          f: fRat.val,
+          re: rRat.val,
+          kSchool,
+          kExact,
+          metrics: [
+            { label: 'Celsius & Fahrenheit', value: `${fmtNum210(c, 1)} °C = ${fRat.text} °F` },
+            { label: 'Réaumur', value: `${rRat.text} °Ré` },
+            { label: 'Kelvin (sekolah / presisi)', value: `${fmtNum210(kSchool, 2)} K · ${fmtNum210(kExact, 2)} K` },
+          ],
+          steps: [
+            `°F = (9/5 × ${fmtNum210(c, 1)}) + 32 = ${fRat.text} °F`,
+            `°Ré = (4/5 × ${fmtNum210(c, 1)}) = ${rRat.text} °Ré`,
+            `K = ${fmtNum210(c, 1)} + 273 = ${fmtNum210(kSchool, 2)} K (pendekatan sekolah) atau + 273,15 = ${fmtNum210(kExact, 2)} K (presisi SI).`,
+          ],
+          notes: [],
+        };
+      }
+      case 'smp-aljabar': {
+        const a = Math.max(1, Number(s.a) || 2);
+        const b = Number(s.b) || 0;
+        const rhs = Number(s.rhs) || 11;
+        const x = Number(s.x) || 0;
+        const lhs = a * x + b;
+        const solRat = fmtRational210(rhs - b, a, 2);
+        const mode = extra.ineqMode || '='; // '=' | '≤' | '≥' | 'neg'
+        const ok =
+          mode === '='
+            ? lhs === rhs
+            : mode === '≤'
+              ? lhs <= rhs
+              : mode === '≥'
+                ? lhs >= rhs
+                : lhs <= rhs;
+        return {
+          lhs,
+          rhs,
+          sol: solRat.val,
+          balanced: lhs === rhs,
+          metrics: [
+            { label: `Ruas kiri (${a}x + ${b})`, value: `${a}(${x}) + ${b} = ${lhs}` },
+            { label: `Status (${mode === 'neg' ? '−a·x' : mode})`, value: mode === '=' ? (lhs === rhs ? 'Seimbang! Solusi tepat.' : lhs < rhs ? 'Ruas kiri terlalu kecil' : 'Ruas kiri terlalu besar') : ok ? `Memenuhi ${lhs} ${mode === 'neg' ? '≤' : mode} ${rhs}` : `Belum memenuhi ${mode === 'neg' ? '≤' : mode} ${rhs}` },
+            { label: 'Nilai x penyelesaian', value: `x ${solRat.sign} ${solRat.text}` },
+          ],
+          steps: [
+            `Persamaan: ${a}x + ${b} = ${rhs}`,
+            `Kurangi kedua ruas dengan ${b}: ${a}x = ${rhs - b}`,
+            `Bagi kedua ruas dengan ${a}: x = ${rhs - b} ÷ ${a} ${solRat.sign} ${solRat.text}.`,
+            ...(mode === 'neg' ? [`Catatan pertidaksamaan negatif: jika kedua ruas dikali/dibagi −${a}, tanda ≤ berbalik menjadi ≥!`] : []),
+          ],
+          notes: [],
+        };
+      }
+      case 'smp-optik': {
+        const mode = s.mode || 'Cermin datar';
+        const angle = Number(s.angle) || 35;
+        const f = Number(s.focus) || 80;
+        const objDist = Number(extra.objectDist) || 120;
+        let metrics = [];
+        let steps = [];
+        if (mode === 'Cermin datar') {
+          metrics = [
+            { label: 'Sudut datang = Sudut pantul', value: `${angle}° = ${angle}°` },
+            { label: 'Sifat bayangan', value: 'Maya, tegak, sama besar, terbalik kiri–kanan' },
+          ];
+          steps = [`Hukum Pemantulan Snellius: θ_datang (${angle}°) = θ_pantul (${angle}°).`];
+        } else if (mode === 'Lensa cembung' || mode === 'Lensa cekung') {
+          const fSigned = mode === 'Lensa cembung' ? f : -f;
+          const invSi = 1 / fSigned - 1 / objDist;
+          const si = Math.abs(invSi) < 1e-6 ? Infinity : 1 / invSi;
+          const mag = Number.isFinite(si) ? Math.abs(si / objDist) : Infinity;
+          metrics = [
+            { label: 'Jarak fokus (f)', value: `${fSigned > 0 ? '+' : ''}${fSigned} mm (s = ${objDist} mm)` },
+            { label: 'Jarak bayangan (s′) & perbesaran', value: Number.isFinite(si) ? `≈ ${fmtNum210(si, 1)} mm (${si > 0 ? 'nyata' : 'maya'}) · M ≈ ${fmtNum210(mag, 2)}×` : 'Di tak hingga' },
+          ];
+          steps = [`Rumus lensa tipis: 1/f = 1/s + 1/s′ → 1/s′ = 1/(${fSigned}) − 1/${objDist}.`];
+        } else {
+          metrics = [
+            { label: 'Dispersi prisma', value: 'Cahaya putih terurai menjadi 7 spektrum pelangi' },
+            { label: 'Urutan spektrum', value: 'Merah · Jingga · Kuning · Hijau · Biru · Nila · Ungu' },
+          ];
+          steps = ['Cahaya ungu memiliki panjang gelombang lebih pendek sehingga dibiaskan lebih besar daripada merah.'];
+        }
+        return { metrics, steps, notes: ['Garis sinar optik bersifat model skematis.'] };
+      }
+      case 'smp-statistik': {
+        const vals = ['a', 'b', 'c', 'd', 'e'].map((k) => Number(s[k]) || 0);
+        const sorted = vals.slice().sort((x, y) => x - y);
+        const sum = vals.reduce((p, q) => p + q, 0);
+        const meanRat = fmtRational210(sum, vals.length, 2);
+        const median = sorted[2];
+        const range = sorted[4] - sorted[0];
+        const freq = {};
+        vals.forEach((v) => (freq[v] = (freq[v] || 0) + 1));
+        const maxF = Math.max(...Object.values(freq));
+        const modes = maxF > 1 ? Object.keys(freq).filter((k) => freq[k] === maxF).join(', ') : 'Tidak ada (semua muncul 1×)';
+        return {
+          mean: meanRat.val,
+          median,
+          range,
+          sum,
+          metrics: [
+            { label: 'Rata-rata (Mean)', value: `${meanRat.sign} ${meanRat.text} (jumlah ${sum} ÷ 5)` },
+            { label: 'Median & Jangkauan', value: `Median = ${median} · Jangkauan = ${range}` },
+            { label: 'Modus', value: modes },
+          ],
+          steps: [`Data terurut: ${sorted.join(', ')}.`, `Mean = ${sum} ÷ 5 ${meanRat.sign} ${meanRat.text} · Median = data ke-3 (${median}) · Jangkauan = ${sorted[4]} − ${sorted[0]} = ${range}.`],
+          notes: [],
+        };
+      }
+      case 'smp-peluang': {
+        const isCoin = s.kind === 'Koin';
+        const sample = isCoin ? 2 : 6;
+        const pRat = fmtRational210(1, sample, 4);
+        const labelFace = isCoin ? (s.face === 1 ? 'Angka (1)' : 'Gambar (Bintang)') : `Mata dadu ${s.face}`;
+        return {
+          metrics: [
+            { label: 'Hasil saat ini', value: labelFace },
+            { label: 'Peluang teoretis tiap sisi', value: `1/${sample} ${pRat.sign} ${pRat.text} (${fmtNum210((1 / sample) * 100, 1)}%)` },
+          ],
+          steps: [`Ruang sampel ${s.kind}: n(S) = ${sample}. Semakin banyak lemparan dilakukan, frekuensi relatif makin mendekati peluang teoretis 1/${sample}.`],
+          notes: [],
+        };
+      }
+      case 'smp-koordinat': {
+        const x = Number(s.x) || 0;
+        const y = Number(s.y) || 0;
+        const mode = s.mode || 'Refleksi X';
+        let tx = x;
+        let ty = y;
+        if (mode === 'Refleksi X') ty = -y;
+        else if (mode === 'Refleksi Y') tx = -x;
+        else if (mode === 'Rotasi 180°') {
+          tx = -x;
+          ty = -y;
+        } else if (mode === 'Translasi kanan 1') {
+          tx = x + 1;
+        }
+        const quad = x === 0 || y === 0 ? 'Pada sumbu' : x > 0 && y > 0 ? 'Kuadran I' : x < 0 && y > 0 ? 'Kuadran II' : x < 0 && y < 0 ? 'Kuadran III' : 'Kuadran IV';
+        const dist = Math.hypot(x, y);
+        return {
+          tx,
+          ty,
+          quad,
+          metrics: [
+            { label: 'Titik asal P', value: `(${x}, ${y}) · ${quad}` },
+            { label: `Bayangan P′ (${mode})`, value: `(${tx}, ${ty})` },
+            { label: 'Jarak ke titik asal (0,0)', value: `√(${x}² + ${y}²) ≈ ${fmtNum210(dist, 2)}` },
+          ],
+          steps: [`Transformasi ${mode} memetakan (${x}, ${y}) → (${tx}, ${ty}).`],
+          notes: [],
+        };
+      }
+      case 'smp-bunyi': {
+        const f = Math.max(100, Number(s.frequency) || 440);
+        const amp = Number(s.amplitude) || 55;
+        const speed = Number(extra.mediumSpeed) || 340; // m/s udara
+        const T = 1 / f;
+        const lambda = speed / f;
+        return {
+          metrics: [
+            { label: 'Frekuensi & Periode (T = 1/f)', value: `${f} Hz · T ≈ ${fmtNum210(T * 1000, 2)} ms` },
+            { label: `Panjang gelombang (v=${speed} m/s)`, value: `λ = v ÷ f ≈ ${fmtNum210(lambda, 2)} m` },
+            { label: 'Karakter bunyi', value: `${f >= 600 ? 'Nada tinggi' : f <= 260 ? 'Nada rendah' : 'Nada sedang'} · ${amp >= 70 ? 'Kuat' : amp <= 25 ? 'Lemah' : 'Sedang'}` },
+          ],
+          steps: [`Semakin tinggi frekuensi, semakin tinggi nada. Semakin besar amplitudo, semakin kuat bunyi.`, `Rentang dengar manusia (audiosonik): 20 Hz – 20.000 Hz.`],
+          notes: ['Suara eksperimen dibatasi pendek dan mengikuti pengaturan suara aplikasi.'],
+        };
+      }
+      default:
+        return { metrics: [], steps: [], notes: [] };
+    }
+  }
+
+  // =========================================================================
+  // 8. 135 TANTANGAN TERUKUR (45 LAB × 3 TUJUAN STABIL, PREDIKSI + AKSI NYATA)
+  // =========================================================================
+  const ch = (id, title, prompt, predQ, predOpts, predAns, hint, explain, check) => ({
+    id,
+    title,
+    prompt,
+    prediction: { question: predQ, options: predOpts, expected: predAns },
+    hint,
+    explain,
+    check,
+  });
+
+  const LAB_CHALLENGES_210 = {
+    'paud-warna': [
+      ch('c1', 'Buat Cahaya Kuning', 'Atur Merah ≥ 220, Hijau ≥ 220, dan Biru ≤ 30 agar muncul cahaya kuning.', 'Campuran cahaya merah dan hijau menghasilkan warna apa?', ['Kuning', 'Ungu', 'Cokelat'], 'Kuning', 'Naikkan Merah dan Hijau, lalu turunkan Biru sampai mendekati 0.', 'Cahaya merah dan hijau yang bertumpuk membentuk cahaya kuning.', (s, e, m) => m.acted && s.r >= 220 && s.g >= 220 && s.b <= 30),
+      ch('c2', 'Buat Cahaya Sian', 'Atur Hijau ≥ 220, Biru ≥ 220, dan Merah ≤ 30.', 'Cahaya hijau dan biru bergabung menjadi warna apa?', ['Sian (biru muda terang)', 'Jingga', 'Hitam'], 'Sian (biru muda terang)', 'Turunkan Merah ≤ 30, lalu naikkan Hijau dan Biru ≥ 220.', 'Hijau dan biru menghasilkan cahaya sian.', (s, e, m) => m.acted && s.r <= 30 && s.g >= 220 && s.b >= 220),
+      ch('c3', 'Nyalakan Cahaya Putih', 'Nyalakan ketiga berkas cahaya (Merah, Hijau, Biru masing-masing ≥ 230).', 'Apa warna tengah jika tiga cahaya penuh digabung?', ['Putih', 'Hitam', 'Abu-abu tua'], 'Putih', 'Geser ketiga penggeser Merah, Hijau, dan Biru sampai ≥ 230.', 'Tiga cahaya primer RGB penuh bergabung menjadi cahaya putih.', (s, e, m) => m.acted && s.r >= 230 && s.g >= 230 && s.b >= 230),
+    ],
+    'paud-cat': [
+      ch('c1', 'Campur Cat Hijau Muda', 'Pilih cat Kuning dan Biru lalu atur campuran di antara 70% sampai 85% agar kuning lebih dominan.', 'Kuning dan biru dicampur di palet menghasilkan warna apa?', ['Hijau', 'Putih', 'Merah muda'], 'Hijau', 'Pilih Kuning dan Biru, lalu geser campuran ke rentang 70%–85%.', 'Pigmen kuning dan biru menyerap cahaya sehingga tampak hijau muda saat porsi kuning dominan.', (s, e, m) => m.acted && new Set([s.a, s.b]).has('Kuning') && new Set([s.a, s.b]).has('Biru') && s.mix >= 70 && s.mix <= 85),
+      ch('c2', 'Campur Cat Jingga', 'Pilih cat Merah dan Kuning lalu aduk merata (40%–60%).', 'Merah dan kuning pada palet menghasilkan warna apa?', ['Jingga (Oranye)', 'Biru tua', 'Hijau'], 'Jingga (Oranye)', 'Pilih cat Merah dan Kuning, lalu atur campuran sekitar 50%.', 'Cat merah dan kuning menghasilkan warna jingga.', (s, e, m) => m.acted && new Set([s.a, s.b]).has('Merah') && new Set([s.a, s.b]).has('Kuning') && s.mix >= 40 && s.mix <= 60),
+      ch('c3', 'Campur Cat Ungu', 'Pilih cat Merah dan Biru lalu aduk merata (40%–60%).', 'Merah dan biru pada palet menghasilkan warna apa?', ['Ungu', 'Kuning', 'Putih'], 'Ungu', 'Ganti pilihan cat menjadi Merah dan Biru, lalu atur campuran ke tengah.', 'Pigmen merah dan biru menghasilkan warna ungu.', (s, e, m) => m.acted && new Set([s.a, s.b]).has('Merah') && new Set([s.a, s.b]).has('Biru') && s.mix >= 40 && s.mix <= 60),
+    ],
+    'paud-bentuk': [
+      ch('c1', 'Pola AAB dengan Bintang', 'Pilih pola AAB lalu pilih keping Bintang.', 'Pada pola A-A-B, keping mana yang muncul sekali setelah dua keping sama?', ['Keping B', 'Keping A saja', 'Tidak berulang'], 'Keping B', 'Pilih pola AAB dan keping Bintang.', 'Pola AAB mengulang dua keping pertama lalu satu keping berbeda.', (s, e, m) => m.acted && s.pattern === 'AAB' && s.piece === 'Bintang'),
+      ch('c2', 'Pola ABC dengan Segitiga', 'Pilih pola ABC dan keping Segitiga.', 'Berapa jenis bentuk berbeda dalam satu ulangan pola ABC?', ['3 jenis', '1 jenis', '2 jenis'], '3 jenis', 'Atur Pola ke ABC dan Keping ke Segitiga.', 'Pola ABC memiliki tiga bentuk berbeda yang terus berulang.', (s, e, m) => m.acted && s.pattern === 'ABC' && s.piece === 'Segitiga'),
+      ch('c3', 'Pola ABB dengan Oval', 'Pilih pola ABB dan keping Oval.', 'Pada pola A-B-B, keping mana yang muncul dua kali berturut-turut?', ['Keping kedua (B)', 'Keping pertama (A)', 'Tidak ada'], 'Keping kedua (B)', 'Pilih Pola ABB dan Keping Oval.', 'Pola ABB mengulang satu keping pertama diikuti dua keping kedua.', (s, e, m) => m.acted && s.pattern === 'ABB' && s.piece === 'Oval'),
+    ],
+    'paud-timbang': [
+      ch('c1', 'Seimbangkan 4 Apel', 'Buat kedua keranjang seimbang dengan masing-masing tepat 4 apel.', 'Agar timbangan mendatar, bagaimana isi keranjang kiri dan kanan?', ['Sama banyak', 'Kiri harus kosong', 'Kanan lebih banyak'], 'Sama banyak', 'Atur Apel kiri = 4 dan Apel kanan = 4.', 'Berat yang sama di kedua sisi membuat timbangan seimbang.', (s, e, m) => m.acted && s.left === 4 && s.right === 4),
+      ch('c2', 'Kiri Lebih Berat 2 Apel', 'Buat keranjang kiri memiliki 2 apel lebih banyak daripada kanan (minimal 3 di kiri).', 'Jika kiri lebih berat, sisi mana yang turun?', ['Sisi kiri turun', 'Sisi kanan turun', 'Tetap rata'], 'Sisi kiri turun', 'Contoh: atur Apel kiri = 5 dan Apel kanan = 3.', 'Sisi dengan jumlah apel lebih banyak lebih berat sehingga turun ke bawah.', (s, e, m) => m.acted && s.left >= 3 && s.left - s.right === 2),
+      ch('c3', 'Seimbang Penuh 5–5', 'Penuhi kedua keranjang dengan 5 apel di kiri dan 5 apel di kanan.', 'Jika kedua sisi sama-sama ditambah sampai 5 apel, apa yang terjadi?', ['Tetap seimbang', 'Kiri turun', 'Kanan turun'], 'Tetap seimbang', 'Tambahkan apel hingga kiri = 5 dan kanan = 5.', 'Penambahan beban sama besar pada kedua sisi menjaga keseimbangan.', (s, e, m) => m.acted && s.left === 5 && s.right === 5),
+    ],
+    'paud-jam': [
+      ch('c1', 'Waktunya Bangun Pagi', 'Atur jam ke pukul 06.00 pagi.', 'Pukul 06.00 biasanya waktu untuk apa?', ['Bangun pagi dan bersiap', 'Tidur tengah malam', 'Makan malam'], 'Bangun pagi dan bersiap', 'Geser penggeser Pukul ke angka 6.', 'Pukul 06.00 pagi adalah waktu bangun dan bersiap memulai hari.', (s, e, m) => m.acted && s.hour === 6),
+      ch('c2', 'Waktunya Makan Siang', 'Atur jam ke pukul 12.00 siang.', 'Pukul 12.00 termasuk waktu apa?', ['Siang hari', 'Dini hari', 'Malam hari'], 'Siang hari', 'Geser penggeser Pukul ke angka 12.', 'Pukul 12.00 adalah tengah hari untuk makan siang.', (s, e, m) => m.acted && s.hour === 12),
+      ch('c3', 'Waktunya Tidur Malam', 'Atur jam ke pukul 21.00 malam.', 'Saat pukul 21.00, langit di luar tampak bagaimana?', ['Gelap (malam)', 'Terang benderang', 'Matahari terbit'], 'Gelap (malam)', 'Geser penggeser Pukul ke angka 21.', 'Pukul 21.00 malam adalah waktu beristirahat agar tubuh segar esok hari.', (s, e, m) => m.acted && s.hour === 21),
+    ],
+    'paud-magnet': [
+      ch('c1', 'Uji Paku Besi', 'Pilih benda Paku lalu dekatkan magnet sampai jarak ≤ 30 agar menempel.', 'Apakah paku besi dapat ditarik magnet?', ['Ya, menempel', 'Tidak bisa', 'Akan mencair'], 'Ya, menempel', 'Pilih Benda = Paku dan geser Jarak ≤ 30.', 'Paku terbuat dari besi yang tertarik kuat oleh magnet.', (s, e, m) => m.acted && s.item === 'Paku' && s.distance <= 30),
+      ch('c2', 'Uji Kayu Dekat Magnet', 'Pilih benda Kayu lalu dekatkan sampai jarak ≤ 20 untuk membuktikan hasilnya.', 'Apakah potongan kayu akan menempel saat didekatkan ke magnet?', ['Tidak menempel', 'Langsung menempel', 'Berubah jadi besi'], 'Tidak menempel', 'Pilih Benda = Kayu dan geser Jarak ≤ 20.', 'Kayu adalah bahan nonmagnetik sehingga tidak ditarik magnet.', (s, e, m) => m.acted && s.item === 'Kayu' && s.distance <= 20),
+      ch('c3', 'Uji Klip Kertas', 'Pilih benda Klip dan dekatkan sampai jarak ≤ 25.', 'Klip kertas logam akan bagaimana saat didekatkan magnet?', ['Tertarik dan menempel', 'Menjauh', 'Tidak bergerak sama sekali'], 'Tertarik dan menempel', 'Pilih Benda = Klip lalu kecilkan Jarak ≤ 25.', 'Klip logam mengandung baja/besi yang mudah ditarik magnet.', (s, e, m) => m.acted && s.item === 'Klip' && s.distance <= 25),
+    ],
+    'paud-hitung': [
+      ch('c1', 'Bagi 12 Apel ke 4 Keranjang', 'Atur 12 apel dan 4 keranjang agar tiap keranjang terisi sama rata.', 'Jika 12 apel dibagi ke 4 keranjang, berapa isi tiap keranjang?', ['3 apel', '4 apel', '2 apel'], '3 apel', 'Setel Apel = 12 dan Keranjang = 4.', '12 ÷ 4 = 3 apel tiap keranjang tanpa sisa.', (s, e, m) => m.acted && s.count === 12 && s.groups === 4),
+      ch('c2', 'Bagi 15 Apel ke 5 Keranjang', 'Atur 15 apel dan 5 keranjang.', 'Berapa apel di tiap keranjang jika 15 dibagi 5?', ['3 apel', '5 apel', '2 apel'], '3 apel', 'Atur Apel = 15 dan Keranjang = 5.', '15 ÷ 5 = 3 apel tiap keranjang.', (s, e, m) => m.acted && s.count === 15 && s.groups === 5),
+      ch('c3', 'Temukan Sisa Pembagian', 'Atur 14 apel dan 3 keranjang lalu amati sisa apelnya.', 'Jika 14 apel dibagi ke 3 keranjang, apakah ada sisa?', ['Ya, sisa 2 apel', 'Habis tanpa sisa', 'Sisa 1 apel'], 'Ya, sisa 2 apel', 'Atur Apel = 14 dan Keranjang = 3.', '3 × 4 = 12, sehingga 14 ÷ 3 = 4 sisa 2 apel.', (s, e, m) => m.acted && s.count === 14 && s.groups === 3),
+    ],
+    'paud-tanaman': [
+      ch('c1', 'Tumbuhkan Tunas Muda', 'Atur Hari antara 6–10 dengan Air 5–8 dan Cahaya 5–8.', 'Apa yang dibutuhkan biji agar bisa berkecambah menjadi tunas?', ['Air dan cahaya cukup', 'Tanpa air selamanya', 'Gelap total dan kering'], 'Air dan cahaya cukup', 'Geser Hari ke 6–10, Air 5–8, Cahaya 5–8.', 'Air melunakkan kulit biji dan cahaya membantu pertumbuhan tunas.', (s, e, m) => m.acted && s.day >= 6 && s.day <= 10 && s.water >= 5 && s.water <= 8 && s.light >= 5 && s.light <= 8),
+      ch('c2', 'Rawat Hingga Berbunga', 'Atur Hari ≥ 26 dengan Air 5–8 dan Cahaya 6–9.', 'Kapan tanaman mulai berbunga dalam simulasi ini?', ['Setelah cukup hari dan perawatan seimbang', 'Hari ke-0', 'Saat air 0'], 'Setelah cukup hari dan perawatan seimbang', 'Naikkan Hari ≥ 26 dan jaga Air 5–8, Cahaya 6–9.', 'Perawatan rutin membuat tanaman tumbuh dewasa hingga berbunga.', (s, e, m) => m.acted && s.day >= 26 && s.water >= 5 && s.water <= 8 && s.light >= 6 && s.light <= 9),
+      ch('c3', 'Amati Efek Kurang Air', 'Atur Hari ≥ 15 tetapi kurangi Air ≤ 2 untuk mengamati perbedaannya.', 'Apa yang terjadi jika tanaman tidak disiram air?', ['Tumbuh layu / terhambat', 'Makin cepat berbuah', 'Tidak terpengaruh'], 'Tumbuh layu / terhambat', 'Geser Hari ≥ 15 dan Air ≤ 2.', 'Air penting untuk mengangkut mineral dan menjaga kesegaran sel tanaman.', (s, e, m) => m.acted && s.day >= 15 && s.water <= 2),
+    ],
+    'sd-magnet': [
+      ch('c1', 'Tarik-Menarik Kuat', 'Atur kutub berhadapan U–S dan dekatkan sampai jarak ≤ 20.', 'Apa yang terjadi saat kutub Utara didekatkan ke kutub Selatan?', ['Saling tarik-menarik', 'Saling tolak-menolak', 'Tidak ada gaya'], 'Saling tarik-menarik', 'Pilih Kutub = U–S dan kecilkan Jarak ≤ 20.', 'Kutub magnet tidak senama (U–S) saling menarik makin kuat saat dekat.', (s, e, m) => m.acted && s.poles === 'U–S' && s.distance <= 20),
+      ch('c2', 'Tolak-Menolak Kutub Utara', 'Ubah ke U–U dan dekatkan hingga jarak ≤ 25.', 'Bagaimana interaksi kutub Utara dengan kutub Utara?', ['Saling tolak-menolak', 'Saling menempel erat', 'Menghilangkan magnet'], 'Saling tolak-menolak', 'Pilih Kutub = U–U dan geser Jarak ≤ 25.', 'Kutub senama (U–U) selalu saling menolak.', (s, e, m) => m.acted && s.poles === 'U–U' && s.distance <= 25),
+      ch('c3', 'Tolak-Menolak Kutub Selatan', 'Ubah ke S–S dan uji pada jarak ≤ 30.', 'Apakah kutub Selatan bertemu Selatan juga tolak-menolak?', ['Ya, tolak-menolak', 'Tidak, tarik-menarik', 'Tergantung warna cat'], 'Ya, tolak-menolak', 'Pilih Kutub = S–S dan atur Jarak ≤ 30.', 'Semua pasangan kutub senama (U–U maupun S–S) saling menolak.', (s, e, m) => m.acted && s.poles === 'S–S' && s.distance <= 30),
+    ],
+    'sd-jam': [
+      ch('c1', 'Tepat Sampai Menitnya', 'Atur jam ke pukul 07.17 (wajib format 24 jam).', 'Bagaimana cara membaca 07.17 dalam bahasa Inggris?', ['Seventeen minutes past seven', 'Seven past seventeen', 'Seventeen to seven'], 'Seventeen minutes past seven', 'Atur Jam = 7, Menit = 17, dan pastikan Format = 24 jam.', 'Menit 01–29 dibaca “... minutes past ...”; 07.17 = Seventeen minutes past seven.', (s, e, m) => m.acted && s.hour === 7 && s.minute === 17 && s.format === '24 jam'),
+      ch('c2', 'Menit Kurang dari Jam Berikutnya', 'Atur jam ke pukul 10.43.', 'Pukul 10.43 sama dengan pukul sebelas kurang berapa menit?', ['Kurang 17 menit', 'Kurang 43 menit', 'Kurang 7 menit'], 'Kurang 17 menit', 'Gunakan penggeser, drag jarum merah, atau tombol −1/+1 ke 10:43.', '60 − 43 = 17 menit → Pukul sebelas kurang tujuh belas menit / Seventeen minutes to eleven.', (s, e, m) => m.acted && s.hour === 10 && s.minute === 43),
+      ch('c3', 'Format 12 Jam Sore', 'Atur waktu ke pukul 15.45 lalu aktifkan format 12 jam.', 'Pukul 15.45 dalam format 12 jam ditulis sebagai apa?', ['03:45 PM', '03:45 AM', '05:45 PM'], '03:45 PM', 'Setel Jam = 15, Menit = 45, Format = 12 jam.', '15 − 12 = 3 sore → 03:45 PM (A quarter to four).', (s, e, m) => m.acted && s.hour === 15 && s.minute === 45 && s.format === '12 jam'),
+    ],
+    'sd-listrik': [
+      ch('c1', 'Uji Putus pada Seri', 'Pilih rangkaian Seri, Sakelar Tutup, lalu buat Lampu kedua Putus.', 'Pada rangkaian seri, jika satu lampu putus, bagaimana lampu lainnya?', ['Ikut padam', 'Tetap menyala terang', 'Menyala dua kali lebih terang'], 'Ikut padam', 'Atur Rangkaian = Seri, Sakelar = Tutup, Lampu kedua = Putus.', 'Rangkaian seri hanya memiliki satu lintasan arus sehingga putus di satu titik memutus seluruh arus.', (s, e, m) => m.acted && s.wiring === 'Seri' && s.power === 'Tutup' && s.bulb === 'Putus'),
+      ch('c2', 'Uji Putus pada Paralel', 'Pilih rangkaian Paralel, Sakelar Tutup, dan Lampu kedua Putus.', 'Pada rangkaian paralel, jika lampu kedua putus, bagaimana lampu pertama?', ['Tetap menyala', 'Ikut padam', 'Baterai meledak'], 'Tetap menyala', 'Atur Rangkaian = Paralel, Sakelar = Tutup, Lampu kedua = Putus.', 'Cabang arus pada rangkaian paralel terpisah sehingga lampu pertama tetap mendapat arus.', (s, e, m) => m.acted && s.wiring === 'Paralel' && s.power === 'Tutup' && s.bulb === 'Putus'),
+      ch('c3', 'Matikan Semua Lewat Sakelar', 'Buka sakelar pada rangkaian Paralel (lampu utuh) untuk membuktikan fungsi sakelar utama.', 'Jika sakelar utama dibuka, apakah lampu tetap menyala?', ['Semua padam', 'Tetap menyala', 'Hanya satu menyala'], 'Semua padam', 'Atur Rangkaian = Paralel, Sakelar = Buka, Lampu kedua = Utuh.', 'Sakelar utama memutus arus dari sumber baterai menuju seluruh rangkaian.', (s, e, m) => m.acted && s.wiring === 'Paralel' && s.power === 'Buka' && s.bulb === 'Utuh'),
+    ],
+    'sd-pecahan': [
+      ch('c1', 'Buat Pecahan Senilai ½', 'Bagi kue menjadi 8 potongan lalu ambil bagian yang senilai dengan ½.', 'Berapa potongan dari 8 bagian yang senilai dengan ½?', ['4/8', '2/8', '6/8'], '4/8', 'Atur Jumlah potongan = 8 dan Diambil = 4.', '4/8 = 1/2 = 0,5 = 50%.', (s, e, m) => m.acted && s.parts === 8 && s.taken === 4),
+      ch('c2', 'Buat Pecahan ¾', 'Atur kue agar menunjukkan pecahan yang tepat sama dengan ¾ (misal 3/4, 6/8, atau 9/12).', 'Berapa persen nilai dari pecahan ¾?', ['75%', '25%', '50%'], '75%', 'Contoh: atur Jumlah potongan = 4 dan Diambil = 3 (atau 6/8).', '¾ = 0,75 = 75%.', (s, e, m) => m.acted && s.taken * 4 === s.parts * 3),
+      ch('c3', 'Pecahan Desimal Berulang ⅔', 'Atur pecahan agar senilai dengan ⅔ (misal 2/3, 4/6, 6/9, atau 8/12).', 'Apakah desimal dari ⅔ berakhir eksak atau berulang (≈)?', ['Berulang (≈ 0,6667)', 'Eksak 0,6', 'Eksak 0,65'], 'Berulang (≈ 0,6667)', 'Atur misalnya Jumlah potongan = 3 dan Diambil = 2 (atau 4/6).', '2 ÷ 3 = 0,666... tidak berakhir sehingga ditulis dengan tanda ≈.', (s, e, m) => m.acted && s.taken * 3 === s.parts * 2),
+    ],
+    'sd-takaran': [
+      ch('c1', 'Tuang Setengah Liter', 'Tuang tepat 500 mL air ke gelas ukur.', '500 mL sama dengan berapa liter?', ['0,5 L', '5 L', '0,05 L'], '0,5 L', 'Geser Isi (ml) hingga tepat 500.', '500 ÷ 1.000 = 0,5 liter.', (s, e, m) => m.acted && s.volume === 500),
+      ch('c2', 'Ukur Seperempat Liter', 'Tuang tepat 250 mL dengan ukuran sendok 25 mL.', 'Berapa kali tuangan sendok 25 mL untuk mencapai 250 mL?', ['10 sendok', '5 sendok', '25 sendok'], '10 sendok', 'Setel Isi (ml) = 250 dan Sendok (ml) = 25.', '250 mL = 0,25 L = 10 × 25 mL.', (s, e, m) => m.acted && s.volume === 250 && s.spoon === 25),
+      ch('c3', 'Uji 0,75 Liter dengan Sendok 15 mL', 'Atur Isi = 750 mL dan Sendok = 15 mL.', '750 mL setara dengan berapa liter?', ['0,75 L', '7,5 L', '0,075 L'], '0,75 L', 'Atur Isi (ml) = 750 dan Sendok (ml) = 15.', '750 mL = ¾ L = 0,75 L = 50 sendok makan (15 mL).', (s, e, m) => m.acted && s.volume === 750 && s.spoon === 15),
+    ],
+    'sd-nilai': [
+      ch('c1', 'Susun Bilangan 407', 'Atur bilangan hingga tepat 407 (4 ratusan, 0 puluhan, 7 satuan).', 'Angka 0 pada bilangan 407 menempati nilai tempat apa?', ['Puluhan', 'Ratusan', 'Satuan'], 'Puluhan', 'Geser atau ketuk papan hingga bilangan tepat 407.', '407 = 400 + 0 + 7 (angka 0 di tempat puluhan).', (s, e, m) => m.acted && s.number === 407),
+      ch('c2', 'Susun Bilangan 650', 'Atur bilangan ke 650.', 'Berapa banyak keping puluhan pada bilangan 650?', ['5 puluhan', '6 puluhan', '0 puluhan'], '5 puluhan', 'Atur Bilangan = 650.', '650 terdiri atas 6 ratusan, 5 puluhan, dan 0 satuan.', (s, e, m) => m.acted && s.number === 650),
+      ch('c3', 'Bilangan Terbesar 3 Angka', 'Susun bilangan 999.', 'Apa bilangan terbesar yang terdiri atas tiga angka?', ['999', '900', '100'], '999', 'Geser Bilangan hingga maksimum 999.', '999 = 900 + 90 + 9 adalah bilangan cacah tiga digit terbesar.', (s, e, m) => m.acted && s.number === 999),
+    ],
+    'sd-jaring': [
+      ch('c1', 'Buka Jaring Kubus Penuh', 'Pilih Kubus dengan panjang sisi 6 cm lalu buka lipatan sampai 100%.', 'Berapa jumlah sisi persegi pada jaring-jaring kubus?', ['6 sisi', '4 sisi', '8 sisi'], '6 sisi', 'Pilih Bentuk = Kubus, Panjang = 6, Terbuka = 100%.', 'Kubus memiliki 6 sisi kongruen; L = 6 × 6² = 216 cm².', (s, e, m) => m.acted && s.shape === 'Kubus' && s.width === 6 && s.fold === 100),
+      ch('c2', 'Tutup Balok 10 × 6 × 4', 'Pilih Balok (panjang 10, lebar 6, tinggi 4) lalu tutup sempurna (Terbuka = 0%).', 'Berapa volume balok 10 × 6 × 4 cm?', ['240 cm³', '120 cm³', '200 cm³'], '240 cm³', 'Pilih Balok, Panjang = 10, Lebar = 6, Tinggi = 4, Terbuka = 0%.', 'V = 10 × 6 × 4 = 240 cm³ dan L = 2×(60+40+24) = 248 cm².', (s, e, m) => m.acted && s.shape === 'Balok' && s.width === 10 && s.depth === 6 && s.height === 4 && s.fold === 0),
+      ch('c3', 'Buka Sebagian Balok', 'Pilih Balok lalu atur Terbuka antara 45% sampai 65% untuk mengamati engsel sisi.', 'Saat jaring balok dibuka penuh, apakah luas permukaannya berubah?', ['Tetap sama', 'Menjadi dua kali lipat', 'Berkurang separuh'], 'Tetap sama', 'Pilih Balok dan geser Terbuka ke rentang 45–65%.', 'Membuka jaring hanya mengubah posisi bidang tanpa menambah atau mengurangi luas permukaan.', (s, e, m) => m.acted && s.shape === 'Balok' && s.fold >= 45 && s.fold <= 65),
+    ],
+    'sd-gerhana': [
+      ch('c1', 'Tidak Terjadi Gerhana', 'Pada peristiwa Matahari, geser Pergeseran menjauh (≥ 35 atau ≤ −35) hingga tidak terjadi gerhana.', 'Mengapa gerhana matahari tidak terjadi setiap bulan baru?', ['Orbit Bulan sedikit miring sehingga tidak selalu sejajar lurus', 'Bulan menghilang setiap bulan', 'Matahari berhenti bersinar'], 'Orbit Bulan sedikit miring sehingga tidak selalu sejajar lurus', 'Pilih Peristiwa = Matahari dan geser Pergeseran sampai ≥ 35 atau ≤ −35.', 'Ketika posisi Bulan melenceng jauh dari garis lurus, bayangannya tidak jatuh ke Bumi.', (s, e, m) => m.acted && s.kind === 'Matahari' && Math.abs(s.offset) >= 35),
+      ch('c2', 'Gerhana Bulan Total', 'Pilih Peristiwa = Bulan dan sejajarkan Pergeseran antara −3 sampai +3.', 'Benda langit mana yang berada di tengah saat Gerhana Bulan?', ['Bumi', 'Bulan', 'Matahari'], 'Bumi', 'Pilih Bulan dan atur Pergeseran ke sekitar 0.', 'Bumi menghalangi sinar Matahari menuju Bulan sehingga Bulan masuk umbra Bumi.', (s, e, m) => m.acted && s.kind === 'Bulan' && Math.abs(s.offset) <= 3),
+      ch('c3', 'Gerhana Sebagian', 'Atur Pergeseran antara 12 sampai 22 (atau −22 sampai −12) agar terjadi Gerhana Sebagian.', 'Kapan Gerhana Sebagian terjadi?', ['Saat bayangan menutupi sebagian saja', 'Saat sejajar sempurna 0', 'Saat sangat jauh dari garis lurus'], 'Saat bayangan menutupi sebagian saja', 'Geser Pergeseran ke rentang 12–22.', 'Posisi sedikit bergeser dari garis lurus menghasilkan gerhana sebagian.', (s, e, m) => m.acted && Math.abs(s.offset) >= 12 && Math.abs(s.offset) <= 22),
+    ],
+    'sd-gravitasi': [
+      ch('c1', 'Jatuh Bebas dari 20 m', 'Atur Ketinggian = 20 m lalu jalankan atau geser Waktu ≥ 2,0 detik.', 'Di tempat mana bola menyentuh tanah paling cepat?', ['Bumi (g terbesar)', 'Bulan', 'Mars'], 'Bumi (g terbesar)', 'Atur Ketinggian = 20 m, lalu tekan Mulai atau geser Waktu ≥ 2 s.', 'Dari 20 m, waktu jatuh di Bumi ≈ 2,02 s, Mars ≈ 3,28 s, Bulan ≈ 4,97 s.', (s, e, m) => m.acted && s.height === 20 && s.time >= 2),
+      ch('c2', 'Amati Bulan Lebih Lambat', 'Atur Ketinggian = 10 m dan amati posisi bola pada Waktu antara 1,5–3,5 detik.', 'Mengapa bola di Bulan jatuh paling lambat?', ['Gravitasi Bulan paling kecil (1,62 m/s²)', 'Bulan punya udara tebal', 'Bola lebih ringan massanya'], 'Gravitasi Bulan paling kecil (1,62 m/s²)', 'Atur Ketinggian = 10 m dan Waktu antara 1,5–3,5 s.', 'Percepatan gravitasi Bulan sekitar ⅙ Bumi sehingga butuh waktu lebih lama.', (s, e, m) => m.acted && s.height === 10 && s.time >= 1.5 && s.time <= 3.5),
+      ch('c3', 'Uji Ketinggian 45 m', 'Ubah Ketinggian ke 45 m lalu jalankan hingga Waktu ≥ 3,0 detik.', 'Jika ketinggian ditambah 4 kali, waktu jatuh menjadi berapa kali?', ['2 kali lebih lama', '4 kali lebih lama', 'Tetap sama'], '2 kali lebih lama', 'Atur Ketinggian = 45 m dan Waktu ≥ 3 s.', 'Karena t = √(2h/g), waktu jatuh sebanding dengan akar kuadrat ketinggian.', (s, e, m) => m.acted && s.height === 45 && s.time >= 3),
+    ],
+    'sd-ekosistem': [
+      ch('c1', 'Amati Produsen', 'Atur Tingkat = 1 (Padi).', 'Mengapa tumbuhan hijau disebut produsen?', ['Mampu membuat makanan sendiri lewat fotosintesis', 'Memakan hewan kecil', 'Menguraikan bangkai'], 'Mampu membuat makanan sendiri lewat fotosintesis', 'Geser Tingkat ke angka 1.', 'Produsen menangkap energi Matahari sebagai dasar rantai makanan.', (s, e, m) => m.acted && s.step === 1),
+      ch('c2', 'Amati Konsumen I', 'Atur Tingkat = 2 (Ulat).', 'Hewan pemakan tumbuhan disebut konsumen tingkat berapa?', ['Konsumen tingkat I (herbivor)', 'Produsen', 'Konsumen puncak'], 'Konsumen tingkat I (herbivor)', 'Geser Tingkat ke angka 2.', 'Herbivor memperoleh energi langsung dari tumbuhan produsen.', (s, e, m) => m.acted && s.step === 2),
+      ch('c3', 'Amati Predator Puncak', 'Atur Tingkat = 4 (Ular).', 'Bagaimana energi yang tersedia saat naik ke tingkat trofik atas?', ['Makin berkurang (~10% diteruskan)', 'Makin bertambah besar', 'Selalu sama'], 'Makin berkurang (~10% diteruskan)', 'Geser Tingkat ke angka 4.', 'Sebagian besar energi dipakai bergerak dan panas di tiap tingkat.', (s, e, m) => m.acted && s.step === 4),
+    ],
+    'sd-gizi': [
+      ch('c1', 'Piring Sayur Hijau & Buah Tropis', 'Susun piring lengkap (tanpa Kosong) memakai sayur Bayam atau Kangkung dan buah Pepaya atau Pisang.', 'Menurut Isi Piringku Kemenkes, kelompok mana yang porsinya masing-masing ⅓ piring?', ['Makanan pokok dan sayuran', 'Lauk dan buah saja', 'Semua 100% nasi'], 'Makanan pokok dan sayuran', 'Pilih Sayur = Bayam/Kangkung, Buah = Pepaya/Pisang, serta isi Pokok dan Lauk (tanpa Kosong).', 'Piring seimbang memadukan pokok, sayur hijau kaya serat, lauk berprotein, dan buah tropis.', (s, e, m) => m.acted && [s.staple, s.veg, s.protein, s.fruit].every((v) => v && v !== 'Kosong') && ['Bayam', 'Kangkung'].includes(s.veg) && ['Pepaya', 'Pisang'].includes(s.fruit)),
+      ch('c2', 'Menu Protein Nabati', 'Susun piring lengkap dengan lauk Tahu atau Tempe.', 'Tahu dan tempe merupakan sumber utama zat gizi apa?', ['Protein nabati', 'Lemak jenuh', 'Garam murni'], 'Protein nabati', 'Pilih Lauk = Tahu atau Tempe, lalu lengkapi Pokok, Sayur, dan Buah.', 'Tahu dan tempe kaya protein nabati untuk membantu pertumbuhan sel.', (s, e, m) => m.acted && ['Tahu', 'Tempe'].includes(s.protein) && [s.staple, s.veg, s.fruit].every((v) => v && v !== 'Kosong')),
+      ch('c3', 'Menu Pangan Lokal Nusantara', 'Susun piring lengkap memakai makanan pokok Jagung, Singkong, atau Sagu dan lauk Ikan.', 'Apakah makanan pokok harus selalu nasi putih?', ['Tidak, bisa jagung, sagu, singkong, atau kentang', 'Ya, wajib nasi saja', 'Boleh tanpa karbohidrat sama sekali'], 'Tidak, bisa jagung, sagu, singkong, atau kentang', 'Pilih Pokok = Jagung/Singkong/Sagu, Lauk = Ikan, serta isi Sayur dan Buah.', 'Indonesia kaya ragam sumber karbohidrat lokal yang sama bergizinya.', (s, e, m) => m.acted && ['Jagung', 'Singkong', 'Sagu'].includes(s.staple) && s.protein === 'Ikan' && s.veg !== 'Kosong' && s.fruit !== 'Kosong'),
+    ],
+    'sd-indra': [
+      ch('c1', 'Indra Peraba Tekstur', 'Pilih indra yang membedakan kapas lembut dan batu keras (Kulit).', 'Bagian tubuh mana yang membantu mengenali tekstur lembut dan keras?', ['Kulit', 'Telinga', 'Hidung'], 'Kulit', 'Ketuk atau pilih Indra = Kulit.', 'Reseptor pada kulit mendeteksi tekstur, tekanan, panas, dan dingin.', (s, e, m) => m.acted && s.sense === 'Kulit'),
+      ch('c2', 'Indra Pendengaran', 'Pilih indra yang menangkap suara hujan dan musik (Telinga).', 'Gelombang bunyi ditangkap oleh organ indra apa?', ['Telinga', 'Lidah', 'Mata'], 'Telinga', 'Pilih Indra = Telinga.', 'Daun telinga mengarahkan getaran bunyi ke gendang telinga dan koklea.', (s, e, m) => m.acted && s.sense === 'Telinga'),
+      ch('c3', 'Indra Pengecap', 'Pilih indra untuk merasakan manis mangga dan asin garam (Lidah).', 'Kuncup pengecap rasa berada pada organ apa?', ['Lidah', 'Hidung', 'Kulit'], 'Lidah', 'Pilih Indra = Lidah.', 'Lidah mengecap lima rasa dasar: manis, asin, asam, pahit, dan umami.', (s, e, m) => m.acted && s.sense === 'Lidah'),
+    ],
+    'sd-sehat': [
+      ch('c1', 'Tahap Menggosok Sabun', 'Pilih langkah Gosok pada simulasi cuci tangan.', 'Berapa lama anjuran menggosok tangan dengan sabun?', ['Minimal 20 detik', '1 detik saja', 'Tanpa sabun'], 'Minimal 20 detik', 'Pilih Langkah = Gosok.', 'Menggosok sela jari dan kuku dengan sabun membantu meluruhkan kuman.', (s, e, m) => m.acted && s.step === 'Gosok'),
+      ch('c2', 'Tahap Membilas', 'Lanjutkan ke langkah Bilas.', 'Dengan apa sebaiknya tangan dibilas setelah disabuni?', ['Air bersih mengalir', 'Air genangan', 'Langsung dilap tanpa bilas'], 'Air bersih mengalir', 'Pilih Langkah = Bilas.', 'Air mengalir membawa busa sabun dan kotoran turun dari tangan.', (s, e, m) => m.acted && s.step === 'Bilas'),
+      ch('c3', 'Tahap Mengeringkan', 'Selesaikan sampai langkah Keringkan.', 'Mengapa tangan perlu dikeringkan sesudah dibilas?', ['Tangan kering mengurangi menempelnya kuman baru', 'Agar dingin', 'Tidak ada bedanya'], 'Tangan kering mengurangi menempelnya kuman baru', 'Pilih Langkah = Keringkan.', 'Mengeringkan dengan handuk bersih melengkapi 5 langkah cuci tangan.', (s, e, m) => m.acted && s.step === 'Keringkan'),
+    ],
+    'sd-wujud': [
+      ch('c1', 'Partikel Zat Padat', 'Pilih Wujud = Padat dengan Gerak partikel ≤ 3.', 'Bagaimana susunan partikel pada zat padat seperti es batu?', ['Rapat dan teratur', 'Sangat berjauhan', 'Bebas memenuhi ruangan'], 'Rapat dan teratur', 'Pilih Wujud = Padat dan geser Gerak partikel ≤ 3.', 'Pada zat padat, gaya tarik antarpartikel kuat sehingga bentuknya tetap.', (s, e, m) => m.acted && s.phase === 'Padat' && s.energy <= 3),
+      ch('c2', 'Proses Mencair ke Zat Cair', 'Ubah Wujud menjadi Cair dengan Gerak partikel 4–7.', 'Perubahan wujud dari es atau mentega padat menjadi cair disebut apa?', ['Mencair', 'Membeku', 'Menyublim'], 'Mencair', 'Pilih Wujud = Cair dan atur Gerak partikel antara 4 dan 7.', 'Saat dipanaskan, partikel bergerak lebih lincah sehingga padatan mencair.', (s, e, m) => m.acted && s.phase === 'Cair' && s.energy >= 4 && s.energy <= 7),
+      ch('c3', 'Penguapan ke Zat Gas', 'Ubah Wujud menjadi Gas dengan Gerak partikel ≥ 8.', 'Bagaimana gerakan partikel gas saat suhu naik?', ['Sangat cepat dan menyebar bebas', 'Diam kaku', 'Tersusun rapat'], 'Sangat cepat dan menyebar bebas', 'Pilih Wujud = Gas dan naikkan Gerak partikel ≥ 8.', 'Energi termal tinggi membuat partikel gas bergerak bebas mengisi wadah.', (s, e, m) => m.acted && s.phase === 'Gas' && s.energy >= 8),
+    ],
+    'sd-datar': [
+      ch('c1', 'Luas Segitiga 40 Satuan²', 'Pilih Segitiga lalu atur Alas = 10 dan Tinggi = 8 (perhatikan luas tetap 40 walau puncak digeser!).', 'Jika alas 10 dan tinggi 8 tetap, apakah menggeser puncak mendatar mengubah luas segitiga?', ['Tidak, luas tetap 40 satuan²', 'Luas jadi nol', 'Luas selalu berlipat dua'], 'Tidak, luas tetap 40 satuan²', 'Pilih Segitiga, atur Alas = 10 dan Tinggi = 8.', 'Luas segitiga hanya bergantung pada alas dan tinggi tegak lurusnya: ½ × 10 × 8 = 40.', (s, e, m) => m.acted && s.shape === 'Segitiga' && s.width === 10 && s.height === 8),
+      ch('c2', 'Persegi Panjang Keliling 32', 'Pilih Persegi panjang lalu atur ukuran hingga keliling tepat 32 (misal 10×6 atau 12×4).', 'Rumus keliling persegi panjang adalah?', ['2 × (p + l)', 'p × l', '4 × p'], '2 × (p + l)', 'Pilih Persegi panjang dengan jumlah Alas + Tinggi = 16.', '2 × (p + l) = 32 saat p + l = 16.', (s, e, m) => m.acted && s.shape === 'Persegi panjang' && 2 * (s.width + s.height) === 32),
+      ch('c3', 'Eksplorasi Trapesium', 'Pilih Trapesium dengan Alas = 12 dan Tinggi = 6.', 'Rumus luas trapesium memakai apa?', ['½ × (jumlah sisi sejajar) × tinggi', 'Alas × tinggi saja', 'π × r²'], '½ × (jumlah sisi sejajar) × tinggi', 'Pilih Bentuk = Trapesium, Alas = 12, Tinggi = 6.', 'Luas trapesium adalah setengah hasil kali jumlah sisi sejajar dan tingginya.', (s, e, m) => m.acted && s.shape === 'Trapesium' && s.width === 12 && s.height === 6),
+    ],
+    'sd-cerna': [
+      ch('c1', 'Gerak Peristaltik di Kerongkongan', 'Pilih bagian Kerongkongan.', 'Gerakan meremas dan mendorong makanan di kerongkongan menuju lambung disebut?', ['Gerak peristaltik', 'Fotosintesis', 'Difusi'], 'Gerak peristaltik', 'Pilih Bagian = Kerongkongan.', 'Otot polos kerongkongan mendorong makanan menuju lambung dengan gerak peristaltik.', (s, e, m) => m.acted && s.step === 'Kerongkongan'),
+      ch('c2', 'Asam Lambung & Pepsin', 'Pilih bagian Lambung.', 'Apa fungsi asam klorida (HCl) di dalam lambung?', ['Membunuh kuman dan mengaktifkan pepsin', 'Menyerap oksigen', 'Memompa darah'], 'Membunuh kuman dan mengaktifkan pepsin', 'Pilih Bagian = Lambung.', 'Lambung menghasilkan HCl dan enzim pepsin untuk mencerna protein.', (s, e, m) => m.acted && s.step === 'Lambung'),
+      ch('c3', 'Penyerapan Sari Makanan', 'Pilih bagian Usus halus.', 'Di organ manakah sebagian besar sari makanan diserap ke darah?', ['Usus halus', 'Kerongkongan', 'Rektum'], 'Usus halus', 'Pilih Bagian = Usus halus.', 'Jonjot usus (vili) di usus halus memperluas permukaan penyerapan nutrisi.', (s, e, m) => m.acted && s.step === 'Usus halus'),
+    ],
+    'sd-surya': [
+      ch('c1', 'Amati Planet Bercincin', 'Pilih planet Saturnus dan jalankan orbit (Kecepatan ≥ 2).', 'Planet mana yang paling terkenal dengan sistem cincin es dan batuan lebar?', ['Saturnus', 'Mars', 'Merkurius'], 'Saturnus', 'Pilih Planet = Saturnus dan atur Kecepatan ≥ 2.', 'Saturnus adalah planet ke-6 dengan sistem cincin paling mencolok.', (s, e, m) => m.acted && s.planet === 'Saturnus' && s.speed >= 2),
+      ch('c2', 'Amati Planet Terbesar', 'Pilih planet Jupiter.', 'Planet terbesar di tata surya kita adalah?', ['Jupiter', 'Bumi', 'Venus'], 'Jupiter', 'Pilih Planet = Jupiter.', 'Jupiter adalah raksasa gas terbesar dengan rotasi tercepat (~9,9 jam).', (s, e, m) => m.acted && s.planet === 'Jupiter'),
+      ch('c3', 'Amati Planet Terjauh', 'Pilih planet Neptunus.', 'Planet urutan kedelapan yang terjauh dari Matahari adalah?', ['Neptunus', 'Uranus', 'Mars'], 'Neptunus', 'Pilih Planet = Neptunus.', 'Neptunus membutuhkan sekitar 164,8 tahun Bumi untuk sekali mengorbit Matahari.', (s, e, m) => m.acted && s.planet === 'Neptunus'),
+    ],
+    'sd-napas': [
+      ch('c1', 'Simulasi Tarik Napas Penuh', 'Pada tampilan Paru-paru, tarik napas hingga ≥ 85%.', 'Saat menarik napas (inspirasi), bagaimana gerak diafragma?', ['Turun / mendatar agar rongga dada membesar', 'Naik mengecilkan paru-paru', 'Tidak bergerak'], 'Turun / mendatar agar rongga dada membesar', 'Pilih Tampilan = Paru-paru dan geser Tarik napas ≥ 85%.', 'Diafragma mendatar membuat tekanan udara paru-paru turun sehingga udara masuk.', (s, e, m) => m.acted && s.zoom === 'Paru-paru' && s.air >= 85),
+      ch('c2', 'Simulasi Embuskan Napas', 'Turunkan Tarik napas ≤ 20% pada tampilan Paru-paru.', 'Saat mengembuskan napas, udara keluar banyak membawa gas apa?', ['Karbon dioksida (CO₂)', 'Oksigen murni 100%', 'Helium'], 'Karbon dioksida (CO₂)', 'Pilih Tampilan = Paru-paru dan turunkan Tarik napas ≤ 20%.', 'Diafragma melengkung ke atas mendorong udara kaya CO₂ keluar.', (s, e, m) => m.acted && s.zoom === 'Paru-paru' && s.air <= 20),
+      ch('c3', 'Perbesar Alveolus', 'Ganti Tampilan ke Alveolus dengan Tarik napas ≥ 60%.', 'Proses penting apa yang berlangsung di alveolus?', ['Pertukaran O₂ dan CO₂ secara difusi', 'Pencernaan lemak', 'Penyaringan urine'], 'Pertukaran O₂ dan CO₂ secara difusi', 'Ubah Tampilan = Alveolus dan atur Tarik napas ≥ 60%.', 'Dinding tipis alveolus memudahkan difusi oksigen ke kapiler darah.', (s, e, m) => m.acted && s.zoom === 'Alveolus' && s.air >= 60),
+    ],
+    'sd-air': [
+      ch('c1', 'Tahap Pengembunan (Kondensasi)', 'Pilih tahap Pengembunan.', 'Pengembunan uap air di atmosfer membentuk apa?', ['Awan', 'Air tanah', 'Batu kapur'], 'Awan', 'Pilih Tahap = Pengembunan.', 'Uap air yang mendingin di udara tinggi mengembun menjadi awan.', (s, e, m) => m.acted && s.stage === 'Pengembunan'),
+      ch('c2', 'Tahap Hujan (Presipitasi)', 'Pilih tahap Hujan.', 'Turunnya air dari awan ke permukaan Bumi disebut apa?', ['Presipitasi', 'Evaporasi', 'Sublimasi'], 'Presipitasi', 'Pilih Tahap = Hujan.', 'Presipitasi mengembalikan air dari atmosfer ke darat dan laut.', (s, e, m) => m.acted && s.stage === 'Hujan'),
+      ch('c3', 'Tahap Peresapan (Infiltrasi)', 'Pilih tahap Peresapan.', 'Apa manfaat pepohonan pada tahap peresapan air?', ['Membantu air meresap menjadi cadangan air tanah', 'Membuat banjir makin cepat', 'Menghentikan awan'], 'Membantu air meresap menjadi cadangan air tanah', 'Pilih Tahap = Peresapan.', 'Akar pohon menjaga pori tanah agar air hujan meresap dengan baik.', (s, e, m) => m.acted && s.stage === 'Peresapan'),
+    ],
+    'sd-peta': [
+      ch('c1', 'Jelajah Pulau Jawa (Zona WIB)', 'Pilih wilayah Jawa pada peta Nusantara.', 'Zona waktu apa yang berlaku di Pulau Jawa?', ['WIB (UTC+7)', 'WITA (UTC+8)', 'WIT (UTC+9)'], 'WIB (UTC+7)', 'Ketuk peta atau pilih Wilayah = Jawa.', 'Pulau Jawa dan Sumatra berada di Waktu Indonesia Barat (WIB).', (s, e, m) => m.acted && s.region === 'Jawa'),
+      ch('c2', 'Jelajah Zona WITA', 'Pilih wilayah Sulawesi atau Bali dan Nusa Tenggara.', 'Jika di Surabaya (WIB) pukul 09.00, pukul berapa di Makassar (WITA)?', ['10.00 WITA', '08.00 WITA', '11.00 WITA'], '10.00 WITA', 'Pilih Wilayah = Sulawesi atau Bali dan Nusa Tenggara.', 'WITA lebih cepat 1 jam dibanding WIB.', (s, e, m) => m.acted && (s.region === 'Sulawesi' || s.region === 'Bali dan Nusa Tenggara')),
+      ch('c3', 'Jelajah Zona WIT', 'Pilih wilayah Maluku atau Papua.', 'Selisih waktu antara WIT dan WIB adalah?', ['WIT lebih cepat 2 jam', 'WIT lebih lambat 2 jam', 'Sama persis'], 'WIT lebih cepat 2 jam', 'Pilih Wilayah = Maluku atau Papua.', 'Maluku dan Papua berada di Waktu Indonesia Timur (UTC+9), 2 jam lebih cepat dari WIB.', (s, e, m) => m.acted && (s.region === 'Maluku' || s.region === 'Papua')),
+    ],
+    'sd-budaya': [
+      ch('c1', 'Amati Tongkonan Sulawesi Selatan', 'Pilih daerah Sulawesi Selatan.', 'Apa ciri khas atap Tongkonan dari masyarakat Toraja di Sulawesi Selatan?', ['Melengkung dengan kedua ujung menjulang seperti perahu', 'Bulat beratap jerami', 'Datar tanpa tiang'], 'Melengkung dengan kedua ujung menjulang seperti perahu', 'Pilih Daerah = Sulawesi Selatan.', 'Tongkonan merupakan rumah panggung kayu dengan atap melengkung dan ukiran bermotif khas Toraja.', (s, e, m) => m.acted && s.region === 'Sulawesi Selatan'),
+      ch('c2', 'Amati Rumah Joglo', 'Pilih daerah Jawa Tengah.', 'Apa nama rumah adat khas Jawa Tengah dan DIY?', ['Joglo', 'Honai', 'Tongkonan'], 'Joglo', 'Pilih Daerah = Jawa Tengah.', 'Rumah Joglo memiliki empat tiang utama soko guru dan pendopo luas.', (s, e, m) => m.acted && s.region === 'Jawa Tengah'),
+      ch('c3', 'Amati Rumah Honai', 'Pilih daerah Papua.', 'Mengapa Rumah Honai di pegunungan Papua berbentuk bulat dengan atap jerami tebal?', ['Menjaga kehangatan di udara pegunungan dingin', 'Agar mudah berlayar di laut', 'Untuk menyimpan salju'], 'Menjaga kehangatan di udara pegunungan dingin', 'Pilih Daerah = Papua.', 'Desain bulat tanpa banyak celah menahan suhu hangat di dalam rumah.', (s, e, m) => m.acted && s.region === 'Papua'),
+    ],
+    'sd-foto': [
+      ch('c1', 'Fotosintesis Optimal', 'Atur Cahaya ≥ 8 dan Air ≥ 8 agar laju fotosintesis mencapai ≥ 80%.', 'Gas apa yang dilepaskan daun hijau saat fotosintesis berlangsung?', ['Oksigen (O₂)', 'Karbon monoksida', 'Metana'], 'Oksigen (O₂)', 'Naikkan Cahaya ≥ 8 dan Air ≥ 8.', 'Cahaya dan air cukup memaksimalkan produksi glukosa dan oksigen.', (s, e, m) => m.acted && s.light >= 8 && s.water >= 8),
+      ch('c2', 'Uji Kekurangan Cahaya', 'Atur Air ≥ 7 tetapi turunkan Cahaya ≤ 2.', 'Bagaimana laju fotosintesis saat ruang gelap walau air banyak?', ['Menurun drastis', 'Tetap 100%', 'Berlipat dua'], 'Menurun drastis', 'Setel Air ≥ 7 dan Cahaya ≤ 2.', 'Cahaya matahari merupakan faktor pembatas utama reaksi fotosintesis.', (s, e, m) => m.acted && s.water >= 7 && s.light <= 2),
+      ch('c3', 'Uji Kekurangan Air', 'Atur Cahaya ≥ 8 tetapi turunkan Air ≤ 2.', 'Pembuluh tumbuhan mana yang mengangkut air dari akar ke daun?', ['Xilem', 'Floem', 'Stomata'], 'Xilem', 'Setel Cahaya ≥ 8 dan Air ≤ 2.', 'Tanpa air dari xilem, fotosintesis terhambat meski cahaya terang.', (s, e, m) => m.acted && s.light >= 8 && s.water <= 2),
+    ],
+    'smp-asam-basa': [
+      ch('c1', 'Uji Larutan Asam Kuat', 'Atur pH ≤ 3 dengan minimal 2 tetes indikator.', 'Bagaimana perubahan warna kertas lakmus biru pada larutan asam?', ['Berubah menjadi merah', 'Tetap biru', 'Berubah hitam'], 'Berubah menjadi merah', 'Geser pH ≤ 3 dan atur Tetes ≥ 2.', 'Larutan dengan pH < 7 bersifat asam dan memerahkan lakmus biru.', (s, e, m) => m.acted && s.ph <= 3 && s.drop >= 2),
+      ch('c2', 'Temukan Titik Netral', 'Atur pH tepat 7 dengan minimal 2 tetes indikator.', 'Berapa nilai pH air murni yang netral?', ['pH 7', 'pH 1', 'pH 14'], 'pH 7', 'Geser pH ke tepat 7 dan atur Tetes ≥ 2.', 'Larutan netral berada pada pH = 7 (tidak mengubah warna lakmus merah maupun biru).', (s, e, m) => m.acted && s.ph === 7 && s.drop >= 2),
+      ch('c3', 'Uji Larutan Basa', 'Atur pH ≥ 10 dengan minimal 3 tetes indikator.', 'Bagaimana perubahan kertas lakmus merah pada larutan basa?', ['Berubah menjadi biru', 'Tetap merah', 'Menjadi kuning pucat'], 'Berubah menjadi biru', 'Geser pH ≥ 10 dan Tetes ≥ 3.', 'Larutan basa memiliki pH > 7 dan membirukan kertas lakmus merah.', (s, e, m) => m.acted && s.ph >= 10 && s.drop >= 3),
+    ],
+    'smp-ruang': [
+      ch('c1', 'Tabung r=7 t=20 dengan π = 22/7', 'Pilih Model Tabung dengan Jari-jari = 7, Tinggi = 20, dan Nilai π = 22/7.', 'Berapa volume tabung r=7 cm, t=20 cm jika memakai π = 22/7?', ['3.080 cm³', '3.077,20 cm³', '1.188 cm³'], '3.080 cm³', 'Atur Bentuk = Tabung, Jari-jari = 7, Tinggi = 20, Nilai π = 22/7.', 'V = (22/7) × 7 × 7 × 20 = 3.080 cm³; L = 2 × (22/7) × 7 × 27 = 1.188 cm².', (s, e, m) => m.acted && s.experiment === 'Model' && s.shape === 'Tabung' && s.radius === 7 && s.height === 20 && s.piMode === '22/7'),
+      ch('c2', 'Bandingkan Tabung & Kerucut', 'Pilih Percobaan = Perbandingan dengan Bentuk = Tabung dan Pembanding = Kerucut.', 'Dengan alas dan tinggi sama, volume tabung adalah berapa kali volume kerucut?', ['3 kali', '2 kali', '4 kali'], '3 kali', 'Pilih Percobaan = Perbandingan, Bentuk = Tabung, Bentuk pembanding = Kerucut.', 'Karena V_kerucut = ⅓ × πr²t, rasio volume tabung terhadap kerucut tepat 3 : 1.', (s, e, m) => m.acted && s.experiment === 'Perbandingan' && s.shape === 'Tabung' && s.other === 'Kerucut'),
+      ch('c3', 'Simulasi Kapasitas Air 50%', 'Pilih Percobaan = Kapasitas pada Tabung lalu isi hingga 50% tinggi.', 'Jika tabung berisi 50% tinggi, berapa bagian volume yang terisi?', ['Setengah volume penuh (50%)', 'Seperdelapan volume', 'Penuh 100%'], 'Setengah volume penuh (50%)', 'Pilih Percobaan = Kapasitas, Bentuk = Tabung, dan Isi = 50%.', 'Karena luas penampang tabung seragam, 50% tinggi setara tepat 50% volume penuh.', (s, e, m) => m.acted && s.experiment === 'Kapasitas' && s.shape === 'Tabung' && s.fill === 50),
+    ],
+    'smp-denah': [
+      ch('c1', 'Rancang Ruang Kelas 8 m × 6 m', 'Atur Panjang = 8 m, Lebar = 6 m, Skala 1 : 100 pada tampilan Denah.', 'Pada skala 1 : 100, ukuran 8 m × 6 m digambar berapa cm pada denah?', ['8 cm × 6 cm', '80 cm × 60 cm', '0,8 cm × 0,6 cm'], '8 cm × 6 cm', 'Pilih Tampilan = Denah, Panjang = 8, Lebar = 6, Skala = 100.', '800 cm ÷ 100 = 8 cm; 600 cm ÷ 100 = 6 cm. Luas asli = 48 m².', (s, e, m) => m.acted && s.view === 'Denah' && s.width === 8 && s.depth === 6 && s.scale === 100),
+      ch('c2', 'Lihat Bangunan 3D dengan Tempat Tidur', 'Ubah Tampilan ke Bangunan dan pilih Perabot = Tempat tidur.', 'Jika skala panjang 1 : 200, berapa faktor skala luasnya?', ['1 : 40.000 (200²)', '1 : 200', '1 : 400'], '1 : 40.000 (200²)', 'Pilih Tampilan = Bangunan dan Perabot = Tempat tidur.', 'Skala luas selalu kuadrat dari skala panjang.', (s, e, m) => m.acted && s.view === 'Bangunan' && s.furniture === 'Tempat tidur'),
+      ch('c3', 'Uji Skala 1 : 200 pada Ruang 10 × 6 m', 'Atur Panjang = 10 m, Lebar = 6 m, Skala = 200.', 'Panjang 10 m pada skala 1 : 200 digambar berapa cm?', ['5 cm', '10 cm', '2 cm'], '5 cm', 'Setel Panjang = 10, Lebar = 6, Skala = 200.', '1.000 cm ÷ 200 = 5 cm dan 600 cm ÷ 200 = 3 cm.', (s, e, m) => m.acted && s.width === 10 && s.depth === 6 && s.scale === 200),
+    ],
+    'smp-jantung': [
+      ch('c1', 'Denyut Istirahat Tokoh', 'Atur Denyut per menit antara 60 sampai 70.', 'Kapan denyut nadi cenderung paling rendah?', ['Saat tidur atau beristirahat', 'Saat berlari cepat', 'Saat melompat terus'], 'Saat tidur atau beristirahat', 'Geser Denyut per menit ke rentang 60–70.', 'Saat istirahat kebutuhan oksigen otot rendah sehingga denyut lebih tenang.', (s, e, m) => m.acted && s.bpm >= 60 && s.bpm <= 70),
+      ch('c2', 'Denyut Olahraga Intens', 'Atur Denyut per menit ≥ 145 untuk mengamati grafik cepat.', 'Mengapa detak jantung meningkat saat berlari?', ['Memompa lebih banyak darah beroksigen ke otot', 'Menghentikan pernapasan', 'Mendinginkan tulang'], 'Memompa lebih banyak darah beroksigen ke otot', 'Geser Denyut per menit ≥ 145.', 'Peningkatan curah jantung memenuhi kebutuhan energi otot yang aktif.', (s, e, m) => m.acted && s.bpm >= 145),
+      ch('c3', 'Fase Pemulihan Ringan', 'Atur Denyut per menit ke kisaran 100–115 saat mulai turun dari olahraga berat.', 'Apa tanda kebugaran pada grafik pemulihan setelah berolahraga?', ['Denyut berangsur kembali mendekati denyut istirahat', 'Denyut naik terus saat duduk diam', 'Denyut menjadi 0'], 'Denyut berangsur kembali mendekati denyut istirahat', 'Geser Denyut per menit ke rentang 100–115.', 'Tubuh memulihkan laju denyut bertahap saat aktivitas berat berhenti.', (s, e, m) => m.acted && s.bpm >= 100 && s.bpm <= 115),
+    ],
+    'smp-energi': [
+      ch('c1', 'Neraca Energi Seimbang', 'Atur Energi masuk sama persis dengan Energi terpakai (minimal 200 kkal).', 'Berapa selisih energi jika energi masuk dan terpakai sama besar?', ['0 kkal (seimbang)', '100 kkal', '−50 kkal'], '0 kkal (seimbang)', 'Samakan nilai Energi masuk dan Energi terpakai (≥ 200).', 'Masuk − Terpakai = 0 kkal menunjukkan neraca energi seimbang dalam model.', (s, e, m) => m.acted && s.input >= 200 && s.input === s.output),
+      ch('c2', 'Surplus 100 kkal', 'Atur Energi masuk lebih besar tepat 100 kkal daripada Energi terpakai.', 'Jika masuk 350 kkal dan terpakai 250 kkal, berapa selisihnya?', ['+100 kkal', '−100 kkal', '600 kkal'], '+100 kkal', 'Contoh: atur Masuk = 350 kkal dan Terpakai = 250 kkal.', 'Selisih positif menunjukkan cadangan energi masuk melebihi yang terpakai.', (s, e, m) => m.acted && s.input - s.output === 100),
+      ch('c3', 'Aktivitas Tinggi (−100 kkal)', 'Atur Energi terpakai lebih besar tepat 100 kkal dari Energi masuk.', 'Jika energi terpakai lebih besar dari masukan dalam satu sesi, tanda selisihnya?', ['Negatif (menggunakan cadangan energi)', 'Positif', 'Nol'], 'Negatif (menggunakan cadangan energi)', 'Contoh: atur Masuk = 200 kkal dan Terpakai = 300 kkal.', 'Tubuh menggunakan cadangan glikogen saat aktivitas melampaui asupan sesi tersebut.', (s, e, m) => m.acted && s.output - s.input === 100),
+    ],
+    'smp-tuas': [
+      ch('c1', 'Seimbangkan Tuas Jenis I', 'Pilih Jenis I, geser Titik tumpu = 4, Beban = 12 N, lalu cari Kuasa yang menyeimbangkannya.', 'Jika Lb = 4, Lk = 6, dan Beban = 12 N, berapa gaya kuasa agar seimbang?', ['8 N', '12 N', '18 N'], '8 N', 'Pilih Jenis = I, Titik tumpu = 4, Beban = 12, Kuasa = 8.', 'W × Lb = 12 × 4 = 48; F = 48 ÷ 6 = 8 N (KM = 6/4 = 1,5).', (s, e, m) => m.acted && s.kind === 'I' && s.pivot === 4 && s.load === 12 && s.force === 8),
+      ch('c2', 'Keuntungan Tuas Jenis II', 'Pilih Jenis II, Beban = 10 N pada posisi 5 (Lb=5, Lk=10), lalu seimbangkan dengan Kuasa tepat.', 'Pada tuas jenis II, apakah kuasa selalu lebih kecil dari beban?', ['Ya, karena Lk > Lb (KM > 1)', 'Tidak, kuasa selalu lebih besar', 'Selalu sama'], 'Ya, karena Lk > Lb (KM > 1)', 'Pilih Jenis = II, Titik tumpu (posisi beban) = 5, Beban = 10, Kuasa = 5.', 'F = (10 × 5) ÷ 10 = 5 N (KM = 2). Contoh nyata: gerobak sorong.', (s, e, m) => m.acted && s.kind === 'II' && s.pivot === 5 && s.load === 10 && s.force === 5),
+      ch('c3', 'Seimbangkan Tuas Jenis III', 'Pilih Jenis III, posisi Kuasa = 5, Beban = 6 N (Lb=10), lalu temukan Kuasa yang seimbang.', 'Pada tuas jenis III (seperti pinset), mana yang lebih besar: gaya kuasa atau beban?', ['Gaya kuasa lebih besar (KM < 1)', 'Gaya kuasa lebih kecil', 'Nol'], 'Gaya kuasa lebih besar (KM < 1)', 'Pilih Jenis = III, posisi = 5, Beban = 6, Kuasa = 12.', 'F = (6 × 10) ÷ 5 = 12 N. Tuas jenis III memperbesar jangkauan gerak.', (s, e, m) => m.acted && s.kind === 'III' && s.pivot === 5 && s.load === 6 && s.force === 12),
+    ],
+    'smp-ohm': [
+      ch('c1', 'Arus Tepat 2 Ampere', 'Pada mode Tunggal (R₁), atur Tegangan dan Hambatan hingga kuat arus tepat 2 A (misal 12 V dan 6 Ω, atau 24 V dan 12 Ω).', 'Jika V = 12 V dan R = 6 Ω pada rangkaian tunggal, berapa kuat arusnya?', ['2 A', '0,5 A', '72 A'], '2 A', 'Pastikan mode Tunggal (R₁) aktif, lalu atur misalnya Tegangan = 12 V dan Hambatan = 6 Ω.', 'Hukum Ohm pada rangkaian tunggal: I = V ÷ R_total = 2 A.', (s, e, m) => {
+        if (!m.acted) return false;
+        const r = computeOhm210(s, e);
+        return r.mode === 'tunggal' && r.V > 0 && Math.abs(r.I - 2) < 1e-6;
+      }),
+      ch('c2', 'Arus Tepat 0,5 Ampere', 'Pada mode Tunggal (R₁), atur Tegangan dan Hambatan agar arus tepat 0,5 A (misal 10 V dan 20 Ω).', 'Jika hambatan diperbesar dua kali pada tegangan tetap, arus menjadi?', ['Setengahnya', 'Dua kali lipat', 'Tetap'], 'Setengahnya', 'Pastikan mode Tunggal (R₁) aktif, lalu atur misalnya Tegangan = 10 V dan Hambatan = 20 Ω.', 'Arus berbanding terbalik dengan hambatan total: I = V ÷ R_total = 0,5 A.', (s, e, m) => {
+        if (!m.acted) return false;
+        const r = computeOhm210(s, e);
+        return r.mode === 'tunggal' && r.V > 0 && Math.abs(r.I - 0.5) < 1e-6;
+      }),
+      ch('c3', 'Buktikan Presisi Tanpa Pembulatan Prematur', 'Pada mode Tunggal (R₁), atur Tegangan = 12 V dan Hambatan = 9 Ω lalu amati notasi ≈ pada hasil arus.', 'Berapa hasil 12 V ÷ 9 Ω pada rangkaian tunggal?', ['≈ 1,3333 A (4/3 A)', '1,5 A', '0,75 A'], '≈ 1,3333 A (4/3 A)', 'Pastikan mode Tunggal (R₁) aktif, lalu atur Tegangan = 12 V dan Hambatan = 9 Ω.', '12/9 = 4/3 ≈ 1,3333 A; hasil penuh dijaga sebelum dibulatkan.', (s, e, m) => {
+        if (!m.acted) return false;
+        const r = computeOhm210(s, e);
+        return r.mode === 'tunggal' && r.V === 12 && r.R1 === 9 && Math.abs(r.I - 4 / 3) < 1e-6;
+      }),
+    ],
+    'smp-forensik-detektif': [
+      ch('c1', 'Hitung Massa Jenis Aluminium', 'Ukur Massa = 81 g dan Volume = 30 mL pada bukti Massa & Volume.', 'Massa 81 g dengan volume 30 cm³ menghasilkan massa jenis berapa?', ['2,7 g/cm³ (Aluminium)', '7,87 g/cm³ (Besi)', '1,0 g/cm³ (Air)'], '2,7 g/cm³ (Aluminium)', 'Atur Massa = 81 g dan Volume = 30 mL.', 'ρ = m ÷ V = 81 ÷ 30 = 2,7 g/cm³, cocok dengan aluminium.', (s, e, m) => m.acted && s.mass === 81 && s.volume === 30),
+      ch('c2', 'Periksa Noda Asam', 'Buka bukti Noda lalu atur pH = 3.', 'Noda dengan pH 3 tergolong sifat apa?', ['Asam', 'Basa', 'Netral'], 'Asam', 'Pilih Bukti = Noda dan atur pH = 3.', 'pH < 7 menunjukkan sifat asam kuat/sedang.', (s, e, m) => m.acted && s.clue === 'Noda' && s.ph === 3),
+      ch('c3', 'Pecahkan Kasus Acak Tanpa Bukti Otomatis', 'Periksa semua bukti pada papan investigasi di bawah lalu pilih berkas tersangka yang cocok!', 'Mengapa detektif harus memeriksa seluruh bukti sebelum menyimpulkan?', ['Agar eliminasi akurat berdasarkan semua fakta', 'Supaya cukup menebak cepat', 'Satu bukti saja selalu cukup'], 'Agar eliminasi akurat berdasarkan semua fakta', 'Periksa Massa, Volume, Noda, dan Waktu pada panel kasus, lalu klik berkas yang sesuai.', 'Eliminasi ilmiah memadukan massa jenis, pH, dan waktu kejadian secara konsisten.', (s, e, m) => m.acted && Boolean(e.forensicSolved)),
+    ],
+    'smp-suhu': [
+      ch('c1', 'Konversi 25 °C ke Kelvin', 'Atur suhu ke 25 °C lalu bandingkan hasil Kelvin, Fahrenheit, dan Réaumur.', '25 °C setara dengan berapa derajat Fahrenheit?', ['77 °F', '57 °F', '68 °F'], '77 °F', 'Geser Suhu (°C) ke tepat 25.', '(9/5 × 25) + 32 = 77 °F; 4/5 × 25 = 20 °Ré; Kelvin = 298 K (298,15 K).', (s, e, m) => m.acted && s.temp === 25),
+      ch('c2', 'Titik Didih Air 100 °C', 'Atur suhu ke 100 °C.', 'Pada 100 °C, skala Réaumur dan Fahrenheit menunjukkan berapa?', ['80 °Ré dan 212 °F', '100 °Ré dan 180 °F', '50 °Ré dan 100 °F'], '80 °Ré dan 212 °F', 'Geser Suhu (°C) ke 100.', 'Titik didih air: 100 °C = 80 °Ré = 212 °F = 373,15 K.', (s, e, m) => m.acted && s.temp === 100),
+      ch('c3', 'Titik Beku & Suhu Negatif −40 °C', 'Atur suhu ke −40 °C untuk melihat keunikan skala Celsius dan Fahrenheit.', 'Pada suhu berapa nilai °C dan °F menunjukkan angka yang sama persis?', ['−40°', '0°', '−10°'], '−40°', 'Geser Suhu (°C) ke −40.', '(9/5 × −40) + 32 = −72 + 32 = −40 °F!', (s, e, m) => m.acted && s.temp === -40),
+    ],
+    'smp-aljabar': [
+      ch('c1', 'Selesaikan 2x + 3 = 11', 'Atur a = 2, b = 3, Ruas kanan = 11, lalu temukan nilai x yang menyeimbangkan timbangan.', 'Berapa nilai x yang memenuhi 2x + 3 = 11?', ['x = 4', 'x = 7', 'x = 3'], 'x = 4', 'Kurangi 3 → 2x = 8, bagi 2 → atur Nilai x = 4.', '2(4) + 3 = 8 + 3 = 11, kedua ruas tepat seimbang!', (s, e, m) => m.acted && s.a === 2 && s.b === 3 && s.rhs === 11 && s.x === 4),
+      ch('c2', 'Selesaikan 3x + 5 = 20', 'Atur a = 3, b = 5, Ruas kanan = 20, lalu temukan nilai x.', 'Berapa nilai x untuk 3x + 5 = 20?', ['x = 5', 'x = 4', 'x = 6'], 'x = 5', 'Atur Koefisien = 3, Konstanta = 5, Ruas kanan = 20, lalu geser x = 5.', '3x = 20 − 5 = 15 → x = 15 ÷ 3 = 5.', (s, e, m) => m.acted && s.a === 3 && s.b === 5 && s.rhs === 20 && s.x === 5),
+      ch('c3', 'Persamaan Baru 4x + 2 = 26', 'Atur a = 4, b = 2, Ruas kanan = 26, lalu seimbangkan dengan x tepat.', 'Langkah pertama menyelesaikan 4x + 2 = 26 adalah?', ['Kurangi kedua ruas dengan 2', 'Tambah 2 ke kiri saja', 'Bagi 26 dengan 2'], 'Kurangi kedua ruas dengan 2', 'Atur a = 4, b = 2, Ruas kanan = 26, lalu temukan x = 6.', '4x = 24 → x = 6.', (s, e, m) => m.acted && s.a === 4 && s.b === 2 && s.rhs === 26 && s.x === 6),
+    ],
+    'smp-optik': [
+      ch('c1', 'Hukum Pemantulan 45°', 'Pilih Cermin datar lalu atur Sudut datang = 45°.', 'Jika sudut datang 45°, berapa sudut pantulnya?', ['45°', '90°', '22,5°'], '45°', 'Pilih Alat = Cermin datar dan Sudut datang = 45.', 'Sudut pantul selalu sama besar dengan sudut datang terhadap garis normal.', (s, e, m) => m.acted && s.mode === 'Cermin datar' && s.angle === 45),
+      ch('c2', 'Lensa Cembung Fokus 60', 'Pilih Lensa cembung dengan Fokus = 60.', 'Lensa cembung bersifat bagaimana terhadap berkas sinar sejajar?', ['Mengumpulkan sinar (konvergen)', 'Menyebarkan sinar', 'Memantulkan balik'], 'Mengumpulkan sinar (konvergen)', 'Pilih Alat = Lensa cembung dan geser Fokus = 60.', 'Lensa cembung mengumpulkan sinar di titik fokus positif.', (s, e, m) => m.acted && s.mode === 'Lensa cembung' && s.focus === 60),
+      ch('c3', 'Dispersi Cahaya pada Prisma', 'Pilih alat Prisma dan atur Sudut datang antara 25°–45°.', 'Mengapa cahaya putih melewati prisma terurai menjadi pelangi?', ['Setiap warna memiliki indeks bias berbeda', 'Prisma dicat warna-warni', 'Cahaya berhenti bergerak'], 'Setiap warna memiliki indeks bias berbeda', 'Pilih Alat = Prisma dan Sudut datang 25–45.', 'Dispersi memisahkan cahaya polikromatik menjadi merah hingga ungu.', (s, e, m) => m.acted && s.mode === 'Prisma' && s.angle >= 25 && s.angle <= 45),
+    ],
+    'smp-statistik': [
+      ch('c1', 'Buat Rata-Rata Tepat 12', 'Atur lima batang A–E sehingga jumlahnya 60 (rata-rata = 12), dengan minimal dua nilai berbeda.', 'Agar rata-rata 5 data bernilai 12, berapa jumlah seluruh datanya?', ['60', '12', '50'], '60', 'Atur A+B+C+D+E = 60 (misal 8, 12, 12, 14, 14).', 'Mean = 60 ÷ 5 = 12.', (s, e, m) => m.acted && s.a + s.b + s.c + s.d + s.e === 60 && new Set([s.a, s.b, s.c, s.d, s.e]).size >= 2),
+      ch('c2', 'Buat Jangkauan Tepat 12', 'Atur data A–E hingga selisih nilai terbesar dan terkecil (jangkauan) tepat 12.', 'Apa rumus jangkauan (range) suatu kumpulan data?', ['Nilai maksimum − nilai minimum', 'Jumlah data ÷ banyak data', 'Nilai tengah'], 'Nilai maksimum − nilai minimum', 'Pastikan max(A..E) − min(A..E) = 12 (misal min 4, max 16).', 'Jangkauan mengukur sebaran antara data terbesar dan terkecil.', (s, e, m) => { const vs = [s.a, s.b, s.c, s.d, s.e]; return m.acted && Math.max(...vs) - Math.min(...vs) === 12; }),
+      ch('c3', 'Buat Modus Bernilai 14', 'Atur sedikitnya tiga batang bernilai 14 sehingga modusnya jelas 14.', 'Apa yang dimaksud dengan modus?', ['Nilai yang paling sering muncul', 'Nilai paling besar', 'Nilai paling kecil'], 'Nilai yang paling sering muncul', 'Buat minimal 3 dari 5 batang bernilai tepat 14.', 'Modus adalah datum dengan frekuensi tertinggi.', (s, e, m) => m.acted && [s.a, s.b, s.c, s.d, s.e].filter((v) => v === 14).length >= 3),
+    ],
+    'smp-peluang': [
+      ch('c1', 'Uji Dadu Mata 6', 'Pilih Dadu lalu atur/lempar hingga memperoleh mata dadu 6.', 'Berapa peluang teoretis muncul mata dadu 6 pada satu lemparan?', ['1/6', '1/2', '6/6'], '1/6', 'Pilih Benda = Dadu dan Hasil = 6 (atau tekan Lempar).', 'Dadu bersisi 6 adil memiliki peluang 1/6 untuk setiap mata.', (s, e, m) => m.acted && s.kind === 'Dadu' && s.face === 6),
+      ch('c2', 'Uji Koin Adil', 'Ganti Benda ke Koin lalu lakukan percobaan lempar.', 'Berapa peluang teoretis muncul Angka pada satu koin?', ['1/2 (50%)', '1/6', '1/4'], '1/2 (50%)', 'Pilih Benda = Koin lalu tekan Lempar atau ubah Hasil.', 'Koin memiliki 2 sisi sama besar sehingga P(Angka) = ½.', (s, e, m) => m.acted && s.kind === 'Koin'),
+      ch('c3', 'Simulasi 100 Lemparan', 'Jalankan tombol simulasi 100× atau 1.000× pada panel Peluang untuk membandingkan frekuensi relatif dengan peluang teoretis.', 'Apa yang terjadi pada frekuensi relatif saat percobaan diperbanyak sampai 1.000×?', ['Makin mendekati peluang teoretis', 'Makin jauh dari teori', 'Selalu menjadi 0'], 'Makin mendekati peluang teoretis', 'Tekan tombol Lempar 100× atau 1.000× pada panel di bawah.', 'Hukum Bilangan Besar: frekuensi relatif konvergen menuju peluang teoretis.', (s, e, m) => m.acted && (e.totalTrials || 0) >= 100),
+    ],
+    'smp-koordinat': [
+      ch('c1', 'Refleksi Sumbu X', 'Tempatkan titik P di (3, 4) dengan mode Refleksi X.', 'Bayangan titik (3, 4) dicerminkan terhadap sumbu X adalah?', ['(3, −4)', '(−3, 4)', '(−3, −4)'], '(3, −4)', 'Atur X = 3, Y = 4, Transformasi = Refleksi X.', 'Refleksi terhadap sumbu X mengubah tanda ordinat: (x, y) → (x, −y).', (s, e, m) => m.acted && s.x === 3 && s.y === 4 && s.mode === 'Refleksi X'),
+      ch('c2', 'Refleksi Sumbu Y', 'Tempatkan titik P di (−5, 2) dengan mode Refleksi Y.', 'Bayangan (−5, 2) dicerminkan terhadap sumbu Y adalah?', ['(5, 2)', '(−5, −2)', '(2, −5)'], '(5, 2)', 'Atur X = −5, Y = 2, Transformasi = Refleksi Y.', 'Refleksi sumbu Y membalik tanda absis: (x, y) → (−x, y).', (s, e, m) => m.acted && s.x === -5 && s.y === 2 && s.mode === 'Refleksi Y'),
+      ch('c3', 'Rotasi 180° terhadap (0,0)', 'Tempatkan titik di (4, −3) dengan mode Rotasi 180°.', 'Bayangan (4, −3) dirotasi 180° terhadap pusat (0,0) adalah?', ['(−4, 3)', '(4, 3)', '(−3, 4)'], '(−4, 3)', 'Atur X = 4, Y = −3, Transformasi = Rotasi 180°.', 'Rotasi 180° memetakan (x, y) → (−x, −y).', (s, e, m) => m.acted && s.x === 4 && s.y === -3 && s.mode === 'Rotasi 180°'),
+    ],
+    'smp-bunyi': [
+      ch('c1', 'Nada C5 (520 Hz) Volume Kuat', 'Atur Frekuensi = 520 Hz dan Amplitudo antara 70–90.', 'Besaran apa yang menentukan tinggi-rendahnya nada?', ['Frekuensi (Hz)', 'Amplitudo saja', 'Warna speaker'], 'Frekuensi (Hz)', 'Atur Frekuensi = 520 Hz dan Amplitudo 70–90.', 'Semakin besar frekuensi getaran, semakin tinggi nada yang terdengar.', (s, e, m) => m.acted && s.frequency === 520 && s.amplitude >= 70 && s.amplitude <= 90),
+      ch('c2', 'Nada Tinggi 880 Hz (Satu Oktaf Naik)', 'Naikkan Frekuensi ke 880 Hz.', 'Jika frekuensi dinaikkan menjadi 2× semula, panjang gelombangnya di udara menjadi?', ['Setengahnya (½ λ)', 'Dua kali lipat', 'Tetap'], 'Setengahnya (½ λ)', 'Geser Frekuensi ke 880 Hz.', 'Karena λ = v ÷ f, menggandakan frekuensi memotong panjang gelombang menjadi separuh.', (s, e, m) => m.acted && s.frequency === 880),
+      ch('c3', 'Bunyi Pelan Nada Rendah', 'Atur Frekuensi ≤ 200 Hz dan Amplitudo ≤ 25.', 'Besaran apa yang memengaruhi kuat-lemahnya bunyi?', ['Amplitudo', 'Periode saja', 'Waktu hari'], 'Amplitudo', 'Turunkan Frekuensi ≤ 200 Hz dan Amplitudo ≤ 25.', 'Amplitudo kecil menghasilkan simpangan gelombang rendah dan bunyi pelan.', (s, e, m) => m.acted && s.frequency <= 200 && s.amplitude <= 25),
+    ],
+  };
+
+  globalThis.KokoLabData210 = {
+    gcd210,
+    simplifyFrac210,
+    fmtNum210,
+    fmtRational210,
+    LAB_ALIASES_210,
+    LAB_SPLITS_210,
+    getCatalogLab210,
+    resolveLabAlias210,
+    formatTime210,
+    durationAcrossMidnight210,
+    computeSingleSolid210,
+    computeGeometry3D210,
+    computeDenah210,
+    compute2D210,
+    computeOhm210,
+    computeLab210,
+    INDONESIA_REGIONS_210,
+    CULTURE_DATA_210,
+    FORENSIC_CASES_210,
+    LAB_CHALLENGES_210,
+  };
+})();
+
+// js/labLogic210.js
+// Integrasi & logika pembelajaran 45 Lab (Bintang Kelas v2.1 — Laboratorium Koko).
+// Mengelola progres per profil, ledger bonus bintang konservatif (maks 45/profil), 9 lencana ilmuwan,
+// tantangan bertahap (Tebak → Coba → Amati → Pahami → Tantangan), catatan, perbandingan, mini-lab, dan beranda.
+(() => {
+  'use strict';
+
+  const LAB_STORE_KEY_210 = 'bk_labs210_v1';
+  const MAX_LAB_BONUS_210 = 45;
+  const activeCleanups210 = new Set();
+  const homeCleanups210 = new Set();
+  const lessonCleanups210 = new Set();
+
+  const D = () => globalThis.KokoLabData210 || {};
+  const API = () => globalThis.KokoLab210 || null;
+  const hasVisual210 = () => Boolean(API()?.mount && API()?.gallery && Array.isArray(API()?.labs));
+
+  function localDate210(d = new Date()) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function activeProfileId210() {
+    try {
+      if (typeof getFamily === 'function') {
+        const f = getFamily();
+        if (f?.active) return String(f.active);
+      }
+    } catch {}
+    return 'awal';
+  }
+
+  function emptyLabStore210() {
+    return { done: {}, favorites: [], recent: null, notes: [], bonusLedger: {} };
+  }
+
+  function validLabIdSet210() {
+    return new Set((API()?.labs || []).map((l) => l.id));
+  }
+
+  function isValidLabId210(id) {
+    if (typeof id !== 'string' || !id) return false;
+    const set = validLabIdSet210();
+    return set.size ? set.has(id) : /^(paud|sd|smp)-[a-z0-9-]+$/.test(id);
+  }
+
+  function isValidChallengeId210(labId, chId) {
+    if (!isValidLabId210(labId) || typeof chId !== 'string' || !chId) return false;
+    const list = D().LAB_CHALLENGES_210?.[labId];
+    if (Array.isArray(list) && list.length) return list.some((c) => c.id === chId);
+    return /^c[1-3]$/.test(chId);
+  }
+
+  function normalizeLabStore210(raw) {
+    const out = emptyLabStore210();
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    const validIds = validLabIdSet210();
+    if (raw.done && typeof raw.done === 'object' && !Array.isArray(raw.done)) {
+      for (const [lid, arr] of Object.entries(raw.done)) {
+        if ((validIds.size && !validIds.has(lid)) || !Array.isArray(arr)) continue;
+        const clean = [...new Set(arr.filter((c) => isValidChallengeId210(lid, c)))];
+        if (clean.length) out.done[lid] = clean;
+      }
+    }
+    if (Array.isArray(raw.favorites)) {
+      out.favorites = [...new Set(raw.favorites.filter((id) => typeof id === 'string' && (!validIds.size || validIds.has(id))))];
+    }
+    if (typeof raw.recent === 'string' && (!validIds.size || validIds.has(raw.recent))) {
+      out.recent = raw.recent;
+    }
+    if (Array.isArray(raw.notes)) {
+      out.notes = raw.notes
+        .filter((n) => n && typeof n === 'object' && typeof n.labId === 'string' && (!validIds.size || validIds.has(n.labId)))
+        .slice(0, 120)
+        .map((n) => ({
+          id: typeof n.id === 'string' ? n.id.slice(0, 48) : 'n-' + Date.now(),
+          labId: n.labId,
+          title: String(n.title || '').slice(0, 80),
+          date: /^\d{4}-\d{2}-\d{2}$/.test(String(n.date || '')) ? n.date : localDate210(),
+          params: String(n.params || '').slice(0, 220),
+          result: String(n.result || '').slice(0, 260),
+          conclusion: String(n.conclusion || '').slice(0, 260),
+        }));
+    }
+    if (raw.bonusLedger && typeof raw.bonusLedger === 'object' && !Array.isArray(raw.bonusLedger)) {
+      for (const [k, ts] of Object.entries(raw.bonusLedger)) {
+        if (!/^[a-zA-Z0-9_-]{1,40}::[a-z0-9-]{3,40}$/.test(k) || !Number.isSafeInteger(ts) || ts <= 0) continue;
+        const lid = k.slice(k.indexOf('::') + 2);
+        if (validIds.size && !validIds.has(lid)) continue;
+        out.bonusLedger[k] = ts;
+      }
+    }
+    return out;
+  }
+
+  // Validasi ketat cadangan impor: tolak ID lab/alias tak dikenal, ID tantangan tak dikenal, atau struktur rusak.
+  function validateLabStoreImport210(raw) {
+    if (raw == null) return null;
+    if (typeof raw !== 'object' || Array.isArray(raw)) {
+      throw Error('Data laboratorium cadangan tidak valid.');
+    }
+    if (raw.done !== undefined) {
+      if (!raw.done || typeof raw.done !== 'object' || Array.isArray(raw.done)) {
+        throw Error('Daftar tantangan laboratorium tidak valid.');
+      }
+      for (const [lid, arr] of Object.entries(raw.done)) {
+        if (!isValidLabId210(lid) || !Array.isArray(arr) || arr.length > 20) {
+          throw Error('ID laboratorium cadangan tidak dikenal.');
+        }
+        for (const cid of arr) {
+          if (!isValidChallengeId210(lid, cid)) {
+            throw Error('ID tantangan laboratorium cadangan tidak dikenal.');
+          }
+        }
+      }
+    }
+    if (raw.favorites !== undefined) {
+      if (!Array.isArray(raw.favorites) || raw.favorites.length > 60 || !raw.favorites.every((id) => isValidLabId210(id))) {
+        throw Error('Daftar favorit laboratorium tidak valid.');
+      }
+    }
+    if (raw.recent !== undefined && raw.recent !== null && !isValidLabId210(raw.recent)) {
+      throw Error('Riwayat terakhir laboratorium tidak valid.');
+    }
+    if (raw.notes !== undefined) {
+      if (!Array.isArray(raw.notes) || raw.notes.length > 200) {
+        throw Error('Catatan laboratorium tidak valid.');
+      }
+      for (const n of raw.notes) {
+        if (!n || typeof n !== 'object' || Array.isArray(n) || !isValidLabId210(n.labId)) {
+          throw Error('Entri catatan laboratorium tidak valid.');
+        }
+      }
+    }
+    if (raw.bonusLedger !== undefined) {
+      if (!raw.bonusLedger || typeof raw.bonusLedger !== 'object' || Array.isArray(raw.bonusLedger)) {
+        throw Error('Buku bonus laboratorium tidak valid.');
+      }
+      const uniqueLabs = new Set();
+      for (const [k, ts] of Object.entries(raw.bonusLedger)) {
+        if (!/^[a-zA-Z0-9_-]{1,40}::[a-z0-9-]{3,40}$/.test(k) || !Number.isSafeInteger(ts) || ts <= 0) {
+          throw Error('Entri buku bonus laboratorium tidak valid.');
+        }
+        const lid = k.slice(k.indexOf('::') + 2);
+        if (!isValidLabId210(lid)) {
+          throw Error('ID laboratorium pada buku bonus tidak dikenal.');
+        }
+        uniqueLabs.add(lid);
+      }
+      if (uniqueLabs.size > MAX_LAB_BONUS_210) {
+        throw Error('Jumlah bonus laboratorium melebihi batas maksimum.');
+      }
+    }
+    return normalizeLabStore210(raw);
+  }
+
+  function mergeLabStore210(ownRaw, incRaw, targetPid = activeProfileId210(), mergedBest = null) {
+    const a = normalizeLabStore210(ownRaw);
+    const b = incRaw == null ? emptyLabStore210() : validateLabStoreImport210(incRaw);
+    const done = { ...a.done };
+    for (const [lid, arr] of Object.entries(b.done)) {
+      done[lid] = [...new Set([...(done[lid] || []), ...arr])];
+    }
+    const favorites = [...new Set([...a.favorites, ...b.favorites])];
+    const recent = b.recent || a.recent || null;
+    const noteMap = new Map();
+    for (const n of [...a.notes, ...b.notes]) {
+      const key = n.id || `${n.labId}|${n.date}|${n.params}`;
+      if (!noteMap.has(key)) noteMap.set(key, n);
+    }
+    const pid = String(targetPid || activeProfileId210() || 'awal');
+    const bonusLedger = {};
+    // Pertahankan entri ledger lokal dan selaraskan entri dari cadangan ke ID profil tujuan impor
+    const absorbLedger = (src) => {
+      for (const [k, ts] of Object.entries(src || {})) {
+        const lid = k.slice(k.indexOf('::') + 2);
+        if (!isValidLabId210(lid)) continue;
+        const dstKey = `${pid}::${lid}`;
+        bonusLedger[dstKey] = bonusLedger[dstKey] ? Math.min(bonusLedger[dstKey], ts) : ts;
+      }
+    };
+    absorbLedger(a.bonusLedger);
+    absorbLedger(b.bonusLedger);
+    // Pastikan setiap kunci G-lab210-* yang aktif pada best juga tercatat pada ledger profil tujuan
+    if (mergedBest && typeof mergedBest === 'object') {
+      const now = Date.now();
+      for (const [bk, val] of Object.entries(mergedBest)) {
+        if (!bk.startsWith('G-lab210-') || !(Number(val) > 0)) continue;
+        const lid = bk.slice('G-lab210-'.length);
+        if (!isValidLabId210(lid)) continue;
+        const dstKey = `${pid}::${lid}`;
+        if (!bonusLedger[dstKey]) bonusLedger[dstKey] = now;
+      }
+    }
+    return {
+      done,
+      favorites,
+      recent,
+      notes: [...noteMap.values()].slice(0, 120),
+      bonusLedger,
+    };
+  }
+
+  function readLabStore210() {
+    if (typeof read === 'function') return normalizeLabStore210(read(LAB_STORE_KEY_210, null));
+    try {
+      return normalizeLabStore210(JSON.parse(localStorage.getItem(LAB_STORE_KEY_210) || 'null'));
+    } catch {
+      return emptyLabStore210();
+    }
+  }
+
+  function writeLabStore210(next) {
+    const clean = normalizeLabStore210(next);
+    if (typeof write === 'function') return write(LAB_STORE_KEY_210, clean);
+    try {
+      localStorage.setItem(LAB_STORE_KEY_210, JSON.stringify(clean));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function labBonusCount210(store = readLabStore210(), pid = activeProfileId210()) {
+    const prefix = pid + '::';
+    const keys = new Set();
+    for (const k of Object.keys(store.bonusLedger || {})) {
+      if (k.startsWith(prefix)) keys.add(k.slice(prefix.length));
+    }
+    if (typeof wallet === 'function') {
+      const best = wallet().best || {};
+      for (const bk of Object.keys(best)) {
+        if (bk.startsWith('G-lab210-') && best[bk] > 0) keys.add(bk.slice('G-lab210-'.length));
+      }
+    }
+    return Math.min(MAX_LAB_BONUS_210, keys.size);
+  }
+
+  // Satu jalur pencatatan keberhasilan tantangan lab (termasuk mini-lab).
+  // Bonus terbatas: maks 1 bintang per lab pada tantangan pertama yang valid sepanjang masa per profil (maks 45).
+  function recordLabChallengeSuccess210(canonicalLabId, challengeId) {
+    const lab = D().getCatalogLab210?.(canonicalLabId);
+    const list = D().LAB_CHALLENGES_210?.[canonicalLabId] || [];
+    if (!lab || !list.some((c) => c.id === challengeId)) {
+      return { recorded: false, newlySolved: false, bonusGranted: false, dailyEarned: false };
+    }
+    // Baca ulang segar untuk mencegah hadiah ganda dari double-tap / tab ganda
+    const store = readLabStore210();
+    const pid = activeProfileId210();
+    const prevList = store.done[canonicalLabId] || [];
+    const newlySolved = !prevList.includes(challengeId);
+    if (newlySolved) {
+      store.done[canonicalLabId] = [...prevList, challengeId];
+    }
+    store.recent = canonicalLabId;
+
+    const ledgerKey = `${pid}::${canonicalLabId}`;
+    const scoreKey = `G-lab210-${canonicalLabId}`;
+    const alreadyInLedger = Boolean(store.bonusLedger[ledgerKey]);
+    const alreadyInWallet = typeof wallet === 'function' && (wallet().best?.[scoreKey] || 0) > 0;
+    const alreadyInProg = typeof prog === 'function' && (prog()?.[scoreKey]?.stars || 0) > 0;
+    const currentBonusTotal = labBonusCount210(store, pid);
+
+    let dailyEarned = false;
+    if (typeof recordDailyActivity === 'function') {
+      const dRes = recordDailyActivity('lab-' + canonicalLabId);
+      dailyEarned = Boolean(dRes?.newlyEarned);
+    }
+
+    let bonusGranted = false;
+    if (!alreadyInLedger && !alreadyInWallet && !alreadyInProg && currentBonusTotal < MAX_LAB_BONUS_210) {
+      store.bonusLedger[ledgerKey] = Date.now();
+      writeLabStore210(store);
+      if (typeof earn === 'function') {
+        // benar=1, total=3 -> Math.round((1*3)/3) === 1 bintang tepat!
+        const res = earn(scoreKey, `Lab · ${lab.title}`, `lab/${canonicalLabId}`, 1, 3);
+        bonusGranted = Boolean(res && res.added > 0);
+      } else {
+        bonusGranted = true;
+      }
+    } else {
+      if (!alreadyInLedger && (alreadyInWallet || alreadyInProg)) {
+        store.bonusLedger[ledgerKey] = Date.now();
+      }
+      writeLabStore210(store);
+    }
+    return {
+      recorded: true,
+      newlySolved,
+      bonusGranted,
+      dailyEarned,
+      doneCount: store.done[canonicalLabId].length,
+      totalCount: list.length,
+      bonusTotal: labBonusCount210(store, pid),
+    };
+  }
+
+  // 9 Lencana Ilmuwan (terpisah dari bintang kostum, memakai SVG dari awards.js)
+  const SCIENTIST_BADGE_SPECS_210 = [
+    {
+      id: 'scientist-1',
+      title: 'Ilmuwan Pemula',
+      req: 'Selesaikan tantangan lab pertama',
+      test: (ctx) => ctx.totalChallenges >= 1,
+    },
+    {
+      id: 'scientist-2',
+      title: 'Peneliti Cilik',
+      req: 'Selesaikan tantangan di ≥ 5 lab berbeda',
+      test: (ctx) => ctx.solvedLabs.size >= 5,
+    },
+    {
+      id: 'scientist-3',
+      title: 'Ahli Matematika',
+      req: 'Selesaikan ≥ 5 tantangan Matematika',
+      test: (ctx) => ctx.byCat.Matematika >= 5,
+    },
+    {
+      id: 'scientist-4',
+      title: 'Sahabat Alam',
+      req: 'Selesaikan tantangan lab lingkungan/alam',
+      test: (ctx) => ['paud-tanaman', 'sd-ekosistem', 'sd-air', 'sd-foto'].some((id) => ctx.solvedLabs.has(id)),
+    },
+    {
+      id: 'scientist-5',
+      title: 'Penjelajah Antariksa',
+      req: 'Selesaikan tantangan tata surya/gerhana/gravitasi',
+      test: (ctx) => ['sd-gerhana', 'sd-surya', 'sd-gravitasi'].some((id) => ctx.solvedLabs.has(id)),
+    },
+    {
+      id: 'scientist-6',
+      title: 'Dokter Cilik',
+      req: 'Selesaikan tantangan lab tubuh manusia',
+      test: (ctx) => ctx.byCat.Tubuh >= 1,
+    },
+    {
+      id: 'scientist-7',
+      title: 'Arsitek Hebat',
+      req: 'Selesaikan tantangan geometri atau studio denah',
+      test: (ctx) => ['sd-jaring', 'sd-datar', 'smp-ruang', 'smp-denah'].some((id) => ctx.solvedLabs.has(id)),
+    },
+    {
+      id: 'scientist-8',
+      title: 'Detektif Andal',
+      req: 'Selesaikan tantangan investigasi forensik',
+      test: (ctx) => ctx.solvedLabs.has('smp-forensik-detektif'),
+    },
+    {
+      id: 'scientist-9',
+      title: 'Profesor Koko',
+      req: 'Selesaikan tantangan di seluruh 6 kategori lab',
+      test: (ctx) => ['Sains', 'Matematika', 'Seni', 'Alam', 'Tubuh', 'Nusantara'].every((c) => (ctx.byCat[c] || 0) >= 1),
+    },
+  ];
+
+  function evaluateScientistBadges210(store = readLabStore210()) {
+    const labs = API()?.labs || [];
+    const labMap = new Map(labs.map((l) => [l.id, l]));
+    const solvedLabs = new Set();
+    const byCat = { Sains: 0, Matematika: 0, Seni: 0, Alam: 0, Tubuh: 0, Nusantara: 0 };
+    let totalChallenges = 0;
+    for (const [lid, arr] of Object.entries(store.done || {})) {
+      if (!Array.isArray(arr) || !arr.length) continue;
+      solvedLabs.add(lid);
+      totalChallenges += arr.length;
+      const cat = labMap.get(lid)?.category;
+      if (cat && Object.hasOwn(byCat, cat)) byCat[cat] += arr.length;
+    }
+    const ctx = { solvedLabs, byCat, totalChallenges };
+    const arts = API()?.badges || [];
+    return SCIENTIST_BADGE_SPECS_210.map((spec) => {
+      const art = arts.find((b) => b.id === spec.id);
+      return {
+        id: spec.id,
+        title: art?.title || spec.title,
+        svg: art?.svg || '',
+        req: spec.req,
+        unlocked: Boolean(spec.test(ctx)),
+      };
+    });
+  }
+
+  function addLabNote210(labId, state, computed, conclusion = '') {
+    const lab = D().getCatalogLab210?.(labId);
+    if (!lab) return null;
+    const store = readLabStore210();
+    const paramStr = lab.fields
+      .filter((f) => state[f.key] !== undefined)
+      .slice(0, 6)
+      .map((f) => `${f.label}: ${state[f.key]}`)
+      .join(' · ');
+    const resStr = (computed?.metrics || [])
+      .slice(0, 2)
+      .map((m) => `${m.label}: ${m.value}`)
+      .join(' · ');
+    const entry = {
+      id: 'ln-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+      labId,
+      title: lab.title,
+      date: localDate210(),
+      params: paramStr,
+      result: resStr,
+      conclusion: String(conclusion || computed?.steps?.[0] || '').trim().slice(0, 260),
+    };
+    store.notes = [entry, ...store.notes].slice(0, 120);
+    store.recent = labId;
+    writeLabStore210(store);
+    return entry;
+  }
+
+  function deleteLabNote210(noteId) {
+    const store = readLabStore210();
+    store.notes = store.notes.filter((n) => n.id !== noteId);
+    writeLabStore210(store);
+  }
+
+  function summarizeLabsForReport210() {
+    const store = readLabStore210();
+    const badges = evaluateScientistBadges210(store);
+    const solvedLabsCount = Object.keys(store.done || {}).length;
+    const solvedChallengesCount = Object.values(store.done || {}).reduce((a, b) => a + (b?.length || 0), 0);
+    return {
+      solvedLabsCount,
+      totalLabs: (API()?.labs || []).length || 45,
+      solvedChallengesCount,
+      bonusStars: labBonusCount210(store),
+      maxBonusStars: MAX_LAB_BONUS_210,
+      scientistBadges: badges,
+      scientistBadgeCount: badges.filter((b) => b.unlocked).length,
+      notesCount: store.notes.length,
+      recentNotes: store.notes.slice(0, 5),
+    };
+  }
+
+  // =========================================================================
+  // RESOLVER PEMETAAN SOAL -> LAB (prioritas: metadata -> kontekstual -> sembunyi)
+  // =========================================================================
+  function resolveQuestionLab210(q, grade, clue, qid = '') {
+    if (!q || typeof q !== 'object') return null;
+    const metaMap = globalThis.LAB_QUESTION_MAP_210 || {};
+    if (qid && Object.hasOwn(metaMap, qid)) {
+      const m = metaMap[qid];
+      const lab = D().getCatalogLab210?.(m.id);
+      if (lab) return { ...m, lab, judul: lab.title, source: 'metadata' };
+    }
+    const rawTanya = String(q.tanya || '');
+    const t = rawTanya.toLowerCase().replaceAll("'", '’');
+    if (clue?.labTerkait === 'smp-forensik-detektif') {
+      const lab = D().getCatalogLab210?.('smp-forensik-detektif');
+      if (lab) return { id: lab.id, mode: 'Massa', parameters: { clue: 'Massa' }, objective: 'analisis-bukti', hideAnswerUntilAttempt: true, lab, judul: lab.title, source: 'clue' };
+    }
+    // Cek kontekstual aman (bukan kata tunggal!)
+    let hit = null;
+    if (/\b(celcius|celsius|kelvin|fahrenheit|r[eé]aumur|termometer|skala suhu)\b/.test(t)) hit = { id: 'smp-suhu', parameters: {} };
+    else if (/\b(pertidaksamaan|persamaan linear|plsv|ptlsv|spldv|variabel|koefisien)\b/.test(t) || /\d*x\s*[+\-−]\s*\d+\s*(?:=|≤|≥|<|>)/.test(t)) hit = { id: 'smp-aljabar', parameters: {} };
+    else if (/\b(mencair|membeku|pembeku|menguap|mengembun|menyublim|perubahan wujud|wujud benda)\b/.test(t)) hit = { id: 'sd-wujud', parameters: {} };
+    else if (/\b(panca\s*indera|pancaindra|tekstur|kapas lembut|batu keras|mengecap|kuncup pengecap)\b/.test(t) && !/\bmagnet\b/.test(t)) hit = { id: 'sd-indra', parameters: { sense: /lembut|keras|tekstur|kulit/.test(t) ? 'Kulit' : 'Mata' } };
+    else if (/\b(dibagikan|membagi|sama rata|tiap kotak|tiap keranjang)\b/.test(t) && /\d/.test(t) && !/\b(pecahan|skala|volume|gizi|isi piringku)\b/.test(t)) hit = { id: 'paud-hitung', parameters: {} };
+    else if (/\b(tabung|kerucut|bola|prisma|limas|kubus|balok)\b/.test(t) && /\b(volume|luas permukaan|selimut|rusuk|jaring)\b/.test(t)) hit = { id: 'smp-ruang', parameters: {} };
+    else if (/\b(skala|denah)\b/.test(t) && !/\b(skala ph|skala suhu|skala magnitudo)\b/.test(t)) hit = { id: 'smp-denah', parameters: {} };
+    else if (/\b(hukum ohm|hambatan|ohm|Ω|kuat arus)\b/.test(t)) hit = { id: 'smp-ohm', parameters: {} };
+    else if (/\b(tuas|pengungkit|titik tumpu|lengan kuasa|lengan beban)\b/.test(t)) hit = { id: 'smp-tuas', parameters: {} };
+    else if (/\b(rangkaian seri|rangkaian paralel|sakelar)\b/.test(t)) hit = { id: 'sd-listrik', parameters: {} };
+    else if (/\b(magnet|kutub utara|kutub selatan)\b/.test(t)) hit = { id: grade === 0 ? 'paud-magnet' : 'sd-magnet', parameters: {} };
+    else if (/\b(pukul|jarum jam|o['’]clock|quarter past|quarter to|half past)\b/.test(t) && !/\b(mencair|membeku|kecepatan)\b/.test(t)) hit = { id: grade === 0 ? 'paud-jam' : 'sd-jam', parameters: {} };
+    else if (/\b(gerhana matahari|gerhana bulan)\b/.test(t)) hit = { id: 'sd-gerhana', parameters: {} };
+    else if (/\b(gravitasi|jatuh bebas)\b/.test(t)) hit = { id: 'sd-gravitasi', parameters: {} };
+    else if (/\b(rantai makanan|jaring-jaring makanan|ekosistem|produsen|konsumen)\b/.test(t)) hit = { id: 'sd-ekosistem', parameters: {} };
+    else if (/\b(isi piringku|gizi seimbang)\b/.test(t)) hit = { id: 'sd-gizi', parameters: {} };
+    else if (/\b(fotosintesis|klorofil)\b/.test(t)) hit = { id: 'sd-foto', parameters: {} };
+    else if (/\b(siklus air|evaporasi|kondensasi|presipitasi|infiltrasi)\b/.test(t)) hit = { id: 'sd-air', parameters: {} };
+    else if (/\b(pencernaan|lambung|usus halus|kerongkongan|enzim)\b/.test(t)) hit = { id: 'sd-cerna', parameters: {} };
+    else if (/\b(pernapasan|paru-paru|diafragma|alveolus)\b/.test(t)) hit = { id: 'sd-napas', parameters: {} };
+    else if (/\b(detak jantung|denyut nadi|bilik kiri)\b/.test(t)) hit = { id: 'smp-jantung', parameters: {} };
+    else if (/\b(lakmus|skala ph|\bph\s*\d)\b/.test(t)) hit = { id: 'smp-asam-basa', parameters: {} };
+    else if (/\b(cermin datar|lensa cembung|lensa cekung|pembiasan)\b/.test(t)) hit = { id: 'smp-optik', parameters: {} };
+    else if (/\b(frekuensi|amplitudo|panjang gelombang|hertz)\b/.test(t)) hit = { id: 'smp-bunyi', parameters: {} };
+    else if (/\b(rata-rata|median|modus|jangkauan)\b/.test(t)) hit = { id: 'smp-statistik', parameters: {} };
+    else if (/\b(peluang|ruang sampel)\b/.test(t)) hit = { id: 'smp-peluang', parameters: {} };
+    else if (/\b(koordinat|kartesius|translasi|refleksi|rotasi 180)\b/.test(t)) hit = { id: 'smp-koordinat', parameters: {} };
+
+    if (!hit) return null;
+    const lab = D().getCatalogLab210?.(hit.id);
+    if (!lab) return null;
+    return { ...hit, mode: hit.mode || 'default', objective: 'eksplorasi', hideAnswerUntilAttempt: true, lab, judul: lab.title, source: 'contextual' };
+  }
+
+  // =========================================================================
+  // LIFECYCLE CLEANUP
+  // =========================================================================
+  function destroySet210(set) {
+    for (const fn of [...set]) {
+      try {
+        fn();
+      } catch {}
+    }
+    set.clear();
+  }
+
+  function destroyActiveLabs210() {
+    destroySet210(activeCleanups210);
+    destroySet210(homeCleanups210);
+    destroySet210(lessonCleanups210);
+  }
+
+  function destroyLessonLabs210() {
+    destroySet210(lessonCleanups210);
+  }
+
+  // =========================================================================
+  // 1. GALERI 45 LAB (terpisah dari container lama yang diganti innerHTML)
+  // =========================================================================
+  function renderScientistBadgesHtml210(badges) {
+    const unlocked = badges.filter((b) => b.unlocked).length;
+    return `<section class="sheet lb210Badges" aria-label="Lencana Ilmuwan Koko">
+      <div class="row"><h3>${ico('award', 20)} Lencana Ilmuwan Koko (${unlocked}/9)</h3><small class="lb210Sub">Koleksi pencapaian lab · terpisah dari bintang kostum</small></div>
+      <div class="lb210BadgeGrid">${badges
+        .map(
+          (b) => `<div class="lb210Badge ${b.unlocked ? 'on' : ''}" title="${esc(b.req)}">
+            <div class="lb210BadgeArt">${b.svg || ico('award', 34)}</div>
+            <div><b>${esc(b.title)}</b><small>${esc(b.req)}</small></div>
+          </div>`,
+        )
+        .join('')}</div>
+    </section>`;
+  }
+
+  function renderNotebookHtml210(notes) {
+    return `<section class="sheet lb210Notebook" id="lb210NotebookSec">
+      <details class="guide">
+        <summary>${ico('book-open-text', 19)} Buku Catatan Ilmuwan Koko (${notes.length} catatan) ${ico('chevron-down', 18)}</summary>
+        ${
+          notes.length
+            ? `<div class="lb210NoteList">${notes
+                .map(
+                  (n) => `<article class="lb210NoteItem">
+                    <div class="row"><strong>${esc(n.title)}</strong><small>${esc(n.date)}</small></div>
+                    <p><b>Parameter:</b> ${esc(n.params || '—')}</p>
+                    <p><b>Hasil:</b> ${esc(n.result || '—')}</p>
+                    ${n.conclusion ? `<p><b>Kesimpulan:</b> ${esc(n.conclusion)}</p>` : ''}
+                    <div class="lb210NoteAct"><a href="#/lab/${esc(n.labId)}" class="textBtn">Buka lab</a><button type="button" class="textBtn" data-del-note="${esc(n.id)}">Hapus</button></div>
+                  </article>`,
+                )
+                .join('')}</div>`
+            : '<p class="lb210Empty">Belum ada catatan percobaan. Tekan tombol <b>Catat</b> di dalam laboratorium untuk menyimpan hasil eksperimenmu!</p>'
+        }
+      </details>
+    </section>`;
+  }
+
+  function mountLabGallery210() {
+    if (!hasVisual210()) return false;
+    destroyActiveLabs210();
+    const store = readLabStore210();
+    const badges = evaluateScientistBadges210(store);
+    const levelInit = typeof selectedGrade === 'function' ? (selectedGrade() === 0 ? 'paud' : selectedGrade() < 7 ? 'sd' : 'smp') : 'all';
+
+    page(
+      'Laboratorium Koko',
+      '',
+      `<div id="labGallery210Host" class="lb210GalleryHost"></div>
+      ${renderScientistBadgesHtml210(badges)}
+      ${renderNotebookHtml210(store.notes)}
+      ${typeof gallery19 === 'function' ? gallery19() : ''}
+      <div class="coachPair">${typeof gameInvite === 'function' ? gameInvite() : ''}${typeof coachingCard === 'function' ? coachingCard() : ''}</div>`,
+      back('', 'Beranda'),
+      'labPage',
+    );
+
+    const progressMap = {};
+    for (const lab of API().labs) {
+      const doneArr = store.done[lab.id] || [];
+      const total = (D().LAB_CHALLENGES_210?.[lab.id] || []).length || 3;
+      if (doneArr.length) progressMap[lab.id] = { done: doneArr.length, total };
+    }
+
+    const host = $('#labGallery210Host');
+    const gal = API().gallery(host, {
+      asset: assetPath,
+      level: levelInit,
+      favorite: store.favorites,
+      recent: store.recent || undefined,
+      progress: progressMap,
+      onOpen: (id) => {
+        const st = readLabStore210();
+        st.recent = id;
+        writeLabStore210(st);
+        location.hash = '#/lab/' + id;
+      },
+      onFavorite: (id, active) => {
+        const st = readLabStore210();
+        const set = new Set(st.favorites);
+        if (active) set.add(id);
+        else set.delete(id);
+        st.favorites = [...set];
+        writeLabStore210(st);
+      },
+    });
+    activeCleanups210.add(() => gal.destroy());
+
+    $$('[data-del-note]').forEach((btn) => {
+      btn.onclick = () => {
+        deleteLabNote210(btn.dataset.delNote);
+        mountLabGallery210();
+      };
+    });
+    return true;
+  }
+
+  // =========================================================================
+  // 2. HALAMAN PEMILIH SINGKAT UNTUK ALIAS AMBIGU
+  // =========================================================================
+  function mountAmbiguousPicker210(ambiguous) {
+    destroyActiveLabs210();
+    const cards = ambiguous.options
+      .map((id) => {
+        const lab = D().getCatalogLab210?.(id);
+        if (!lab) return '';
+        return `<a href="#/lab/${esc(lab.id)}" class="sheet lb210PickCard"><b>${esc(lab.title)}</b><small>${esc(lab.category)} · ${esc(lab.description)}</small>${ico('arrow-right', 18)}</a>`;
+      })
+      .join('');
+    page(
+      ambiguous.title,
+      'Materi ini sekarang memiliki laboratorium terpisah agar percobaan lebih lengkap. Pilih yang ingin kamu coba:',
+      `<div class="lb210PickGrid">${cards}</div><div class="actions">${link('lab', 'Lihat semua 45 lab', 'flask-conical', 'soft')}</div>`,
+      back('lab', 'Semua lab'),
+      'narrow',
+    );
+  }
+
+  // =========================================================================
+  // 3. STUDIO EKSPERIMEN + LOGIKA SAUDARA (Bebas, Tantangan, Rumus, Banding, Catat)
+  // =========================================================================
+  function renderAdvancedControls210(labId, extra, state) {
+    if (labId === 'sd-jam') {
+      const th = extra.durationTarget?.h ?? 1;
+      const tm = extra.durationTarget?.m ?? 15;
+      return `<div class="lb210Extra">
+        <h4>${ico('clock', 17)} Hitung durasi (termasuk lewat tengah malam)</h4>
+        <div class="lb210ExtraRow">
+          <label>Jam tujuan <input type="number" min="0" max="23" value="${th}" data-ex="durH"></label>
+          <label>Menit tujuan <input type="number" min="0" max="59" value="${tm}" data-ex="durM"></label>
+          <button type="button" class="btn soft" data-exbtn="durCalc">Hitung durasi</button>
+        </div>
+        <div class="lb210ChipRow">
+          <small>Loncatan cepat:</small>
+          <button type="button" class="lb210MiniBtn" data-stepmin="5">+5 mnt</button>
+          <button type="button" class="lb210MiniBtn" data-stepmin="-5">−5 mnt</button>
+          <button type="button" class="lb210MiniBtn" data-stepmin="15">+15 mnt</button>
+        </div>
+      </div>`;
+    }
+    if (labId === 'smp-ruang' && state.shape === 'Prisma 3') {
+      return `<div class="lb210Extra">
+        <h4>${ico('drafting-compass', 17)} Jenis alas Prisma Segitiga</h4>
+        <div class="lb210ChipRow">
+          <button type="button" class="lb210MiniBtn ${(extra.prismBaseMode || 'beraturan') === 'beraturan' ? 'on' : ''}" data-exset="prismBaseMode:beraturan">Segitiga beraturan (3D bawaan)</button>
+          <button type="button" class="lb210MiniBtn ${extra.prismBaseMode === 'siku-siku' ? 'on' : ''}" data-exset="prismBaseMode:siku-siku">Varian segitiga siku-siku</button>
+        </div>
+        ${extra.prismBaseMode === 'siku-siku' ? `<label class="lb210Inline">Tinggi segitiga siku-siku (cm): <input type="number" min="1" max="30" value="${extra.triHeight || 6}" data-ex="triHeight"></label>` : ''}
+      </div>`;
+    }
+    if (labId === 'smp-denah') {
+      const scales = [10, 20, 50, 100, 200, 250, 500, 1000];
+      const curScale = Number(extra.customScale) || Number(state.scale) || 100;
+      return `<div class="lb210Extra">
+        <h4>${ico('drafting-compass', 17)} Pengaturan Skala &amp; Dinding Arsitek</h4>
+        <div class="lb210ChipRow">${scales.map((sc) => `<button type="button" class="lb210MiniBtn ${curScale === sc ? 'on' : ''}" data-denah-scale="${sc}">1:${sc}</button>`).join('')}</div>
+        <label class="lb210Inline">Tinggi dinding 3D (m): <input type="number" min="2" max="6" step="0.5" value="${extra.wallHeight || 3}" data-ex="wallHeight"></label>
+      </div>`;
+    }
+    if (labId === 'sd-takaran') {
+      const caps = [100, 250, 500, 1000];
+      const cap = Number(extra.capacityMl) || 1000;
+      return `<div class="lb210Extra">
+        <h4>${ico('flask-conical', 17)} Kapasitas wadah pembanding</h4>
+        <div class="lb210ChipRow">${caps.map((c) => `<button type="button" class="lb210MiniBtn ${cap === c ? 'on' : ''}" data-exset="capacityMl:${c}">${c} mL</button>`).join('')}</div>
+      </div>`;
+    }
+    if (labId === 'sd-gravitasi') {
+      const list = extra.savedDrops || [];
+      return `<div class="lb210Extra">
+        <div class="row"><h4>${ico('globe', 17)} Perbandingan Jatuh Bebas (h = ${state.height} m)</h4><button type="button" class="lb210MiniBtn" data-exbtn="saveDrop">Simpan percobaan ini</button></div>
+        <small>Mengubah ketinggian otomatis membersihkan hasil sementara agar dua ketinggian berbeda tidak tercampur.</small>
+        ${list.length ? `<ul class="lb210MiniList">${list.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+      </div>`;
+    }
+    if (labId === 'smp-ohm') {
+      // The interactive diagram already owns the topology selector and both resistance inputs.
+      if (state.circuitMode) return '';
+      const cm = extra.circuitMode || 'tunggal';
+      return `<div class="lb210Extra">
+        <h4>${ico('cpu', 17)} Mode Rangkaian Resistor</h4>
+        <div class="lb210ChipRow">
+          <button type="button" class="lb210MiniBtn ${cm === 'tunggal' ? 'on' : ''}" data-exset="circuitMode:tunggal">Tunggal (R₁)</button>
+          <button type="button" class="lb210MiniBtn ${cm === 'seri' ? 'on' : ''}" data-exset="circuitMode:seri">Seri (R₁ + R₂)</button>
+          <button type="button" class="lb210MiniBtn ${cm === 'paralel' ? 'on' : ''}" data-exset="circuitMode:paralel">Paralel (R₁ ∥ R₂)</button>
+        </div>
+        ${cm !== 'tunggal' ? `<label class="lb210Inline">Hambatan R₂ (Ω): <input type="number" min="1" max="100" value="${extra.r2 || 10}" data-ex="r2"></label>` : ''}
+        <small class="lb210ModeNote">${
+          cm === 'tunggal'
+            ? 'Tantangan Hukum Ohm dinilai khusus pada rangkaian tunggal (R₁).'
+            : 'Mode seri dan paralel dapat dipakai untuk eksperimen bebas. Pilih Tunggal (R₁) untuk mengerjakan Tantangan Hukum Ohm.'
+        }</small>
+      </div>`;
+    }
+    if (labId === 'smp-forensik-detektif') {
+      const cases = D().FORENSIC_CASES_210 || [];
+      const cur = cases[extra.caseIdx || 0] || cases[0];
+      const checks = extra.forensicChecks || {};
+      const count = ['Massa', 'Volume', 'Noda', 'Waktu'].filter((k) => checks[k]).length;
+      return `<div class="lb210Extra">
+        <div class="row"><h4>${ico('search', 17)} Papan Investigasi: ${esc(cur.title)}</h4><button type="button" class="lb210MiniBtn" data-exbtn="nextCase">Kasus acak lain</button></div>
+        <p class="lb210CaseHint">Periksa bukti secara langsung di alat ukur (Massa ${cur.mass} g, Volume ${cur.volume} mL, Noda pH ${cur.ph}, Waktu ${String(cur.hour).padStart(2, '0')}.${String(cur.minute).padStart(2, '0')}), lalu tekan <b>Catat bukti aktif</b>. (${count}/4 bukti diperiksa — nol bukti otomatis)</p>
+        <div class="lb210ChipRow">
+          ${['Massa', 'Volume', 'Noda', 'Waktu'].map((k) => `<span class="lb210CheckPill ${checks[k] ? 'done' : ''}">${checks[k] ? '✓ ' : ''}${k}</span>`).join('')}
+          <button type="button" class="btn soft" data-exbtn="recordClue">Catat bukti (${esc(state.clue)})</button>
+        </div>
+        <div class="lb210Suspects">
+          ${cur.suspects
+            .map(
+              (su) => `<button type="button" class="lb210SuspectBtn" data-suspect="${esc(su.id)}" ${count < 4 ? 'disabled' : ''}>${esc(su.label)}</button>`,
+            )
+            .join('')}
+        </div>
+        ${extra.forensicMsg ? `<p class="lb210Msg" role="status">${esc(extra.forensicMsg)}</p>` : ''}
+      </div>`;
+    }
+    if (labId === 'smp-peluang') {
+      const counts = extra.trialCounts || {};
+      const total = extra.totalTrials || 0;
+      const sides = state.kind === 'Koin' ? [1, 2] : [1, 2, 3, 4, 5, 6];
+      return `<div class="lb210Extra">
+        <h4>${ico('sparkles', 17)} Percobaan Berulang (${total.toLocaleString('id-ID')} lemparan)</h4>
+        <div class="lb210ChipRow">
+          <button type="button" class="lb210MiniBtn" data-roll="1">Lempar 1×</button>
+          <button type="button" class="lb210MiniBtn" data-roll="10">Lempar 10×</button>
+          <button type="button" class="lb210MiniBtn" data-roll="100">Lempar 100×</button>
+          <button type="button" class="lb210MiniBtn" data-roll="1000">Lempar 1.000×</button>
+          <button type="button" class="lb210MiniBtn" data-roll="0">Reset hitung</button>
+        </div>
+        ${
+          total > 0
+            ? `<div class="lb210ProbGrid">${sides
+                .map((f) => {
+                  const c = counts[f] || 0;
+                  const pct = ((c / total) * 100).toFixed(1).replace('.', ',');
+                  const lbl = state.kind === 'Koin' ? (f === 1 ? 'Angka' : 'Gambar') : `Sisi ${f}`;
+                  return `<span><b>${lbl}</b>: ${c} (${pct}%)</span>`;
+                })
+                .join('')}</div>`
+            : '<small>Tekan salah satu tombol lempar untuk membandingkan frekuensi relatif dengan peluang teoretis.</small>'
+        }
+      </div>`;
+    }
+    if (labId === 'smp-aljabar') {
+      const mode = extra.ineqMode || '=';
+      return `<div class="lb210Extra">
+        <h4>${ico('calculator', 17)} Mode Persamaan &amp; Pertidaksamaan</h4>
+        <div class="lb210ChipRow">
+          <button type="button" class="lb210MiniBtn ${mode === '=' ? 'on' : ''}" data-exset="ineqMode:=">Persamaan (=)</button>
+          <button type="button" class="lb210MiniBtn ${mode === '≤' ? 'on' : ''}" data-exset="ineqMode:≤">Pertidaksamaan (≤)</button>
+          <button type="button" class="lb210MiniBtn ${mode === '≥' ? 'on' : ''}" data-exset="ineqMode:≥">Pertidaksamaan (≥)</button>
+          <button type="button" class="lb210MiniBtn ${mode === 'neg' ? 'on' : ''}" data-exset="ineqMode:neg">Pembagi Negatif (balik tanda)</button>
+        </div>
+      </div>`;
+    }
+    if (labId === 'smp-bunyi') {
+      const spd = Number(extra.mediumSpeed) || 340;
+      return `<div class="lb210Extra">
+        <h4>${ico('waves', 17)} Medium Rambat Bunyi</h4>
+        <div class="lb210ChipRow">
+          <button type="button" class="lb210MiniBtn ${spd === 340 ? 'on' : ''}" data-exset="mediumSpeed:340">Udara (340 m/s)</button>
+          <button type="button" class="lb210MiniBtn ${spd === 1500 ? 'on' : ''}" data-exset="mediumSpeed:1500">Air (1.500 m/s)</button>
+          <button type="button" class="lb210MiniBtn ${spd === 5000 ? 'on' : ''}" data-exset="mediumSpeed:5000">Baja (5.000 m/s)</button>
+        </div>
+      </div>`;
+    }
+    if (labId === 'sd-wujud') {
+      return `<div class="lb210Extra">
+        <h4>${ico('flask-conical', 17)} Kalkulator Kalor Air (Materi Lanjutan SMP)</h4>
+        <div class="lb210ExtraRow">
+          <label>Massa air (g) <input type="number" min="50" max="2000" step="50" value="${extra.massG || 200}" data-ex="massG"></label>
+          <label>Kenaikan suhu ΔT (°C) <input type="number" min="1" max="100" value="${extra.deltaT || 20}" data-ex="deltaT"></label>
+        </div>
+      </div>`;
+    }
+    return '';
+  }
+
+  function mountLabStudio210(container, canonicalId, opts = {}) {
+    if (!hasVisual210()) return null;
+    const lab = D().getCatalogLab210?.(canonicalId);
+    if (!lab) return null;
+
+    const cleanupBucket = opts.cleanupBucket || activeCleanups210;
+    const challenges = D().LAB_CHALLENGES_210?.[canonicalId] || [];
+    const soundEnabled = typeof settings === 'function' ? settings().sound !== false && !settings().focus : false;
+    const quality = typeof settings === 'function' && settings().lite ? 'low' : 'high';
+    let hideAnswer = Boolean(opts.hideAnswer);
+    let mode = hideAnswer ? 'free' : opts.initialMode || 'free'; // 'free' | 'challenge'
+    let chIdx = 0;
+    let predicted = {}; // { [chId]: chosenOption }
+    let acted = false; // Hanya true setelah pengguna benar-benar mengubah parameter / melakukan aksi eksperimen
+    const touchedKeys = new Set();
+    let snapA = null;
+    let snapB = null;
+    let lastNotice = '';
+    const extra = {
+      caseIdx: canonicalId === 'smp-forensik-detektif' ? Math.floor(Math.random() * (D().FORENSIC_CASES_210?.length || 1)) : 0,
+      forensicChecks: {},
+      forensicSolved: false,
+      forensicMsg: '',
+      savedDrops: [],
+      trialCounts: {},
+      totalTrials: 0,
+      lastGravHeight: null,
+    };
+
+    // Pisahkan wadah visual (.lab210StageHost) dari wadah logika (.lab210LogicHost)
+    container.innerHTML = `<div class="lb210Shell ${hideAnswer ? 'lb210HideAnswer' : ''}">
+      <div class="lb210StageHost"></div>
+      <div class="lb210LogicHost"></div>
+    </div>`;
+    const shellEl = $('.lb210Shell', container);
+    const stageHost = $('.lb210StageHost', container);
+    const logicHost = $('.lb210LogicHost', container);
+
+    const syncHiddenStageControls = () => {
+      if (!stageHost) return;
+      if (shellEl) shellEl.classList.toggle('lb210HideAnswer', hideAnswer);
+      stageHost.querySelectorAll('[data-act="compare"], [data-act="note"]').forEach((btn) => {
+        btn.hidden = hideAnswer;
+        btn.disabled = hideAnswer;
+        if (hideAnswer) btn.setAttribute('aria-hidden', 'true');
+        else btn.removeAttribute('aria-hidden');
+      });
+    };
+
+    const view = API().mount(stageHost, canonicalId, {
+      linkedControls: true,
+      asset: assetPath,
+      state: opts.initialState || {},
+      muted: !soundEnabled || Boolean(opts.muted),
+      hideAnswer,
+      quality,
+      onChange: (st, key) => {
+        if (key && key !== 'reset' && key !== 'external') {
+          acted = true;
+          touchedKeys.add(key);
+        }
+        if (canonicalId === 'sd-gravitasi' && key === 'height' && extra.lastGravHeight !== st.height) {
+          extra.lastGravHeight = st.height;
+          extra.savedDrops = [];
+        }
+        if (key === 'reset') {
+          acted = false;
+          touchedKeys.clear();
+          extra.forensicChecks = {};
+          extra.forensicSolved = false;
+          extra.forensicMsg = '';
+        }
+        renderLogic(st, key);
+      },
+      onAction: (actionName, st) => {
+        if (actionName === 'run') {
+          acted = true;
+          touchedKeys.add('run');
+        }
+        if (actionName === 'reset') {
+          acted = false;
+          touchedKeys.clear();
+          extra.forensicChecks = {};
+          extra.forensicSolved = false;
+          extra.forensicMsg = '';
+        }
+        if (canonicalId === 'smp-ohm' && st.circuitMode) {
+          extra.circuitMode = st.circuitMode;
+          extra.r2 = st.r2;
+        }
+        if (actionName === 'compare') {
+          if (hideAnswer) {
+            snapA = null;
+            snapB = null;
+            lastNotice = 'Perbandingan hasil disembunyikan sementara sampai kamu mencoba menjawab soal misi.';
+            view.feedback(false, lastNotice);
+            renderLogic(st, actionName);
+            return;
+          }
+          const comp = D().computeLab210(canonicalId, st, extra);
+          if (!snapA || (snapA && snapB)) {
+            snapA = { state: { ...st }, metrics: comp.metrics.slice(0, 2) };
+            snapB = null;
+            lastNotice = 'Snapshot A disimpan. Ubah parameter lalu tekan Bandingkan lagi untuk Snapshot B.';
+          } else {
+            snapB = { state: { ...st }, metrics: comp.metrics.slice(0, 2) };
+            lastNotice = 'Perbandingan Snapshot A dan Snapshot B siap diamati di bawah.';
+          }
+          view.feedback(true, lastNotice);
+        }
+        if (actionName === 'note') {
+          if (hideAnswer) {
+            lastNotice = 'Penyimpanan catatan hasil disembunyikan sementara sampai kamu mencoba menjawab soal misi.';
+            view.feedback(false, lastNotice);
+            renderLogic(st, actionName);
+            return;
+          }
+          const comp = D().computeLab210(canonicalId, st, extra);
+          const entry = addLabNote210(canonicalId, st, comp, '');
+          if (entry) {
+            lastNotice = `Tersimpan di Buku Catatan Ilmuwan (${entry.date}).`;
+            view.feedback(true, lastNotice);
+          }
+        }
+        renderLogic(st, actionName);
+      },
+    });
+    syncHiddenStageControls();
+
+    const initSnap = view.get();
+    if (canonicalId === 'sd-gravitasi') extra.lastGravHeight = initSnap.height;
+
+    const cleanup = () => {
+      try {
+        view.destroy();
+      } catch {}
+    };
+    cleanupBucket.add(cleanup);
+
+    function renderLogic(st, lastKey = '') {
+      syncHiddenStageControls();
+      // The visual state is the common source for adapter controls and saved snapshots.
+      if (canonicalId === 'smp-ohm' && st.circuitMode) {
+        extra.circuitMode = st.circuitMode;
+        extra.r2 = st.r2;
+      }
+      if (canonicalId === 'smp-denah') {
+        extra.customScale = st.scale;
+        extra.wallHeight = st.wallHeight;
+      }
+      if (canonicalId === 'smp-ruang') {
+        extra.prismBaseMode = st.prismBaseMode;
+        extra.triHeight = st.triHeight;
+      }
+      if (hideAnswer) {
+        mode = 'free';
+        snapA = null;
+        snapB = null;
+      }
+      const store = readLabStore210();
+      const doneSet = new Set(store.done[canonicalId] || []);
+      const computed = hideAnswer ? { metrics: [], steps: [], notes: [] } : D().computeLab210(canonicalId, st, extra);
+      const curCh = challenges[chIdx] || null;
+      let challengeFeedback = '';
+
+      if (!hideAnswer && mode === 'challenge' && curCh) {
+        const hasPred = Boolean(predicted[curCh.id]);
+        if (acted && curCh.check(st, extra, { acted, lastKey, touchedKeys })) {
+          const rec = recordLabChallengeSuccess210(canonicalId, curCh.id);
+          doneSet.add(curCh.id);
+          const bonusTxt = rec.bonusGranted ? ' (+1 bintang bonus lab pertama!)' : '';
+          const dailyTxt = rec.dailyEarned ? ' · Eksplorasi Misi Harian tercentang!' : '';
+          challengeFeedback = `<div class="lb210Banner ok"><b>${ico('circle-check', 18)} Tantangan berhasil!${esc(bonusTxt)}${esc(dailyTxt)}</b><p>${esc(curCh.explain)}</p></div>`;
+          view.feedback(true, 'Tantangan berhasil! ' + curCh.title);
+          if (rec.newlySolved && typeof burst === 'function') burst(logicHost);
+        } else if (acted) {
+          let customHint = curCh.hint;
+          if (canonicalId === 'smp-ohm' && extra.circuitMode && extra.circuitMode !== 'tunggal') {
+            const ohmCur = D().computeOhm210 ? D().computeOhm210(st, extra) : computed;
+            const modeLbl = extra.circuitMode === 'seri' ? 'Seri' : 'Paralel';
+            customHint = `Rangkaian ${modeLbl} menghasilkan arus ${ohmCur.iRat?.sign || '='} ${ohmCur.iRat?.text || ohmCur.I} A. Pilih Tunggal untuk mengerjakan tantangan ini.`;
+          }
+          challengeFeedback = `<div class="lb210Banner try"><b>${ico('lightbulb', 18)} Belum tepat — coba lagi!</b><p>${esc(customHint)}</p></div>`;
+        } else if (hasPred) {
+          const predOk = predicted[curCh.id] === curCh.prediction.expected;
+          challengeFeedback = `<div class="lb210Banner info"><b>Prediksimu tercatat: ${esc(predicted[curCh.id])}</b><p>${predOk ? 'Tebakanmu sejalan dengan konsep ilmiah. Sekarang buktikan langsung pada alat percobaan di atas!' : 'Menarik! Sekarang lakukan percobaan nyata di atas untuk menguji prediksimu.'}</p></div>`;
+        }
+      }
+
+      const compareHtml =
+        hideAnswer
+          ? ''
+          : snapA && snapB
+          ? `<div class="lb210Compare">
+              <div class="row"><h4>${ico('sparkles', 17)} Perbandingan 2 Snapshot</h4><button type="button" class="textBtn" data-clear-cmp>Tutup</button></div>
+              <div class="lb210CmpGrid">
+                <div><b>Snapshot A</b><small>${esc(lab.fields.filter((f) => snapA.state[f.key] !== snapB.state[f.key]).map((f) => `${f.label}: ${snapA.state[f.key]}`).join(' · ') || 'Parameter sama')}</small><p>${esc(snapA.metrics.map((m) => `${m.label}: ${m.value}`).join(' · '))}</p></div>
+                <div><b>Snapshot B</b><small>${esc(lab.fields.filter((f) => snapA.state[f.key] !== snapB.state[f.key]).map((f) => `${f.label}: ${snapB.state[f.key]}`).join(' · ') || 'Parameter sama')}</small><p>${esc(snapB.metrics.map((m) => `${m.label}: ${m.value}`).join(' · '))}</p></div>
+              </div>
+            </div>`
+          : snapA
+            ? `<p class="lb210SnapNote">Snapshot A tersimpan. Ubah parameter lalu tekan <b>Bandingkan</b> untuk melihat perbandingan.</p>`
+            : '';
+
+      const challengeHtml =
+        !hideAnswer && mode === 'challenge' && curCh
+          ? `<section class="lb210ChBox" aria-label="Tantangan Koko">
+              <div class="lb210ChTabs">${challenges
+                .map(
+                  (c, idx) =>
+                    `<button type="button" class="lb210ChTab ${idx === chIdx ? 'on' : ''} ${doneSet.has(c.id) ? 'done' : ''}" data-ch="${idx}">${doneSet.has(c.id) ? '✓ ' : ''}${idx + 1}. ${esc(c.title)}</button>`,
+                )
+                .join('')}</div>
+              <div class="lb210ChBody">
+                <p class="lb210ChPrompt"><strong>Tujuan:</strong> ${esc(curCh.prompt)}</p>
+                <div class="lb210Pred">
+                  <small><b>1. Tebak dulu (Prediksi):</b> ${esc(curCh.prediction.question)}</small>
+                  <div class="lb210ChipRow">${curCh.prediction.options
+                    .map(
+                      (opt) =>
+                        `<button type="button" class="lb210MiniBtn ${predicted[curCh.id] === opt ? 'on' : ''}" data-pred="${esc(opt)}">${esc(opt)}</button>`,
+                    )
+                    .join('')}</div>
+                </div>
+                <small class="lb210StepHint"><b>2. Coba &amp; Amati:</b> Ubah alat percobaan di atas sampai tujuan tercapai (mengulang tanpa hukuman).</small>
+                ${challengeFeedback}
+              </div>
+            </section>`
+          : '';
+
+      const metricsHtml = hideAnswer
+        ? `<div class="lb210HiddenNote">${ico('eye', 17)} Hasil hitungan, penjelasan, perbandingan, catatan, dan bantuan suara disembunyikan sementara sampai kamu mencoba menjawab soal misi. Kamu tetap bebas bereksperimen!</div>`
+        : `<div class="lb210Metrics">${(computed.metrics || [])
+            .map((m) => `<div class="lb210Metric"><span>${esc(m.label)}</span><strong>${esc(m.value)}</strong></div>`)
+            .join('')}</div>
+           <details class="guide lb210Steps">
+             <summary>${ico('lightbulb', 18)} Lihat Cara Menghitung &amp; Penjelasan ${ico('chevron-down', 18)}</summary>
+             <ol>${(computed.steps || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
+             ${(computed.notes || []).map((n) => `<p class="lb210NoteTxt">${esc(n)}</p>`).join('')}
+           </details>`;
+
+      const labNotes = hideAnswer ? [] : store.notes.filter((n) => n.labId === canonicalId).slice(0, 3);
+      const extraHtml = hideAnswer ? '' : renderAdvancedControls210(canonicalId, extra, st);
+
+      logicHost.innerHTML = `<div class="lb210Panel">
+        <div class="lb210ModeBar">
+          <div class="lb210ModeBtns" role="tablist" aria-label="Mode laboratorium">
+            <button type="button" role="tab" aria-selected="${mode === 'free'}" class="${mode === 'free' ? 'on' : ''}" data-lmode="free">${ico('flask-conical', 16)} Eksperimen Bebas</button>
+            ${
+              hideAnswer
+                ? ''
+                : `<button type="button" role="tab" aria-selected="${mode === 'challenge'}" class="${mode === 'challenge' ? 'on' : ''}" data-lmode="challenge">${ico('trophy', 16)} Tantangan Koko (${doneSet.size}/${challenges.length})</button>`
+            }
+          </div>
+          ${
+            hideAnswer
+              ? ''
+              : `<div class="lb210UtilBtns">
+                  ${!opts.muted && (window.KokoDevice || 'speechSynthesis' in window) ? `<button type="button" class="textBtn" id="lb210Speak">${ico('volume-2', 17)} Dengarkan Koko</button>` : ''}
+                  <button type="button" class="textBtn" id="lb210QuickNote">${ico('file-text', 17)} Simpan kesimpulan</button>
+                </div>`
+          }
+        </div>
+        ${challengeHtml}
+        ${metricsHtml}
+        ${extraHtml}
+        ${compareHtml}
+        ${lastNotice ? `<p class="lb210Toast" role="status">${esc(lastNotice)}</p>` : ''}
+        ${
+          labNotes.length
+            ? `<div class="lb210SavedNotes"><small><b>Catatan terakhir lab ini:</b></small>${labNotes
+                .map((n) => `<p>${esc(n.date)} — ${esc(n.result)}${n.conclusion ? ` · “${esc(n.conclusion)}”` : ''}</p>`)
+                .join('')}</div>`
+            : ''
+        }
+      </div>`;
+
+      // Bind mode tabs
+      $$('[data-lmode]', logicHost).forEach((b) => {
+        b.onclick = () => {
+          if (hideAnswer) return;
+          mode = b.dataset.lmode;
+          acted = false;
+          touchedKeys.clear();
+          renderLogic(view.get(), 'mode');
+        };
+      });
+      // Bind challenge selector & prediction
+      $$('[data-ch]', logicHost).forEach((b) => {
+        b.onclick = () => {
+          if (hideAnswer) return;
+          chIdx = Number(b.dataset.ch);
+          acted = false;
+          touchedKeys.clear();
+          renderLogic(view.get(), 'ch');
+        };
+      });
+      $$('[data-pred]', logicHost).forEach((b) => {
+        b.onclick = () => {
+          if (hideAnswer) return;
+          if (curCh) predicted[curCh.id] = b.dataset.pred;
+          renderLogic(view.get(), 'pred');
+        };
+      });
+      // Bind clear compare
+      const clr = $('[data-clear-cmp]', logicHost);
+      if (clr) {
+        clr.onclick = () => {
+          snapA = null;
+          snapB = null;
+          lastNotice = '';
+          renderLogic(view.get(), 'cmp');
+        };
+      }
+      // Bind quick conclusion note
+      const qn = $('#lb210QuickNote', logicHost);
+      if (qn) {
+        qn.onclick = () => {
+          if (hideAnswer) return;
+          const text = typeof prompt === 'function' ? prompt('Tulis kesimpulan singkat percobaanmu:', computed.steps?.[0] || '') : computed.steps?.[0] || '';
+          if (text === null) return;
+          const entry = addLabNote210(canonicalId, view.get(), computed, text);
+          if (entry) {
+            lastNotice = `Catatan disimpan (${entry.date}).`;
+            renderLogic(view.get(), 'note');
+          }
+        };
+      }
+      // Bind narration
+      const spk = $('#lb210Speak', logicHost);
+      if (spk) {
+        spk.onclick = () => {
+          if (hideAnswer) return;
+          const txt =
+            canonicalId === 'sd-jam' && computed.timeInfo
+              ? `${computed.timeInfo.idNatural}. In English: ${computed.timeInfo.enNatural}.`
+              : `${lab.title}. ${(computed.metrics || []).map((m) => `${m.label}: ${m.value}`).join('. ')}.`;
+          if (typeof narrate200 === 'function') narrate200(txt, null, 0.96, { role: 'question', pitch: 1.0 });
+          else if (typeof speak === 'function') speak(txt);
+        };
+      }
+      // Bind advanced controls
+      $$('[data-exset]', logicHost).forEach((b) => {
+        b.onclick = () => {
+          const [k, v] = b.dataset.exset.split(':');
+          if (k === 'prismBaseMode') view.set({ prismBaseMode: v });
+          extra[k] = /^\d+(\.\d+)?$/.test(v) ? Number(v) : v;
+          acted = true;
+          renderLogic(view.get(), 'extra');
+        };
+      });
+      $$('[data-ex]', logicHost).forEach((inp) => {
+        inp.onchange = () => {
+          const k = inp.dataset.ex;
+          if (k === 'triHeight' || k === 'wallHeight') view.set({ [k]: Number(inp.value) });
+          if (k === 'durH' || k === 'durM') {
+            extra.durationTarget = {
+              h: Number($('[data-ex="durH"]', logicHost)?.value || 0),
+              m: Number($('[data-ex="durM"]', logicHost)?.value || 0),
+            };
+          } else {
+            extra[k] = Number(inp.value);
+          }
+          acted = true;
+          renderLogic(view.get(), 'extra');
+        };
+      });
+      $$('[data-stepmin]', logicHost).forEach((b) => {
+        b.onclick = () => {
+          const cur = view.get();
+          const delta = Number(b.dataset.stepmin) || 0;
+          const total = ((cur.hour * 60 + cur.minute + delta) % 1440 + 1440) % 1440;
+          acted = true;
+          view.set({ hour: Math.floor(total / 60), minute: total % 60 });
+          renderLogic(view.get(), 'minute');
+        };
+      });
+      $$('[data-denah-scale]', logicHost).forEach((b) => {
+        b.onclick = () => {
+          const sc = Number(b.dataset.denahScale);
+          extra.customScale = sc;
+          acted = true;
+          view.set({ scale: sc });
+          renderLogic(view.get(), 'scale');
+        };
+      });
+      const exBtn = $('[data-exbtn]', logicHost);
+      $$('[data-exbtn]', logicHost).forEach((b) => {
+        b.onclick = () => {
+          const act = b.dataset.exbtn;
+          if (act === 'durCalc') {
+            extra.durationTarget = {
+              h: Number($('[data-ex="durH"]', logicHost)?.value || 0),
+              m: Number($('[data-ex="durM"]', logicHost)?.value || 0),
+            };
+            acted = true;
+            renderLogic(view.get(), 'dur');
+          } else if (act === 'saveDrop') {
+            const cur = view.get();
+            const c = D().computeLab210('sd-gravitasi', cur, extra);
+            const row = `h=${cur.height} m → Bumi ${D().fmtNum210(c.worlds[0].tFall, 2)} s · Mars ${D().fmtNum210(c.worlds[2].tFall, 2)} s · Bulan ${D().fmtNum210(c.worlds[1].tFall, 2)} s`;
+            extra.savedDrops = [row, ...(extra.savedDrops || [])].slice(0, 4);
+            acted = true;
+            renderLogic(cur, 'drop');
+          } else if (act === 'nextCase') {
+            const cases = D().FORENSIC_CASES_210 || [];
+            extra.caseIdx = ((extra.caseIdx || 0) + 1) % cases.length;
+            extra.forensicChecks = {};
+            extra.forensicSolved = false;
+            extra.forensicMsg = 'Kasus baru dimuat. Periksa semua 4 bukti secara langsung.';
+            renderLogic(view.get(), 'case');
+          } else if (act === 'recordClue') {
+            const cur = view.get();
+            const curCase = D().FORENSIC_CASES_210[extra.caseIdx || 0];
+            let matched = false;
+            if (cur.clue === 'Massa') matched = Math.abs(cur.mass - curCase.mass) <= 2;
+            else if (cur.clue === 'Volume') matched = Math.abs(cur.volume - curCase.volume) <= 2;
+            else if (cur.clue === 'Noda') matched = Math.abs(cur.ph - curCase.ph) <= 0.5;
+            else if (cur.clue === 'Waktu') matched = cur.hour === curCase.hour && Math.abs(cur.minute - curCase.minute) <= 2;
+            if (matched) {
+              extra.forensicChecks[cur.clue] = true;
+              view.feedback(true, 'Bukti ' + cur.clue + ' tercatat!');
+              extra.forensicMsg = `Bukti ${cur.clue} sesuai dengan laporan TKP!`;
+              acted = true;
+            } else {
+              extra.forensicMsg = `Nilai ${cur.clue} belum cocok dengan petunjuk TKP. Sesuaikan penggeser lalu catat lagi.`;
+            }
+            renderLogic(cur, 'clue');
+          }
+        };
+      });
+      $$('[data-suspect]', logicHost).forEach((b) => {
+        b.onclick = () => {
+          const curCase = D().FORENSIC_CASES_210[extra.caseIdx || 0];
+          acted = true;
+          if (b.dataset.suspect === curCase.answer) {
+            extra.forensicSolved = true;
+            extra.forensicMsg = `Tepat! Berkas ${curCase.answer} cocok dengan seluruh bukti (${curCase.material}, ${curCase.acidKind}, ${String(curCase.hour).padStart(2, '0')}.${String(curCase.minute).padStart(2, '0')}).`;
+          } else {
+            extra.forensicMsg = `Berkas ${b.dataset.suspect} dapat dieliminasi karena tidak cocok dengan semua bukti.`;
+          }
+          renderLogic(view.get(), 'suspect');
+        };
+      });
+      $$('[data-roll]', logicHost).forEach((b) => {
+        b.onclick = () => {
+          const n = Number(b.dataset.roll);
+          const cur = view.get();
+          if (n === 0) {
+            extra.trialCounts = {};
+            extra.totalTrials = 0;
+          } else {
+            const sides = cur.kind === 'Koin' ? 2 : 6;
+            let lastFace = 1;
+            for (let k = 0; k < n; k++) {
+              lastFace = 1 + Math.floor(Math.random() * sides);
+              extra.trialCounts[lastFace] = (extra.trialCounts[lastFace] || 0) + 1;
+            }
+            extra.totalTrials = (extra.totalTrials || 0) + n;
+            acted = true;
+            view.set({ face: lastFace });
+          }
+          renderLogic(view.get(), 'roll');
+        };
+      });
+    }
+
+    renderLogic(initSnap, 'init');
+    return {
+      view,
+      destroy: cleanup,
+      revealAnswer() {
+        hideAnswer = false;
+        syncHiddenStageControls();
+        renderLogic(view.get(), 'reveal');
+      },
+    };
+  }
+
+  // Sanitasi parameter awal mini-lab sebelum siswa mencoba menjawab soal (jalur angka, nama objek, dan waktu).
+  function sanitizeHiddenState210(lab, rawParams = {}, questionText = '') {
+    const safeState = { ...(rawParams || {}) };
+    if (!lab) return safeState;
+    const qLower = String(questionText || '').toLowerCase();
+
+    // 1. Jalur angka: ganti nilai langsung dengan nilai analog aman agar tidak membocorkan jawaban
+    if (lab.id === 'smp-aljabar' && safeState.x !== undefined) safeState.x = 0;
+    if (lab.id === 'smp-suhu' && safeState.temp !== undefined) {
+      safeState.temp = safeState.temp === 20 ? 15 : 20;
+    }
+    if (lab.id === 'smp-tuas') {
+      const check = D().computeLab210?.('smp-tuas', { ...lab.defaults, ...safeState });
+      if (check?.balanced) safeState.force = safeState.force === 1 ? 2 : 1;
+    }
+    if (lab.id === 'smp-ohm' && safeState.voltage !== undefined && safeState.resistance !== undefined) {
+      safeState.resistance = safeState.resistance === 15 ? 10 : 15;
+    }
+
+    // 2. Jalur nama objek: jangan pra-pilih objek/organ/daerah/planet/tahap yang menjadi jawaban soal
+    const objectKeyByLab = {
+      'sd-indra': 'sense',
+      'sd-budaya': 'region',
+      'sd-peta': 'region',
+      'sd-cerna': 'step',
+      'sd-air': 'stage',
+      'sd-surya': 'planet',
+      'sd-wujud': 'phase',
+      'sd-sehat': 'step',
+      'paud-magnet': 'item',
+    };
+    const objKey = objectKeyByLab[lab.id];
+    if (objKey) {
+      const field = lab.fields?.find((f) => f.key === objKey);
+      const opts = field?.options || [];
+      if (opts.length) {
+        const currentVal = safeState[objKey];
+        // Pilih opsi netral pertama yang tidak sama dengan pra-pilihan jawaban dan tidak disebut sebagai target tunggal
+        const neutral =
+          opts.find((opt) => opt !== currentVal && !qLower.includes(String(opt).toLowerCase())) ||
+          opts.find((opt) => opt !== currentVal) ||
+          opts[0];
+        safeState[objKey] = neutral;
+      } else {
+        delete safeState[objKey];
+      }
+    }
+
+    // 3. Jalur waktu: gunakan jam analog netral yang tidak langsung mengunci ke jam target soal
+    if (lab.id === 'sd-jam') {
+      safeState.hour = safeState.hour === 9 && safeState.minute === 0 ? 3 : 9;
+      safeState.minute = 0;
+    } else if (lab.id === 'paud-jam') {
+      safeState.hour = safeState.hour === 9 ? 3 : 9;
+    }
+
+    return safeState;
+  }
+
+  function mountLabPage210(rawId) {
+    if (!hasVisual210()) return false;
+    const resolved = D().resolveLabAlias210?.(rawId, '');
+    if (resolved?.ambiguous) {
+      mountAmbiguousPicker210(resolved.ambiguous);
+      return true;
+    }
+    if (!resolved?.canonical) return false;
+    destroyActiveLabs210();
+    const lab = D().getCatalogLab210(resolved.canonical);
+    const store = readLabStore210();
+    store.recent = lab.id;
+    writeLabStore210(store);
+    const lvlNames = { paud: 'PAUD & TK', sd: 'SD Kelas 1–6', smp: 'SMP Kelas 7–9' };
+    page(
+      lab.title,
+      `${lvlNames[lab.level] || lab.level} · ${lab.category} · ${lab.description}`,
+      `<article class="sheet lab lb210PageWrap" id="lab-${esc(lab.id)}"></article>
+      <div class="actions">${link('lab', 'Pilih percobaan lain', 'flask-conical', 'soft')}</div>`,
+      back('lab', 'Semua lab'),
+      'labSingle',
+    );
+    mountLabStudio210($(`#lab-${lab.id}`), lab.id, { hideAnswer: false });
+    return true;
+  }
+
+  // =========================================================================
+  // 4. MINI-LAB DI DALAM MISI / SOAL (tidak mengubah state/skor/timer/fokus soal!)
+  // =========================================================================
+  function openMiniLab210(matchInfo, questionText, opts = {}) {
+    if (!hasVisual210()) return false;
+    const canonicalId = matchInfo?.id || D().resolveLabAlias210?.(matchInfo?.labId || matchInfo, questionText)?.canonical;
+    const lab = D().getCatalogLab210?.(canonicalId);
+    if (!lab) return false;
+    if (typeof stopVoice === 'function') stopVoice();
+
+    const opener = document.activeElement;
+    const d = document.createElement('dialog');
+    d.id = 'mini200';
+    d.className = 'lb210MiniDlg';
+    d.setAttribute('aria-labelledby', 'miniTitle200');
+    d.innerHTML = `<header><button class="btn primary" type="button" autofocus>${ico('chevron-left', 17)} Kembali ke Misi</button></header>
+      <div class="miniIn200">
+        <h2 id="miniTitle200">${esc(lab.title)}</h2>
+        <p>${esc(questionText || '')}</p>
+        <article class="lab lb210MiniStage"></article>
+      </div>`;
+    document.body.append(d);
+    d.showModal();
+
+    const hideAnswer = opts.attempted ? false : matchInfo?.hideAnswerUntilAttempt !== false;
+    // Saat jawaban belum dicoba, sanitasi parameter awal (angka analog, objek netral, waktu netral)
+    const safeState = hideAnswer
+      ? sanitizeHiddenState210(lab, matchInfo?.parameters || {}, questionText)
+      : { ...(matchInfo?.parameters || {}) };
+
+    const miniBucket = new Set();
+    const ctrl = mountLabStudio210($('.lb210MiniStage', d), lab.id, {
+      initialState: safeState,
+      hideAnswer,
+      cleanupBucket: miniBucket,
+    });
+    const closeAll = () => {
+      destroySet210(miniBucket);
+      if (typeof stopVoice === 'function') stopVoice();
+      d.remove();
+      if (opener && opener.isConnected && typeof opener.focus === 'function') {
+        try {
+          opener.focus({ preventScroll: true });
+        } catch {}
+      }
+    };
+    $('header button', d).onclick = () => d.close();
+    d.oncancel = () => {
+      destroySet210(miniBucket);
+    };
+    d.onclose = closeAll;
+    return ctrl || true;
+  }
+
+  // Tab "Coba lab" di halaman materi bab (learn.js lesson())
+  function mountLabInLesson210(container, legacySlug, grade) {
+    if (!hasVisual210()) return false;
+    destroyLessonLabs210();
+    const resolved = D().resolveLabAlias210?.(legacySlug, '');
+    if (!resolved?.canonical) return false;
+    const initState = resolved.canonical === 'sd-nilai' ? { number: grade === 2 ? 35 : 235 } : {};
+    mountLabStudio210(container, resolved.canonical, {
+      initialState: initState,
+      hideAnswer: false,
+      cleanupBucket: lessonCleanups210,
+    });
+    return true;
+  }
+
+  // =========================================================================
+  // 5. KARTU AKTIVITAS BERANDA (KokoLab210.home + deskripsi dinamis)
+  // =========================================================================
+  function bindHomeActivities210() {
+    destroySet210(homeCleanups210);
+    if (typeof API()?.home !== 'function') return;
+    const n = typeof selectedGrade === 'function' ? selectedGrade() : 3;
+    const lookName = typeof wallet === 'function' ? wallet().active?.name || 'Astronot Koko' : 'Astronot Koko';
+    const petName = typeof wallet === 'function' ? wallet().active?.pet || 'Piko' : 'Piko';
+    const gLabel = typeof label === 'function' ? label(n) : 'Kelas ' + n;
+    const infoByHref = {
+      '#/kuis': ['Kuis Cepat', `Latihan 5 soal acak sesuai ${gLabel} dengan pembahasan langsung.`],
+      '#/lab': ['Laboratorium Koko', `45 lab interaktif (8 PAUD/TK, 22 SD, 15 SMP) + Arena Permainan Koko.`],
+      '#/ujian': ['Latihan Ujian', `STS, SAS, dan TKA (${gLabel}) mode sunyi tanpa suara soal.`],
+      '#/irama': ['Ikuti Irama', `Latih ketukan musik Koko dengan tempo normal atau lambat.`],
+      '#/audio-latih': ['Latihan Dunia', `Kostum aktif: ${lookName} ditemani ${petName} — 48 soal audio & peta.`],
+    };
+    $$('.homeBody .activities > a').forEach((card) => {
+      const href = card.getAttribute('href');
+      const spec = infoByHref[href];
+      if (!spec) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'lb210HomeWrap';
+      card.before(wrap);
+      wrap.append(card);
+      const off = API().home(card, spec[0], spec[1]);
+      homeCleanups210.add(() => {
+        try {
+          off();
+        } catch {}
+      });
+    });
+  }
+
+  globalThis.KokoLabLogic210 = {
+    LAB_STORE_KEY_210,
+    MAX_LAB_BONUS_210,
+    isValidLabId210,
+    isValidChallengeId210,
+    validateLabStoreImport210,
+    sanitizeHiddenState210,
+    readLabStore210,
+    writeLabStore210,
+    normalizeLabStore210,
+    mergeLabStore210,
+    labBonusCount210,
+    recordLabChallengeSuccess210,
+    evaluateScientistBadges210,
+    addLabNote210,
+    deleteLabNote210,
+    summarizeLabsForReport210,
+    resolveQuestionLab210,
+    destroyActiveLabs210,
+    destroyLessonLabs210,
+    mountLabGallery210,
+    mountLabPage210,
+    mountLabStudio210,
+    openMiniLab210,
+    mountLabInLesson210,
+    bindHomeActivities210,
+  };
+})();
 
 // js/labs200.js
 // The full-size and in-mission views share the same experiments. No writes to quiz state.
@@ -78477,6 +87366,7 @@ const labLevel200=n=>+n===0?'paud':+n<7?'sd':'smp';
 const legacyLab200={'sd-jam':'jam','sd-magnet':'magnet','sd-listrik':'listrik','sd-pecahan-dapur':'pecahan','sd-bangun-ruang':'blok','sd-alam-ekosistem':'gerhana'};
 const labArt200=['laboratorium-sains','arsitek-explorer','dunia-angka','detektif-sains','uji-klip','uji-paku','detektif-sains','robotika-sains','koki-angka','arsitek-kata','dunia-sains','dokter-angka','laboratorium-angka','arsitek-sains','dokter-kata','arsitek-harmoni','detektif-explorer'];
 function labGallery200(){
+ if(globalThis.KokoLabLogic210?.mountLabGallery210?.())return;
  page('Lab interaktif','Pilih jenjang dan coba sendiri.',
   `<section class="labIndex"><div class="levels200" aria-label="Jenjang"></div><nav class="labChooser" aria-label="Meja percobaan"></nav></section>${gallery19()}<div class="coachPair">${gameInvite()}${coachingCard()}</div>`,back('','Beranda'),'labPage');
  const levels={paud:'PAUD & TK',sd:'SD Kelas 1–6',smp:'SMP Kelas 7–9'};
@@ -78489,12 +87379,14 @@ function labGallery200(){
  show(labLevel200(selectedGrade()));
 }
 function labPage200(id){
+ if(globalThis.KokoLabLogic210?.mountLabPage210?.(id))return;
  const lab=allLabs200.find(l=>l.id===id||legacyLab200[l.id]===id);
  if(!lab)return labGallery200();
  page(lab.judul,lab.targetUsia+' · '+lab.mapel,`<article class="sheet lab" id="lab-${legacyLab200[lab.id]||lab.id}"></article><div class="actions">${link('lab','Pilih percobaan lain','flask-conical','soft')}</div>`,back('lab','Semua lab'),'labSingle');
  mountLab200($('.labSingle .lab'),lab.id);
 }
-function labMatch200(s,grade,clue){
+function labMatch200(s,grade,clue,qid=''){
+ if(globalThis.KokoLabLogic210?.resolveQuestionLab210)return globalThis.KokoLabLogic210.resolveQuestionLab210(s,grade,clue,qid);
  const text=(' '+[s.tanya,s.hint,...(s.langkah||[])].join(' ').toLowerCase()+' ').replaceAll("'",'’');
  const rules=labPlan.eksperimenKontekstualMisi.pemetaanOtomatis;
  const rule=clue?.labTerkait?rules.find(r=>r.labId===clue.labTerkait):rules.find(r=>r.kataKunci.some(k=>new RegExp('(?:^|[^a-z])'+k.trim()+'(?=[^a-z]|$)','i').test(text)));
@@ -78513,7 +87405,8 @@ function labMatch200(s,grade,clue){
  if(grade>0&&grade<7&&id.startsWith('smp-')&&!clue?.labTerkait)return;
  return allLabs200.find(l=>l.id===id);
 }
-function openMini200(lab,question){
+function openMini200(lab,question,opts={}){
+ if(globalThis.KokoLabLogic210?.openMiniLab210?.(lab,question,opts))return;
  stopVoice();
  const d=document.createElement('dialog');
  d.id='mini200';d.setAttribute('aria-labelledby','miniTitle200');
@@ -79878,8 +88771,8 @@ function isValidReleaseApkAsset201(asset) {
 function getFallbackApkRelease201() {
   const el = document.querySelector('.apkFooterLink');
   return {
-    version: el?.dataset.version || '2.0.2',
-    tag: 'v' + (el?.dataset.version || '2.0.2'),
+    version: el?.dataset.version || '2.1.0',
+    tag: 'v' + (el?.dataset.version || '2.1.0'),
     href: el?.getAttribute('href') || APK_RELEASES_PAGE_201,
     size: el?.dataset.size || '90,79 MB',
     prerelease: false,
@@ -80571,7 +89464,7 @@ function home() {
    <h2>Yuk, coba juga!</h2>
    <div class="activities">${[
      [buddy(), 'kuis', 'Kuis cepat', 'Jawab soal bersama Koko.'],
-     ['kimia', 'lab', 'Lab interaktif', 'Coba 17 lab berjenjang bersama Koko.'],
+     ['kimia', 'lab', 'Lab interaktif', 'Coba 45 lab berjenjang bersama Koko.'],
      ['piala', 'ujian', 'Latihan ujian', 'Coba paket STS, SAS & TKA.'],
      ['bintang', 'irama', 'Ikuti irama', 'Latih ketukan musik Koko.'],
      ['planet', 'audio-latih', 'Latihan dunia', '48 soal audio & peta Koko.'],
@@ -80588,6 +89481,7 @@ function home() {
   if ($('#homeRelicsBtn')) $('#homeRelicsBtn').onclick = () => openRelicBag('prasejarah');
   if ($('#homeVideoBtn')) $('#homeVideoBtn').onclick = openKokoVideo;
   if ($('#homeParentBtn')) $('#homeParentBtn').onclick = () => guardAction(openParentDashboard);
+  globalThis.KokoLabLogic210?.bindHomeActivities210?.();
 }
 function gameInvite() {
   return `<a class="coachInvite playInvite" href="#/urutan">${img('roket')}<span><small>Permainan sentuh</small><b>Jalur angka</b></span>${ico('circle-play', 32)}</a>`;
@@ -80664,6 +89558,7 @@ function router() {
   $$('.burst').forEach((b) => b.remove());
   stopExam();
   stopVoice();
+  globalThis.KokoLabLogic210?.destroyActiveLabs210?.();
   $$('dialog[open]').forEach((d) => d.close());
   const [route, a, b, c] = location.hash.replace(/^#\/?/, '').split('?')[0].split('/');
   document.body.classList.toggle('profileRoute', route === 'profil');

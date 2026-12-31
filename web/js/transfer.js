@@ -19,6 +19,7 @@ function collectSlotLearning201(slotData) {
     medals: slotData?.bk_finals_v1 || {},
     house: rooms114(slotData?.bk_house_v1 || {}),
     relics: slotData?.bk_relics_v1 || {},
+    labs210: slotData?.bk_labs210_v1 || null,
     last: slotData?.bk_last || null,
   };
 }
@@ -36,6 +37,7 @@ function collectLearning(includeFamily = false) {
     medals: read(finalKey, {}),
     house: rooms114(read(houseKey114, {})),
     relics: read('bk_relics_v1', {}),
+    labs210: read('bk_labs210_v1', null),
     last: read('bk_last', null),
   };
   const f = includeFamily ? getFamily() : null;
@@ -56,6 +58,7 @@ function collectLearning(includeFamily = false) {
             bk_finals_v1: payload.medals,
             bk_house_v1: payload.house,
             bk_relics_v1: payload.relics,
+            bk_labs210_v1: payload.labs210,
             bk_last: payload.last,
           } : c.data),
         })),
@@ -63,7 +66,7 @@ function collectLearning(includeFamily = false) {
   }
   return payload;
 }
-function mergeLearning(raw, baseOwn = null) {
+function mergeLearning(raw, baseOwn = null, targetProfileId = null) {
   const assert = (ok) => {
     if (!ok) throw Error('Cadangan tidak cocok. Gunakan berkas JSON dari Bintang Kelas.');
   };
@@ -73,6 +76,14 @@ function mergeLearning(raw, baseOwn = null) {
     /^(?:K[0-9]-[a-z-]+-[0-9]+|latihan-[0-9]-[a-z-]+|(?:N|G|A)-[A-Za-z0-9-]{1,64}|PAUD-[a-z0-9-]+|kuis-[0-9]|ujian-[A-Za-z0-9-]+|irama|audio-[a-z0-9-]+)$/.test(
       k,
     );
+  const labLogic = typeof KokoLabLogic210 !== 'undefined' ? KokoLabLogic210 : globalThis.KokoLabLogic210;
+  const labKeyOk = (k) => {
+    if (!k.startsWith('G-lab210-')) return true;
+    const lid = k.slice('G-lab210-'.length);
+    return typeof labLogic?.isValidLabId210 === 'function'
+      ? labLogic.isValidLabId210(lid)
+      : /^(paud|sd|smp)-[a-z0-9-]+$/.test(lid);
+  };
   assert(obj(raw) && raw.format === 'bintang-kelas' && [1, 2].includes(raw.version));
   const { profile: who, options, scores, bag, last } = raw;
   assert(obj(who) && typeof who.nama === 'string' && who.nama.length <= 50 && whole(who.kelas, 9));
@@ -82,14 +93,19 @@ function mergeLearning(raw, baseOwn = null) {
     best = { ...own.bag.best },
     bought = { ...own.bag.bought };
   for (const [key, r] of Object.entries(scores)) {
+    const isLabKey = key.startsWith('G-lab210-');
     assert(
       keyOk(key) &&
+        labKeyOk(key) &&
         obj(r) &&
         whole(r.total, 1000) &&
         r.total > 0 &&
         whole(r.benar, r.total) &&
-        whole(r.stars, 3),
+        whole(r.stars, isLabKey ? 1 : 3),
     );
+    if (isLabKey) {
+      assert(r.benar === 0 || Math.max(1, Math.round((r.benar * 3) / r.total)) <= 1);
+    }
     const rec = {
       total: r.total,
       benar: r.benar,
@@ -103,7 +119,7 @@ function mergeLearning(raw, baseOwn = null) {
     if (r.href !== undefined) {
       assert(
         typeof r.href === 'string' &&
-          /^(?:urutan|irama|audio-latih|(?:bab|main|kuis|ujian|misi|jelajah|tujuan|ekspedisi|latih|latihan)\/[a-zA-Z0-9/-]{1,120})$/.test(
+          /^(?:urutan|irama|audio-latih|(?:bab|main|kuis|ujian|misi|jelajah|tujuan|ekspedisi|latih|latihan|lab)\/[a-zA-Z0-9/-]{1,120})$/.test(
             r.href,
           ),
       );
@@ -113,9 +129,18 @@ function mergeLearning(raw, baseOwn = null) {
     best[key] = Math.max(best[key] || 0, r.stars);
   }
   for (const [key, n] of Object.entries(bag.best)) {
-    assert(keyOk(key) && whole(n, 3));
+    const isLabKey = key.startsWith('G-lab210-');
+    assert(keyOk(key) && labKeyOk(key) && whole(n, isLabKey ? 1 : 3));
     best[key] = Math.max(best[key] || 0, n);
   }
+  // Jaga ketat batas bonus Laboratorium Koko: maks 1 bintang per lab kanonikal dan maks 45 total
+  let labBestSum = 0;
+  for (const [key, n] of Object.entries(best)) {
+    if (!key.startsWith('G-lab210-')) continue;
+    assert(labKeyOk(key) && whole(n, 1));
+    labBestSum += n;
+  }
+  assert(labBestSum <= 45);
   for (const [id, n] of Object.entries(bag.bought)) {
     assert(looks.some((l) => l.id === id && (l.cost === n || l.oldCost === n)));
     bought[id] ??= n;
@@ -187,6 +212,12 @@ function mergeLearning(raw, baseOwn = null) {
       stamps[key]=Math.min(stamps[key]||ts,ts);
     }
   }
+  const targetPid =
+    targetProfileId || (typeof getFamily === 'function' ? getFamily()?.active : null) || 'awal';
+  const mergedLabs210 =
+    typeof labLogic?.mergeLabStore210 === 'function'
+      ? labLogic.mergeLabStore210(own.labs210, raw.labs210, targetPid, best)
+      : own.labs210 || null;
   const data = {
     bk_finals_v1: stamps,
     bk_house_v1: houseMerge114(own.house,raw.house),
@@ -196,6 +227,7 @@ function mergeLearning(raw, baseOwn = null) {
     bk_profil_v1: { nama: who.nama, kelas: who.kelas },
     bk_relics_v1: mergedRelics,
     bk_daily_v1: mergedDaily,
+    bk_labs210_v1: mergedLabs210,
     bk_options_v2: {
       sound: options.sound === true,
       nusantaraSkin: options.nusantaraSkin === 'batik' ? 'batik' : 'nusantara',
@@ -286,6 +318,7 @@ export async function importWebProfileFile201(file, { direct = false, statusEl =
       medals: {},
       house: rooms114({}),
       relics: {},
+      labs210: null,
       last: null,
     });
     const isFresh = !hasSavedProfile19() && !protectedFamily();
@@ -298,10 +331,10 @@ export async function importWebProfileFile201(file, { direct = false, statusEl =
       const children = [];
       for (let idx = 0; idx < raw.family.children.length; idx++) {
         const entry = raw.family.children[idx];
-        const mergedChild = mergeLearning(entry, emptyBase());
         const cid = typeof entry?.id === 'string' && /^[a-zA-Z0-9_-]{1,32}$/.test(entry.id)
           ? entry.id
           : 'anak-' + (idx + 1);
+        const mergedChild = mergeLearning(entry, emptyBase(), cid);
         if (seenIds.has(cid)) throw Error('Cadangan keluarga memuat ID profil ganda.');
         seenIds.add(cid);
         const nm = (mergedChild.bk_profil_v1.nama || '').trim().toLowerCase();
