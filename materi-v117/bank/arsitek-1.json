@@ -6,8 +6,8 @@
         "tanya": "Di Jembatan Lengkung, Kubi memasang 9 tiang di sisi kiri dan 7 tiang di sisi kanan. Berapa jumlah semua tiang?",
         "opsi": [
           "15 tiang",
-          "17 tiang",
-          "16 tiang"
+          "16 tiang",
+          "17 tiang"
         ],
         "kunci": "16 tiang",
         "hint": "Tambahkan 1 ke 9 agar jadi 10, lalu tambah 6.",
@@ -19,8 +19,8 @@
       {
         "tanya": "Koko Arsitek memiliki 18 batu ubin dan sudah memasang 9 ubin. Berapa ubin yang belum terpasang?",
         "opsi": [
-          "9 ubin",
           "8 ubin",
+          "9 ubin",
           "10 ubin"
         ],
         "kunci": "9 ubin",
@@ -47,9 +47,9 @@
       {
         "tanya": "Panjang pensil gambar Koko adalah 12 jengkal klip, sedangkan pensil Kubi 9 klip. Berapa klip lebih panjang pensil Koko?",
         "opsi": [
-          "4 klip",
           "2 klip",
-          "3 klip"
+          "3 klip",
+          "4 klip"
         ],
         "kunci": "3 klip",
         "hint": "Cari selisih antara 12 dan 9.",
@@ -61,9 +61,9 @@
       {
         "tanya": "Urutkan tinggi 3 tiang dari yang paling pendek: 14 blok, 9 blok, 17 blok.",
         "opsi": [
-          "9, 14, 17",
           "17, 14, 9",
-          "14, 9, 17"
+          "14, 9, 17",
+          "9, 14, 17"
         ],
         "kunci": "9, 14, 17",
         "hint": "Mulai dari bilangan paling kecil.",
@@ -80,8 +80,8 @@
       {
         "tanya": "Bentuk bangun ruang seperti kotak sepatu atau batu bata di Menara Bangun Ruang disebut apa?",
         "opsi": [
-          "Bola",
           "Balok",
+          "Bola",
           "Kerucut"
         ],
         "kunci": "Balok",
@@ -94,9 +94,9 @@
       {
         "tanya": "Bacalah: 'Rumah itu memiliki taman kecil yang hijau.' Kata sifat yang menjelaskan warna taman adalah apa?",
         "opsi": [
-          "Rumah",
+          "Hijau",
           "Memiliki",
-          "Hijau"
+          "Rumah"
         ],
         "kunci": "Hijau",
         "hint": "Cari kata yang menerangkan warna atau keadaan.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Lawan kata dari TINGGI pada kalimat 'Menara jam itu sangat tinggi' adalah apa?",
         "opsi": [
-          "Rendah",
+          "Lebar",
           "Besar",
-          "Lebar"
+          "Rendah"
         ],
         "kunci": "Rendah",
         "hint": "Pikirkan kebalikan ukuran ke atas.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Kalimat mana yang diakhiri tanda seru karena berupa kalimat perintah keselamatan?",
         "opsi": [
+          "Pakailah helm proyek saat di lokasi!",
           "Apakah jembatan ini panjang!",
-          "Kubi suka warna kuning!",
-          "Pakailah helm proyek saat di lokasi!"
+          "Kubi suka warna kuning!"
         ],
         "kunci": "Pakailah helm proyek saat di lokasi!",
         "hint": "Kalimat perintah meminta seseorang melakukan tindakan.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Di Studio Denah, Koko menunjuk atap berbentuk segitiga. Kata bahasa Inggris untuk segitiga adalah apa?",
         "opsi": [
+          "Oval",
           "Rectangle",
-          "Triangle",
-          "Oval"
+          "Triangle"
         ],
         "kunci": "Triangle",
         "hint": "Awalan 'tri-' berarti tiga, sesuai tiga sudutnya.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Kubi berkata: 'Open the window, please.' Apa arti kalimat sopan itu?",
         "opsi": [
-          "Tolong tutup bukunya.",
+          "Tolong buka jendelanya.",
           "Tolong duduk di lantai.",
-          "Tolong buka jendelanya."
+          "Tolong tutup bukunya."
         ],
         "kunci": "Tolong buka jendelanya.",
         "hint": "'Open' berarti buka dan 'window' berarti jendela.",
@@ -197,9 +197,9 @@
       {
         "tanya": "Ruangan tempat keluarga berkumpul dan duduk santai di rumah dalam bahasa Inggris disebut apa?",
         "opsi": [
-          "Living room",
+          "Bathroom",
           "Kitchen",
-          "Bathroom"
+          "Living room"
         ],
         "kunci": "Living room",
         "hint": "Ruangan ini memiliki sofa atau kursi tamu.",
@@ -211,8 +211,8 @@
       {
         "tanya": "Bandingkan dua menara: menara besar disebut 'big tower'. Kata bahasa Inggris untuk 'kecil' adalah apa?",
         "opsi": [
-          "Tall",
           "Small",
+          "Tall",
           "Long"
         ],
         "kunci": "Small",
@@ -231,10 +231,10 @@
         "tanya": "Mengapa dinding rumah di daerah tropis seperti Indonesia sering diberi ventilasi udara di atas jendela?",
         "opsi": [
           "Supaya debu menumpuk di dalam",
-          "Agar ruangan menjadi gelap",
-          "Agar udara panas keluar dan ruangan sejuk"
+          "Agar udara panas keluar",
+          "Agar ruangan menjadi gelap"
         ],
-        "kunci": "Agar udara panas keluar dan ruangan sejuk",
+        "kunci": "Agar udara panas keluar",
         "hint": "Udara segar perlu berganti terus di dalam rumah.",
         "langkah": [
           "Ventilasi melancarkan sirkulasi udara sehingga rumah tidak pengap.",
@@ -245,8 +245,8 @@
         "tanya": "Jika kita menyalakan senter ke arah dinding di ruang gelap, cahaya merambat membentuk lintasan seperti apa?",
         "opsi": [
           "Garis lurus",
-          "Melengkung berputar",
-          "Zigzag patah"
+          "Zigzag patah",
+          "Melengkung berputar"
         ],
         "kunci": "Garis lurus",
         "hint": "Amati berkas cahaya senter di ruangan agak redup.",
@@ -259,8 +259,8 @@
         "tanya": "Bahan bangunan mana yang berasal dari alam (tumbuhan) dan sering dipakai untuk kusen pintu?",
         "opsi": [
           "Plastik",
-          "Kayu",
-          "Baja sintetis"
+          "Baja sintetis",
+          "Kayu"
         ],
         "kunci": "Kayu",
         "hint": "Pikirkan bahan yang berasal dari batang pohon.",
@@ -273,8 +273,8 @@
         "tanya": "Panel surya mini di atap Rumah Hemat Energi mengubah cahaya matahari menjadi energi apa?",
         "opsi": [
           "Energi batu",
-          "Energi hujan",
-          "Energi listrik"
+          "Energi listrik",
+          "Energi hujan"
         ],
         "kunci": "Energi listrik",
         "hint": "Panel ini menyalakan lampu taman di malam hari.",
@@ -287,8 +287,8 @@
         "tanya": "Di antara benda berikut, mana yang dapat dilipat menjadi dua bagian sama persis (simetris)?",
         "opsi": [
           "Kertas persegi",
-          "Batu kerikil tak beraturan",
-          "Ranting bengkok"
+          "Ranting bengkok",
+          "Batu kerikil tak beraturan"
         ],
         "kunci": "Kertas persegi",
         "hint": "Bayangkan melipat kertas tepat di tengahnya.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Di Rumah Hemat Energi, kita mematikan keran air rapat-rapat setelah mencuci tangan. Mengapa itu penting?",
         "opsi": [
-          "Supaya air di sungai berhenti mengalir",
-          "Menghargai sumber air bersih agar tidak terbuang sia-sia",
-          "Agar keran cepat berkarat"
+          "Agar keran cepat berkarat",
+          "Menghargai sumber air bersih",
+          "Supaya air di sungai berhenti mengalir"
         ],
-        "kunci": "Menghargai sumber air bersih agar tidak terbuang sia-sia",
+        "kunci": "Menghargai sumber air bersih",
         "hint": "Air bersih adalah kebutuhan vital banyak orang.",
         "langkah": [
           "Menghemat air menjaga ketersediaan air bagi semua warga.",
@@ -319,9 +319,9 @@
       {
         "tanya": "Ketika berjalan di trotoar Kota Menara, siapa yang berhak menggunakan jalur trotoar?",
         "opsi": [
+          "Pejalan kaki",
           "Sepeda motor yang ngebut",
-          "Mobil parkir sembarangan",
-          "Pejalan kaki"
+          "Mobil parkir sembarangan"
         ],
         "kunci": "Pejalan kaki",
         "hint": "Trotoar dibangun khusus demi keselamatan orang yang berjalan.",
@@ -333,9 +333,9 @@
       {
         "tanya": "Temanmu menggambar desain taman bermain yang berbeda dari gambarmu. Bagaimana sikap yang baik?",
         "opsi": [
-          "Memuji idenya dan saling belajar",
+          "Menertawakan desainnya",
           "Mencoret gambarnya karena berbeda",
-          "Menertawakan desainnya"
+          "Memuji idenya dan saling belajar"
         ],
         "kunci": "Memuji idenya dan saling belajar",
         "hint": "Setiap anak punya kreativitas unik yang patut dihargai.",
@@ -363,9 +363,9 @@
         "opsi": [
           "Supaya satu anak saja yang bekerja keras",
           "Agar bahan cepat rusak",
-          "Semua anggota ikut berperan dan karya cepat selesai"
+          "Semua anggota ikut berperan"
         ],
-        "kunci": "Semua anggota ikut berperan dan karya cepat selesai",
+        "kunci": "Semua anggota ikut berperan",
         "hint": "Kerja sama membuat semua anak belajar bersama.",
         "langkah": [
           "Pembagian tugas adil menumbuhkan kekompakan tim.",

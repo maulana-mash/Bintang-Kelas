@@ -5,8 +5,8 @@
       {
         "tanya": "Di Neraca Ajaib, piringan kiri berisi 3 balok merah dan 2 balok biru yang beratnya sama. Berapa balok sama yang dibutuhkan di piringan kanan agar seimbang?",
         "opsi": [
-          "5 balok",
           "4 balok",
+          "5 balok",
           "6 balok"
         ],
         "kunci": "5 balok",
@@ -33,7 +33,7 @@
       {
         "tanya": "Koko mengukur panjang pensil lab (8 klip kertas) dan spidol lab (6 klip kertas). Berapa selisih panjang pensil dan spidol itu?",
         "opsi": [
-          "14 klip kertas",
+          "4 klip kertas",
           "3 klip kertas",
           "2 klip kertas"
         ],
@@ -47,8 +47,8 @@
       {
         "tanya": "Di rak percobaan ada 11 tabung bening dan 7 tabung warna. Berapa jumlah semua tabung di rak itu?",
         "opsi": [
-          "18 tabung",
           "17 tabung",
+          "18 tabung",
           "19 tabung"
         ],
         "kunci": "18 tabung",
@@ -61,9 +61,9 @@
       {
         "tanya": "Titik menimbang 1 botol air yang sama berat dengan 12 kelereng. Jika baru ada 7 kelereng di sisi kanan, berapa kelereng kurangnya?",
         "opsi": [
-          "6 kelereng",
+          "4 kelereng",
           "5 kelereng",
-          "4 kelereng"
+          "6 kelereng"
         ],
         "kunci": "5 kelereng",
         "hint": "Hitung 12 dikurangi 7.",
@@ -81,8 +81,8 @@
         "tanya": "Di Mesin Catat, Koko mengetik hasil pengamatan: 'Air dingin membuat gelas berembun.' Apa yang muncul di luar gelas menurut catatan?",
         "opsi": [
           "Salju tebal",
-          "Asap hitam",
-          "Embun"
+          "Embun",
+          "Asap hitam"
         ],
         "kunci": "Embun",
         "hint": "Lihat kata terakhir pada kalimat catatan Koko.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Susun kata acak berikut menjadi kalimat laporan singkat yang tepat: 'mencair - es - piring - di'.",
         "opsi": [
-          "Es mencair di piring.",
+          "Di es piring mencair.",
           "Piring mencair di es.",
-          "Di es piring mencair."
+          "Es mencair di piring."
         ],
         "kunci": "Es mencair di piring.",
         "hint": "Benda yang mencair adalah 'Es', letakkan di awal kalimat.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Pemenggalan suku kata yang benar untuk kata 'warna' adalah yang mana?",
         "opsi": [
-          "wa-rna",
           "war-na",
-          "warn-a"
+          "warn-a",
+          "wa-rna"
         ],
         "kunci": "war-na",
         "hint": "Pisahkan dua huruf konsonan (r dan n) di tengah kata.",
@@ -123,8 +123,8 @@
         "tanya": "Koko mencatat gelas A terasa berat dan gelas B terasa ringan. Apa lawan kata dari 'berat'?",
         "opsi": [
           "Basah",
-          "Panjang",
-          "Ringan"
+          "Ringan",
+          "Panjang"
         ],
         "kunci": "Ringan",
         "hint": "Sudah disebutkan pasangannya di kalimat soal.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Manakah kalimat pengamatan yang ditulis paling jujur sesuai hasil percobaan mencampur kuning dan biru?",
         "opsi": [
-          "Campuran cat kuning dan biru menjadi warna hijau.",
           "Campuran cat kuning dan biru pasti berubah jadi roti.",
-          "Kami tidak mencoba tapi langsung menebak warnanya hitam."
+          "Kami tidak mencoba tapi langsung menebak warnanya hitam.",
+          "Campuran cat kuning dan biru menjadi warna hijau."
         ],
         "kunci": "Campuran cat kuning dan biru menjadi warna hijau.",
         "hint": "Ilmuwan menuliskan kenyataan yang benar-benar terjadi saat percobaan.",
@@ -156,8 +156,8 @@
         "tanya": "Di Kubah Bintang, pengamat langit memberi catatan: 'Look at the moon!' Apa yang diminta pengamat langit?",
         "opsi": [
           "Tutup bukumu!",
-          "Lihatlah bulan itu!",
-          "Ambil gelas itu!"
+          "Ambil gelas itu!",
+          "Lihatlah bulan itu!"
         ],
         "kunci": "Lihatlah bulan itu!",
         "hint": "'Look at' berarti lihatlah dan 'moon' berarti bulan.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Pengamat langit bertanya: 'How many stars do you see?' Jika Koko melihat 5 bintang, jawaban bahasa Inggris yang tepat adalah apa?",
         "opsi": [
+          "I see five stars.",
           "It is a big box.",
-          "I see red apples.",
-          "I see five stars."
+          "I see red apples."
         ],
         "kunci": "I see five stars.",
         "hint": "Five = lima, stars = bintang-bintang.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Koko mencatat warna hasil percobaan: 'Red and blue make purple.' Apa arti kata 'purple'?",
         "opsi": [
-          "Ungu",
+          "Cokelat",
           "Hijau",
-          "Cokelat"
+          "Ungu"
         ],
         "kunci": "Ungu",
         "hint": "Warna yang muncul saat cat merah dicampur biru.",
@@ -197,8 +197,8 @@
       {
         "tanya": "Di meja Kubah Bintang ada pensil untuk mencatat. Apa bahasa Inggris dari kata 'pensil'?",
         "opsi": [
-          "Plate",
           "Pencil",
+          "Plate",
           "Pillow"
         ],
         "kunci": "Pencil",
@@ -211,8 +211,8 @@
       {
         "tanya": "Lengkapi petunjuk lab ini: 'Keep the table ... !' jika artinya jaga meja tetap bersih.",
         "opsi": [
-          "tall",
           "cold",
+          "tall",
           "clean"
         ],
         "kunci": "clean",
@@ -231,8 +231,8 @@
         "tanya": "Di Lab Es Lumer, Koko menaruh dua es batu sama besar: satu di tempat teduh dan satu di bawah matahari langsung. Es mana yang mencair lebih cepat?",
         "opsi": [
           "Es di bawah matahari langsung",
-          "Es di tempat teduh",
-          "Keduanya bertambah besar"
+          "Keduanya bertambah besar",
+          "Es di tempat teduh"
         ],
         "kunci": "Es di bawah matahari langsung",
         "hint": "Panas yang lebih besar membuat es lebih cepat berubah menjadi air.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Jika Koko mencampur cat merah dan cat biru di Studio Warna, warna baru apakah yang muncul?",
         "opsi": [
-          "Kuning cerah",
+          "Putih bersih",
           "Ungu",
-          "Putih bersih"
+          "Kuning cerah"
         ],
         "kunci": "Ungu",
         "hint": "Warnanya sama dengan warna kulit buah anggur ungu.",
@@ -258,9 +258,9 @@
       {
         "tanya": "Koko mengaduk satu sendok pasir di gelas air. Berbeda dengan gula, apakah pasir larut menghilang di dalam air?",
         "opsi": [
+          "Tidak, pasir mengendap di dasar gelas",
           "Ya, pasir terbang keluar gelas",
-          "Ya, pasir berubah jadi air manis",
-          "Tidak, pasir mengendap di dasar gelas"
+          "Ya, pasir berubah jadi air manis"
         ],
         "kunci": "Tidak, pasir mengendap di dasar gelas",
         "hint": "Coba bayangkan air sungai yang berisi pasir di dasarnya.",
@@ -272,11 +272,11 @@
       {
         "tanya": "Koko menggunakan kain lap katun untuk membersihkan air tumpah, sedangkan jas hujan terbuat dari plastik. Mengapa jas hujan dibuat dari plastik?",
         "opsi": [
-          "Karena plastik tidak tembus air sehingga baju di dalam tetap kering",
-          "Karena plastik menyerap semua air hujan",
-          "Karena plastik terbuat dari kertas"
+          "Menyerap semua air hujan",
+          "Terbuat dari kertas",
+          "Tidak tembus air"
         ],
-        "kunci": "Karena plastik tidak tembus air sehingga baju di dalam tetap kering",
+        "kunci": "Tidak tembus air",
         "hint": "Bedakan bahan yang menyerap air dengan bahan tahan air.",
         "langkah": [
           "Plastik bersifat kedap air sehingga cocok melindungi tubuh dari hujan.",
@@ -286,9 +286,9 @@
       {
         "tanya": "Alat sederhana manakah di laboratorium yang digunakan untuk membandingkan mana benda yang lebih berat dan lebih ringan?",
         "opsi": [
+          "Kaca pembesar",
           "Senter",
-          "Timbangan atau neraca",
-          "Kaca pembesar"
+          "Timbangan atau neraca"
         ],
         "kunci": "Timbangan atau neraca",
         "hint": "Ingat nama lokasi tujuan pertama di Dunia Laboratorium.",
@@ -307,9 +307,9 @@
         "opsi": [
           "Menyobek kertas hasil kelompok lain",
           "Menghina hasil kelompok lain",
-          "Menanyakan takaran campurannya dengan ramah dan saling belajar"
+          "Menanyakan takaran campurannya"
         ],
-        "kunci": "Menanyakan takaran campurannya dengan ramah dan saling belajar",
+        "kunci": "Menanyakan takaran campurannya",
         "hint": "Perbedaan hasil warna bisa disebabkan jumlah tetes cat yang berbeda.",
         "langkah": [
           "Berdiskusi ramah membantu kedua kelompok belajar hal baru.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Dalam kerja kelompok percobaan di kelas 1, bagaimana cara membagi tugas agar semua teman merasa senang?",
         "opsi": [
-          "Setiap anak mendapat giliran mencoba dan mencatat bersama",
-          "Hanya satu anak yang memegang semua alat",
-          "Menyuruh teman yang pendiam duduk di pojok"
+          "Setiap anak mendapat giliran mencoba",
+          "Menyuruh teman yang pendiam duduk di pojok",
+          "Hanya satu anak yang memegang semua alat"
         ],
-        "kunci": "Setiap anak mendapat giliran mencoba dan mencatat bersama",
+        "kunci": "Setiap anak mendapat giliran mencoba",
         "hint": "Keadilan dalam kelompok berarti semua anggota diberi kesempatan berpartisipasi.",
         "langkah": [
           "Bergiliran mencoba membuat semua anak paham hasil percobaan.",
@@ -334,10 +334,10 @@
         "tanya": "Jika kita tanpa sengaja mencoret kertas gambar milik teman dengan kuas, apa sikap ksatria yang tepat?",
         "opsi": [
           "Pura-pura tidak melihat lalu pindah meja",
-          "Segera meminta maaf dan membantu merapikan atau mengambilkan kertas baru",
+          "Segera meminta maaf",
           "Menyalahkan teman di seberang"
         ],
-        "kunci": "Segera meminta maaf dan membantu merapikan atau mengambilkan kertas baru",
+        "kunci": "Segera meminta maaf",
         "hint": "Berani mengakui kesalahan tidak disengaja adalah tanda anak jujur.",
         "langkah": [
           "Meminta maaf dengan tulus dan membantu mencari solusi meredakan kecewa teman.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Di laboratorium sekolah terdapat aturan: 'Dilarang mencicipi bahan percobaan tanpa izin guru.' Mengapa aturan itu wajib dipatuhi?",
         "opsi": [
-          "Supaya guru marah",
+          "Demi menjaga keselamatan",
           "Supaya percobaan tidak seru",
-          "Demi menjaga keselamatan dan kesehatan tubuh kita"
+          "Supaya guru marah"
         ],
-        "kunci": "Demi menjaga keselamatan dan kesehatan tubuh kita",
+        "kunci": "Demi menjaga keselamatan",
         "hint": "Tidak semua bahan di meja percobaan aman untuk dimakan atau diminum.",
         "langkah": [
           "Bahan seperti cat air atau sabun berbahaya jika tertelan.",
@@ -361,11 +361,11 @@
       {
         "tanya": "Selesai melakukan percobaan bersama, apa kebiasaan bersih yang harus dilakukan semua anggota kelompok?",
         "opsi": [
-          "Merapikan alat, membuang tisu bekas ke tempat sampah, dan mencuci tangan",
           "Langsung berlari keluar meninggalkan meja berantakan",
-          "Menyuruh petugas kebersihan saja yang merapikan"
+          "Menyuruh petugas kebersihan saja yang merapikan",
+          "Merapikan alat, membuang tisu bekas ke tempat sampah"
         ],
-        "kunci": "Merapikan alat, membuang tisu bekas ke tempat sampah, dan mencuci tangan",
+        "kunci": "Merapikan alat, membuang tisu bekas ke tempat sampah",
         "hint": "Menjaga kebersihan ruang belajar adalah kewajiban semua siswa.",
         "langkah": [
           "Bekerja sama membereskan meja melatih tanggung jawab bersama.",

@@ -7,6 +7,7 @@
         "opsi": [
           "Kuadran II",
           "Kuadran I",
+          "(2, -5)",
           "Kuadran IV"
         ],
         "kunci": "Kuadran II",
@@ -19,9 +20,10 @@
       {
         "tanya": "Manakah kelompok tiga bilangan panjang sisi fosil tulang berikut yang merupakan tripel Pythagoras (membentuk segitiga siku-siku)?",
         "opsi": [
+          "7, 8, 10",
           "5, 6, 8",
-          "9, 12, 15",
-          "7, 8, 10"
+          "{3, 5, 7}",
+          "9, 12, 15"
         ],
         "kunci": "9, 12, 15",
         "hint": "Cek apakah kuadrat bilangan terbesar sama dengan jumlah kuadrat dua bilangan lainnya (a^2 + b^2 = c^2).",
@@ -35,7 +37,8 @@
         "opsi": [
           "6 fungsi",
           "8 fungsi",
-          "9 fungsi"
+          "9 fungsi",
+          "10 fungsi"
         ],
         "kunci": "9 fungsi",
         "hint": "Banyak fungsi dari A ke B dirumuskan n(B) dipangkatkan n(A), yaitu 3^2.",
@@ -47,6 +50,7 @@
       {
         "tanya": "Dalam sebuah kantong terdapat 4 fosil kerang putih, 3 fosil daun, dan 5 fosil gigi purba. Jika diambil satu secara acak, berapa peluang terambil fosil daun?",
         "opsi": [
+          "1/5",
           "1/4",
           "1/3",
           "5/12"
@@ -61,8 +65,9 @@
       {
         "tanya": "Data panjang 7 jejak kaki purba terurut (dalam cm): 20, 24, 28, 30, 34, 38, 42. Berapa cm kuartil bawah (Q1) dan kuartil atas (Q3) data tersebut?",
         "opsi": [
-          "Q1 = 20 cm dan Q3 = 42 cm",
           "Q1 = 24 cm dan Q3 = 38 cm",
+          "Q1 = 20 cm dan Q3 = 42 cm",
+          "Hanya warnanya saja yang sama",
           "Q1 = 28 cm dan Q3 = 34 cm"
         ],
         "kunci": "Q1 = 24 cm dan Q3 = 38 cm",
@@ -80,9 +85,10 @@
       {
         "tanya": "Di Gua Gema, Koko menulis artikel ilmiah populer: 'Lapisan batuan sedimen ibarat lembaran buku sejarah Bumi yang mencatat kehidupan jutaan tahun silam.' Gaya penjelasan ini menggunakan apa?",
         "opsi": [
+          "Analogi agar konsep geologi mudah dipahami pembaca awam",
           "Instruksi memasak",
-          "Data survei harga tiket",
-          "Analogi agar konsep geologi mudah dipahami pembaca awam"
+          "Hanya pendapat pribadi satu penonton",
+          "Data survei harga tiket"
         ],
         "kunci": "Analogi agar konsep geologi mudah dipahami pembaca awam",
         "hint": "Kata 'ibarat' menyamakan lapisan batuan dengan halaman buku sejarah.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Pada poster pameran fosil tertulis: 'Saksikan Jejak Raksasa Purba! Gratis untuk Pelajar Setiap Rabu.' Unsur informasi faktual yang terdapat pada poster tersebut adalah apa?",
         "opsi": [
-          "Tema pameran, keringanan biaya gratis pelajar, dan jadwal hari Rabu",
-          "Daftar nama seluruh siswa kota",
-          "Harga pembelian museum"
+          "Harga pembelian museum",
+          "Teater Beludru",
+          "Tema pameran",
+          "Daftar nama seluruh siswa kota"
         ],
-        "kunci": "Tema pameran, keringanan biaya gratis pelajar, dan jadwal hari Rabu",
+        "kunci": "Tema pameran",
         "hint": "Poster acara yang efektif menggabungkan ajakan menarik dengan info waktu dan keuntungan pengunjung.",
         "langkah": [
           "Informasi jelas (apa, siapa, kapan) mendorong audiens segera hadir.",
@@ -108,9 +115,10 @@
       {
         "tanya": "Bacalah penggalan puisi prasejarah: 'Tulang-tulang sunyi di pelukan batu / Menyimpan gema langkah masa lalu.' Apakah makna konotatif (kias) frasa 'pelukan batu'?",
         "opsi": [
-          "Batu yang memiliki dua tangan manusia",
           "Fosil yang terkubur dan terawetkan rapat di dalam lapisan batuan",
-          "Dinding gua yang runtuh"
+          "Batu yang memiliki dua tangan manusia",
+          "Dinding gua yang runtuh",
+          "Padi tidak bisa berdiri tegak karena sakit"
         ],
         "kunci": "Fosil yang terkubur dan terawetkan rapat di dalam lapisan batuan",
         "hint": "Makna konotatif adalah makna kias di balik arti harfiah kata dalam puisi.",
@@ -123,10 +131,11 @@
         "tanya": "Dalam teks ulasan film dokumenter 'Jejak Sangiran', pengulas menulis: 'Penjelasan narator jernih dan animasinya informatif, namun durasinya terasa agak singkat.' Konjungsi 'namun' berfungsi apa?",
         "opsi": [
           "Menunjukkan urutan waktu kejadian",
+          "Menyampaikan perintah langsung",
           "Menghapus bagian evaluasi",
-          "Menghubungkan keunggulan karya dengan catatan kekurangannya secara objektif"
+          "Menghubungkan keunggulan karya"
         ],
-        "kunci": "Menghubungkan keunggulan karya dengan catatan kekurangannya secara objektif",
+        "kunci": "Menghubungkan keunggulan karya",
         "hint": "Konjungsi pertentangan menandai peralihan dari pujian ke kritik membangun.",
         "langkah": [
           "Penilaian yang adil selalu menyajikan kelebihan dan saran perbaikan secara proporsional.",
@@ -136,6 +145,7 @@
       {
         "tanya": "Bacalah kalimat laporan hasil observasi Gua Gema: 'Stalaktit menggantung dari langit-langit gua kapur akibat tetesan air kaya kalsium karbonat selama ribuan tahun.' Sifat kalimat tersebut adalah apa?",
         "opsi": [
+          "Kritik pedas terhadap wisatawan",
           "Objektif dan faktual berbasis proses ilmiah",
           "Subjektif berdasar perasaan penulis",
           "Imajinatif fiksi fantasi"
@@ -155,9 +165,10 @@
       {
         "tanya": "Read Koko's narrative about Jade Waterfall: 'In the end, the two herds realized that sharing the water kept both families safe, and they lived peacefully ever after.' Which narrative structure is this?",
         "opsi": [
-          "Orientation",
+          "Complication",
           "Resolution and moral lesson",
-          "Complication"
+          "Orientation",
+          "Identification"
         ],
         "kunci": "Resolution and moral lesson",
         "hint": "Frasa 'In the end' dan penyelesaian damai menandai bagian akhir cerita naratif.",
@@ -169,11 +180,12 @@
       {
         "tanya": "Dino asks Koko, 'What do you think about turning this clay valley into a protected geopark?' Choose the best opinion response.",
         "opsi": [
-          "There are five trees here.",
           "I walked past the valley yesterday.",
-          "I think it is a wonderful idea because it will protect the giant footprints."
+          "I saw a red crab last week.",
+          "There are five trees here.",
+          "I think it is a wonderful idea."
         ],
-        "kunci": "I think it is a wonderful idea because it will protect the giant footprints.",
+        "kunci": "I think it is a wonderful idea.",
         "hint": "Pendapat yang baik dilengkapi alasan pendukung ('because...').",
         "langkah": [
           "Geopark adalah taman bumi untuk konservasi geologi, edukasi, dan wisata berkelanjutan.",
@@ -184,6 +196,7 @@
         "tanya": "Complete the museum recount with the correct verb pair: 'While Koko ... the fossil sketch, the guide ... an ancient ammonite shell.'",
         "opsi": [
           "was drawing / showed",
+          "was preparing",
           "drew / was showing",
           "draws / shows"
         ],
@@ -198,8 +211,9 @@
         "tanya": "Read the geopark rule: 'You ... dig or remove any rocks from the fossil valley without official research permission.'",
         "opsi": [
           "should to",
+          "can",
           "must not",
-          "can"
+          "have to"
         ],
         "kunci": "must not",
         "hint": "Larangan hukum (prohibition) melindungi situs fosil dari pengambilan ilegal.",
@@ -211,11 +225,12 @@
       {
         "tanya": "Read this greeting card for a classmate who won a science essay on Sangiran: 'Way to go, Bima! Wishing you even greater discoveries ahead!' What does 'Way to go!' express?",
         "opsi": [
+          "A friend's birthday",
+          "Enthusiastic praise",
           "A question about directions",
-          "A warning to stop writing",
-          "Enthusiastic praise and congratulations (pujian dan ucapan selamat)"
+          "A warning to stop writing"
         ],
-        "kunci": "Enthusiastic praise and congratulations (pujian dan ucapan selamat)",
+        "kunci": "Enthusiastic praise",
         "hint": "Ungkapan akrab bahasa Inggris yang berarti 'Hebat sekali!' atau 'Kerja bagus!'.",
         "langkah": [
           "'Way to go!' lazim dipakai pada kartu ucapan selamat antarteman sebaya.",
@@ -230,11 +245,12 @@
       {
         "tanya": "Di Gua Gema, Koko mempelajari resonansi bunyi. Saat satu garpu tala berfrekuensi 440 Hz digetarkan dekat garpu tala lain berfrekuensi sama, garpu tala kedua ikut bergetar nyaring. Syarat terjadinya resonansi adalah apa?",
         "opsi": [
-          "Frekuensi alami benda kedua sama dengan frekuensi sumber bunyi penggetar",
+          "Kedua benda berada di ruang hampa",
           "Benda kedua harus terbuat dari kapas",
-          "Kedua benda berada di ruang hampa"
+          "Frekuensi alami benda kedua sama",
+          "Gelombang mekanik saja tanpa beda"
         ],
-        "kunci": "Frekuensi alami benda kedua sama dengan frekuensi sumber bunyi penggetar",
+        "kunci": "Frekuensi alami benda kedua sama",
         "hint": "Resonansi adalah peristiwa ikut bergetarnya suatu benda akibat pengaruh getaran benda lain berfrekuensi sama.",
         "langkah": [
           "Resonansi dimanfaatkan pada kotak gitar, tabung kentungan, dan rongga mulut saat berbicara.",
@@ -244,8 +260,9 @@
       {
         "tanya": "Frekuensi bunyi yang dapat didengar manusia (audiosonik) berada pada rentang 20 Hz sampai 20.000 Hz. Kelelawar di dalam Gua Gema bernavigasi dalam gelap memakai bunyi berfrekuensi di atas 20.000 Hz yang disebut apa?",
         "opsi": [
-          "Infrasonik",
+          "Amplitudo saja",
           "Ultrasonik",
+          "Infrasonik",
           "Audiosonik rendah"
         ],
         "kunci": "Ultrasonik",
@@ -258,9 +275,10 @@
       {
         "tanya": "Di Tapak Raksasa, Koko mempelajari bagaimana benua-benua purba (Pangea) terpecah dan bergeser hingga membentuk posisi sekarang. Teori pergerakan lempeng kerak Bumi di atas lapisan astenosfer kental disebut apa?",
         "opsi": [
+          "Teori Tektonik Lempeng",
           "Teori Rangkaian Paralel",
           "Teori Fotosintesis",
-          "Teori Tektonik Lempeng"
+          "Pasang surut biasa"
         ],
         "kunci": "Teori Tektonik Lempeng",
         "hint": "Dikembangkan dari gagasan apungan benua Alfred Wegener; menjelaskan gempa, gunung api, dan pegunungan lipatan.",
@@ -272,9 +290,10 @@
       {
         "tanya": "Tulang paha dinosaurus dan tulang manusia tersusun dari jaringan tulang keras yang dibentuk sel-sel tulang (osteosit). Dalam sistem organisasi kehidupan dari terkecil ke terbesar, urutan yang tepat adalah apa?",
         "opsi": [
-          "Sel, jaringan, organ, sistem organ, organisme",
+          "Jaringan, sel, sistem organ, organ",
           "Organisme, sel, organ, jaringan",
-          "Jaringan, sel, sistem organ, organ"
+          "Menghentikan penyerapan air seluruhnya",
+          "Sel, jaringan, organ, sistem organ, organisme"
         ],
         "kunci": "Sel, jaringan, organ, sistem organ, organisme",
         "hint": "Sel adalah unit struktural dan fungsional terkecil yang berkumpul membentuk jaringan.",
@@ -286,8 +305,9 @@
       {
         "tanya": "Pada sistem ekskresi manusia, selain ginjal yang menyaring darah, kulit mengeluarkan keringat dan paru-paru mengeluarkan CO2. Organ ekskresi manakah yang merombak sel darah merah tua dan menetralkan racun?",
         "opsi": [
-          "Usus buntu",
           "Hati (hepar)",
+          "Tulang rusuk",
+          "Usus buntu",
           "Kerongkongan"
         ],
         "kunci": "Hati (hepar)",
@@ -305,11 +325,12 @@
       {
         "tanya": "Di Telaga Tanduk, dua kawanan menyepakati aturan tertulis bersama. Dalam hierarki hukum Indonesia, siapa yang berwenang menguji apakah suatu Undang-Undang bertentangan dengan UUD NRI Tahun 1945?",
         "opsi": [
-          "Kepala Stasiun",
+          "Mahkamah Konstitusi",
           "Pengurus RT",
-          "Mahkamah Konstitusi (MK)"
+          "Pelanggaran hukum",
+          "Kepala Stasiun"
         ],
-        "kunci": "Mahkamah Konstitusi (MK)",
+        "kunci": "Mahkamah Konstitusi",
         "hint": "Lembaga peradilan pengawal konstitusi yang dibentuk setelah amandemen UUD 1945.",
         "langkah": [
           "MK berwenang melakukan uji materi (judicial review) Undang-Undang terhadap UUD 1945.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Pancasila sebagai perjanjian luhur bangsa Indonesia berarti apa bagi seluruh generasi warga negara dari 1945 hingga kini?",
         "opsi": [
-          "Kesepakatan final para wakil bangsa yang wajib dijaga, dihormati, dan dilaksanakan turun-temurun",
-          "Perjanjian sementara yang berlaku 5 tahun saja",
-          "Kesepakatan satu pulau tertentu"
+          "Kesepakatan satu pulau tertentu",
+          "Hukum meniadakan hak berbicara warga",
+          "Kesepakatan final para wakil bangsa",
+          "Perjanjian sementara yang berlaku 5 tahun saja"
         ],
-        "kunci": "Kesepakatan final para wakil bangsa yang wajib dijaga, dihormati, dan dilaksanakan turun-temurun",
+        "kunci": "Kesepakatan final para wakil bangsa",
         "hint": "Disepakati para pendiri bangsa melalui PPKI pada 18 Agustus 1945 mewakili seluruh rakyat Indonesia.",
         "langkah": [
           "Sebagai perjanjian luhur, Pancasila mengikat seluruh generasi untuk menjaga persatuan dalam NKRI.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Sumpah Pemuda 1928 mengukuhkan bahasa Indonesia sebagai bahasa persatuan. Bagaimana peran bahasa Indonesia dalam menyatukan peneliti, pemandu museum, dan wisatawan dari berbagai daerah di Sangiran?",
         "opsi": [
+          "Hanya dipakai saat upacara saja",
+          "Kepentingan golongan sendiri",
           "Menghapus seluruh bahasa daerah Nusantara",
-          "Alat komunikasi setara yang mempererat saling pengertian antardaerah tanpa menghapus bahasa ibu",
-          "Hanya dipakai saat upacara saja"
+          "Alat komunikasi setara"
         ],
-        "kunci": "Alat komunikasi setara yang mempererat saling pengertian antardaerah tanpa menghapus bahasa ibu",
+        "kunci": "Alat komunikasi setara",
         "hint": "Bahasa persatuan memudahkan pertukaran ilmu dan persaudaraan dari Aceh hingga Papua.",
         "langkah": [
           "Penggunaan bahasa Indonesia yang baik menumbuhkan kesetaraan dan persatuan nasional.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Ketika terjadi sengketa pengelolaan sumber air bersih antarwarga dua desa di musim kemarau, penyelesaian sesuai semangat Pancasila dan hukum Indonesia adalah apa?",
         "opsi": [
-          "Menyebar provokasi di media sosial",
+          "Hukum boleh mengabaikan rasa keadilan rakyat",
+          "Bermusyawarah difasilitasi pemerintah daerah",
           "Saling menutup saluran air secara paksa",
-          "Bermusyawarah difasilitasi pemerintah daerah untuk menyusun aturan pembagian adil sesuai hukum"
+          "Menyebar provokasi di media sosial"
         ],
-        "kunci": "Bermusyawarah difasilitasi pemerintah daerah untuk menyusun aturan pembagian adil sesuai hukum",
+        "kunci": "Bermusyawarah difasilitasi pemerintah daerah",
         "hint": "Mengutamakan musyawarah mufakat dan aturan resmi mencegah konflik sosial.",
         "langkah": [
           "Solusi hukum dan musyawarah melindungi hak air seluruh warga secara adil.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Pahlawan Kebangkitan Nasional seperti dr. Soetomo, Dewi Sartika, dan R.A. Kartini berjuang memajukan pendidikan rakyat. Mengapa pendidikan disebut kunci utama memajukan bangsa?",
         "opsi": [
-          "Karena pendidikan mencerdaskan rakyat, membuka kesempatan adil, dan membentuk karakter mulia",
+          "Membuat akun palsu untuk mengejek teman",
           "Karena hanya untuk mendapat sertifikat semata",
+          "Karena pendidikan mencerdaskan rakyat",
           "Karena menggantikan kerja sama masyarakat"
         ],
-        "kunci": "Karena pendidikan mencerdaskan rakyat, membuka kesempatan adil, dan membentuk karakter mulia",
+        "kunci": "Karena pendidikan mencerdaskan rakyat",
         "hint": "Tujuan negara dalam Pembukaan UUD 1945 salah satunya adalah mencerdaskan kehidupan bangsa.",
         "langkah": [
           "Sumber daya manusia yang terdidik dan berakhlak adalah kekuatan sejati kemajuan Indonesia.",

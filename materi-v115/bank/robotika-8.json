@@ -5,9 +5,10 @@
       {
         "tanya": "Di Pabrik Gerigi, barisan jumlah gigi roda mengikuti pola aritmetika dengan suku pertama 10 dan beda 6. Berapa jumlah seluruh gigi dari 5 roda pertama (S5)?",
         "opsi": [
-          "110 gigi",
           "100 gigi",
-          "120 gigi"
+          "110 gigi",
+          "120 gigi",
+          "130 gigi"
         ],
         "kunci": "110 gigi",
         "hint": "Tuliskan lima sukunya (10, 16, 22, 28, 34) lalu jumlahkan atau pakai S5 = 5/2 x (10 + 34).",
@@ -19,6 +20,7 @@
       {
         "tanya": "Lengan robot bergerak lurus dari koordinat (1, 2) ke (7, 10) pada bidang Kartesius meja perakitan. Berapa satuan panjang lintasan gerak lengan robot itu?",
         "opsi": [
+          "16 satuan",
           "14 satuan",
           "10 satuan",
           "8 satuan"
@@ -34,8 +36,9 @@
         "tanya": "Sistem SPLDV komponen Bip: 3x + 2y = 26 dan x + 2y = 14. Berapa nilai x + y?",
         "opsi": [
           "8",
+          "10",
           "12",
-          "10"
+          "14"
         ],
         "kunci": "10",
         "hint": "Eliminasi 2y: 2x = 12 ke x = 6, lalu cari y dari 6 + 2y = 14 ke y = 4, terakhir jumlahkan x + y.",
@@ -47,9 +50,10 @@
       {
         "tanya": "Suatu sensor cahaya merespons tegangan menurut fungsi f(x) = 2x + 3. Jika daerah asal (domain) adalah {1, 2, 3}, maka daerah hasil (range) fungsi tersebut adalah apa?",
         "opsi": [
-          "{5, 7, 9}",
+          "y = 10x + 5",
+          "{2, 4, 6}",
           "{3, 5, 7}",
-          "{2, 4, 6}"
+          "{5, 7, 9}"
         ],
         "kunci": "{5, 7, 9}",
         "hint": "Hitung f(1), f(2), dan f(3) satu per satu.",
@@ -59,17 +63,18 @@
         ]
       },
       {
-        "tanya": "Pelindung kepala Bip berbentuk kubus tanpa alas memiliki panjang rusuk 10 cm. Berapa cm2 luas bahan pelindung lima sisi kubus tersebut?",
+        "tanya": "Pelindung kepala Bip berbentuk kubus tanpa alas memiliki panjang rusuk 10 cm. Berapa cm² luas bahan pelindung lima sisi kubus tersebut?",
         "opsi": [
-          "600 cm2",
-          "500 cm2",
-          "1.000 cm2"
+          "500 cm²",
+          "600 cm²",
+          "1.000 cm²",
+          "1.100 cm²"
         ],
-        "kunci": "500 cm2",
+        "kunci": "500 cm²",
         "hint": "Karena tanpa alas, hitung 5 x luas satu sisi persegi (5 x 10 x 10).",
         "langkah": [
-          "Luas satu sisi = 10 x 10 = 100 cm2.",
-          "Luas 5 sisi = 5 x 100 = 500 cm2."
+          "Luas satu sisi = 10 x 10 = 100 cm².",
+          "Luas 5 sisi = 5 x 100 = 500 cm²."
         ]
       }
     ]
@@ -80,11 +85,12 @@
       {
         "tanya": "Di Radio Kresek terdapat poster pameran teknologi sekolah: 'Rakit Karyamu, Pecahkan Masalah Sekitarmu!' Mengapa kalimat poster memakai kata kerja aktif 'Rakit' dan 'Pecahkan'?",
         "opsi": [
+          "Laporan keuangan pameran",
+          "Menggugah pembaca",
           "Menjelaskan sejarah masa lalu",
-          "Menyuruh pembaca menonton saja",
-          "Menggugah pembaca agar langsung bergerak kreatif dan beraksi nyata"
+          "Menyuruh pembaca menonton saja"
         ],
-        "kunci": "Menggugah pembaca agar langsung bergerak kreatif dan beraksi nyata",
+        "kunci": "Menggugah pembaca",
         "hint": "Verba imperatif aktif menciptakan dorongan energi dalam teks persuasif.",
         "langkah": [
           "Poster lomba inovasi membutuhkan bahasa energik, singkat, dan inspiratif.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Bacalah artikel ilmiah populer robotika: 'Sensor ultrasonik pada robot bekerja seperti sistem ekolokasi kelelawar untuk mengukur jarak dinding di depannya.' Pernyataan tersebut memakai gaya penjelas apa?",
         "opsi": [
-          "Analogi perbandingan dengan fenomena alam",
+          "Pantun jenaka",
+          "Instruksi memasak",
           "Opini tanpa bukti",
-          "Pantun jenaka"
+          "Analogi perbandingan"
         ],
-        "kunci": "Analogi perbandingan dengan fenomena alam",
+        "kunci": "Analogi perbandingan",
         "hint": "Menjelaskan sensor elektronik lewat kemampuan kelelawar yang sudah dikenal siswa.",
         "langkah": [
           "Analogi mempermudah pemahaman cara kerja teknologi modern dalam artikel ilmiah populer.",
@@ -108,8 +115,9 @@
       {
         "tanya": "Dalam mengulas aplikasi belajar coding untuk remaja, pengulas menulis: 'Tampilan blok kodenya ramah pemula dan bebas iklan, tetapi panduan bahasa Indonesianya masih perlu diperkaya.' Sifat ulasan tersebut adalah apa?",
         "opsi": [
-          "Sepihak hanya memuji tanpa kritik",
+          "Hiperbola berlebihan tanpa fakta",
           "Objektif, konstruktif, dan berimbang",
+          "Sepihak hanya memuji tanpa kritik",
           "Menghina pembuat aplikasi"
         ],
         "kunci": "Objektif, konstruktif, dan berimbang",
@@ -122,11 +130,12 @@
       {
         "tanya": "Pada pidato persuasif tentang etika kecerdasan buatan (AI) di SMP, pembicara mengimbau: 'Gunakan teknologi sebagai alat bantu belajar, bukan pengganti kejujuran berpikir kita!' Inti pesan pidato itu adalah apa?",
         "opsi": [
-          "Meminta AI mengerjakan seluruh tugas tanpa belajar",
           "Melarang seluruh siswa menyentuh komputer",
-          "Memanfaatkan teknologi secara etis dan jujur untuk memperkuat kemampuan belajar sendiri"
+          "Pendekatan rumus matematika",
+          "Memanfaatkan teknologi",
+          "Meminta AI mengerjakan seluruh tugas tanpa belajar"
         ],
-        "kunci": "Memanfaatkan teknologi secara etis dan jujur untuk memperkuat kemampuan belajar sendiri",
+        "kunci": "Memanfaatkan teknologi",
         "hint": "Teknologi memberi manfaat optimal bila pengguna tetap jujur dan aktif berpikir.",
         "langkah": [
           "Pidato ini memadukan pendekatan etika dan logika bagi pelajar modern.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Bacalah kalimat laporan observasi: 'Lengan robot pemilah sampah mampu memisahkan botol plastik dan kaleng logam dengan akurasi 94%.' Mengapa kalimat ini tergolong kalimat objektif?",
         "opsi": [
-          "Karena menyajikan kemampuan alat secara terukur berdasar hasil uji nyata",
+          "Karena menyajikan kemampuan alat",
           "Karena memakai kata 'sangat keren sekali'",
+          "Subjektif berdasar perasaan penulis",
           "Karena merupakan ramalan tanpa pengujian"
         ],
-        "kunci": "Karena menyajikan kemampuan alat secara terukur berdasar hasil uji nyata",
+        "kunci": "Karena menyajikan kemampuan alat",
         "hint": "Angka 94% adalah data kuantitatif hasil observasi dan pengujian.",
         "langkah": [
           "Teks LHO dan artikel ilmiah membedakan fakta objektif terukur dari opini subjektif.",
@@ -156,10 +166,11 @@
         "tanya": "Read Koko's recount at Bee Hangar: 'Last Tuesday, we tested the yellow drone outdoors. Suddenly, a strong gust of wind pushed it sideways, but we guided it back safely.' What problem happened during the test?",
         "opsi": [
           "The battery disappeared",
-          "A strong gust of wind pushed the drone sideways",
-          "The hangar doors locked shut"
+          "The sail tore apart",
+          "The hangar doors locked shut",
+          "A strong gust"
         ],
-        "kunci": "A strong gust of wind pushed the drone sideways",
+        "kunci": "A strong gust",
         "hint": "Cari kalimat setelah kata 'Suddenly' (tiba-tiba).",
         "langkah": [
           "Gust of wind = embusan angin kencang, sideways = ke samping.",
@@ -169,11 +180,12 @@
       {
         "tanya": "A classmate asks, 'What is your opinion on using helper robots in hospitals?' Choose a well-reasoned English opinion.",
         "opsi": [
-          "The robot has four wheels.",
           "I visited a hospital last month.",
-          "I believe they are very useful because they can deliver medicine safely and quickly."
+          "I believe they are very useful.",
+          "The robot has four wheels.",
+          "The microscope has two lenses."
         ],
-        "kunci": "I believe they are very useful because they can deliver medicine safely and quickly.",
+        "kunci": "I believe they are very useful.",
         "hint": "Gunakan frasa opini ('I believe...') diikuti alasan jelas ('because...').",
         "langkah": [
           "Deliver medicine = mengantar obat.",
@@ -183,11 +195,12 @@
       {
         "tanya": "Read the Bee Hangar announcement: 'Robotics Open House! Saturday, 09.00 - 14.00 at Science Building. Watch live drone demos and try coding mini-bots!' What can visitors try at the event?",
         "opsi": [
-          "Coding mini-bots and watching live drone demos",
-          "Buying old bicycles",
-          "Swimming in the pool"
+          "A finished airplane",
+          "Swimming in the pool",
+          "Coding mini-bots",
+          "Buying old bicycles"
         ],
-        "kunci": "Coding mini-bots and watching live drone demos",
+        "kunci": "Coding mini-bots",
         "hint": "Perhatikan kalimat terakhir pengumuman ('Watch... and try...').",
         "langkah": [
           "Open house adalah acara kunjungan terbuka untuk umum atau siswa.",
@@ -199,6 +212,7 @@
         "opsi": [
           "might",
           "must",
+          "will",
           "did"
         ],
         "kunci": "must",
@@ -211,9 +225,10 @@
       {
         "tanya": "Compare three coding projects: 'Bip's solar tracker is ... than the basic line follower, and it is the most creative project in our class.'",
         "opsi": [
+          "more complex",
           "most complex",
           "complexer",
-          "more complex"
+          "smallest"
         ],
         "kunci": "more complex",
         "hint": "Kata sifat dua suku kata/lebih 'complex' memakai 'more ... than' untuk perbandingan dua hal.",
@@ -230,9 +245,10 @@
       {
         "tanya": "Di Inti Kilat, motor penggerak Bip melakukan usaha 240 Joule untuk mengangkat komponen sejauh 3 meter ke atas. Berapa Newton gaya angkat rata-rata motor tersebut?",
         "opsi": [
+          "60 N",
           "80 N",
-          "720 N",
-          "60 N"
+          "100 N",
+          "120 N"
         ],
         "kunci": "80 N",
         "hint": "Dari rumus W = F x s, maka F = W : s = 240 : 3.",
@@ -244,9 +260,10 @@
       {
         "tanya": "Bip membawa sensor jarak ultrasonik yang memancarkan gelombang bunyi 40.000 Hz (40 kHz). Jika cepat rambat bunyi di udara 340 m/s, berapa sentimeter panjang gelombang ultrasonik tersebut?",
         "opsi": [
-          "8,5 cm",
           "0,85 cm",
-          "85 cm"
+          "8,5 cm",
+          "16,15 cm",
+          "23,8 cm"
         ],
         "kunci": "0,85 cm",
         "hint": "Panjang gelombang lambda = v : f = 340 : 40.000 = 0,0085 meter, lalu kali 100 jadi cm.",
@@ -258,8 +275,9 @@
       {
         "tanya": "Pada lengan robot pengangkat beban, sendi siku buatan bekerja mirip lengan bawah manusia saat mengangkat barbel: tumpu di siku, kuasa otot bisep di tengah, dan beban di telapak tangan. Ini adalah prinsip tuas jenis keberapa?",
         "opsi": [
-          "Tuas jenis kedua",
           "Tuas jenis pertama",
+          "Katrol tetap",
+          "Tuas jenis kedua",
           "Tuas jenis ketiga"
         ],
         "kunci": "Tuas jenis ketiga",
@@ -273,8 +291,9 @@
         "tanya": "Koko menggunakan kaca pembesar (lup) berlensa cembung berkekuatan +10 dioptri untuk memeriksa solderan halus di papan sirkuit. Berapa cm jarak fokus lup tersebut?",
         "opsi": [
           "10 cm",
-          "100 cm",
-          "20 cm"
+          "20 cm",
+          "30 cm",
+          "40 cm"
         ],
         "kunci": "10 cm",
         "hint": "Hitung f = 100 : P = 100 : 10.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Di dalam bahan solder elektronik dan baterai terdapat timah (Sn), tembaga (Cu), dan silikon (Si). Mengapa silikon pada chip komputer disebut semikonduktor?",
         "opsi": [
+          "Karena silikon tidak bisa dialiri listrik sama sekali",
           "Karena silikon berwujud gas ringan",
-          "Karena sifat daya hantar listriknya berada di antara konduktor dan isolator serta dapat dikendalikan",
-          "Karena silikon tidak bisa dialiri listrik sama sekali"
+          "Karena sifat daya hantar listriknya berada",
+          "Karena kulit jeruk bersifat magnet permanen"
         ],
-        "kunci": "Karena sifat daya hantar listriknya berada di antara konduktor dan isolator serta dapat dikendalikan",
+        "kunci": "Karena sifat daya hantar listriknya berada",
         "hint": "Sifat unik inilah yang memungkinkan transistor bekerja sebagai sakelar mikro dalam chip prosesor.",
         "langkah": [
           "Semikonduktor seperti silikon (Si) menjadi fondasi mikroprosesor, sensor, dan panel surya.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Dalam tata kelola ruang digital Indonesia, perilaku menyebar hoaks, perundungan siber, dan pencurian data dilarang oleh Undang-Undang Informasi dan Transaksi Elektronik (UU ITE). UU ini termasuk peraturan tingkat apa?",
         "opsi": [
-          "Tata tertib kantin sekolah",
           "Peraturan RT setempat",
-          "Undang-Undang (UU) yang dibuat DPR bersama Presiden"
+          "Undang-Undang yang dibuat DPR bersama Presiden",
+          "Tata tertib kantin sekolah",
+          "Di bawah Peraturan Daerah"
         ],
-        "kunci": "Undang-Undang (UU) yang dibuat DPR bersama Presiden",
+        "kunci": "Undang-Undang yang dibuat DPR bersama Presiden",
         "hint": "UU berlaku secara nasional bagi seluruh warga negara Indonesia.",
         "langkah": [
           "UU berada di urutan ketiga dalam hierarki peraturan perundang-undangan setelah UUD 1945 dan TAP MPR.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Di Bengkel Rukun, tim robotika SMP merancang aplikasi kamus bahasa daerah Nusantara agar generasi muda mudah belajar bahasa daerah teman-temannya. Karya ini mengamalkan nilai apa?",
         "opsi": [
-          "Pelestarian budaya nasional di era digital dan semangat persatuan Sumpah Pemuda",
           "Penghapusan bahasa daerah",
-          "Persaingan antarsuku"
+          "Persaingan antarsuku",
+          "Pelestarian budaya nasional",
+          "Persaingan antarwilayah"
         ],
-        "kunci": "Pelestarian budaya nasional di era digital dan semangat persatuan Sumpah Pemuda",
+        "kunci": "Pelestarian budaya nasional",
         "hint": "Teknologi digital dimanfaatkan secara kreatif untuk merawat kekayaan budaya Indonesia.",
         "langkah": [
           "Inovasi digital pelajar dapat menjaga warisan budaya tetap hidup dan menarik.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Pancasila sebagai dasar negara dan pandangan hidup menuntun pengembangan teknologi agar selalu berkeadilan sosial. Contoh penerapan keadilan sosial dalam teknologi pendidikan adalah apa?",
         "opsi": [
+          "Mengakui hasil kerja teman sebagai karya pribadi",
+          "Mengunci materi ilmu pengetahuan agar tidak bisa dipelajari umum",
           "Membuat aplikasi belajar hanya untuk perangkat termahal",
-          "Membuat media belajar digital yang ringan dan bisa diakses siswa secara luring di daerah",
-          "Mengunci materi ilmu pengetahuan agar tidak bisa dipelajari umum"
+          "Membuat media belajar digital yang ringan dan bisa diakses siswa"
         ],
-        "kunci": "Membuat media belajar digital yang ringan dan bisa diakses siswa secara luring di daerah",
+        "kunci": "Membuat media belajar digital yang ringan dan bisa diakses siswa",
         "hint": "Akses belajar yang merata memperkecil kesenjangan pendidikan antara kota dan desa.",
         "langkah": [
           "Teknologi inklusif dan ramah kuota mewujudkan hak pendidikan merata bagi seluruh anak Indonesia.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Saat memperbaiki Bip bersama, seorang anggota mengakui kode program buatannya masih punya bug (kesalahan) lalu mengajak tim memperbaikinya. Sikap terbuka dan jujur ini mencerminkan pengamalan sila keberapa?",
         "opsi": [
+          "Sila kedua serta sila keempat",
+          "Sikap pilih kasih antarkelas",
           "Sikap menyalahkan orang lain",
-          "Sikap menutupi kesalahan",
-          "Sila kedua (beradab dan jujur) serta sila keempat (musyawarah mencari solusi)"
+          "Sikap menutupi kesalahan"
         ],
-        "kunci": "Sila kedua (beradab dan jujur) serta sila keempat (musyawarah mencari solusi)",
+        "kunci": "Sila kedua serta sila keempat",
         "hint": "Mengakui kekeliruan secara jujur mempercepat perbaikan dan menjaga kekompakan bengkel.",
         "langkah": [
           "Tim hebat tidak saling menyalahkan, melainkan fokus memperbaiki masalah bersama.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Dalam sejarah Kebangkitan Nasional, pers (surat kabar perjuangan) berperan besar menyebarkan gagasan persatuan bangsa secara bertanggung jawab. Bagaimana pelajar kelas 8 meneladani semangat itu saat menggunakan media sosial?",
         "opsi": [
-          "Membagikan informasi bermanfaat, memverifikasi kebenaran berita, dan menjaga bahasa santun",
+          "Menimbulkan perpecahan antarkelas",
           "Menyebarkan gosip tanpa mengecek fakta",
+          "Membagikan informasi bermanfaat",
           "Membuat akun palsu untuk mengejek teman"
         ],
-        "kunci": "Membagikan informasi bermanfaat, memverifikasi kebenaran berita, dan menjaga bahasa santun",
+        "kunci": "Membagikan informasi bermanfaat",
         "hint": "Media komunikasi yang bijak mempersatukan masyarakat, bukan memecah belah.",
         "langkah": [
           "Literasi digital dan etika berkomunikasi menjadi ciri pelajar Pancasila abad ke-21.",

@@ -5,8 +5,8 @@
       {
         "tanya": "Di Istana Emas, Koko menghitung 16 lentera emas. Angka 6 pada bilangan 16 menempati nilai tempat apa?",
         "opsi": [
-          "Ratusan",
           "Puluhan",
+          "Ratusan",
           "Satuan"
         ],
         "kunci": "Satuan",
@@ -19,8 +19,8 @@
       {
         "tanya": "Suri menyalakan 8 lampu di menara kiri dan 9 lampu di menara kanan. Berapa lampu yang menyala semuanya?",
         "opsi": [
-          "17 lampu",
           "16 lampu",
+          "17 lampu",
           "18 lampu"
         ],
         "kunci": "17 lampu",
@@ -33,9 +33,9 @@
       {
         "tanya": "Pangeran Surya memiliki 19 keping cermin kecil lalu 8 keping dipasang di gerbang. Berapa keping cermin yang belum dipasang?",
         "opsi": [
-          "12 keping",
+          "10 keping",
           "11 keping",
-          "10 keping"
+          "12 keping"
         ],
         "kunci": "11 keping",
         "hint": "Kurangkan satuan 9 dengan 8 lalu gabungkan dengan 10.",
@@ -47,9 +47,9 @@
       {
         "tanya": "Upacara matahari pagi dimulai tepat pukul 08.00. Di angka berapakah jarum pendek jam dinding saat pukul 08.00?",
         "opsi": [
-          "Angka 6",
+          "Angka 8",
           "Angka 12",
-          "Angka 8"
+          "Angka 6"
         ],
         "kunci": "Angka 8",
         "hint": "Jarum pendek selalu menunjuk jam, sedangkan jarum panjang menunjuk 12 untuk jam tepat.",
@@ -61,8 +61,8 @@
       {
         "tanya": "Teka-teki angka istana: bilangan berapakah yang jika ditambah 5 hasilnya menjadi 14?",
         "opsi": [
-          "9",
           "8",
+          "9",
           "10"
         ],
         "kunci": "9",
@@ -80,9 +80,9 @@
       {
         "tanya": "Bacalah kalimat dari buku zamrud: 'Cahaya pagi masuk lewat jendela kamar.' Lewat mana cahaya pagi masuk?",
         "opsi": [
+          "Lewat dalam lemari",
           "Lewat bawah lantai",
-          "Lewat jendela kamar",
-          "Lewat dalam lemari"
+          "Lewat jendela kamar"
         ],
         "kunci": "Lewat jendela kamar",
         "hint": "Perhatikan dua kata terakhir dalam kalimat tersebut.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Susun kata acak berikut menjadi kalimat pendek yang benar: 'terbit - pagi - matahari - hari'.",
         "opsi": [
-          "Terbit hari pagi matahari.",
+          "Matahari terbit pagi hari.",
           "Pagi matahari hari terbit.",
-          "Matahari terbit pagi hari."
+          "Terbit hari pagi matahari."
         ],
         "kunci": "Matahari terbit pagi hari.",
         "hint": "Mulai dengan benda langitnya, lalu kata kerja 'terbit'.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Matahari terbit di pagi hari dan terbenam di sore hari. Lawan kata dari 'terbit' adalah apa?",
         "opsi": [
-          "Terbenam",
+          "Terang",
           "Terbang",
-          "Terang"
+          "Terbenam"
         ],
         "kunci": "Terbenam",
         "hint": "Peristiwa saat matahari turun di ufuk barat menjelang malam.",
@@ -122,8 +122,8 @@
       {
         "tanya": "Pemenggalan suku kata yang tepat untuk kata 'cahaya' adalah yang mana?",
         "opsi": [
-          "cah-a-ya",
           "ca-ha-ya",
+          "cah-a-ya",
           "ca-hay-a"
         ],
         "kunci": "ca-ha-ya",
@@ -136,9 +136,9 @@
       {
         "tanya": "Di buku zamrud tertulis: 'Buka jendela supaya udara segar masuk.' Kata 'supaya' memiliki arti yang sama dengan kata apa?",
         "opsi": [
-          "Atau",
+          "Agar",
           "Tetapi",
-          "Agar"
+          "Atau"
         ],
         "kunci": "Agar",
         "hint": "Kata penghubung tujuan yang sering dipakai bergantian dengan supaya.",
@@ -170,8 +170,8 @@
         "tanya": "Penjelajah langit menunjuk langit jingga saat senja. Kata bahasa Inggris untuk warna jingga adalah apa?",
         "opsi": [
           "Green",
-          "Orange",
-          "Black"
+          "Black",
+          "Orange"
         ],
         "kunci": "Orange",
         "hint": "Namanya sama dengan buah jeruk dalam bahasa Inggris.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Koko menyapa penjelajah langit pada siang hari pukul 13.00. Sapaan bahasa Inggris yang tepat adalah apa?",
         "opsi": [
+          "Good afternoon!",
           "Good night!",
-          "Good morning!",
-          "Good afternoon!"
+          "Good morning!"
         ],
         "kunci": "Good afternoon!",
         "hint": "Morning untuk pagi dan night untuk malam sebelum tidur.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Penjelajah langit bertanya, 'What color is the cloud?' Jika awannya putih, jawaban yang tepat adalah yang mana?",
         "opsi": [
+          "It is a book.",
           "It is five.",
-          "It is white.",
-          "It is a book."
+          "It is white."
         ],
         "kunci": "It is white.",
         "hint": "Jawab pertanyaan warna memakai bahasa Inggris untuk putih.",
@@ -244,11 +244,11 @@
       {
         "tanya": "Koko meletakkan boneka di depan lampu senter yang menyala sehingga muncul bayangan di dinding. Apa yang terjadi jika senter dimatikan?",
         "opsi": [
-          "Bayangan ikut menghilang karena tidak ada cahaya",
-          "Bayangan menjadi lebih besar",
-          "Bayangan berubah warna merah"
+          "Bayangan berubah warna merah",
+          "Bayangan ikut menghilang",
+          "Bayangan menjadi lebih besar"
         ],
-        "kunci": "Bayangan ikut menghilang karena tidak ada cahaya",
+        "kunci": "Bayangan ikut menghilang",
         "hint": "Bayangan hanya terbentuk jika ada sumber cahaya yang terhalang benda.",
         "langkah": [
           "Tanpa cahaya senter, tidak ada berkas cahaya yang dihalangi boneka.",
@@ -258,9 +258,9 @@
       {
         "tanya": "Manakah kegiatan di rumah yang memanfaatkan energi panas sinar matahari secara langsung?",
         "opsi": [
-          "Menyimpan es batu di kulkas",
           "Menjemur pakaian dan kerupuk di halaman",
-          "Menyalakan kipas angin di kamar"
+          "Menyalakan kipas angin di kamar",
+          "Menyimpan es batu di kulkas"
         ],
         "kunci": "Menjemur pakaian dan kerupuk di halaman",
         "hint": "Panas matahari membantu mengeringkan benda yang basah.",
@@ -272,11 +272,11 @@
       {
         "tanya": "Mengapa kita tidak boleh menatap matahari langsung dengan mata telanjang terlalu lama?",
         "opsi": [
-          "Karena mata menjadi berwarna kuning",
           "Karena matahari bisa padam",
-          "Karena sinar matahari sangat menyilaukan dan bisa merusak mata"
+          "Karena sinar matahari sangat menyilaukan",
+          "Karena mata menjadi berwarna kuning"
         ],
-        "kunci": "Karena sinar matahari sangat menyilaukan dan bisa merusak mata",
+        "kunci": "Karena sinar matahari sangat menyilaukan",
         "hint": "Cahaya matahari amat kuat bagi indra penglihatan kita.",
         "langkah": [
           "Menatap langsung sinar matahari berbahaya bagi kesehatan mata.",
@@ -286,9 +286,9 @@
       {
         "tanya": "Koko membandingkan dua piring berisi sedikit air: piring A ditaruh di bawah terik matahari, piring B di dalam kamar sejuk. Piring mana yang airnya lebih cepat habis mengering?",
         "opsi": [
-          "Piring A di bawah terik matahari",
+          "Air di kedua piring bertambah banyak",
           "Piring B di dalam kamar sejuk",
-          "Air di kedua piring bertambah banyak"
+          "Piring A di bawah terik matahari"
         ],
         "kunci": "Piring A di bawah terik matahari",
         "hint": "Panas matahari mempercepat penguapan air.",
@@ -306,8 +306,8 @@
         "tanya": "Warga Istana Senja sedang memilih warna cat pagar taman bersama. Agar keputusan adil, apa yang harus dilakukan?",
         "opsi": [
           "Membiarkan satu orang memaksa semua warga",
-          "Bermusyawarah mendengarkan pendapat warga",
-          "Mengecat pagar tanpa izin"
+          "Mengecat pagar tanpa izin",
+          "Bermusyawarah mendengarkan pendapat warga"
         ],
         "kunci": "Bermusyawarah mendengarkan pendapat warga",
         "hint": "Keputusan bersama dibicarakan bersama agar semua merasa dihargai.",
@@ -319,9 +319,9 @@
       {
         "tanya": "Ibu memberi Koko 6 kue untuk dibagikan rata kepada 3 teman bermain. Berapa kue yang diterima tiap teman agar adil?",
         "opsi": [
-          "1 kue lalu sisanya dibuang",
+          "2 kue tiap teman",
           "4 kue untuk satu teman saja",
-          "2 kue tiap teman"
+          "1 kue lalu sisanya dibuang"
         ],
         "kunci": "2 kue tiap teman",
         "hint": "Bagi 6 kue sama banyak untuk 3 orang teman.",
@@ -333,11 +333,11 @@
       {
         "tanya": "Saat bangun pagi yang cerah, apa aturan baik di rumah yang melatih kemandirian anak kelas 1?",
         "opsi": [
-          "Merapikan selimut dan bantal di tempat tidur sendiri",
           "Membiarkan selimut jatuh ke lantai",
+          "Merapikan selimut",
           "Menunggu orang lain membereskan semuanya"
         ],
-        "kunci": "Merapikan selimut dan bantal di tempat tidur sendiri",
+        "kunci": "Merapikan selimut",
         "hint": "Tugas ringan tiap pagi yang mudah dilakukan sendiri.",
         "langkah": [
           "Merapikan tempat tidur sendiri membantu orang tua dan melatih disiplin.",
@@ -348,10 +348,10 @@
         "tanya": "Di taman bermain Istana Senja, ada teman yang baru belajar main perosotan dan masih ragu. Apa sikap baik Koko?",
         "opsi": [
           "Mendorongnya cepat-cepat agar turun",
-          "Memberinya semangat dan tidak mendorong dari belakang",
+          "Memberinya semangat",
           "Mengejeknya karena lama"
         ],
-        "kunci": "Memberinya semangat dan tidak mendorong dari belakang",
+        "kunci": "Memberinya semangat",
         "hint": "Mendorong di tangga perosotan sangat berbahaya.",
         "langkah": [
           "Bersabar dan menyemangati teman menjaga keselamatan serta persahabatan.",
@@ -363,9 +363,9 @@
         "opsi": [
           "Menyiramkan air ke dinding",
           "Membiarkan air terus meluber",
-          "Segera menutup keran air agar air bersih tidak terbuang"
+          "Segera menutup keran air"
         ],
-        "kunci": "Segera menutup keran air agar air bersih tidak terbuang",
+        "kunci": "Segera menutup keran air",
         "hint": "Air bersih sangat berharga dan harus dihemat bersama.",
         "langkah": [
           "Menutup keran menghemat air bersih dan mencegah lantai licin.",

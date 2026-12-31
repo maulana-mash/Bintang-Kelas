@@ -5,23 +5,25 @@
       {
         "tanya": "Silo gandum di Kincir Emas berbentuk tabung berjari-jari 10 dm dan tinggi 15 dm. Dengan pi = 3,14, berapa liter kapasitas penuh silo tersebut?",
         "opsi": [
+          "942 liter",
           "3.140 liter",
           "4.710 liter",
-          "942 liter"
+          "6.280 liter"
         ],
         "kunci": "4.710 liter",
-        "hint": "Volume tabung = 3,14 x 10 x 10 x 15 (1 dm3 = 1 liter).",
+        "hint": "Volume tabung = 3,14 x 10 x 10 x 15 (1 dm³ = 1 liter).",
         "langkah": [
-          "Luas alas = 3,14 x 100 = 314 dm2.",
+          "Luas alas = 3,14 x 100 = 314 dm².",
           "Volume = 314 x 15 = 3.140 + 1.570 = 4.710 liter."
         ]
       },
       {
         "tanya": "Di Pasar Pelangi, harga sekotak apel Rp80.000 mendapat diskon 15% untuk pembeli pertama. Berapa rupiah uang yang harus dibayar?",
         "opsi": [
-          "Rp72.000",
           "Rp65.000",
-          "Rp68.000"
+          "Rp68.000",
+          "Rp72.000",
+          "Rp75.000"
         ],
         "kunci": "Rp68.000",
         "hint": "Cari besar diskon 15/100 x Rp80.000 = Rp12.000, lalu kurangkan dari harga awal.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Hasil panen jagung (dalam kg) dari 5 petak kebun adalah 44, 52, 48, 56, dan 50. Berapa kg rata-rata dan median hasil panen tersebut?",
         "opsi": [
-          "Rata-rata 50 kg dan median 50 kg",
+          "Sempat, karena tiba pukul 13.40",
+          "Rata-rata 52 kg dan median 50 kg",
           "Rata-rata 48 kg dan median 52 kg",
-          "Rata-rata 52 kg dan median 50 kg"
+          "Rata-rata 50 kg dan median 50 kg"
         ],
         "kunci": "Rata-rata 50 kg dan median 50 kg",
         "hint": "Urutkan kelima angka untuk melihat data ke-3, dan bagi jumlah total (250) dengan 5.",
@@ -45,25 +48,27 @@
         ]
       },
       {
-        "tanya": "Tutup rumah bibit berbentuk limas alas persegi bersisi 6 m dan tinggi limas 4 m. Berapa m3 volume ruang atap limas tersebut?",
+        "tanya": "Tutup rumah bibit berbentuk limas alas persegi bersisi 6 m dan tinggi limas 4 m. Berapa m³ volume ruang atap limas tersebut?",
         "opsi": [
-          "144 m3",
-          "48 m3",
-          "72 m3"
+          "48 m³",
+          "72 m³",
+          "144 m³",
+          "168 m³"
         ],
-        "kunci": "48 m3",
+        "kunci": "48 m³",
         "hint": "Volume limas = 1/3 x (6 x 6) x 4.",
         "langkah": [
-          "Luas alas = 6 x 6 = 36 m2.",
-          "Volume = 1/3 x 36 x 4 = 12 x 4 = 48 m3."
+          "Luas alas = 6 x 6 = 36 m².",
+          "Volume = 1/3 x 36 x 4 = 12 x 4 = 48 m³."
         ]
       },
       {
         "tanya": "Hitung hasil operasi campuran panen: 3/5 + 0,4 x 2,5.",
         "opsi": [
           "1,4",
-          "2,5",
-          "1,6"
+          "1,6",
+          "2,1",
+          "2,5"
         ],
         "kunci": "1,6",
         "hint": "Hitung perkalian 0,4 x 2,5 = 1 lebih dulu, lalu ubah 3/5 menjadi 0,6 dan jumlahkan.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Bacalah: 'Teknik hidroponik memungkinkan warga kota menanam sayuran segar memakai media air bernutrisi tanpa tanah luas.' Gagasan utama kalimat laporan tersebut adalah apa?",
         "opsi": [
-          "Keunggulan teknik hidroponik untuk menanam sayuran di lahan terbatas",
+          "Keunggulan teknik hidroponik",
+          "Ucapan terima kasih",
           "Larangan menanam padi di desa",
           "Cara membuat pupuk dari plastik"
         ],
-        "kunci": "Keunggulan teknik hidroponik untuk menanam sayuran di lahan terbatas",
+        "kunci": "Keunggulan teknik hidroponik",
         "hint": "Perhatikan topik yang dijelaskan di awal kalimat beserta manfaatnya.",
         "langkah": [
           "Hidroponik memberi solusi pertanian perkotaan hemat lahan dan bersih.",
@@ -94,9 +100,10 @@
       {
         "tanya": "Manakah kalimat berikut yang memakai kata baku sesuai KBBI untuk brosur Pasar Pelangi?",
         "opsi": [
+          "Kualitas giji sayuran organiq ini sangat baik untuk kesehatan.",
           "Kwalitas gisi sayuran organik ini sangat baik untuk kesehatan.",
-          "Kualitas gizi sayuran organik ini sangat baik untuk kesehatan.",
-          "Kualitas giji sayuran organiq ini sangat baik untuk kesehatan."
+          "Tekhnisi memasang baterei dan kabel tembaga sesuai prosedure.",
+          "Kualitas gizi sayuran organik ini sangat baik untuk kesehatan."
         ],
         "kunci": "Kualitas gizi sayuran organik ini sangat baik untuk kesehatan.",
         "hint": "Bentuk baku adalah 'kualitas' (memakai u), 'gizi' (memakai z), dan 'organik' (memakai k).",
@@ -108,11 +115,12 @@
       {
         "tanya": "Dalam pidato Hari Pangan Sedunia di sekolah, Koko berkata: 'Satu butir nasi adalah hasil keringat petani selama berbulan-bulan. Mari kita habiskan makanan di piring kita.' Isi utama kutipan pidato itu adalah apa?",
         "opsi": [
-          "Pemberitahuan libur akhir semester",
+          "Ajakan menghargai jerih payah petani",
           "Daftar resep kue cokelat manis",
-          "Ajakan menghargai jerih payah petani dengan tidak menyisakan makanan"
+          "Memperkenalkan nama pembawa acara",
+          "Pemberitahuan libur akhir semester"
         ],
-        "kunci": "Ajakan menghargai jerih payah petani dengan tidak menyisakan makanan",
+        "kunci": "Ajakan menghargai jerih payah petani",
         "hint": "Perhatikan alasan di kalimat pertama dan ajakan konkret di kalimat kedua.",
         "langkah": [
           "Kutipan memadukan empati pada petani dengan langkah nyata menghindari mubazir pangan.",
@@ -122,8 +130,9 @@
       {
         "tanya": "Perbaiki kalimat tidak efektif ini: 'Para petani-petani desa berkumpul bersama-sama di balai desa untuk membahas jadwal panen.' Kalimat efektif yang benar adalah apa?",
         "opsi": [
-          "Para petani desa berkumpul di balai desa untuk membahas jadwal panen.",
+          "Untuk kepada tamu undangan dipersilakan untuk menempati kursi.",
           "Petani-petani semua berkumpul bersama di balai desa.",
+          "Para petani desa berkumpul di balai desa untuk membahas jadwal panen.",
           "Para petani-petani berkumpul di balai desa membahas panen."
         ],
         "kunci": "Para petani desa berkumpul di balai desa untuk membahas jadwal panen.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Saat mendaftar anggota koperasi kebun sekolah, siswa diminta mengisi formulir. Mengapa tanda tangan dan nama terang dicantumkan di bagian bawah formulir?",
         "opsi": [
+          "Daftar makanan kesukaan sehari-hari",
+          "Agar formulir tidak bisa dibaca orang lain",
           "Sebagai hiasan garis di kertas",
-          "Sebagai bukti pengesahan bahwa data yang diisi benar dan disetujui pendaftar",
-          "Agar formulir tidak bisa dibaca orang lain"
+          "Sebagai bukti pengesahan bahwa data"
         ],
-        "kunci": "Sebagai bukti pengesahan bahwa data yang diisi benar dan disetujui pendaftar",
+        "kunci": "Sebagai bukti pengesahan bahwa data",
         "hint": "Tanda tangan menunjukkan tanggung jawab pribadi atas kebenaran isi dokumen.",
         "langkah": [
           "Nama terang memperjelas identitas pemilik tanda tangan.",
@@ -155,11 +165,12 @@
       {
         "tanya": "Read the Rainbow Market leaflet: 'Organic vegetables are grown without chemical pesticides and harvested fresh every dawn.' How are the vegetables grown?",
         "opsi": [
-          "Using salty sea water",
+          "Without chemical pesticides",
           "Inside dark plastic boxes",
-          "Without chemical pesticides (tanpa pestisida kimia)"
+          "Using salty sea water",
+          "Diving cameras"
         ],
-        "kunci": "Without chemical pesticides (tanpa pestisida kimia)",
+        "kunci": "Without chemical pesticides",
         "hint": "Perhatikan kalimat pasif 'are grown without...'.",
         "langkah": [
           "Are grown = ditanam/ditumbuhkan, without = tanpa, dawn = fajar/subuh.",
@@ -169,8 +180,9 @@
       {
         "tanya": "Choose the right quantifier for Koko's stall: 'There are only a ... baskets of mangoes left, so hurry up!'",
         "opsi": [
-          "few",
           "little",
+          "many",
+          "few",
           "much"
         ],
         "kunci": "few",
@@ -183,9 +195,10 @@
       {
         "tanya": "Complete the market story: 'While Koko was packing the apples, the first customer ... with a big smile.'",
         "opsi": [
+          "arrives",
           "arriving",
-          "arrived",
-          "arrives"
+          "singing",
+          "arrived"
         ],
         "kunci": "arrived",
         "hint": "Kejadian singkat yang datang saat Koko sedang mengemas ('was packing') memakai Simple Past (V2).",
@@ -197,9 +210,10 @@
       {
         "tanya": "Read Pipi's eco-tip: 'If farmers use natural compost, the soil ... stay fertile for many years.'",
         "opsi": [
-          "were",
+          "will",
           "did",
-          "will"
+          "to capture",
+          "were"
         ],
         "kunci": "will",
         "hint": "Kalimat pengandaian sebab-akibat nyata memakai 'will + V1'.",
@@ -211,9 +225,10 @@
       {
         "tanya": "A customer asks, 'Could I taste one small piece of this melon before buying?' What is the customer politely requesting?",
         "opsi": [
-          "Izin mencicipi sepotong kecil melon sebelum membeli",
+          "Mengembalikan keranjang rusak",
           "Meminta seluruh melon gratis",
-          "Mengembalikan keranjang rusak"
+          "Izin mencicipi sepotong kecil melon sebelum membeli",
+          "Menceritakan kejadian tahun lalu"
         ],
         "kunci": "Izin mencicipi sepotong kecil melon sebelum membeli",
         "hint": "'Taste' berarti mencicipi dan 'Could I...?' adalah permintaan izin santun.",
@@ -230,9 +245,10 @@
       {
         "tanya": "Di kebun pertanian Koko, bawang merah berkembang biak dengan umbi lapis, kentang dengan umbi batang, dan pisang dengan tunas. Seluruh cara ini termasuk perkembangbiakan tumbuhan apa?",
         "opsi": [
+          "Vegetatif buatan",
+          "Metamorfosis sempurna",
           "Generatif melalui penyerbukan",
-          "Vegetatif alami",
-          "Vegetatif buatan"
+          "Vegetatif alami"
         ],
         "kunci": "Vegetatif alami",
         "hint": "Terjadi secara alami tanpa campur tangan manusia dan tanpa melalui peleburan serbuk sari-putik.",
@@ -244,9 +260,10 @@
       {
         "tanya": "Petani buah ingin menggabungkan sifat unggul akar kuat pohon mangga lokal dengan buah manis pohon mangga arumanis. Teknik vegetatif buatan menyambungkan mata tunas ke batang pohon lain disebut apa?",
         "opsi": [
-          "Memupuk kompos",
           "Menyemai biji",
-          "Menempel (okulasi)"
+          "Menempel (okulasi)",
+          "Memupuk kompos",
+          "Metamorfosis sempurna"
         ],
         "kunci": "Menempel (okulasi)",
         "hint": "Menempelkan kulit bermata tunas dari satu tanaman ke batang tanaman lain yang sejenis.",
@@ -258,9 +275,10 @@
       {
         "tanya": "Di Rumah Embun, Koko mengamati bunga sempurna memiliki benang sari dan putik sekaligus. Bagian bunga manakah yang berfungsi sebagai alat kelamin jantan penghasil serbuk sari?",
         "opsi": [
+          "Kompas magnet",
+          "Kelopak bunga",
           "Benang sari",
-          "Putik",
-          "Kelopak bunga"
+          "Putik"
         ],
         "kunci": "Benang sari",
         "hint": "Putik adalah alat kelamin betina di tengah bunga, sedangkan di sekelilingnya terdapat serbuk kuning pada tangkai ini.",
@@ -272,11 +290,12 @@
       {
         "tanya": "Tanaman kaktus di sudut kebun kering memiliki daun berubah menjadi duri dan batang tebal berlapis lilin. Apa fungsi adaptasi morfologi batang tebal pada kaktus?",
         "opsi": [
-          "Mempercepat keluarnya seluruh air dari tubuh",
-          "Menyimpan cadangan air dan melakukan fotosintesis sementara duri mengurangi penguapan",
-          "Menarik hujan turun langsung ke pot"
+          "Menyimpan cadangan air",
+          "Menarik hujan turun langsung ke pot",
+          "Membuat pohon bakau berpindah tempat",
+          "Mempercepat keluarnya seluruh air dari tubuh"
         ],
-        "kunci": "Menyimpan cadangan air dan melakukan fotosintesis sementara duri mengurangi penguapan",
+        "kunci": "Menyimpan cadangan air",
         "hint": "Tumbuhan xerofit di daerah kering harus menghemat air semaksimal mungkin.",
         "langkah": [
           "Batang kaktus berwarna hijau karena mengandung klorofil dan menyimpan cadangan air.",
@@ -286,9 +305,10 @@
       {
         "tanya": "Di era modern, banyak petani memanfaatkan tenaga listrik surya untuk menggerakkan pompa irigasi sawah. Perubahan energi yang terjadi pada pompa air tenaga surya tersebut adalah apa?",
         "opsi": [
+          "Energi cahaya matahari menjadi energi listrik lalu menjadi energi gerak pompa",
           "Energi kimia menjadi energi cahaya saja",
-          "Energi bunyi menjadi energi panas lalu menjadi es",
-          "Energi cahaya matahari menjadi energi listrik lalu menjadi energi gerak pompa"
+          "Mempercepat air mengalir langsung ke laut tanpa meresap",
+          "Energi bunyi menjadi energi panas lalu menjadi es"
         ],
         "kunci": "Energi cahaya matahari menjadi energi listrik lalu menjadi energi gerak pompa",
         "hint": "Ikuti alur dari panel surya hingga motor pompa yang mengangkat air irigasi.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Dalam kerja sama ekonomi ASEAN, Indonesia aktif berperan dalam cadangan pangan kawasan dan perdagangan hasil pertanian tropis seperti kopi, teh, dan kakao. Apa manfaat kerja sama ekonomi ini bagi petani kita?",
         "opsi": [
-          "Memperluas pasar ekspor produk lokal dan meningkatkan kesejahteraan petani Indonesia",
+          "Memperluas pasar ekspor produk lokal",
+          "Mengambil wilayah laut negara tetangga",
           "Membuat petani berhenti menanam pangan",
           "Menurunkan kualitas hasil kebun"
         ],
-        "kunci": "Memperluas pasar ekspor produk lokal dan meningkatkan kesejahteraan petani Indonesia",
+        "kunci": "Memperluas pasar ekspor produk lokal",
         "hint": "Perdagangan adil antarnegara membuka peluang penjualan lebih luas bagi komoditas unggulan Nusantara.",
         "langkah": [
           "Kerja sama ASEAN di bidang pangan juga menjamin saling membantu saat terjadi krisis panen.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Di tengah membanjirnya buah dan makanan ringan impor di era globalisasi, sikap cinta tanah air dalam kegiatan ekonomi sehari-hari adalah apa?",
         "opsi": [
+          "Hanya mau membeli makanan dari luar negeri",
+          "Menolak segala kemajuan ilmu pengetahuan dunia",
           "Merendahkan hasil kebun petani dalam negeri",
-          "Mengutamakan dan bangga mengonsumsi buah, sayur, serta olahan produk petani lokal Indonesia",
-          "Hanya mau membeli makanan dari luar negeri"
+          "Mengutamakan dan bangga mengonsumsi buah, sayur"
         ],
-        "kunci": "Mengutamakan dan bangga mengonsumsi buah, sayur, serta olahan produk petani lokal Indonesia",
+        "kunci": "Mengutamakan dan bangga mengonsumsi buah, sayur",
         "hint": "Membeli produk lokal berarti menggerakkan ekonomi tetangga dan petani bangsa sendiri.",
         "langkah": [
           "Cinta produk dalam negeri mengamalkan sila ketiga dan kelima Pancasila.",
@@ -334,8 +356,9 @@
         "tanya": "Koperasi Unit Desa (KUD) di desa pertanian membantu petani memperoleh pupuk dengan harga wajar dan menjual hasil panen secara adil. Nilai Pancasila apa yang menjadi roh koperasi tersebut?",
         "opsi": [
           "Keuntungan sepihak bagi perantara saja",
+          "Kekeluargaan, gotong royong, dan keadilan sosial",
           "Persaingan mematikan petani kecil",
-          "Kekeluargaan, gotong royong, dan keadilan sosial"
+          "Sikap mementingkan kenyamanan sendiri"
         ],
         "kunci": "Kekeluargaan, gotong royong, dan keadilan sosial",
         "hint": "Sesuai Pasal 33 ayat (1) UUD 1945, perekonomian disusun sebagai usaha bersama berdasar asas kekeluargaan.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Di Titian Bebek, anak-anak desa bekerja sama merawat jembatan dan memberi jalan bagi hewan ternak maupun pejalan kaki. Kebiasaan menghargai sesama makhluk dan fasilitas desa menumbuhkan karakter apa?",
         "opsi": [
-          "Empati, disiplin, dan tanggung jawab sosial terhadap lingkungan bersama",
           "Sikap tergesa-gesa tanpa peduli sekitar",
-          "Sikap acuh tak acuh terhadap desa"
+          "Sikap acuh tak acuh terhadap desa",
+          "Empati, disiplin",
+          "Sikap semaunya sendiri"
         ],
-        "kunci": "Empati, disiplin, dan tanggung jawab sosial terhadap lingkungan bersama",
+        "kunci": "Empati, disiplin",
         "hint": "Kebaikan besar dimulai dari kepedulian kecil yang dilakukan konsisten setiap hari.",
         "langkah": [
           "Karakter beradab dan peduli lingkungan membentuk masyarakat yang damai.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Seorang siswa kelas 6 membantu orang tuanya membuat catatan keuangan sederhana untuk kebun sayur keluarga dengan jujur. Manfaat kebiasaan jujur dan teliti ini bagi masa depannya adalah apa?",
         "opsi": [
+          "Melatih kemandirian, amanah",
           "Membuatnya tidak perlu belajar mata pelajaran lain",
-          "Melatih kemandirian, amanah, dan kesiapan mengelola usaha maupun organisasi secara jujur kelak",
-          "Membuat catatan menjadi rahasia dari orang tua"
+          "Membuat catatan menjadi rahasia dari orang tua",
+          "Mengejek aroma ikan di rumahnya"
         ],
-        "kunci": "Melatih kemandirian, amanah, dan kesiapan mengelola usaha maupun organisasi secara jujur kelak",
+        "kunci": "Melatih kemandirian, amanah",
         "hint": "Kejujuran dalam hal kecil membangun integritas besar saat dewasa.",
         "langkah": [
           "Karakter amanah dan cermat sangat dihargai di keluarga, sekolah, maupun dunia kerja.",

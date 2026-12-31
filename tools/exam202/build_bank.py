@@ -52,8 +52,117 @@ def tokens(s):
 def seed_int(text):
     return int(hashlib.sha256(text.encode('utf-8')).hexdigest()[:12], 16)
 
+def parse_num_opt(s):
+    t = str(s or '').strip()
+    m = re.match(r'^(?:pukul\s+)?(\d{1,2})[:.](\d{2})(?:\s*(?:wib|wita|wit))?$', t, re.I)
+    if m:
+        return ('time', int(m.group(1)) * 60 + int(m.group(2)))
+    m = re.match(r'^([\u2212-]?\d+)\s*/\s*(\d+)(?:\s*([a-zA-Z°%\u00b2\u00b3]+))?$', t)
+    if m and int(m.group(2)) != 0:
+        return ('frac|' + (m.group(3) or '').lower(), int(m.group(1).replace('\u2212', '-')) / int(m.group(2)))
+    m = re.match(
+        r'^(Rp\s*)?([\u2212+-]?\d{1,3}(?:\.\d{3})*(?:,\d+)?|[\u2212+-]?\d+(?:[.,]\d+)?)\s*([%°a-zA-Z\u00b2\u00b3\u03a9/]+(?:\s+[a-zA-Z\u00b2\u00b3]+)?)?$',
+        t,
+    )
+    if m:
+        raw = m.group(2).replace('\u2212', '-')
+        if re.match(r'^-?\d{1,3}(\.\d{3})+(,\d+)?$', raw):
+            raw = raw.replace('.', '').replace(',', '.')
+        else:
+            raw = raw.replace(',', '.')
+        try:
+            return (((m.group(1) or '') + '|' + (m.group(3) or '')).strip().lower(), float(raw))
+        except ValueError:
+            pass
+    return None
+
+def is_numeric_group(opts):
+    parsed = [parse_num_opt(o) for o in opts]
+    if all(parsed) and len({p[0] for p in parsed}) == 1:
+        return [p[1] for p in parsed]
+    return None
+
+def format_like(val, template):
+    t = str(template).strip()
+    m = re.match(
+        r'^(Rp\s*)?([\u2212+-]?\d{1,3}(?:\.\d{3})*(?:,\d+)?|[\u2212+-]?\d+(?:[.,]\d+)?)\s*([%°a-zA-Z\u00b2\u00b3\u03a9/]+(?:\s+[a-zA-Z\u00b2\u00b3]+)?)?$',
+        t,
+    )
+    if not m:
+        return None
+    prefix = m.group(1) or ''
+    num_raw = m.group(2)
+    suffix = m.group(3) or ''
+    # Preserve space between number and suffix
+    sep = ''
+    if suffix:
+        idx_s = t.rfind(suffix)
+        if idx_s > 0 and t[idx_s - 1] == ' ':
+            sep = ' '
+    if abs(val - round(val)) < 1e-9:
+        iv = int(round(val))
+        neg = iv < 0
+        s = f"{abs(iv):,}".replace(',', '.')
+        num_str = ('\u2212' if neg else '') + s
+    else:
+        dec = 1
+        if ',' in num_raw:
+            dec = len(num_raw.split(',')[1])
+        neg = val < 0
+        s = f"{abs(val):.{dec}f}".rstrip('0').rstrip('.').replace('.', ',')
+        num_str = ('\u2212' if neg else '') + s
+    return f"{prefix}{num_str}{sep}{suffix}"
+
+def shift_numeric_window(q, vals_unused, want_pos):
+    """Shift distractors cleanly along the existing step so key sits at want_pos while staying strictly sorted."""
+    opts = q['opsi']
+    n = len(opts)
+    k = q['kunci']
+    if any(any(ch in o for ch in ('/', ':', 'pukul')) for o in opts):
+        return None
+    if re.search(r'(pembulatan|nilai tempat|bilangan prima|kelipatan|antara|terbesar|terkecil|peluang|skala|pangkat|10[⁰¹²³⁴⁵⁶⁷⁸⁹⁻])', q['tanya'], re.I):
+        return None
+    cur_vals = is_numeric_group(opts)
+    if cur_vals is None:
+        return None
+    pairs = sorted(zip(cur_vals, opts), key=lambda x: x[0])
+    svals = [x[0] for x in pairs]
+    k_val = cur_vals[opts.index(k)]
+    gaps = [round(svals[i] - svals[i - 1], 6) for i in range(1, n)]
+    pos_gaps = sorted(g for g in gaps if g > 0)
+    if not pos_gaps:
+        return None
+    if '%' in k:
+        max_bound = 100
+    elif '°' in k:
+        max_bound = 359
+    else:
+        max_bound = None
+    for step in (pos_gaps[len(pos_gaps) // 2], pos_gaps[0]):
+        new_vals = [k_val + (i - want_pos) * step for i in range(n)]
+        if min(svals) > 0 and min(new_vals) <= 0:
+            continue
+        if max_bound is not None and max(new_vals) > max_bound:
+            continue
+        new_opts = []
+        ok = True
+        for nv in new_vals:
+            if abs(nv - k_val) < 1e-9:
+                new_opts.append(k)
+            else:
+                f = format_like(nv, k)
+                if not f or f == k or f in new_opts:
+                    ok = False
+                    break
+                new_opts.append(f)
+        if ok and len(set(new_opts)) == n:
+            check_vals = is_numeric_group(new_opts)
+            if check_vals and all(check_vals[i] < check_vals[i + 1] for i in range(n - 1)):
+                return new_opts
+    return None
+
 def balance_pack_options(pack):
-    """Acak opsi PG secara seimbang di tiap paket & MCMA secara deterministik."""
+    """Acak opsi PG non-numerik secara seimbang, dan urutkan opsi numerik naik/turun agar tetap rapi & seimbang."""
     pid = pack['id']
     rng = random.Random(seed_int('BK202-' + pid))
     pg_slots_by_len = {}
@@ -61,39 +170,92 @@ def balance_pack_options(pack):
         t = q['type']
         if t == 'pg':
             n = len(q['opsi'])
-            if n not in pg_slots_by_len:
-                pg_slots_by_len[n] = []
-            pg_slots_by_len[n].append(idx)
+            pg_slots_by_len.setdefault(n, []).append(idx)
         elif t == 'mcma':
             opts = list(q['opsi'])
             rng.shuffle(opts)
             q['opsi'] = opts
 
-    # Assign balanced target indices for PG of each option-count (3 or 4)
     for n, indices in pg_slots_by_len.items():
+        counts = [0] * n
+        num_items = []
+        text_items = []
+        for q_idx in indices:
+            q = pack['soal'][q_idx]
+            vals = is_numeric_group(q['opsi'])
+            if vals is not None:
+                pairs = sorted(zip(vals, q['opsi']), key=lambda x: x[0])
+                asc = [x[1] for x in pairs]
+                desc = list(reversed(asc))
+                pos_asc = asc.index(q['kunci'])
+                pos_desc = desc.index(q['kunci'])
+                num_items.append([q_idx, asc, desc, pos_asc, pos_desc, vals])
+            else:
+                text_items.append(q_idx)
+
+        # Place numeric items sorted (asc or desc) choosing orientation that balances key distribution
+        placed_num = []
+        for item in num_items:
+            q_idx, asc, desc, pa, pd, vals = item
+            if counts[pa] <= counts[pd]:
+                pack['soal'][q_idx]['opsi'] = asc
+                counts[pa] += 1
+                placed_num.append((q_idx, pa, vals))
+            else:
+                pack['soal'][q_idx]['opsi'] = desc
+                counts[pd] += 1
+                placed_num.append((q_idx, pd, vals))
+
+        # Fill remaining target slots with non-numeric items to achieve near-uniform distribution
         targets = []
-        full = len(indices) // n
-        rem = len(indices) % n
-        for pos in range(n):
-            targets.extend([pos] * full)
-        extra_positions = list(range(n))
-        rng.shuffle(extra_positions)
-        targets.extend(extra_positions[:rem])
+        for _ in range(len(text_items)):
+            min_c = min(counts)
+            cands = [p for p in range(n) if counts[p] == min_c]
+            chosen = rng.choice(cands)
+            targets.append(chosen)
+            counts[chosen] += 1
         rng.shuffle(targets)
-        # Avoid 3 identical target slots in a row when possible
         for k in range(2, len(targets)):
             if targets[k] == targets[k - 1] == targets[k - 2]:
                 for j in range(k + 1, len(targets)):
                     if targets[j] != targets[k]:
                         targets[k], targets[j] = targets[j], targets[k]
                         break
-        for q_idx, tgt in zip(indices, targets):
+        for q_idx, tgt in zip(text_items, targets):
             q = pack['soal'][q_idx]
             key = q['kunci']
             distractors = [o for o in q['opsi'] if o != key]
             rng.shuffle(distractors)
-            arranged = distractors[:tgt] + [key] + distractors[tgt:]
-            q['opsi'] = arranged
+            q['opsi'] = distractors[:tgt] + [key] + distractors[tgt:]
+
+        # If numeric-heavy pack still has spread > 2, gently shift distractor windows on eligible numeric items
+        rng.shuffle(placed_num)
+        for _pass in range(2):
+            for idx_p, (q_idx, cur_pos, vals) in enumerate(placed_num):
+                if max(counts) - min(counts) <= 2:
+                    break
+                min_c = min(counts)
+                max_c = max(counts)
+                if counts[cur_pos] <= min_c + 1:
+                    continue
+                low_slots = [p for p in range(n) if counts[p] == min_c]
+                moved = False
+                for want in low_slots:
+                    shifted = shift_numeric_window(pack['soal'][q_idx], vals, want)
+                    if shifted:
+                        pack['soal'][q_idx]['opsi'] = shifted
+                        counts[cur_pos] -= 1
+                        counts[want] += 1
+                        placed_num[idx_p] = (q_idx, want, vals)
+                        moved = True
+                        break
+                if not moved:
+                    opp = n - 1 - cur_pos
+                    if counts[opp] + 1 < counts[cur_pos]:
+                        pack['soal'][q_idx]['opsi'] = list(reversed(pack['soal'][q_idx]['opsi']))
+                        counts[cur_pos] -= 1
+                        counts[opp] += 1
+                        placed_num[idx_p] = (q_idx, opp, vals)
     return pack
 
 def load_external_questions():
@@ -135,8 +297,9 @@ def validate_packs(packs):
             if re.search(r'(>=|<=|!=|\bTODO\b|\bFIXME\b|\bPlaceholder\b)', joined):
                 errors.append(f"BAD FORMAT: {pid}#{idx} -> {joined[:80]}")
             if t == 'pg':
-                if len(q['opsi']) not in (3, 4) or len(q['opsi']) != len(set(q['opsi'])):
-                    errors.append(f"BAD PG OPTS: {pid}#{idx}")
+                expected_n = 3 if p['kelas'] <= 3 else 4
+                if len(q['opsi']) != expected_n or len(q['opsi']) != len(set(q['opsi'])):
+                    errors.append(f"BAD PG OPTS (expected {expected_n}): {pid}#{idx}")
                 if q['kunci'] not in q['opsi']:
                     errors.append(f"BAD PG KEY: {pid}#{idx}")
                 pos = q['opsi'].index(q['kunci'])

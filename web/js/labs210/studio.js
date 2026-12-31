@@ -119,6 +119,20 @@
 .kl210.kl-electric .kl-controls label{grid-column:1/-1}
 .kl210.kl-electric [data-field="resistance"] input{accent-color:#00897e}
 .kl210.kl-electric [data-field="r2"] input{accent-color:#d16b1d}
+.kl210 .kl-phys-tabs{display:flex;gap:6px;margin:0 0 10px}
+.kl210 .kl-phys-tabs button{flex:1 1 0;padding:9px 5px;font-size:clamp(14px,3cqw,17px);line-height:1.25}
+.kl210 .kl-phys-tabs button:last-child{flex-grow:1.35}
+.kl210 .kl-blood-key{display:flex;justify-content:space-around;align-items:center;gap:8px;padding:10px 0;flex-wrap:wrap;font-size:14px}
+.kl210 .kl-blood-key b{color:#134887}
+.kl210 .kl-blood-key b+b{color:#a01c3c}
+.kl210 .kl-heart-picker select{width:100%;flex:1 1 100%;font-size:15px}
+.kl210 .kl-heart-picker label{flex-wrap:wrap;gap:4px}
+.kl210 .kl-roll-bar{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.kl210 .kl-roll-bar button{min-width:36%;background:#4d38bd;color:white}
+.kl210 .kl-roll-bar output{font:600 19px Fredoka,Nunito,sans-serif}
+.kl210 .kl-photo-state{background:#e0f6f0;color:#104a42;padding:11px;border-radius:14px;margin:10px 0 0}
+.kl210 .kl-photo-state[data-stop=true]{background:#ede9fc;color:#302657}
+.kl210 .kl-photo-state meter{display:block;width:100%;height:16px;accent-color:#038468}
 .kl210 .kl-lesson{padding:16px 6px 0}
 .kl210 .kl-lesson strong{display:block;font:600 24px/1.2 Fredoka,Nunito,sans-serif;color:#403398}
 .kl210 .kl-lesson p{font:700 16px/1.48 Nunito,sans-serif;margin-top:5px}
@@ -627,8 +641,8 @@
       'Atapnya membulat seperti kubah.',
     ],
     'sd-foto': [
-      'Geser naik atau turun di kiri untuk air dan di kanan untuk cahaya.',
-      'Coba hilangkan cahaya.',
+      'Geser matahari ke atas atau ke bawah untuk mengubah cahaya. Geser bagian akar untuk mengatur air.',
+      'Hilangkan cahaya dan amati daun.',
       { light: 0 },
       'Tanpa cahaya, fotosintesis tidak berlangsung.',
     ],
@@ -705,8 +719,8 @@
       'Frekuensi A dan B sekarang sama.',
     ],
     'smp-peluang': [
-      'Ketuk benda untuk melempar. Amati jejak hasilmu di bawahnya.',
-      'Coba gunakan koin.',
+      'Ketuk dadu atau koin untuk melempar. Lihat urutan hasilnya di bawah meja.',
+      'Ganti dadu dengan koin.',
       { kind: 'Koin' },
       'Amati kedua sisi koin dalam beberapa lemparan.',
     ],
@@ -783,6 +797,9 @@
     const lab = K.labs.find((l) => l.id === id);
     if (!lab) throw Error('Lab tidak dikenal: ' + id);
     const { el, asset, on, end, $, all } = start(host, o);
+    const heart = id === 'smp-jantung',
+      chance = id === 'smp-peluang',
+      photo = id === 'sd-foto';
     const ohm = id === 'smp-ohm',
       clock = id === 'sd-jam',
       space = ['sd-jaring', 'smp-ruang', 'smp-denah', 'sd-surya'].includes(id);
@@ -918,6 +935,56 @@
     lesson.hidden = !showLesson;
     prompt.hidden = !ideas;
     const extra = $('.kl-extra');
+    const isOpenHeart = () =>
+      heart && !o.hideAnswer && s.view === lab.fields.find((f) => f.key === 'view').options[1];
+    const stageH = () => (isOpenHeart() ? K.heartHeight : 300);
+    if (heart && !o.hideAnswer) {
+      const views = lab.fields.find((f) => f.key === 'view').options;
+      const tabs = document.createElement('div');
+      tabs.className = 'kl-phys-tabs';
+      tabs.setAttribute('role', 'group');
+      tabs.setAttribute('aria-label', 'Tampilan jantung');
+      tabs.innerHTML = views
+        .map(
+          (v, i) =>
+            '<button type="button" data-heart="' +
+            i +
+            '" aria-label="' +
+            esc(v) +
+            '">' +
+            (i ? 'Peredaran darah &amp; jantung terbuka' : 'Denyut &amp; EKG') +
+            '</button>',
+        )
+        .join('');
+      $('.kl-stage').before(tabs);
+      on(tabs, 'click', (e) => {
+        const btn = e.target.closest('[data-heart]');
+        if (btn) change({ view: views[+btn.dataset.heart] }, 'view');
+      });
+      extra.classList.add('kl-heart-picker');
+      extra.innerHTML =
+        '<div class="kl-blood-key"><b>● Miskin O₂</b><b>● Kaya O₂</b></div><label>Pilih bagian<select aria-label="Bagian jantung dan pembuluh"><option value="">Seluruh jalur</option>' +
+        Object.entries(K.heartParts)
+          .map(([k, [name]]) => '<option value="' + k + '">' + name + '</option>')
+          .join('') +
+        '</select></label>';
+      on(extra.querySelector('select'), 'change', (e) => {
+        cam.part = e.target.value;
+        sync();
+      });
+      lesson.setAttribute('aria-live', 'polite');
+    }
+    if (chance) {
+      const bar = document.createElement('div');
+      bar.className = 'kl-roll-bar';
+      bar.append($('[data-act=run]'), document.createElement('output'));
+      bar.lastChild.setAttribute('aria-live', 'polite');
+      extra.append(bar);
+    }
+    if (photo && !o.hideAnswer) {
+      extra.innerHTML =
+        '<div class="kl-photo-state"><span></span><meter aria-label="Laju fotosintesis simulasi" min="0" max="100"></meter></div>';
+    }
     if (ohm) {
       el.classList.add('kl-electric');
       const tiny = {
@@ -1067,7 +1134,7 @@
       const dot = document.createElement('i');
       dot.className = win ? 'kl-pop' : 'kl-ripple';
       dot.style.left = x / 5 + '%';
-      dot.style.top = y / 3 + '%';
+      dot.style.top = y *100/stageH() + '%';
       if (win) dot.innerHTML = '<b>✦</b> ✧ <b>✦</b>';
       $('.kl-stage').append(dot);
       dot.addEventListener('animationend', () => dot.remove(), { once: true });
@@ -1098,11 +1165,17 @@
       if (gone) return;
       c.setTransform(quality, 0, 0, quality, 0, 0);
       let frame = s;
+      cam.barValues = null;
       if (tween) {
         const u = clamp((performance.now() - tween.start) / tween.duration, 0, 1);
         cam.pop = Math.sin(u * Math.PI);
         frame = { ...s };
         for (const k of tween.keys) frame[k] = tween.from[k] + (s[k] - tween.from[k]) * (1 - (1 - u) ** 3);
+        if (id === 'smp-energi') {
+          // Only bar lengths interpolate. All text and the pose follow the committed integers.
+          cam.barValues = [frame.input, frame.output];
+          frame = s;
+        }
         if (u >= 1) {
           tween = null;
           cam.pop = 0;
@@ -1111,6 +1184,57 @@
       K.draw(c, lab, frame, t, asset, draw, cam, !!o.hideAnswer);
     }
     function sync() {
+      if (heart) {
+        const open = isOpenHeart(),
+          h = stageH();
+        if (canvas.height !== h * quality) canvas.height = h * quality;
+        canvas.style.aspectRatio = '500 / ' + h;
+        extra.hidden = !open;
+        if (!o.hideAnswer) {
+          for (const b of all('[data-heart]'))
+            b.setAttribute('aria-pressed', String(Boolean(+b.dataset.heart) === open));
+          const pick = extra.querySelector('select');
+          pick.value = cam.part || '';
+          pick._bkSyncLabel202?.();
+        }
+        const help = open
+          ? 'Ketuk ruang jantung, katup emas, organ, atau pembuluh untuk mengenali fungsinya.'
+          : 'Ketuk jantung beberapa kali mengikuti iramamu atau geser grafik naik turun.';
+        if (hint.textContent !== help) say(help);
+        canvas.setAttribute(
+          'aria-label',
+          o.hideAnswer
+            ? lab.title + '. ' + tip
+            : lab.title + '. ' + s.view +
+                '. ' +
+                s.bpm +
+                ' denyut per menit. ' +
+                (cam.part ? K.heartParts[cam.part][0] + '. ' : '') +
+                help,
+        );
+      }
+      if (photo) {
+        const rate = K.photoRate(s),
+          status = K.photoStatus(s);
+        if (!o.hideAnswer) {
+          const bar = $('.kl-photo-state');
+          bar.dataset.stop = String(!rate);
+          bar.querySelector('span').textContent = 'Laju simulasi ' + rate + '% · ' + status;
+          bar.querySelector('meter').value = rate;
+        }
+        canvas.setAttribute(
+          'aria-label',
+          lab.title + '. ' + (o.hideAnswer ? '' : status + '. Laju simulasi ' + rate + '%. ') + tip,
+        );
+      }
+      if (chance) {
+        const result = s.kind === 'Koin' ? (s.face === 1 ? 'Angka 1' : 'Bintang ★') : 'Mata dadu ' + s.face;
+        const status = cam.roll ? 'Sedang dilempar…' : o.hideAnswer ? '' : result;
+        $('.kl-roll-bar output').textContent = status;
+        canvas.setAttribute('aria-label', lab.title + '. ' + s.kind + '. ' + status + ' ' + tip);
+        canvas.setAttribute('aria-busy', String(!!cam.roll));
+        button('run').disabled = !!cam.roll;
+      }
       if (ohm) {
         const m = K.ohmState(s);
         for (const b of all('[data-circuit]'))
@@ -1159,6 +1283,8 @@
       context();
       for (const [f, node] of entries) {
         const wrap = node.closest('label');
+        if (heart && f.key === 'view') wrap.hidden = true;
+        if (chance && f.key === 'face') wrap.hidden = !!o.hideAnswer;
         if (ohm) wrap.hidden = f.key === 'circuitMode' || (f.key === 'r2' && s.circuitMode === 'tunggal');
         if (['smp-ruang', 'sd-jaring'].includes(id)) wrap.hidden = !available(f.key, s);
         if (o.linkedControls && ['wallHeight', 'prismBaseMode', 'triHeight'].includes(f.key))
@@ -1263,7 +1389,13 @@
       }
       if (id === 'paud-bentuk' && key === 'piece') cam.picked = true;
       if (key === 'pattern') cam.picked = false;
-      if (key === 'kind') cam.history = [];
+      if (chance) {
+        cam.roll = null;
+        if (prev.kind !== s.kind || key === 'kind') cam.history = [];
+        else if (key === 'face' || (key === 'external' && Object.hasOwn(patch, 'face')))
+          cam.history = [...(cam.history || []), s.face].slice(-9);
+      }
+      if (heart && prev.view !== s.view) cam.part = null;
       if (key === 'reset' || key === 'external') solved = false;
       if (
         ideas &&
@@ -1278,7 +1410,7 @@
         ripple(50 * 5, 94, true);
         sound(590, 0.19, 0.018);
       }
-      if (['shape', 'view'].includes(key)) cam = {};
+      if (!heart && ['shape', 'view'].includes(key)) cam = {};
       if (key === 'shape') {
         s.fold = 0;
         if ('fill' in s) s.fill = 0;
@@ -1303,7 +1435,7 @@
           'sd-takaran': ['volume'],
           'sd-gerhana': ['offset'],
           'sd-napas': ['air'],
-          'sd-foto': ['light', 'water'],
+
           'smp-energi': ['input', 'output'],
           'sd-datar': ['height', 'width', 'x'],
           'smp-denah': ['x', 'y'],
@@ -1331,9 +1463,17 @@
       }
       last = now;
       if (!paused && moving) {
+        if (heart) cam.beats = (cam.beats || 0) + (delta * s.bpm) / 60;
         if (id === 'sd-surya' && cam.close) cam.spin = (cam.spin || 0) + delta * 0.18;
         if (id === 'sd-surya') cam.orbit = (cam.orbit || 0) + delta * s.speed;
         t += delta;
+      }
+      if (cam.roll) {
+        cam.roll.p = clamp((now - cam.roll.start) / 1120, 0, 1);
+        if (cam.roll.p >= 1 || reduced() || paused) {
+          finishThrow();
+          return;
+        }
       }
       if (run) {
         run.elapsed += delta;
@@ -1350,7 +1490,10 @@
         !raf &&
         visible &&
         !document.hidden &&
-        (run || tween || (moving && !paused && (!ohm || (s.voltage > 0 && !o.hideAnswer))))
+        (run ||
+          tween ||
+          cam.roll ||
+          (moving && !chance && !paused && (!ohm || (s.voltage > 0 && !o.hideAnswer))))
       )
         raf = requestAnimationFrame(tick);
     }
@@ -1400,6 +1543,12 @@
         osc.stop(a + length + 0.01);
       } catch {}
     }
+    function finishThrow() {
+      if (!cam.roll) return;
+      const face = cam.roll.face;
+      change({ face }, 'face');
+      o.onAction?.('run', get());
+    }
     function startRun() {
       if (run) {
         run = null;
@@ -1411,15 +1560,16 @@
         say(o.muted ? 'Suara dinonaktifkan.' : 'Frekuensi ' + s.frequency + ' Hz');
         return;
       }
-      if (id === 'smp-peluang') {
+      if (chance) {
+        if (cam.roll) return;
         const face = 1 + Math.floor(Math.random() * (s.kind === 'Koin' ? 2 : 6));
-        cam.history = [...(cam.history || []), face].slice(-9);
-        if (!reduced() && !paused)
-          canvas.animate(
-            [{ transform: 'scale(1)' }, { transform: 'scale(.83) rotate(-7deg)' }, { transform: 'scale(1)' }],
-            { duration: 290 },
-          );
-        change({ face }, 'face');
+        cam.roll = { face, p: 0, start: performance.now() };
+        if (reduced() || paused) finishThrow();
+        else {
+          last = 0;
+          sync();
+          schedule();
+        }
         return;
       }
       const key = {
@@ -1453,20 +1603,20 @@
         change({ [key]: f.options[(f.options.indexOf(s[key]) + 1) % f.options.length] }, key);
         return;
       }
-      const last =
+      const endValue =
         key === 'time'
           ? Math.ceil(Math.sqrt((2 * s.height) / 1.62) * 20) / 20
           : key === 'taken'
             ? s.parts
             : f.max;
-      const back = s[key] === last && key !== 'time',
+      const back = s[key] === endValue && key !== 'time',
         from = key === 'time' ? 0 : s[key],
-        to = back ? f.min : last;
+        to = back ? f.min : endValue;
       if (reduced()) {
         change({ [key]: to }, key);
         return;
       }
-      run = { key, from, to, elapsed: 0, duration: key === 'time' ? last : 2.1 };
+      run = { key, from, to, elapsed: 0, duration: key === 'time' ? endValue : 2.1 };
       sync();
       schedule();
     }
@@ -1487,11 +1637,12 @@
       if (!b) return;
       const a = b.dataset.act;
       if (!a) return;
-      if (a === 'run') startRun();
+      if (a === 'run') {startRun();if(chance)return}
       if (a === 'pause') {
         tween = null;
         cam.pop = 0;
         paused = !paused;
+        if(paused&&cam.roll)finishThrow();
         run = null;
         sync();
         schedule();
@@ -1550,7 +1701,7 @@
       pinch = null;
     function pos(e) {
       const r = canvas.getBoundingClientRect();
-      return [((e.clientX - r.left) * 500) / r.width, ((e.clientY - r.top) * 300) / r.height];
+      return [((e.clientX - r.left) * 500) / r.width, ((e.clientY - r.top) * stageH()) / r.height];
     }
     function spread() {
       const [[x, y], [a, b]] = [...pointers.values()];
@@ -1751,7 +1902,7 @@
         return;
       }
       if (id === 'sd-indra') {
-        if (tap && x < 315) {
+        if (tap && x < 307) {
           cam.example = !cam.example;
           draw();
         } else {
@@ -1806,7 +1957,12 @@
           );
         return;
       }
-      if (id === 'paud-tanaman' || id === 'sd-foto') {
+      if (photo) {
+        const k = drag.y < 142 ? 'light' : 'water';
+        set(k, tap ? (s[k] + 1) % 11 : drag.base[k] - dy / 13);
+        return;
+      }
+      if (id === 'paud-tanaman') {
         if (id === 'paud-tanaman' && drag.x > 150 && drag.x < 352)
           set('day', tap ? (s.day + 1) % 31 : drag.base.day + dx / 8);
         else {
@@ -1844,6 +2000,13 @@
         return;
       }
       if (id === 'smp-jantung') {
+        if (isOpenHeart()) {
+          if (tap) {
+            cam.part = K.heartHit(cam, x, y) || null;
+            sync();
+          }
+          return;
+        }
         if (tap && x < 245) {
           const n = performance.now(),
             gap = n - previousBeat;
@@ -1853,7 +2016,8 @@
         return;
       }
       if (id === 'smp-energi') {
-        set(drag.y < 155 ? 'input' : 'output', (x - 212) / 0.48);
+        const value = clamp((x - 212) / K.energyScale, 0, 500);
+        set(drag.y < 154 ? 'input' : 'output', Math.round(value / 5) * 5);
         return;
       }
       if (ohm) {

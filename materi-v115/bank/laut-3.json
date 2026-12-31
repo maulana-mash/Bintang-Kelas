@@ -19,9 +19,9 @@
       {
         "tanya": "Kapal selam Koko menyelam sejauh 42 meter, lalu turun lagi 19 meter ke palung karang. Berapa meter kedalaman kapal selam sekarang?",
         "opsi": [
-          "63 meter",
           "51 meter",
-          "61 meter"
+          "61 meter",
+          "63 meter"
         ],
         "kunci": "61 meter",
         "hint": "Tambahkan kedalaman awal dengan jarak turun tambahannya.",
@@ -34,8 +34,8 @@
         "tanya": "Buih mengumpulkan 36 butir mutiara dan membaginya sama rata ke dalam 4 kantong jaring. Berapa butir mutiara di tiap kantong?",
         "opsi": [
           "9 butir",
-          "7 butir",
-          "8 butir"
+          "8 butir",
+          "7 butir"
         ],
         "kunci": "9 butir",
         "hint": "Cari bilangan yang jika dikalikan 4 hasilnya 36.",
@@ -61,9 +61,9 @@
       {
         "tanya": "Pelampung penanda jalur kapal selam dipasang setiap 8 meter mulai dari meter ke-8 hingga meter ke-40. Berapa banyak pelampung yang terpasang?",
         "opsi": [
-          "6 pelampung",
           "4 pelampung",
-          "5 pelampung"
+          "5 pelampung",
+          "6 pelampung"
         ],
         "kunci": "5 pelampung",
         "hint": "Sebutkan kelipatan 8 sampai 40: 8, 16, dan seterusnya.",
@@ -80,9 +80,9 @@
       {
         "tanya": "Di dalam botol karang tertulis, 'Jangan membuang plastik ke laut!' Kalimat tersebut termasuk jenis kalimat apa?",
         "opsi": [
-          "Kalimat larangan",
           "Kalimat berita",
-          "Kalimat tanya"
+          "Kalimat tanya",
+          "Kalimat larangan"
         ],
         "kunci": "Kalimat larangan",
         "hint": "Perhatikan kata 'jangan' di awal kalimat.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Pesan dalam botol berbunyi, 'Air laut di teluk ini sangat jernih.' Arti kata jernih pada kalimat tersebut adalah apa?",
         "opsi": [
-          "Keruh dan gelap",
+          "Asin dan dingin",
           "Bening dan bersih",
-          "Asin dan dingin"
+          "Keruh dan gelap"
         ],
         "kunci": "Bening dan bersih",
         "hint": "Bayangkan air yang membuat ikan dan karang di dasarnya terlihat jelas.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Koko menemukan potongan kata acak: 'karang - di - bersembunyi - ikan - sela'. Susunan kalimat yang paling tepat adalah yang mana?",
         "opsi": [
-          "Karang bersembunyi di sela ikan.",
+          "Ikan bersembunyi di sela karang.",
           "Di sela ikan karang bersembunyi.",
-          "Ikan bersembunyi di sela karang."
+          "Karang bersembunyi di sela ikan."
         ],
         "kunci": "Ikan bersembunyi di sela karang.",
         "hint": "Tentukan pelaku yang bisa bergerak lebih dahulu sebagai subjek kalimat.",
@@ -122,9 +122,9 @@
       {
         "tanya": "Bacalah pesan ini: 'Buih menyusuri karang selatan sejak pagi. Ia menemukan jaring tua yang tersangkut di dekat rumput laut.' Di mana jaring tua itu ditemukan?",
         "opsi": [
-          "Di dekat rumput laut",
+          "Di atas kapal selam",
           "Di pinggir pantai utara",
-          "Di atas kapal selam"
+          "Di dekat rumput laut"
         ],
         "kunci": "Di dekat rumput laut",
         "hint": "Baca kembali akhir kalimat kedua secara cermat.",
@@ -137,8 +137,8 @@
         "tanya": "Pesan botol terakhir berbunyi: 'Terumbu karang menjadi rumah ikan kecil. Karena itu, penyelam tidak boleh menginjaknya.' Pesan utama bacaan tersebut adalah apa?",
         "opsi": [
           "Ikan kecil hanya tinggal di permukaan laut yang dalam",
-          "Kita harus melindungi terumbu karang agar habitat ikan terjaga",
-          "Penyelam dilarang berenang di sekitar laut dangkal"
+          "Penyelam dilarang berenang di sekitar laut dangkal",
+          "Kita harus melindungi terumbu karang agar habitat ikan terjaga"
         ],
         "kunci": "Kita harus melindungi terumbu karang agar habitat ikan terjaga",
         "hint": "Gabungkan alasan pada kalimat pertama dengan ajakan pada kalimat kedua.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Koko guides the yellow submarine. What does the English word 'yellow' mean in Indonesian?",
         "opsi": [
+          "Kuning",
           "Merah",
-          "Hijau",
-          "Kuning"
+          "Hijau"
         ],
         "kunci": "Kuning",
         "hint": "Ingat warna kapal selam pemandu Koko di Karang Explorer.",
@@ -184,8 +184,8 @@
         "tanya": "Koko counts colorful sea creatures near the window: 'Look! There are five orange fish.' How many fish does Koko see?",
         "opsi": [
           "Four fish",
-          "Five fish",
-          "Six fish"
+          "Six fish",
+          "Five fish"
         ],
         "kunci": "Five fish",
         "hint": "Perhatikan angka dalam bahasa Inggris sebelum kata 'orange fish'.",
@@ -212,8 +212,8 @@
         "tanya": "Complete Koko's radio report from the submarine: 'The coral reef is very ... and clean.'",
         "opsi": [
           "beautiful",
-          "hungry",
-          "sleepy"
+          "sleepy",
+          "hungry"
         ],
         "kunci": "beautiful",
         "hint": "Pilih kata sifat yang cocok menggambarkan pemandangan karang.",
@@ -230,9 +230,9 @@
       {
         "tanya": "Di laboratorium bawah laut, Koko melihat ikan bernapas di dalam air. Organ pernapasan utama pada ikan adalah apa?",
         "opsi": [
-          "Paru-paru",
+          "Trakea",
           "Insang",
-          "Trakea"
+          "Paru-paru"
         ],
         "kunci": "Insang",
         "hint": "Bagian ini berada di sisi kepala ikan dan menyaring oksigen dari air.",
@@ -272,11 +272,11 @@
       {
         "tanya": "Koko mengamati penyu laut sesekali berenang naik ke permukaan air. Mengapa penyu perlu naik ke permukaan?",
         "opsi": [
-          "Untuk mencari pasir karang",
-          "Untuk menghirup udara dengan paru-paru",
-          "Untuk menghindari ikan kecil"
+          "Untuk menghindari ikan kecil",
+          "Untuk menghirup udara",
+          "Untuk mencari pasir karang"
         ],
-        "kunci": "Untuk menghirup udara dengan paru-paru",
+        "kunci": "Untuk menghirup udara",
         "hint": "Penyu adalah reptil laut yang tidak bernapas dengan insang.",
         "langkah": [
           "Penyu bernapas menggunakan paru-paru meski hidup di laut.",
@@ -320,8 +320,8 @@
         "tanya": "Koko melihat penyelam baru kesulitan memasang tali jaring pengumpul sampah. Tindakan terbaik yang dilakukan Koko adalah apa?",
         "opsi": [
           "Meninggalkannya agar belajar sendiri",
-          "Menawarkan bantuan dengan ramah",
-          "Memintanya menunggu di darat saja"
+          "Memintanya menunggu di darat saja",
+          "Menawarkan bantuan dengan ramah"
         ],
         "kunci": "Menawarkan bantuan dengan ramah",
         "hint": "Sikap peduli memperkuat persatuan dalam tim.",
@@ -334,8 +334,8 @@
         "tanya": "Di pos konservasi laut terdapat papan aturan: 'Dilarang mengambil bintang laut hidup sebagai suvenir.' Mengapa semua pengunjung wajib menaati aturan itu?",
         "opsi": [
           "Agar bintang laut hanya dilihat penjaga pos",
-          "Karena bintang laut terlalu berat dibawa",
-          "Agar kehidupan laut tetap lestari untuk semua"
+          "Agar kehidupan laut tetap lestari untuk semua",
+          "Karena bintang laut terlalu berat dibawa"
         ],
         "kunci": "Agar kehidupan laut tetap lestari untuk semua",
         "hint": "Pikirkan dampak bagi ekosistem laut jika semua orang mengambil hewan laut.",
@@ -347,9 +347,9 @@
       {
         "tanya": "Dua kelompok penyelam ingin membersihkan dua sisi karang yang berbeda, tetapi perahu hanya ada satu. Bagaimana cara menyelesaikannya?",
         "opsi": [
-          "Mengatur jadwal bergantian sesuai prioritas area",
+          "Membatalkan seluruh kegiatan bersih laut",
           "Berlomba siapa yang paling cepat naik perahu",
-          "Membatalkan seluruh kegiatan bersih laut"
+          "Mengatur jadwal bergantian sesuai prioritas area"
         ],
         "kunci": "Mengatur jadwal bergantian sesuai prioritas area",
         "hint": "Cari kesepakatan bersama agar kedua area tetap bisa dibersihkan.",
@@ -361,9 +361,9 @@
       {
         "tanya": "Seorang teman menemukan dompet tahan air milik wisatawan lain yang terjatuh di dekat dermaga. Sikap jujur dan bertanggung jawab yang harus dilakukan adalah apa?",
         "opsi": [
-          "Membagi isinya bersama teman-teman kelompok bersih pantai",
+          "Membiarkannya tergeletak di pasir hingga terbawa ombak",
           "Menyerahkannya ke pos penjaga pantai agar dikembalikan ke pemiliknya",
-          "Membiarkannya tergeletak di pasir hingga terbawa ombak"
+          "Membagi isinya bersama teman-teman kelompok bersih pantai"
         ],
         "kunci": "Menyerahkannya ke pos penjaga pantai agar dikembalikan ke pemiliknya",
         "hint": "Barang temuan bukan hak kita dan harus dikembalikan lewat tempat resmi.",

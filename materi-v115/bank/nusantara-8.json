@@ -6,8 +6,9 @@
         "tanya": "Sebuah ornamen ukiran segitiga siku-siku pada lisplang Rumah Gadang memiliki sisi miring 25 cm dan salah satu sisi siku 7 cm. Berapa sentimeter sisi siku lainnya?",
         "opsi": [
           "18 cm",
+          "20 cm",
           "24 cm",
-          "20 cm"
+          "26 cm"
         ],
         "kunci": "24 cm",
         "hint": "Gunakan teorema Pythagoras: akar(25^2 - 7^2) = akar(625 - 49).",
@@ -19,9 +20,10 @@
       {
         "tanya": "Pola banyaknya ukiran bunga pada deretan panel dinding Rumah Gadang adalah 4, 7, 10, 13, ... Berapa jumlah seluruh ukiran pada 8 panel pertama (S8)?",
         "opsi": [
-          "124 ukiran",
           "108 ukiran",
-          "116 ukiran"
+          "116 ukiran",
+          "124 ukiran",
+          "132 ukiran"
         ],
         "kunci": "116 ukiran",
         "hint": "Cari suku ke-8 dulu: U8 = 4 + 7(3) = 25, lalu S8 = (8/2) x (4 + 25).",
@@ -31,25 +33,27 @@
         ]
       },
       {
-        "tanya": "Sebuah tenda pameran budaya berbentuk limas segiempat beralas persegi bersisi 10 m dan tinggi sisi tegak segitiga 13 m. Berapa m2 luas permukaan limas (termasuk alas)?",
+        "tanya": "Sebuah tenda pameran budaya berbentuk limas segiempat beralas persegi bersisi 10 m dan tinggi sisi tegak segitiga 13 m. Berapa m² luas permukaan limas (termasuk alas)?",
         "opsi": [
-          "360 m2",
-          "260 m2",
-          "460 m2"
+          "260 m²",
+          "360 m²",
+          "460 m²",
+          "560 m²"
         ],
-        "kunci": "360 m2",
-        "hint": "Luas alas = 10 x 10 = 100 m2; luas 4 segitiga tegak = 4 x (1/2 x 10 x 13) = 260 m2.",
+        "kunci": "360 m²",
+        "hint": "Luas alas = 10 x 10 = 100 m²; luas 4 segitiga tegak = 4 x (1/2 x 10 x 13) = 260 m².",
         "langkah": [
-          "Luas alas = 100 m2 dan luas 4 sisi tegak = 4 x 65 = 260 m2.",
-          "Total luas permukaan = 100 + 260 = 360 m2."
+          "Luas alas = 100 m² dan luas 4 sisi tegak = 4 x 65 = 260 m².",
+          "Total luas permukaan = 100 + 260 = 360 m²."
         ]
       },
       {
         "tanya": "Di toko cenderamata Rumah Gadang, 2 kain songket kecil dan 3 gantungan kunci berharga Rp130.000, sedangkan 1 kain dan 3 gantungan kunci Rp80.000. Berapa harga 1 kain songket kecil?",
         "opsi": [
-          "Rp40.000",
+          "Rp70.000",
+          "Rp60.000",
           "Rp50.000",
-          "Rp60.000"
+          "Rp40.000"
         ],
         "kunci": "Rp50.000",
         "hint": "Kurangkan persamaan pertama dengan kedua untuk langsung mengeliminasi 3 gantungan kunci.",
@@ -62,8 +66,9 @@
         "tanya": "Sebuah piring hias bundar berjari-jari 21 cm memiliki busur berukir bersudut pusat 60 derajat (pi = 22/7). Berapa sentimeter panjang busur berukir tersebut?",
         "opsi": [
           "11 cm",
+          "22 cm",
           "44 cm",
-          "22 cm"
+          "55 cm"
         ],
         "kunci": "22 cm",
         "hint": "60 derajat = 1/6 lingkaran; panjang busur = 1/6 x 2 x (22/7) x 21.",
@@ -80,9 +85,10 @@
       {
         "tanya": "Pada artikel ilmiah populer tentang Tongkonan tertulis: 'Atap Tongkonan yang melengkung bak haluan perahu menjadi pengingat sejarah pelayaran nenek moyang Toraja.' Penggabungan data sejarah dan bahasa luwes ini khas teks apa?",
         "opsi": [
-          "Artikel ilmiah populer",
+          "Daftar riwayat tokoh",
           "Teks surat perjanjian hukum",
-          "Daftar belanja pasar"
+          "Daftar belanja pasar",
+          "Artikel ilmiah populer"
         ],
         "kunci": "Artikel ilmiah populer",
         "hint": "Memaparkan fakta budaya dan ilmu secara akurat namun tetap enak dibaca masyarakat umum.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Bacalah kalimat poster pameran budaya Nusantara: 'Kenali Rumah Adatmu, Cintai Identitas Bangsamu!' Kalimat tersebut memadukan unsur apa?",
         "opsi": [
+          "Ajakan persuasif",
           "Kritik pedas terhadap wisatawan",
-          "Ajakan persuasif dan penguatan rasa bangga terhadap budaya bangsa",
-          "Laporan keuangan pameran"
+          "Laporan keuangan pameran",
+          "Harga pembelian museum"
         ],
-        "kunci": "Ajakan persuasif dan penguatan rasa bangga terhadap budaya bangsa",
+        "kunci": "Ajakan persuasif",
         "hint": "Kata 'Kenali' dan 'Cintai' adalah verba persuasif yang menyentuh kebanggaan nasional.",
         "langkah": [
           "Poster budaya yang kuat memadukan gambar rumah adat autentik dan slogan singkat menggugah.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Dalam mengulas buku 'Arsitektur Vernakular Nusantara', pengulas menulis: 'Buku ini sangat direkomendasikan bagi pelajar SMP yang ingin memahami kecerdasan sains rumah adat.' Pernyataan ini merupakan bagian apa?",
         "opsi": [
-          "Identitas ISBN",
+          "Orientasi judul",
+          "Rekomendasi",
           "Sinopsis awal",
-          "Rekomendasi (saran bagi pembaca)"
+          "Identitas ISBN"
         ],
-        "kunci": "Rekomendasi (saran bagi pembaca)",
+        "kunci": "Rekomendasi",
         "hint": "Biasanya diletakkan di bagian akhir teks ulasan setelah evaluasi keunggulan dan kekurangan buku.",
         "langkah": [
           "Rekomendasi mengarahkan sasaran pembaca yang paling cocok menikmati karya tersebut.",
@@ -122,11 +130,12 @@
       {
         "tanya": "Bacalah penggalan puisi Tongkonan: 'Di bawah lengkung perahu kayu / Ratusan musim berlabuh tenang / Menjaga doa dari generasi ke generasi.' Makna lambang 'ratusan musim berlabuh tenang' adalah apa?",
         "opsi": [
-          "Ketahanan warisan budaya dan tradisi yang terjaga awet melintasi waktu",
-          "Perahu yang mogok di dermaga",
-          "Musim hujan yang terlalu pendek"
+          "Teks prosedur teknis",
+          "Musim hujan yang terlalu pendek",
+          "Ketahanan warisan budaya",
+          "Perahu yang mogok di dermaga"
         ],
-        "kunci": "Ketahanan warisan budaya dan tradisi yang terjaga awet melintasi waktu",
+        "kunci": "Ketahanan warisan budaya",
         "hint": "Puisi prismatis melambangkan perjalanan waktu panjang lewat ungkapan 'ratusan musim'.",
         "langkah": [
           "Citraan puitis tersebut menggambarkan kokohnya bangunan sekaligus kelestarian nilai budaya Toraja.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Pada pidato pembukaan Pekan Budaya SMP, pembicara mengutip pepatah Minangkabau 'Alam takambang jadi guru' (alam terkembang menjadi guru). Tujuan menyisipkan kearifan lokal dalam pidato adalah apa?",
         "opsi": [
+          "Memperkaya pesan etika pidato",
+          "Membuat siswa takut meneliti",
           "Membuat pendengar tidak mengerti maksud pidato",
-          "Memperkaya pesan etika pidato sekaligus menghormati kekayaan budaya Nusantara",
           "Mengganti bahasa Indonesia sebagai bahasa utama"
         ],
-        "kunci": "Memperkaya pesan etika pidato sekaligus menghormati kekayaan budaya Nusantara",
+        "kunci": "Memperkaya pesan etika pidato",
         "hint": "Jangan lupa menyertakan terjemahan singkat agar seluruh hadirin langsung paham maknanya.",
         "langkah": [
           "Pepatah daerah memperindah retorika pidato dan menunjukkan kedalaman wawasan budaya pembicara.",
@@ -155,11 +165,12 @@
       {
         "tanya": "Read Koko's cultural recount: 'Yesterday we visited a Honai replica at the museum. While our teacher was explaining its straw roof, my friends were sketching its round wall.' What did Koko's friends do?",
         "opsi": [
-          "They left the museum early",
           "They built a brick house",
-          "They sketched the round wooden wall of the Honai"
+          "They returned home immediately",
+          "They sketched the round wooden wall",
+          "They left the museum early"
         ],
-        "kunci": "They sketched the round wooden wall of the Honai",
+        "kunci": "They sketched the round wooden wall",
         "hint": "'Were sketching' berarti sedang membuat sketsa gambar.",
         "langkah": [
           "Dua aktivitas berlangsung bersamaan di masa lalu: guru menjelaskan sambil siswa menggambar sketsa.",
@@ -169,11 +180,12 @@
       {
         "tanya": "A foreign student asks, 'What is your opinion about traditional houses like Honai and Joglo?' Choose the most thoughtful English opinion.",
         "opsi": [
-          "I think they show brilliant eco-friendly designs adapted to local climates.",
-          "I visited Papua last week.",
-          "Honai has one wooden door."
+          "Honai has one wooden door.",
+          "I think they show brilliant eco-friendly designs adapted.",
+          "No, I painted the wall blue yesterday.",
+          "I visited Papua last week."
         ],
-        "kunci": "I think they show brilliant eco-friendly designs adapted to local climates.",
+        "kunci": "I think they show brilliant eco-friendly designs adapted.",
         "hint": "Pilih kalimat yang benar-benar menyatakan penilaian/pendapat ('I think...').",
         "langkah": [
           "'Eco-friendly designs adapted to local climates' berarti desain ramah lingkungan yang menyesuaikan iklim setempat.",
@@ -183,9 +195,10 @@
       {
         "tanya": "Compare the sizes of traditional houses: 'Rumah Betang is much ... than a single-family Honai because many families live inside it.' (lebih panjang)",
         "opsi": [
+          "more long",
+          "largest",
           "longest",
-          "longer",
-          "more long"
+          "longer"
         ],
         "kunci": "longer",
         "hint": "Bentuk perbandingan (comparative) dari kata sifat pendek 'long' diikuti 'than'.",
@@ -197,11 +210,12 @@
       {
         "tanya": "Read the cultural festival greeting card: 'Happy National Education Day! May we always honor our diverse heritage while building a bright future.' What is the occasion of this card?",
         "opsi": [
+          "National Education Day",
           "A friend's birthday",
-          "New Year's Eve",
-          "National Education Day (Hari Pendidikan Nasional)"
+          "A warning to stop writing",
+          "New Year's Eve"
         ],
-        "kunci": "National Education Day (Hari Pendidikan Nasional)",
+        "kunci": "National Education Day",
         "hint": "Baca kalimat pembuka kartu ucapan tersebut.",
         "langkah": [
           "Diverse heritage = warisan budaya yang beragam.",
@@ -211,9 +225,10 @@
       {
         "tanya": "Complete the heritage site rule: 'Visitors ... touch the ancient wooden carvings because hand oils can damage them.'",
         "opsi": [
-          "must not",
           "should to",
-          "has to"
+          "were",
+          "has to",
+          "must not"
         ],
         "kunci": "must not",
         "hint": "Larangan keras demi melindungi ukiran kayu kuno dari kerusakan.",
@@ -230,9 +245,10 @@
       {
         "tanya": "Dalam membangun rumah adat Joglo zaman dahulu, para tukang menaikkan balok kayu jati berat ke puncak tiang saka guru memakai sistem katrol majemuk (takal) bertali 4. Berapa keuntungan mekanis ideal katrol bertali 4?",
         "opsi": [
-          "1 (gaya sama dengan berat beban)",
+          "Menambah racun ke air sungai",
           "4 (gaya tarik cukup seperempat berat beban)",
-          "2"
+          "2",
+          "1 (gaya sama dengan berat beban)"
         ],
         "kunci": "4 (gaya tarik cukup seperempat berat beban)",
         "hint": "Pada sistem katrol majemuk, keuntungan mekanis ideal sama dengan jumlah tali penopang beban.",
@@ -244,11 +260,12 @@
       {
         "tanya": "Pada rumah adat Joglo yang terletak di wilayah berpotensi gempa Pulau Jawa, bagaimana prinsip mitigasi struktur bangunan tradisional dapat dipelajari arsitek modern?",
         "opsi": [
-          "Menghilangkan seluruh tiang penyangga tengah",
-          "Membuat atap jauh lebih berat dari fondasinya",
-          "Memakai sambungan lentur dan distribusi simetris beban 4 tiang saka guru peredam getaran gempa"
+          "Memakai sambungan lentur",
+          "mengurangi seluruh tiang penyangga tengah",
+          "Mengubah bambu menjadi logam besi",
+          "Membuat atap jauh lebih berat dari fondasinya"
         ],
-        "kunci": "Memakai sambungan lentur dan distribusi simetris beban 4 tiang saka guru peredam getaran gempa",
+        "kunci": "Memakai sambungan lentur",
         "hint": "Gaya getaran gempa tektonik (gelombang seismik) diredam oleh kelenturan rangka kayu dan batu umpak.",
         "langkah": [
           "Gempa tektonik terjadi akibat pelepasan energi pergeseran lempeng bumi secara tiba-tiba.",
@@ -258,11 +275,12 @@
       {
         "tanya": "Kayu jati yang menjadi tiang Joglo tersusun dari jutaan sel tumbuhan mati berdinding tebal kaya lignin (jaringan sklerenkim dan xilem tua). Apa fungsi jaringan penyokong tersebut bagi pohon jati?",
         "opsi": [
-          "Memberi kekuatan mekanis luar biasa agar batang tegak kokoh menahan beban dan angin",
+          "Menggantikan oksigen di paru-paru",
+          "Memberi kekuatan mekanis luar biasa",
           "Melakukan fotosintesis di dalam inti batang",
           "Menghasilkan buah manis"
         ],
-        "kunci": "Memberi kekuatan mekanis luar biasa agar batang tegak kokoh menahan beban dan angin",
+        "kunci": "Memberi kekuatan mekanis luar biasa",
         "hint": "Lignin membuat dinding sel kayu amat keras dan padat.",
         "langkah": [
           "Jaringan penyokong tumbuhan meliputi kolenkim (bagian muda lentur) dan sklerenkim (sel mati berdinding tebal keras).",
@@ -272,11 +290,12 @@
       {
         "tanya": "Di bengkel pengukir kayu tradisional Nusantara, pahat bermata tipis tajam mempermudah membelah serat kayu. Prinsip pesawat sederhana apa yang bekerja pada mata pahat dan kapak?",
         "opsi": [
-          "Katrol bebas",
-          "Baji (pengembangan bidang miring)",
-          "Roda berporos"
+          "Baji",
+          "Roda berporos",
+          "Sekrup ulir",
+          "Katrol bebas"
         ],
-        "kunci": "Baji (pengembangan bidang miring)",
+        "kunci": "Baji",
         "hint": "Sama seperti pisau, paku, dan kapak yang memiliki dua bidang miring bertemu pada sisi tajam.",
         "langkah": [
           "Baji memusatkan gaya dorong pada ujung tipis untuk memisahkan atau memotong benda padat.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Dalam pembuatan pewarna alami kain tenun Nusantara (seperti daun nila untuk biru dan kunyit untuk kuning), proses merendam dan menyaring ekstrak warna dari bahan alam memisahkan ampas padat dari larutan warna memakai metode apa?",
         "opsi": [
-          "Sentrifugasi magnet",
           "Sublimasi",
-          "Filtrasi (penyaringan)"
+          "Sentrifugasi magnet",
+          "Filtrasi",
+          "Dekantasi"
         ],
-        "kunci": "Filtrasi (penyaringan)",
+        "kunci": "Filtrasi",
         "hint": "Ampas daun atau rimpang kunyit tertahan di saringan kain, sedangkan cairan pewarna bening lolos.",
         "langkah": [
           "Filtrasi memisahkan padatan tak larut dari zat cair berdasarkan ukuran partikel.",
@@ -306,8 +326,9 @@
         "tanya": "Tradisi musyawarah keluarga besar di serambi Rumah Betang untuk memutuskan pembagian lahan dan penyelesaian masalah mencerminkan fungsi Pancasila sebagai apa?",
         "opsi": [
           "Kepribadian dan pandangan hidup bangsa yang berakar dari budaya Nusantara",
-          "Aturan baru yang tidak dikenal masyarakat adat",
-          "Sistem kekuasaan sepihak"
+          "Sistem kekuasaan sepihak",
+          "Mencampuradukkan tata cara ibadah semua agama",
+          "Aturan baru yang tidak dikenal masyarakat adat"
         ],
         "kunci": "Kepribadian dan pandangan hidup bangsa yang berakar dari budaya Nusantara",
         "hint": "Nilai-nilai Pancasila hidup jauh sebelum kemerdekaan melalui kearifan lokal Nusantara.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Dalam sejarah Pergerakan Nasional, setelah Kebangkitan Nasional 1908 dan Sumpah Pemuda 1928, seluruh suku bangsa dari Sumatra hingga Papua bersatu meraih kemerdekaan. Apa makna komitmen kebangsaan bagi generasi muda hari ini?",
         "opsi": [
-          "Mengutamakan kepentingan suku sendiri di atas negara",
-          "Kesetiaan menjaga keutuhan NKRI, Pancasila, UUD 1945, dan Bhinneka Tunggal Ika lewat karya nyata",
-          "Mengabaikan bahasa Indonesia dalam pergaulan nasional"
+          "Mengabaikan praktikum dan hanya menyalin hasil teman",
+          "Mengabaikan bahasa Indonesia dalam pergaulan nasional",
+          "Kesetiaan menjaga keutuhan NKRI, Pancasila, UUD 1945",
+          "Mengutamakan kepentingan suku sendiri di atas negara"
         ],
-        "kunci": "Kesetiaan menjaga keutuhan NKRI, Pancasila, UUD 1945, dan Bhinneka Tunggal Ika lewat karya nyata",
+        "kunci": "Kesetiaan menjaga keutuhan NKRI, Pancasila, UUD 1945",
         "hint": "Empat konsensus dasar kebangsaan Indonesia menjadi pegangan bersama seluruh generasi.",
         "langkah": [
           "Komitmen kebangsaan dibuktikan lewat prestasi belajar, toleransi, dan pelestarian budaya.",
@@ -333,9 +355,10 @@
       {
         "tanya": "Pemerintah daerah menerbitkan Perda Pelestarian Arsitektur Tradisional agar bangunan publik daerah tetap memuat unsur kearifan lokal seperti gonjong atau joglo. Perda Provinsi ditetapkan oleh siapa?",
         "opsi": [
-          "Kepala Desa bersama Ketua RT",
           "Presiden sendirian tanpa dewan",
-          "Gubernur bersama DPRD Provinsi"
+          "Kepala Desa bersama Ketua RT",
+          "Gubernur bersama DPRD Provinsi",
+          "Asas kebebasan melanggar aturan"
         ],
         "kunci": "Gubernur bersama DPRD Provinsi",
         "hint": "Dalam tata urutan peraturan perundang-undangan, Perda Provinsi dibuat pemerintah daerah tingkat provinsi bersama perwakilan rakyat daerah.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Di era globalisasi budaya digital, mengapa pelajar SMP perlu tetap mengutamakan bahasa Indonesia yang baik dan melestarikan bahasa daerah di samping menguasai bahasa asing?",
         "opsi": [
-          "Utamakan bahasa Indonesia, lestarikan bahasa daerah, dan kuasai bahasa asing secara seimbang",
+          "Utamakan bahasa Indonesia",
+          "Karena bahasa asing dilarang dipelajari",
           "Agar bahasa daerah segera dilupakan",
-          "Karena bahasa asing dilarang dipelajari"
+          "Mengabaikan pelajaran sekolah"
         ],
-        "kunci": "Utamakan bahasa Indonesia, lestarikan bahasa daerah, dan kuasai bahasa asing secara seimbang",
+        "kunci": "Utamakan bahasa Indonesia",
         "hint": "Ketiganya bukan saling meniadakan, melainkan saling melengkapi identitas nasional dan daya saing global.",
         "langkah": [
           "Bahasa Indonesia adalah bahasa persatuan dan bahasa negara (Pasal 36 UUD 1945).",
@@ -361,11 +385,12 @@
       {
         "tanya": "Ketika melihat tradisi gotong royong di lingkungan sekitar mulai memudar karena kesibukan gawai, inisiatif positif pemuda SMP yang sesuai semangat Sumpah Pemuda adalah apa?",
         "opsi": [
-          "Menyalahkan orang lain sambil tetap diam di kamar",
-          "Mengajak teman sebaya aktif dalam kegiatan sosial kampung, karang taruna, dan kerja bakti rutin",
-          "Membiarkan lingkungan kotor tanpa kepedulian"
+          "Membiarkan lingkungan kotor tanpa kepedulian",
+          "Mengajak teman sebaya aktif",
+          "Mengutamakan keuntungan pribadi di atas negara",
+          "Menyalahkan orang lain sambil tetap diam di kamar"
         ],
-        "kunci": "Mengajak teman sebaya aktif dalam kegiatan sosial kampung, karang taruna, dan kerja bakti rutin",
+        "kunci": "Mengajak teman sebaya aktif",
         "hint": "Pemuda menjadi penggerak menghidupkan kembali kebersamaan di lingkungan nyata.",
         "langkah": [
           "Interaksi nyata dalam gotong royong memperkuat empati dan persatuan warga.",

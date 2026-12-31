@@ -5,9 +5,10 @@
       {
         "tanya": "Kasus Jejak Angka: Umur seorang saksi 3 kali umur adiknya, dan selisih umur mereka 12 tahun. Berapa tahun umur adiknya?",
         "opsi": [
-          "4 tahun",
+          "10 tahun",
+          "8 tahun",
           "6 tahun",
-          "18 tahun"
+          "4 tahun"
         ],
         "kunci": "6 tahun",
         "hint": "Misalkan umur adik = x, maka kakak = 3x; selisih: 3x − x = 12.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Di Kota Misteri, dari 32 siswa: 20 ikut klub Sains, 18 ikut klub Detektif, dan 8 ikut keduanya. Berapa siswa yang tidak ikut kedua klub?",
         "opsi": [
+          "2 siswa",
           "4 siswa",
           "6 siswa",
-          "2 siswa"
+          "8 siswa"
         ],
         "kunci": "2 siswa",
         "hint": "Gunakan n(A ∪ B) = 20 + 18 − 8 = 30, lalu kurangkan dari 32.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Cek Alibi: Jarak rumah saksi ke museum 15 km. Jika ia bersepeda stabil 20 km/jam, berapa menit waktu tempuhnya?",
         "opsi": [
-          "45 menit",
           "30 menit",
-          "50 menit"
+          "45 menit",
+          "50 menit",
+          "55 menit"
         ],
         "kunci": "45 menit",
         "hint": "Waktu = jarak ÷ kecepatan = 15/20 = 3/4 jam; ubah ke menit (× 60).",
@@ -47,9 +50,10 @@
       {
         "tanya": "Brankas Logika terkunci persamaan 4x − 7 = 2x + 11. Berapa nilai x untuk membuka kuncinya?",
         "opsi": [
-          "7",
+          "13",
+          "11",
           "9",
-          "11"
+          "7"
         ],
         "kunci": "9",
         "hint": "Pindahkan suku bervariabel x ke kiri dan konstanta ke kanan: 4x − 2x = 11 + 7.",
@@ -62,10 +66,11 @@
         "tanya": "AC ruang arsip menurunkan suhu 2 °C tiap 15 menit dari awal 24 °C. Saat ditemukan, suhu tepat 16 °C. Berapa menit AC sudah menyala?",
         "opsi": [
           "45 menit",
+          "60 menit",
           "75 menit",
-          "60 menit (1 jam)"
+          "90 menit"
         ],
-        "kunci": "60 menit (1 jam)",
+        "kunci": "60 menit",
         "hint": "Penurunan suhu = 24 − 16 = 8 °C; banyak tahap = 8 ÷ 2 = 4 tahap.",
         "langkah": [
           "4 × 15 menit = 60 menit.",
@@ -80,9 +85,10 @@
       {
         "tanya": "Penalaran Kasus: Semua kunci brankas terbuat dari baja. Benda Z yang ditemukan Lupi terbuat dari kayu. Kesimpulan logis yang PASTI benar adalah apa?",
         "opsi": [
-          "Benda Z bukan kunci brankas",
           "Benda Z adalah kunci brankas cadangan",
-          "Semua benda baja adalah kunci brankas"
+          "Semua benda baja adalah kunci brankas",
+          "Benda Z bukan kunci brankas",
+          "Agar neraca menjadi lebih berat"
         ],
         "kunci": "Benda Z bukan kunci brankas",
         "hint": "Jika semua kunci brankas berbahan baja, bahan selain baja otomatis bukan kunci brankas.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Mengapa keterangan Saksi X bahwa 'bayangan pelaku jatuh ke arah TIMUR pada pukul 07.00 pagi' terbukti janggal secara fakta?",
         "opsi": [
+          "Agar cerita terasa menegangkan",
+          "Matahari terbit dari arah barat",
           "Pada pukul 07.00 tidak ada bayangan",
-          "Pada pukul 07.00 pagi matahari di timur sehingga bayangan jatuh ke arah barat, bukan timur",
-          "Matahari terbit dari arah barat"
+          "Pada pukul 07.00 pagi matahari di timur"
         ],
-        "kunci": "Pada pukul 07.00 pagi matahari di timur sehingga bayangan jatuh ke arah barat, bukan timur",
+        "kunci": "Pada pukul 07.00 pagi matahari di timur",
         "hint": "Ingat arah bayangan selalu berlawanan dengan sumber cahaya matahari.",
         "langkah": [
           "Ketidaksesuaian fakta alam menandakan kesaksian perlu diuji ulang.",
@@ -108,9 +115,10 @@
       {
         "tanya": "Lupi menemukan pola sandi pembalikan kata: KOTA menjadi ATOK, BUKU menjadi UKUB. Jika kata aslinya 'PETA', bagaimana bentuk sandinya?",
         "opsi": [
+          "Siapa",
+          "ATEP",
           "TAPE",
-          "ETAP",
-          "ATEP"
+          "ETAP"
         ],
         "kunci": "ATEP",
         "hint": "Balik urutan huruf P - E - T - A dari belakang ke depan.",
@@ -122,12 +130,13 @@
       {
         "tanya": "Pernyataan 'Melihat gelas terguling dan lantai basah, kemungkinan air baru saja tumpah' dalam laporan investigasi disebut apa?",
         "opsi": [
-          "Inferensi (simpulan sementara berbasis bukti)",
-          "Fakta mutlak yang disaksikan langsung",
-          "Puisi narasi"
+          "Puisi narasi",
+          "Lampiran penutup",
+          "Inferensi",
+          "Fakta mutlak yang disaksikan langsung"
         ],
-        "kunci": "Inferensi (simpulan sementara berbasis bukti)",
-        "hint": "Inferensi menarik dugaan logis dari bukti-bukti pengamatan (gelas terguling + lantai basah).",
+        "kunci": "Inferensi",
+        "hint": "Perhatikan kata 'kemungkinan' yang menandakan penarikan dugaan logis dari bukti pengamatan, bukan kejadian yang dilihat langsung.",
         "langkah": [
           "Kata 'kemungkinan' menandakan simpulan induktif yang siap diverifikasi.",
           "Membedakan observasi dan inferensi penting dalam sains."
@@ -136,9 +145,10 @@
       {
         "tanya": "Perbaikan ejaan EYD V yang tepat untuk kalimat 'Setelah di periksa dengan teliti, kunci ditemukan didalam laci' adalah apa?",
         "opsi": [
-          "Setelah di periksa dengan teliti, kunci ditemukan didalam laci.",
           "Setelah diperiksa dengan teliti, kunci ditemukan di dalam laci.",
-          "Setelah diperiksa dengan teliti, kunci di temukan didalam laci."
+          "Setelah diperiksa dengan teliti, kunci di temukan didalam laci.",
+          "Setelah di periksa dengan teliti, kunci ditemukan didalam laci.",
+          "Untuk mengetahui kadar gula darah maka agar dilakukan pemeriksaan."
         ],
         "kunci": "Setelah diperiksa dengan teliti, kunci ditemukan di dalam laci.",
         "hint": "Awalan pasif 'diperiksa' dan 'ditemukan' digabung; kata depan tempat 'di dalam' dipisah.",
@@ -157,6 +167,7 @@
         "opsi": [
           "Locker 1",
           "Locker 4",
+          "Green cap",
           "Locker 3"
         ],
         "kunci": "Locker 3",
@@ -169,9 +180,10 @@
       {
         "tanya": "Case File: Riko wears glasses with a red bag; Nanda wears glasses with a blue notebook; Tia has a blue notebook without glasses. Who borrowed the lens?",
         "opsi": [
-          "Nanda",
+          "Tia",
+          "Plastic",
           "Riko",
-          "Tia"
+          "Nanda"
         ],
         "kunci": "Nanda",
         "hint": "Check who satisfies BOTH conditions: glasses AND blue notebook.",
@@ -183,9 +195,10 @@
       {
         "tanya": "What does 'scrutinized' mean in 'Koko scrutinized the clue carefully under a bright magnifier'?",
         "opsi": [
-          "Membuang dengan cepat",
           "Memeriksa dengan sangat cermat dan teliti",
-          "Melupakan begitu saja"
+          "Cuci dengan air mendidih",
+          "Melupakan begitu saja",
+          "Membuang dengan cepat"
         ],
         "kunci": "Memeriksa dengan sangat cermat dan teliti",
         "hint": "Using a bright magnifier and 'carefully' gives a strong context clue.",
@@ -197,9 +210,10 @@
       {
         "tanya": "Choose the correct verb: 'If someone walked through the wet mud, their shoes ___ leave clear tracks.'",
         "opsi": [
+          "would",
           "was",
           "have",
-          "would"
+          "are"
         ],
         "kunci": "would",
         "hint": "Type 2 conditional ('If + past simple, S + would + base verb') tests a hypothesis.",
@@ -211,9 +225,10 @@
       {
         "tanya": "Lab Clue: 'The clear spill turned blue litmus paper red.' In chemistry, the liquid is classified as what?",
         "opsi": [
-          "An acid",
           "A base",
-          "Pure oil"
+          "Once a week",
+          "Pure oil",
+          "An acid"
         ],
         "kunci": "An acid",
         "hint": "Acids turn blue litmus paper red.",
@@ -230,8 +245,9 @@
       {
         "tanya": "Lab Forensik: Logam misteri bermassa 158 g dimasukkan ke gelas ukur berisi 40 ml air sehingga permukaan air naik ke 60 ml. Berdasarkan tabel (Al=2,7; Besi=7,9; Tembaga=8,9 g/cm³), logam apakah itu?",
         "opsi": [
-          "Aluminium (2,7 g/cm³)",
+          "Oksigen murni (O₂)",
           "Besi (7,9 g/cm³)",
+          "Aluminium (2,7 g/cm³)",
           "Tembaga (8,9 g/cm³)"
         ],
         "kunci": "Besi (7,9 g/cm³)",
@@ -244,8 +260,9 @@
       {
         "tanya": "Tiga botol bukti kehilangan label (cuka, air murni, air sabun). Sampel X tidak mengubah warna lakmus merah maupun biru. Sampel X pasti adalah apa?",
         "opsi": [
-          "Cuka (asam, pH 3)",
           "Air sabun (basa, pH 10)",
+          "Cuka (asam, pH 3)",
+          "Tenggelam ke dasar gelas",
           "Air murni (netral, pH 7)"
         ],
         "kunci": "Air murni (netral, pH 7)",
@@ -260,7 +277,8 @@
         "opsi": [
           "Kromatografi",
           "Destilasi",
-          "Sublimasi"
+          "Sublimasi",
+          "Dekantasi"
         ],
         "kunci": "Kromatografi",
         "hint": "Metode ini memisahkan campuran zat warna berdasarkan perbedaan kecepatan merambat di kertas saring.",
@@ -272,11 +290,12 @@
       {
         "tanya": "Mengapa es bukti yang diletakkan di atas nampan logam mencair jauh lebih cepat dibanding es identik di atas papan kayu pada suhu ruang yang sama?",
         "opsi": [
-          "Nampan logam memiliki suhu 100 °C sendiri",
-          "Logam menghantarkan kalor dari udara sekitar ke es jauh lebih cepat (konduktor)",
-          "Papan kayu membekukan udara"
+          "Perubahan fisika yang hilang jika ditiup",
+          "Logam menghantarkan kalor",
+          "Papan kayu membekukan udara",
+          "Nampan logam memiliki suhu 100 °C sendiri"
         ],
-        "kunci": "Logam menghantarkan kalor dari udara sekitar ke es jauh lebih cepat (konduktor)",
+        "kunci": "Logam menghantarkan kalor",
         "hint": "Konduktivitas termal logam jauh lebih tinggi dibanding kayu.",
         "langkah": [
           "Aliran kalor cepat dari lingkungan melalui logam mempercepat peleburan es.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Pada uji daun di taman kasus, bagian daun yang ditutup kertas timah tidak berubah biru tua saat ditetesi iodin, sedangkan bagian terbuka berubah biru tua. Bukti ini menunjukkan apa?",
         "opsi": [
-          "Daun tidak memerlukan cahaya untuk membuat pati",
           "Kertas timah menghasilkan gula",
-          "Fotosintesis penghasil amilum hanya terjadi pada bagian daun yang terkena cahaya matahari"
+          "Daun tidak memerlukan cahaya untuk membuat pati",
+          "Fotosintesis penghasil amilum hanya terjadi",
+          "Perubahan bentuk wujud es"
         ],
-        "kunci": "Fotosintesis penghasil amilum hanya terjadi pada bagian daun yang terkena cahaya matahari",
+        "kunci": "Fotosintesis penghasil amilum hanya terjadi",
         "hint": "Percobaan Sachs membuktikan cahaya mutlak diperlukan untuk membentuk amilum saat fotosintesis.",
         "langkah": [
           "Bagian tertutup tidak berfotosintesis sehingga uji iodin negatif.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Dalam jurnalisme sekolah, mengapa tim redaksi wajib melakukan cek silang (cover both sides) pada dua sumber berbeda sebelum menerbitkan berita?",
         "opsi": [
-          "Memastikan berita akurat, berimbang, dan tidak menyebarkan kabar keliru",
-          "Agar berita tidak pernah terbit",
-          "Hanya untuk menambah pekerjaan"
+          "Hanya untuk menambah pekerjaan",
+          "Merekamnya diam-diam sambil menunggu jatuh",
+          "Memastikan berita akurat, berimbang",
+          "Agar berita tidak pernah terbit"
         ],
-        "kunci": "Memastikan berita akurat, berimbang, dan tidak menyebarkan kabar keliru",
+        "kunci": "Memastikan berita akurat, berimbang",
         "hint": "Cek silang melindungi semua pihak dari pemberitaan sepihak.",
         "langkah": [
           "Prinsip jurnalistik jujur membangun budaya literasi sehat di sekolah.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Dalam etika sains, jika hasil percobaan di laboratorium berbeda dari hipotesis awal, sikap ilmuwan berintegritas adalah apa?",
         "opsi": [
+          "Melaporkan data apa adanya",
           "Mengubah angka di tabel agar terlihat sesuai hipotesis",
-          "Melaporkan data apa adanya dan menganalisis penyebab perbedaannya secara jujur",
+          "Merekamnya diam-diam sambil menunggu jatuh",
           "Menyalin data kelompok lain diam-diam"
         ],
-        "kunci": "Melaporkan data apa adanya dan menganalisis penyebab perbedaannya secara jujur",
+        "kunci": "Melaporkan data apa adanya",
         "hint": "Kejujuran data adalah roh utama ilmu pengetahuan.",
         "langkah": [
           "Banyak penemuan besar justru lahir dari hasil yang tak terduga dan dicatat jujur.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Mengapa mengakses atau mengambil alih akun digital orang lain tanpa izin — meski beralasan bercanda — harus ditolak tegas?",
         "opsi": [
-          "Karena hanya menghabiskan kuota",
           "Boleh saja asal tidak ketahuan",
-          "Melanggar privasi, hak orang lain, serta aturan hukum keamanan siber"
+          "Menulis komentar mengejek di unggahan itu",
+          "Karena hanya menghabiskan kuota",
+          "Melanggar privasi, hak orang lain"
         ],
-        "kunci": "Melanggar privasi, hak orang lain, serta aturan hukum keamanan siber",
+        "kunci": "Melanggar privasi, hak orang lain",
         "hint": "Peretasan akun melanggar etika digital sekaligus hukum yang berlaku.",
         "langkah": [
           "Menolak dengan tegas dan mengingatkan teman menjaga integritas dan keselamatan hukum.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Jika pengurus OSIS dan siswa lain sama-sama dikenai aturan tata tertib yang setara tanpa pilih kasih, prinsip negara hukum apa yang terwujud?",
         "opsi": [
-          "Kesamaan kedudukan di hadapan hukum (equality before the law)",
+          "Aturan tanpa penegakan",
+          "Kesamaan kedudukan di hadapan hukum",
           "Hak istimewa bagi kelompok tertentu",
-          "Aturan tanpa penegakan"
+          "Kegiatan tanpa manfaat sosial"
         ],
-        "kunci": "Kesamaan kedudukan di hadapan hukum (equality before the law)",
+        "kunci": "Kesamaan kedudukan di hadapan hukum",
         "hint": "Tidak ada seorang pun yang kebal terhadap aturan bersama.",
         "langkah": [
           "Keteladanan pengurus mematuhi aturan menumbuhkan kepercayaan seluruh siswa.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Ketika terjadi ketegangan antarkelompok saat lomba sekolah, langkah terbaik meredakan konflik adalah apa?",
         "opsi": [
-          "Memprovokasi agar semakin ricuh",
-          "Mengajak perwakilan kedua pihak berdialog tenang dengan wasit berdasarkan aturan lomba",
-          "Menyebarkan ejekan di media sosial"
+          "Menyebarkan ejekan di media sosial",
+          "Menyembunyikan gejala agar tetap jajan di kantin",
+          "Mengajak perwakilan kedua pihak berdialog tenang dengan wasit",
+          "Memprovokasi agar semakin ricuh"
         ],
-        "kunci": "Mengajak perwakilan kedua pihak berdialog tenang dengan wasit berdasarkan aturan lomba",
+        "kunci": "Mengajak perwakilan kedua pihak berdialog tenang dengan wasit",
         "hint": "Dialog berbasis aturan resmi meredakan emosi dan menjaga persatuan.",
         "langkah": [
           "Sportivitas jauh lebih penting daripada sekadar menang.",

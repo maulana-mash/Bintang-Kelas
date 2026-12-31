@@ -7,6 +7,7 @@
         "opsi": [
           "200 ml",
           "250 ml",
+          "375 ml",
           "500 ml"
         ],
         "kunci": "250 ml",
@@ -19,9 +20,10 @@
       {
         "tanya": "Koko mencatat denyut nadi seorang anak selama 15 detik sebanyak 22 kali. Berapa perkiraan denyut nadinya dalam 1 menit?",
         "opsi": [
-          "66 kali",
+          "132 kali",
           "110 kali",
-          "88 kali"
+          "88 kali",
+          "66 kali"
         ],
         "kunci": "88 kali",
         "hint": "1 menit = 60 detik, yaitu 4 kali lipat dari 15 detik.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Pecahan porsi sayur di Piring Gizi adalah 2/6. Pecahan senilai yang paling sederhana dari 2/6 adalah berapa?",
         "opsi": [
+          "1/4",
           "1/3",
-          "2/3",
-          "1/2"
+          "1/2",
+          "2/3"
         ],
         "kunci": "1/3",
         "hint": "Bagi pembilang dan penyebut dengan angka 2.",
@@ -47,9 +50,10 @@
       {
         "tanya": "Berat sekotak vitamin adalah 0,75 kg. Jika dinyatakan dalam gram, berapa berat kotak vitamin itu?",
         "opsi": [
-          "75 gram",
+          "2.100 gram",
+          "1.425 gram",
           "750 gram",
-          "7.500 gram"
+          "75 gram"
         ],
         "kunci": "750 gram",
         "hint": "Kalikan kilogram dengan 1.000 untuk mengubah ke gram.",
@@ -61,9 +65,10 @@
       {
         "tanya": "Ruang periksa Klinik Bintang berbentuk persegi panjang dengan panjang 6 m dan lebar 4 m. Berapa luas lantainya?",
         "opsi": [
-          "20 m²",
           "10 m²",
-          "24 m²"
+          "20 m²",
+          "24 m²",
+          "28 m²"
         ],
         "kunci": "24 m²",
         "hint": "Luas persegi panjang dihitung dengan panjang kali lebar.",
@@ -80,9 +85,10 @@
       {
         "tanya": "Bacalah petunjuk P3K: '1) Cuci luka dengan air mengalir. 2) Keringkan dengan kasa bersih. 3) Tutup dengan plester.' Mengapa langkah 1 harus dilakukan lebih dulu?",
         "opsi": [
-          "Membersihkan kotoran sebelum luka ditutup",
+          "Supaya luka tidak terlihat",
           "Agar plester menjadi basah",
-          "Supaya luka tidak terlihat"
+          "Membersihkan kotoran sebelum luka ditutup",
+          "Susu berubah menjadi air tawar jernih"
         ],
         "kunci": "Membersihkan kotoran sebelum luka ditutup",
         "hint": "Menutup luka kotor dapat memerangkap kuman di dalamnya.",
@@ -94,9 +100,10 @@
       {
         "tanya": "Dalam kalimat 'Dugi memeriksa suhu tubuh pasien menggunakan termometer digital', kata 'termometer digital' menduduki fungsi kalimat sebagai apa?",
         "opsi": [
+          "Predikat",
+          "Keterangan",
           "Subjek",
-          "Keterangan alat",
-          "Predikat"
+          "Keterangan alat"
         ],
         "kunci": "Keterangan alat",
         "hint": "Perhatikan kata 'menggunakan' yang menjelaskan alat pelaksanaan tindakan.",
@@ -108,9 +115,10 @@
       {
         "tanya": "Manakah kalimat efektif yang tidak bertele-tele untuk brosur Klinik Bintang?",
         "opsi": [
+          "Para pasien diminta duduk dengan tertib.",
           "Para pasien-pasien semuanya diminta duduk tertib.",
-          "Semua para pasien-pasien harap duduk dengan sangat tertib sekali.",
-          "Para pasien diminta duduk dengan tertib."
+          "Astronot-astronot itu semua bersalaman.",
+          "Semua para pasien-pasien harap duduk dengan sangat tertib sekali."
         ],
         "kunci": "Para pasien diminta duduk dengan tertib.",
         "hint": "Hindari pengulangan kata jamak seperti 'para' dan kata ulang bersamaan.",
@@ -122,8 +130,9 @@
       {
         "tanya": "Makna imbuhan me-kan pada kata 'menyehatkan' dalam kalimat 'Olahraga pagi menyehatkan tubuh' adalah apa?",
         "opsi": [
-          "Membuat menjadi sehat",
           "Sedang sakit keras",
+          "Membuat menjadi sehat",
+          "Menyatakan pertanyaan",
           "Berasal dari tempat sehat"
         ],
         "kunci": "Membuat menjadi sehat",
@@ -138,7 +147,8 @@
         "opsi": [
           "Daftar pustaka",
           "Paragraf pembuka",
-          "Catatan kaki"
+          "Catatan kaki",
+          "Mengurangi kejelasan bacaan"
         ],
         "kunci": "Paragraf pembuka",
         "hint": "Bagian paling atas tulisan bertugas memperkenalkan tema kepada pembaca.",
@@ -155,8 +165,9 @@
       {
         "tanya": "Baca catatan klinik: 'Sari drinks eight glasses of water every day and eats vegetables.' Apa kebiasaan sehat Sari?",
         "opsi": [
-          "Minum soda dan makan permen",
+          "Inside dark plastic boxes",
           "Tidur sepanjang siang",
+          "Minum soda dan makan permen",
           "Minum delapan gelas air dan makan sayur"
         ],
         "kunci": "Minum delapan gelas air dan makan sayur",
@@ -170,8 +181,9 @@
         "tanya": "Lengkapi kalimat: 'Yesterday, Koko ___ to the clinic with Dugi.' Bentuk lampau dari 'go' adalah apa?",
         "opsi": [
           "Went",
-          "Goes",
-          "Going"
+          "Going",
+          "Wents",
+          "Goes"
         ],
         "kunci": "Went",
         "hint": "Kata 'yesterday' menandakan kejadian sudah berlalu (Simple Past).",
@@ -183,9 +195,10 @@
       {
         "tanya": "Apa arti ungkapan 'Wash fruits before eating them' pada poster Pos Gizi?",
         "opsi": [
+          "Simpan buah di bawah meja",
           "Kupas piring sebelum makan",
-          "Cuci buah sebelum memakannya",
-          "Simpan buah di bawah meja"
+          "Meminta seluruh melon gratis",
+          "Cuci buah sebelum memakannya"
         ],
         "kunci": "Cuci buah sebelum memakannya",
         "hint": "Perhatikan kata 'before' (sebelum) dan 'eating' (memakan).",
@@ -197,8 +210,9 @@
       {
         "tanya": "Pasien berkata: 'My forehead feels very hot.' Alat apa yang paling tepat digunakan Dugi?",
         "opsi": [
-          "Compass",
           "Microscope",
+          "Shorter",
+          "Compass",
           "Thermometer"
         ],
         "kunci": "Thermometer",
@@ -213,6 +227,7 @@
         "opsi": [
           "Apples are healthier than candies.",
           "Apples are healthyest than candies.",
+          "No, it is a yellow pencil.",
           "Apples is more healthy candies."
         ],
         "kunci": "Apples are healthier than candies.",
@@ -230,9 +245,10 @@
       {
         "tanya": "Bagian mata yang berfungsi mengatur banyak sedikitnya cahaya yang masuk ke dalam bola mata adalah apa?",
         "opsi": [
-          "Daun telinga",
           "Pupil",
-          "Gendang telinga"
+          "Gendang telinga",
+          "Daun telinga",
+          "Putik"
         ],
         "kunci": "Pupil",
         "hint": "Titik hitam di tengah mata ini mengecil saat terang dan melebar saat gelap.",
@@ -244,9 +260,10 @@
       {
         "tanya": "Gendang telinga di dalam telinga berfungsi menangkap getaran suara dan meneruskannya ke bagian mana?",
         "opsi": [
-          "Pembuluh jari",
+          "Saluran Eustachius",
+          "Tulang-tulang pendengaran",
           "Otot betis",
-          "Tulang-tulang pendengaran"
+          "Pembuluh jari"
         ],
         "kunci": "Tulang-tulang pendengaran",
         "hint": "Di balik gendang telinga terdapat tiga tulang kecil (martil, landasan, sanggurdi).",
@@ -258,8 +275,9 @@
       {
         "tanya": "Mengapa makanan berlemak sehat seperti alpukat dan kacang tetap dibutuhkan dalam jumlah wajar?",
         "opsi": [
-          "Cadangan energi dan bantu serap vitamin",
           "Menggantikan seluruh air minum",
+          "Air laut di bawah kapal membeku",
+          "Cadangan energi dan bantu serap vitamin",
           "Membuat tulang menjadi lunak"
         ],
         "kunci": "Cadangan energi dan bantu serap vitamin",
@@ -272,11 +290,12 @@
       {
         "tanya": "Ketika kulit lutut tergores kecil, bagian darah yang membantu menutup luka agar perdarahan berhenti adalah apa?",
         "opsi": [
-          "Keringat",
-          "Keping darah (trombosit)",
-          "Lendir hidung"
+          "Lendir hidung",
+          "Keping darah",
+          "Jari tangan",
+          "Keringat"
         ],
-        "kunci": "Keping darah (trombosit)",
+        "kunci": "Keping darah",
         "hint": "Komponen darah ini memicu proses pembekuan darah di luka.",
         "langkah": [
           "Trombosit membantu membentuk benang fibrin penutup luka.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Nyamuk Aedes aegypti dapat menularkan demam berdarah. Cara pencegahan 3M yang benar adalah apa?",
         "opsi": [
-          "Menyiram, menyapu, dan mengecat",
           "Membakar, menumpuk, dan membiarkan",
-          "Menguras, menutup, dan mengubur/mendaur ulang"
+          "Menyiram, menyapu, dan mengecat",
+          "Menghindari mandi saat berkeringat",
+          "Menguras, menutup, dan mengubur ulang"
         ],
-        "kunci": "Menguras, menutup, dan mengubur/mendaur ulang",
+        "kunci": "Menguras, menutup, dan mengubur ulang",
         "hint": "Fokus 3M adalah memutus tempat genangan air tempat jentik berkembang.",
         "langkah": [
           "Menguras bak air, menutup penampungan, dan mendaur ulang barang penampung hujan mencegah jentik nyamuk.",
@@ -305,9 +325,10 @@
       {
         "tanya": "Di ruang UKS sekolah, obat P3K disediakan bersama. Jika persediaan plester hampir habis, sikap bertanggung jawab adalah apa?",
         "opsi": [
-          "Memberi tahu guru pembina UKS",
+          "Menyalahkan satu teman secara sepihak",
+          "Membiarkan teman kehabisan",
           "Menyembunyikan kotak P3K",
-          "Membiarkan teman kehabisan"
+          "Memberi tahu guru pembina UKS"
         ],
         "kunci": "Memberi tahu guru pembina UKS",
         "hint": "Melapor lebih awal memastikan stok segera diisi kembali.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Saat melakukan kerja bakti membersihkan selokan lingkungan agar bebas jentik nyamuk, manfaat utama gotong royong adalah apa?",
         "opsi": [
-          "Hanya satu orang yang kelelahan",
-          "Pekerjaan berat jadi ringan dan cepat selesai",
-          "Warga jadi saling menjauh"
+          "Pekerjaan berat jadi ringan",
+          "Warga jadi saling menjauh",
+          "Mengurangi hasil panen sawah",
+          "Hanya satu orang yang kelelahan"
         ],
-        "kunci": "Pekerjaan berat jadi ringan dan cepat selesai",
+        "kunci": "Pekerjaan berat jadi ringan",
         "hint": "Bekerja bersama mempercepat hasil sekaligus mempererat kerukunan.",
         "langkah": [
           "Gotong royong meringankan beban dan menumbuhkan kebersamaan.",
@@ -333,9 +355,10 @@
       {
         "tanya": "Temanmu memiliki alergi kacang sehingga tidak bisa makan camilan kacang di kelas. Sikap menghargai keragaman kondisi teman adalah apa?",
         "opsi": [
-          "Memaksanya tetap makan kacang",
           "Mengejek alerginya",
-          "Menyediakan pilihan camilan buah yang aman"
+          "Menyediakan pilihan camilan buah yang aman",
+          "Memarahinya di depan seluruh kelas",
+          "Memaksanya tetap makan kacang"
         ],
         "kunci": "Menyediakan pilihan camilan buah yang aman",
         "hint": "Alergi makanan bisa berbahaya bagi kesehatan teman.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Hak setiap anak di bidang kesehatan antara lain mendapat makanan bergizi. Apa kewajiban anak yang seimbang dengan hak tersebut?",
         "opsi": [
-          "Menghabiskan makanan sehat dan menjaga kebersihan diri",
-          "Membuang sayur ke tempat sampah",
-          "Jajan sembarangan setiap saat"
+          "Menghabiskan makanan sehat",
+          "Menebang semua pohon peneduh jalan",
+          "Jajan sembarangan setiap saat",
+          "Membuang sayur ke tempat sampah"
         ],
-        "kunci": "Menghabiskan makanan sehat dan menjaga kebersihan diri",
+        "kunci": "Menghabiskan makanan sehat",
         "hint": "Hak selalu berjalan beriringan dengan kewajiban.",
         "langkah": [
           "Menjaga pola makan sehat dan kebersihan diri adalah wujud tanggung jawab atas tubuh sendiri.",
@@ -361,6 +385,7 @@
       {
         "tanya": "Bila mendengar kabar berantai yang menakutkan soal suatu makanan tanpa sumber jelas, sikap bijak adalah apa?",
         "opsi": [
+          "Menambah-nambahi cerita agar makin menyeramkan",
           "Langsung menyebarkannya ke semua grup",
           "Memeriksa kebenarannya ke guru atau sumber medis resmi",
           "Mempercayainya tanpa berpikir"

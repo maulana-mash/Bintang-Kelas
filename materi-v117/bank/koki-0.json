@@ -6,8 +6,8 @@
         "tanya": "Cici menaruh 4 stroberi di kue pertama dan 3 stroberi di kue kedua di Pasar Takaran. Berapa jumlah semua stroberi?",
         "opsi": [
           "6 stroberi",
-          "8 stroberi",
-          "7 stroberi"
+          "7 stroberi",
+          "8 stroberi"
         ],
         "kunci": "7 stroberi",
         "hint": "Hitung 4 lalu lanjutkan 3 langkah ke atas.",
@@ -19,8 +19,8 @@
       {
         "tanya": "Di loyang Dapur Nusantara ada 8 kue donat. Sebanyak 3 donat dibagikan kepada teman. Berapa donat tersisa?",
         "opsi": [
-          "5 donat",
           "4 donat",
+          "5 donat",
           "6 donat"
         ],
         "kunci": "5 donat",
@@ -33,8 +33,8 @@
       {
         "tanya": "Sebuah semangka bundar dipotong Cici tepat di tengah menjadi dua potongan sama besar. Ada berapa potong semangka?",
         "opsi": [
-          "4 potong",
           "2 potong",
+          "4 potong",
           "5 potong"
         ],
         "kunci": "2 potong",
@@ -94,9 +94,9 @@
       {
         "tanya": "Alat dapur yang digunakan Cici untuk meminum sup hangat adalah apa?",
         "opsi": [
+          "Sendok",
           "Sapu",
-          "Pensil",
-          "Sendok"
+          "Pensil"
         ],
         "kunci": "Sendok",
         "hint": "Kita memakai alat cekung kecil ini saat makan sup.",
@@ -108,8 +108,8 @@
       {
         "tanya": "Jika diucapkan pelan, kata ROTI terdiri atas berapa suku kata?",
         "opsi": [
-          "2 suku kata",
           "1 suku kata",
+          "2 suku kata",
           "3 suku kata"
         ],
         "kunci": "2 suku kata",
@@ -123,8 +123,8 @@
         "tanya": "Rasa gula pasir dan madu di Dapur Nusantara terasa bagaimana di lidah?",
         "opsi": [
           "Pahit",
-          "Manis",
-          "Pedas"
+          "Pedas",
+          "Manis"
         ],
         "kunci": "Manis",
         "hint": "Bayangkan rasa kue atau teh yang diberi madu.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Bunyi akhiran kata NASI terdengar paling mirip dengan nama hewan yang mana?",
         "opsi": [
-          "Batu",
+          "Sapi",
           "Kue",
-          "Sapi"
+          "Batu"
         ],
         "kunci": "Sapi",
         "hint": "Dengarkan bunyi akhir -i pada ujung kata.",
@@ -156,8 +156,8 @@
         "tanya": "Di Dapur Fermentasi, Cici memegang segelas susu putih. Dalam bahasa Inggris, susu disebut apa?",
         "opsi": [
           "Milk",
-          "Soup",
-          "Rice"
+          "Rice",
+          "Soup"
         ],
         "kunci": "Milk",
         "hint": "Minuman putih hangat untuk sarapan ini pendek namanya.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Sepotong roti tawar di meja dapur dalam bahasa Inggris disebut apa?",
         "opsi": [
+          "Plate",
           "Spoon",
-          "Bread",
-          "Plate"
+          "Bread"
         ],
         "kunci": "Bread",
         "hint": "Makanan panggang dari tepung gandum ini sering dimakan pagi hari.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Cici memetik jeruk segar berwarna oranye. Kata bahasa Inggris untuk buah jeruk adalah apa?",
         "opsi": [
+          "Orange",
           "Grape",
-          "Mango",
-          "Orange"
+          "Mango"
         ],
         "kunci": "Orange",
         "hint": "Nama buah ini sama dengan nama warnanya.",
@@ -197,9 +197,9 @@
       {
         "tanya": "Saat lapar sebelum makan siang, kata bahasa Inggris untuk lapar adalah apa?",
         "opsi": [
-          "Hungry",
           "Cold",
-          "Tall"
+          "Tall",
+          "Hungry"
         ],
         "kunci": "Hungry",
         "hint": "Cari kata yang menggambarkan perut ingin makan.",
@@ -211,8 +211,8 @@
       {
         "tanya": "Piring bundar tempat menaruh nasi dan sayur dalam bahasa Inggris disebut apa?",
         "opsi": [
-          "Cup",
           "Plate",
+          "Cup",
           "Fork"
         ],
         "kunci": "Plate",
@@ -230,9 +230,9 @@
       {
         "tanya": "Ketika es batu dibiarkan di piring terbuka di Oven Perubahan Wujud, es perlahan berubah menjadi air. Peristiwa itu disebut apa?",
         "opsi": [
+          "Mencair",
           "Membeku",
-          "Hilang",
-          "Mencair"
+          "Hilang"
         ],
         "kunci": "Mencair",
         "hint": "Es padat berubah menjadi cair karena terkena udara hangat.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Rempah kunyit dari Kebun Rempah membuat nasi kuning menjadi berwarna apa secara alami?",
         "opsi": [
-          "Kuning cerah",
           "Biru tua",
-          "Hitam pekat"
+          "Hitam pekat",
+          "Kuning cerah"
         ],
         "kunci": "Kuning cerah",
         "hint": "Ingat warna nasi tumpeng kuning Nusantara.",
@@ -258,9 +258,9 @@
       {
         "tanya": "Saat merebus air di panci hingga mendidih, terlihat asap putih tipis naik ke atas. Itu adalah air yang berubah menjadi apa?",
         "opsi": [
-          "Pasir halus",
           "Uap air",
-          "Batu kecil"
+          "Batu kecil",
+          "Pasir halus"
         ],
         "kunci": "Uap air",
         "hint": "Air cair yang dipanaskan berubah menjadi gas.",
@@ -273,8 +273,8 @@
         "tanya": "Mentega yang masih dingin dari kulkas terasa padat, tetapi saat ditaruh di wajan hangat menjadi bagaimana?",
         "opsi": [
           "Menjadi batu keras",
-          "Berubah menjadi es",
-          "Meleleh cair"
+          "Meleleh cair",
+          "Berubah menjadi es"
         ],
         "kunci": "Meleleh cair",
         "hint": "Panas membuat benda padat tertentu melunak lalu mencair.",
@@ -286,9 +286,9 @@
       {
         "tanya": "Sebelum membantu Cici memotong buah di dapur, bahan makanan buah dan sayur perlu diapakan dulu?",
         "opsi": [
+          "Dibiarkan berdebu",
           "Dicuci dengan air bersih",
-          "Ditaruh di lantai",
-          "Dibiarkan berdebu"
+          "Ditaruh di lantai"
         ],
         "kunci": "Dicuci dengan air bersih",
         "hint": "Air bersih membuang tanah dan kotoran yang menempel di kulit buah.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Di Meja Pesta Gizi, Cici mengingatkan agar mengambil nasi dan lauk secukupnya. Mengapa kita sebaiknya tidak mengambil berlebihan lalu dibuang?",
         "opsi": [
-          "Supaya piring terlihat kosong saja",
-          "Menghargai makanan dan kerja keras petani",
-          "Agar teman tidak kebagian"
+          "Agar teman tidak kebagian",
+          "Menghargai makanan",
+          "Supaya piring terlihat kosong saja"
         ],
-        "kunci": "Menghargai makanan dan kerja keras petani",
+        "kunci": "Menghargai makanan",
         "hint": "Banyak orang bekerja keras menanam dan memasak makanan kita.",
         "langkah": [
           "Mengambil secukupnya mencegah pemborosan makanan.",
@@ -319,8 +319,8 @@
       {
         "tanya": "Sebelum mulai makan bersama keluarga di meja makan, kebiasaan sopan apa yang dilakukan?",
         "opsi": [
-          "Langsung berebut lauk",
           "Berbicara sambil mulut penuh",
+          "Langsung berebut lauk",
           "Berdoa dan mencuci tangan"
         ],
         "kunci": "Berdoa dan mencuci tangan",
@@ -333,11 +333,11 @@
       {
         "tanya": "Jika temanmu menyukai makanan daerah yang berbeda dari makanan favoritmu, sikap yang baik adalah apa?",
         "opsi": [
-          "Menghormati seleranya dan mau mengenal masakan Nusantara",
           "Mengejek makanannya",
+          "Menghormati seleranya",
           "Melarangnya makan di dekatmu"
         ],
-        "kunci": "Menghormati seleranya dan mau mengenal masakan Nusantara",
+        "kunci": "Menghormati seleranya",
         "hint": "Indonesia kaya ragam kuliner dari Sabang sampai Merauke.",
         "langkah": [
           "Menghargai selera makan teman menumbuhkan sikap toleransi.",
@@ -348,8 +348,8 @@
         "tanya": "Sesudah selesai makan di rumah, bantuan kecil apa yang bisa kita lakukan untuk orang tua?",
         "opsi": [
           "Meninggalkan sisa makanan di sofa",
-          "Membawa piring kotor ke tempat cuci piring",
-          "Membuang sendok ke halaman"
+          "Membuang sendok ke halaman",
+          "Membawa piring kotor ke tempat cuci piring"
         ],
         "kunci": "Membawa piring kotor ke tempat cuci piring",
         "hint": "Membantu membereskan alat makan sendiri melatih kemandirian.",
@@ -361,9 +361,9 @@
       {
         "tanya": "Saat memasak di dapur dekat kompor panas, aturan keselamatan bersama yang wajib dipatuhi anak adalah apa?",
         "opsi": [
-          "Menyentuh panci panas sendirian",
+          "Memasak hanya bersama pendampingan orang dewasa",
           "Berlari-lari di dekat kompor",
-          "Memasak hanya bersama pendampingan orang dewasa"
+          "Menyentuh panci panas sendirian"
         ],
         "kunci": "Memasak hanya bersama pendampingan orang dewasa",
         "hint": "Keselamatan di dapur sangat penting agar tidak terkena panas atau pisau.",

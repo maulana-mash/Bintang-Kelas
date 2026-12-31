@@ -6,8 +6,9 @@
         "tanya": "Perbandingan volume air putih dan sari jeruk murni untuk minuman sehat adalah 3 : 2. Jika total minuman 500 ml, berapa ml sari jeruknya?",
         "opsi": [
           "200 ml",
+          "250 ml",
           "300 ml",
-          "250 ml"
+          "350 ml"
         ],
         "kunci": "200 ml",
         "hint": "Jumlah perbandingan 3 + 2 = 5 bagian; sari jeruk mendapat 2 bagian.",
@@ -20,8 +21,9 @@
         "tanya": "Dugi menabung uang jajan sehat Rp4.500 per hari selama 12 hari untuk membeli kotak P3K kelas. Berapa total tabungannya?",
         "opsi": [
           "Rp48.000",
+          "Rp52.000",
           "Rp54.000",
-          "Rp52.000"
+          "Rp56.000"
         ],
         "kunci": "Rp54.000",
         "hint": "Kalikan 4.500 dengan 10 lalu tambah 4.500 × 2.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Sebuah tangki air bersih Klinik Bintang berbentuk kubus dengan panjang rusuk 10 dm. Berapa liter kapasitas penuh tangki tersebut?",
         "opsi": [
-          "100 liter",
+          "1.200 liter",
+          "1.000 liter",
           "300 liter",
-          "1.000 liter"
+          "100 liter"
         ],
         "kunci": "1.000 liter",
         "hint": "Volume kubus = s × s × s, dan 1 dm³ = 1 liter.",
@@ -47,9 +50,10 @@
       {
         "tanya": "Jumlah kunjungan pasien sehat selama 6 hari berturut-turut: 18, 22, 20, 24, 20, 22. Berapa median (nilai tengah) data tersebut?",
         "opsi": [
-          "21",
           "20",
-          "22"
+          "21",
+          "22",
+          "23"
         ],
         "kunci": "21",
         "hint": "Urutkan keenam bilangan dari kecil ke besar lalu rata-ratakan dua angka tengah.",
@@ -61,6 +65,7 @@
       {
         "tanya": "Harga sebotol sabun cuci tangan Rp25.000 mendapat diskon 20% saat pekan hidup bersih. Berapa harga yang harus dibayar?",
         "opsi": [
+          "Rp24.000",
           "Rp22.000",
           "Rp20.000",
           "Rp18.000"
@@ -80,9 +85,10 @@
       {
         "tanya": "Bacalah teks: 'Imunisasi melatih sistem kekebalan mengenali kuman sebelum infeksi berat terjadi.' Informasi tersurat dari kalimat itu adalah apa?",
         "opsi": [
+          "Imunisasi melatih kekebalan tubuh mengenali kuman lebih awal",
           "Imunisasi menggantikan kebutuhan makan harian",
           "Kuman tidak pernah ada di lingkungan",
-          "Imunisasi melatih kekebalan tubuh mengenali kuman lebih awal"
+          "Hutan hujan tropis hanya ditumbuhi kaktus berduri"
         ],
         "kunci": "Imunisasi melatih kekebalan tubuh mengenali kuman lebih awal",
         "hint": "Informasi tersurat tertulis langsung pada kalimat bacaan.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Manakah kalimat yang paling tepat sebagai penutup pidato persuasif tentang kebersihan kantin sekolah?",
         "opsi": [
-          "Mari kita mulai dari diri sendiri dengan membuang sampah pada tempatnya agar kantin selalu sehat.",
-          "Demikian daftar harga makanan di kantin hari ini.",
-          "Kantin itu berwarna kuning dan memiliki empat jendela."
+          "Kantin itu berwarna kuning dan memiliki empat jendela.",
+          "Mari kita mulai.",
+          "Astronot-astronot itu semua bersalaman.",
+          "Demikian daftar harga makanan di kantin hari ini."
         ],
-        "kunci": "Mari kita mulai dari diri sendiri dengan membuang sampah pada tempatnya agar kantin selalu sehat.",
+        "kunci": "Mari kita mulai.",
         "hint": "Penutup pidato persuasif berisi ajakan nyata yang menggugah pendengar.",
         "langkah": [
           "Kata 'mari' dan alasan yang jelas mengajak audiens bertindak.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Pada kalimat 'Meski cuaca sering berubah, daya tahan tubuh tetap terjaga jika asupan gizi seimbang', kata 'meski' berfungsi sebagai konjungsi apa?",
         "opsi": [
+          "Predikat",
+          "Konsesif",
           "Penjumlahan",
-          "Konsesif (pertentangan syarat)",
           "Urutan waktu"
         ],
-        "kunci": "Konsesif (pertentangan syarat)",
+        "kunci": "Konsesif",
         "hint": "Kata 'meski' menunjukkan suatu keadaan tetap terjadi walau ada hambatan.",
         "langkah": [
           "Konjungsi konsesif (meski, walaupun) menyatakan keadaan yang berlawanan namun tidak menghalangi hasil.",
@@ -122,9 +130,10 @@
       {
         "tanya": "Perhatikan ejaan kata serapan medis berikut. Mana yang seluruhnya baku menurut EYD V?",
         "opsi": [
-          "Diagnosa, resiko, dan aktifitas",
           "Diagnosis, resiko, dan aktifitas",
-          "Diagnosis, risiko, dan aktivitas"
+          "Disain, projek, dan pondasi",
+          "Diagnosis, risiko, dan aktivitas",
+          "Diagnosa, resiko, dan aktifitas"
         ],
         "kunci": "Diagnosis, risiko, dan aktivitas",
         "hint": "Periksa huruf i pada risiko, v pada aktivitas, dan -is pada diagnosis.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Sebuah teks laporan pengamatan kantin sehat memuat waktu, lokasi, objek amatan, hasil, dan simpulan. Tujuan utama teks laporan itu adalah apa?",
         "opsi": [
-          "Menyajikan fakta hasil pengamatan secara objektif",
+          "Mengarang cerita fiksi bebas",
           "Menghibur pembaca dengan kisah fantasi",
-          "Menjual produk minuman manis"
+          "Menjual produk minuman manis",
+          "Menyajikan fakta hasil pengamatan"
         ],
-        "kunci": "Menyajikan fakta hasil pengamatan secara objektif",
+        "kunci": "Menyajikan fakta hasil pengamatan",
         "hint": "Laporan pengamatan berlandaskan data nyata yang diamati langsung.",
         "langkah": [
           "Tujuannya menyampaikan informasi faktual dan objektif.",
@@ -155,9 +165,10 @@
       {
         "tanya": "Read the text: 'Balanced nutrition consists of carbohydrates, proteins, vitamins, minerals, and enough water.' Which item is NOT mentioned?",
         "opsi": [
-          "Proteins",
           "Artificial coloring",
-          "Minerals"
+          "Minerals",
+          "Proteins",
+          "Diving cameras"
         ],
         "kunci": "Artificial coloring",
         "hint": "Check each word carefully against the sentence.",
@@ -169,9 +180,10 @@
       {
         "tanya": "Choose the best connector: 'Dugi reminded the students to wash their hands ___ germs can spread quickly.'",
         "opsi": [
-          "although",
+          "because",
           "or",
-          "because"
+          "however",
+          "although"
         ],
         "kunci": "because",
         "hint": "The second clause explains the reason for washing hands.",
@@ -183,9 +195,10 @@
       {
         "tanya": "What is the correct passive form of 'The nurse checks the patient's temperature'?",
         "opsi": [
-          "The patient's temperature is checked by the nurse.",
           "The patient's temperature checks the nurse.",
-          "The patient's temperature was check by the nurse."
+          "The patient's temperature was check by the nurse.",
+          "The orangutan is smarter of all forest.",
+          "The patient's temperature is checked by the nurse."
         ],
         "kunci": "The patient's temperature is checked by the nurse.",
         "hint": "Simple present passive uses 'is/are + past participle (Verb 3)'.",
@@ -197,9 +210,10 @@
       {
         "tanya": "In a first-aid guide: 'Press the clean cloth gently on the wound for five minutes.' What does 'gently' mean?",
         "opsi": [
+          "Energi yang harus dicuci dengan sabun",
           "Dengan sangat keras dan cepat",
-          "Dengan lembut dan tidak kasar",
-          "Tanpa menyentuh sama sekali"
+          "Tanpa menyentuh sama sekali",
+          "Dengan lembut dan tidak kasar"
         ],
         "kunci": "Dengan lembut dan tidak kasar",
         "hint": "'Gentle' describes soft, careful action.",
@@ -211,9 +225,10 @@
       {
         "tanya": "Read the dialogue: A: 'Why did Lina stay home?' B: 'She caught a fever last night.' When did Lina start having a fever?",
         "opsi": [
+          "Tadi malam",
+          "Memandu sendiri",
           "Besok pagi",
-          "Minggu depan",
-          "Tadi malam"
+          "Minggu depan"
         ],
         "kunci": "Tadi malam",
         "hint": "Look at the time expression 'last night'.",
@@ -230,11 +245,12 @@
       {
         "tanya": "Saat masa pubertas, tubuh anak mengalami perubahan fisik alami dan kelenjar keringat menjadi lebih aktif. Cara menjaga kebersihan tubuh yang tepat adalah apa?",
         "opsi": [
-          "Mandi teratur dua kali sehari dan mengganti pakaian bersih",
           "Menghindari mandi saat berkeringat",
-          "Memakai baju olahraga yang sama berhari-hari"
+          "Menyerap api secara langsung",
+          "Memakai baju olahraga yang sama berhari-hari",
+          "Mandi teratur dua kali sehari"
         ],
-        "kunci": "Mandi teratur dua kali sehari dan mengganti pakaian bersih",
+        "kunci": "Mandi teratur dua kali sehari",
         "hint": "Keringat bercampur bakteri dapat memicu bau badan dan gangguan kulit.",
         "langkah": [
           "Mandi rutin dengan sabun dan memakai pakaian bersih menjaga kesehatan kulit.",
@@ -244,11 +260,12 @@
       {
         "tanya": "Vaksinasi bekerja membantu tubuh membentuk kekebalan spesifik dengan cara apa?",
         "opsi": [
-          "Mengganti seluruh darah di tubuh",
-          "Merangsang sistem imun membuat antibodi terhadap kuman tertentu",
-          "Mengubah tulang menjadi logam"
+          "Merangsang sistem imun membuat antibodi",
+          "Mengubah tulang menjadi logam",
+          "Mengubah air hujan menjadi asap",
+          "Mengganti seluruh darah di tubuh"
         ],
-        "kunci": "Merangsang sistem imun membuat antibodi terhadap kuman tertentu",
+        "kunci": "Merangsang sistem imun membuat antibodi",
         "hint": "Vaksin memperkenalkan bagian kuman yang sudah dilemahkan/dinonaktifkan.",
         "langkah": [
           "Sistem imun belajar membentuk antibodi sehingga siap melawan infeksi asli.",
@@ -258,9 +275,10 @@
       {
         "tanya": "Dalam peredaran darah kecil (pulmonalis), darah mengalir dari jantung ke organ mana lalu kembali ke jantung?",
         "opsi": [
+          "Trakea",
+          "Paru-paru",
           "Telapak kaki",
-          "Jari tangan",
-          "Paru-paru"
+          "Jari tangan"
         ],
         "kunci": "Paru-paru",
         "hint": "Peredaran darah kecil bertujuan menukar karbon dioksida dengan oksigen.",
@@ -272,11 +290,12 @@
       {
         "tanya": "Mengapa makanan kemasan dengan kadar gula dan natrium sangat tinggi tidak baik dikonsumsi tiap hari?",
         "opsi": [
-          "Meningkatkan risiko kegemukan dan gangguan kesehatan jangka panjang",
+          "Menghasilkan listrik statis",
           "Membuat tubuh langsung kebal penyakit",
-          "Menghilangkan kebutuhan tidur"
+          "Meningkatkan risiko kegemukan",
+          "mengurangi kebutuhan tidur"
         ],
-        "kunci": "Meningkatkan risiko kegemukan dan gangguan kesehatan jangka panjang",
+        "kunci": "Meningkatkan risiko kegemukan",
         "hint": "Kelebihan gula dan garam membebani metabolisme tubuh.",
         "langkah": [
           "Konsumsi berlebih dalam jangka panjang berisiko memicu obesitas dan tekanan darah tinggi.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Mikroorganisme penyebab penyakit bisa berupa bakteri atau virus. Mengapa antibiotik tidak boleh diminum sembarangan untuk flu ringan akibat virus?",
         "opsi": [
+          "Bulan berhenti mengorbit Bumi",
           "Antibiotik adalah nama lain vitamin C",
-          "Antibiotik hanya melawan bakteri dan pemakaian sembarangan memicu resistensi",
+          "Antibiotik hanya melawan bakteri",
           "Virus langsung hilang oleh air dingin"
         ],
-        "kunci": "Antibiotik hanya melawan bakteri dan pemakaian sembarangan memicu resistensi",
+        "kunci": "Antibiotik hanya melawan bakteri",
         "hint": "Antibiotik dirancang untuk membunuh bakteri, bukan virus.",
         "langkah": [
           "Penggunaan antibiotik tanpa resep dokter membuat bakteri menjadi kebal (resisten).",
@@ -306,10 +326,11 @@
         "tanya": "Sekolah mengadakan donor darah untuk guru dan orang tua serta edukasi kesehatan bagi siswa. Prinsip kemanusiaan apa yang tercermin?",
         "opsi": [
           "Mencari keuntungan pribadi semata",
+          "Menghambat bantuan saat bencana",
           "Membatasi bantuan bagi kelompok tertentu",
-          "Saling menolong sesama tanpa membedakan latar belakang"
+          "Saling menolong sesama"
         ],
-        "kunci": "Saling menolong sesama tanpa membedakan latar belakang",
+        "kunci": "Saling menolong sesama",
         "hint": "Donor darah menyelamatkan nyawa siapa pun yang membutuhkan.",
         "langkah": [
           "Kegiatan kemanusiaan sukarela ini mengamalkan Sila ke-2 Pancasila.",
@@ -320,8 +341,9 @@
         "tanya": "Jika di lingkunganmu ada warga lanjut usia yang tinggal sendiri dan kesulitan pergi ke puskesmas, bentuk kepedulian masyarakat adalah apa?",
         "opsi": [
           "Membantu mengantar atau menghubungi petugas kesehatan setempat",
-          "Membiarkannya karena bukan saudara",
-          "Menutup akses jalan rumahnya"
+          "Membatasi peserta hanya untuk satu suku tertentu",
+          "Menutup akses jalan rumahnya",
+          "Membiarkannya karena bukan saudara"
         ],
         "kunci": "Membantu mengantar atau menghubungi petugas kesehatan setempat",
         "hint": "Semangat kekeluargaan penting dalam kehidupan bertetangga.",
@@ -335,7 +357,8 @@
         "opsi": [
           "Hanya sebagai hiasan gedung",
           "Menjamin kesetaraan akses layanan kesehatan bagi semua warga",
-          "Agar bangunan terlihat lebih sempit"
+          "Agar bangunan terlihat lebih sempit",
+          "Memenuhi jalur kursi roda dengan tas sekolah"
         ],
         "kunci": "Menjamin kesetaraan akses layanan kesehatan bagi semua warga",
         "hint": "Setiap warga negara memiliki hak yang sama atas layanan kesehatan.",
@@ -347,9 +370,10 @@
       {
         "tanya": "Ketika seorang teman mengalami gangguan kesehatan mental seperti cemas berlebihan sebelum ujian, sikap teman yang sehat adalah apa?",
         "opsi": [
-          "Mengejeknya sebagai anak lemah",
           "Menyebarkan ceritanya ke seluruh sekolah",
-          "Mendengarkan dengan empati dan menganjurkan bercerita ke guru BK atau orang tua"
+          "Melarangnya ikut memegang apa pun dan mengucilkannya",
+          "Mendengarkan dengan empati dan menganjurkan bercerita ke guru BK atau orang tua",
+          "Mengejeknya sebagai anak lemah"
         ],
         "kunci": "Mendengarkan dengan empati dan menganjurkan bercerita ke guru BK atau orang tua",
         "hint": "Kesehatan jiwa sama pentingnya dengan kesehatan fisik.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Dalam menyusun kampanye 'Sekolah Bebas Sampah Plastik', mengapa penting melibatkan usulan siswa, guru, dan petugas kantin?",
         "opsi": [
-          "Agar aturan realistis, adil, dan ditaati bersama",
           "Supaya hanya satu pihak yang bekerja",
-          "Agar rapat berlangsung tanpa hasil"
+          "Agar sebagian anak hanya menonton",
+          "Agar rapat berlangsung tanpa hasil",
+          "Agar aturan realistis, adil"
         ],
-        "kunci": "Agar aturan realistis, adil, dan ditaati bersama",
+        "kunci": "Agar aturan realistis, adil",
         "hint": "Keputusan partisipatif mempertimbangkan kebutuhan seluruh pihak.",
         "langkah": [
           "Pelibatan semua unsur sekolah menumbuhkan rasa memiliki terhadap aturan bersama.",

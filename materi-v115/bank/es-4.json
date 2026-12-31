@@ -5,9 +5,10 @@
       {
         "tanya": "Koko membangun ruang igloo berbentuk persegi dengan keliling 36 meter. Berapa meter panjang setiap sisi ruang igloo tersebut?",
         "opsi": [
+          "6 meter",
           "9 meter",
           "12 meter",
-          "6 meter"
+          "15 meter"
         ],
         "kunci": "9 meter",
         "hint": "Persegi punya 4 sisi sama panjang, jadi panjang sisi = keliling : 4.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Tim ekspedisi membawa 24 balok salju untuk dinding utara dan 32 balok salju untuk dinding selatan. Jika keduanya disusun menjadi baris dengan jumlah balok sama banyak tiap baris, berapa balok terbanyak per baris?",
         "opsi": [
+          "4 balok",
           "6 balok",
           "8 balok",
-          "4 balok"
+          "10 balok"
         ],
         "kunci": "8 balok",
         "hint": "Cari faktor persekutuan terbesar (FPB) dari 24 dan 32.",
@@ -35,6 +37,7 @@
         "opsi": [
           "Keduanya sama banyak",
           "Termos B (1/2 liter)",
+          "Sempat, karena tiba pukul 13.40",
           "Termos A (3/4 liter)"
         ],
         "kunci": "Termos A (3/4 liter)",
@@ -47,9 +50,10 @@
       {
         "tanya": "Sebuah kotak logistik ekspedisi es berisi 15 bungkus makanan. Setiap bungkus beratnya 240 gram. Berapa gram berat seluruh makanan di dalam kotak itu?",
         "opsi": [
-          "3.600 gram",
           "3.200 gram",
-          "3.400 gram"
+          "3.400 gram",
+          "3.600 gram",
+          "3.800 gram"
         ],
         "kunci": "3.600 gram",
         "hint": "Hitung 10 x 240 lalu tambah dengan 5 x 240.",
@@ -61,9 +65,10 @@
       {
         "tanya": "Sudut atap tenda salju Koko berukuran 120 derajat. Termasuk jenis sudut apakah sudut yang besarnya 120 derajat?",
         "opsi": [
-          "Sudut lancip",
           "Sudut tumpul",
-          "Sudut siku-siku"
+          "Sudut lancip",
+          "Sudut siku-siku",
+          "Ratus ribuan"
         ],
         "kunci": "Sudut tumpul",
         "hint": "Bandingkan 120 derajat dengan sudut siku-siku (90 derajat) dan sudut lurus (180 derajat).",
@@ -80,11 +85,12 @@
       {
         "tanya": "Di perpustakaan salju tertulis petunjuk: 'Pertama, potong balok salju padat. Kedua, susun melingkar miring ke dalam. Ketiga, tutup puncak kubah.' Jenis teks apakah bacaan tersebut?",
         "opsi": [
+          "Teks petunjuk",
+          "Kalimat pasif",
           "Fabel",
-          "Puisi bebas",
-          "Teks petunjuk (prosedur)"
+          "Puisi bebas"
         ],
-        "kunci": "Teks petunjuk (prosedur)",
+        "kunci": "Teks petunjuk",
         "hint": "Teks yang menjelaskan langkah-langkah berurutan untuk membuat atau melakukan sesuatu.",
         "langkah": [
           "Ciri teks prosedur adalah urutan langkah jelas (pertama, kedua, ketiga) dan kata kerja perintah.",
@@ -94,9 +100,10 @@
       {
         "tanya": "Pada kalimat 'Koko memotong balok salju dengan gergaji khusus.', kata dasar dari 'memotong' adalah apa?",
         "opsi": [
+          "Taman",
+          "Otong",
           "Potong",
-          "Motong",
-          "Otong"
+          "Motong"
         ],
         "kunci": "Potong",
         "hint": "Ingat peluluhan huruf 'p' di awal kata dasar ketika mendapat awalan me-.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Bacalah: 'Pinguin tidak dapat terbang tinggi. Namun, sayap pendek kakunya bekerja seperti dayung kuat saat berenang. Ia pun lincah mengejar ikan.' Gagasan pendukung tentang cara pinguin berenang adalah apa?",
         "opsi": [
+          "Sayap pendek dan kaku pinguin bekerja",
           "Pinguin suka terbang di atas awan",
-          "Sayap pendek dan kaku pinguin bekerja seperti dayung kuat di air",
+          "Cara membuat baterai dari kertas bekas",
           "Pinguin tidur di atas pohon"
         ],
-        "kunci": "Sayap pendek dan kaku pinguin bekerja seperti dayung kuat di air",
+        "kunci": "Sayap pendek dan kaku pinguin bekerja",
         "hint": "Perhatikan penjelasan fungsi sayap pinguin pada kalimat kedua.",
         "langkah": [
           "Kalimat kedua mendukung gagasan dengan menjelaskan keahlian sayap pinguin sebagai dayung air.",
@@ -123,8 +131,9 @@
         "tanya": "Manakah kalimat berikut yang menggunakan imbuhan 'ter-' dengan makna 'tidak sengaja'?",
         "opsi": [
           "Pintu perpustakaan salju tertutup rapat.",
-          "Igloo itu adalah tempat berteduh terhangat di lembah.",
-          "Pinu terpeleset di jalur es yang licin."
+          "Pinu terpeleset di jalur es yang licin.",
+          "Kubi mengukur panjang tiang - tiang jembatan.",
+          "Igloo itu adalah tempat berteduh terhangat di lembah."
         ],
         "kunci": "Pinu terpeleset di jalur es yang licin.",
         "hint": "Bedakan makna 'paling' (terhangat), keadaan (tertutup), dan peristiwa tidak disengaja.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Koko membaca istilah 'suhu' pada laporan kutub. Jika Koko ingin mencari arti baku kata tersebut dalam bahasa Indonesia, rujukan resmi apakah yang digunakan?",
         "opsi": [
-          "KBBI (Kamus Besar Bahasa Indonesia)",
+          "Pengabaian",
           "Peta jalan raya",
+          "KBBI",
           "Jadwal penerbangan"
         ],
-        "kunci": "KBBI (Kamus Besar Bahasa Indonesia)",
+        "kunci": "KBBI",
         "hint": "Kamus resmi bahasa Indonesia yang memuat makna dan ejaan kata baku.",
         "langkah": [
           "KBBI adalah rujukan resmi untuk memeriksa arti kata dan ejaan baku bahasa Indonesia.",
@@ -155,9 +165,10 @@
       {
         "tanya": "The snow pilot says: 'Today is colder than yesterday, so wear two layers of jackets.' What does 'colder than' mean?",
         "opsi": [
-          "Lebih hangat daripada",
           "Lebih dingin daripada",
-          "Sama dingin dengan"
+          "Sama dingin dengan",
+          "Sama tinggi dengan",
+          "Lebih hangat daripada"
         ],
         "kunci": "Lebih dingin daripada",
         "hint": "'Cold' = dingin; akhiran '-er than' menyatakan perbandingan 'lebih ... daripada'.",
@@ -169,6 +180,7 @@
       {
         "tanya": "Read the radio note: 'The rescue plane arrives at a quarter to nine.' Pukul berapakah pesawat penolong itu tiba?",
         "opsi": [
+          "10.15",
           "09.45",
           "09.15",
           "08.45"
@@ -183,9 +195,10 @@
       {
         "tanya": "Complete the sentence about Pinu's daily habit: 'Pinu usually ... fish in the cold sea every morning.'",
         "opsi": [
-          "catches",
+          "caughts",
           "catching",
-          "caught"
+          "caught",
+          "catches"
         ],
         "kunci": "catches",
         "hint": "Kata 'usually' dan 'every morning' menandakan Simple Present Tense untuk subjek tunggal (Pinu).",
@@ -197,9 +210,10 @@
       {
         "tanya": "The pilot writes: 'We are waiting inside the igloo because a snowstorm is blowing outside.' Why are they staying inside?",
         "opsi": [
-          "Karena cuaca di luar sangat panas",
           "Karena sedang ada badai salju bertiup di luar",
-          "Karena pesawatnya sudah rusak"
+          "Energi yang hanya ada di malam hari",
+          "Karena pesawatnya sudah rusak",
+          "Karena cuaca di luar sangat panas"
         ],
         "kunci": "Karena sedang ada badai salju bertiup di luar",
         "hint": "Baca alasan setelah kata 'because'.",
@@ -211,11 +225,12 @@
       {
         "tanya": "Choose the most polite English sentence to ask the pilot for hot water.",
         "opsi": [
+          "Could I have some hot water",
           "Where is cold snow?",
-          "Give me hot water now!",
-          "Could I have some hot water, please?"
+          "Why is the table round?",
+          "Give me hot water now!"
         ],
-        "kunci": "Could I have some hot water, please?",
+        "kunci": "Could I have some hot water",
         "hint": "Struktur 'Could I have ..., please?' adalah cara meminta sesuatu paling santun.",
         "langkah": [
           "'Could I have some hot water, please?' artinya bolehkah saya minta air panas.",
@@ -230,11 +245,12 @@
       {
         "tanya": "Di laboratorium es, Koko mengamati uap air di freezer dingin yang langsung membentuk bunga es (kristal padat) tanpa mencair dulu. Perubahan wujud dari gas menjadi padat ini disebut apa?",
         "opsi": [
-          "Mengkristal (deposisi)",
-          "Mencair",
-          "Menguap"
+          "Mengembun",
+          "Menguap",
+          "Mengkristal",
+          "Mencair"
         ],
-        "kunci": "Mengkristal (deposisi)",
+        "kunci": "Mengkristal",
         "hint": "Kebalikan dari menyublim (padat ke gas).",
         "langkah": [
           "Mengkristal atau deposisi adalah perubahan langsung dari gas menjadi padat akibat pelepasan panas.",
@@ -244,11 +260,12 @@
       {
         "tanya": "Koko menguji sendok logam dan sendok kayu di dalam cangkir sup panas. Ujung sendok logam cepat terasa panas di tangan, sedangkan sendok kayu tidak. Mengapa?",
         "opsi": [
+          "Karena air laut mendidih setiap siang",
+          "Karena sup panas hanya menyentuh logam",
           "Karena sendok kayu terbuat dari es",
-          "Karena logam adalah konduktor panas yang baik, sedangkan kayu adalah isolator panas",
-          "Karena sup panas hanya menyentuh logam"
+          "Karena logam adalah konduktor panas"
         ],
-        "kunci": "Karena logam adalah konduktor panas yang baik, sedangkan kayu adalah isolator panas",
+        "kunci": "Karena logam adalah konduktor panas",
         "hint": "Ingat istilah bahan penghantar panas (konduktor) dan penghambat panas (isolator).",
         "langkah": [
           "Logam menghantarkan energi kalor dengan cepat melalui rambatan (konduksi).",
@@ -258,11 +275,12 @@
       {
         "tanya": "Saat Koko memakai sepatu bot salju beralas karet bergerigi dalam di atas jalan es, ia jauh lebih stabil dibanding memakai sandal beralas halus. Apa peran pola gerigi pada alas sepatu?",
         "opsi": [
-          "Mengurangi berat tubuh Koko",
-          "Menghilangkan gaya gravitasi Bumi",
-          "Memperbesar gaya gesek terhadap permukaan es agar tidak terpeleset"
+          "Memperbesar gaya gesek",
+          "mengurangi gaya gravitasi Bumi",
+          "Mewarnai jalan menjadi kuning",
+          "Mengurangi berat tubuh Koko"
         ],
-        "kunci": "Memperbesar gaya gesek terhadap permukaan es agar tidak terpeleset",
+        "kunci": "Memperbesar gaya gesek",
         "hint": "Permukaan beralur kasar menambah cengkeraman kaki pada lintasan licin.",
         "langkah": [
           "Gaya gesek yang lebih besar membantu kaki mencengkeram permukaan licin.",
@@ -272,9 +290,10 @@
       {
         "tanya": "Es batu yang dimasukkan ke dalam segelas air putih selalu mengapung di bagian atas gelas. Fakta fisika apakah yang menjelaskan hal itu?",
         "opsi": [
-          "Massa jenis es sedikit lebih kecil daripada massa jenis air cair",
           "Es selalu ditarik oleh magnet di langit-langit",
-          "Air di dalam gelas berubah jadi logam"
+          "Massa jenis es sedikit lebih kecil daripada massa jenis air cair",
+          "Air di dalam gelas berubah jadi logam",
+          "Agar menangkap angin sebanyak mungkin untuk berhenti"
         ],
         "kunci": "Massa jenis es sedikit lebih kecil daripada massa jenis air cair",
         "hint": "Saat air membeku, volumenya sedikit memuai sehingga menjadi agak lebih renggang.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Air di permukaan Bumi dapat berada dalam tiga wujud sekaligus (padat sebagai es/salju, cair sebagai air laut/sungai, dan gas sebagai uap air). Apa yang memicu perubahan antarwujud air tersebut?",
         "opsi": [
+          "Pembekuan menjadi es padat",
+          "Perubahan arah kompas",
           "Perubahan warna wadah air",
-          "Penerimaan atau pelepasan energi panas (kalor)",
-          "Perubahan arah kompas"
+          "Penerimaan atau pelepasan energi panas"
         ],
-        "kunci": "Penerimaan atau pelepasan energi panas (kalor)",
+        "kunci": "Penerimaan atau pelepasan energi panas",
         "hint": "Menerima panas membuat es mencair dan air menguap; melepas panas membuat uap mengembun dan air membeku.",
         "langkah": [
           "Mencair dan menguap membutuhkan kalor (pemanasan).",
@@ -306,10 +326,11 @@
         "tanya": "Tim ekspedisi membangun tempat berteduh darurat sebelum badai. Salah satu anggota ingin beristirahat duluan sementara yang lain belum selesai membangun atap. Mengapa mendahulukan kepentingan bersama lebih utama?",
         "opsi": [
           "Karena hanya sebagian orang yang boleh masuk",
-          "Karena istirahat dilarang selamanya",
-          "Karena jika atap tidak selesai tepat waktu, seluruh anggota termasuk dirinya ikut terancam dingin"
+          "Karena jika atap tidak selesai tepat waktu",
+          "Karena internet tidak punya gambar robot",
+          "Karena istirahat dilarang selamanya"
         ],
-        "kunci": "Karena jika atap tidak selesai tepat waktu, seluruh anggota termasuk dirinya ikut terancam dingin",
+        "kunci": "Karena jika atap tidak selesai tepat waktu",
         "hint": "Keselamatan pribadi terjamin ketika keselamatan kelompok juga terjaga.",
         "langkah": [
           "Mengutamakan kepentingan umum di atas kepentingan pribadi mencerminkan sila ketiga Pancasila.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Di pos ekspedisi ada obat-obatan, jaket darurat, dan persediaan makanan untuk seluruh rombongan. Mengambil barang kebutuhan bersama melebihi jatah secara sembunyi-sembunyi melanggar norma apa?",
         "opsi": [
-          "Norma kesusilaan (hati nurani dan kejujuran)",
+          "Norma olahraga",
           "Norma berpakaian",
-          "Norma olahraga"
+          "Norma kesusilaan",
+          "Menyembunyikan kotak P3K"
         ],
-        "kunci": "Norma kesusilaan (hati nurani dan kejujuran)",
+        "kunci": "Norma kesusilaan",
         "hint": "Norma yang bersumber dari suara hati nurani manusia tentang perbuatan jujur dan adil.",
         "langkah": [
           "Norma kesusilaan menuntun manusia bersikap jujur, adil, dan tidak merugikan orang lain.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Ketika membantu korban bencana banjir atau tanah longsor di daerah lain di Indonesia, warga sekolah mengumpulkan pakaian hangat layak pakai dan makanan. Sikap ini mengamalkan sila keberapa?",
         "opsi": [
-          "Sikap membeda-bedakan daerah",
-          "Sila kedua: Kemanusiaan yang Adil dan Beradab",
-          "Sikap tidak peduli sesama"
+          "Sila kedua: Kemanusiaan",
+          "Sikap melarang pembangunan",
+          "Sikap kurang memperhatikan sesama",
+          "Sikap membeda-bedakan daerah"
         ],
-        "kunci": "Sila kedua: Kemanusiaan yang Adil dan Beradab",
+        "kunci": "Sila kedua: Kemanusiaan",
         "hint": "Kepedulian sosial dan tenggang rasa terhadap penderitaan sesama manusia.",
         "langkah": [
           "Aksi kemanusiaan membantu korban bencana merupakan wujud nyata sila kedua Pancasila.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Dalam tim ekspedisi lintas daerah terdapat anggota dari pegunungan dingin dan pesisir panas yang punya kebiasaan makan berbeda. Bagaimana sikap inklusif yang menjaga kerukunan tim?",
         "opsi": [
-          "Memaksa seluruh tim hanya makan satu menu kesukaan ketua",
           "Mengejek makanan tradisional anggota lain",
-          "Menghormati selera makanan masing-masing dan menyediakan menu yang bisa dinikmati semua"
+          "Memaksa seluruh tim hanya makan satu menu kesukaan ketua",
+          "Menertawakan keterbatasannya di depan kelas",
+          "Menghormati selera makanan masing-masing"
         ],
-        "kunci": "Menghormati selera makanan masing-masing dan menyediakan menu yang bisa dinikmati semua",
+        "kunci": "Menghormati selera makanan masing-masing",
         "hint": "Menghargai perbedaan kebiasaan menciptakan suasana nyaman bagi setiap anggota.",
         "langkah": [
           "Keragaman kebiasaan bukan penghalang kerja sama jika disikapi dengan toleransi.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Setelah badai reda, ketua tim mengajak semua anggota mengevaluasi apa yang sudah baik dan apa yang perlu diperbaiki untuk ekspedisi berikutnya. Mengapa evaluasi terbuka itu bermanfaat?",
         "opsi": [
-          "Agar kesalahan tidak terulang dan kerja sama tim makin aman serta efektif ke depannya",
           "Agar mencari satu orang untuk disalahkan sepanjang hari",
+          "Menyuruhnya keluar dari kelompok",
+          "Agar kesalahan tidak terulang",
           "Agar ekspedisi dibatalkan selamanya"
         ],
-        "kunci": "Agar kesalahan tidak terulang dan kerja sama tim makin aman serta efektif ke depannya",
+        "kunci": "Agar kesalahan tidak terulang",
         "hint": "Masukan konstruktif membantu tim tumbuh lebih baik bersama.",
         "langkah": [
           "Evaluasi santun berfokus pada perbaikan cara kerja, bukan menjatuhkan teman.",

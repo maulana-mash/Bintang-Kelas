@@ -5,8 +5,8 @@
       {
         "tanya": "Dugi menaruh 3 apel hijau dan 2 apel merah di Pos Gizi Klinik Bintang. Berapa jumlah semua apel Dugi?",
         "opsi": [
-          "5 apel",
           "4 apel",
+          "5 apel",
           "6 apel"
         ],
         "kunci": "5 apel",
@@ -34,8 +34,8 @@
         "tanya": "Koko Dokter melihat 4 pisang kuning dan 1 pisang di keranjang sebelah. Semuanya ada berapa pisang?",
         "opsi": [
           "3 pisang",
-          "6 pisang",
-          "5 pisang"
+          "5 pisang",
+          "6 pisang"
         ],
         "kunci": "5 pisang",
         "hint": "Tambahkan satu dari bilangan empat.",
@@ -48,8 +48,8 @@
         "tanya": "Stiker bintang klinik dipasang berurutan: biru, hijau, biru, hijau. Warna stiker selanjutnya adalah apa?",
         "opsi": [
           "Biru",
-          "Kuning",
-          "Merah"
+          "Merah",
+          "Kuning"
         ],
         "kunci": "Biru",
         "hint": "Lihat dua warna yang selalu bergantian rapi.",
@@ -62,8 +62,8 @@
         "tanya": "Kotak vitamin kiri berisi 7 butir dan kotak kanan berisi 5 butir. Kotak mana yang isinya lebih sedikit?",
         "opsi": [
           "Kotak kiri",
-          "Kotak kanan",
-          "Sama banyak"
+          "Sama banyak",
+          "Kotak kanan"
         ],
         "kunci": "Kotak kanan",
         "hint": "Bandingkan jumlah 5 dengan 7.",
@@ -80,9 +80,9 @@
       {
         "tanya": "Di Ruang Detak Jantung, huruf pertama pada kata SEHAT adalah huruf apa?",
         "opsi": [
+          "S",
           "H",
-          "T",
-          "S"
+          "T"
         ],
         "kunci": "S",
         "hint": "Perhatikan huruf paling depan saat mengeja kata itu.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Dugi membawa buah berwarna oranye yang bagus untuk mata. Nama buah atau sayur itu adalah apa?",
         "opsi": [
+          "Kursi",
           "Wortel",
-          "Batu",
-          "Kursi"
+          "Batu"
         ],
         "kunci": "Wortel",
         "hint": "Cari nama makanan renyah berwarna oranye.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Suku kata pertama dari kata DOKTER saat diucapkan pelan adalah apa?",
         "opsi": [
+          "Ker",
           "Ter",
-          "Dok",
-          "Ker"
+          "Dok"
         ],
         "kunci": "Dok",
         "hint": "Tepuk tangan sekali di awal kata dokter.",
@@ -122,9 +122,9 @@
       {
         "tanya": "Ketika teman sedang batuk di klinik, kita sebaiknya menutupi mulut dengan apa?",
         "opsi": [
+          "Tisu atau siku",
           "Mainan kayu",
-          "Sepatu",
-          "Tisu atau siku"
+          "Sepatu"
         ],
         "kunci": "Tisu atau siku",
         "hint": "Pilih cara bersih agar percikan tidak menyebar.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Mana pasangan kata yang bunyi akhirnya sama dengan kata GIGI?",
         "opsi": [
-          "Pagi",
           "Meja",
-          "Buku"
+          "Buku",
+          "Pagi"
         ],
         "kunci": "Pagi",
         "hint": "Dengarkan bunyi akhiran -gi di ujung kata.",
@@ -156,8 +156,8 @@
         "tanya": "Di Taman Panca Indera, Dugi menunjuk mata. Dalam bahasa Inggris, mata disebut apa?",
         "opsi": [
           "Ear",
-          "Eye",
-          "Nose"
+          "Nose",
+          "Eye"
         ],
         "kunci": "Eye",
         "hint": "Ingat kata pendek bahasa Inggris untuk alat melihat.",
@@ -184,8 +184,8 @@
         "tanya": "Dugi mengajak anak mencuci tangan sebelum makan. Tangan dalam bahasa Inggris disebut apa?",
         "opsi": [
           "Hand",
-          "Head",
-          "Knee"
+          "Knee",
+          "Head"
         ],
         "kunci": "Hand",
         "hint": "Kita memakai bagian ini untuk memegang sendok.",
@@ -197,9 +197,9 @@
       {
         "tanya": "Saat pagi hari di Klinik Bintang, sapaan bahasa Inggris untuk selamat pagi adalah apa?",
         "opsi": [
+          "Goodbye",
           "Good night",
-          "Good morning",
-          "Goodbye"
+          "Good morning"
         ],
         "kunci": "Good morning",
         "hint": "Pilih sapaan saat matahari baru terbit.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Pasien kecil merasa senang setelah diperiksa Dugi. Kata bahasa Inggris untuk senang adalah apa?",
         "opsi": [
+          "Happy",
           "Sleepy",
-          "Hungry",
-          "Happy"
+          "Hungry"
         ],
         "kunci": "Happy",
         "hint": "Cari kata yang menggambarkan wajah tersenyum ceria.",
@@ -230,8 +230,8 @@
       {
         "tanya": "Bagian tubuh mana yang kita gunakan untuk mencium harumnya sabun di Lab Imun?",
         "opsi": [
-          "Hidung",
           "Siku",
+          "Hidung",
           "Lutut"
         ],
         "kunci": "Hidung",
@@ -286,9 +286,9 @@
       {
         "tanya": "Minuman paling baik untuk menghilangkan haus setelah bermain bersama Dugi adalah apa?",
         "opsi": [
-          "Air sabun",
           "Air putih",
-          "Minyak goreng"
+          "Minyak goreng",
+          "Air sabun"
         ],
         "kunci": "Air putih",
         "hint": "Pilih minuman bening yang dibutuhkan tubuh setiap hari.",
@@ -305,8 +305,8 @@
       {
         "tanya": "Di ruang tunggu Klinik P3K ada barisan pasien yang datang lebih dulu. Sikap yang baik adalah apa?",
         "opsi": [
-          "Menyerobot ke depan",
           "Berteriak keras",
+          "Menyerobot ke depan",
           "Antre dengan sabar"
         ],
         "kunci": "Antre dengan sabar",
@@ -320,8 +320,8 @@
         "tanya": "Temanmu jatuh saat berlari dan lututnya lecet. Apa yang sebaiknya kamu lakukan pertama kali?",
         "opsi": [
           "Menolong dan panggil guru",
-          "Menertawakannya",
-          "Lari bersembunyi"
+          "Lari bersembunyi",
+          "Menertawakannya"
         ],
         "kunci": "Menolong dan panggil guru",
         "hint": "Tunjukkan rasa peduli saat teman terluka.",
@@ -334,8 +334,8 @@
         "tanya": "Sesudah Dugi memberi plester lucu di jarimu, ucapan santun apa yang kamu sampaikan?",
         "opsi": [
           "Diam saja",
-          "Terima kasih",
-          "Bukan urusanku"
+          "Aku sedang sibuk",
+          "Terima kasih"
         ],
         "kunci": "Terima kasih",
         "hint": "Gunakan kata ajaib saat menerima bantuan.",
@@ -347,8 +347,8 @@
       {
         "tanya": "Jika temanmu sedang sakit dan istirahat di ruang UKS, bagaimana suaramu di dekatnya?",
         "opsi": [
-          "Berteriak kencang",
           "Menabuh meja",
+          "Berteriak kencang",
           "Berbicara pelan"
         ],
         "kunci": "Berbicara pelan",

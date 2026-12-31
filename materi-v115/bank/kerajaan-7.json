@@ -5,9 +5,10 @@
       {
         "tanya": "Di Menara Dentang, sudut terkecil antara dua jarum jam pada pukul 02.30 adalah berapa derajat?",
         "opsi": [
-          "120 derajat",
+          "90 derajat",
           "105 derajat",
-          "90 derajat"
+          "120 derajat",
+          "135 derajat"
         ],
         "kunci": "105 derajat",
         "hint": "Jarum panjang di angka 6 (180 derajat), jarum pendek tepat di tengah 2 dan 3 (2,5 x 30 = 75 derajat); cari selisihnya.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Panggung Teater Beludru menampung 45 siswa kelas 7: 28 suka drama, 25 suka musik, dan 12 suka keduanya. Berapa siswa yang hanya menyukai drama saja?",
         "opsi": [
-          "13 siswa",
+          "31 siswa",
           "28 siswa",
-          "16 siswa"
+          "16 siswa",
+          "13 siswa"
         ],
         "kunci": "16 siswa",
         "hint": "Kurangkan total penyuka drama (28) dengan yang menyukai keduanya (12).",
@@ -33,9 +35,10 @@
       {
         "tanya": "Panitia pesta kerajaan membeli 100 tiket suvenir seharga Rp1.500.000 lalu menjualnya dengan keuntungan 16%. Berapa harga jual per 1 tiket suvenir?",
         "opsi": [
-          "Rp17.400",
           "Rp16.600",
-          "Rp18.000"
+          "Rp17.400",
+          "Rp18.000",
+          "Rp18.600"
         ],
         "kunci": "Rp17.400",
         "hint": "Harga beli per tiket Rp15.000; tambah 16% x 15.000 = Rp2.400.",
@@ -45,11 +48,12 @@
         ]
       },
       {
-        "tanya": "Sebuah kebun mawar istana berbentuk segitiga dengan panjang alas 16 m dan luas 120 m2. Berapa meter tinggi segitiga kebun mawar tersebut?",
+        "tanya": "Sebuah kebun mawar istana berbentuk segitiga dengan panjang alas 16 m dan luas 120 m². Berapa meter tinggi segitiga kebun mawar tersebut?",
         "opsi": [
           "7,5 meter",
+          "12 meter",
           "15 meter",
-          "12 meter"
+          "18 meter"
         ],
         "kunci": "15 meter",
         "hint": "Dari Luas = 1/2 x alas x tinggi, maka tinggi = (2 x Luas) : alas.",
@@ -63,7 +67,8 @@
         "opsi": [
           "1",
           "5",
-          "7"
+          "7",
+          "9"
         ],
         "kunci": "7",
         "hint": "Jabarkan 6x - 8 = 4x + 6 lalu kumpulkan suku x di ruas kiri.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Di Teater Beludru dipentaskan kisah fabel dan legenda tentang burung hantu bijak Lumi. Perbedaan pokok antara fabel dengan teks berita adalah apa?",
         "opsi": [
-          "Fabel adalah cerita fiksi hewan bermuatan moral, sedangkan berita laporan fakta aktual",
-          "Berita harus selalu bersajak pantun",
-          "Fabel wajib memuat kop surat resmi"
+          "Fabel adalah cerita fiksi hewan bermuatan moral",
+          "Pekerja tidak perlu diberi pelatihan apa pun",
+          "Fabel wajib memuat kop surat resmi",
+          "Berita harus selalu bersajak pantun"
         ],
-        "kunci": "Fabel adalah cerita fiksi hewan bermuatan moral, sedangkan berita laporan fakta aktual",
+        "kunci": "Fabel adalah cerita fiksi hewan bermuatan moral",
         "hint": "Bedakan karya sastra fiksi imajinatif dengan karya jurnalistik nonfiksi.",
         "langkah": [
           "Fabel menghibur sekaligus mendidik lewat perwatakan hewan, sementara berita menyampaikan informasi peristiwa nyata.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Bacalah syair panggung boneka: 'Dengarlah kisah seorang kesatria, / Jujur hatinya elok pekertinya, / Membela lemah dengan setia, / Menjaga damai seluruh dunia.' Ciri syair yang tampak adalah apa?",
         "opsi": [
+          "Dua baris sampiran diikuti dua baris isi",
           "Dua baris saja tanpa rima",
-          "Empat baris per bait, seluruhnya isi, dan rima akhir a-a-a-a",
-          "Dua baris sampiran diikuti dua baris isi"
+          "Berisi cerita khayalan tokoh peri",
+          "Empat baris per bait, seluruhnya isi"
         ],
-        "kunci": "Empat baris per bait, seluruhnya isi, dan rima akhir a-a-a-a",
+        "kunci": "Empat baris per bait, seluruhnya isi",
         "hint": "Lihat akhiran keempat baris (-ia, -nya/-ia) dan makna berkesinambungan sejak baris pertama.",
         "langkah": [
           "Keempat baris menceritakan watak sang kesatria tanpa sampiran.",
@@ -108,9 +115,10 @@
       {
         "tanya": "Pada teks deskripsi aula istana tertulis: 'Lampu kristal menggantung anggun di langit-langit tinggi, menyinari karpet beludru merah yang empuk.' Kalimat ini termasuk struktur teks deskripsi bagian apa?",
         "opsi": [
-          "Daftar pustaka",
           "Judul utama",
-          "Deskripsi bagian"
+          "Definisi umum",
+          "Deskripsi bagian",
+          "Daftar pustaka"
         ],
         "kunci": "Deskripsi bagian",
         "hint": "Merinci detail isi ruangan (lampu kristal, langit-langit, karpet beludru) secara indrawi.",
@@ -122,11 +130,12 @@
       {
         "tanya": "Ketua panitia drama SMP menulis surat resmi meminjam aula sekolah kepada wakil kepala sekolah bidang sarana. Unsur pembuka surat dinas yang wajib ada paling atas adalah apa?",
         "opsi": [
-          "Kop surat (kepala surat), tanggal, nomor surat, lampiran, dan perihal",
           "Salam sayang untuk sahabat",
+          "Kop surat, tanggal, nomor surat, lampiran",
+          "Memakai sapaan santai 'Hai sahabatku'",
           "Pantun jenaka pembuka"
         ],
-        "kunci": "Kop surat (kepala surat), tanggal, nomor surat, lampiran, dan perihal",
+        "kunci": "Kop surat, tanggal, nomor surat, lampiran",
         "hint": "Identitas resmi organisasi pengirim dan arsip penomoran surat.",
         "langkah": [
           "Unsur administratif di bagian kepala surat dinas memudahkan pencatatan arsip lembaga.",
@@ -136,9 +145,10 @@
       {
         "tanya": "Manakah kalimat berikut yang menggunakan ejaan kata depan dan imbuhan secara baku sesuai EYD V?",
         "opsi": [
-          "Pertunjukan boneka itu di laksanakan diTeater Beludru dan di saksikan ratusan siswa.",
           "Pertunjukan boneka itu dilaksanakan di Teater Beludru dan disaksikan ratusan siswa.",
-          "Pertunjukan boneka itu dilaksanakan diTeater Beludru dan disaksikan ratusan siswa."
+          "Pertunjukan boneka itu dilaksanakan diTeater Beludru dan disaksikan ratusan siswa.",
+          "Ukur panjang ruangan mengunakan meteran lalu, bagi hasilnya dengan skala.",
+          "Pertunjukan boneka itu di laksanakan diTeater Beludru dan di saksikan ratusan siswa."
         ],
         "kunci": "Pertunjukan boneka itu dilaksanakan di Teater Beludru dan disaksikan ratusan siswa.",
         "hint": "Imbuhan pasif 'dilaksanakan' dan 'disaksikan' serangkai, sedangkan 'di Teater Beludru' terpisah.",
@@ -155,11 +165,12 @@
       {
         "tanya": "At Dragon Gate, the guard describes the Silver Palace: 'It has tall marble pillars, wide arched doors, and a quiet lake behind it.' Where is the quiet lake located?",
         "opsi": [
+          "The banquet ended",
           "Inside the front gate",
           "On the palace roof",
-          "Behind the palace (di belakang istana)"
+          "Behind the palace"
         ],
-        "kunci": "Behind the palace (di belakang istana)",
+        "kunci": "Behind the palace",
         "hint": "Lihat preposisi tempat di akhir kalimat ('behind it').",
         "langkah": [
           "Behind = di belakang, dan 'it' merujuk pada Silver Palace.",
@@ -169,9 +180,10 @@
       {
         "tanya": "Complete the royal guard's greeting to new guests: 'Welcome to Dragon Gate! ... I check your guest pass, please?'",
         "opsi": [
-          "May",
+          "Are",
+          "The banquet ended",
           "Does",
-          "Are"
+          "May"
         ],
         "kunci": "May",
         "hint": "Kata bantu sopan untuk meminta izin memeriksa kartu tamu.",
@@ -183,11 +195,12 @@
       {
         "tanya": "Read the Velvet Theater notice: 'SILENCE YOUR PHONES BEFORE THE CURTAIN RISES.' What should audience members do?",
         "opsi": [
+          "Put their phones on silent mode",
+          "Stand up on the velvet seats",
           "Call their friends during the show",
-          "Put their phones on silent mode before the show begins",
-          "Stand up on the velvet seats"
+          "After leaving the laboratory"
         ],
-        "kunci": "Put their phones on silent mode before the show begins",
+        "kunci": "Put their phones on silent mode",
         "hint": "'Silence your phones' = senyapkan ponselmu, 'curtain rises' = tirai panggung dibuka.",
         "langkah": [
           "Menyenyapkan ponsel menjaga ketenangan pementasan bagi seluruh penonton.",
@@ -197,9 +210,10 @@
       {
         "tanya": "Lumi introduces her puppet team: 'This is Koko, and that is Ara. They ... very talented storytellers.' Choose the right to be.",
         "opsi": [
-          "am",
+          "are",
           "is",
-          "are"
+          "am",
+          "was"
         ],
         "kunci": "are",
         "hint": "Subjek jamak 'They' (mereka) selalu dipasangkan dengan bentuk jamak to be.",
@@ -211,9 +225,10 @@
       {
         "tanya": "Read the palace tour timetable: 'Mirror Lake Walk: 16.45 - 17.30.' How do you say 16.45 in English?",
         "opsi": [
-          "A quarter to five in the afternoon",
           "A quarter past four in the afternoon",
-          "Half past four in the afternoon"
+          "Half past four in the afternoon",
+          "Four times a day",
+          "A quarter to five in the afternoon"
         ],
         "kunci": "A quarter to five in the afternoon",
         "hint": "16.45 berarti kurang 15 menit (a quarter to) menuju pukul 5 sore (five).",
@@ -230,11 +245,12 @@
       {
         "tanya": "Di tepi Danau Cermin, Koko mengamati air danau terasa lebih sejuk dibanding batu tepian pada siang hari terik, padahal keduanya terkena matahari sama lama. Penyebab ilmiahnya adalah apa?",
         "opsi": [
+          "Batuan menghasilkan api dari dalam",
           "Air danau tidak terkena sinar matahari",
-          "Kalor jenis air jauh lebih besar dari batu sehingga butuh kalor lebih banyak untuk naik suhu",
-          "Batuan menghasilkan api dari dalam"
+          "Nampan logam memiliki suhu 100 °C sendiri",
+          "Kalor jenis air jauh lebih besar dari batu"
         ],
-        "kunci": "Kalor jenis air jauh lebih besar dari batu sehingga butuh kalor lebih banyak untuk naik suhu",
+        "kunci": "Kalor jenis air jauh lebih besar dari batu",
         "hint": "Ingat Q = m x c x delta T: semakin besar kalor jenis (c), semakin lambat suhunya naik maupun turun.",
         "langkah": [
           "Kalor jenis air 4.200 J/kg°C jauh di atas batu/tanah sekitar 800 J/kg°C.",
@@ -244,11 +260,12 @@
       {
         "tanya": "Di taman kerajaan hidup lumut, pakis, pinus (cemara), dan bunga mawar. Manakah di antara keempat tumbuhan tersebut yang tergolong tumbuhan berbiji terbuka (Gymnospermae)?",
         "opsi": [
-          "Lumut",
+          "Fungi",
+          "Pinus",
           "Bunga mawar",
-          "Pinus (cemara)"
+          "Lumut"
         ],
-        "kunci": "Pinus (cemara)",
+        "kunci": "Pinus",
         "hint": "Bijinya tidak terbungkus daging buah, melainkan berada pada sisik runjung (strobilus).",
         "langkah": [
           "Gymnospermae seperti pinus, pakis haji, dan melinjo memiliki biji terbuka pada strobilus.",
@@ -258,9 +275,10 @@
       {
         "tanya": "Di Menara Dentang, bandul jam berayun bolak-balik secara teratur sebanyak 30 getaran penuh dalam waktu 60 detik. Berapa detik periode (waktu 1 getaran) bandul jam tersebut?",
         "opsi": [
+          "5 detik",
+          "3,5 detik",
           "2 detik",
-          "0,5 detik",
-          "30 detik"
+          "0,5 detik"
         ],
         "kunci": "2 detik",
         "hint": "Periode T = waktu total dibagi banyak getaran (t : n = 60 : 30).",
@@ -273,10 +291,11 @@
         "tanya": "Saat malam purnama di Danau Cermin, Koko mencatat bahwa gaya gravitasi Bulan memengaruhi pasang air, sementara Bulan selalu menampakkan permukaan wajah yang sama ke Bumi. Mengapa wajah Bulan selalu sama?",
         "opsi": [
           "Karena Bulan tidak pernah berotasi sama sekali",
-          "Karena kala rotasi Bulan sama dengan kala revolusinya mengelilingi Bumi (sekitar 27,3 hari)",
+          "Karena kala rotasi Bulan sama",
+          "Nyata, terbalik, dan diperbesar",
           "Karena Bulan menempel pada awan Bumi"
         ],
-        "kunci": "Karena kala rotasi Bulan sama dengan kala revolusinya mengelilingi Bumi (sekitar 27,3 hari)",
+        "kunci": "Karena kala rotasi Bulan sama",
         "hint": "Kecepatan putaran pada porosnya persis selaras dengan putarannya mengitari Bumi (rotasi sinkron).",
         "langkah": [
           "Rotasi sinkron menyebabkan sisi jauh Bulan tidak pernah tampak langsung dari permukaan Bumi.",
@@ -287,10 +306,11 @@
         "tanya": "Di kolam Danau Cermin terdapat ikan mas (Pisces) dan katak (Amphibia). Perbedaan utama alat pernapasan ikan mas dewasa dengan katak dewasa adalah apa?",
         "opsi": [
           "Ikan bernapas memakai daun teratai",
+          "Semuanya bersifat netral",
           "Keduanya hanya bernapas memakai insang seumur hidup",
-          "Ikan bernapas dengan insang, sedangkan katak dewasa bernapas dengan paru-paru dan kulit lembap"
+          "Ikan bernapas"
         ],
-        "kunci": "Ikan bernapas dengan insang, sedangkan katak dewasa bernapas dengan paru-paru dan kulit lembap",
+        "kunci": "Ikan bernapas",
         "hint": "Berudu katak bernapas dengan insang, lalu bermetamorfosis memiliki paru-paru dan kulit tipis lembap saat dewasa.",
         "langkah": [
           "Adaptasi pernapasan ini membuat katak mampu hidup di darat maupun di air.",
@@ -305,9 +325,10 @@
       {
         "tanya": "Di Meja Bundar, para utusan daerah menyepakati agenda pesta budaya melalui musyawarah mufakat. Dalam perumusan dasar negara Indonesia, nilai musyawarah mufakat menjadi inti sila keberapa Pancasila?",
         "opsi": [
+          "Sila kelima",
           "Sila keempat",
-          "Sila pertama",
-          "Sila ketiga"
+          "Sila ketiga",
+          "Sila pertama"
         ],
         "kunci": "Sila keempat",
         "hint": "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan.",
@@ -319,9 +340,10 @@
       {
         "tanya": "Kerajaan-kerajaan besar Nusantara masa lalu seperti Sriwijaya dan Majapahit memiliki wilayah luas dan menjunjung toleransi umat beragama. Apa pelajaran berharga sejarah tersebut bagi generasi NKRI saat ini?",
         "opsi": [
+          "Sejarah Nusantara tidak berkaitan dengan Indonesia modern",
           "Kerajaan masa lalu melarang keberagaman",
-          "Persatuan dan toleransi lintas agama serta budaya sejak dulu menjadi kunci kejayaan Nusantara",
-          "Sejarah Nusantara tidak berkaitan dengan Indonesia modern"
+          "Mengambil batu situs sebagai koleksi pribadi di rumah",
+          "Persatuan dan toleransi lintas agama serta budaya sejak dulu menjadi kunci kejayaan Nusantara"
         ],
         "kunci": "Persatuan dan toleransi lintas agama serta budaya sejak dulu menjadi kunci kejayaan Nusantara",
         "hint": "Kitab Sutasoma pada masa Majapahit melahirkan semboyan Bhinneka Tunggal Ika.",
@@ -334,10 +356,11 @@
         "tanya": "Saat menyaksikan pementasan drama daerah di sekolah, seluruh siswa tertib duduk dan memberi apresiasi hangat kepada setiap penampil meski berasal dari kelas berbeda. Sikap ini mencerminkan pengamalan norma apa?",
         "opsi": [
           "Sikap pilih kasih antarkelas",
-          "Norma perdata",
-          "Norma kesopanan dan penghargaan terhadap keberagaman seni"
+          "Tut Wuri Handayani",
+          "Norma kesopanan",
+          "Norma perdata"
         ],
-        "kunci": "Norma kesopanan dan penghargaan terhadap keberagaman seni",
+        "kunci": "Norma kesopanan",
         "hint": "Apresiasi santun membesarkan hati para seniman muda dan mempererat kerukunan sekolah.",
         "langkah": [
           "Menghargai karya teman adalah budaya positif yang memperkuat persatuan.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Setiap provinsi di Indonesia memiliki tarian, pakaian adat, dan lagu daerah berbeda yang menjadi karakteristik daerah dalam NKRI. Mengapa pelestarian seni daerah penting bagi ketahanan budaya nasional?",
         "opsi": [
-          "Karena budaya daerah adalah unsur pembentuk jati diri bangsa Indonesia yang tak tergantikan",
+          "Karena melarang hubungan dagang dengan negara sahabat",
+          "Karena budaya daerah adalah unsur pembentuk jati diri bangsa Indonesia",
           "Agar setiap provinsi bersaing saling menjatuhkan",
           "Supaya siswa tidak belajar ilmu sains"
         ],
-        "kunci": "Karena budaya daerah adalah unsur pembentuk jati diri bangsa Indonesia yang tak tergantikan",
+        "kunci": "Karena budaya daerah adalah unsur pembentuk jati diri bangsa Indonesia",
         "hint": "Kebudayaan nasional merupakan puncak-puncak kekayaan budaya seluruh daerah di Nusantara.",
         "langkah": [
           "Jika seni daerah punah, bangsa kehilangan sebagian akar identitasnya.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Dalam rapat OSIS memilih tema pentas seni sekolah, ketua OSIS mempersilakan setiap perwakilan kelas menyampaikan alasan usulnya selama dua menit secara adil. Prinsip kepemimpinan apa yang ditunjukkan?",
         "opsi": [
+          "Demokratis, adil",
+          "Pembatasan kesempatan belajar",
           "Otoriter menentukan sendiri tanpa rapat",
-          "Demokratis, adil, dan memberi ruang partisipasi setara bagi semua anggota",
           "Memihak satu kelas tertentu saja"
         ],
-        "kunci": "Demokratis, adil, dan memberi ruang partisipasi setara bagi semua anggota",
+        "kunci": "Demokratis, adil",
         "hint": "Memberi waktu bicara sama rata menjamin seluruh aspirasi terdengar.",
         "langkah": [
           "Kepemimpinan demokratis menumbuhkan rasa memiliki terhadap keputusan organisasi.",

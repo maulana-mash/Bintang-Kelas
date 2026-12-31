@@ -66,7 +66,7 @@ for (const entry of peta115) {
 const peta117 = JSON.parse(fs.readFileSync(peta117Path, 'utf8'));
 const strukturErrors = [];
 const kunciIssues = [];
-const kunciDist = { 0: 0, 1: 0, 2: 0 };
+const kunciDist = { 0: 0, 1: 0, 2: 0, 3: 0 };
 const duplikasi = { exact: [], normalized: [], near: [] };
 const byWorld = {};
 const byGrade = {};
@@ -125,12 +125,13 @@ for (const entry of peta117) {
       }
       if (!good(q.tanya, 250)) { strukturErrors.push(`${tag}: tanya invalid (len=${q.tanya?.length})`); okPacket = false; }
       if (!good(q.hint, 170)) { strukturErrors.push(`${tag}: hint invalid (len=${q.hint?.length})`); okPacket = false; }
-      if (!Array.isArray(q.opsi) || q.opsi.length !== 3 || !q.opsi.every((o) => good(o, 100))) {
-        strukturErrors.push(`${tag}: opsi wajib 3 string valid`);
+      const expectedOpts = grade >= 4 ? 4 : 3;
+      if (!Array.isArray(q.opsi) || q.opsi.length !== expectedOpts || !q.opsi.every((o) => good(o, 100))) {
+        strukturErrors.push(`${tag}: opsi wajib ${expectedOpts} string valid`);
         okPacket = false;
       } else {
         const lowerSet = new Set(q.opsi.map((o) => o.toLowerCase()));
-        if (lowerSet.size !== 3) { strukturErrors.push(`${tag}: opsi duplikat`); okPacket = false; }
+        if (lowerSet.size !== expectedOpts) { strukturErrors.push(`${tag}: opsi duplikat`); okPacket = false; }
         const ki = q.opsi.indexOf(q.kunci);
         if (ki < 0) { strukturErrors.push(`${tag}: kunci tidak ada di opsi`); okPacket = false; }
         else kunciDist[ki]++;

@@ -20,8 +20,8 @@
         "tanya": "Di dalam keranjang laut ada 16 kerang cantik. Buih mengambil 5 kerang untuk hiasan. Berapa kerang yang tersisa?",
         "opsi": [
           "10 kerang",
-          "12 kerang",
-          "11 kerang"
+          "11 kerang",
+          "12 kerang"
         ],
         "kunci": "11 kerang",
         "hint": "Kurangkan satuan 6 dengan 5, lalu gabung dengan puluhan 10.",
@@ -33,9 +33,9 @@
       {
         "tanya": "Urutkan jumlah ikan dari yang paling sedikit ke paling banyak: 12 ikan, 7 ikan, 19 ikan.",
         "opsi": [
-          "7, 12, 19",
           "19, 12, 7",
-          "12, 7, 19"
+          "12, 7, 19",
+          "7, 12, 19"
         ],
         "kunci": "7, 12, 19",
         "hint": "Cari bilangan terkecil lebih dahulu, lalu yang sedang, lalu yang terbesar.",
@@ -61,9 +61,9 @@
       {
         "tanya": "Ada 20 ekor ikan berenang di terumbu. Sebanyak 8 ikan masuk ke gua karang. Berapa ikan yang masih di luar gua?",
         "opsi": [
-          "13 ikan",
           "11 ikan",
-          "12 ikan"
+          "12 ikan",
+          "13 ikan"
         ],
         "kunci": "12 ikan",
         "hint": "Ingat pasangan bilangan 10: 10 - 8 = 2, ditambah 10 lagi.",
@@ -80,9 +80,9 @@
       {
         "tanya": "Bacalah pesan dalam botol ini: 'Terumbu karang adalah rumah ikan.' Siapa yang tinggal di terumbu karang menurut pesan?",
         "opsi": [
-          "Ikan",
+          "Burung elang",
           "Kucing",
-          "Burung elang"
+          "Ikan"
         ],
         "kunci": "Ikan",
         "hint": "Lihat kata terakhir pada kalimat pesan botol.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Susun potongan kata berikut menjadi kalimat yang benar: 'laut - biru - air - berwarna'.",
         "opsi": [
-          "Biru air berwarna laut.",
           "Air laut berwarna biru.",
-          "Laut berwarna air biru."
+          "Laut berwarna air biru.",
+          "Biru air berwarna laut."
         ],
         "kunci": "Air laut berwarna biru.",
         "hint": "Awali dengan 'Air laut' lalu kata 'berwarna'.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Di dalam botol tertulis kata 'pantai'. Jika dipenggal per suku kata, pemenggalan yang tepat adalah yang mana?",
         "opsi": [
+          "pan-tai",
           "p-an-tai",
-          "pa-nt-ai",
-          "pan-tai"
+          "pa-nt-ai"
         ],
         "kunci": "pan-tai",
         "hint": "Ucapkan perlahan menjadi dua bagian bunyi yang enak didengar.",
@@ -122,8 +122,8 @@
       {
         "tanya": "Air kolam itu dangkal, sedangkan lautan tengah sangat dalam. Apa lawan kata dari 'dangkal'?",
         "opsi": [
-          "Dalam",
           "Jernih",
+          "Dalam",
           "Luas"
         ],
         "kunci": "Dalam",
@@ -137,8 +137,8 @@
         "tanya": "Pilih kalimat pertanyaan yang paling tepat ditanyakan Koko saat menemukan botol di karang.",
         "opsi": [
           "Botol itu berwarna hijau.",
-          "Apa isi pesan di dalam botol ini?",
-          "Simpan botol ini di tas."
+          "Simpan botol ini di tas.",
+          "Apa isi pesan di dalam botol ini?"
         ],
         "kunci": "Apa isi pesan di dalam botol ini?",
         "hint": "Kalimat pertanyaan memakai kata tanya seperti 'apa' dan diakhiri tanda tanya.",
@@ -170,8 +170,8 @@
         "tanya": "Koko memandu kapal selam dengan berkata: 'Look at the fish!' Apa artinya?",
         "opsi": [
           "Lihat ikan itu!",
-          "Tangkap burung itu!",
-          "Buka buku itu!"
+          "Buka buku itu!",
+          "Tangkap burung itu!"
         ],
         "kunci": "Lihat ikan itu!",
         "hint": "'Look at' berarti lihatlah ke arah..., dan 'fish' berarti ikan.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Kapal selam bertemu penyu besar yang berenang pelan. Kata bahasa Inggris untuk 'pelan' adalah apa?",
         "opsi": [
+          "Hot",
           "Fast",
-          "Slow",
-          "Hot"
+          "Slow"
         ],
         "kunci": "Slow",
         "hint": "Kebalikan dari fast (cepat).",
@@ -197,9 +197,9 @@
       {
         "tanya": "Koko ingin bilang 'Ini sebuah kapal selam kuning.' Lengkapi kalimat: 'It is a ... submarine.'",
         "opsi": [
+          "yellow",
           "eat",
-          "sleep",
-          "yellow"
+          "sleep"
         ],
         "kunci": "yellow",
         "hint": "Isi dengan kata warna kuning dalam bahasa Inggris.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Pemandu kapal bertanya, 'Is it a blue whale?' Jika benar itu paus biru, bagaimana jawabannya?",
         "opsi": [
-          "Yes, it is.",
+          "Good morning.",
           "No, thank you.",
-          "Good morning."
+          "Yes, it is."
         ],
         "kunci": "Yes, it is.",
         "hint": "Gunakan jawaban singkat positif yang memakai kata 'Yes' dan subjek 'it'.",
@@ -230,9 +230,9 @@
       {
         "tanya": "Di laboratorium bawah laut, Koko mengamati kepiting dan ikan. Hewan mana yang punya capit untuk memegang makanan?",
         "opsi": [
-          "Ubur-ubur",
           "Kepiting",
-          "Cacing laut"
+          "Cacing laut",
+          "Ubur-ubur"
         ],
         "kunci": "Kepiting",
         "hint": "Hewan bercangkang yang berjalan menyamping di pasir pantai.",
@@ -244,11 +244,11 @@
       {
         "tanya": "Koko membandingkan air tawar dari keran dan air laut. Apa perbedaan rasa keduanya?",
         "opsi": [
-          "Keduanya terasa manis seperti sirup",
           "Air tawar sangat pedas, air laut pahit",
-          "Air tawar tidak berasa, sedangkan air laut terasa asin"
+          "Keduanya terasa manis seperti sirup",
+          "Air tawar tidak berasa"
         ],
-        "kunci": "Air tawar tidak berasa, sedangkan air laut terasa asin",
+        "kunci": "Air tawar tidak berasa",
         "hint": "Air minum kita sehari-hari adalah air tawar, sedangkan laut mengandung garam.",
         "langkah": [
           "Air laut mengandung banyak garam alami sehingga asin.",
@@ -258,11 +258,11 @@
       {
         "tanya": "Mengapa manusia tidak bisa bernapas langsung di dalam air tanpa alat bantu seperti ikan?",
         "opsi": [
-          "Karena manusia bernapas dengan paru-paru untuk menghirup udara",
-          "Karena manusia tidak punya hidung",
-          "Karena air laut terlalu ringan"
+          "Karena air laut terlalu ringan",
+          "Karena manusia bernapas",
+          "Karena manusia tidak punya hidung"
         ],
-        "kunci": "Karena manusia bernapas dengan paru-paru untuk menghirup udara",
+        "kunci": "Karena manusia bernapas",
         "hint": "Ikan memakai insang, sedangkan manusia memakai organ yang butuh udara bebas.",
         "langkah": [
           "Paru-paru manusia hanya dapat mengambil oksigen dari udara.",
@@ -286,9 +286,9 @@
       {
         "tanya": "Di pantai saat siang hari, pasir yang terkena sinar matahari terasa hangat di kaki. Dari mana panas pasir itu berasal?",
         "opsi": [
+          "Dari sinar matahari",
           "Dari bayangan pohon",
-          "Dari kulkas pantai",
-          "Dari sinar matahari"
+          "Dari kulkas pantai"
         ],
         "kunci": "Dari sinar matahari",
         "hint": "Sumber panas alami di langit pada siang hari.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Saat piknik keluarga di pantai, banyak sampah bungkus camilan tersisa. Apa kewajiban kita sebelum pulang?",
         "opsi": [
-          "Mengumpulkan semua sampah dan membuangnya ke tempat sampah",
+          "Mengumpulkan semua sampah",
           "Mengubur sampah plastik di dalam pasir",
           "Meninggalkannya agar terbawa ombak"
         ],
-        "kunci": "Mengumpulkan semua sampah dan membuangnya ke tempat sampah",
+        "kunci": "Mengumpulkan semua sampah",
         "hint": "Sampah plastik yang terkubur pasir tetap mengotori pantai dan laut.",
         "langkah": [
           "Membuang sampah ke tempatnya menjaga kebersihan pantai.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Para penyelam bekerja sama mengangkat jaring bekas dari terumbu karang. Mengapa pekerjaan berat terasa lebih ringan jika dilakukan bersama?",
         "opsi": [
-          "Karena jaringnya hilang sendiri",
-          "Karena beban dibagi bersama melalui gotong royong",
-          "Karena tidak ada yang bekerja"
+          "Karena beban dibagi bersama",
+          "Karena tidak ada yang bekerja",
+          "Karena jaringnya hilang sendiri"
         ],
-        "kunci": "Karena beban dibagi bersama melalui gotong royong",
+        "kunci": "Karena beban dibagi bersama",
         "hint": "Banyak tangan yang membantu membuat pekerjaan cepat selesai.",
         "langkah": [
           "Gotong royong meringankan pekerjaan berat dan mempererat persatuan.",
@@ -333,9 +333,9 @@
       {
         "tanya": "Ketika bermain di tepi laut, teman mengajak berlari jauh ke bagian air yang dalam tanpa orang dewasa. Apa sikap bijak Koko?",
         "opsi": [
-          "Berbohong pada ibu agar boleh pergi",
           "Ikut berlari ke tempat dalam",
-          "Menolak dengan sopan dan tetap bermain di tepi yang aman bersama orang tua"
+          "Menolak dengan sopan dan tetap bermain di tepi yang aman bersama orang tua",
+          "Berbohong pada ibu agar boleh pergi"
         ],
         "kunci": "Menolak dengan sopan dan tetap bermain di tepi yang aman bersama orang tua",
         "hint": "Keselamatan diri lebih penting; bermain di air harus selalu diawasi orang dewasa.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Di papan pengumuman taman laut tertulis: 'Dilarang memberi makan ikan sembarangan.' Apa yang dilakukan pengunjung tertib?",
         "opsi": [
-          "Mematuhi larangan dan hanya melihat ikan dengan senang",
-          "Melempar roti diam-diam ke kolam ikan",
-          "Menghapus tulisan di papan"
+          "Menghapus tulisan di papan",
+          "Menyisihkan roti di sudut meja makan",
+          "Mematuhi larangan"
         ],
-        "kunci": "Mematuhi larangan dan hanya melihat ikan dengan senang",
+        "kunci": "Mematuhi larangan",
         "hint": "Makanan manusia bisa membuat ikan di taman laut sakit.",
         "langkah": [
           "Aturan dibuat untuk menjaga kesehatan hewan laut.",
@@ -361,9 +361,9 @@
       {
         "tanya": "Koko dan teman bergantian memakai kacamata pengamat ikan di perahu. Jika teman belum selesai melihat, apa yang Koko lakukan?",
         "opsi": [
-          "Menarik kacamata dari tangan teman",
+          "Menyalahkan teman tanpa bertanya",
           "Menunggu dengan sabar sampai giliranku tiba",
-          "Marah lalu melempar tas"
+          "Menarik kacamata dari tangan teman"
         ],
         "kunci": "Menunggu dengan sabar sampai giliranku tiba",
         "hint": "Kesabaran saat bergiliran membuat wisata laut tetap rukun.",

@@ -5,9 +5,9 @@
       {
         "tanya": "Untuk 1 loyang kue kukus, Cici memakai 250 gram tepung. Jika Cici ingin membuat 4 loyang yang sama, berapa kilogram tepung yang dibutuhkan?",
         "opsi": [
-          "2 kg",
           "0,5 kg",
-          "1 kg"
+          "1 kg",
+          "2 kg"
         ],
         "kunci": "1 kg",
         "hint": "Kalikan 250 gram × 4 = 1.000 gram, lalu ubah ke kilogram.",
@@ -33,9 +33,9 @@
       {
         "tanya": "Koko Koki memanggang roti mulai pukul 14.20 selama 35 menit. Pukul berapa roti matang dan keluar dari oven?",
         "opsi": [
-          "Pukul 15.05",
+          "Pukul 14.45",
           "Pukul 14.55",
-          "Pukul 14.45"
+          "Pukul 15.05"
         ],
         "kunci": "Pukul 14.55",
         "hint": "Tambahkan 35 menit pada menit ke-20.",
@@ -48,8 +48,8 @@
         "tanya": "Sebanyak 48 potong tahu tempe bacem dibagikan rata ke dalam 6 kotak bekal. Berapa potong isi setiap kotak?",
         "opsi": [
           "6 potong",
-          "9 potong",
-          "8 potong"
+          "8 potong",
+          "9 potong"
         ],
         "kunci": "8 potong",
         "hint": "Bagi 48 dengan 6.",
@@ -61,8 +61,8 @@
       {
         "tanya": "Sebotol sirup jahe berisi 750 ml. Jika satu gelas minuman membutuhkan 50 ml sirup, berapa gelas minuman yang bisa dibuat?",
         "opsi": [
-          "15 gelas",
           "12 gelas",
+          "15 gelas",
           "20 gelas"
         ],
         "kunci": "15 gelas",
@@ -80,8 +80,8 @@
       {
         "tanya": "Bacalah petunjuk resep: 'Aduk adonan perlahan hingga tidak ada tepung yang menggumpal.' Kata keterangan cara dalam kalimat itu adalah apa?",
         "opsi": [
-          "Adonan",
           "Perlahan",
+          "Adonan",
           "Tepung"
         ],
         "kunci": "Perlahan",
@@ -108,11 +108,11 @@
       {
         "tanya": "Indonesia dikenal dunia sejak dahulu sebagai penghasil rempah-rempah seperti cengkih, pala, dan kayu manis. Makna kata 'rempah-rempah' adalah apa?",
         "opsi": [
-          "Berbagai jenis hasil tanaman beraroma untuk bumbu dan kesehatan",
           "Peralatan logam di bengkel",
+          "Berbagai jenis hasil tanaman beraroma",
           "Jenis kain tenun tradisional"
         ],
-        "kunci": "Berbagai jenis hasil tanaman beraroma untuk bumbu dan kesehatan",
+        "kunci": "Berbagai jenis hasil tanaman beraroma",
         "hint": "Rempah berasal dari akar, kulit kayu, biji, atau bunga tumbuhan aromatik.",
         "langkah": [
           "Rempah Nusantara memberi cita rasa khas sekaligus manfaat kesehatan.",
@@ -136,11 +136,11 @@
       {
         "tanya": "Bacalah paragraf: 'Rujak buah berisi mangga, bengkuang, pepaya, dan nanas segar. Makanan ini kaya vitamin dan cocok dinikmati saat siang terik.' Simpulan tepat paragraf itu adalah apa?",
         "opsi": [
-          "Rujak buah hanya boleh dibuat dari satu jenis buah",
           "Rujak buah tidak mengandung vitamin",
-          "Rujak buah adalah hidangan buah segar kaya vitamin yang menyegarkan"
+          "Rujak buah hanya boleh dibuat dari satu jenis buah",
+          "Rujak buah adalah hidangan buah segar kaya vitamin"
         ],
-        "kunci": "Rujak buah adalah hidangan buah segar kaya vitamin yang menyegarkan",
+        "kunci": "Rujak buah adalah hidangan buah segar kaya vitamin",
         "hint": "Rangkum informasi utama dari kedua kalimat.",
         "langkah": [
           "Kedua kalimat menyoroti keragaman buah segar, vitamin, dan kesegarannya.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Read the recipe card: 'Boil the water first, then put the noodles in for three minutes.' How long should the noodles cook?",
         "opsi": [
-          "Three minutes",
+          "Three hours",
           "Thirty minutes",
-          "Three hours"
+          "Three minutes"
         ],
         "kunci": "Three minutes",
         "hint": "Look at the time expression at the end of the sentence.",
@@ -169,8 +169,8 @@
       {
         "tanya": "Choose the right verb: 'Cici ___ the fresh carrots into small cubes before making soup.' (memotong)",
         "opsi": [
-          "sleeps",
           "chops",
+          "sleeps",
           "jumps"
         ],
         "kunci": "chops",
@@ -184,8 +184,8 @@
         "tanya": "Which phrase correctly describes 'setengah gelas susu' in an English recipe?",
         "opsi": [
           "Two cups of milk",
-          "A quarter plate of rice",
-          "Half a cup of milk"
+          "Half a cup of milk",
+          "A quarter plate of rice"
         ],
         "kunci": "Half a cup of milk",
         "hint": "'Half' means setengah dan 'cup' means gelas takar.",
@@ -197,9 +197,9 @@
       {
         "tanya": "In a restaurant menu: 'Grilled fish with steamed broccoli and brown rice.' How is the broccoli cooked?",
         "opsi": [
-          "Dikukus",
           "Digoreng dalam banyak minyak",
-          "Dibekukan"
+          "Dibekukan",
+          "Dikukus"
         ],
         "kunci": "Dikukus",
         "hint": "'Steamed' comes from 'steam' (uap air panas).",
@@ -211,9 +211,9 @@
       {
         "tanya": "Complete the question: '___ sugar do we need for this cake?' (gula adalah benda tak terhitung / uncountable)",
         "opsi": [
-          "How many",
           "How much",
-          "How old"
+          "How old",
+          "How many"
         ],
         "kunci": "How much",
         "hint": "Pilih frasa tanya khusus benda tak terhitung seperti sugar, flour, atau water.",
@@ -230,9 +230,9 @@
       {
         "tanya": "Proses pembuatan yogurt dari susu segar memanfaatkan bakteri baik (seperti Lactobacillus) yang mengubah gula susu menjadi asam laktat. Proses biologis ini disebut apa?",
         "opsi": [
+          "Fermentasi",
           "Pengkaratan",
-          "Pembakaran",
-          "Fermentasi"
+          "Pembakaran"
         ],
         "kunci": "Fermentasi",
         "hint": "Mikroba baik membantu mengolah bahan pangan menjadi lebih awet dan menyehatkan.",
@@ -244,11 +244,11 @@
       {
         "tanya": "Mengapa makanan yang digoreng dengan minyak dipakai berulang-ulang hingga hitam pekat kurang baik bagi kesehatan?",
         "opsi": [
-          "Minyak rusak menghasilkan senyawa tidak sehat dan lemak jenuh berlebih",
+          "Minyak rusak menghasilkan senyawa tidak sehat",
           "Minyak hitam mengandung vitamin C tinggi",
           "Makanan menjadi lebih dingin"
         ],
-        "kunci": "Minyak rusak menghasilkan senyawa tidak sehat dan lemak jenuh berlebih",
+        "kunci": "Minyak rusak menghasilkan senyawa tidak sehat",
         "hint": "Pemanasan minyak berulang kali memecah struktur lemaknya.",
         "langkah": [
           "Mengukus, merebus, atau menumis dengan sedikit minyak segar jauh lebih sehat.",
@@ -258,11 +258,11 @@
       {
         "tanya": "Saat merebus sayur bayam atau brokoli, mengapa sebaiknya tidak dimasak terlalu lama hingga lembek kusam?",
         "opsi": [
-          "Sayuran akan berubah menjadi batu",
-          "Vitamin larut air seperti vitamin C dan B mudah rusak oleh panas berlebih",
-          "Air rebusan tidak bisa mendidih"
+          "Air rebusan tidak bisa mendidih",
+          "Vitamin larut air",
+          "Sayuran akan berubah menjadi batu"
         ],
-        "kunci": "Vitamin larut air seperti vitamin C dan B mudah rusak oleh panas berlebih",
+        "kunci": "Vitamin larut air",
         "hint": "Memasak singkat (blanching/kukus sebentar) mempertahankan warna cerah dan gizi.",
         "langkah": [
           "Sayuran tetap renyah dan nutrisinya terjaga baik.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Di Indonesia ada tradisi 'makan bersama' seperti megibung di Bali atau bajamba di Minangkabau. Nilai luhur apa yang hidup dalam tradisi tersebut?",
         "opsi": [
-          "Makan sendiri sambil bersembunyi",
-          "Kebersamaan, kesetaraan, dan rasa syukur bersama",
-          "Persaingan mengambil lauk terbanyak"
+          "Persaingan mengambil lauk terbanyak",
+          "Kebersamaan, kesetaraan",
+          "Makan sendiri sambil bersembunyi"
         ],
-        "kunci": "Kebersamaan, kesetaraan, dan rasa syukur bersama",
+        "kunci": "Kebersamaan, kesetaraan",
         "hint": "Tradisi makan bersama melambangkan persaudaraan tanpa memandang status.",
         "langkah": [
           "Semua duduk sejajar berbagi hidangan dengan tertib dan hangat.",
@@ -319,9 +319,9 @@
       {
         "tanya": "Saat membantu persiapan bazar makanan sehat sekolah, kelompokmu kelebihan sisa buah potong yang masih sangat segar dan layak makan. Apa tindakan bijak yang peduli sesama?",
         "opsi": [
-          "Langsung membuangnya ke tempat sampah",
+          "Membagikannya secara rapi kepada petugas sekolah atau warga sekitar sebelum basi",
           "Menyimpannya di loker sampai membusuk",
-          "Membagikannya secara rapi kepada petugas sekolah atau warga sekitar sebelum basi"
+          "Langsung membuangnya ke tempat sampah"
         ],
         "kunci": "Membagikannya secara rapi kepada petugas sekolah atau warga sekitar sebelum basi",
         "hint": "Berbagi makanan layak konsumsi mencegah pemborosan pangan sekaligus menolong sesama.",
@@ -333,11 +333,11 @@
       {
         "tanya": "Mengapa penting mencantumkan peringatan bahan alergen (seperti kacang, susu, atau udang) saat membagikan kue buatan sendiri ke teman sekolah?",
         "opsi": [
-          "Melindungi teman yang memiliki alergi agar tetap aman saat menikmati makanan",
-          "Agar resep terlihat rahasia",
-          "Supaya teman tidak mau makan"
+          "Supaya teman tidak mau makan",
+          "Melindungi teman",
+          "Agar resep terlihat rahasia"
         ],
-        "kunci": "Melindungi teman yang memiliki alergi agar tetap aman saat menikmati makanan",
+        "kunci": "Melindungi teman",
         "hint": "Alergi makanan bisa memicu reaksi gatal hingga sesak napas.",
         "langkah": [
           "Keterbukaan bahan makanan adalah bentuk kasih sayang dan tanggung jawab.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Di kebun sekolah, siswa menanam cabai, tomat, dan kunyit secara bergiliran menyiramnya. Manfaat pembagian jadwal piket kebun adalah apa?",
         "opsi": [
-          "Membuat tanaman tidak pernah disiram",
-          "Melatih tanggung jawab bersama dan kemandirian pangan sejak dini",
-          "Agar satu siswa saja yang bekerja"
+          "Melatih tanggung jawab bersama",
+          "Agar satu siswa saja yang bekerja",
+          "Membuat tanaman tidak pernah disiram"
         ],
-        "kunci": "Melatih tanggung jawab bersama dan kemandirian pangan sejak dini",
+        "kunci": "Melatih tanggung jawab bersama",
         "hint": "Merawat kebun bersama menumbuhkan rasa memiliki dan cinta alam.",
         "langkah": [
           "Hasil panennya pun bisa dinikmati bersama saat praktik memasak.",
@@ -361,8 +361,8 @@
       {
         "tanya": "Ketika teman membawa bekal masakan rumahan sederhana, sikap beradab di ruang makan kelas adalah apa?",
         "opsi": [
-          "Membandingkan harga bekal dengan nada sombong",
           "Mengejek tampilan bekalnya",
+          "Membandingkan harga bekal dengan nada sombong",
           "Menghargainya dan tidak pernah merendahkan bekal siapa pun"
         ],
         "kunci": "Menghargainya dan tidak pernah merendahkan bekal siapa pun",

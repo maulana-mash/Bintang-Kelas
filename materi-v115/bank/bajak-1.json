@@ -5,9 +5,9 @@
       {
         "tanya": "Di Peti Ombak terdapat 10 koin emas. Koko membagikan koin itu sama banyak kepada 2 awak kapal. Berapa koin untuk tiap awak?",
         "opsi": [
-          "6 koin",
           "4 koin",
-          "5 koin"
+          "5 koin",
+          "6 koin"
         ],
         "kunci": "5 koin",
         "hint": "Ingat dua bilangan sama yang jumlahnya 10: ... + ... = 10.",
@@ -19,8 +19,8 @@
       {
         "tanya": "Kapten Koko menemukan 7 koin di peti pertama dan 9 koin di peti kedua. Berapa jumlah semua koin itu?",
         "opsi": [
-          "16 koin",
           "15 koin",
+          "16 koin",
           "17 koin"
         ],
         "kunci": "16 koin",
@@ -48,8 +48,8 @@
         "tanya": "Layar kapal berbentuk segitiga. Berapa jumlah sudut lancip pada satu layar segitiga?",
         "opsi": [
           "2 sudut",
-          "4 sudut",
-          "3 sudut"
+          "3 sudut",
+          "4 sudut"
         ],
         "kunci": "3 sudut",
         "hint": "Segitiga memiliki jumlah sisi dan jumlah sudut yang sama.",
@@ -61,8 +61,8 @@
       {
         "tanya": "Koko dan Ara mengumpulkan koin mainan selama 3 hari: hari pertama 4 koin, hari kedua 5 koin, hari ketiga 6 koin. Berapa koin semuanya?",
         "opsi": [
-          "15 koin",
           "14 koin",
+          "15 koin",
           "16 koin"
         ],
         "kunci": "15 koin",
@@ -80,9 +80,9 @@
       {
         "tanya": "Di Pos Botol, Koko membaca gulungan kertas: 'Cari kunci di bawah batu besar.' Di mana kunci berada?",
         "opsi": [
+          "Di dalam perahu kecil",
           "Di atas pohon kelapa",
-          "Di bawah batu besar",
-          "Di dalam perahu kecil"
+          "Di bawah batu besar"
         ],
         "kunci": "Di bawah batu besar",
         "hint": "Perhatikan keterangan tempat pada bagian akhir kalimat.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Susun tiga kata berikut menjadi kalimat pendek yang benar: 'berlayar - kapal - laut - di'.",
         "opsi": [
+          "Kapal berlayar di laut.",
           "Di kapal laut berlayar.",
-          "Laut berlayar di kapal.",
-          "Kapal berlayar di laut."
+          "Laut berlayar di kapal."
         ],
         "kunci": "Kapal berlayar di laut.",
         "hint": "Letakkan kendaraannya ('Kapal') di awal kalimat.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Pemenggalan suku kata yang tepat untuk kata 'ombak' adalah yang mana?",
         "opsi": [
-          "om-bak",
+          "omb-ak",
           "o-mbak",
-          "omb-ak"
+          "om-bak"
         ],
         "kunci": "om-bak",
         "hint": "Ucapkan perlahan menjadi dua suku kata: om lalu bak.",
@@ -122,9 +122,9 @@
       {
         "tanya": "Tali layar kapal itu panjang, sedangkan tali kompas pendek. Apa lawan kata dari 'panjang'?",
         "opsi": [
-          "Berat",
+          "Cepat",
           "Pendek",
-          "Cepat"
+          "Berat"
         ],
         "kunci": "Pendek",
         "hint": "Sudah tersembunyi perbandingannya pada kalimat soal.",
@@ -136,8 +136,8 @@
       {
         "tanya": "Koko menulis pesan balasan ke botol: 'Halo teman, kami sudah sampai.' Tanda apa yang dipakai di akhir kalimat berita itu?",
         "opsi": [
-          "Tanda kurung",
           "Tanda tanya (?)",
+          "Tanda kurung",
           "Tanda titik (.)"
         ],
         "kunci": "Tanda titik (.)",
@@ -155,9 +155,9 @@
       {
         "tanya": "Penjaga Mercusuar Rubi memberi aba-aba bahasa Inggris: 'Turn left!' Ke arah mana kapal harus berbelok?",
         "opsi": [
-          "Belok kiri",
+          "Mundur",
           "Belok kanan",
-          "Mundur"
+          "Belok kiri"
         ],
         "kunci": "Belok kiri",
         "hint": "Ingat arti kata 'left' dalam bahasa Inggris.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Penjaga suar berkata: 'Watch out for the wave!' Apa arti 'wave' di laut?",
         "opsi": [
-          "Awan",
           "Ombak",
-          "Rumput"
+          "Rumput",
+          "Awan"
         ],
         "kunci": "Ombak",
         "hint": "Air laut yang bergulung bergerak menuju pantai.",
@@ -183,8 +183,8 @@
       {
         "tanya": "Di peta pulau tertulis: 'Big ship'. Apa arti 'ship' dalam bahasa Indonesia?",
         "opsi": [
-          "Bola",
           "Sepeda",
+          "Bola",
           "Kapal besar"
         ],
         "kunci": "Kapal besar",
@@ -211,9 +211,9 @@
       {
         "tanya": "Penjaga suar bertanya, 'Are you safe?' Jika Koko dan tim sudah aman, jawaban yang tepat adalah apa?",
         "opsi": [
+          "No, Monday.",
           "It is a cat.",
-          "Yes, we are safe.",
-          "No, Monday."
+          "Yes, we are safe."
         ],
         "kunci": "Yes, we are safe.",
         "hint": "'Safe' berarti aman dan 'we' berarti kami.",
@@ -230,9 +230,9 @@
       {
         "tanya": "Di Layar Ungu, kapal belum bergerak ketika udara diam tanpa angin. Saat angin mulai bertiup mengenai layar, kapal pun melaju. Apa kesimpulannya?",
         "opsi": [
-          "Air laut mengering saat ada angin",
           "Layar kapal bergerak tanpa angin",
-          "Angin dapat mendorong benda bergerak"
+          "Angin dapat mendorong benda bergerak",
+          "Air laut mengering saat ada angin"
         ],
         "kunci": "Angin dapat mendorong benda bergerak",
         "hint": "Amati perubahan gerak kapal sebelum dan sesudah ada angin.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Koko menguji tiga benda di baskom air: tutup botol plastik, koin logam, dan sendok besi. Benda mana yang mengapung?",
         "opsi": [
+          "Sendok besi",
           "Tutup botol plastik",
-          "Koin logam",
-          "Sendok besi"
+          "Koin logam"
         ],
         "kunci": "Tutup botol plastik",
         "hint": "Plastik ringan dan cekung menahan udara sehingga tidak tenggelam.",
@@ -259,8 +259,8 @@
         "tanya": "Pagi hari saat berlayar, Koko melihat matahari muncul di depan haluan kapal. Berarti haluan kapal sedang menghadap ke arah mata angin mana?",
         "opsi": [
           "Barat",
-          "Timur",
-          "Selatan"
+          "Selatan",
+          "Timur"
         ],
         "kunci": "Timur",
         "hint": "Ingat dari arah mana matahari selalu terbit setiap pagi.",
@@ -272,11 +272,11 @@
       {
         "tanya": "Mengapa layar kapal dibuat dari kain yang kuat dan lebar, bukan dari kertas tipis?",
         "opsi": [
+          "Karena kain kuat menahan tiupan angin",
           "Karena kain bisa berubah jadi es",
-          "Karena kertas terlalu berat",
-          "Karena kain kuat menahan tiupan angin dan tidak mudah sobek saat kena air"
+          "Karena kertas terlalu berat"
         ],
-        "kunci": "Karena kain kuat menahan tiupan angin dan tidak mudah sobek saat kena air",
+        "kunci": "Karena kain kuat menahan tiupan angin",
         "hint": "Bayangkan apa yang terjadi pada kertas jika basah terkena percikan air laut.",
         "langkah": [
           "Kertas mudah robek jika basah dan terkena angin kencang.",
@@ -286,9 +286,9 @@
       {
         "tanya": "Di pelabuhan, Koko mendengar bunyi peluit kapal dari jauh sebelum kapalnya merapat. Melalui apa bunyi peluit merambat sampai ke telinga Koko?",
         "opsi": [
-          "Melalui udara",
+          "Melalui batu bata",
           "Melalui saku baju",
-          "Melalui batu bata"
+          "Melalui udara"
         ],
         "kunci": "Melalui udara",
         "hint": "Ruang di antara kapal dan telinga Koko berisi udara.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Di Dermaga Kembar, dua perahu ingin merapat bersamaan. Mengapa saling mengalah dan bergiliran sangat penting?",
         "opsi": [
+          "Agar kedua perahu tidak bertabrakan",
           "Agar dermaga menjadi kosong",
-          "Agar kedua perahu tidak bertabrakan dan semua penumpang selamat",
           "Agar satu perahu tidak boleh mendarat"
         ],
-        "kunci": "Agar kedua perahu tidak bertabrakan dan semua penumpang selamat",
+        "kunci": "Agar kedua perahu tidak bertabrakan",
         "hint": "Keselamatan lebih utama daripada terburu-buru.",
         "langkah": [
           "Saling mengalah mencegah benturan di jalur dermaga yang sempit.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Koko dan Ara bekerja sama menggulung tali perahu yang panjang. Mengapa bekerja berdua lebih baik daripada menyuruh Ara sendiri?",
         "opsi": [
-          "Karena tali hanya boleh dipegang lima orang",
           "Karena Koko ingin tali menjadi kusut",
-          "Karena adil dan pekerjaan cepat selesai tanpa membuat satu teman kelelahan"
+          "Karena tali hanya boleh dipegang lima orang",
+          "Karena adil dan pekerjaan cepat selesai"
         ],
-        "kunci": "Karena adil dan pekerjaan cepat selesai tanpa membuat satu teman kelelahan",
+        "kunci": "Karena adil dan pekerjaan cepat selesai",
         "hint": "Saling membantu membuat beban tugas terasa ringan.",
         "langkah": [
           "Kerja sama mencerminkan sikap adil dan setia kawan.",
@@ -333,11 +333,11 @@
       {
         "tanya": "Jika Koko menemukan topi pelaut tertinggal di kursi dermaga, apa tindakan jujur yang seharusnya dilakukan?",
         "opsi": [
-          "Menitipkannya ke petugas dermaga agar kembali ke pemiliknya",
+          "Menitipkannya ke petugas dermaga",
           "Membawanya pulang diam-diam",
-          "Melemparnya ke air laut"
+          "Meninggalkannya di tepi dermaga"
         ],
-        "kunci": "Menitipkannya ke petugas dermaga agar kembali ke pemiliknya",
+        "kunci": "Menitipkannya ke petugas dermaga",
         "hint": "Barang temuan bukan milik kita dan pemiliknya pasti sedang mencarinya.",
         "langkah": [
           "Menyerahkan barang temuan ke petugas menunjukkan sikap jujur.",
@@ -348,8 +348,8 @@
         "tanya": "Saat bermain kapal-kapalan kertas di selokan atau baskom bersama teman, seorang teman lupa cara melipat perahu. Apa yang Koko lakukan?",
         "opsi": [
           "Mengejeknya karena belum bisa",
-          "Mengajarinya melipat kertas pelan-pelan dengan sabar",
-          "Merobek kertas milik teman"
+          "Merobek kertas milik teman",
+          "Mengajarinya melipat kertas pelan-pelan dengan sabar"
         ],
         "kunci": "Mengajarinya melipat kertas pelan-pelan dengan sabar",
         "hint": "Berbagi ilmu kecil membuat bermain bersama makin akrab.",
@@ -361,11 +361,11 @@
       {
         "tanya": "Di dermaga ada papan bertuliskan 'Jagalah Kebersihan'. Contoh tindakan siswa kelas 1 yang menaati pesan itu adalah apa?",
         "opsi": [
+          "Membuang tisu",
           "Mencoret-coret papan pengumuman",
-          "Membuang kulit jeruk ke air laut",
-          "Membuang tisu dan bungkus camilan ke tempat sampah"
+          "Membuang kulit jeruk ke air laut"
         ],
-        "kunci": "Membuang tisu dan bungkus camilan ke tempat sampah",
+        "kunci": "Membuang tisu",
         "hint": "Kebersihan tempat umum dimulai dari sampah kita sendiri.",
         "langkah": [
           "Membuang sampah pada tempatnya menjaga dermaga dan laut tetap bersih.",

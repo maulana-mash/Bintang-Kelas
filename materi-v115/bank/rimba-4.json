@@ -7,7 +7,8 @@
         "opsi": [
           "3 kantong",
           "6 kantong",
-          "9 kantong"
+          "9 kantong",
+          "12 kantong"
         ],
         "kunci": "9 kantong",
         "hint": "Tentukan faktor persekutuan terbesar (FPB) dari 18 dan 27.",
@@ -19,23 +20,25 @@
       {
         "tanya": "Kebun pembibitan berbentuk segitiga memiliki alas 12 meter dan tinggi 8 meter. Berapa meter persegi luas kebun pembibitan tersebut?",
         "opsi": [
-          "48 m2",
-          "96 m2",
-          "20 m2"
+          "20 m²",
+          "48 m²",
+          "96 m²",
+          "124 m²"
         ],
-        "kunci": "48 m2",
+        "kunci": "48 m²",
         "hint": "Rumus luas segitiga adalah 1/2 x alas x tinggi.",
         "langkah": [
           "Luas segitiga = 1/2 x 12 x 8.",
-          "6 x 8 = 48 m2."
+          "6 x 8 = 48 m²."
         ]
       },
       {
         "tanya": "Dari 100 bibit pohon di rimba, sebanyak 35 bibit sudah ditanam di lereng barat. Berapa bentuk desimal bagian bibit yang sudah ditanam?",
         "opsi": [
-          "3,5",
+          "0,035",
           "0,35",
-          "0,035"
+          "1,92",
+          "3,5"
         ],
         "kunci": "0,35",
         "hint": "35 dari 100 berarti 35/100 (dua angka di belakang koma).",
@@ -47,9 +50,10 @@
       {
         "tanya": "Koko mencatat jumlah pohon yang ditanam selama 4 hari: Senin 15 pohon, Selasa 20 pohon, Rabu 10 pohon, Kamis 25 pohon. Berapa selisih penanaman hari terbanyak dan tersedikit?",
         "opsi": [
+          "25 pohon",
           "20 pohon",
-          "10 pohon",
-          "15 pohon"
+          "15 pohon",
+          "10 pohon"
         ],
         "kunci": "15 pohon",
         "hint": "Kurangkan data hari tertinggi (Kamis) dengan hari terendah (Rabu).",
@@ -61,9 +65,10 @@
       {
         "tanya": "Pola jumlah daun pada dahan rimba adalah 3, 7, 11, 15, 19. Berapa jumlah daun pada dahan ke-7 jika selisihnya selalu tetap?",
         "opsi": [
-          "27 daun",
           "23 daun",
-          "31 daun"
+          "27 daun",
+          "31 daun",
+          "35 daun"
         ],
         "kunci": "27 daun",
         "hint": "Tiap langkah bertambah 4; hitung suku ke-6 lalu tambah 4 lagi untuk suku ke-7.",
@@ -80,9 +85,10 @@
       {
         "tanya": "Bacalah kalimat dari perpustakaan rimba: 'Ranting pohon berbisik lirih saat angin sore melintas.' Gaya bahasa yang dipakai pada kalimat itu adalah majas apa?",
         "opsi": [
+          "Hiperbola",
+          "Litotes",
           "Asosiasi",
-          "Personifikasi",
-          "Litotes"
+          "Personifikasi"
         ],
         "kunci": "Personifikasi",
         "hint": "Ranting pohon digambarkan seolah bisa 'berbisik' seperti manusia.",
@@ -94,9 +100,10 @@
       {
         "tanya": "Perhatikan kalimat ini: 'Tuni menanam bibit pohon jati di lereng bukit.' Kata dasar dari 'menanam' adalah apa?",
         "opsi": [
-          "Taman",
           "Nanam",
-          "Tanam"
+          "Tanam",
+          "Otong",
+          "Taman"
         ],
         "kunci": "Tanam",
         "hint": "Ingat peluluhan huruf 't' saat kata dasar mendapat awalan me-.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Bacalah penggalan cerita rimba: 'Hutan hujan tropis disebut paru-paru dunia karena menghasilkan banyak oksigen bagi makhluk hidup. Selain itu, akar pohonnya menyimpan cadangan air tanah.' Informasi tersurat yang sesuai bacaan adalah yang mana?",
         "opsi": [
-          "Hutan hujan tropis menghasilkan oksigen dan menyimpan cadangan air tanah",
+          "Daftar pelabuhan ikan terbesar di Eropa",
           "Hutan hujan tropis hanya ditumbuhi kaktus berduri",
+          "Hutan hujan tropis menghasilkan oksigen",
           "Akar pohon membuat air tanah langsung hilang"
         ],
-        "kunci": "Hutan hujan tropis menghasilkan oksigen dan menyimpan cadangan air tanah",
+        "kunci": "Hutan hujan tropis menghasilkan oksigen",
         "hint": "Informasi tersurat adalah fakta yang tertulis langsung dalam bacaan.",
         "langkah": [
           "Kalimat pertama menyebut penghasil oksigen, dan kalimat kedua menyebut penyimpan cadangan air tanah.",
@@ -122,11 +130,12 @@
       {
         "tanya": "Pada kalimat 'Koko membawa senter, kompas, dan botol air saat menjelajah rimba.', mengapa kalimat tersebut termasuk kalimat efektif?",
         "opsi": [
-          "Karena semua katanya memakai huruf kapital",
-          "Karena susunannya ringkas, jelas, dan tidak mengulang kata berlebihan",
-          "Karena tidak memiliki subjek"
+          "Karena susunannya ringkas, jelas",
+          "Karena tidak memiliki subjek",
+          "Karena memakai tanda tanya",
+          "Karena semua katanya memakai huruf kapital"
         ],
-        "kunci": "Karena susunannya ringkas, jelas, dan tidak mengulang kata berlebihan",
+        "kunci": "Karena susunannya ringkas, jelas",
         "hint": "Kalimat efektif menyampaikan gagasan secara hemat kata namun tetap lengkap maknanya.",
         "langkah": [
           "Kalimat memuat S-P-O-K yang utuh dan tanda koma perincian yang tepat.",
@@ -136,9 +145,10 @@
       {
         "tanya": "Manakah penulisan kalimat langsung yang tepat ketika Tuni mengajak Koko merawat bibit pohon?",
         "opsi": [
-          "Tuni berkata, mari kita siram bibit ini sebelum siang.",
+          "Tuni berkata, \"Mari kita siram bibit ini sebelum siang.\"",
+          "Kapan kamu pernah pergi ke Sulawesi Selatan?",
           "Tuni berkata \"Mari kita siram bibit ini sebelum siang.\"",
-          "Tuni berkata, \"Mari kita siram bibit ini sebelum siang.\""
+          "Tuni berkata, mari kita siram bibit ini sebelum siang."
         ],
         "kunci": "Tuni berkata, \"Mari kita siram bibit ini sebelum siang.\"",
         "hint": "Kalimat langsung diawali koma setelah kata pengiring, diapit tanda petik ganda, dan huruf pertama petikan kapital.",
@@ -155,9 +165,10 @@
       {
         "tanya": "Flying above the forest, Koko notes: 'The purple tree is taller than the banana tree.' What does 'taller than' mean?",
         "opsi": [
-          "Lebih tinggi daripada",
+          "Sama tinggi dengan",
+          "Sama dingin dengan",
           "Lebih pendek daripada",
-          "Sama tinggi dengan"
+          "Lebih tinggi daripada"
         ],
         "kunci": "Lebih tinggi daripada",
         "hint": "'Tall' berarti tinggi; akhiran '-er than' menyatakan perbandingan 'lebih ... daripada'.",
@@ -169,11 +180,12 @@
       {
         "tanya": "Read Koko's observation: 'Every morning, Tuni waters the young trees near the river.' Why does the verb 'waters' end with '-s'?",
         "opsi": [
+          "Karena subjeknya orang ketiga tunggal pada Simple Present Tense",
+          "Di lantai bawah di sebelah tempat parkir",
           "Karena kejadiannya sudah lewat tahun lalu",
-          "Karena subjeknya orang ketiga tunggal (Tuni) pada Simple Present Tense",
           "Karena jumlah pohonnya hanya satu"
         ],
-        "kunci": "Karena subjeknya orang ketiga tunggal (Tuni) pada Simple Present Tense",
+        "kunci": "Karena subjeknya orang ketiga tunggal pada Simple Present Tense",
         "hint": "Pada kebiasaan rutin (Every morning) dengan subjek he/she/nama tunggal, kata kerja ditambah -s/-es.",
         "langkah": [
           "Simple Present Tense menyatakan kebiasaan rutin.",
@@ -183,9 +195,10 @@
       {
         "tanya": "Koko checks the forest wind meter and says: 'The birds are flying south right now.' Which word shows the action in progress?",
         "opsi": [
+          "are flying",
           "birds",
           "south",
-          "are flying"
+          "were"
         ],
         "kunci": "are flying",
         "hint": "Cari gabungan kata bantu jamak + kata kerja berakhiran -ing.",
@@ -197,9 +210,10 @@
       {
         "tanya": "Choose the right preposition: 'The forest library is ... the tall oak tree and the clear stream.'",
         "opsi": [
-          "between",
+          "into",
+          "behind",
           "under",
-          "into"
+          "between"
         ],
         "kunci": "between",
         "hint": "Pilih kata depan bahasa Inggris yang berarti 'di antara' dua tempat.",
@@ -211,8 +225,9 @@
       {
         "tanya": "Read the forest sign: 'You should stay on the path to protect wild flowers.' What is the purpose of staying on the path?",
         "opsi": [
-          "Untuk memetik semua bunga di pinggir jalan",
           "Untuk melindungi bunga liar agar tidak terinjak",
+          "Di lantai bawah di sebelah tempat parkir",
+          "Untuk memetik semua bunga di pinggir jalan",
           "Untuk berlari secepat mungkin"
         ],
         "kunci": "Untuk melindungi bunga liar agar tidak terinjak",
@@ -231,10 +246,11 @@
         "tanya": "Di bawah pohon ungu, Koko melihat lubang-lubang mikroskopis di bagian bawah daun pada gambar mikroskop yang berfungsi keluar-masuknya udara saat fotosintesis. Bagian daun itu disebut apa?",
         "opsi": [
           "Kulit biji",
-          "Kelopak bunga",
-          "Stomata (mulut daun)"
+          "Stomata",
+          "Konduksi",
+          "Kelopak bunga"
         ],
-        "kunci": "Stomata (mulut daun)",
+        "kunci": "Stomata",
         "hint": "Melalui pori kecil ini karbon dioksida masuk dan oksigen keluar dari daun.",
         "langkah": [
           "Stomata adalah pori-pori halus pada daun sebagai tempat pertukaran gas.",
@@ -244,11 +260,12 @@
       {
         "tanya": "Tumbuhan hijau melakukan fotosintesis dengan bahan air dan gas karbon dioksida dibantu cahaya matahari. Apa dua hasil utama dari proses fotosintesis tersebut?",
         "opsi": [
-          "Karbohidrat (makanan tumbuhan) dan oksigen",
           "Air asin dan batu kapur",
+          "Pembiasan dan penguapan",
+          "Karbohidrat dan oksigen",
           "Asap hitam dan debu"
         ],
-        "kunci": "Karbohidrat (makanan tumbuhan) dan oksigen",
+        "kunci": "Karbohidrat dan oksigen",
         "hint": "Gas hasil fotosintesis inilah yang sangat dibutuhkan manusia dan hewan untuk bernapas.",
         "langkah": [
           "Fotosintesis menghasilkan glukosa/karbohidrat sebagai cadangan makanan serta gas oksigen.",
@@ -258,11 +275,12 @@
       {
         "tanya": "Koko membandingkan daur hidup kupu-kupu dengan belalang di rimba. Mengapa belalang disebut mengalami metamorfosis tidak sempurna?",
         "opsi": [
-          "Karena belalang langsung lahir tanpa telur",
-          "Karena belalang tidak melewati tahap kepompong (pupa), bentuk nimfanya sudah mirip induk",
-          "Karena belalang berubah menjadi ikan"
+          "Hewan puncak rantai makanan",
+          "Berubah menjadi ikan",
+          "Tidak melewati tahap kepompong",
+          "Langsung lahir tanpa telur"
         ],
-        "kunci": "Karena belalang tidak melewati tahap kepompong (pupa), bentuk nimfanya sudah mirip induk",
+        "kunci": "Tidak melewati tahap kepompong",
         "hint": "Ingat perbedaan metamorfosis sempurna (ada larva dan pupa) dengan tidak sempurna.",
         "langkah": [
           "Daur hidup belalang: telur, nimfa (belalang muda), lalu belalang dewasa (imago).",
@@ -273,10 +291,11 @@
         "tanya": "Koko mengamati pohon mangga berakar tunggang dan pohon kelapa berakar serabut. Apa perbedaan bentuk akar tunggang dibandingkan akar serabut?",
         "opsi": [
           "Akar tunggang seluruh serabutnya berukuran tipis sama besar tanpa akar pokok",
-          "Akar tunggang tumbuh menggantung di atas awan",
-          "Akar tunggang memiliki satu akar utama besar yang menghujam lurus ke bawah dengan cabang kecil"
+          "Akar tunggang memiliki satu akar utama besar",
+          "Agar menangkap angin sebanyak mungkin untuk berhenti",
+          "Akar tunggang tumbuh menggantung di atas awan"
         ],
-        "kunci": "Akar tunggang memiliki satu akar utama besar yang menghujam lurus ke bawah dengan cabang kecil",
+        "kunci": "Akar tunggang memiliki satu akar utama besar",
         "hint": "Tumbuhan dikotil seperti mangga dan jati memiliki satu akar pokok yang sangat kuat.",
         "langkah": [
           "Akar tunggang punya akar utama kokoh menembus tanah dalam, sehingga pohon berdiri kuat.",
@@ -286,9 +305,10 @@
       {
         "tanya": "Di batang pohon besar rimba tampak tanaman anggrek menempel di kulit batang tanpa menyerap makanan dari pohon inang. Hubungan ini disebut simbiosis apa?",
         "opsi": [
-          "Simbiosis komensalisme",
+          "Simbiosis mutualisme",
           "Simbiosis parasitisme",
-          "Simbiosis mutualisme"
+          "Simbiosis amensalisme",
+          "Simbiosis komensalisme"
         ],
         "kunci": "Simbiosis komensalisme",
         "hint": "Anggrek untung mendapat tempat tinggi agar kena cahaya matahari, sedangkan pohon inang tidak dirugikan.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Warga desa di tepi rimba memiliki tradisi kearifan lokal larangan menebang pohon di hutan sumber mata air. Apa nilai positif pelestarian kearifan lokal tersebut?",
         "opsi": [
+          "mengurangi seluruh hewan hutan",
           "Menghambat warga mengenal lingkungan sekitar",
-          "Menjaga ketersediaan air bersih dan keseimbangan alam untuk generasi sekarang dan mendatang",
-          "Menghilangkan seluruh hewan hutan"
+          "Menjaga ketersediaan air bersih",
+          "Mengabaikan kebutuhan warga lain"
         ],
-        "kunci": "Menjaga ketersediaan air bersih dan keseimbangan alam untuk generasi sekarang dan mendatang",
+        "kunci": "Menjaga ketersediaan air bersih",
         "hint": "Kearifan lokal lahir dari pengalaman panjang masyarakat hidup selaras dengan alam.",
         "langkah": [
           "Hutan di sekitar mata air menjaga tanah tetap menyimpan air hujan.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Kelompok pecinta alam kelas 4 sepakat membuat taman toga (tanaman obat keluarga) di sekolah. Bagaimana pembagian hak dan kewajiban yang seimbang?",
         "opsi": [
+          "Menganggap budaya daerah lain kurang menarik",
           "Anggota tidak perlu menyiram tetapi menuntut taman subur",
           "Hanya ketua yang merawat, semua anggota hanya memanen",
-          "Semua anggota berkewajiban merawat taman sesuai jadwal dan berhak belajar dari hasilnya"
+          "Semua anggota berkewajiban merawat taman"
         ],
-        "kunci": "Semua anggota berkewajiban merawat taman sesuai jadwal dan berhak belajar dari hasilnya",
+        "kunci": "Semua anggota berkewajiban merawat taman",
         "hint": "Keseimbangan hak dan kewajiban menciptakan keadilan dalam komunitas.",
         "langkah": [
           "Ketika setiap siswa menunaikan kewajiban merawat, taman tumbuh subur bagi semua.",
@@ -333,8 +355,9 @@
       {
         "tanya": "Saat melihat teman membuang sampah plastik di semak hutan wisata, apa cara menegur yang sesuai norma kesopanan dan kepedulian lingkungan?",
         "opsi": [
-          "Mengingatkannya dengan bahasa santun dan mengajaknya membuang sampah ke tong yang tersedia",
+          "Membiarkan mereka terus berdebat sampai jam pelajaran habis",
           "Meneriakinya dengan kata kasar di hadapan pengunjung lain",
+          "Mengingatkannya dengan bahasa santun dan mengajaknya membuang sampah ke tong yang tersedia",
           "Ikut membuang sampah di tempat yang sama"
         ],
         "kunci": "Mengingatkannya dengan bahasa santun dan mengajaknya membuang sampah ke tong yang tersedia",
@@ -347,11 +370,12 @@
       {
         "tanya": "Mengapa kebakaran hutan akibat pembukaan lahan sembarangan melanggar hak banyak warga masyarakat?",
         "opsi": [
+          "Karena menambah jumlah pohon muda",
+          "Karena semua penduduk dunia tinggal di dalam satu hutan",
           "Karena membuat langit menjadi biru cerah",
-          "Karena asap kebakaran merampas hak warga atas udara bersih dan kesehatan",
-          "Karena menambah jumlah pohon muda"
+          "Karena asap kebakaran merampas hak warga atas udara bersih"
         ],
-        "kunci": "Karena asap kebakaran merampas hak warga atas udara bersih dan kesehatan",
+        "kunci": "Karena asap kebakaran merampas hak warga atas udara bersih",
         "hint": "Setiap warga negara berhak menghirup udara sehat dan lingkungan bersih.",
         "langkah": [
           "Kabut asap mengganggu pernapasan, sekolah, dan merusak habitat satwa liar.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Dalam rapat RW dibahas rencana penanaman pohon peneduh di sepanjang jalan kampung. Apa sikap warga yang baik agar keputusan musyawarah terlaksana sukses?",
         "opsi": [
-          "Menolak pohon ditanam di seluruh kampung tanpa alasan",
           "Mengkritik keras tanpa mau ikut membantu apa pun",
-          "Ikut berpartisipasi sesuai kemampuan, baik tenaga, bibit, maupun merawat pohon di depan rumah"
+          "Ikut berpartisipasi sesuai kemampuan",
+          "Menolak pohon ditanam di seluruh kampung tanpa pertimbangan bersama",
+          "Menertawakan ide musik daerah di depan rapat"
         ],
-        "kunci": "Ikut berpartisipasi sesuai kemampuan, baik tenaga, bibit, maupun merawat pohon di depan rumah",
+        "kunci": "Ikut berpartisipasi sesuai kemampuan",
         "hint": "Keputusan musyawarah menjadi nyata saat warga bergotong royong melaksanakannya.",
         "langkah": [
           "Partisipasi aktif setiap warga mewujudkan lingkungan hijau yang dinikmati bersama.",

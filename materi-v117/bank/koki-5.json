@@ -7,6 +7,7 @@
         "opsi": [
           "200 ml",
           "400 ml",
+          "900 ml",
           "1.400 ml"
         ],
         "kunci": "400 ml",
@@ -21,7 +22,8 @@
         "opsi": [
           "1.000 gram",
           "1.250 gram",
-          "1.500 gram"
+          "1.500 gram",
+          "1.750 gram"
         ],
         "kunci": "1.500 gram",
         "hint": "Sisa tepung adalah 60% dari 2.500 gram.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Harga 1 kg beras merah Rp18.000 dan 1 kg kacang hijau Rp24.000. Jika Koko membeli 1,5 kg beras merah dan 0,5 kg kacang hijau, berapa total belanjanya?",
         "opsi": [
+          "Rp36.000",
           "Rp39.000",
           "Rp42.000",
-          "Rp36.000"
+          "Rp45.000"
         ],
         "kunci": "Rp39.000",
         "hint": "Hitung masing-masing: 1,5 × 18.000 dan 0,5 × 24.000 lalu jumlahkan.",
@@ -47,7 +50,8 @@
       {
         "tanya": "Sebuah wadah kotak penyimpanan rempah berukuran panjang 15 cm, lebar 10 cm, dan tinggi 8 cm. Berapa liter kapasitas wadah itu?",
         "opsi": [
-          "12 liter",
+          "3,4 liter",
+          "2,3 liter",
           "1,2 liter",
           "0,12 liter"
         ],
@@ -62,8 +66,9 @@
         "tanya": "Dalam 5 hari bazar sehat, terjual jus buah berturut-turut: 24, 30, 28, 32, dan 36 gelas. Berapa rata-rata penjualan per hari?",
         "opsi": [
           "28 gelas",
+          "30 gelas",
           "32 gelas",
-          "30 gelas"
+          "34 gelas"
         ],
         "kunci": "30 gelas",
         "hint": "Jumlahkan kelima angka lalu bagi 5.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Bacalah kutipan teks sejarah kuliner: 'Jalur Rempah Nusantara menghubungkan pelabuhan-pelabuhan kepulauan Indonesia dengan dunia sejak berabad-abad lalu.' Makna frasa 'Jalur Rempah' adalah apa?",
         "opsi": [
-          "Rute perdagangan dan pertukaran budaya maritim berbasis komoditas rempah Nusantara",
-          "Jalan setapak kecil di belakang dapur rumah",
-          "Daftar nama pasar modern"
+          "Teks surat undangan",
+          "Daftar nama pasar modern",
+          "Rute perdagangan",
+          "Jalan setapak kecil di belakang dapur rumah"
         ],
-        "kunci": "Rute perdagangan dan pertukaran budaya maritim berbasis komoditas rempah Nusantara",
+        "kunci": "Rute perdagangan",
         "hint": "Jalur Rempah adalah warisan sejarah perdagangan maritim Indonesia.",
         "langkah": [
           "Selain ekonomi, rute ini membawa pertukaran ilmu, bahasa, dan kuliner antarbangsa.",
@@ -94,9 +100,10 @@
       {
         "tanya": "Perhatikan kalimat: 'Selain menyedapkan masakan, kunyit juga mengandung kurkumin yang bersifat antioksidan.' Kata hubung 'selain ... juga ...' menyatakan hubungan apa?",
         "opsi": [
-          "Pertentangan mutlak",
           "Penambahan informasi",
-          "Pemilihan salah satu"
+          "Pertentangan mutlak",
+          "Pemilihan salah satu",
+          "Hubungan perlawanan"
         ],
         "kunci": "Penambahan informasi",
         "hint": "Kedua klausa sama-sama memaparkan manfaat positif kunyit.",
@@ -108,9 +115,10 @@
       {
         "tanya": "Manakah judul teks prosedur yang paling jelas, spesifik, dan sesuai EYD V?",
         "opsi": [
-          "membuat minuman hangat di rumah sendiri",
+          "Mengubah warna air menjadi biru",
+          "Cara Membuat Wedang Jahe Sereh Rendah Gula",
           "CARA MEMBUAT WEDANG JAHE DAN SEREH YANG ENAK SEKALI!",
-          "Cara Membuat Wedang Jahe Sereh Rendah Gula"
+          "membuat minuman hangat di rumah sendiri"
         ],
         "kunci": "Cara Membuat Wedang Jahe Sereh Rendah Gula",
         "hint": "Pada judul, setiap kata utama diawali huruf kapital tanpa tanda seru berlebihan.",
@@ -122,9 +130,10 @@
       {
         "tanya": "Pada tabel informasi nilai gizi di kemasan biskuit tertulis 'Takaran saji: 3 keping, Sajian per kemasan: 4'. Jika kamu menghabiskan seluruh bungkus, berapa kali lipat gula yang kamu konsumsi dibanding angka tabel?",
         "opsi": [
-          "4 kali lipat",
           "3 kali lipat",
-          "1 kali saja"
+          "1 kali saja",
+          "terlebih dahulu",
+          "4 kali lipat"
         ],
         "kunci": "4 kali lipat",
         "hint": "Angka gizi pada label berlaku untuk 1 takaran saji, bukan seluruh kemasan.",
@@ -137,10 +146,11 @@
         "tanya": "Dalam menyunting resep masakan agar mudah dipahami pemula, kalimat 'Tambahkan garam secukupnya lalu masak sebentar' sebaiknya diperjelas menjadi apa?",
         "opsi": [
           "Tambahkan garam banyak sekali lalu tunggu lama.",
-          "Tambahkan 1/2 sendok teh garam lalu masak selama 5 menit dengan api sedang.",
-          "Beri garam lalu lihat saja nanti."
+          "Beri garam lalu lihat saja nanti.",
+          "Tambahkan 1/2 sendok teh garam lalu masak selama 5 menit.",
+          "Sedang memasak Koki Cici sup sayur untuk para tamu-tamu."
         ],
-        "kunci": "Tambahkan 1/2 sendok teh garam lalu masak selama 5 menit dengan api sedang.",
+        "kunci": "Tambahkan 1/2 sendok teh garam lalu masak selama 5 menit.",
         "hint": "Instruksi prosedur yang baik memakai takaran dan durasi terukur.",
         "langkah": [
           "Ukuran 1/2 sdt dan durasi 5 menit menghindari salah takar.",
@@ -155,11 +165,12 @@
       {
         "tanya": "Read the food label: 'Ingredients: Whole wheat flour, oats, honey, sunflower oil, cinnamon.' Which ingredient gives a warm spicy aroma?",
         "opsi": [
+          "Build",
           "Whole wheat flour",
           "Sunflower oil",
-          "Cinnamon (kayu manis)"
+          "Cinnamon"
         ],
-        "kunci": "Cinnamon (kayu manis)",
+        "kunci": "Cinnamon",
         "hint": "Identify the spice in the list.",
         "langkah": [
           "Cinnamon means kayu manis, a fragrant Nusantara spice.",
@@ -170,6 +181,7 @@
         "tanya": "Choose the right sentence comparing two recipes:",
         "opsi": [
           "Steamed dumplings have less oil than deep-fried snacks.",
+          "Because modern engineers never study architecture.",
           "Steamed dumplings have fewer oil than fried snacks.",
           "Steamed dumplings has less oil than fried snacks."
         ],
@@ -183,9 +195,10 @@
       {
         "tanya": "What does 'perishable food' mean in kitchen storage?",
         "opsi": [
+          "Energi yang hanya ada di malam hari",
+          "Alat masak terbuat dari besi",
           "Makanan kering yang tahan 100 tahun",
-          "Makanan segar yang cepat rusak atau basi jika tidak disimpan dengan benar",
-          "Alat masak terbuat dari besi"
+          "Makanan segar yang cepat rusak atau basi jika tidak disimpan dengan benar"
         ],
         "kunci": "Makanan segar yang cepat rusak atau basi jika tidak disimpan dengan benar",
         "hint": "Examples include fresh milk, fish, and leafy greens.",
@@ -197,9 +210,10 @@
       {
         "tanya": "Complete the sentence: 'While the soup ___ simmering on the stove, Cici washed the chopping board.'",
         "opsi": [
+          "was",
+          "am",
           "were",
-          "are",
-          "was"
+          "are"
         ],
         "kunci": "was",
         "hint": "Singular uncountable noun 'the soup' in past continuous takes 'was'.",
@@ -211,9 +225,10 @@
       {
         "tanya": "Read the menu tip: 'Choose natural herbs and spices instead of excessive salt to add flavor.' What is the tip suggesting?",
         "opsi": [
-          "Gunakan rempah alami untuk memberi rasa daripada memakai garam berlebihan",
           "Jangan pernah memakai bumbu apa pun",
-          "Tambahkan garam sebanyak mungkin"
+          "Tambahkan garam sebanyak mungkin",
+          "Di lantai bawah di sebelah tempat parkir",
+          "Gunakan rempah alami untuk memberi rasa daripada memakai garam berlebihan"
         ],
         "kunci": "Gunakan rempah alami untuk memberi rasa daripada memakai garam berlebihan",
         "hint": "'Instead of' means sebagai pengganti.",
@@ -231,8 +246,9 @@
         "tanya": "Santan kelapa merupakan campuran butiran kecil minyak yang tersebar merata di dalam air dengan bantuan zat pengemulsi alami. Jenis campuran ini dalam IPA disebut apa?",
         "opsi": [
           "Larutan garam sejati",
+          "Logam paduan",
           "Emulsi (koloid)",
-          "Logam paduan"
+          "Tunas batang"
         ],
         "kunci": "Emulsi (koloid)",
         "hint": "Susu dan santan tampak keruh homogen dan tidak langsung terpisah seperti minyak-air biasa.",
@@ -244,11 +260,12 @@
       {
         "tanya": "Mengapa saat memotong bawang merah, mata kita sering terasa perih dan berair?",
         "opsi": [
-          "Bawang mengeluarkan debu logam",
+          "Bawang melepaskan senyawa gas belerang",
           "Pisau memancarkan sinar laser",
-          "Bawang melepaskan senyawa gas belerang yang bereaksi dengan air mata membentuk asam ringan"
+          "Bawang mengeluarkan debu logam",
+          "Tembus cahaya seperti kaca bening"
         ],
-        "kunci": "Bawang melepaskan senyawa gas belerang yang bereaksi dengan air mata membentuk asam ringan",
+        "kunci": "Bawang melepaskan senyawa gas belerang",
         "hint": "Sel bawang yang terpotong mengaktifkan enzim pembentuk gas mudah menguap (syn-propanethial-S-oxide).",
         "langkah": [
           "Mendinginkan bawang sebentar atau memotong dekat aliran udara mengurangi rasa perih.",
@@ -258,8 +275,9 @@
       {
         "tanya": "Pada proses pembuatan tape singkong, ragi mengubah karbohidrat (pati) singkong menjadi gula sederhana yang terasa manis dan sedikit alkohol. Mengapa singkong harus dikukus matang dan didinginkan dulu sebelum diberi ragi?",
         "opsi": [
-          "Panas tinggi dapat mematikan mikroorganisme ragi jika ditaburkan saat singkong masih panas",
           "Ragi hanya bisa hidup di atas api",
+          "Panas tinggi dapat mematikan mikroorganisme ragi jika ditaburkan saat singkong masih panas",
+          "Energi bunyi menjadi energi gerak lalu menjadi energi es",
           "Singkong dingin berubah menjadi garam"
         ],
         "kunci": "Panas tinggi dapat mematikan mikroorganisme ragi jika ditaburkan saat singkong masih panas",
@@ -272,9 +290,10 @@
       {
         "tanya": "Ketika memanaskan mentega dan gula hingga menjadi karamel berwarna cokelat harum, terjadi perubahan baru yang tidak dapat dikembalikan ke bentuk gula semula. Ini termasuk perubahan apa?",
         "opsi": [
+          "Pembekuan air murni",
           "Perubahan fisika semata",
-          "Perubahan kimia",
-          "Perubahan letak saja"
+          "Perubahan letak saja",
+          "Perubahan kimia"
         ],
         "kunci": "Perubahan kimia",
         "hint": "Perubahan jenis ini menghasilkan zat baru dengan warna, aroma, dan rasa berbeda.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Alat penanak nasi otomatis (rice cooker) dapat berpindah dari mode 'Cook' ke 'Warm' secara otomatis saat nasi matang. Prinsip fisika apa yang memicu perpindahan sakelar termostatnya?",
         "opsi": [
+          "Suhu dasar panci naik melewati 100 °C setelah seluruh air terserap",
           "Nasi menekan tombol dengan sendok",
           "Listrik rumah padam sendiri",
-          "Suhu dasar panci naik melewati 100 °C setelah seluruh air terserap/menguap"
+          "Karena sinar matahari tidak menyinari Pulau Jawa"
         ],
-        "kunci": "Suhu dasar panci naik melewati 100 °C setelah seluruh air terserap/menguap",
+        "kunci": "Suhu dasar panci naik melewati 100 °C setelah seluruh air terserap",
         "hint": "Selama masih ada air cair, suhu panci tertahan sekitar 100 °C.",
         "langkah": [
           "Begitu air habis terserap beras, suhu melonjak sedikit di atas 100 °C dan memicu sakelar magnet/bimetal ke mode Warm.",
@@ -305,8 +325,9 @@
       {
         "tanya": "Pelaku usaha jajanan sehat sekolah mencantumkan komposisi bahan jujur, memakai bahan segar, dan menjaga kebersihan gerobaknya. Etika ekonomi Pancasila apa yang tercermin?",
         "opsi": [
-          "Kejujuran usaha dan mengutamakan kemaslahatan konsumen",
+          "Mengurangi timbangan diam-diam agar untung besar",
           "Mencari laba sebesar mungkin dengan mengabaikan kesehatan",
+          "Kejujuran usaha dan mengutamakan kemaslahatan konsumen",
           "Menutup informasi bahan dari pembeli"
         ],
         "kunci": "Kejujuran usaha dan mengutamakan kemaslahatan konsumen",
@@ -319,11 +340,12 @@
       {
         "tanya": "Di banyak daerah Indonesia terdapat kearifan lokal lumbung pangan desa untuk menyimpan cadangan gabah menghadapi musim paceklik. Nilai sosial apa yang mendasarinya?",
         "opsi": [
+          "Pemborosan hasil panen",
           "Penimbunan untuk kepentingan pribadi",
-          "Gotong royong, antisipasi bencana, dan solidaritas ketahanan pangan",
-          "Pemborosan hasil panen"
+          "Pemborosan hasil laut",
+          "Gotong royong, antisipasi bencana"
         ],
-        "kunci": "Gotong royong, antisipasi bencana, dan solidaritas ketahanan pangan",
+        "kunci": "Gotong royong, antisipasi bencana",
         "hint": "Lumbung pangan desa menjaga agar tidak ada warga kelaparan saat gagal panen.",
         "langkah": [
           "Kearifan lokal ini mencerminkan keadilan sosial dan kekeluargaan.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Saat melaksanakan festival kuliner kelas, sebagian siswa ingin memakai wadah daun pisang atau piring guna ulang, sementara lainnya mengusulkan styrofoam sekali pakai. Keputusan paling bertanggung jawab adalah apa?",
         "opsi": [
+          "Memilih daun pisang atau piring guna ulang",
           "Memakai styrofoam berlapis-lapis lalu dibakar",
-          "Membuang semua wadah ke selokan",
-          "Memilih daun pisang atau piring guna ulang demi mengurangi limbah sulit terurai"
+          "Menulis komentar mengejek teman di pesan daring",
+          "Membuang semua wadah ke selokan"
         ],
-        "kunci": "Memilih daun pisang atau piring guna ulang demi mengurangi limbah sulit terurai",
+        "kunci": "Memilih daun pisang atau piring guna ulang",
         "hint": "Styrofoam sangat sulit terurai dan berisiko melepas zat kimia jika terkena makanan panas.",
         "langkah": [
           "Wadah daun pisang atau piring cuci ulang ramah lingkungan dan mencerminkan budaya Nusantara.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Bagaimana cara generasi muda ikut melestarikan warisan kuliner Nusantara agar tidak punah di era makanan cepat saji?",
         "opsi": [
-          "Belajar memasak resep keluarga, mengenal sejarahnya, dan mempromosikan kuliner lokal sehat",
-          "Menganggap makanan tradisional kuno dan memalukan",
-          "Hanya makan makanan cepat saji setiap hari"
+          "Hanya makan makanan cepat saji setiap hari",
+          "Belajar memasak resep keluarga, mengenal sejarahnya",
+          "Menyembunyikan warisan budaya di gudang tertutup",
+          "Menganggap makanan tradisional kuno dan memalukan"
         ],
-        "kunci": "Belajar memasak resep keluarga, mengenal sejarahnya, dan mempromosikan kuliner lokal sehat",
+        "kunci": "Belajar memasak resep keluarga, mengenal sejarahnya",
         "hint": "Kuliner tradisional menyimpan nilai sejarah, gizi, dan identitas bangsa.",
         "langkah": [
           "Kreativitas anak muda bisa menyajikan masakan Nusantara secara menarik dan higienis.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Jika dalam lomba memasak antarkelas timmu kalah, sikap sportif yang mencerminkan karakter pelajar Pancasila adalah apa?",
         "opsi": [
+          "Memberi selamat kepada pemenang",
           "Menyalahkan juri tanpa bukti",
-          "Memberi selamat kepada pemenang dan belajar dari teknik penyajian mereka",
-          "Merusak meja hidangan pemenang"
+          "Meningkatkan pemborosan energi di rumah",
+          "mengabaikan perawatan meja hidangan pemenang"
         ],
-        "kunci": "Memberi selamat kepada pemenang dan belajar dari teknik penyajian mereka",
+        "kunci": "Memberi selamat kepada pemenang",
         "hint": "Sportivitas melatih kebesaran hati dan kemauan terus berkembang.",
         "langkah": [
           "Menghargai prestasi tim lain menjaga persahabatan antarkelas.",

@@ -5,9 +5,10 @@
       {
         "tanya": "Sebuah penyangga miring jembatan membentuk segitiga siku-siku dengan tinggi 6 m dan alas 8 m. Berapa panjang batang miringnya?",
         "opsi": [
+          "9 meter",
           "10 meter",
           "14 meter",
-          "9 meter"
+          "15 meter"
         ],
         "kunci": "10 meter",
         "hint": "Gunakan Teorema Pythagoras: c = √(a² + b²).",
@@ -19,6 +20,7 @@
       {
         "tanya": "Sebuah prisma tegak alas segitiga siku-siku (alas 6 cm, tinggi segitiga 8 cm) memiliki tinggi prisma 15 cm. Berapa volumenya?",
         "opsi": [
+          "900 cm³",
           "720 cm³",
           "360 cm³",
           "180 cm³"
@@ -33,6 +35,7 @@
       {
         "tanya": "Tangga jalur landai (ramp) memiliki ketinggian 1,5 m dan jarak mendatar 15 m. Berapa kemiringan (gradien) jalur landai tersebut?",
         "opsi": [
+          "y = 4x + 3",
           "10",
           "1/5 (atau 0,2)",
           "1/10 (atau 0,1)"
@@ -47,9 +50,10 @@
       {
         "tanya": "Sebuah limas persegi atap gazebo memiliki panjang sisi alas 6 m dan tinggi sisi tegak 5 m. Berapa luas 4 sisi miring atapnya?",
         "opsi": [
+          "36 m²",
           "60 m²",
           "120 m²",
-          "36 m²"
+          "144 m²"
         ],
         "kunci": "60 m²",
         "hint": "Hitung luas 1 segitiga sisi tegak (1/2 × 6 × 5) lalu kalikan 4.",
@@ -61,6 +65,7 @@
       {
         "tanya": "Dua jenis ubin dibeli untuk taman: 2 dus ubin A + 3 dus ubin B seharga Rp310.000, sedangkan 2 dus A + 1 dus B seharga Rp190.000. Berapa harga 1 dus ubin B?",
         "opsi": [
+          "Rp70.000",
           "Rp65.000",
           "Rp60.000",
           "Rp55.000"
@@ -80,11 +85,12 @@
       {
         "tanya": "Bacalah penggalan berita: 'Jembatan penyeberangan baru di Kota Menara diresmikan kemarin dengan jalur khusus pesepeda dan kursi roda.' Unsur berita ADIKSIMBA yang tidak ada pada kalimat itu adalah apa?",
         "opsi": [
-          "Apa yang diresmikan",
           "Di mana lokasinya",
-          "Mengapa (alasan rinci pembangunan)"
+          "Mengapa",
+          "Siapa",
+          "Apa yang diresmikan"
         ],
-        "kunci": "Mengapa (alasan rinci pembangunan)",
+        "kunci": "Mengapa",
         "hint": "Cek unsur: Apa (jembatan), Di mana (Kota Menara), Kapan (kemarin), Bagaimana (berjalur khusus).",
         "langkah": [
           "Unsur 'mengapa' belum disebutkan pada kalimat singkat tersebut.",
@@ -95,8 +101,9 @@
         "tanya": "Dalam teks eksplanasi tentang cara kerja jembatan lengkung, penggunaan konjungsi kausalitas seperti 'sehingga' dan 'akibatnya' berfungsi untuk apa?",
         "opsi": [
           "Menunjukkan hubungan sebab-akibat antarbagian gaya struktur",
-          "Menggambarkan tokoh dongeng",
-          "Menyampaikan perintah langsung"
+          "Menghapus argumen kontra seluruhnya",
+          "Menyampaikan perintah langsung",
+          "Menggambarkan tokoh dongeng"
         ],
         "kunci": "Menunjukkan hubungan sebab-akibat antarbagian gaya struktur",
         "hint": "Konjungsi kausalitas merangkai proses ilmiah secara logis.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Kalimat poster kota hijau mana yang paling persuasif dan logis?",
         "opsi": [
-          "Kota ini punya banyak jalan beraspal.",
-          "Pilih transportasi umum dan jalur sepeda: udara lebih bersih, perjalanan lebih sehat!",
-          "Semua kendaraan sebaiknya dilarang ada di bumi selamanya."
+          "Harga helm sepeda bermacam-macam di toko.",
+          "Pilih transportasi umum",
+          "Semua kendaraan sebaiknya dilarang ada di bumi selamanya.",
+          "Kota ini punya banyak jalan beraspal."
         ],
-        "kunci": "Pilih transportasi umum dan jalur sepeda: udara lebih bersih, perjalanan lebih sehat!",
+        "kunci": "Pilih transportasi umum",
         "hint": "Kalimat persuasif menawarkan ajakan realistis disertai manfaat nyata.",
         "langkah": [
           "Pilihan pertama mengajak tindakan konkret dengan manfaat kesehatan dan lingkungan.",
@@ -122,9 +130,10 @@
       {
         "tanya": "Perhatikan kalimat tidak baku: 'Para arsitek-arsitek muda itu merubah desain ruang tunggu menjadi lebih terang.' Perbaikan yang baku adalah apa?",
         "opsi": [
-          "Para arsitek-arsitek itu merubah desain ruang tunggu.",
+          "Para arsitek muda itu mengubah desain ruang tunggu menjadi lebih terang.",
+          "Untuk mengetahui kadar gula darah maka agar dilakukan pemeriksaan.",
           "Arsitek-arsitek muda itu mengubahkan desain ruang tunggu.",
-          "Para arsitek muda itu mengubah desain ruang tunggu menjadi lebih terang."
+          "Para arsitek-arsitek itu merubah desain ruang tunggu."
         ],
         "kunci": "Para arsitek muda itu mengubah desain ruang tunggu menjadi lebih terang.",
         "hint": "Hilangkan pengulangan jamak 'para ...-...' dan ganti 'merubah' menjadi 'mengubah'.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Dalam menyunting laporan pengamatan gedung ramah lingkungan, hal utama yang diperiksa pada aspek kohesi dan koherensi adalah apa?",
         "opsi": [
-          "Keterpaduan antarkalimat dan kelogisan hubungan antarparagraf",
+          "Mengganti susunan acara",
           "Warna sampul kertas laporan",
+          "Keterpaduan antarkalimat",
           "Banyaknya hiasan gambar di pinggir halaman"
         ],
-        "kunci": "Keterpaduan antarkalimat dan kelogisan hubungan antarparagraf",
+        "kunci": "Keterpaduan antarkalimat",
         "hint": "Kohesi berkaitan dengan kepaduan bentuk bahasa, koherensi dengan kesatuan makna.",
         "langkah": [
           "Laporan yang padu mudah dipahami pembaca tanpa lompatan ide.",
@@ -155,9 +165,10 @@
       {
         "tanya": "Read the text: 'The Pythagorean theorem helps builders ensure that a wall corner forms an exact 90-degree right angle using the 3-4-5 triangle method.' What is the 3-4-5 method used for?",
         "opsi": [
-          "Menghitung warna cat tembok",
           "Memastikan sudut dinding tepat siku-siku 90 derajat",
-          "Mengukur suhu ruangan"
+          "Menghitung warna cat tembok",
+          "Mengukur suhu ruangan",
+          "Menggoreng ubi dalam banyak minyak"
         ],
         "kunci": "Memastikan sudut dinding tepat siku-siku 90 derajat",
         "hint": "Notice 'ensure that a wall corner forms an exact 90-degree right angle'.",
@@ -169,8 +180,9 @@
       {
         "tanya": "Choose the right connector: '___ the plot was narrow, the architect created a bright and airy library.'",
         "opsi": [
-          "Because",
           "Therefore",
+          "Meanwhile",
+          "Because",
           "Although"
         ],
         "kunci": "Although",
@@ -183,9 +195,10 @@
       {
         "tanya": "In a green-building guide: 'Insulated roofs reduce heat transfer, which lowers electricity use for cooling.' What does 'lowers' mean here?",
         "opsi": [
-          "Menurunkan / mengurangi",
           "Menaikkan dua kali lipat",
-          "Mematikan total"
+          "Mematikan total",
+          "Menurunkan / mengurangi",
+          "Membuang dengan cepat"
         ],
         "kunci": "Menurunkan / mengurangi",
         "hint": "Good insulation keeps heat out so less cooling energy is needed.",
@@ -197,9 +210,10 @@
       {
         "tanya": "Complete the sentence: 'If a ramp is too steep, wheelchair users ___ climb it safely.'",
         "opsi": [
-          "can to",
+          "for",
           "cannot",
-          "musting"
+          "musting",
+          "can to"
         ],
         "kunci": "cannot",
         "hint": "Pilih bentuk modal negatif untuk menyatakan ketidakmampuan diikuti Verb 1.",
@@ -211,9 +225,10 @@
       {
         "tanya": "What is the function of a 'beam' in bridge construction?",
         "opsi": [
-          "Lampu hias di pinggir taman",
+          "Balok melintang yang menopang beban lantai jembatan",
+          "Air dingin yang membeku di dalam oven",
           "Papan nama jalan raya",
-          "Balok melintang yang menopang beban lantai jembatan"
+          "Lampu hias di pinggir taman"
         ],
         "kunci": "Balok melintang yang menopang beban lantai jembatan",
         "hint": "Think of structural bridge parts: pillars and beams.",
@@ -230,9 +245,10 @@
       {
         "tanya": "Sebuah tuas pengungkit batu di proyek memiliki lengan kuasa 120 cm dan lengan beban 30 cm. Berapa keuntungan mekanis (KM) tuas tersebut?",
         "opsi": [
-          "4",
           "3",
-          "90"
+          "4",
+          "5",
+          "6"
         ],
         "kunci": "4",
         "hint": "Keuntungan mekanis tuas dihitung dengan KM = L_kuasa ÷ L_beban.",
@@ -244,9 +260,10 @@
       {
         "tanya": "Jika beban seberat 400 N diangkat menggunakan tuas berkeuntungan mekanis 4, berapa gaya kuasa minimum yang diperlukan?",
         "opsi": [
-          "1.600 N",
           "100 N",
-          "200 N"
+          "200 N",
+          "300 N",
+          "400 N"
         ],
         "kunci": "100 N",
         "hint": "Gunakan F = W ÷ KM.",
@@ -258,11 +275,12 @@
       {
         "tanya": "Mengapa pondasi gedung tinggi dibuat melebar di bagian bawah (tapak kaki lebar)?",
         "opsi": [
+          "Membuat salju membeku menjadi baja",
           "Memperkecil luas sentuh agar tekanan makin besar",
-          "Mengurangi berat atap",
-          "Memperluas bidang tekan sehingga tekanan pada tanah mengecil dan bangunan tidak amblas"
+          "Memperluas bidang tekan",
+          "Mengurangi berat atap"
         ],
-        "kunci": "Memperluas bidang tekan sehingga tekanan pada tanah mengecil dan bangunan tidak amblas",
+        "kunci": "Memperluas bidang tekan",
         "hint": "Ingat rumus tekanan zat padat P = F / A.",
         "langkah": [
           "Semakin besar luas penampang A, semakin kecil tekanan P yang diterima tanah.",
@@ -272,9 +290,10 @@
       {
         "tanya": "Sebuah kotak beton seberat 1.200 N bertumpu pada lantai seluas 0,6 m². Berapa besar tekanan yang diberikan kotak pada lantai?",
         "opsi": [
-          "2.000 Pa",
+          "200 Pa",
           "720 Pa",
-          "200 Pa"
+          "2.000 Pa",
+          "2.520 Pa"
         ],
         "kunci": "2.000 Pa",
         "hint": "Gunakan rumus tekanan P = F ÷ A.",
@@ -286,9 +305,10 @@
       {
         "tanya": "Ruang konser dan perpustakaan di Kota Menara melapisi dindingnya dengan panel berpori lunak untuk mencegah gaung. Bahan lunak tersebut bekerja dengan cara apa?",
         "opsi": [
+          "Membuat salju membeku menjadi baja",
           "Memantulkan bunyi lebih keras lagi",
-          "Menyerap sebagian besar energi gelombang bunyi",
-          "Mengubah bunyi menjadi cahaya"
+          "Mengubah bunyi menjadi cahaya",
+          "Menyerap sebagian besar energi gelombang bunyi"
         ],
         "kunci": "Menyerap sebagian besar energi gelombang bunyi",
         "hint": "Gaung terjadi akibat pemantulan bunyi pada dinding keras.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Dalam merencanakan pembangunan kota baru, mengapa prinsip keterbukaan informasi anggaran proyek penting bagi masyarakat?",
         "opsi": [
-          "Agar proyek menjadi rahasia sekelompok orang",
+          "Membiarkan pengendara terjatuh",
+          "Mencegah penyimpangan",
           "Supaya pembangunan dihentikan",
-          "Mencegah penyimpangan dan membangun kepercayaan publik"
+          "Agar proyek menjadi rahasia sekelompok orang"
         ],
-        "kunci": "Mencegah penyimpangan dan membangun kepercayaan publik",
+        "kunci": "Mencegah penyimpangan",
         "hint": "Transparansi adalah pilar tata kelola pemerintahan yang bersih.",
         "langkah": [
           "Masyarakat dapat ikut mengawasi kualitas fasilitas umum yang dibangun.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Sebuah taman kota melarang kendaraan bermotor masuk ke area bermain anak dan menyediakan jalur khusus pejalan kaki. Keputusan ini mengutamakan nilai apa?",
         "opsi": [
-          "Keselamatan warga dan keadilan ruang publik",
-          "Kecepatan kendaraan bermotor di taman",
-          "Keuntungan parkir liar"
+          "Keselamatan warga",
+          "Hak memarkir mobil di atas trotoar",
+          "Keuntungan parkir liar",
+          "Kecepatan kendaraan bermotor di taman"
         ],
-        "kunci": "Keselamatan warga dan keadilan ruang publik",
+        "kunci": "Keselamatan warga",
         "hint": "Ruang bermain anak harus bebas dari bahaya lalu lintas dan polusi.",
         "langkah": [
           "Penegakan aturan menciptakan ruang publik yang aman dan ramah keluarga.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Jika kamu dan teman melihat pembangunan selokan sekolah yang menyisakan paku berserakan di jalur siswa, tindakan bertanggung jawab adalah apa?",
         "opsi": [
+          "Mengambil paku untuk bermain lempar-lemparan",
           "Membiarkannya karena bukan tugas siswa",
-          "Melapor ke guru atau penjaga sekolah agar area segera dibersihkan dan diamankan",
-          "Mengambil paku untuk bermain lempar-lemparan"
+          "Mencabut batas pengaman lainnya",
+          "Melapor ke guru atau penjaga sekolah"
         ],
-        "kunci": "Melapor ke guru atau penjaga sekolah agar area segera dibersihkan dan diamankan",
+        "kunci": "Melapor ke guru atau penjaga sekolah",
         "hint": "Peka terhadap potensi bahaya mencegah cedera serius.",
         "langkah": [
           "Melapor cepat menunjukkan kepedulian pada keselamatan bersama.",
@@ -348,8 +371,9 @@
         "tanya": "Mengapa desain kota modern sebaiknya tetap menjaga keberadaan ruang ibadah, ruang budaya, dan taman bersama bagi semua warga?",
         "opsi": [
           "Supaya lahan hijau dihilangkan",
-          "Hanya untuk meniru negara lain tanpa alasan",
-          "Memperkuat harmoni sosial, toleransi, dan kesehatan warga"
+          "Meniru perilaku negatif dari luar tanpa filter",
+          "Memperkuat harmoni sosial, toleransi, dan kesehatan warga",
+          "Hanya untuk meniru negara lain tanpa pertimbangan bersama"
         ],
         "kunci": "Memperkuat harmoni sosial, toleransi, dan kesehatan warga",
         "hint": "Kota yang baik melayani kebutuhan jasmani, sosial, dan budaya warganya.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Saat mendiskusikan desain rumah hemat energi bersama kelompok, seorang anggota memberi kritik bahwa jendela terlalu kecil sehingga gelap. Sikap ilmiah dan demokratis adalah apa?",
         "opsi": [
-          "Menerima masukan dengan terbuka lalu mengevaluasi ulang ukuran jendela",
+          "Sikap menutupi kesalahan",
+          "Menerima masukan",
           "Tersinggung dan menolak semua saran",
           "Menyalahkan teman tanpa memeriksa denah"
         ],
-        "kunci": "Menerima masukan dengan terbuka lalu mengevaluasi ulang ukuran jendela",
+        "kunci": "Menerima masukan",
         "hint": "Kritik konstruktif membantu menyempurnakan kualitas karya.",
         "langkah": [
           "Sikap terbuka pada masukan rasional adalah ciri kolaborasi sehat.",

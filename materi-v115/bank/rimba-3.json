@@ -5,8 +5,8 @@
       {
         "tanya": "Koko dan Tuni mengumpulkan 215 biji mahoni di pagi hari dan 164 biji lagi di siang hari. Berapa jumlah biji mahoni yang terkumpul?",
         "opsi": [
-          "379 biji",
           "369 biji",
+          "379 biji",
           "389 biji"
         ],
         "kunci": "379 biji",
@@ -34,8 +34,8 @@
         "tanya": "Di kebun bibit rimba ada 7 baris polibag. Setiap baris berisi 6 bibit pohon. Berapa jumlah bibit pohon seluruhnya?",
         "opsi": [
           "36 bibit",
-          "48 bibit",
-          "42 bibit"
+          "42 bibit",
+          "48 bibit"
         ],
         "kunci": "42 bibit",
         "hint": "Kalikan banyak baris dengan banyak bibit di setiap baris.",
@@ -47,8 +47,8 @@
       {
         "tanya": "Panjang ranting pakis pertama adalah 1 meter 35 sentimeter. Berapa panjang ranting itu jika dinyatakan dalam sentimeter seluruhnya?",
         "opsi": [
-          "135 cm",
           "105 cm",
+          "135 cm",
           "153 cm"
         ],
         "kunci": "135 cm",
@@ -61,9 +61,9 @@
       {
         "tanya": "Sebuah kotak bibit berisi 54 biji pohon. Biji itu dibagi rata ke 6 kelompok penanam, lalu satu kelompok sudah menanam 4 bijinya. Berapa sisa biji pada kelompok itu?",
         "opsi": [
-          "6 biji",
+          "4 biji",
           "5 biji",
-          "4 biji"
+          "6 biji"
         ],
         "kunci": "5 biji",
         "hint": "Bagi 54 dengan 6 lebih dahulu, kemudian kurangi 4.",
@@ -80,9 +80,9 @@
       {
         "tanya": "Di perpustakaan rimba terdapat cerita tentang tupai yang gemar menolong burung kecil. Sifat tokoh tupai dalam cerita tersebut adalah apa?",
         "opsi": [
-          "Pemarah",
           "Sombong",
-          "Penolong"
+          "Penolong",
+          "Pemarah"
         ],
         "kunci": "Penolong",
         "hint": "Perhatikan perilaku baik yang sering dilakukan tupai dalam cerita.",
@@ -95,8 +95,8 @@
         "tanya": "Bacalah kalimat dongeng ini: 'Angin sore bertiup lembut di antara dahan pohon ungu.' Kata yang menjelaskan suasana tempat pada kalimat itu adalah yang mana?",
         "opsi": [
           "Di antara dahan pohon ungu",
-          "Angin sore",
-          "Bertiup lembut"
+          "Bertiup lembut",
+          "Angin sore"
         ],
         "kunci": "Di antara dahan pohon ungu",
         "hint": "Keterangan tempat biasanya diawali kata depan 'di'.",
@@ -109,8 +109,8 @@
         "tanya": "Koko membaca pengumuman rimba: 'Anak-anak membawa botol minum ... hutan tetap bersih.' Kata hubung tujuan yang tepat mengisi titik-titik adalah apa?",
         "opsi": [
           "tetapi",
-          "agar",
-          "meskipun"
+          "meskipun",
+          "agar"
         ],
         "kunci": "agar",
         "hint": "Pilih kata penghubung yang menyatakan maksud atau tujuan suatu tindakan.",
@@ -122,9 +122,9 @@
       {
         "tanya": "Pada buku cerita tertulis: 'Ketika hujan turun deras, kancil segera berteduh di bawah daun talas lebar.' Kapan kancil berteduh?",
         "opsi": [
+          "Saat hujan turun deras",
           "Saat matahari terik",
-          "Saat malam tiba",
-          "Saat hujan turun deras"
+          "Saat malam tiba"
         ],
         "kunci": "Saat hujan turun deras",
         "hint": "Cari keterangan waktu di awal kalimat bacaan.",
@@ -136,8 +136,8 @@
       {
         "tanya": "Judul buku di dahan perpustakaan adalah 'Rahasia Kunang-Kunang Rimba'. Jika ingin membuat ringkasan cerita yang baik, langkah pertama Koko adalah apa?",
         "opsi": [
-          "Membaca seluruh isi cerita dengan saksama untuk menemukan inti peristiwa",
           "Menyalin semua kalimat dari halaman pertama sampai terakhir tanpa diubah",
+          "Membaca seluruh isi cerita dengan saksama untuk menemukan inti peristiwa",
           "Menebak akhir cerita hanya dengan melihat sampul bukunya"
         ],
         "kunci": "Membaca seluruh isi cerita dengan saksama untuk menemukan inti peristiwa",
@@ -156,8 +156,8 @@
         "tanya": "Koko flies above the green forest and sees tall trees. What does 'tree' mean in Indonesian?",
         "opsi": [
           "Bunga",
-          "Pohon",
-          "Sungai"
+          "Sungai",
+          "Pohon"
         ],
         "kunci": "Pohon",
         "hint": "Tumbuhan tinggi berbatang kayu yang membentuk hutan.",
@@ -198,8 +198,8 @@
         "tanya": "During the flight guide, Koko says 'Look down! There is a river.' What should his partner do?",
         "opsi": [
           "Melihat ke atas langit",
-          "Melihat ke bawah ke arah sungai",
-          "Menutup mata sebentar"
+          "Menutup mata sebentar",
+          "Melihat ke bawah ke arah sungai"
         ],
         "kunci": "Melihat ke bawah ke arah sungai",
         "hint": "Kata 'down' adalah kebalikan dari 'up' (atas).",
@@ -211,9 +211,9 @@
       {
         "tanya": "Choose the right word to complete Koko's flight map note: 'Go up above the clouds, then ... safely on the grass.'",
         "opsi": [
-          "drink",
+          "land",
           "cook",
-          "land"
+          "drink"
         ],
         "kunci": "land",
         "hint": "Pilih kata kerja bahasa Inggris yang berarti mendarat.",
@@ -230,9 +230,9 @@
       {
         "tanya": "Di bawah pohon ungu, Koko melihat bagian tumbuhan yang menancap kuat di dalam tanah untuk menyerap air. Bagian tumbuhan itu adalah apa?",
         "opsi": [
+          "Bunga",
           "Akar",
-          "Buah",
-          "Bunga"
+          "Buah"
         ],
         "kunci": "Akar",
         "hint": "Bagian tumbuhan ini biasanya tersembunyi di bawah permukaan tanah.",
@@ -244,8 +244,8 @@
       {
         "tanya": "Koko mengamati ulat memakan daun muda, lalu burung kecil memakan ulat tersebut. Hubungan makan dan dimakan ini disebut apa?",
         "opsi": [
-          "Daur air",
           "Rantai makanan",
+          "Daur air",
           "Gaya gravitasi"
         ],
         "kunci": "Rantai makanan",
@@ -258,11 +258,11 @@
       {
         "tanya": "Koko melihat jamur tumbuh di atas batang kayu lapuk yang lembap. Apa peran jamur dan bakteri pengurai di lantai hutan?",
         "opsi": [
-          "Menghasilkan kayu baru secara langsung",
           "Mengusir seluruh serangga dari hutan",
-          "Menguraikan sisa daun dan kayu menjadi zat hara tanah"
+          "Menghasilkan kayu baru secara langsung",
+          "Menguraikan sisa daun"
         ],
-        "kunci": "Menguraikan sisa daun dan kayu menjadi zat hara tanah",
+        "kunci": "Menguraikan sisa daun",
         "hint": "Pikirkan mengapa tanah di hutan bisa subur meskipun banyak daun gugur.",
         "langkah": [
           "Pengurai memecah sisa makhluk hidup yang telah mati menjadi unsur hara.",
@@ -273,8 +273,8 @@
         "tanya": "Di rimba, kupu-kupu sering hinggap dari satu bunga ke bunga lain untuk mengisap nektar. Manfaat kunjungan kupu-kupu bagi tumbuhan adalah apa?",
         "opsi": [
           "Membantu proses penyerbukan bunga",
-          "Memutus batang tanaman",
-          "Mengeringkan seluruh kelopak bunga"
+          "Mengeringkan seluruh kelopak bunga",
+          "Memutus batang tanaman"
         ],
         "kunci": "Membantu proses penyerbukan bunga",
         "hint": "Serbuk sari menempel pada tubuh kupu-kupu lalu berpindah ke bunga lain.",
@@ -286,9 +286,9 @@
       {
         "tanya": "Jika banyak pohon di lereng hutan ditebang tanpa ditanami kembali, dampak yang paling mungkin terjadi saat hujan deras adalah apa?",
         "opsi": [
-          "Tanah menjadi semakin subur dan sejuk sepanjang tahun",
+          "Sungai berubah menjadi kering meski hujan terus turun",
           "Air hujan tidak terserap baik sehingga rawan banjir dan longsor",
-          "Sungai berubah menjadi kering meski hujan terus turun"
+          "Tanah menjadi semakin subur dan sejuk sepanjang tahun"
         ],
         "kunci": "Air hujan tidak terserap baik sehingga rawan banjir dan longsor",
         "hint": "Ingat fungsi akar pohon dalam menahan tanah dan menyerap air hujan.",
@@ -306,10 +306,10 @@
         "tanya": "Koko mengajak teman-temannya menanam kembali bibit pohon di tanah kosong sekitar rimba. Manfaat utama menanam pohon bersama adalah apa?",
         "opsi": [
           "Membuat halaman menjadi sempit",
-          "Menambah tumpukan daun kering saja",
-          "Menjaga udara tetap segar dan teduh bagi semua"
+          "Menjaga udara tetap segar",
+          "Menambah tumpukan daun kering saja"
         ],
-        "kunci": "Menjaga udara tetap segar dan teduh bagi semua",
+        "kunci": "Menjaga udara tetap segar",
         "hint": "Pohon menghasilkan oksigen dan memberi keteduhan bagi makhluk hidup.",
         "langkah": [
           "Merawat alam adalah tanggung jawab bersama manusia.",
@@ -320,8 +320,8 @@
         "tanya": "Saat berkemah di tepi hutan, seorang teman hendak mematahkan dahan pohon yang masih hidup untuk mainan. Apa tindakan bijak Koko?",
         "opsi": [
           "Mengingatkannya dengan sopan agar memakai ranting kering yang jatuh",
-          "Membiarkannya mematahkan dahan sebanyak mungkin",
-          "Memarahinya dengan kata-kata kasar di depan semua orang"
+          "Memarahinya dengan kata-kata kasar di depan semua orang",
+          "Membiarkannya mematahkan dahan sebanyak mungkin"
         ],
         "kunci": "Mengingatkannya dengan sopan agar memakai ranting kering yang jatuh",
         "hint": "Teguran yang baik tetap santun sekaligus memberi jalan keluar yang aman.",
@@ -333,9 +333,9 @@
       {
         "tanya": "Di pos jaga rimba, tim menemukan burung kecil yang sayapnya terjerat tali. Apa sikap peduli yang paling tepat dilakukan bersama?",
         "opsi": [
+          "Membiarkannya tanpa melapor ke petugas",
           "Mengikatnya lebih erat untuk dipelihara di kamar",
-          "Membebaskan talinya perlahan lalu melapor ke petugas satwa",
-          "Mengabaikannya karena bukan urusan tim"
+          "Membebaskan talinya perlahan lalu melapor ke petugas satwa"
         ],
         "kunci": "Membebaskan talinya perlahan lalu melapor ke petugas satwa",
         "hint": "Satwa liar perlu ditolong dengan aman dan dikembalikan ke alamnya.",
@@ -347,9 +347,9 @@
       {
         "tanya": "Setiap anggota tim rimba berasal dari daerah dan kebiasaan yang berbeda-beda. Bagaimana cara menjaga persatuan saat bekerja sama merawat hutan?",
         "opsi": [
-          "Hanya berteman dengan yang satu daerah saja",
           "Memaksa semua orang mengikuti satu kebiasaan pribadi",
-          "Saling menghormati perbedaan dan fokus pada tujuan bersama"
+          "Saling menghormati perbedaan dan fokus pada tujuan bersama",
+          "Hanya berteman dengan yang satu daerah saja"
         ],
         "kunci": "Saling menghormati perbedaan dan fokus pada tujuan bersama",
         "hint": "Ingat semangat Bhinneka Tunggal Ika dan sila ketiga Pancasila.",
@@ -361,9 +361,9 @@
       {
         "tanya": "Setelah selesai kegiatan menanam bibit, masih ada beberapa alat cangkul kotor dan bungkus makanan di tanah. Tanggung jawab bersama tim sebelum pulang adalah apa?",
         "opsi": [
-          "Membersihkan alat, mengumpulkan sampah, dan membuangnya pada tempatnya",
+          "Menyembunyikan bungkus makanan di balik semak-semak",
           "Meninggalkan alat di tanah supaya bisa dipakai tim besok",
-          "Menyembunyikan bungkus makanan di balik semak-semak"
+          "Membersihkan alat, mengumpulkan sampah, dan membuangnya pada tempatnya"
         ],
         "kunci": "Membersihkan alat, mengumpulkan sampah, dan membuangnya pada tempatnya",
         "hint": "Merawat rumah bersama berarti meninggalkan lokasi dalam keadaan bersih dan rapi.",

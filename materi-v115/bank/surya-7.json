@@ -7,7 +7,8 @@
         "opsi": [
           "1",
           "6",
-          "9"
+          "9",
+          "12"
         ],
         "kunci": "9",
         "hint": "Jabarkan 4x - 8 = 2x + 10, pindahkan suku bervariabel x ke kiri dan konstanta ke kanan.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Lampu surya Istana Emas seharga Rp250.000 dibeli dengan diskon 12%. Berapa rupiah uang yang harus dibayar?",
         "opsi": [
+          "Rp215.000",
           "Rp220.000",
           "Rp238.000",
-          "Rp215.000"
+          "Rp243.000"
         ],
         "kunci": "Rp220.000",
         "hint": "Hitung 12% x Rp250.000 = Rp30.000 lalu kurangkan dari Rp250.000.",
@@ -35,7 +37,8 @@
         "opsi": [
           "35 derajat",
           "55 derajat",
-          "65 derajat"
+          "65 derajat",
+          "75 derajat"
         ],
         "kunci": "55 derajat",
         "hint": "Dua sudut berpelurus berjumlah 180 derajat, jadi kurangkan 180 dengan 125.",
@@ -48,6 +51,7 @@
         "tanya": "Himpunan S = {1, 2, 3, 4, 5, 6, 7, 8} dan P = {2, 3, 5, 7}. Komplemen himpunan P dalam semesta S adalah yang mana?",
         "opsi": [
           "{1, 3, 5, 7}",
+          "{2, 3, 5, 7}",
           "{2, 4, 6, 8}",
           "{1, 4, 6, 8}"
         ],
@@ -59,17 +63,18 @@
         ]
       },
       {
-        "tanya": "Layang-layang panel surya memiliki diagonal 18 cm dan 14 cm. Berapa cm2 luas layang-layang tersebut?",
+        "tanya": "Layang-layang panel surya memiliki diagonal 18 cm dan 14 cm. Berapa cm² luas layang-layang tersebut?",
         "opsi": [
-          "126 cm2",
-          "252 cm2",
-          "64 cm2"
+          "314 cm²",
+          "252 cm²",
+          "126 cm²",
+          "64 cm²"
         ],
-        "kunci": "126 cm2",
+        "kunci": "126 cm²",
         "hint": "Luas layang-layang = 1/2 x d1 x d2.",
         "langkah": [
           "L = 1/2 x 18 x 14.",
-          "9 x 14 = 126 cm2."
+          "9 x 14 = 126 cm²."
         ]
       }
     ]
@@ -80,9 +85,10 @@
       {
         "tanya": "Di halaman buku zamrud terdapat cerita fantasi tentang jam pasir surya yang dapat menghentikan malam. Struktur cerita fantasi tempat masalah mulai memuncak disebut apa?",
         "opsi": [
-          "Orientasi",
+          "Evaluasi",
           "Komplikasi",
-          "Resolusi"
+          "Resolusi",
+          "Orientasi"
         ],
         "kunci": "Komplikasi",
         "hint": "Orientasi adalah pengenalan, resolusi adalah penyelesaian; bagian tengah pemicu konflik ini berada di antaranya.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Bacalah syair buku zamrud: 'Wahai muda kenali dirimu, / Ialah perahu tamsil tubuhmu, / Tiadalah berapa lama hidupmu, / Ke akhirat jua kekal diammu.' Pola rima akhir syair tersebut adalah apa?",
         "opsi": [
+          "a-a-b-b",
           "a-b-b-a",
-          "a-b-a-b",
-          "a-a-a-a (seragam pada keempat baris)"
+          "a-a-a-a",
+          "a-b-a-b"
         ],
-        "kunci": "a-a-a-a (seragam pada keempat baris)",
+        "kunci": "a-a-a-a",
         "hint": "Amati bunyi akhir keempat baris: -mu, -mu, -mu, -mu.",
         "langkah": [
           "Syair selalu bersajak a-a-a-a dan keempat barisnya berupa isi nasihat.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Dalam menyusun surat pribadi kepada teman di Istana Senja, mengapa ragam bahasa yang dipakai boleh lebih akrab dibandingkan surat dinas?",
         "opsi": [
-          "Karena ditujukan untuk hubungan personal antarindividu tanpa ikatan birokrasi instansi",
+          "Memakai sapaan santai 'Hai sahabatku'",
+          "Karena tidak memakai ejaan yang terbaca",
           "Karena surat pribadi tidak perlu sopan santun",
-          "Karena tidak memakai ejaan yang terbaca"
+          "Karena ditujukan untuk hubungan personal antarindividu"
         ],
-        "kunci": "Karena ditujukan untuk hubungan personal antarindividu tanpa ikatan birokrasi instansi",
+        "kunci": "Karena ditujukan untuk hubungan personal antarindividu",
         "hint": "Bahasa surat pribadi tetap santun dan jelas meski lebih hangat dan ekspresif.",
         "langkah": [
           "Surat pribadi ditulis antar-sahabat atau keluarga sehingga bahasanya komunikatif dan akrab.",
@@ -122,11 +130,12 @@
       {
         "tanya": "Bacalah kalimat berita: 'Pemasangan 200 panel surya di Istana Senja selesai kemarin untuk menekan emisi karbon.' Kata 'untuk' memperkenalkan unsur berita ADIKSIMBA yang mana?",
         "opsi": [
+          "Mengapa",
           "Siapa",
-          "Mengapa (alasan/tujuan peristiwa)",
-          "Di mana"
+          "Di mana",
+          "Mengakhiri surat dinas"
         ],
-        "kunci": "Mengapa (alasan/tujuan peristiwa)",
+        "kunci": "Mengapa",
         "hint": "'Untuk menekan emisi karbon' menjawab pertanyaan mengapa panel surya dipasang.",
         "langkah": [
           "Unsur 'mengapa' (why) menjelaskan latar belakang atau tujuan peristiwa terjadi.",
@@ -136,9 +145,10 @@
       {
         "tanya": "Manakah kalimat berikut yang penggunaan tanda koma (,) sebelum konjungsi pertentangan tepat sesuai EYD V?",
         "opsi": [
-          "Sinar surya melimpah, di siang hari tetapi listrik tetap harus dihemat.",
+          "Ukur panjang ruangan mengunakan meteran lalu, bagi hasilnya dengan skala.",
+          "Sinar surya melimpah di siang hari, tetapi listrik tetap harus dihemat.",
           "Sinar surya melimpah di siang hari tetapi, listrik tetap harus dihemat.",
-          "Sinar surya melimpah di siang hari, tetapi listrik tetap harus dihemat."
+          "Sinar surya melimpah, di siang hari tetapi listrik tetap harus dihemat."
         ],
         "kunci": "Sinar surya melimpah di siang hari, tetapi listrik tetap harus dihemat.",
         "hint": "Tanda koma diletakkan tepat sebelum kata 'tetapi', 'melainkan', atau 'sedangkan'.",
@@ -156,8 +166,9 @@
         "tanya": "Koko sends a message to the sky explorer: 'My observatory has three tall towers and a shiny golden dome.' Which adjectives describe the towers and dome?",
         "opsi": [
           "Tall, shiny, and golden",
-          "Observatory and dome",
-          "Has and three"
+          "Has and three",
+          "Lempar ke dalam kotak",
+          "Observatory and dome"
         ],
         "kunci": "Tall, shiny, and golden",
         "hint": "Adjectives adalah kata sifat yang menerangkan benda.",
@@ -169,9 +180,10 @@
       {
         "tanya": "Complete the sky explorer's routine: 'Does Suri check the sun dial every noon?' 'Yes, she ... .'",
         "opsi": [
+          "is",
           "do",
-          "does",
-          "is"
+          "done",
+          "does"
         ],
         "kunci": "does",
         "hint": "Jawaban singkat positif untuk pertanyaan yang diawali 'Does she...?'.",
@@ -183,11 +195,12 @@
       {
         "tanya": "Read the solar tower notice: 'DO NOT LOOK DIRECTLY AT THE SUN THROUGH THE TELESCOPE.' What could happen if someone ignores this warning?",
         "opsi": [
-          "The sky will become dark immediately.",
+          "Their eyes can be seriously injured.",
+          "The door is broken permanently.",
           "The telescope will turn blue.",
-          "Their eyes can be seriously injured by intense sunlight."
+          "The sky will become dark immediately."
         ],
-        "kunci": "Their eyes can be seriously injured by intense sunlight.",
+        "kunci": "Their eyes can be seriously injured.",
         "hint": "Lensa teleskop memfokuskan sinar matahari yang sangat kuat langsung ke mata.",
         "langkah": [
           "Peringatan ini bertujuan melindungi penglihatan pengunjung menara.",
@@ -199,6 +212,7 @@
         "opsi": [
           "Kite Contest",
           "Solar Lab Demo",
+          "Fossil fuels",
           "Telescope Talk"
         ],
         "kunci": "Kite Contest",
@@ -211,9 +225,10 @@
       {
         "tanya": "Choose the right imperative step for a simple sundial procedure: '... a straight pencil upright in the center of the paper plate.'",
         "opsi": [
+          "Places",
+          "Placing",
           "Placed",
-          "Place",
-          "Placing"
+          "Place"
         ],
         "kunci": "Place",
         "hint": "Langkah teks prosedur selalu diawali kata kerja dasar (Verb 1) tanpa akhiran.",
@@ -230,8 +245,9 @@
       {
         "tanya": "Dari menara Bintang Sains, Koko mempelajari struktur Matahari. Lapisan permukaan Matahari yang memancarkan cahaya terang yang kita lihat setiap hari disebut apa?",
         "opsi": [
-          "Atmosfer troposfer",
           "Inti Bumi",
+          "Atmosfer troposfer",
+          "Efek osmosis",
           "Fotosfer"
         ],
         "kunci": "Fotosfer",
@@ -245,8 +261,9 @@
         "tanya": "Benda langit berekor terang yang tersusun dari es, debu, dan gas serta mengorbit Matahari dengan lintasan sangat lonjong disebut apa?",
         "opsi": [
           "Komet",
-          "Asteroid",
-          "Satelit buatan"
+          "Satelit buatan",
+          "Konduksi",
+          "Asteroid"
         ],
         "kunci": "Komet",
         "hint": "Ekornya selalu menjauhi Matahari karena dorongan angin surya; contoh terkenalnya adalah Halley.",
@@ -260,7 +277,8 @@
         "opsi": [
           "Meteorit",
           "Meteor",
-          "Planet kerdil"
+          "Planet kerdil",
+          "Konduksi"
         ],
         "kunci": "Meteor",
         "hint": "Gesekan kuat dengan lapisan udara atmosfer membuat batuan kecil itu berpijar seperti bintang jatuh.",
@@ -272,11 +290,12 @@
       {
         "tanya": "Koko melakukan eksperimen gerak lurus beraturan (GLB) pada mobil mainan tenaga surya. Ciri utama benda yang bergerak lurus beraturan adalah apa?",
         "opsi": [
-          "Lintasannya melingkar berhenti-henti",
           "Kecepatannya selalu berubah drastis tiap detik",
-          "Lintasannya lurus dengan kecepatan tetap dan percepatan nol"
+          "Lintasannya lurus",
+          "Asap karbon dioksida",
+          "Lintasannya melingkar berhenti-henti"
         ],
-        "kunci": "Lintasannya lurus dengan kecepatan tetap dan percepatan nol",
+        "kunci": "Lintasannya lurus",
         "hint": "Pada GLB, jarak yang ditempuh pada setiap selang waktu yang sama selalu sama panjang.",
         "langkah": [
           "Rumus dasar GLB: s = v x t dengan v konstan.",
@@ -286,9 +305,10 @@
       {
         "tanya": "Sebuah benda bermassa 4 kg didorong dengan gaya resultan 20 N di meja licin laboratorium surya. Menurut Hukum II Newton (a = F/m), berapa m/s2 percepatan benda tersebut?",
         "opsi": [
+          "0,8 m/s2",
+          "16 m/s2",
           "5 m/s2",
-          "80 m/s2",
-          "16 m/s2"
+          "80 m/s2"
         ],
         "kunci": "5 m/s2",
         "hint": "Bagi gaya F (20 N) dengan massa m (4 kg).",
@@ -305,9 +325,10 @@
       {
         "tanya": "Dalam sejarah perumusan UUD 1945 pada sidang kedua BPUPKI (10-17 Juli 1945), dibentuk panitia perancang UUD yang diketuai oleh siapa?",
         "opsi": [
-          "Dr. Radjiman Wedyodiningrat",
           "Ir. Soekarno",
-          "Mohammad Hatta"
+          "Dr. Radjiman Wedyodiningrat",
+          "Mohammad Hatta",
+          "Hari Film Nasional"
         ],
         "kunci": "Ir. Soekarno",
         "hint": "Dr. Radjiman adalah Ketua BPUPKI, sedangkan tokoh proklamator ini memimpin Panitia Perancang UUD.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Di Istana Senja, warga mematuhi aturan kerja bakti sekaligus menghormati aturan hukum lalu lintas dan sopan santun bertetangga. Apa fungsi utama norma dalam kehidupan bermasyarakat?",
         "opsi": [
-          "Menimbulkan ketakutan antarwarga",
+          "Membuat kendaraan tidak boleh lewat desa",
           "Membatasi kreativitas warga secara sewenang-wenang",
-          "Menciptakan ketertiban, keadilan, keamanan, dan keharmonisan pergaulan bersama"
+          "Menciptakan ketertiban, keadilan, keamanan",
+          "Menimbulkan ketakutan antarwarga"
         ],
-        "kunci": "Menciptakan ketertiban, keadilan, keamanan, dan keharmonisan pergaulan bersama",
+        "kunci": "Menciptakan ketertiban, keadilan, keamanan",
         "hint": "Bayangkan apa jadinya jalan raya atau masyarakat tanpa pedoman perilaku apa pun.",
         "langkah": [
           "Norma menjadi pedoman tingkah laku yang melindungi hak dan kewajiban setiap anggota masyarakat.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Kerja sama antarwarga di bidang ekonomi seperti koperasi desa surya mencerminkan semangat kekeluargaan dalam UUD 1945. Apa keuntungan utama kerja sama ekonomi dibandingkan monopoli satu pihak?",
         "opsi": [
-          "Kesejahteraan dinikmati lebih merata dan usaha warga kecil terlindungi",
+          "Warga tidak perlu jujur mencatat keuangan",
           "Hanya satu orang yang memperoleh seluruh hasil",
-          "Warga tidak perlu jujur mencatat keuangan"
+          "Pengambilalihan tugas polisi oleh siswa",
+          "Kesejahteraan dinikmati lebih merata"
         ],
-        "kunci": "Kesejahteraan dinikmati lebih merata dan usaha warga kecil terlindungi",
+        "kunci": "Kesejahteraan dinikmati lebih merata",
         "hint": "Sesuai Pasal 33 ayat (1) UUD 1945 tentang usaha bersama berdasar asas kekeluargaan.",
         "langkah": [
           "Usaha bersama mendorong keadilan sosial sesuai sila kelima Pancasila.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Di kelas 7 SMP terdapat teman dari berbagai latar sosial ekonomi dan hobi. Sikap empati yang mencegah perundungan (bullying) di sekolah adalah apa?",
         "opsi": [
-          "Ikut menertawakan teman yang berbeda",
-          "Saling menghormati martabat teman, menolak mengejek perbedaan, dan melapor jika melihat perundungan",
-          "Diam saja saat melihat teman dikucilkan"
+          "Saling menghormati martabat teman",
+          "Membiarkan sayuran layu tanpa dipanen",
+          "Diam saja saat melihat teman dikucilkan",
+          "Ikut menertawakan teman yang berbeda"
         ],
-        "kunci": "Saling menghormati martabat teman, menolak mengejek perbedaan, dan melapor jika melihat perundungan",
+        "kunci": "Saling menghormati martabat teman",
         "hint": "Perundungan melanggar sila kedua Pancasila dan merusak rasa aman di sekolah.",
         "langkah": [
           "Setiap siswa berhak belajar di lingkungan bebas perundungan.",
@@ -362,10 +386,11 @@
         "tanya": "Seorang warga daerah terpencil berhak mendapatkan penerangan listrik dan pendidikan layak sama seperti warga ibu kota. Mengapa pemerataan pembangunan memperkuat keutuhan NKRI?",
         "opsi": [
           "Menghapus ciri khas budaya lokal",
-          "Membuat daerah maju menjadi tertinggal",
-          "Menumbuhkan rasa keadilan dan kebersamaan seluruh daerah dalam satu bangsa Indonesia"
+          "Menumbuhkan rasa keadilan",
+          "Menimbulkan kecemburuan antarprovinsi",
+          "Membuat daerah maju menjadi tertinggal"
         ],
-        "kunci": "Menumbuhkan rasa keadilan dan kebersamaan seluruh daerah dalam satu bangsa Indonesia",
+        "kunci": "Menumbuhkan rasa keadilan",
         "hint": "Keadilan sosial antardaerah menjadi perekat kokoh persatuan nasional.",
         "langkah": [
           "Setiap daerah berperan penting dan berhak menikmati hasil pembangunan nasional.",

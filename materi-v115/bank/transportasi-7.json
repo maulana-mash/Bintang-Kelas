@@ -6,8 +6,9 @@
         "tanya": "Kereta Tutu dari Peron Uap menempuh perjalanan dalam 5 jam dengan kecepatan 60 km/jam. Jika kecepatan dinaikkan menjadi 75 km/jam, berapa jam waktu tempuhnya?",
         "opsi": [
           "3,5 jam",
-          "6,25 jam",
-          "4 jam"
+          "4 jam",
+          "5,1 jam",
+          "6,25 jam"
         ],
         "kunci": "4 jam",
         "hint": "Perbandingan berbalik nilai: jarak = 5 x 60 = 300 km, lalu bagi 300 dengan 75.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Harga tiket kereta kelas eksekutif Rp240.000 diberi potongan 15% untuk rombongan pelajar. Berapa rupiah harga 1 tiket setelah potongan?",
         "opsi": [
+          "Rp196.000",
           "Rp204.000",
           "Rp225.000",
-          "Rp196.000"
+          "Rp233.000"
         ],
         "kunci": "Rp204.000",
         "hint": "Hitung 15% x 240.000 = Rp36.000, lalu kurangkan dari Rp240.000.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Pada peta jalur rel berskala 1 : 800.000, jarak Stasiun Surabaya ke kota tujuan adalah 15 cm. Berapa kilometer jarak sebenarnya?",
         "opsi": [
-          "12 km",
+          "336 km",
+          "228 km",
           "120 km",
-          "1.200 km"
+          "12 km"
         ],
         "kunci": "120 km",
         "hint": "Kalikan 15 x 800.000 = 12.000.000 cm, lalu bagi 100.000.",
@@ -47,9 +50,10 @@
       {
         "tanya": "Dua rel lurus sejajar dipotong jalan raya miring membentuk pasangan sudut dalam sepihak. Jika sudut pertama 115 derajat, berapa derajat sudut dalam sepihak pasangannya?",
         "opsi": [
+          "65 derajat",
           "75 derajat",
           "115 derajat",
-          "65 derajat"
+          "125 derajat"
         ],
         "kunci": "65 derajat",
         "hint": "Jumlah dua sudut dalam sepihak pada garis sejajar selalu 180 derajat.",
@@ -61,9 +65,10 @@
       {
         "tanya": "Diagram lingkaran angkutan siswa SMP menunjukkan 90 derajat naik sepeda, 180 derajat naik bus, dan sisanya jalan kaki. Jika total 200 siswa, berapa siswa yang berjalan kaki?",
         "opsi": [
+          "40 siswa",
           "50 siswa",
-          "100 siswa",
-          "40 siswa"
+          "75 siswa",
+          "100 siswa"
         ],
         "kunci": "50 siswa",
         "hint": "Sudut jalan kaki = 360 - (90 + 180) = 90 derajat = 1/4 lingkaran; hitung 1/4 x 200.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Di Halte Pelangi, Koko membaca berita: 'Pemerintah kota menambah 15 armada bus listrik ramah lingkungan untuk mengurangi kemacetan jam kerja.' Unsur berita apakah yang belum tampak pada kalimat teras itu?",
         "opsi": [
+          "Kapan",
           "Siapa pelakunya",
-          "Kapan (waktu dimulainya penambahan armada)",
+          "Siapa",
           "Apa yang dilakukan"
         ],
-        "kunci": "Kapan (waktu dimulainya penambahan armada)",
+        "kunci": "Kapan",
         "hint": "Pemerintah kota (siapa), menambah 15 bus listrik (apa), mengurangi kemacetan (mengapa); cari unsur waktu.",
         "langkah": [
           "Kalimat belum menyebutkan tanggal atau bulan pelaksanaan (kapan).",
@@ -94,8 +100,9 @@
       {
         "tanya": "Pada teks prosedur naik kereta komuter tertulis: 'Tempelkan kartu uang elektronik di gerbang masuk, tunggu palang terbuka, lalu melangkah cepat namun tertib.' Kata 'namun' menyatakan hubungan apa?",
         "opsi": [
-          "Syarat",
           "Sebab-akibat",
+          "Agar cerita terasa menegangkan",
+          "Syarat",
           "Pertentangan yang menyeimbangkan dua cara gerak"
         ],
         "kunci": "Pertentangan yang menyeimbangkan dua cara gerak",
@@ -108,11 +115,12 @@
       {
         "tanya": "Bacalah kalimat deskripsi Bandara Awan: 'Jendela kaca raksasa ruang tunggu memantulkan cahaya fajar, sementara pesawat putih meluncur pelan menuju landasan.' Latar waktu yang tergambar adalah kapan?",
         "opsi": [
-          "Pagi hari menjelang matahari terbit (fajar)",
           "Tengah malam gulita",
-          "Sore hari saat hujan deras"
+          "Sore hari saat hujan deras",
+          "Pagi hari menjelang matahari terbit",
+          "Pondasi paling dalam di tanah"
         ],
-        "kunci": "Pagi hari menjelang matahari terbit (fajar)",
+        "kunci": "Pagi hari menjelang matahari terbit",
         "hint": "Perhatikan kata kunci 'cahaya fajar' pada kalimat deskripsi itu.",
         "langkah": [
           "Fajar adalah waktu dini hari menjelang terbitnya matahari di ufuk timur.",
@@ -123,8 +131,9 @@
         "tanya": "Jika kepala stasiun mengirim surat dinas pemberitahuan perubahan jadwal kereta kepada kepala sekolah peserta karyawisata, bagian surat yang meringkas inti maksud surat di bawah nomor surat disebut apa?",
         "opsi": [
           "Salam penutup",
-          "Hal (perihal)",
-          "Tembusan"
+          "Tembusan",
+          "Kartu ucapan",
+          "Hal (perihal)"
         ],
         "kunci": "Hal (perihal)",
         "hint": "Misalnya ditulis 'Hal: Perubahan Jadwal Keberangkatan Kereta'.",
@@ -136,9 +145,10 @@
       {
         "tanya": "Manakah kalimat berikut yang ejaan gabungan kata dan istilah transportasinya baku sesuai EYD V?",
         "opsi": [
-          "Kereta antar-kota itu beroprasi tepat waktu setiap hari.",
+          "Thermometer digital mencatat suhu 2 derajat Celsius.",
+          "Kereta antarkota itu beroperasi tepat waktu setiap hari.",
           "Kereta antar kota itu beroperasi tepat waktu setiap hari.",
-          "Kereta antarkota itu beroperasi tepat waktu setiap hari."
+          "Kereta antar-kota itu beroprasi tepat waktu setiap hari."
         ],
         "kunci": "Kereta antarkota itu beroperasi tepat waktu setiap hari.",
         "hint": "Bentuk terikat 'antar-' ditulis serangkai dengan kata berikutnya bila bukan huruf kapital ('antarkota', 'antarpulau').",
@@ -155,9 +165,10 @@
       {
         "tanya": "Read the Cloud Airport boarding steps: '1. Show your ticket and ID card. 2. Put your bag through the scanner. 3. Wait calmly at your boarding gate.' What do passengers do right after showing their ticket?",
         "opsi": [
+          "Buy a new ID card",
+          "Because the ferry is cancelled",
           "Put their bag through the scanner",
-          "Board the airplane immediately",
-          "Buy a new ID card"
+          "Board the airplane immediately"
         ],
         "kunci": "Put their bag through the scanner",
         "hint": "Lihat langkah nomor 2 tepat setelah langkah nomor 1.",
@@ -169,11 +180,12 @@
       {
         "tanya": "Read the public sign on the city bus: 'PRIORITY SEATS FOR ELDERLY, PREGNANT WOMEN, AND PEOPLE WITH DISABILITIES.' Who should offer these seats if a pregnant woman boards?",
         "opsi": [
-          "The bus driver",
-          "Healthy young passengers sitting in the priority seats",
-          "Elderly passengers"
+          "Healthy young passengers sitting",
+          "Elderly passengers",
+          "To close the bridge permanently",
+          "The bus driver"
         ],
-        "kunci": "Healthy young passengers sitting in the priority seats",
+        "kunci": "Healthy young passengers sitting",
         "hint": "Penumpang muda yang sehat wajib mempersilakan penumpang prioritas duduk.",
         "langkah": [
           "Priority seats = kursi prioritas, elderly = lansia, pregnant women = ibu hamil.",
@@ -183,8 +195,9 @@
       {
         "tanya": "Complete the description of the Maglev train: 'It ... quietly above the track and reaches high speeds safely.'",
         "opsi": [
-          "gliding",
+          "has",
           "glide",
+          "gliding",
           "glides"
         ],
         "kunci": "glides",
@@ -197,9 +210,10 @@
       {
         "tanya": "A traveler asks at Orange Ferry terminal, 'How long does the ferry take to cross the strait?' Choose the best answer.",
         "opsi": [
+          "I checked it in the kitchen.",
           "It takes about forty-five minutes.",
-          "It leaves from Pier 2.",
-          "Yes, the ferry is orange."
+          "Yes, the ferry is orange.",
+          "It leaves from Pier 2."
         ],
         "kunci": "It takes about forty-five minutes.",
         "hint": "'How long' menanyakan durasi atau lama waktu perjalanan.",
@@ -211,6 +225,7 @@
       {
         "tanya": "Complete the daily transport habit: 'Rani ... goes to school by bicycle because her house is only one kilometer away.' (sering/selalu)",
         "opsi": [
+          "seldom",
           "never",
           "always",
           "rarely"
@@ -232,7 +247,8 @@
         "opsi": [
           "0,5 m/s2",
           "200 m/s2",
-          "2 m/s2"
+          "2 m/s2",
+          "80 m/s2"
         ],
         "kunci": "2 m/s2",
         "hint": "Percepatan a = perubahan kecepatan dibagi selang waktu: (20 - 0) : 10.",
@@ -244,9 +260,10 @@
       {
         "tanya": "Sebuah kereta cepat menempuh 40 km pertama dalam 30 menit dan 80 km berikutnya dalam 1 jam. Berapa km/jam kelajuan rata-rata kereta selama seluruh perjalanan?",
         "opsi": [
-          "80 km/jam",
           "60 km/jam",
-          "90 km/jam"
+          "80 km/jam",
+          "90 km/jam",
+          "100 km/jam"
         ],
         "kunci": "80 km/jam",
         "hint": "Kelajuan rata-rata = jarak total (40 + 80 = 120 km) dibagi waktu total (0,5 + 1 = 1,5 jam).",
@@ -258,9 +275,10 @@
       {
         "tanya": "Di Rel Kilat, kereta magnet memanfaatkan gaya tak sentuh (gaya magnet) untuk melayang dan bergerak. Manakah pasangan gaya lain yang juga termasuk gaya tak sentuh?",
         "opsi": [
-          "Gaya otot dan gaya gesek ban",
           "Gaya gravitasi dan gaya listrik statis",
-          "Gaya dorong tangan dan gaya pegas"
+          "Gaya dorong tangan dan gaya pegas",
+          "Medan magnet hilang permanen",
+          "Gaya otot dan gaya gesek ban"
         ],
         "kunci": "Gaya gravitasi dan gaya listrik statis",
         "hint": "Gaya tak sentuh bekerja antarobjek meski keduanya tidak bersentuhan langsung.",
@@ -272,9 +290,10 @@
       {
         "tanya": "Batang rel baja sepanjang 10 meter memuai saat suhu siang naik. Jika koefisien muai panjang baja adalah 0,000012/°C dan suhu naik 50°C, berapa sentimeter pertambahan panjang rel tersebut?",
         "opsi": [
-          "0,06 cm",
           "6 cm",
-          "0,6 cm"
+          "3,3 cm",
+          "0,6 cm",
+          "0,06 cm"
         ],
         "kunci": "0,6 cm",
         "hint": "Hitung delta L = L0 x alfa x delta T = 1.000 cm x 0,000012 x 50.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Asap kendaraan bermotor berbahan bakar fosil melepaskan gas karbon monoksida (CO) yang beracun dan partikel debu halus ke atmosfer. Pencemaran lingkungan jenis apakah yang ditimbulkan?",
         "opsi": [
-          "Pencemaran udara yang mengganggu kesehatan saluran pernapasan",
+          "Plastik sintetis",
           "Pencemaran tanah oleh kompos",
-          "Penghijauan alami kota"
+          "Penghijauan alami kota",
+          "Pencemaran udara"
         ],
-        "kunci": "Pencemaran udara yang mengganggu kesehatan saluran pernapasan",
+        "kunci": "Pencemaran udara",
         "hint": "Emisi knalpot kendaraan adalah salah satu penyumbang terbesar polutan udara perkotaan.",
         "langkah": [
           "Gas CO mengikat hemoglobin darah sehingga menghambat pengangkutan oksigen tubuh.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Di Feri Jingga, penumpang dari pulau barat dan timur Indonesia berganti kapal dengan tertib dan saling membantu mengangkat koper lansia. Nilai keberagaman apa yang tampak hidup di ruang publik tersebut?",
         "opsi": [
-          "Persaingan antardaerah",
-          "Kerukunan, empati, dan persatuan antarsuku dalam bingkai Bhinneka Tunggal Ika",
-          "Ketidakpedulian terhadap sesama"
+          "Kerukunan, empati",
+          "Ketidakpedulian terhadap sesama",
+          "Hari Film Nasional",
+          "Persaingan antardaerah"
         ],
-        "kunci": "Kerukunan, empati, dan persatuan antarsuku dalam bingkai Bhinneka Tunggal Ika",
+        "kunci": "Kerukunan, empati",
         "hint": "Ruang transit umum mempertemukan warga dari berbagai suku dan menjadi tempat nyata menumbuhkan empati.",
         "langkah": [
           "Menolong lansia tanpa memandang asal daerah mengamalkan sila kedua dan ketiga Pancasila.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Mengapa seorang pelajar SMP berusia 13 tahun dilarang mengendarai sepeda motor di jalan raya meskipun sudah bisa mengemudikannya?",
         "opsi": [
-          "Karena pelajar dilarang keluar rumah",
           "Karena sepeda motor hanya boleh dipakai di rumah",
-          "Melanggar UU Lalu Lintas yang mensyaratkan kepemilikan SIM (usia minimal 17 tahun)"
+          "Melanggar UU Lalu Lintas",
+          "Karena pelajar dilarang keluar rumah",
+          "Karena nilai ujian tidak penting"
         ],
-        "kunci": "Melanggar UU Lalu Lintas yang mensyaratkan kepemilikan SIM (usia minimal 17 tahun)",
+        "kunci": "Melanggar UU Lalu Lintas",
         "hint": "Pengendara di bawah umur belum matang secara emosi maupun hukum untuk menghadapi risiko jalan raya.",
         "langkah": [
           "Mematuhi batas usia SIM melindungi keselamatan diri sendiri dan pengguna jalan lainnya.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Jembatan Suramadu, jalan tol Trans-Sumatra, Trans-Jawa, hingga pelabuhan di Papua dibangun untuk menghubungkan karakteristik daerah-daerah di Indonesia. Apa dampak sosial-ekonomi utamanya?",
         "opsi": [
-          "Memperlancar arus barang dan mobilitas warga sehingga memperkecil kesenjangan antardaerah",
+          "Memperlancar arus barang",
+          "mengurangi pasar tradisional daerah",
           "Memutus interaksi antarprovinsi",
-          "Menghilangkan pasar tradisional daerah"
+          "Menimbulkan kecemburuan antarprovinsi"
         ],
-        "kunci": "Memperlancar arus barang dan mobilitas warga sehingga memperkecil kesenjangan antardaerah",
+        "kunci": "Memperlancar arus barang",
         "hint": "Akses cepat menurunkan biaya logistik dan membuka peluang ekonomi daerah.",
         "langkah": [
           "Pemerataan konektivitas mewujudkan keadilan sosial bagi seluruh rakyat Indonesia.",
@@ -348,10 +371,11 @@
         "tanya": "Saat menunggu di Halte Pelangi yang penuh, seseorang memutar video bervolume sangat keras tanpa earphone sehingga mengganggu penumpang lain. Norma apakah yang terabaikan?",
         "opsi": [
           "Norma perdagangan internasional",
-          "Norma kesopanan dan tenggang rasa di ruang publik",
-          "Norma perpajakan"
+          "Aturan tanpa penegakan",
+          "Norma perpajakan",
+          "Norma kesopanan"
         ],
-        "kunci": "Norma kesopanan dan tenggang rasa di ruang publik",
+        "kunci": "Norma kesopanan",
         "hint": "Kenyamanan ruang umum dijaga dengan menghormati ketenangan orang di sekitar kita.",
         "langkah": [
           "Memakai earphone atau mengecilkan suara ponsel adalah bentuk adab digital di tempat umum.",
@@ -361,9 +385,10 @@
       {
         "tanya": "Dalam kegiatan OSIS membuat kampanye 'Tertib Lalu Lintas dan Gemar Naik Angkutan Umum', siswa bekerja sama dengan pihak kepolisian dan dinas perhubungan setempat. Bentuk kerja sama ini menunjukkan apa?",
         "opsi": [
-          "Kegiatan tanpa manfaat sosial",
           "Pengambilalihan tugas polisi oleh siswa",
-          "Partisipasi aktif pelajar bersama instansi pemerintah membangun budaya taat hukum"
+          "Kegiatan tanpa manfaat sosial",
+          "Partisipasi aktif pelajar bersama instansi pemerintah membangun budaya taat hukum",
+          "Hanya satu orang yang memperoleh seluruh hasil"
         ],
         "kunci": "Partisipasi aktif pelajar bersama instansi pemerintah membangun budaya taat hukum",
         "hint": "Budaya sadar hukum tumbuh paling kuat saat masyarakat dan pemerintah berkolaborasi.",

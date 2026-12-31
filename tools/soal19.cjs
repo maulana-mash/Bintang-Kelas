@@ -12,11 +12,13 @@ const good=(s,max)=>typeof s==='string'&&s===s.trim()&&s.length>0&&s.length<=max
 function check(key,rows){
  assert(ids.has(key),key);
  assert(Array.isArray(rows)&&rows.length===5,key+' wajib lima soal');
+ const grade=Number(key.split('-').at(-1));
+ const optN=grade>=4?4:3;
  for(const row of rows){
    assert(row&&Object.keys(row).sort().join(',')==='hint,kunci,langkah,opsi,tanya',key+' kolom');
    assert(good(row.tanya,250)&&good(row.hint,170),key+' teks');
-   assert(Array.isArray(row.opsi)&&row.opsi.length===3&&row.opsi.every(x=>good(x,100)),key+' opsi');
-   assert(new Set(row.opsi.map(x=>x.toLowerCase())).size===3&&row.opsi.includes(row.kunci),key+' kunci/opsi ganda');
+   assert(Array.isArray(row.opsi)&&row.opsi.length===optN&&row.opsi.every(x=>good(x,100)),key+' opsi wajib '+optN);
+   assert(new Set(row.opsi.map(x=>x.toLowerCase())).size===optN&&row.opsi.includes(row.kunci),key+' kunci/opsi ganda');
    assert(Array.isArray(row.langkah)&&row.langkah.length>=1&&row.langkah.length<=3&&row.langkah.every(x=>good(x,200)),key+' langkah');
    const code=row.tanya.normalize('NFKC').toLowerCase().replace(/[\s.,?!]+/g,' ').trim();
    assert(!seen.has(code),key+' pertanyaan berulang: '+row.tanya);seen.add(code);

@@ -20,8 +20,8 @@
         "tanya": "Dugi menyiapkan 15 plester bintang. Sebanyak 7 plester dipakai pasien. Berapa plester tersisa?",
         "opsi": [
           "7 plester",
-          "9 plester",
-          "8 plester"
+          "8 plester",
+          "9 plester"
         ],
         "kunci": "8 plester",
         "hint": "Hitung mundur 7 langkah dari 15.",
@@ -33,8 +33,8 @@
       {
         "tanya": "Koko minum 2 gelas air di pagi hari, 3 gelas siang hari, dan 2 gelas malam hari. Berapa total gelas air Koko?",
         "opsi": [
-          "7 gelas",
           "6 gelas",
+          "7 gelas",
           "8 gelas"
         ],
         "kunci": "7 gelas",
@@ -61,9 +61,9 @@
       {
         "tanya": "Di rak obat ada 19 botol vitamin. Bilangan 19 terdiri dari berapa puluhan dan berapa satuan?",
         "opsi": [
-          "9 puluhan dan 1 satuan",
+          "1 puluhan dan 9 satuan",
           "1 puluhan dan 8 satuan",
-          "1 puluhan dan 9 satuan"
+          "9 puluhan dan 1 satuan"
         ],
         "kunci": "1 puluhan dan 9 satuan",
         "hint": "Lihat angka depan sebagai puluhan dan belakang sebagai satuan.",
@@ -80,9 +80,9 @@
       {
         "tanya": "Kalimat mana yang menggunakan tanda tanya dengan benar untuk bertanya kepada Dugi?",
         "opsi": [
+          "Di mana ruang periksa!",
           "Di mana ruang periksa?",
-          "Di mana ruang periksa.",
-          "Di mana ruang periksa!"
+          "Di mana ruang periksa."
         ],
         "kunci": "Di mana ruang periksa?",
         "hint": "Kalimat untuk menanyakan sesuatu diakhiri tanda tanya.",
@@ -95,8 +95,8 @@
         "tanya": "Lawan kata dari BERSIH pada poster menjaga lingkungan klinik adalah apa?",
         "opsi": [
           "Rapi",
-          "Kotor",
-          "Wangi"
+          "Wangi",
+          "Kotor"
         ],
         "kunci": "Kotor",
         "hint": "Pikirkan keadaan lantai yang penuh debu dan sampah.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Bacalah: 'Rani makan bayam agar kuat.' Siapa yang makan bayam dalam kalimat itu?",
         "opsi": [
-          "Bayam",
           "Kuat",
-          "Rani"
+          "Rani",
+          "Bayam"
         ],
         "kunci": "Rani",
         "hint": "Cari nama tokoh yang melakukan kegiatan.",
@@ -136,8 +136,8 @@
       {
         "tanya": "Kata 'stetoskop' dan 'termometer' biasa kita jumpai di tempat bernama apa?",
         "opsi": [
-          "Kolam renang",
           "Klinik",
+          "Kolam renang",
           "Garasi"
         ],
         "kunci": "Klinik",
@@ -155,9 +155,9 @@
       {
         "tanya": "Dugi bertanya: 'How are you today?' Jawaban sopan jika badanmu sehat adalah apa?",
         "opsi": [
+          "I am fine, thank you",
           "I am a book",
-          "Blue pencil",
-          "I am fine, thank you"
+          "Blue pencil"
         ],
         "kunci": "I am fine, thank you",
         "hint": "Pilih kalimat untuk menyatakan keadaan baik.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Di Taman Panca Indera ada gambar lidah untuk mengecap rasa. Kata bahasa Inggris untuk mulut adalah apa?",
         "opsi": [
-          "Mouth",
           "Foot",
-          "Ear"
+          "Ear",
+          "Mouth"
         ],
         "kunci": "Mouth",
         "hint": "Kita memakai bagian ini untuk berbicara dan makan.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Dokter Koko berkata: 'Wash your hands!' Arti kalimat tersebut adalah apa?",
         "opsi": [
+          "Buka pintumu!",
           "Tutup bukumu!",
-          "Cuci tanganmu!",
-          "Buka pintumu!"
+          "Cuci tanganmu!"
         ],
         "kunci": "Cuci tanganmu!",
         "hint": "Kata 'wash' berarti mencuci dan 'hands' berarti tangan.",
@@ -197,9 +197,9 @@
       {
         "tanya": "Buah apel merah di Pos Gizi dalam bahasa Inggris disebut apa?",
         "opsi": [
+          "Red apple",
           "Green car",
-          "Yellow hat",
-          "Red apple"
+          "Yellow hat"
         ],
         "kunci": "Red apple",
         "hint": "Gabungkan kata warna merah dan buah apel.",
@@ -212,8 +212,8 @@
         "tanya": "Berapa jumlah jari pada satu tangan? Dalam bahasa Inggris jumlah itu disebut apa?",
         "opsi": [
           "Five",
-          "Two",
-          "Nine"
+          "Nine",
+          "Two"
         ],
         "kunci": "Five",
         "hint": "Hitung jari pada satu telapak tanganmu.",
@@ -231,8 +231,8 @@
         "tanya": "Panca indera mana yang membantu kita merasakan manisnya buah pepaya?",
         "opsi": [
           "Telinga",
-          "Lidah",
-          "Rambut"
+          "Rambut",
+          "Lidah"
         ],
         "kunci": "Lidah",
         "hint": "Bagian ini berada di dalam mulut.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Saat udara dingin di luar klinik, kulit kita bisa merasakan dingin karena kulit adalah indera apa?",
         "opsi": [
-          "Penglihat",
           "Pendengar",
-          "Peraba"
+          "Peraba",
+          "Penglihat"
         ],
         "kunci": "Peraba",
         "hint": "Kulit peka terhadap panas, dingin, halus, dan kasar.",
@@ -258,8 +258,8 @@
       {
         "tanya": "Tidur malam yang cukup membuat tubuh anak menjadi bagaimana di pagi hari?",
         "opsi": [
-          "Segar dan bertenaga",
           "Semakin lemas",
+          "Segar dan bertenaga",
           "Sulit berkonsentrasi"
         ],
         "kunci": "Segar dan bertenaga",
@@ -272,8 +272,8 @@
       {
         "tanya": "Manakah kelompok makanan sehat yang mengandung banyak vitamin dari tumbuhan?",
         "opsi": [
-          "Permen dan soda",
           "Bayam dan pepaya",
+          "Permen dan soda",
           "Keripik terlalu asin"
         ],
         "kunci": "Bayam dan pepaya",
@@ -286,8 +286,8 @@
       {
         "tanya": "Ketika matahari bersinar cerah pagi hari, berjemur sebentar membantu tubuh mendapat vitamin apa?",
         "opsi": [
-          "Vitamin Z",
           "Vitamin Q",
+          "Vitamin Z",
           "Vitamin D"
         ],
         "kunci": "Vitamin D",
@@ -306,8 +306,8 @@
         "tanya": "Saat melihat sampah tisu jatuh di lantai ruang tunggu klinik, tindakan terpuji adalah apa?",
         "opsi": [
           "Membuangnya ke tempat sampah",
-          "Menendangnya ke kolong kursi",
-          "Membiarkannya berserakan"
+          "Membiarkannya berserakan",
+          "Menendangnya ke kolong kursi"
         ],
         "kunci": "Membuangnya ke tempat sampah",
         "hint": "Jaga kebersihan fasilitas bersama.",
@@ -348,8 +348,8 @@
         "tanya": "Ketika perawat Dugi sedang menjelaskan aturan minum air, sikap kita sebaiknya bagaimana?",
         "opsi": [
           "Mendengarkan dengan tenang",
-          "Memotong pembicaraan",
-          "Berlari keliling ruangan"
+          "Berlari keliling ruangan",
+          "Memotong pembicaraan"
         ],
         "kunci": "Mendengarkan dengan tenang",
         "hint": "Hargai orang yang sedang berbicara.",
@@ -362,10 +362,10 @@
         "tanya": "Jika ada anak yang memakai kursi roda di pintu klinik, apa yang patut kita lakukan?",
         "opsi": [
           "Menghalangi jalannya",
-          "Memberi jalan dan membukakan pintu",
+          "Memberi jalan",
           "Menatap lalu tertawa"
         ],
-        "kunci": "Memberi jalan dan membukakan pintu",
+        "kunci": "Memberi jalan",
         "hint": "Setiap orang berhak merasa nyaman dan dibantu.",
         "langkah": [
           "Membukakan pintu menunjukkan sikap peduli dan menghargai sesama.",

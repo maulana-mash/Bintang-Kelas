@@ -5,9 +5,10 @@
       {
         "tanya": "Di Peti Ombak terdapat 240 koin kuno. Sebanyak 3/8 bagian diserahkan ke museum dan sisanya dibagi rata ke 3 desa pesisir. Berapa koin yang diterima tiap desa?",
         "opsi": [
+          "50 koin",
           "60 koin",
           "90 koin",
-          "50 koin"
+          "100 koin"
         ],
         "kunci": "50 koin",
         "hint": "Cari 3/8 x 240 = 90 koin dulu, kurangkan dari 240 (sisa 150), lalu bagi 3.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Kapal Koko berlayar dari pulau A ke pulau B sejauh 90 km dengan kecepatan 30 km/jam. Jika berangkat pukul 07.15, pukul berapa kapal tiba di pulau B?",
         "opsi": [
+          "11.15",
+          "10.45",
           "10.15",
-          "09.45",
-          "10.45"
+          "09.45"
         ],
         "kunci": "10.15",
         "hint": "Cari lama berlayar (90 : 30 = 3 jam), lalu tambahkan ke 07.15.",
@@ -33,23 +35,25 @@
       {
         "tanya": "Peti harta berbentuk balok berukuran panjang 60 cm, lebar 40 cm, dan tinggi 30 cm. Berapa liter volume peti tersebut?",
         "opsi": [
-          "720 liter",
+          "7,2 liter",
           "72 liter",
-          "7,2 liter"
+          "136,8 liter",
+          "201,6 liter"
         ],
         "kunci": "72 liter",
         "hint": "Ubah ke desimeter dulu (6 dm x 4 dm x 3 dm) agar langsung menjadi liter.",
         "langkah": [
           "60 cm = 6 dm, 40 cm = 4 dm, 30 cm = 3 dm.",
-          "Volume = 6 x 4 x 3 = 72 dm3 = 72 liter."
+          "Volume = 6 x 4 x 3 = 72 dm³ = 72 liter."
         ]
       },
       {
         "tanya": "Pada peta laut berskala 1 : 250.000, jarak dermaga ke mercusuar di peta 6 cm. Berapa kilometer jarak sebenarnya?",
         "opsi": [
-          "1,5 km",
-          "150 km",
-          "15 km"
+          "42 km",
+          "28,5 km",
+          "15 km",
+          "1,5 km"
         ],
         "kunci": "15 km",
         "hint": "Kalikan 6 x 250.000 = 1.500.000 cm, lalu bagi 100.000.",
@@ -61,9 +65,10 @@
       {
         "tanya": "Kapten Koko membagikan 4,5 liter air tawar sama banyak ke dalam 9 botol awak kapal. Berapa liter air di setiap botol?",
         "opsi": [
-          "0,5 liter",
           "0,45 liter",
-          "0,6 liter"
+          "0,5 liter",
+          "0,6 liter",
+          "0,7 liter"
         ],
         "kunci": "0,5 liter",
         "hint": "Bagi 45 oleh 9 menjadi 5, lalu geser koma satu langkah ke kiri.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Di Pos Botol ditemukan pesan: 'Meskipun kabut menyelimuti teluk, sorot Mercusuar Rubi tetap menuntun kapal.' Kata penghubung 'meskipun' menyatakan hubungan apa?",
         "opsi": [
-          "Pilihan",
-          "Pertentangan keadaan (konsesif)",
-          "Urutan langkah"
+          "Pemilihan salah satu",
+          "Urutan langkah",
+          "Pertentangan keadaan",
+          "Pilihan"
         ],
-        "kunci": "Pertentangan keadaan (konsesif)",
+        "kunci": "Pertentangan keadaan",
         "hint": "Keadaan tetap menuntun berlawanan dengan hambatan kabut tebal.",
         "langkah": [
           "Konjungsi 'meskipun' membentuk kalimat majemuk bertingkat konsesif.",
@@ -94,8 +100,9 @@
       {
         "tanya": "Pada catatan kapal tertulis: 'Kapten Koko adalah nahkoda tangguh yang tidak pernah gentar.' Penulisan kata baku menurut KBBI untuk pemimpin kapal adalah yang mana?",
         "opsi": [
-          "Nakoda",
           "Nahkoda",
+          "Saklar",
+          "Nakoda",
           "Nakhoda"
         ],
         "kunci": "Nakhoda",
@@ -108,9 +115,10 @@
       {
         "tanya": "Dalam puisi pelaut tertulis: 'Layar ungu merentangkan sayapnya memeluk angin barat.' Gaya bahasa yang dipakai adalah majas apa?",
         "opsi": [
+          "Ironi",
           "Personifikasi",
-          "Litotes",
-          "Ironi"
+          "Hiperbola",
+          "Litotes"
         ],
         "kunci": "Personifikasi",
         "hint": "Layar kapal adalah benda mati yang digambarkan seolah memeluk angin.",
@@ -123,10 +131,11 @@
         "tanya": "Bacalah: 'Sebelum berlayar, awak kapal wajib memeriksa kompas, jaket pelampung, dan prakiraan cuaca. Kesiapan ini menekan risiko kecelakaan di laut.' Apa kesimpulan bacaan itu?",
         "opsi": [
           "Kompas tidak diperlukan jika cuaca cerah",
-          "Pemeriksaan perlengkapan dan cuaca sebelum berlayar penting untuk keselamatan pelayaran",
+          "Pemarah dan keras kepala",
+          "Pemeriksaan perlengkapan",
           "Pelayaran sebaiknya dilakukan saat badai"
         ],
-        "kunci": "Pemeriksaan perlengkapan dan cuaca sebelum berlayar penting untuk keselamatan pelayaran",
+        "kunci": "Pemeriksaan perlengkapan",
         "hint": "Gabungkan isi persiapan di kalimat pertama dengan manfaatnya di kalimat kedua.",
         "langkah": [
           "Kesimpulan merangkum inti hubungan antara pemeriksaan awal dan pengurangan risiko kecelakaan.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Pada akhir surat dari Pos Botol tertulis: 'Salam hangat dari Pulau Karang, Sahabatmu, Ara.' Bagian surat tersebut dinamakan apa?",
         "opsi": [
-          "Judul buku",
           "Alamat penerima",
-          "Salam penutup dan nama pengirim"
+          "Salam penutup",
+          "Tanda tangan pengirim",
+          "Judul buku"
         ],
-        "kunci": "Salam penutup dan nama pengirim",
+        "kunci": "Salam penutup",
         "hint": "Bagian paling akhir dari sebuah surat pribadi.",
         "langkah": [
           "'Salam hangat...' adalah salam penutup, diikuti nama pengirim surat (Ara).",
@@ -155,9 +165,10 @@
       {
         "tanya": "Read the lighthouse keeper's log: 'Last night, a small boat lost its way, so I turned on the ruby beam.' What is the Verb 1 of 'lost'?",
         "opsi": [
-          "Lose",
+          "Tell",
           "Look",
-          "Love"
+          "Love",
+          "Lose"
         ],
         "kunci": "Lose",
         "hint": "Kata kerja bahasa Inggris yang berarti kehilangan atau tersesat ('lose its way').",
@@ -169,9 +180,10 @@
       {
         "tanya": "The keeper tells Koko: 'Ruby Lighthouse is the tallest lighthouse along this coast.' What does 'the tallest' mean?",
         "opsi": [
+          "Memandu sendiri",
           "Yang paling lebar",
-          "Yang paling tinggi",
-          "Lebih pendek"
+          "Lebih pendek",
+          "Yang paling tinggi"
         ],
         "kunci": "Yang paling tinggi",
         "hint": "Superlative dari kata sifat 'tall' (tinggi).",
@@ -183,9 +195,10 @@
       {
         "tanya": "Complete the harbor direction: 'Sail straight past the red buoy, then turn ... into Twin Pier.' (ke kiri)",
         "opsi": [
-          "up",
+          "left",
+          "leaving",
           "right",
-          "left"
+          "up"
         ],
         "kunci": "left",
         "hint": "Kata arah bahasa Inggris untuk kiri.",
@@ -197,9 +210,10 @@
       {
         "tanya": "Captain Koko announces: 'Tomorrow we ... sail to Nusantara Island if the weather is clear.'",
         "opsi": [
-          "will",
+          "did",
+          "was",
           "were",
-          "did"
+          "will"
         ],
         "kunci": "will",
         "hint": "'Tomorrow' menandakan rencana yang akan dilakukan besok.",
@@ -211,9 +225,10 @@
       {
         "tanya": "A sailor asks, 'Did the lighthouse keeper send a storm warning?' Choose the correct negative short answer.",
         "opsi": [
-          "No, he doesn't.",
           "No, he didn't.",
-          "No, he isn't."
+          "No, he isn't.",
+          "No, he doesn't.",
+          "Yes, they are."
         ],
         "kunci": "No, he didn't.",
         "hint": "Pertanyaan Simple Past ('Did...') dijawab singkat negatif dengan bentuk lampau pula.",
@@ -231,6 +246,7 @@
         "tanya": "Di Layar Ungu, Koko melihat perahu layar bergerak memanfaatkan angin. Energi angin sebenarnya terbentuk karena permukaan Bumi menerima panas matahari secara tidak merata sehingga udara berpindah dari tempat bertekanan tinggi ke mana?",
         "opsi": [
           "Ke dalam batu karang",
+          "Hewan puncak rantai makanan",
           "Ke luar angkasa hampa",
           "Ke tempat bertekanan udara rendah"
         ],
@@ -244,6 +260,7 @@
       {
         "tanya": "Pada peta pelayaran Indonesia, negara kita mengalami dua musim utama yaitu musim hujan dan musim kemarau yang dipengaruhi angin muson. Angin muson barat yang bertiup sekitar Oktober-Maret membawa banyak uap air sehingga terjadi musim apa?",
         "opsi": [
+          "Gerhana bulan",
           "Musim hujan",
           "Musim salju",
           "Musim gugur"
@@ -258,11 +275,12 @@
       {
         "tanya": "Saat Koko berdiri di atas kapal yang melaju dan melihat mercusuar dari jauh melalui teropong binokular, bagian alat optik apa yang memperbesar bayangan benda jauh tersebut?",
         "opsi": [
+          "Susunan lensa cembung",
+          "Kawat tembaga",
           "Cermin datar buram",
-          "Susunan lensa cembung pada teropong",
-          "Kawat tembaga"
+          "Kelopak mata"
         ],
-        "kunci": "Susunan lensa cembung pada teropong",
+        "kunci": "Susunan lensa cembung",
         "hint": "Teropong bekerja berdasarkan pembiasan cahaya melalui lensa objektif dan lensa okuler.",
         "langkah": [
           "Lensa cembung membiaskan cahaya dari benda jauh sehingga tampak lebih dekat dan jelas di mata.",
@@ -272,11 +290,12 @@
       {
         "tanya": "Di dekat teluk, air sungai tawar bercampur dengan air laut asin membentuk wilayah perairan payau yang ditumbuhi hutan bakau. Wilayah pertemuan sungai dan laut ini disebut apa?",
         "opsi": [
+          "Adaptasi morfologi",
           "Danau kawah",
           "Puncak gunung",
-          "Muara sungai (estuari)"
+          "Muara sungai"
         ],
-        "kunci": "Muara sungai (estuari)",
+        "kunci": "Muara sungai",
         "hint": "Tempat aliran sungai berakhir bertemu lautan.",
         "langkah": [
           "Muara sungai kaya zat hara sehingga menjadi tempat berkembang biak kepiting, udang, dan ikan muda.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Pada sistem pernapasan hewan, mengapa paus dan lumba-lumba di teluk harus muncul ke permukaan laut secara berkala meskipun hidup di air?",
         "opsi": [
-          "Karena keduanya mamalia laut yang bernapas memakai paru-paru dan butuh menghirup udara",
+          "Karena siripnya tidak bisa bergerak di dalam air",
           "Karena keduanya ingin berjemur di pasir",
-          "Karena siripnya tidak bisa bergerak di dalam air"
+          "Karena keduanya mamalia laut",
+          "Karena matahari tidak menyinari lautan"
         ],
-        "kunci": "Karena keduanya mamalia laut yang bernapas memakai paru-paru dan butuh menghirup udara",
+        "kunci": "Karena keduanya mamalia laut",
         "hint": "Berbeda dengan ikan yang bernapas memakai insang, paus dan lumba-lumba menyusui anaknya dan bernapas dengan paru-paru.",
         "langkah": [
           "Paus dan lumba-lumba mengambil oksigen udara melalui lubang sembur di bagian atas kepala.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Di Dermaga Kembar, para nakhoda menyepakati jadwal sandar dan jalur keluar-masuk teluk bersama petugas pelabuhan. Apa dampak positif kepatuhan terhadap aturan bersama itu?",
         "opsi": [
+          "Dermaga menjadi sepi pengunjung",
+          "Pelayaran aman, antrean lancar",
           "Perahu tidak bisa melaut sepanjang tahun",
-          "Pelayaran aman, antrean lancar, dan terhindar dari tabrakan maupun perselisihan",
-          "Dermaga menjadi sepi pengunjung"
+          "Menutup akses nelayan ke laut"
         ],
-        "kunci": "Pelayaran aman, antrean lancar, dan terhindar dari tabrakan maupun perselisihan",
+        "kunci": "Pelayaran aman, antrean lancar",
         "hint": "Ketertiban aturan melindungi keselamatan dan kepentingan ekonomi semua pengguna dermaga.",
         "langkah": [
           "Aturan pelabuhan mengatur hak dan kewajiban tiap kapal secara adil.",
@@ -320,10 +341,11 @@
         "tanya": "Salah satu kekuatan bangsa Indonesia sejak masa kerajaan maritim Sriwijaya dan Majapahit adalah semangat persatuan antarpulau. Bagaimana peran transportasi laut dalam memperkuat persatuan NKRI saat ini?",
         "opsi": [
           "Hanya dipakai untuk perlombaan perahu hias",
+          "Menghubungkan mobilitas warga",
           "Memisahkan penduduk pulau satu dengan pulau lainnya",
-          "Menghubungkan mobilitas warga dan pemerataan distribusi barang antarpulau dari barat sampai timur"
+          "Memaksakan kehendak kelompok sendiri"
         ],
-        "kunci": "Menghubungkan mobilitas warga dan pemerataan distribusi barang antarpulau dari barat sampai timur",
+        "kunci": "Menghubungkan mobilitas warga",
         "hint": "Kapal tol laut dan feri membantu pemerataan kebutuhan pokok hingga pulau terluar.",
         "langkah": [
           "Konektivitas laut mengurangi kesenjangan harga barang antarwilayah (sila kelima).",
@@ -333,11 +355,12 @@
       {
         "tanya": "Saat sebuah perahu nelayan kecil mengalami kerusakan mesin di dekat teluk, kapal Koko segera melemparkan tali derek untuk menariknya ke dermaga. Sikap ini mengamalkan nilai apa?",
         "opsi": [
-          "Solidaritas kemanusiaan dan tolong-menolong di laut",
           "Sikap membiarkan orang dalam bahaya",
-          "Persaingan tidak sehat"
+          "Persaingan tidak sehat",
+          "Solidaritas kemanusiaan",
+          "Pelanggaran tata tertib"
         ],
-        "kunci": "Solidaritas kemanusiaan dan tolong-menolong di laut",
+        "kunci": "Solidaritas kemanusiaan",
         "hint": "Di laut maupun di darat, menolong sesama yang kesulitan adalah kewajiban moral.",
         "langkah": [
           "Tolong-menolong tanpa pamrih adalah wujud nyata sila kedua Pancasila.",
@@ -348,10 +371,11 @@
         "tanya": "Di dermaga wisata, terdapat aturan bahwa setiap penumpang wajib menjaga barang pribadi sekaligus tidak merusak fasilitas umum. Hal ini menunjukkan bahwa setiap orang memiliki apa?",
         "opsi": [
           "Hak penuh tanpa kewajiban apa pun",
-          "Hak dilayani dengan aman sekaligus kewajiban menjaga ketertiban dan kebersihan",
-          "Kewajiban bekerja sebagai petugas pelabuhan"
+          "Kewajiban bekerja sebagai petugas pelabuhan",
+          "Hanya supaya ruangan terlihat kosong",
+          "Hak dilayani dengan aman"
         ],
-        "kunci": "Hak dilayani dengan aman sekaligus kewajiban menjaga ketertiban dan kebersihan",
+        "kunci": "Hak dilayani dengan aman",
         "hint": "Pelaksanaan hak dan kewajiban selalu berjalan beriringan di ruang publik.",
         "langkah": [
           "Penumpang berhak atas pelayaran selamat, dan berkewajiban mematuhi prosedur keselamatan.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Mengapa menjaga perbatasan laut dan mencegah pencurian ikan oleh kapal ilegal penting bagi kedaulatan bangsa Indonesia?",
         "opsi": [
+          "Untuk melindungi kekayaan alam milik rakyat",
           "Karena ikan tidak dibutuhkan masyarakat",
           "Agar laut tidak dilewati kapal nelayan Indonesia sendiri",
-          "Untuk melindungi kekayaan alam milik rakyat dan menjaga keutuhan wilayah NKRI"
+          "Menyalahkan teman saat waktu hampir habis"
         ],
-        "kunci": "Untuk melindungi kekayaan alam milik rakyat dan menjaga keutuhan wilayah NKRI",
+        "kunci": "Untuk melindungi kekayaan alam milik rakyat",
         "hint": "Sumber daya laut Indonesia dikelola untuk sebesar-besar kemakmuran rakyat Indonesia.",
         "langkah": [
           "Keutuhan wilayah darat, laut, dan udara adalah harga mati kedaulatan bangsa.",

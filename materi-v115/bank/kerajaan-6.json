@@ -5,37 +5,40 @@
       {
         "tanya": "Meja Bundar di aula istana berjari-jari 1,4 meter. Dengan pi = 22/7, berapa meter persegi luas permukaan Meja Bundar tersebut?",
         "opsi": [
-          "8,8 m2",
-          "6,16 m2",
-          "12,32 m2"
+          "6,16 m²",
+          "8,8 m²",
+          "12,32 m²",
+          "14,96 m²"
         ],
-        "kunci": "6,16 m2",
+        "kunci": "6,16 m²",
         "hint": "Hitung (22/7) x 1,4 x 1,4 (1,4 : 7 = 0,2).",
         "langkah": [
           "22 x 0,2 = 4,4.",
-          "4,4 x 1,4 = 6,16 m2."
+          "4,4 x 1,4 = 6,16 m²."
         ]
       },
       {
-        "tanya": "Menara Dentang berbentuk gabungan balok (panjang 4 m, lebar 4 m, tinggi 6 m) dan atap limas segiempat di atasnya (tinggi limas 3 m). Berapa m3 volume total menara itu?",
+        "tanya": "Menara Dentang berbentuk gabungan balok (panjang 4 m, lebar 4 m, tinggi 6 m) dan atap limas segiempat di atasnya (tinggi limas 3 m). Berapa m³ volume total menara itu?",
         "opsi": [
-          "144 m3",
-          "96 m3",
-          "112 m3"
+          "160 m³",
+          "144 m³",
+          "112 m³",
+          "96 m³"
         ],
-        "kunci": "112 m3",
+        "kunci": "112 m³",
         "hint": "Jumlahkan volume balok (4 x 4 x 6 = 96) dan volume limas (1/3 x 16 x 3 = 16).",
         "langkah": [
-          "Volume balok = 16 x 6 = 96 m3; volume limas = 1/3 x 16 x 3 = 16 m3.",
-          "Volume gabungan = 96 + 16 = 112 m3."
+          "Volume balok = 16 x 6 = 96 m³; volume limas = 1/3 x 16 x 3 = 16 m³.",
+          "Volume gabungan = 96 + 16 = 112 m³."
         ]
       },
       {
         "tanya": "Jumlah penonton Teater Beludru dalam 8 pementasan adalah 70, 80, 75, 85, 80, 90, 80, dan 80. Berapa modus dan rata-rata penonton per pementasan?",
         "opsi": [
-          "Modus 80 dan rata-rata 80",
+          "Modus 80 dan rata-rata 82",
+          "Mean 132 g dan median 130 g",
           "Modus 85 dan rata-rata 75",
-          "Modus 80 dan rata-rata 82"
+          "Modus 80 dan rata-rata 80"
         ],
         "kunci": "Modus 80 dan rata-rata 80",
         "hint": "Angka 80 muncul 4 kali, dan jumlah seluruh penonton adalah 640 dibagi 8.",
@@ -45,25 +48,27 @@
         ]
       },
       {
-        "tanya": "Sebuah kotak properti boneka berbentuk prisma segitiga memiliki alas segitiga siku-siku dengan sisi siku 6 dm dan 8 dm, serta tinggi prisma 10 dm. Berapa dm3 volumenya?",
+        "tanya": "Sebuah kotak properti boneka berbentuk prisma segitiga memiliki alas segitiga siku-siku dengan sisi siku 6 dm dan 8 dm, serta tinggi prisma 10 dm. Berapa dm³ volumenya?",
         "opsi": [
-          "480 dm3",
-          "240 dm3",
-          "120 dm3"
+          "120 dm³",
+          "240 dm³",
+          "480 dm³",
+          "600 dm³"
         ],
-        "kunci": "240 dm3",
-        "hint": "Cari luas alas segitiga = 1/2 x 6 x 8 = 24 dm2, lalu kalikan tinggi prisma 10 dm.",
+        "kunci": "240 dm³",
+        "hint": "Cari luas alas segitiga = 1/2 x 6 x 8 = 24 dm², lalu kalikan tinggi prisma 10 dm.",
         "langkah": [
-          "Luas alas = 1/2 x 6 x 8 = 24 dm2.",
-          "Volume = 24 x 10 = 240 dm3."
+          "Luas alas = 1/2 x 6 x 8 = 24 dm².",
+          "Volume = 24 x 10 = 240 dm³."
         ]
       },
       {
         "tanya": "Hitung hasil operasi campuran bilangan bulat: (-15) x (-3) - 25.",
         "opsi": [
-          "-20",
           "-70",
-          "20"
+          "-20",
+          "20",
+          "60"
         ],
         "kunci": "20",
         "hint": "Ingat bilangan negatif dikali bilangan negatif menghasilkan bilangan positif: (-15) x (-3) = 45.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Bacalah naskah pidato perpisahan Teater Beludru: 'Terima kasih kepada Bapak dan Ibu Guru yang telah membimbing kami dengan sabar selama enam tahun.' Kalimat ini merupakan bagian pidato apa?",
         "opsi": [
-          "Ungkapan terima kasih pada isi atau penutup pidato",
           "Judul pengumuman lomba",
-          "Daftar riwayat hidup"
+          "Daftar riwayat hidup",
+          "Kalimat tanya retoris",
+          "Ungkapan terima kasih"
         ],
-        "kunci": "Ungkapan terima kasih pada isi atau penutup pidato",
+        "kunci": "Ungkapan terima kasih",
         "hint": "Sangat lazim diucapkan wakil siswa kelas 6 saat perpisahan sekolah.",
         "langkah": [
           "Menyampaikan rasa terima kasih kepada guru dan orang tua adalah etika luhur dalam pidato perpisahan.",
@@ -95,8 +101,9 @@
         "tanya": "Pada ulasan pementasan Teater Beludru, kalimat manakah yang menggunakan ejaan kata baku untuk seni panggung?",
         "opsi": [
           "Pertunjukan seni tiater itu melestarikan nasehat luhur nenek moyang.",
+          "Pertunjukan seni teater itu melestarikan nasehat luhur nenek moyang.",
           "Pertunjukan seni teater itu melestarikan nasihat luhur nenek moyang.",
-          "Pertunjukan seni teater itu melestarikan nasehat luhur nenek moyang."
+          "Penumpang diminta ngantri dengan tertip di pintu keberangkatan."
         ],
         "kunci": "Pertunjukan seni teater itu melestarikan nasihat luhur nenek moyang.",
         "hint": "Bentuk baku dalam KBBI adalah 'teater' dan 'nasihat' (memakai i, bukan e).",
@@ -108,11 +115,12 @@
       {
         "tanya": "Dalam cerita fiksi sejarah kerajaan, tokoh patih menolak suap dari pihak asing demi menjaga keutuhan negerinya. Jika pembaca meneladani sikap patih itu di kehidupan sehari-hari, hal itu disebut menggali apa?",
         "opsi": [
-          "Harga tiket teater",
           "Jumlah halaman naskah",
-          "Nilai moral dan keteladanan tokoh"
+          "Harga tiket teater",
+          "Nilai moral",
+          "Judul cerita"
         ],
-        "kunci": "Nilai moral dan keteladanan tokoh",
+        "kunci": "Nilai moral",
         "hint": "Kisah fiksi maupun sejarah selalu menyimpan nilai karakter yang dapat diterapkan dalam hidup nyata.",
         "langkah": [
           "Menolak kecurangan dan setia pada kejujuran adalah nilai moral tinggi.",
@@ -122,9 +130,10 @@
       {
         "tanya": "Perbaiki kalimat tidak efektif ini: 'Kepada para tamu undangan dipersilakan untuk menempati kursi.' Bentuk kalimat efektifnya adalah apa?",
         "opsi": [
-          "Para tamu undangan dipersilakan menempati kursi.",
           "Kepada para semua tamu undangan dipersilakan menempati kursi.",
-          "Untuk kepada tamu undangan dipersilakan untuk menempati kursi."
+          "Bus antarkota itu berangkat pada jam pukul 07.00 pagi.",
+          "Untuk kepada tamu undangan dipersilakan untuk menempati kursi.",
+          "Para tamu undangan dipersilakan menempati kursi."
         ],
         "kunci": "Para tamu undangan dipersilakan menempati kursi.",
         "hint": "Hilangkan kata depan 'Kepada' di awal kalimat agar 'Para tamu undangan' menjadi subjek jelas.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Bacalah teks laporan pengamatan panggung: 'Tirai beludru berwarna merah marun setinggi 4 meter dibuka pukul 19.00. Lampu sorot mengarah ke boneka Lumi.' Mengapa teks ini bukan teks fiksi?",
         "opsi": [
-          "Karena berisi percakapan naga terbang",
-          "Karena melaporkan fakta nyata ukuran, warna, dan waktu kejadian yang diamati langsung",
+          "Karena berisi percakapan tokoh legenda",
+          "Karena melaporkan fakta nyata ukuran, warna",
+          "Hanya berisi pendapat pribadi tanpa data",
           "Karena semua kalimatnya berima pantun"
         ],
-        "kunci": "Karena melaporkan fakta nyata ukuran, warna, dan waktu kejadian yang diamati langsung",
+        "kunci": "Karena melaporkan fakta nyata ukuran, warna",
         "hint": "Teks nonfiksi selalu berbasis kenyataan terukur dan dapat diverifikasi.",
         "langkah": [
           "Ukuran 4 meter, warna merah marun, dan pukul 19.00 adalah data faktual.",
@@ -155,9 +165,10 @@
       {
         "tanya": "Read the Dragon Gate chronicle: 'The silver crown is kept inside a glass case in the royal museum.' What does 'is kept' mean?",
         "opsi": [
+          "Disimpan",
           "Dibuang jauh",
-          "Menyimpan sendiri",
-          "Disimpan"
+          "Diwajibkan",
+          "Menyimpan sendiri"
         ],
         "kunci": "Disimpan",
         "hint": "Bentuk pasif Present Tense ('is + Verb 3') dari kata kerja 'keep'.",
@@ -171,7 +182,8 @@
         "opsi": [
           "sang",
           "sing",
-          "singing"
+          "singing",
+          "sangs"
         ],
         "kunci": "sang",
         "hint": "Verb 2 (Simple Past) dari kata kerja tidak beraturan 'sing' (menyanyi).",
@@ -183,9 +195,10 @@
       {
         "tanya": "Choose the right quantifier: 'There is not ... noise inside the velvet theater during the show.'",
         "opsi": [
+          "few",
+          "little",
           "many",
-          "much",
-          "few"
+          "much"
         ],
         "kunci": "much",
         "hint": "'Noise' (kebisingan) adalah kata benda tak terhitung pada kalimat negatif.",
@@ -197,9 +210,10 @@
       {
         "tanya": "Read the theater program: 'Act 1: 19.00 - 19.35. Intermission: 15 minutes. Act 2 starts right after the intermission.' At what time does Act 2 start?",
         "opsi": [
+          "20.05",
           "20.00",
-          "19.45",
-          "19.50"
+          "19.50",
+          "19.45"
         ],
         "kunci": "19.50",
         "hint": "Tambahkan waktu jeda (intermission = 15 menit) pada akhir Babak 1 (19.35).",
@@ -211,11 +225,12 @@
       {
         "tanya": "The castle guard asks Koko, 'If you become the leader of the Round Table, what will you do first?' Choose the best English reply.",
         "opsi": [
-          "I will listen to every guest's idea fairly before making a decision.",
-          "I listened to nobody last week.",
-          "I am closing the gate yesterday."
+          "I will listen.",
+          "No, you were yesterday.",
+          "I am closing the gate yesterday.",
+          "I listened to nobody last week."
         ],
-        "kunci": "I will listen to every guest's idea fairly before making a decision.",
+        "kunci": "I will listen.",
         "hint": "Pertanyaan memakai 'what will you do', jadi jawab memakai 'I will + V1'.",
         "langkah": [
           "Jawaban konsisten memakai Future Tense ('will listen') sekaligus mencerminkan sikap kepemimpinan adil.",
@@ -230,8 +245,9 @@
       {
         "tanya": "Di Danau Cermin pada malam purnama, Koko mengamati posisi Bulan tepat berseberangan dengan Matahari dari sudut pandang Bumi. Berapa lama waktu satu kali siklus fase Bulan dari purnama ke purnama berikutnya?",
         "opsi": [
-          "Tepat 7 hari",
           "Sekitar 29,5 hari",
+          "Tepat 7 hari",
+          "Pasang surut hujan",
           "Sekitar 365 hari"
         ],
         "kunci": "Sekitar 29,5 hari",
@@ -244,11 +260,12 @@
       {
         "tanya": "Di puncak Menara Dentang, Koko melihat gerhana Matahari sebagian melalui kacamata gerhana bersertifikat, bukan dengan mata telanjang. Mengapa menatap gerhana Matahari langsung sangat berbahaya?",
         "opsi": [
-          "Mata akan berubah warna menjadi perak",
           "Bulan memancarkan sinar es beku",
-          "Radiasi matahari tetap kuat meski sebagian tertutup Bulan sehingga dapat merusak retina"
+          "Energi otot menjadi energi magnet lalu menjadi air",
+          "Mata akan berubah warna menjadi perak",
+          "Radiasi matahari tetap kuat meski sebagian tertutup Bulan"
         ],
-        "kunci": "Radiasi matahari tetap kuat meski sebagian tertutup Bulan sehingga dapat merusak retina",
+        "kunci": "Radiasi matahari tetap kuat meski sebagian tertutup Bulan",
         "hint": "Retina mata tidak memiliki saraf rasa sakit sehingga kerusakan cahaya berlebih tidak langsung terasa nyeri.",
         "langkah": [
           "Pengamatan gerhana Matahari wajib memakai filter surya khusus atau proyeksi lubang jarum (pinhole).",
@@ -258,11 +275,12 @@
       {
         "tanya": "Burung hantu Lumi dapat melihat jelas di malam redup dan terbang nyaris tanpa suara berkat tepi bulu sayapnya yang bergerigi halus meredam bunyi angin. Ini adalah contoh adaptasi apa?",
         "opsi": [
-          "Adaptasi morfologi struktur mata dan bulu sayap",
-          "Perkembangbiakan vegetatif",
-          "Fotosintesis malam"
+          "Fotosintesis malam",
+          "Adaptasi morfologi struktur mata",
+          "Es batu meleleh di piring",
+          "Perkembangbiakan vegetatif"
         ],
-        "kunci": "Adaptasi morfologi struktur mata dan bulu sayap",
+        "kunci": "Adaptasi morfologi struktur mata",
         "hint": "Penyesuaian bentuk fisik mata besar dan pinggiran bulu sayap terhadap kebiasaan hidup malam (nokturnal).",
         "langkah": [
           "Bentuk fisik organ tubuh yang membantu bertahan hidup di habitat tertentu disebut adaptasi morfologi.",
@@ -273,10 +291,11 @@
         "tanya": "Pada pertunjukan wayang atau teater boneka, dalang menggerakkan tangan dan jari dengan lincah selama berjam-jam. Agar otot dan tulang tangan tetap sehat, zat gizi penting apakah yang berperan menguatkan tulang dan membangun otot?",
         "opsi": [
           "Gula murni saja tanpa sayur",
-          "Kalsium dan vitamin D untuk tulang, serta protein untuk otot",
+          "Sistem indra pengecap saja",
+          "Kalsium dan vitamin D untuk tulang",
           "Garam berlebihan"
         ],
-        "kunci": "Kalsium dan vitamin D untuk tulang, serta protein untuk otot",
+        "kunci": "Kalsium dan vitamin D untuk tulang",
         "hint": "Kalsium banyak di susu, ikan teri, dan sayur hijau; protein di telur, tempe, tahu, dan ikan.",
         "langkah": [
           "Kalsium dan vitamin D (dibantu sinar matahari pagi) mencegah tulang keropos (osteoporosis) dan rakitis.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Sejarah mencatat bangsa Indonesia memiliki warisan seni teater tradisional seperti wayang kulit, ketoprak, lenong, dan randai. Bagaimana teknologi pencahayaan listrik dan pengeras suara membantu seni tradisional di era globalisasi?",
         "opsi": [
+          "Pementasan tampak jelas, terdengar jernih",
+          "mengurangi cerita tradisional dari panggung",
           "Membuat penonton tidak perlu datang atau menonton",
-          "Menghilangkan cerita tradisional dari panggung",
-          "Pementasan tampak jelas, terdengar jernih, dan dapat disiarkan luas hingga mancanegara"
+          "Menangkap semua anak ikan kecil sampai habis"
         ],
-        "kunci": "Pementasan tampak jelas, terdengar jernih, dan dapat disiarkan luas hingga mancanegara",
+        "kunci": "Pementasan tampak jelas, terdengar jernih",
         "hint": "Teknologi audio-visual modern mendukung pelestarian seni tradisi agar menjangkau lebih banyak orang.",
         "langkah": [
           "Pemanfaatan listrik dan media digital membantu seni tradisi Indonesia dikenal dunia (seperti Wayang yang diakui UNESCO).",
@@ -305,11 +325,12 @@
       {
         "tanya": "Konferensi Asia-Afrika (KAA) tahun 1955 di Bandung yang dipelopori Indonesia melahirkan Dasasila Bandung tentang penghormatan kedaulatan dan perdamaian dunia. Peristiwa bersejarah ini menunjukkan peran Indonesia dalam apa?",
         "opsi": [
-          "Memperjuangkan kemerdekaan, kesetaraan, dan perdamaian antarbangsa di dunia",
+          "Menutup hubungan diplomatik dunia",
+          "Mengambil wilayah laut negara tetangga",
           "Menjajah negara-negara tetangga",
-          "Menutup hubungan diplomatik dunia"
+          "Memperjuangkan kemerdekaan, kesetaraan"
         ],
-        "kunci": "Memperjuangkan kemerdekaan, kesetaraan, dan perdamaian antarbangsa di dunia",
+        "kunci": "Memperjuangkan kemerdekaan, kesetaraan",
         "hint": "Sesuai Pembukaan UUD 1945 bahwa kemerdekaan ialah hak segala bangsa.",
         "langkah": [
           "KAA Bandung menginspirasi banyak negara Asia dan Afrika meraih kemerdekaan.",
@@ -319,9 +340,10 @@
       {
         "tanya": "Di Meja Bundar, para tamu dari berbagai kerajaan kecil sepakat bersatu membentuk dewan kerja sama tanpa ada yang mendominasi. Semangat kesetaraan seperti ini juga menjadi prinsip dasar hubungan negara-negara anggota organisasi apa di Asia Tenggara?",
         "opsi": [
-          "Klub sepak bola sekolah",
+          "Koperasi kelas",
           "ASEAN",
-          "Koperasi kelas"
+          "OSIS",
+          "Klub sepak bola sekolah"
         ],
         "kunci": "ASEAN",
         "hint": "Sepuluh negara Asia Tenggara menjalin kemitraan setara saling menghormati kedaulatan masing-masing.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Pasal 29 ayat (2) UUD 1945 menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan beribadat menurut agama dan kepercayaannya. Sikap siswa kelas 6 yang selaras dengan pasal ini adalah apa?",
         "opsi": [
-          "Memilih teman belajar hanya yang seagama saja",
+          "Menghormati kebebasan ibadah teman beda agama",
           "Mengganggu teman yang sedang melaksanakan ibadah",
-          "Menghormati kebebasan ibadah teman beda agama dan tidak memaksakan keyakinan kepada siapa pun"
+          "Memilih teman belajar hanya yang seagama saja",
+          "Mengabaikan sejarah lahirnya bangsa sendiri"
         ],
-        "kunci": "Menghormati kebebasan ibadah teman beda agama dan tidak memaksakan keyakinan kepada siapa pun",
+        "kunci": "Menghormati kebebasan ibadah teman beda agama",
         "hint": "Kebebasan beragama adalah hak konstitusional yang dijamin negara dan dilindungi bersama.",
         "langkah": [
           "Toleransi beragama mewujudkan sila pertama sekaligus menjaga persatuan bangsa.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Dalam persiapan pentas seni kelulusan kelas 6, panitia menerima kritik santun dari teman sekelas tentang urutan acara yang terlalu malam. Sikap demokratis panitia adalah apa?",
         "opsi": [
-          "Menerima masukan dengan terbuka lalu bermusyawarah menyesuaikan jadwal agar aman bagi semua siswa",
+          "Membatalkan pentas seni tanpa memberi tahu kelas",
           "Menolak semua kritik dan memarahi pengusul",
-          "Membatalkan pentas seni tanpa memberi tahu kelas"
+          "Menerima masukan",
+          "Menjauhinya karena berbeda"
         ],
-        "kunci": "Menerima masukan dengan terbuka lalu bermusyawarah menyesuaikan jadwal agar aman bagi semua siswa",
+        "kunci": "Menerima masukan",
         "hint": "Kritik membangun membantu acara berjalan lebih baik dan aman.",
         "langkah": [
           "Keterbukaan pada masukan menunjukkan kedewasaan berorganisasi.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Mengapa pemimpin yang adil, jujur, dan mau mendengarkan rakyatnya selalu dihormati baik dalam kisah sejarah maupun kehidupan demokrasi modern?",
         "opsi": [
-          "Karena pemimpin tidak perlu menaati aturan",
-          "Karena kepemimpinan berintegritas menumbuhkan kepercayaan, keadilan, dan persatuan bersama",
-          "Karena rakyat dilarang menyampaikan pendapat"
+          "Karena kepemimpinan berintegritas menumbuhkan kepercayaan",
+          "Kekerasan fisik siapa kuat dia menang",
+          "Karena rakyat dilarang menyampaikan pendapat",
+          "Karena pemimpin tidak perlu menaati aturan"
         ],
-        "kunci": "Karena kepemimpinan berintegritas menumbuhkan kepercayaan, keadilan, dan persatuan bersama",
+        "kunci": "Karena kepemimpinan berintegritas menumbuhkan kepercayaan",
         "hint": "Keteladanan pemimpin adalah fondasi tumbuhnya kepercayaan masyarakat.",
         "langkah": [
           "Di kelas pun, ketua kelas yang jujur dan adil memudahkan tercapainya kekompakan.",

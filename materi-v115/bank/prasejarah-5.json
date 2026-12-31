@@ -5,9 +5,10 @@
       {
         "tanya": "Di Sarang Bintik ada 150 telur. Sebanyak 40% belum menetas. Berapa butir telur yang belum menetas?",
         "opsi": [
+          "110 butir",
+          "90 butir",
           "60 butir",
-          "40 butir",
-          "90 butir"
+          "40 butir"
         ],
         "kunci": "60 butir",
         "hint": "Hitung 40/100 x 150 dengan menyederhanakan nol pembilang dan penyebut.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Perbandingan jumlah telur di sarang utara dan sarang selatan adalah 4 : 7. Jika selisih jumlah telur keduanya adalah 15 butir, berapa telur di sarang utara?",
         "opsi": [
-          "35 butir",
+          "16 butir",
           "20 butir",
-          "16 butir"
+          "35 butir",
+          "39 butir"
         ],
         "kunci": "20 butir",
         "hint": "Selisih angka perbandingan adalah 7 - 4 = 3 bagian; cari 1 bagian (15 : 3) lalu kali 4.",
@@ -33,23 +35,25 @@
       {
         "tanya": "Sebuah kotak penyimpanan fosil berbentuk balok memiliki panjang 20 cm, lebar 15 cm, dan tinggi 10 cm. Berapa liter volume kotak tersebut?",
         "opsi": [
-          "0,3 liter",
-          "30 liter",
-          "3 liter"
+          "8,4 liter",
+          "5,7 liter",
+          "3 liter",
+          "0,3 liter"
         ],
         "kunci": "3 liter",
-        "hint": "Hitung volume dalam cm3 (20 x 15 x 10), lalu bagi 1.000 karena 1 liter = 1.000 cm3.",
+        "hint": "Hitung volume dalam cm³ (20 x 15 x 10), lalu bagi 1.000 karena 1 liter = 1.000 cm³.",
         "langkah": [
-          "Volume = 20 x 15 x 10 = 3.000 cm3.",
-          "3.000 cm3 : 1.000 = 3 liter."
+          "Volume = 20 x 15 x 10 = 3.000 cm³.",
+          "3.000 cm³ : 1.000 = 3 liter."
         ]
       },
       {
         "tanya": "Koko membagi 3/4 kg tanah liat cetakan fosil menjadi potongan kecil masing-masing 1/8 kg. Berapa banyak potongan tanah liat yang diperoleh?",
         "opsi": [
-          "6 potongan",
           "4 potongan",
-          "8 potongan"
+          "6 potongan",
+          "8 potongan",
+          "10 potongan"
         ],
         "kunci": "6 potongan",
         "hint": "Pembagian pecahan dilakukan dengan mengalikan kebalikannya: 3/4 x 8/1.",
@@ -61,9 +65,10 @@
       {
         "tanya": "Panjang 5 fosil tulang kaki dino berturut-turut adalah 24 cm, 28 cm, 26 cm, 30 cm, dan 22 cm. Berapa cm rata-rata panjang fosil tulang tersebut?",
         "opsi": [
-          "25 cm",
+          "29 cm",
+          "28 cm",
           "26 cm",
-          "28 cm"
+          "25 cm"
         ],
         "kunci": "26 cm",
         "hint": "Jumlahkan kelima panjang tulang (130 cm), lalu bagi dengan 5.",
@@ -80,9 +85,10 @@
       {
         "tanya": "Di Gua Gema tertulis: 'Suara panggilan Koko menggelegar membelah bukit batu.' Gaya bahasa yang sangat melebih-lebihkan kuatnya suara ini disebut majas apa?",
         "opsi": [
+          "Hiperbola",
           "Litotes",
-          "Metafora",
-          "Hiperbola"
+          "Personifikasi",
+          "Metafora"
         ],
         "kunci": "Hiperbola",
         "hint": "Suara anak tentu tidak benar-benar membelah bukit batu.",
@@ -95,8 +101,9 @@
         "tanya": "Perhatikan kalimat ini: 'Jika Dino mendengar panggilan dari mulut gua, ia akan segera melangkah keluar.' Kalimat majemuk bertingkat tersebut menyatakan hubungan apa?",
         "opsi": [
           "Hubungan syarat",
-          "Hubungan sebab",
-          "Hubungan tujuan"
+          "Hubungan tujuan",
+          "Sinonim mutlak",
+          "Hubungan sebab"
         ],
         "kunci": "Hubungan syarat",
         "hint": "Perhatikan kata penghubung 'Jika' di awal kalimat.",
@@ -108,9 +115,10 @@
       {
         "tanya": "Dalam teks sejarah alam tertulis: 'Peneliti menggali tanah liat secara hati-hati.' Kata benda yang terbentuk dari kata kerja 'gali' ditambah akhiran '-an' untuk menyebut hasil penggalian adalah apa?",
         "opsi": [
+          "Tergali",
           "Menggali",
           "Galian",
-          "Tergali"
+          "Peamatan"
         ],
         "kunci": "Galian",
         "hint": "Akhiran '-an' pada kata kerja sering membentuk kata benda bermakna hasil atau objek.",
@@ -122,11 +130,12 @@
       {
         "tanya": "Bacalah: 'Situs Sangiran di Jawa Tengah menyimpan ribuan fosil manusia purba dan hewan purba. Temuan ini membantu ilmuwan dunia mempelajari kehidupan jutaan tahun lalu.' Ringkasan paling tepat bacaan itu adalah apa?",
         "opsi": [
-          "Fosil hewan purba hanya ada di luar negeri",
           "Sangiran adalah taman bermain air modern di pesisir",
-          "Situs Sangiran di Jawa Tengah kaya fosil purba yang penting bagi ilmu pengetahuan dunia"
+          "Situs Sangiran",
+          "Fosil hewan purba hanya ada di luar negeri",
+          "Cara merakit sepeda motor balap"
         ],
-        "kunci": "Situs Sangiran di Jawa Tengah kaya fosil purba yang penting bagi ilmu pengetahuan dunia",
+        "kunci": "Situs Sangiran",
         "hint": "Padatkan gagasan utama dari kedua kalimat tanpa mengubah fakta.",
         "langkah": [
           "Ringkasan mencakup lokasi (Sangiran, Jawa Tengah), isi temuan (ribuan fosil), dan manfaat ilmiahnya.",
@@ -136,9 +145,10 @@
       {
         "tanya": "Ketika membaca buku ensiklopedia dinosaurus yang tebal, bagian buku di halaman paling depan yang memuat judul bab beserta nomor halamannya disebut apa?",
         "opsi": [
-          "Daftar isi",
+          "Lampiran foto",
+          "Sampul belakang",
           "Glosarium",
-          "Sampul belakang"
+          "Daftar isi"
         ],
         "kunci": "Daftar isi",
         "hint": "Membantu pembaca langsung melompat ke bab yang dicari tanpa membalik seluruh halaman.",
@@ -155,9 +165,10 @@
       {
         "tanya": "Across the Jade Waterfall, Koko found a clue carved on a stone yesterday. Complete: 'Dino ... the message from across the river.'",
         "opsi": [
-          "hear",
           "heard",
-          "hearing"
+          "hear",
+          "hearing",
+          "inside"
         ],
         "kunci": "heard",
         "hint": "Bentuk kedua (Simple Past Tense) dari kata kerja tidak beraturan 'hear' (mendengar).",
@@ -169,9 +180,10 @@
       {
         "tanya": "Compare three ancient reptiles: 'The giant sauropod was the longest dinosaur in the valley.' What does 'the longest' mean?",
         "opsi": [
+          "Yang paling panjang",
           "Sama panjang",
           "Lebih pendek",
-          "Yang paling panjang"
+          "Yang paling lemah"
         ],
         "kunci": "Yang paling panjang",
         "hint": "Bentuk superlative dari kata sifat 'long' (panjang).",
@@ -183,11 +195,12 @@
       {
         "tanya": "Koko checks the trail map near Jade Waterfall: 'Go past the cave, cross the wooden bridge, and the fossil camp is on your left.' Where is the fossil camp?",
         "opsi": [
-          "On the left after crossing the wooden bridge",
           "Inside the dark cave",
-          "Under the waterfall"
+          "A fish-eater only",
+          "Under the waterfall",
+          "On the left"
         ],
-        "kunci": "On the left after crossing the wooden bridge",
+        "kunci": "On the left",
         "hint": "Ikuti urutan petunjuk arah hingga kalimat terakhir ('on your left').",
         "langkah": [
           "'Go past' = lewati, 'cross' = seberangi, 'on your left' = di sebelah kirimu.",
@@ -197,8 +210,9 @@
       {
         "tanya": "Read Koko's plan for tomorrow: 'We are going to sketch the giant footprints in our science notebooks.' What are they going to do?",
         "opsi": [
-          "Menghapus jejak di tanah liat",
           "Menggambar sketsa jejak kaki raksasa di buku sains",
+          "Membeli baterai bekas kemarin",
+          "Menghapus jejak di tanah liat",
           "Berenang menyeberangi telaga"
         ],
         "kunci": "Menggambar sketsa jejak kaki raksasa di buku sains",
@@ -211,8 +225,9 @@
       {
         "tanya": "Dino asks Koko, 'Where did you find this fossil leaf?' Choose the grammatically correct past-tense answer.",
         "opsi": [
-          "I am finding it last week.",
+          "You not should eat too much sugar.",
           "I find it yesterday.",
+          "I am finding it last week.",
           "I found it near the jade waterfall."
         ],
         "kunci": "I found it near the jade waterfall.",
@@ -230,9 +245,10 @@
       {
         "tanya": "Di Gua Gema, suara Koko terdengar memantul jelas. Pada telinga manusia, bagian manakah di telinga dalam yang berbentuk seperti rumah siput dan berisi cairan serta ujung saraf pendengaran?",
         "opsi": [
-          "Koklea",
           "Daun telinga",
-          "Saluran Eustachius"
+          "Saluran Eustachius",
+          "Energi pegas rel",
+          "Koklea"
         ],
         "kunci": "Koklea",
         "hint": "Menerima getaran dari tulang pendengaran lalu mengubahnya menjadi sinyal saraf ke otak.",
@@ -244,9 +260,10 @@
       {
         "tanya": "Di Tapak Raksasa, Koko melihat lapisan batuan di tebing sungai yang terbentuk dari endapan tanah dan pasir selama jutaan tahun. Apa nama proses pengikisan tanah dan batuan oleh aliran air sungai atau hujan deras?",
         "opsi": [
-          "Fotosintesis",
+          "Kondensasi",
           "Erosi",
-          "Kondensasi"
+          "Produsen utama",
+          "Fotosintesis"
         ],
         "kunci": "Erosi",
         "hint": "Pengikisan permukaan tanah yang dapat mengikis tebing bila tidak ada tanaman penahan.",
@@ -258,9 +275,10 @@
       {
         "tanya": "Hewan purba pemakan tumbuhan dan pemakan daging hidup dalam satu ekosistem lembah. Dalam rantai makanan purba: pakis ke dinosaurus herbivora ke dinosaurus karnivora. Siapa konsumen tingkat II?",
         "opsi": [
-          "Dinosaurus herbivora",
+          "Dinosaurus karnivora",
           "Tumbuhan pakis",
-          "Dinosaurus karnivora"
+          "Rangkaian listrik",
+          "Dinosaurus herbivora"
         ],
         "kunci": "Dinosaurus karnivora",
         "hint": "Pakis = produsen, herbivora = konsumen I, maka pemangsanya adalah konsumen II.",
@@ -272,11 +290,12 @@
       {
         "tanya": "Air di Telaga Tanduk berkurang saat kemarau panjang karena banyak menguap, lalu kembali terisi saat musim hujan tiba. Keberlangsungan jumlah air di Bumi terjaga oleh proses alami yang disebut apa?",
         "opsi": [
-          "Siklus air (daur hidrologi)",
+          "Musim salju",
+          "Rotasi magnet",
           "Gerhana bulan",
-          "Rotasi magnet"
+          "Siklus air"
         ],
-        "kunci": "Siklus air (daur hidrologi)",
+        "kunci": "Siklus air",
         "hint": "Perputaran air terus-menerus dari permukaan Bumi ke atmosfer lalu kembali ke Bumi.",
         "langkah": [
           "Melalui evaporasi, kondensasi, presipitasi, dan infiltrasi, air terus bersirkulasi.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Mengapa menjaga kebersihan telinga tidak boleh dilakukan dengan mengorek terlalu dalam memakai benda keras atau tajam?",
         "opsi": [
-          "Karena daun telinga bisa menghilang",
-          "Karena berisiko melukai saluran telinga dan merobek gendang telinga",
-          "Karena suara di sekitar menjadi terlalu pelan selamanya"
+          "Karena suara di sekitar menjadi terlalu pelan selamanya",
+          "Karena berisiko melukai saluran telinga",
+          "Karena daun telinga bisa mengurangi",
+          "Karena kendaraan pribadi tidak punya roda"
         ],
-        "kunci": "Karena berisiko melukai saluran telinga dan merobek gendang telinga",
+        "kunci": "Karena berisiko melukai saluran telinga",
         "hint": "Gendang telinga adalah selaput sangat tipis yang sensitif di ujung liang telinga.",
         "langkah": [
           "Jika gendang telinga robek, kemampuan mendengar dapat terganggu serius.",
@@ -306,8 +326,9 @@
         "tanya": "Di Telaga Tanduk, dua kawanan besar berbagi sumber air bersama melalui aturan giliran. Dalam kehidupan warga desa Indonesia, pengelolaan sumber mata air kampung bersama-sama mencerminkan nilai sila keberapa?",
         "opsi": [
           "Sikap acuh terhadap kekeringan",
-          "Sikap monopoli air untuk satu orang",
-          "Sila kelima: Keadilan Sosial bagi Seluruh Rakyat Indonesia"
+          "Sikap memusatkan kemajuan di satu pulau saja",
+          "Sila kelima: Keadilan Sosial bagi Seluruh Rakyat Indonesia",
+          "Sikap monopoli air untuk satu orang"
         ],
         "kunci": "Sila kelima: Keadilan Sosial bagi Seluruh Rakyat Indonesia",
         "hint": "Sumber daya vital seperti air bersih dikelola untuk kemakmuran bersama secara adil.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Saat mengunjungi museum prasejarah bersama kelas, guru membagi siswa dalam kelompok pengamat. Jika salah satu kelompok selesai duluan, apa sikap yang baik terhadap kelompok lain?",
         "opsi": [
-          "Menunggu tenang di area kumpul tanpa mengganggu kelompok lain yang masih mencatat",
-          "Berlari-lari berisik di lorong museum",
-          "Mengambil lembar catatan kelompok lain"
+          "Menunggu tenang di area kumpul",
+          "Mengejek mereka di depan kelas",
+          "Mengambil lembar catatan kelompok lain",
+          "Berlari-lari berisik di lorong museum"
         ],
-        "kunci": "Menunggu tenang di area kumpul tanpa mengganggu kelompok lain yang masih mencatat",
+        "kunci": "Menunggu tenang di area kumpul",
         "hint": "Ketertiban di museum menghormati hak belajar semua pengunjung.",
         "langkah": [
           "Sikap tenang dan disiplin menjaga suasana edukatif ruang pameran.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Para pendiri bangsa Indonesia menunjukkan sikap rela berkorban waktu dan tenaga dalam sidang BPUPKI dan PPKI demi lahirnya negara merdeka. Bagaimana contoh sikap rela berkorban versi anak kelas 5?",
         "opsi": [
+          "Memaksakan kehendak kelompok sendiri",
           "Meninggalkan semua tugas sekolah",
-          "Menyisihkan sebagian waktu bermain untuk membantu teman belajar atau ikut kerja bakti sekolah",
-          "Memaksakan keinginan sendiri kepada teman"
+          "Memaksakan keinginan sendiri kepada teman",
+          "Menyisihkan sebagian waktu bermain"
         ],
-        "kunci": "Menyisihkan sebagian waktu bermain untuk membantu teman belajar atau ikut kerja bakti sekolah",
+        "kunci": "Menyisihkan sebagian waktu bermain",
         "hint": "Rela berkorban berarti bersedia mendahulukan kepentingan bersama di atas kesenangan pribadi sesaat.",
         "langkah": [
           "Membantu teman atau kerja bakti melatih kepedulian sosial sejak dini.",
@@ -348,10 +371,11 @@
         "tanya": "Ketika dua kelompok diskusi memiliki interpretasi berbeda tentang penyebab punahnya dinosaurus, bagaimana cara menyikapi perbedaan pendapat secara sehat?",
         "opsi": [
           "Memutuskan pertemanan hanya karena beda pendapat",
-          "Saling mengejek sampai suasana kelas ricuh",
-          "Saling mendengarkan argumen ilmiah masing-masing dengan hormat dan membandingkan buktinya"
+          "Saling mendengarkan argumen ilmiah masing-masing",
+          "Ketua kelompok memarahi keduanya",
+          "Saling mengejek sampai suasana kelas ricuh"
         ],
-        "kunci": "Saling mendengarkan argumen ilmiah masing-masing dengan hormat dan membandingkan buktinya",
+        "kunci": "Saling mendengarkan argumen ilmiah masing-masing",
         "hint": "Perbedaan gagasan dalam belajar adalah hal biasa dan memperkaya wawasan.",
         "langkah": [
           "Menghargai perbedaan pendapat mencerminkan kedewasaan bermusyawarah.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Mengapa mematuhi aturan larangan vandalisme (mencoret dinding gua wisata atau batuan alam) merupakan kewajiban moral setiap pengunjung?",
         "opsi": [
-          "Merusak alam dan situs sejarah merampas hak generasi berikutnya untuk menikmatinya",
           "Karena spidol cepat habis di dalam gua",
+          "Hak penuh tanpa kewajiban apa pun",
+          "Merusak alam",
           "Karena dinding gua tidak bisa dilihat siapa pun"
         ],
-        "kunci": "Merusak alam dan situs sejarah merampas hak generasi berikutnya untuk menikmatinya",
+        "kunci": "Merusak alam",
         "hint": "Alam dan situs sejarah adalah titipan bersama yang harus dijaga keasliannya.",
         "langkah": [
           "Vandalisme merusak nilai estetika sekaligus bukti ilmiah batuan dan gua purba.",

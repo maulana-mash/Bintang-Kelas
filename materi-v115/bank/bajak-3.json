@@ -5,8 +5,8 @@
       {
         "tanya": "Di Peti Ombak, Kapten Koko menemukan 24 koin emas lalu membaginya sama rata kepada 4 awak kapal. Berapa koin yang diterima setiap awak?",
         "opsi": [
-          "6 koin",
           "5 koin",
+          "6 koin",
           "7 koin"
         ],
         "kunci": "6 koin",
@@ -34,8 +34,8 @@
         "tanya": "Ara menyimpan 56 koin perak secara merata ke dalam 7 kantong kanvas. Berapa koin perak pada setiap kantong?",
         "opsi": [
           "7 koin",
-          "9 koin",
-          "8 koin"
+          "8 koin",
+          "9 koin"
         ],
         "kunci": "8 koin",
         "hint": "Ingat tabel perkalian 7 yang menghasilkan 56.",
@@ -47,9 +47,9 @@
       {
         "tanya": "Dari 72 koin kas kapal, sebanyak 28 koin dipakai memperbaiki layar dan 19 koin dipakai membeli bekal. Berapa koin yang tersisa?",
         "opsi": [
+          "23 koin",
           "25 koin",
-          "27 koin",
-          "23 koin"
+          "27 koin"
         ],
         "kunci": "25 koin",
         "hint": "Jumlahkan pengeluaran 28 + 19 dahulu, lalu kurangkan dari 72.",
@@ -95,8 +95,8 @@
         "tanya": "Pesan dalam botol berbunyi, 'Peta pulau karang tersimpan aman di bawah pohon kelapa tua.' Apa persamaan kata dari 'tersimpan'?",
         "opsi": [
           "Terjaga di tempatnya",
-          "Terbuang",
-          "Tercecer"
+          "Tercecer",
+          "Terbuang"
         ],
         "kunci": "Terjaga di tempatnya",
         "hint": "Sesuatu yang tersimpan aman tidak hilang dan tetap berada di tempatnya.",
@@ -108,8 +108,8 @@
       {
         "tanya": "Bacalah catatan botol ini: 'Saat ombak mulai tinggi, Kapten Koko menurunkan layar agar kapal tidak miring.' Mengapa Kapten Koko menurunkan layar?",
         "opsi": [
-          "Karena kapal ingin berlayar lebih kencang",
           "Agar kapal tetap stabil dan tidak miring",
+          "Karena kapal ingin berlayar lebih kencang",
           "Karena tali layar sudah hilang"
         ],
         "kunci": "Agar kapal tetap stabil dan tidak miring",
@@ -122,8 +122,8 @@
       {
         "tanya": "Pada catatan 'Kapal berlabuh di Teluk Kompas hari Minggu.', mengapa kata 'Teluk Kompas' diawali huruf kapital?",
         "opsi": [
-          "Karena merupakan kata kerja",
           "Karena diletakkan di akhir kalimat",
+          "Karena merupakan kata kerja",
           "Karena merupakan nama tempat geografi khusus"
         ],
         "kunci": "Karena merupakan nama tempat geografi khusus",
@@ -136,8 +136,8 @@
       {
         "tanya": "Pesan rahasia dalam botol berisi dua kalimat: 'Ikuti garis pantai ke utara. Berhenti tepat di depan batu berbentuk kura-kura.' Informasi apa yang tidak ada dalam pesan itu?",
         "opsi": [
-          "Jam berapa kapal harus berangkat",
           "Arah menyusuri garis pantai",
+          "Jam berapa kapal harus berangkat",
           "Tanda tempat berhenti di pantai"
         ],
         "kunci": "Jam berapa kapal harus berangkat",
@@ -156,8 +156,8 @@
         "tanya": "The keeper of Ruby Lighthouse signals to Koko: 'Follow the red light!' What color is the light?",
         "opsi": [
           "Biru",
-          "Merah",
-          "Ungu"
+          "Ungu",
+          "Merah"
         ],
         "kunci": "Merah",
         "hint": "Terjemahkan kata 'red' dalam bahasa Inggris.",
@@ -169,9 +169,9 @@
       {
         "tanya": "The lighthouse keeper shouts through the megaphone, 'Go straight ahead!' What direction should the ship sail?",
         "opsi": [
+          "Lurus ke depan",
           "Berputar di tempat",
-          "Mundur ke belakang",
-          "Lurus ke depan"
+          "Mundur ke belakang"
         ],
         "kunci": "Lurus ke depan",
         "hint": "'Straight' berarti lurus dan 'ahead' berarti ke depan.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Koko reads a compass label on the ship: 'North, South, East, West.' Which English word means 'Timur'?",
         "opsi": [
-          "East",
           "West",
-          "North"
+          "North",
+          "East"
         ],
         "kunci": "East",
         "hint": "North = Utara, South = Selatan, West = Barat.",
@@ -197,8 +197,8 @@
       {
         "tanya": "The keeper warns Koko about a hidden reef: 'Do not go near the rocks!' What does this warning tell Koko to do?",
         "opsi": [
-          "Menabrak batu karang dengan cepat",
           "Menjauh dari batu karang agar aman",
+          "Menabrak batu karang dengan cepat",
           "Berhenti di atas batu karang"
         ],
         "kunci": "Menjauh dari batu karang agar aman",
@@ -211,8 +211,8 @@
       {
         "tanya": "Choose the right word when the lighthouse keeper helps guide Koko's ship safely to the bay: 'Thank you for your ... !'",
         "opsi": [
-          "rock",
           "storm",
+          "rock",
           "help"
         ],
         "kunci": "help",
@@ -230,9 +230,9 @@
       {
         "tanya": "Di Layar Ungu, kapal Koko mulai bergerak meninggalkan teluk saat layar kain dikembangkan. Energi alam apakah yang mendorong layar kapal?",
         "opsi": [
-          "Energi gerak angin",
+          "Energi listrik baterai",
           "Energi panas bumi",
-          "Energi listrik baterai"
+          "Energi gerak angin"
         ],
         "kunci": "Energi gerak angin",
         "hint": "Udara yang bergerak menekan permukaan kain layar yang lebar.",
@@ -244,11 +244,11 @@
       {
         "tanya": "Mengapa kapal kayu buatan Koko bisa tetap mengapung di atas air teluk meski berukuran besar?",
         "opsi": [
+          "Karena badan kapal berongga berisi udara",
           "Karena kayu kapal ditarik oleh awan dari atas",
-          "Karena badan kapal berongga berisi udara sehingga mendapat gaya angkat air",
           "Karena air laut berubah menjadi batu di bawah kapal"
         ],
-        "kunci": "Karena badan kapal berongga berisi udara sehingga mendapat gaya angkat air",
+        "kunci": "Karena badan kapal berongga berisi udara",
         "hint": "Bandingkan mangkuk berongga yang mengapung dengan bongkahan padat yang tenggelam.",
         "langkah": [
           "Bentuk lambung kapal yang berongga membuat rata-rata massa jenisnya lebih ringan daripada air.",
@@ -258,9 +258,9 @@
       {
         "tanya": "Untuk mengetahui arah mata angin ketika berlayar di tengah teluk berkabut, alat navigasi manakah yang memanfaatkan sifat magnet Bumi?",
         "opsi": [
-          "Termometer",
           "Penggaris",
-          "Kompas"
+          "Kompas",
+          "Termometer"
         ],
         "kunci": "Kompas",
         "hint": "Jarum kecil pada alat ini selalu menunjuk ke arah utara dan selatan.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Jika angin bertiup pelan dari utara ke selatan, bagaimana sebaiknya Koko mengatur layar kapal agar bisa melaju paling cepat ke selatan?",
         "opsi": [
-          "Membentangkan layar lebar menghadap arah datangnya angin",
+          "Membuat banyak lubang besar pada layar",
           "Menggulung layar rapat-rapat",
-          "Membuat banyak lubang besar pada layar"
+          "Membentangkan layar lebar menghadap arah datangnya angin"
         ],
         "kunci": "Membentangkan layar lebar menghadap arah datangnya angin",
         "hint": "Semakin luas layar yang menangkap tiupan angin, semakin besar dorongannya.",
@@ -287,10 +287,10 @@
         "tanya": "Pada malam hari yang cerah, penjaga mercusuar menyalakan lampu kuat yang berputar di menara tinggi. Mengapa menara mercusuar dibangun sangat tinggi?",
         "opsi": [
           "Agar burung laut tidak bisa terbang di langit",
-          "Agar sorotan cahayanya dapat terlihat oleh kapal dari jarak jauh",
+          "Agar sorotan cahayanya dapat terlihat oleh kapal",
           "Agar ombak bisa mencapai puncak lampu"
         ],
-        "kunci": "Agar sorotan cahayanya dapat terlihat oleh kapal dari jarak jauh",
+        "kunci": "Agar sorotan cahayanya dapat terlihat oleh kapal",
         "hint": "Cahaya merambat lurus dan tidak terhalang bukit atau ombak jika berada di tempat tinggi.",
         "langkah": [
           "Posisi tinggi memperluas jangkauan pandang berkas cahaya di atas permukaan laut.",
@@ -307,9 +307,9 @@
         "opsi": [
           "Kedua perahu masuk bersamaan meski bersenggolan",
           "Menyuruh kedua perahu mundur pulang",
-          "Memberi giliran satu perahu masuk lebih dahulu sesuai urutan"
+          "Memberi giliran satu perahu masuk lebih dahulu"
         ],
-        "kunci": "Memberi giliran satu perahu masuk lebih dahulu sesuai urutan",
+        "kunci": "Memberi giliran satu perahu masuk lebih dahulu",
         "hint": "Bergantian di jalur sempit mencegah tabrakan dan adil bagi keduanya.",
         "langkah": [
           "Jalur sempit hanya aman dilewati satu perahu pada satu waktu.",
@@ -319,8 +319,8 @@
       {
         "tanya": "Salah satu perahu membawa penumpang yang perlu segera berobat ke pos kesehatan pulau. Bagaimana sikap bijak awak perahu lainnya?",
         "opsi": [
-          "Mendahulukan perahu yang membawa penumpang sakit",
           "Tetap memaksa masuk duluan tanpa peduli",
+          "Mendahulukan perahu yang membawa penumpang sakit",
           "Menertawakan perahu yang sedang terburu-buru"
         ],
         "kunci": "Mendahulukan perahu yang membawa penumpang sakit",
@@ -334,10 +334,10 @@
         "tanya": "Saat menurunkan barang di dermaga, tali tambat perahu teman terlepas karena angin kencang. Tindakan tolong-menolong yang tepat adalah apa?",
         "opsi": [
           "Membiarkan perahu itu hanyut ke tengah laut",
-          "Membantu menarik dan mengikat kembali tali tambat bersama awaknya",
-          "Mengambil barang dari perahu tersebut"
+          "Mengambil barang dari perahu tersebut",
+          "Membantu menarik"
         ],
-        "kunci": "Membantu menarik dan mengikat kembali tali tambat bersama awaknya",
+        "kunci": "Membantu menarik",
         "hint": "Membantu di saat darurat mencegah kerusakan dan mempererat persahabatan.",
         "langkah": [
           "Kerja sama cepat mencegah perahu hanyut atau menabrak dermaga.",
@@ -347,9 +347,9 @@
       {
         "tanya": "Penjaga dermaga memasang aturan: 'Tambatkan perahu hanya di garis batas kuning agar jalur pejalan kaki tetap lega.' Mengapa semua awak harus patuh?",
         "opsi": [
-          "Karena warna kuning paling sulit dilihat",
+          "Agar dermaga aman dan tidak menghalangi pengguna lain",
           "Agar hanya kapal besar yang boleh singgah",
-          "Agar dermaga aman dan tidak menghalangi pengguna lain"
+          "Karena warna kuning paling sulit dilihat"
         ],
         "kunci": "Agar dermaga aman dan tidak menghalangi pengguna lain",
         "hint": "Aturan tempat umum dibuat supaya setiap orang dapat beraktivitas dengan selamat.",
@@ -361,11 +361,11 @@
       {
         "tanya": "Setelah semua perahu bersandar, awak kapal melihat sisa tali putus dan plastik di lantai dermaga. Siapa yang bertanggung jawab menjaga kebersihan dermaga itu?",
         "opsi": [
-          "Seluruh awak perahu dan pengunjung yang menggunakan dermaga",
-          "Hanya anak-anak yang lewat di sana",
-          "Tidak ada seorang pun yang perlu peduli"
+          "Seluruh awak perahu",
+          "Tidak ada seorang pun yang perlu peduli",
+          "Hanya anak-anak yang lewat di sana"
         ],
-        "kunci": "Seluruh awak perahu dan pengunjung yang menggunakan dermaga",
+        "kunci": "Seluruh awak perahu",
         "hint": "Fasilitas umum dijaga bersama oleh semua pihak yang memanfaatkannya.",
         "langkah": [
           "Menjaga kebersihan fasilitas bersama adalah tanggung jawab setiap pengguna.",

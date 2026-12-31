@@ -5,9 +5,9 @@
       {
         "tanya": "Di gerbang Istana Emas, Koko menemukan teka-teki bilangan: 300 + 70 + 8. Bilangan apakah yang terbentuk dari penjumlahan tersebut?",
         "opsi": [
+          "378",
           "387",
-          "738",
-          "378"
+          "396"
         ],
         "kunci": "378",
         "hint": "Susun ratusan, puluhan, lalu satuan secara berurutan.",
@@ -19,9 +19,9 @@
       {
         "tanya": "Istana Senja memiliki 8 menara cahaya. Setiap menara dipasangi 7 lentera emas. Berapa jumlah seluruh lentera emas di istana?",
         "opsi": [
-          "56 lentera",
+          "49 lentera",
           "54 lentera",
-          "49 lentera"
+          "56 lentera"
         ],
         "kunci": "56 lentera",
         "hint": "Hitung perkalian 8 x 7.",
@@ -47,9 +47,9 @@
       {
         "tanya": "Suri menyimpan 420 keping cermin surya di gudang, lalu 165 keping dipasang di atap istana. Berapa keping cermin surya yang masih tersisa di gudang?",
         "opsi": [
-          "265 keping",
           "245 keping",
-          "255 keping"
+          "255 keping",
+          "265 keping"
         ],
         "kunci": "255 keping",
         "hint": "Kurangkan 420 dengan 165 secara bersusun.",
@@ -80,9 +80,9 @@
       {
         "tanya": "Di halaman buku zamrud tertulis kalimat: 'Cahaya mentari pagi membuat taman istana tampak berseri.' Apa arti kata 'berseri' pada kalimat itu?",
         "opsi": [
+          "Basah dan licin",
           "Redup dan muram",
-          "Cerah dan indah",
-          "Basah dan licin"
+          "Cerah dan indah"
         ],
         "kunci": "Cerah dan indah",
         "hint": "Bayangkan bunga-bunga di taman yang terkena sinar matahari pagi.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Bacalah kutipan buku zamrud: 'Pangeran Surya menyalakan cermin di puncak menara. Sinar hangat pun menerangi jalan warga yang pulang sore.' Siapa tokoh dalam cerita itu?",
         "opsi": [
-          "Masinis Kereta",
+          "Pangeran Surya",
           "Penjaga Laut",
-          "Pangeran Surya"
+          "Masinis Kereta"
         ],
         "kunci": "Pangeran Surya",
         "hint": "Lihat pelaku utama yang disebut di awal kalimat pertama.",
@@ -108,8 +108,8 @@
       {
         "tanya": "Pilih kata berimbuhan yang tepat untuk melengkapi kalimat buku zamrud: 'Suri ... jendela menara agar sinar pagi masuk ke ruangan.'",
         "opsi": [
-          "membuka",
           "dibuka",
+          "membuka",
           "terbuka"
         ],
         "kunci": "membuka",
@@ -122,9 +122,9 @@
       {
         "tanya": "Pada cerita buku zamrud, seorang penjaga gerbang tetap jujur mengembalikan koin emas milik pedagang yang terjatuh. Amanat atau pesan moral cerita tersebut adalah apa?",
         "opsi": [
-          "Pedagang sebaiknya tidak membawa koin ke istana",
           "Kita harus selalu menjaga kejujuran dalam situasi apa pun",
-          "Penjaga gerbang tidak boleh berbicara dengan tamu"
+          "Penjaga gerbang tidak boleh berbicara dengan tamu",
+          "Pedagang sebaiknya tidak membawa koin ke istana"
         ],
         "kunci": "Kita harus selalu menjaga kejujuran dalam situasi apa pun",
         "hint": "Amanat adalah pelajaran baik yang bisa ditiru pembaca dari sikap tokoh.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Manakah penggunaan kata depan 'di' yang penulisannya benar pada catatan buku zamrud?",
         "opsi": [
-          "Buku zamrud itu di baca Koko.",
           "Koko membaca buku dihalaman istana.",
-          "Koko membaca buku di halaman istana."
+          "Koko membaca buku di halaman istana.",
+          "Buku zamrud itu di baca Koko."
         ],
         "kunci": "Koko membaca buku di halaman istana.",
         "hint": "Kata depan penunjuk tempat ditulis terpisah, sedangkan awalan kata kerja ditulis serangkai.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Koko sends a message to the sky explorer: 'The sun is very bright today.' What does 'sun' mean in Indonesian?",
         "opsi": [
+          "Awan",
           "Matahari",
-          "Bulan",
-          "Awan"
+          "Bulan"
         ],
         "kunci": "Matahari",
         "hint": "Benda langit yang bersinar terang pada siang hari.",
@@ -170,8 +170,8 @@
         "tanya": "The sky explorer writes back: 'I will arrive at seven o'clock.' Pukul berapakah penjelajah langit akan tiba?",
         "opsi": [
           "Pukul enam",
-          "Pukul tujuh",
-          "Pukul delapan"
+          "Pukul delapan",
+          "Pukul tujuh"
         ],
         "kunci": "Pukul tujuh",
         "hint": "Terjemahkan bilangan 'seven' ke dalam bahasa Indonesia.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Koko wants to greet the sky explorer in the afternoon at Golden Palace. Which greeting should Koko use?",
         "opsi": [
-          "Good morning!",
           "Good night!",
-          "Good afternoon!"
+          "Good afternoon!",
+          "Good morning!"
         ],
         "kunci": "Good afternoon!",
         "hint": "Perhatikan kata 'afternoon' yang berarti siang atau sore hari.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Complete the sky signal note: 'The sky is blue and the clouds are ... .'",
         "opsi": [
+          "loud",
           "square",
-          "white",
-          "loud"
+          "white"
         ],
         "kunci": "white",
         "hint": "Pilih kata warna bahasa Inggris yang sesuai untuk awan cerah.",
@@ -230,9 +230,9 @@
       {
         "tanya": "Dari menara Bintang Sains, Koko menyorotkan senter ke arah cermin datar lalu sinar memantul ke dinding. Sifat cahaya yang tampak adalah apa?",
         "opsi": [
-          "Cahaya dapat membeku",
+          "Cahaya dapat dipantulkan",
           "Cahaya tidak bisa bergerak",
-          "Cahaya dapat dipantulkan"
+          "Cahaya dapat membeku"
         ],
         "kunci": "Cahaya dapat dipantulkan",
         "hint": "Permukaan mengilap seperti cermin mengembalikan arah berkas cahaya.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Koko berdiri di halaman istana pada pagi hari saat matahari berada di sebelah timur. Ke arah manakah bayangan tubuh Koko jatuh?",
         "opsi": [
-          "Ke arah barat",
+          "Lurus ke atas langit",
           "Ke arah timur",
-          "Lurus ke atas langit"
+          "Ke arah barat"
         ],
         "kunci": "Ke arah barat",
         "hint": "Bayangan selalu terbentuk di sisi yang berlawanan dengan datangnya sumber cahaya.",
@@ -258,9 +258,9 @@
       {
         "tanya": "Atap menara Istana Senja dipasang panel surya yang mengubah sinar matahari menjadi listrik untuk lampu malam. Energi apakah yang dimanfaatkan panel surya?",
         "opsi": [
-          "Energi angin",
+          "Energi bunyi",
           "Energi cahaya matahari",
-          "Energi bunyi"
+          "Energi angin"
         ],
         "kunci": "Energi cahaya matahari",
         "hint": "Kata 'surya' berarti matahari.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Koko menaruh kertas karton tebal, kaca bening, dan papan kayu di depan sinar matahari. Benda manakah yang dapat ditembus cahaya dengan jelas?",
         "opsi": [
-          "Kertas karton tebal",
+          "Kaca bening",
           "Papan kayu",
-          "Kaca bening"
+          "Kertas karton tebal"
         ],
         "kunci": "Kaca bening",
         "hint": "Benda bening meneruskan cahaya, sedangkan benda gelap menghalanginya.",
@@ -286,11 +286,11 @@
       {
         "tanya": "Koko membandingkan panjang bayangan tiang bendera menara pada pukul 07.30 dan pukul 12.00 siang. Bagaimana perbedaan bayangan pada pukul 12.00 siang?",
         "opsi": [
-          "Bayangan menjadi jauh lebih pendek karena posisi matahari hampir tepat di atas",
-          "Bayangan menjadi tiga kali lebih panjang dibanding pagi hari",
-          "Bayangan berubah warna menjadi kuning terang"
+          "Bayangan menjadi jauh lebih pendek",
+          "Bayangan berubah warna menjadi kuning terang",
+          "Bayangan menjadi tiga kali lebih panjang dibanding pagi hari"
         ],
-        "kunci": "Bayangan menjadi jauh lebih pendek karena posisi matahari hampir tepat di atas",
+        "kunci": "Bayangan menjadi jauh lebih pendek",
         "hint": "Pikirkan sudut datang sinar matahari saat tengah hari dibanding pagi hari.",
         "langkah": [
           "Pada pagi hari, matahari rendah di timur sehingga bayangan panjang.",
@@ -305,9 +305,9 @@
       {
         "tanya": "Warga Istana Senja ingin menentukan lokasi pemasangan lampu taman baru. Mengapa warga di sekitar taman perlu diajak berdiskusi terlebih dahulu?",
         "opsi": [
-          "Agar pemasangan lampu ditunda selama mungkin",
+          "Agar hanya satu warga yang menikmati cahaya lampu",
           "Agar keputusan sesuai kebutuhan warga dan diterima bersama",
-          "Agar hanya satu warga yang menikmati cahaya lampu"
+          "Agar pemasangan lampu ditunda selama mungkin"
         ],
         "kunci": "Agar keputusan sesuai kebutuhan warga dan diterima bersama",
         "hint": "Melibatkan pihak yang terdampak adalah prinsip musyawarah yang adil.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Saat antre mengambil air minum hangat di festival senja, seorang anak mencoba menerobos ke barisan paling depan. Apa sikap yang benar untuk dilakukan?",
         "opsi": [
-          "Mendorongnya keluar dari halaman istana",
+          "Mengingatkannya dengan sopan",
           "Ikut menerobos barisan supaya cepat selesai",
-          "Mengingatkannya dengan sopan agar ikut mengantre dari belakang"
+          "Mendorongnya keluar dari halaman istana"
         ],
-        "kunci": "Mengingatkannya dengan sopan agar ikut mengantre dari belakang",
+        "kunci": "Mengingatkannya dengan sopan",
         "hint": "Budaya antre adalah bentuk menghormati hak orang yang datang lebih dulu.",
         "langkah": [
           "Mengantre dengan tertib menjaga ketertiban dan keadilan bersama.",
@@ -348,10 +348,10 @@
         "tanya": "Warga Istana Senja bergantian merawat taman surya setiap hari Sabtu. Jika satu keluarga berhalangan hadir karena sakit, sikap bertetangga yang baik adalah apa?",
         "opsi": [
           "Menghukum keluarga tersebut dengan denda besar",
-          "Memahami keadaannya dan saling membantu menutup tugas hari itu",
-          "Membiarkan bagian tamannya penuh sampah"
+          "Membiarkan bagian tamannya penuh sampah",
+          "Memahami keadaannya"
         ],
-        "kunci": "Memahami keadaannya dan saling membantu menutup tugas hari itu",
+        "kunci": "Memahami keadaannya",
         "hint": "Tenggang rasa berarti mau mengerti kesulitan orang lain yang sedang sakit.",
         "langkah": [
           "Sakit adalah halangan yang tidak diinginkan.",
@@ -361,11 +361,11 @@
       {
         "tanya": "Pada akhir rapat warga, dua usulan jadwal festival mendapat dukungan sama kuat. Cara adil untuk menentukan keputusan akhir adalah apa?",
         "opsi": [
-          "Membubarkan rapat sambil saling menyalahkan",
           "Meminta yang paling kaya menentukan jadwal sendiri",
-          "Mencari jalan tengah bersama atau melakukan pemungutan suara secara terbuka"
+          "Mencari jalan tengah bersama atau melakukan pemungutan suara",
+          "Membubarkan rapat sambil saling menyalahkan"
         ],
-        "kunci": "Mencari jalan tengah bersama atau melakukan pemungutan suara secara terbuka",
+        "kunci": "Mencari jalan tengah bersama atau melakukan pemungutan suara",
         "hint": "Jika mufakat langsung belum tercapai, gunakan cara demokratis yang disepakati bersama.",
         "langkah": [
           "Kompromi atau pemungutan suara terbuka memberi hak setara pada setiap warga.",

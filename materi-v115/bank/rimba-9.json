@@ -6,8 +6,9 @@
         "tanya": "Di Pohon Angka, seorang siswa setinggi 1,5 m berdiri di dekat pohon ungu. Panjang bayangan siswa 2 m, sedangkan bayangan pohon 12 m pada saat yang sama. Berapa meter tinggi pohon ungu itu?",
         "opsi": [
           "8 meter",
-          "16 meter",
-          "9 meter"
+          "9 meter",
+          "12 meter",
+          "16 meter"
         ],
         "kunci": "9 meter",
         "hint": "Gunakan kesebangunan segitiga: tinggi pohon / 1,5 = 12 / 2.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Tinggi pertumbuhan cabang rimba dimodelkan oleh fungsi kuadrat f(x) = -x^2 + 6x + 7. Pada nilai x berapa sumbu simetri (titik puncak tertinggi) tercapai?",
         "opsi": [
-          "x = 3",
+          "x = -3",
+          "x = 9",
           "x = 6",
-          "x = -3"
+          "x = 3"
         ],
         "kunci": "x = 3",
         "hint": "Rumus sumbu simetri parabola x = -b / (2a), dengan a = -1 dan b = 6.",
@@ -34,8 +36,9 @@
         "tanya": "Sederhanakan bentuk akar jumlah biji rimba berikut: akar(50) + akar(18) - akar(8).",
         "opsi": [
           "8 akar(2)",
-          "6 akar(2)",
-          "5 akar(2)"
+          "5 akar(2)",
+          "5x + 18y",
+          "6 akar(2)"
         ],
         "kunci": "6 akar(2)",
         "hint": "Ubah tiap akar ke kelipatan akar(2): 5 akar(2) + 3 akar(2) - 2 akar(2).",
@@ -47,9 +50,10 @@
       {
         "tanya": "Sebuah titik bibit B(2, 3) didilatasikan dengan pusat O(0, 0) dan faktor skala k = 4 pada peta rimba. Di mana koordinat bayangan B'?",
         "opsi": [
+          "(8, 12)",
           "(8, 3)",
           "(6, 7)",
-          "(8, 12)"
+          "(−8, 3)"
         ],
         "kunci": "(8, 12)",
         "hint": "Dilatasi pusat O(0, 0) skala k mengalikan kedua koordinat dengan k: (kx, ky).",
@@ -61,8 +65,9 @@
       {
         "tanya": "Peluang tumbuhnya satu bibit unggul adalah 0,85. Jika Koko menanam 200 bibit unggul di lereng rimba, berapa frekuensi harapan jumlah bibit yang tumbuh?",
         "opsi": [
-          "170 bibit",
+          "195 bibit",
           "185 bibit",
+          "170 bibit",
           "160 bibit"
         ],
         "kunci": "170 bibit",
@@ -80,11 +85,12 @@
       {
         "tanya": "Di perpustakaan rimba terdapat cerita inspiratif tentang seorang kakek yang menanam pohon seorang diri di bukit gersang selama 20 tahun hingga mata air kembali mengalir. Nilai utama cerita inspiratif itu adalah apa?",
         "opsi": [
+          "Kemewahan laboratorium raksasa",
           "Keputusasaan menghadapi tanah kering",
-          "Ketekunan tanpa pamrih dan keyakinan bahwa kebaikan kecil konsisten membawa perubahan besar",
-          "Keinginan menebang hutan demi keuntungan cepat"
+          "Keinginan menebang hutan demi keuntungan cepat",
+          "Ketekunan tanpa pamrih"
         ],
-        "kunci": "Ketekunan tanpa pamrih dan keyakinan bahwa kebaikan kecil konsisten membawa perubahan besar",
+        "kunci": "Ketekunan tanpa pamrih",
         "hint": "Cerita inspiratif bertujuan menggugah simpati, empati, dan motivasi berbuat baik bagi pembaca.",
         "langkah": [
           "Kisah nyata maupun fiksi inspiratif menampilkan keteladanan nyata perjuangan tokoh.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Bacalah penggalan teks diskusi rimba: 'Di satu sisi, pembangunan jalan menembus hutan mempercepat distribusi barang. Di sisi lain, jalur itu berisiko memutus habitat satwa liar.' Frasa 'Di sisi lain' berfungsi sebagai apa?",
         "opsi": [
-          "Judul daftar isi",
+          "Penanda peralihan menuju argumen penentang",
+          "Menolak kedua ide tanpa solusi",
           "Penanda penutup surat",
-          "Penanda peralihan menuju argumen penentang (kontra)"
+          "Judul daftar isi"
         ],
-        "kunci": "Penanda peralihan menuju argumen penentang (kontra)",
+        "kunci": "Penanda peralihan menuju argumen penentang",
         "hint": "Menunjukkan sudut pandang berlawanan yang seimbang dalam teks diskusi.",
         "langkah": [
           "Konjungsi pertentangan seperti 'di sisi lain', 'sebaliknya', dan 'namun' menghubungkan argumen pro dan kontra.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Dalam menulis teks laporan percobaan pengaruh intensitas cahaya terhadap tinggi kecambah kacang hijau, mengapa tabel hasil pengukuran hari ke-1 sampai ke-7 sangat penting disertakan?",
         "opsi": [
-          "Menyajikan data perkembangan secara ringkas, sistematis, dan mudah dibandingkan antarperlakuan",
           "Menggantikan seluruh penjelasan metode",
-          "Membuat laporan tampak penuh warna saja"
+          "Menyajikan data perkembangan secara ringkas",
+          "Membuat laporan tampak penuh warna saja",
+          "Memakai kalimat seru emosional"
         ],
-        "kunci": "Menyajikan data perkembangan secara ringkas, sistematis, dan mudah dibandingkan antarperlakuan",
+        "kunci": "Menyajikan data perkembangan secara ringkas",
         "hint": "Tabel dan grafik adalah bukti objektif paling jelas dalam bagian hasil laporan percobaan.",
         "langkah": [
           "Dari tabel, pola pertumbuhan di tempat terang dan gelap langsung terlihat jelas.",
@@ -123,8 +131,9 @@
         "tanya": "Perhatikan kalimat teks rekon imajinatif tentang rimba: 'Andai pepohonan purba bisa berbicara, mereka pasti menceritakan bagaimana ribuan generasi burung pernah bersarang di dahannya.' Jenis teks rekon apakah itu?",
         "opsi": [
           "Rekon faktual berita",
-          "Rekon imajinatif",
-          "Laporan keuangan"
+          "Laporan keuangan",
+          "Abstrak percobaan",
+          "Rekon imajinatif"
         ],
         "kunci": "Rekon imajinatif",
         "hint": "Mengisahkan peristiwa dengan sudut pandang imajinasi kreatif penulis (ditandai kata 'Andai...').",
@@ -136,11 +145,12 @@
       {
         "tanya": "Untuk mengevaluasi informasi di media daring tentang 'tanaman ajaib penyembuh semua penyakit dalam sehari', langkah literasi kritis paling tepat adalah apa?",
         "opsi": [
-          "Membeli produknya tanpa membaca label BPOM",
+          "Mengecek bukti uji klinis, sumber ilmiah terpercaya",
           "Langsung percaya dan membagikannya ke semua kontak",
-          "Mengecek bukti uji klinis, sumber ilmiah terpercaya, dan mewaspadai klaim berlebihan tanpa data"
+          "Membeli produknya tanpa membaca label BPOM",
+          "Menjual benda cagar budaya adalah hal biasa"
         ],
-        "kunci": "Mengecek bukti uji klinis, sumber ilmiah terpercaya, dan mewaspadai klaim berlebihan tanpa data",
+        "kunci": "Mengecek bukti uji klinis, sumber ilmiah terpercaya",
         "hint": "Klaim mutlak berlebihan ('semua penyakit dalam sehari') adalah tanda bahaya informasi keliru.",
         "langkah": [
           "Evaluasi fakta, opini, dan asumsi melindungi masyarakat dari hoaks kesehatan.",
@@ -155,11 +165,12 @@
       {
         "tanya": "Read this report text about orangutans: 'Orangutans are great apes native to the rainforests of Borneo and Sumatra. Their long arms help them swing easily from branch to branch.' What is the first sentence called?",
         "opsi": [
-          "General classification (klasifikasi umum)",
-          "Complication",
-          "Greeting salutation"
+          "General classification",
+          "Greeting salutation",
+          "Bahan pewarna kain",
+          "Complication"
         ],
-        "kunci": "General classification (klasifikasi umum)",
+        "kunci": "General classification",
         "hint": "Kalimat pembuka report text yang mengenalkan kelompok dan habitat umum hewan tersebut.",
         "langkah": [
           "Struktur report text: General Classification + Description (ciri fisik, makanan, perilaku).",
@@ -170,6 +181,7 @@
         "tanya": "Complete the Second Conditional sentence about forest conservation: 'If everyone planted one tree every year, our planet ... be much cooler.'",
         "opsi": [
           "will",
+          "could",
           "would",
           "was"
         ],
@@ -185,6 +197,7 @@
         "opsi": [
           "during",
           "for",
+          "is calling",
           "since"
         ],
         "kunci": "since",
@@ -198,8 +211,9 @@
         "tanya": "Tuni says, 'I hope our reforestation project wins the national eco-award!' What does Koko say to express the same wish?",
         "opsi": [
           "I hope so too! Our whole team has worked really hard for it.",
+          "No, trees are green.",
           "I went to the forest yesterday.",
-          "No, trees are green."
+          "I forgot where the museum is."
         ],
         "kunci": "I hope so too! Our whole team has worked really hard for it.",
         "hint": "'I hope so too!' berarti saya juga berharap demikian.",
@@ -211,9 +225,10 @@
       {
         "tanya": "Change to passive voice: 'Rainforest plants absorb millions of tons of carbon dioxide every year.' ke 'Millions of tons of carbon dioxide ... by rainforest plants every year.'",
         "opsi": [
-          "is absorb",
+          "absorbing",
           "are absorbed",
-          "absorbing"
+          "is absorb",
+          "was inspect"
         ],
         "kunci": "are absorbed",
         "hint": "Subjek jamak ('Millions of tons') pada Simple Present Passive memakai 'are + Verb 3'.",
@@ -230,11 +245,12 @@
       {
         "tanya": "Di bawah pohon ungu, Koko menyilangkan bunga mawar merah homozigot dominan (MM) dengan mawar putih resesif (mm) menurut Hukum Mendel I. Bagaimana fenotipe dan genotipe seluruh keturunan pertama (F1)?",
         "opsi": [
+          "3 : 1",
           "100% putih dengan genotipe mm",
-          "50% merah dan 50% putih",
-          "100% merah dengan genotipe Mm (heterozigot)"
+          "100% merah dengan genotipe Mm",
+          "50% merah dan 50% putih"
         ],
-        "kunci": "100% merah dengan genotipe Mm (heterozigot)",
+        "kunci": "100% merah dengan genotipe Mm",
         "hint": "Gamet dari MM adalah M dan dari mm adalah m; karena M dominan penuh atas m, semua F1 bergenotipe Mm.",
         "langkah": [
           "Persilangan MM x mm menghasilkan seluruh keturunan bergenotipe Mm.",
@@ -244,9 +260,10 @@
       {
         "tanya": "Jika keturunan F1 heterozigot (Mm) disilangkan sesamanya (Mm x Mm) pada persilangan monohibrid dominansi penuh, bagaimana perbandingan fenotipe (merah : putih) pada keturunan F2?",
         "opsi": [
-          "3 : 1",
+          "2 : 1",
           "1 : 1",
-          "1 : 2 : 1"
+          "1 : 2 : 1",
+          "3 : 1"
         ],
         "kunci": "3 : 1",
         "hint": "Genotipe F2 adalah MM, Mm, Mm, mm (perbandingan genotipe 1 : 2 : 1); hitung berapa yang punya huruf M besar.",
@@ -258,11 +275,12 @@
       {
         "tanya": "Dalam bioteknologi modern kehutanan, ilmuwan memperbanyak ratusan bibit anggrek langka yang seragam dan bebas penyakit hanya dari sepotong kecil jaringan meristem daun di media agar steril. Teknik ini disebut apa?",
         "opsi": [
+          "Pencangkokan biasa",
+          "Kultur jaringan",
           "Fermentasi ragi",
-          "Kultur jaringan (tissue culture)",
-          "Pencangkokan biasa"
+          "Fermentasi tape"
         ],
-        "kunci": "Kultur jaringan (tissue culture)",
+        "kunci": "Kultur jaringan",
         "hint": "Memanfaatkan sifat totipotensi sel tumbuhan (kemampuan satu sel tumbuh menjadi individu utuh baru).",
         "langkah": [
           "Kultur jaringan sangat berguna melestarikan flora langka dan menghasilkan bibit unggul massal dalam waktu singkat.",
@@ -272,9 +290,10 @@
       {
         "tanya": "Mengapa batang kecambah tanaman rimba tumbuh membengkok ke arah datangnya cahaya matahari dari celah kanopi? Hormon tumbuhan apakah yang merangsang pemanjangan sel di sisi gelap batang?",
         "opsi": [
+          "Hormon auksin",
           "Hormon adrenalin",
-          "Hormon insulin",
-          "Hormon auksin"
+          "Katrol tetap",
+          "Hormon insulin"
         ],
         "kunci": "Hormon auksin",
         "hint": "Cahaya menguraikan/memindahkan hormon ini ke sisi batang yang teduh sehingga sisi teduh memanjang lebih cepat dan batang membengkok ke arah cahaya.",
@@ -286,9 +305,10 @@
       {
         "tanya": "Untuk mempercepat pemecahan masalah kepunahan flora dan pemanasan global, salah satu konsep teknologi ramah lingkungan di sektor energi nabati adalah mengolah minyak nabati (kelapa sawit/jarak) menjadi bahan bakar pengganti solar yang disebut apa?",
         "opsi": [
+          "Efek fermentasi",
+          "Plastik sintetis",
           "Biodiesel (biofuel)",
-          "Batu bara cair",
-          "Plastik sintetis"
+          "Batu bara cair"
         ],
         "kunci": "Biodiesel (biofuel)",
         "hint": "Bahan bakar nabati terbarukan yang lebih ramah lingkungan dibanding solar fosil murni.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Hubungan antarsila Pancasila bersifat hierarkis-piramidal dan saling menjiwai. Saat masyarakat merawat hutan sebagai amanah Tuhan (sila 1) demi kehidupan layak manusia (sila 2) dan keadilan generasi mendatang (sila 5), prinsip apakah yang tampak?",
         "opsi": [
-          "Sila kelima berdiri tanpa kaitan dengan sila pertama",
-          "Kesatuan utuh antarsila Pancasila yang tidak dapat dipisah-pisahkan",
-          "Setiap sila boleh dipilih salah satu saja"
+          "Kesatuan utuh antarsila Pancasila",
+          "Setiap sila boleh dipilih salah satu saja",
+          "Suara minoritas dilarang berbicara selamanya",
+          "Sila kelima berdiri tanpa kaitan dengan sila pertama"
         ],
-        "kunci": "Kesatuan utuh antarsila Pancasila yang tidak dapat dipisah-pisahkan",
+        "kunci": "Kesatuan utuh antarsila Pancasila",
         "hint": "Kelima sila adalah satu sistem nilai yang saling meliputi dan menjiwai.",
         "langkah": [
           "Ketuhanan Yang Maha Esa menjiwai sila kedua hingga kelima, dan sila kelima dijiwai keempat sila sebelumnya.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Indonesia memiliki lembaga yudikatif yang merdeka untuk menegakkan hukum dan keadilan termasuk kasus kejahatan lingkungan seperti pembakaran hutan. Lembaga pemegang kekuasaan kehakiman di Indonesia adalah apa?",
         "opsi": [
-          "Koperasi Desa",
+          "Dewan Perwakilan Daerah",
           "DPR dan Presiden",
-          "Mahkamah Agung (MA) beserta badan peradilan di bawahnya dan Mahkamah Konstitusi (MK)"
+          "Koperasi Desa",
+          "Mahkamah Agung beserta badan peradilan"
         ],
-        "kunci": "Mahkamah Agung (MA) beserta badan peradilan di bawahnya dan Mahkamah Konstitusi (MK)",
+        "kunci": "Mahkamah Agung beserta badan peradilan",
         "hint": "Diatur dalam Pasal 24 ayat (2) UUD NRI 1945.",
         "langkah": [
           "Peradilan yang bebas dan tidak memihak memastikan hukum lingkungan ditegakkan secara adil.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Masyarakat adat dan warga desa sekitar hutan memiliki hak atas informasi publik mengenai izin pemanfaatan lahan di wilayahnya. Keterbukaan informasi publik ini memperkuat apa dalam demokrasi Pancasila?",
         "opsi": [
-          "Pengawasan masyarakat, transparansi pemerintahan, dan pencegahan penyalahgunaan wewenang",
+          "Pengawasan masyarakat",
           "Perselisihan tanpa akhir",
+          "Aturan perdagangan internasional",
           "Kerahasiaan proyek publik dari rakyat"
         ],
-        "kunci": "Pengawasan masyarakat, transparansi pemerintahan, dan pencegahan penyalahgunaan wewenang",
+        "kunci": "Pengawasan masyarakat",
         "hint": "Diatur dalam UU Keterbukaan Informasi Publik sebagai wujud hak warga negara dalam demokrasi.",
         "langkah": [
           "Partisipasi publik yang terinformasi membantu pemerintah mengambil keputusan pro-rakyat dan pro-lingkungan.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Indonesia bersama negara-negara Gerakan Non-Blok (GNB) dan PBB menyuarakan keadilan iklim global agar negara maju ikut bertanggung jawab mengurangi emisi karbon. Apa prinsip dasar GNB yang dipelopori Indonesia sejak 1961?",
         "opsi": [
-          "Bergabung dalam aliansi militer perang",
-          "Tidak memihak blok perang mana pun dan memperjuangkan perdamaian serta kesetaraan bangsa",
-          "Menutup diplomasi dengan negara berkembang"
+          "Menutup diplomasi dengan negara berkembang",
+          "Tidak perlu dirawat sama sekali",
+          "Tidak memihak blok perang mana pun",
+          "Bergabung dalam aliansi militer perang"
         ],
-        "kunci": "Tidak memihak blok perang mana pun dan memperjuangkan perdamaian serta kesetaraan bangsa",
+        "kunci": "Tidak memihak blok perang mana pun",
         "hint": "Sesuai politik luar negeri bebas aktif Indonesia dan semangat Dasasila Bandung.",
         "langkah": [
           "Indonesia berperan aktif menyuarakan kepentingan negara berkembang dalam isu lingkungan dan perdamaian dunia.",
@@ -362,10 +386,11 @@
         "tanya": "Menjaga keutuhan NKRI dari ancaman kerusakan lingkungan, perubahan iklim, dan konflik sosial merupakan bagian dari ketahanan nasional. Sikap konkret pelajar kelas 9 dalam mewujudkan bela negara lingkungan adalah apa?",
         "opsi": [
           "Menunggu negara lain mengatasi polusi Indonesia",
+          "Menerapkan gaya hidup berkelanjutan",
           "Membiarkan sampah menumpuk karena merasa masih pelajar",
-          "Menerapkan gaya hidup berkelanjutan, membuat inovasi hijau sekolah, dan mengajak sekitar"
+          "Menyebarkan kepanikan saat terjadi gempa"
         ],
-        "kunci": "Menerapkan gaya hidup berkelanjutan, membuat inovasi hijau sekolah, dan mengajak sekitar",
+        "kunci": "Menerapkan gaya hidup berkelanjutan",
         "hint": "Ketahanan nasional mencakup bidang ideologi, politik, ekonomi, sosial budaya, pertahanan, dan kelestarian alam.",
         "langkah": [
           "Generasi muda menjadi motor penggerak aksi iklim dan kelestarian hayati Nusantara.",

@@ -6,8 +6,8 @@
         "tanya": "Di Sarang Bintik terdapat 42 telur dinosaurus. Sebanyak 15 telur menetas pagi ini. Berapa telur yang belum menetas?",
         "opsi": [
           "27 telur",
-          "37 telur",
-          "29 telur"
+          "29 telur",
+          "37 telur"
         ],
         "kunci": "27 telur",
         "hint": "Pinjam 1 puluhan dari 4 agar satuan menjadi 12 dikurangi 5.",
@@ -33,9 +33,9 @@
       {
         "tanya": "Seekor bayi dino menetas 2 minggu yang lalu. Jika 1 minggu ada 7 hari, berapa hari usia bayi dino itu sekarang?",
         "opsi": [
-          "21 hari",
           "10 hari",
-          "14 hari"
+          "14 hari",
+          "21 hari"
         ],
         "kunci": "14 hari",
         "hint": "Jumlahkan 7 hari ditambah 7 hari.",
@@ -47,9 +47,9 @@
       {
         "tanya": "Di lembah selatan ada 29 telur dan di lembah utara ada 36 telur. Berapa jumlah semua telur di kedua lembah?",
         "opsi": [
-          "65 telur",
           "55 telur",
-          "63 telur"
+          "63 telur",
+          "65 telur"
         ],
         "kunci": "65 telur",
         "hint": "Jumlahkan satuan 9 + 6 = 15 lalu simpan 1 ke puluhan.",
@@ -80,9 +80,9 @@
       {
         "tanya": "Di mulut Gua Gema, Koko berseru: 'Siapa yang ada di dalam gua?' Kata tanya 'siapa' digunakan untuk menanyakan apa?",
         "opsi": [
+          "Orang atau tokoh pelaku",
           "Tempat kejadian",
-          "Waktu kejadian",
-          "Orang atau tokoh pelaku"
+          "Waktu kejadian"
         ],
         "kunci": "Orang atau tokoh pelaku",
         "hint": "Jawabannya berupa nama, misalnya Dino.",
@@ -94,11 +94,11 @@
       {
         "tanya": "Bacalah paragraf pendek ini: 'Dino sempat takut karena hujan lebat mengguyur lembah. Mendengar panggilan ramah Koko dari mulut gua, Dino merasa lega lalu keluar.' Mengapa Dino akhirnya berani keluar gua?",
         "opsi": [
-          "Karena mendengar panggilan ramah Koko sehingga merasa lega",
+          "Karena gua dipenuhi kupu-kupu",
           "Karena hujan berubah menjadi salju",
-          "Karena gua dipenuhi kupu-kupu"
+          "Karena mendengar panggilan ramah Koko"
         ],
-        "kunci": "Karena mendengar panggilan ramah Koko sehingga merasa lega",
+        "kunci": "Karena mendengar panggilan ramah Koko",
         "hint": "Baca kembali kalimat kedua pada paragraf tersebut.",
         "langkah": [
           "Kalimat kedua menjelaskan suara ramah Koko membuat Dino merasa lega.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Manakah kata yang tepat untuk melengkapi kalimat: 'Suara Koko ... keras di dinding batu gua.'",
         "opsi": [
-          "mencair",
           "memantul",
-          "mengapung"
+          "mengapung",
+          "mencair"
         ],
         "kunci": "memantul",
         "hint": "Peristiwa bunyi kembali ke telinga saat mengenai dinding batu keras.",
@@ -136,8 +136,8 @@
       {
         "tanya": "Koko menuliskan cerita petualangannya bersama Dino. Kalimat manakah yang penulisan huruf kapital dan tanda bacanya sudah benar?",
         "opsi": [
-          "Koko dan Dino bermain di Gua Gema.",
           "koko dan dino bermain di gua gema",
+          "Koko dan Dino bermain di Gua Gema.",
           "Koko Dan Dino Bermain Di Gua Gema?"
         ],
         "kunci": "Koko dan Dino bermain di Gua Gema.",
@@ -155,8 +155,8 @@
       {
         "tanya": "From across the Jade Waterfall, Dino writes a sign: 'Walk slowly on the bridge.' Apa arti 'slowly'?",
         "opsi": [
-          "Dengan sangat cepat",
           "Dengan pelan-pelan",
+          "Dengan sangat cepat",
           "Dengan melompat"
         ],
         "kunci": "Dengan pelan-pelan",
@@ -169,8 +169,8 @@
       {
         "tanya": "Koko counts 13 green ferns near the waterfall. What is 13 in English?",
         "opsi": [
-          "Three",
           "Thirty",
+          "Three",
           "Thirteen"
         ],
         "kunci": "Thirteen",
@@ -198,8 +198,8 @@
         "tanya": "Dino asks across the river, 'Can you hear me?' Jika Koko mendengar suaranya jelas, jawaban bahasa Inggris yang tepat adalah apa?",
         "opsi": [
           "No, it is blue.",
-          "Yes, I can hear you!",
-          "Yes, two apples."
+          "Yes, two apples.",
+          "Yes, I can hear you!"
         ],
         "kunci": "Yes, I can hear you!",
         "hint": "'Hear' berarti mendengar.",
@@ -211,8 +211,8 @@
       {
         "tanya": "Complete the waterfall warning sign: 'Do not ... near the slippery edge.'",
         "opsi": [
-          "table",
           "book",
+          "table",
           "run"
         ],
         "kunci": "run",
@@ -230,11 +230,11 @@
       {
         "tanya": "Di Tapak Raksasa, Koko menemukan jejak kaki di tanah liat yang sudah mengeras karena panas matahari. Mengapa tanah liat basah bisa mengeras setelah dijemur lama?",
         "opsi": [
-          "Karena air di dalam tanah liat menguap sehingga tanah mengering dan padat",
           "Karena tanah liat berubah menjadi es",
+          "Karena air di dalam tanah liat menguap",
           "Karena matahari menempelkan besi ke tanah"
         ],
-        "kunci": "Karena air di dalam tanah liat menguap sehingga tanah mengering dan padat",
+        "kunci": "Karena air di dalam tanah liat menguap",
         "hint": "Sifat inilah yang dipakai pengrajin saat membuat gerabah atau celengan tanah liat.",
         "langkah": [
           "Tanah liat lunak ketika mengandung air.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Dinosaurus berkembang biak dengan bertelur di sarang. Hewan masa kini manakah yang juga berkembang biak dengan cara bertelur?",
         "opsi": [
+          "Kucing dan kelinci",
           "Kambing dan sapi",
-          "Kura-kura dan bebek",
-          "Kucing dan kelinci"
+          "Kura-kura dan bebek"
         ],
         "kunci": "Kura-kura dan bebek",
         "hint": "Pilih pasangan hewan yang tidak melahirkan anak langsung, melainkan bertelur.",
@@ -258,9 +258,9 @@
       {
         "tanya": "Koko mengamati dua jejak kaki di lumpur: jejak pertama memiliki selaput di antara jari-jarinya seperti kaki bebek. Kemungkinan hewan pembuat jejak itu pandai melakukan apa?",
         "opsi": [
+          "Berenang di air",
           "Memanjat kaca licin",
-          "Terbang ke luar angkasa",
-          "Berenang di air"
+          "Terbang ke luar angkasa"
         ],
         "kunci": "Berenang di air",
         "hint": "Selaput kaki bekerja seperti dayung saat berada di dalam air.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Mengapa di dalam gua batu yang besar suara Koko bisa memantul terdengar kembali (gema)?",
         "opsi": [
-          "Karena bunyi dapat dipantulkan oleh permukaan dinding yang keras",
+          "Karena udara di gua hilang seluruhnya",
           "Karena dinding gua terbuat dari kapas lembut",
-          "Karena udara di gua hilang seluruhnya"
+          "Karena bunyi dapat dipantulkan oleh permukaan dinding yang keras"
         ],
         "kunci": "Karena bunyi dapat dipantulkan oleh permukaan dinding yang keras",
         "hint": "Permukaan keras seperti batu dan tembok memantulkan bunyi, sedangkan busa menyerap bunyi.",
@@ -286,11 +286,11 @@
       {
         "tanya": "Koko memeriksa tanah kebun yang subur di lembah purba. Selain tanah, unsur alam apakah yang sangat dibutuhkan tumbuhan pakis agar tumbuh tinggi?",
         "opsi": [
-          "Batu baterai dan kabel",
-          "Air, cahaya matahari, dan udara",
-          "Plastik dan kaca"
+          "Air, cahaya matahari",
+          "Plastik dan kaca",
+          "Batu baterai dan kabel"
         ],
-        "kunci": "Air, cahaya matahari, dan udara",
+        "kunci": "Air, cahaya matahari",
         "hint": "Ingat kebutuhan alami seluruh tumbuhan hijau di bumi.",
         "langkah": [
           "Tumbuhan memerlukan air, sinar matahari, udara, dan zat hara tanah.",
@@ -307,9 +307,9 @@
         "opsi": [
           "Air telaga tidak boleh disentuh",
           "Hanya kawanan besar yang boleh minum",
-          "Semua kawanan bisa minum dengan aman, tertib, dan adil"
+          "Semua kawanan bisa minum"
         ],
-        "kunci": "Semua kawanan bisa minum dengan aman, tertib, dan adil",
+        "kunci": "Semua kawanan bisa minum",
         "hint": "Pembagian ruang yang jelas mencegah desak-desakan.",
         "langkah": [
           "Kesepakatan adil melindungi yang kecil dan tetap memenuhi hak yang besar.",
@@ -320,8 +320,8 @@
         "tanya": "Saat melihat antrean panjang di tempat cuci tangan sekolah setelah pelajaran olahraga, apa sikap tertib yang benar?",
         "opsi": [
           "Berdiri rapi di barisan dan menunggu giliran dengan sabar",
-          "Menyelip ke depan sambil mendorong teman",
-          "Menyalakan keran lalu pergi tanpa menutupnya"
+          "Menyalakan keran lalu pergi tanpa menutupnya",
+          "Menyelip ke depan sambil mendorong teman"
         ],
         "kunci": "Berdiri rapi di barisan dan menunggu giliran dengan sabar",
         "hint": "Budaya antre adalah cerminan sikap menghormati hak teman lain.",
@@ -334,10 +334,10 @@
         "tanya": "Dua teman Koko berselisih karena salah paham saat bermain bersama. Sebagai teman yang rukun, apa yang sebaiknya Koko lakukan?",
         "opsi": [
           "Mengadu domba agar mereka makin marah",
-          "Menenangkan keduanya dan mengajak mereka saling mendengarkan lalu bermaafan",
-          "Menonton sambil bertepuk tangan"
+          "Menonton sambil bertepuk tangan",
+          "Menenangkan keduanya"
         ],
-        "kunci": "Menenangkan keduanya dan mengajak mereka saling mendengarkan lalu bermaafan",
+        "kunci": "Menenangkan keduanya",
         "hint": "Menjadi pendamai memperkuat persatuan antarteman.",
         "langkah": [
           "Salah paham cepat selesai jika kedua pihak mau berbicara baik-baik.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Ketika bermain di rumah teman, kita melihat koleksi mainan dinosaurusnya yang rapi di rak. Apa aturan bertamu yang sopan?",
         "opsi": [
-          "Membawa pulang satu mainan tanpa izin",
           "Langsung menumpahkan semua mainan di lantai",
-          "Meminta izin sebelum menyentuh mainan dan merapikannya kembali selesai main"
+          "Meminta izin sebelum menyentuh mainan",
+          "Membawa pulang satu mainan tanpa izin"
         ],
-        "kunci": "Meminta izin sebelum menyentuh mainan dan merapikannya kembali selesai main",
+        "kunci": "Meminta izin sebelum menyentuh mainan",
         "hint": "Sopan santun saat bertamu membuat tuan rumah senang menerima kita kembali.",
         "langkah": [
           "Meminta izin dan merapikan mainan menunjukkan sikap menghormati rumah orang lain.",
@@ -361,11 +361,11 @@
       {
         "tanya": "Air bersih di telaga dan di rumah adalah anugerah Tuhan yang terbatas saat musim kemarau. Sikap bijak kita terhadap air bersih adalah apa?",
         "opsi": [
-          "Menggunakan air secukupnya dan menutup keran rapat setelah dipakai",
-          "Membiarkan selang air mengalir terus di halaman",
-          "Membuang sampah ke saluran air"
+          "Membuang sampah ke saluran air",
+          "Menggunakan air secukupnya",
+          "Membiarkan selang air mengalir terus di halaman"
         ],
-        "kunci": "Menggunakan air secukupnya dan menutup keran rapat setelah dipakai",
+        "kunci": "Menggunakan air secukupnya",
         "hint": "Menghemat air menjaga ketersediaan air bagi semua orang.",
         "langkah": [
           "Hemat air adalah wujud syukur sekaligus kepedulian terhadap lingkungan.",

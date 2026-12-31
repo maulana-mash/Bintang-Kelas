@@ -231,6 +231,35 @@ function shuffleCards(arr) {
   }
   return copy;
 }
+function parseNumericOption(s) {
+  const t = String(s || '').trim();
+  let m = t.match(/^(?:pukul\s+)?(\d{1,2})[:.](\d{2})(?:\s*(?:wib|wita|wit))?$/i);
+  if (m) return { unit: 'time', val: Number(m[1]) * 60 + Number(m[2]) };
+  m = t.match(/^([−-]?\d+)\s*\/\s*(\d+)(?:\s*([a-zA-Z°%²³]+))?$/);
+  if (m && Number(m[2]) !== 0)
+    return { unit: 'frac|' + (m[3] || '').toLowerCase(), val: Number(m[1].replace('−', '-')) / Number(m[2]) };
+  m = t.match(
+    /^(Rp\s*)?([−+-]?\d{1,3}(?:\.\d{3})*(?:,\d+)?|[−+-]?\d+(?:[.,]\d+)?)\s*([%°a-zA-Z²³Ω/]+(?:\s+[a-zA-Z²³]+)?)?$/,
+  );
+  if (m) {
+    let raw = m[2].replace('−', '-');
+    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(raw)) raw = raw.replace(/\./g, '').replace(',', '.');
+    else raw = raw.replace(',', '.');
+    const val = Number(raw);
+    if (Number.isFinite(val)) return { unit: ((m[1] || '') + '|' + (m[3] || '')).trim().toLowerCase(), val };
+  }
+  return null;
+}
+function arrangeOptions(arr) {
+  const parsed = arr.map(parseNumericOption);
+  if (parsed.every(Boolean) && new Set(parsed.map((p) => p.unit)).size === 1) {
+    return arr
+      .map((text, idx) => ({ text, val: parsed[idx].val }))
+      .sort((a, b) => a.val - b.val)
+      .map((x) => x.text);
+  }
+  return shuffleCards(arr);
+}
 function mathTurn(id, grade, tier, index) {
   const roll = (n) => 1 + Math.floor(Math.random() * n);
   const max = [
@@ -283,9 +312,13 @@ function mathTurn(id, grade, tier, index) {
     grade <= 1 && big <= 10 && (op === '+' || op === '−')
       ? `<div class="mathDots" aria-hidden="true">${Array.from({ length: big }, (_, j) => `<i class="${j >= (op === '+' ? a : val) ? (op === '+' ? 'bonus' : 'taken') : ''}">${ico('star', 24)}</i>`).join('')}</div>`
       : '';
+  const optCount = grade >= 4 ? 4 : 3;
+  const maxPos = optCount - 1;
+  const keyPos = Math.min(maxPos, Math.max(0, Math.min(val, Math.floor(Math.random() * optCount))));
+  const numOpts = Array.from({ length: optCount }, (_, k) => String(val - keyPos + k));
   return {
     tanya: tier === 2 && index === 2 ? text : expr + ' = …',
-    opsi: shuffleCards([val, val - 1, val + 1].map(String)),
+    opsi: numOpts,
     kunci: String(val),
     hint,
     art,
@@ -333,12 +366,11 @@ function startCoach(requested) {
     } else {
       const src = (first + (tier === 2 ? -j : j) + bank.length) % bank.length,
         q = bank[src];
-      const opsi = shuffleCards(q.opsi);
-      if (tier === 0 && opsi.length > 2)
-        opsi.splice(
-          opsi.findIndex((o) => o !== q.kunci),
-          1,
-        );
+      const opsi = arrangeOptions(q.opsi);
+      if (tier === 0 && opsi.length > 2) {
+        const dropIdx = opsi[opsi.length - 1] !== q.kunci ? opsi.length - 1 : 0;
+        opsi.splice(dropIdx, 1);
+      }
       items.push({ ...q, opsi, sourceIndex: src });
     }
   }

@@ -5,9 +5,10 @@
       {
         "tanya": "Denah sebuah gedung sekolah memiliki skala 1 : 250. Jika ukuran ruang kelas pada denah 3,2 cm × 2,8 cm, berapa luas kelas sebenarnya?",
         "opsi": [
-          "8,96 m²",
+          "69,4 m²",
+          "56 m²",
           "22,4 m²",
-          "56 m²"
+          "8,96 m²"
         ],
         "kunci": "56 m²",
         "hint": "Ubah dulu panjang dan lebar ke meter: kalikan 250 lalu bagi 100.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Dua sudut yang saling berpelurus pada sambungan rangka jembatan besarnya 3x° dan 2x°. Berapa besar sudut yang lebih kecil?",
         "opsi": [
+          "36°",
           "72°",
           "108°",
-          "36°"
+          "144°"
         ],
         "kunci": "72°",
         "hint": "Jumlah dua sudut berpelurus adalah 180°, jadi 3x + 2x = 180.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Perbandingan panjang, lebar, dan tinggi sebuah ruangan adalah 4 : 3 : 2. Jika tingginya 3 meter, berapa meter panjang ruangan itu?",
         "opsi": [
-          "4,5 meter",
+          "9,5 meter",
+          "8 meter",
           "6 meter",
-          "8 meter"
+          "4,5 meter"
         ],
         "kunci": "6 meter",
         "hint": "2 bagian = 3 m, berarti 1 bagian = 1,5 m; kalikan dengan 4.",
@@ -47,9 +50,10 @@
       {
         "tanya": "Pekerjaan mengecat taman kota selesai dalam 12 hari oleh 4 pekerja. Jika dikerjakan 6 pekerja berkecepatan sama, berapa hari selesai?",
         "opsi": [
-          "18 hari",
           "6 hari",
-          "8 hari"
+          "8 hari",
+          "13 hari",
+          "18 hari"
         ],
         "kunci": "8 hari",
         "hint": "Ini perbandingan berbalik nilai: makin banyak pekerja, makin singkat waktunya.",
@@ -61,8 +65,9 @@
       {
         "tanya": "Sebuah ubin berbentuk trapesium memiliki sisi sejajar 12 cm dan 18 cm serta tinggi 8 cm. Berapa luas satu ubin tersebut?",
         "opsi": [
-          "120 cm²",
           "240 cm²",
+          "180 cm²",
+          "120 cm²",
           "96 cm²"
         ],
         "kunci": "120 cm²",
@@ -80,9 +85,10 @@
       {
         "tanya": "Bacalah teks deskripsi: 'Fasad perpustakaan kota memadukan kisi-kisi kayu jati dengan kaca lebar yang menghadap taman.' Arti kata 'fasad' dalam arsitektur adalah apa?",
         "opsi": [
+          "Atap bagian belakang gudang",
           "Pondasi paling dalam di tanah",
-          "Bagian muka atau sisi luar depan bangunan",
-          "Atap bagian belakang gudang"
+          "Agar teks menjadi lebih panjang tanpa arah",
+          "Bagian muka atau sisi luar depan bangunan"
         ],
         "kunci": "Bagian muka atau sisi luar depan bangunan",
         "hint": "Fasad adalah tampilan luar bangunan yang pertama kali terlihat.",
@@ -94,9 +100,10 @@
       {
         "tanya": "Manakah kalimat yang tepat menggunakan kata baku dan tanda baca untuk teks prosedur pengukuran skala?",
         "opsi": [
-          "Ukur panjang ruangan mengunakan meteran lalu, bagi hasilnya dengan skala.",
+          "Ukur panjang ruangan menggunakan meteran, lalu bagi hasilnya dengan faktor skala.",
           "Ukurlah panjang ruangan memakai meteran; dan bagi faktor skala.",
-          "Ukur panjang ruangan menggunakan meteran, lalu bagi hasilnya dengan faktor skala."
+          "Sinar surya melimpah, di siang hari tetapi listrik tetap harus dihemat.",
+          "Ukur panjang ruangan mengunakan meteran lalu, bagi hasilnya dengan skala."
         ],
         "kunci": "Ukur panjang ruangan menggunakan meteran, lalu bagi hasilnya dengan faktor skala.",
         "hint": "Periksa ejaan 'menggunakan' (dua g) dan letak koma sebelum 'lalu'.",
@@ -108,8 +115,9 @@
       {
         "tanya": "Dalam laporan hasil observasi bangunan ramah lingkungan, pernyataan 'Penggunaan ventilasi silang menurunkan suhu ruang hingga 3 °C' termasuk jenis kalimat apa?",
         "opsi": [
-          "Kalimat fakta berbasis pengukuran",
+          "Warna sampul kertas laporan",
           "Kalimat imajinasi fiksi",
+          "Kalimat fakta berbasis pengukuran",
           "Kalimat tanya retoris"
         ],
         "kunci": "Kalimat fakta berbasis pengukuran",
@@ -123,6 +131,7 @@
         "tanya": "Sinonim yang paling sesuai untuk kata 'efisien' dalam kalimat 'Tata ruang yang efisien mengurangi lahan terbuang' adalah apa?",
         "opsi": [
           "Sangat rumit dan mahal",
+          "Sore hari saat hujan deras",
           "Tepat guna dan hemat",
           "Berlebihan tanpa batas"
         ],
@@ -136,8 +145,9 @@
       {
         "tanya": "Pada teks tanggapan terhadap desain taman kota baru, urutan struktur yang benar adalah apa?",
         "opsi": [
-          "Penilaian → daftar pustaka → judul",
+          "Udara kota menjadi terlalu bersih",
           "Orientasi → klimaks → koda",
+          "Penilaian → daftar pustaka → judul",
           "Konteks → deskripsi → penilaian"
         ],
         "kunci": "Konteks → deskripsi → penilaian",
@@ -155,9 +165,10 @@
       {
         "tanya": "Read the note: 'A blueprint uses a ratio called scale so large buildings fit accurately on a single sheet of paper.' Why do architects use scale?",
         "opsi": [
-          "Agar bangunan besar dapat digambar akurat pada selembar kertas",
+          "Karena 3 ditambah 24 sama dengan 27",
+          "Supaya kertas menjadi lebih berat",
           "Agar gambar tidak perlu diukur lagi",
-          "Supaya kertas menjadi lebih berat"
+          "Agar bangunan besar dapat digambar akurat pada selembar kertas"
         ],
         "kunci": "Agar bangunan besar dapat digambar akurat pada selembar kertas",
         "hint": "Look at the clause introduced by 'so'.",
@@ -169,9 +180,10 @@
       {
         "tanya": "Complete the sentence: 'The new bridge ___ designed to resist strong winds and heavy rain.'",
         "opsi": [
-          "are",
           "is",
-          "be"
+          "be",
+          "are",
+          "am"
         ],
         "kunci": "is",
         "hint": "Singular subject 'The new bridge' takes 'is' in simple present passive.",
@@ -183,8 +195,9 @@
       {
         "tanya": "In an architecture article: 'Bamboo grows much faster than hardwood trees, making it a sustainable building material.' Why is bamboo considered sustainable?",
         "opsi": [
-          "Tidak bisa tumbuh di daerah tropis",
           "Lebih berat daripada baja murni",
+          "Tidak bisa tumbuh di daerah tropis",
+          "Desain rumah mewah untuk satu keluarga saja",
           "Tumbuh jauh lebih cepat dibandingkan pohon kayu keras"
         ],
         "kunci": "Tumbuh jauh lebih cepat dibandingkan pohon kayu keras",
@@ -197,9 +210,10 @@
       {
         "tanya": "Choose the best question for the answer 'The tower is 45 meters tall.':",
         "opsi": [
-          "How tall is the tower?",
+          "How many towers are blue?",
           "How long is the river?",
-          "How many towers are blue?"
+          "It leaves from Pier 2",
+          "How tall is the tower?"
         ],
         "kunci": "How tall is the tower?",
         "hint": "Use 'How tall' to ask about vertical height.",
@@ -211,9 +225,10 @@
       {
         "tanya": "What does 'eco-friendly' mean in 'Kubi promotes eco-friendly housing'?",
         "opsi": [
-          "Sangat mahal dan boros energi",
           "Ramah terhadap kelestarian lingkungan",
-          "Hanya terbuat dari plastik"
+          "Hanya terbuat dari plastik",
+          "Pelajar tidak diperbolehkan masuk",
+          "Sangat mahal dan boros energi"
         ],
         "kunci": "Ramah terhadap kelestarian lingkungan",
         "hint": "'Eco' refers to ecology/environment and 'friendly' means safe or caring.",
@@ -230,9 +245,10 @@
       {
         "tanya": "Alat ukur panjang yang memiliki ketelitian hingga 0,1 mm untuk mengukur ketebalan pelat logam tipis di studio arsitek adalah apa?",
         "opsi": [
+          "Jangka sorong",
           "Penggaris kayu kelas",
           "Neraca pegas",
-          "Jangka sorong"
+          "Meteran kain"
         ],
         "kunci": "Jangka sorong",
         "hint": "Penggaris biasa hanya teliti sampai 1 mm; alat ini memiliki skala nonius.",
@@ -246,7 +262,8 @@
         "opsi": [
           "0,75 g/cm³",
           "1,33 g/cm³",
-          "480 g/cm³"
+          "1,91 g/cm³",
+          "2,49 g/cm³"
         ],
         "kunci": "0,75 g/cm³",
         "hint": "Gunakan rumus massa jenis ρ = massa ÷ volume.",
@@ -258,9 +275,10 @@
       {
         "tanya": "Mengapa jendela kaca berlapis dua dengan rongga udara di tengahnya mampu menahan panas luar lebih baik daripada kaca tunggal?",
         "opsi": [
+          "Massa jenis kapal menjadi nol sehingga terbang",
+          "Kaca ganda menarik panas dari matahari",
           "Udara di rongga menghasilkan api",
-          "Udara yang terperangkap di rongga adalah isolator panas yang baik",
-          "Kaca ganda menarik panas dari matahari"
+          "Udara yang terperangkap di rongga adalah isolator panas yang baik"
         ],
         "kunci": "Udara yang terperangkap di rongga adalah isolator panas yang baik",
         "hint": "Udara diam sangat lambat menghantarkan panas secara konduksi.",
@@ -272,9 +290,10 @@
       {
         "tanya": "Sebuah balok baja sepanjang 2 meter dipanaskan sehingga suhunya naik 50 °C (koefisien muai panjang α = 0,000012 /°C). Berapa pertambahan panjangnya?",
         "opsi": [
-          "12 mm",
           "0,12 mm",
-          "1,2 mm"
+          "1,2 mm",
+          "2,3 mm",
+          "3,4 mm"
         ],
         "kunci": "1,2 mm",
         "hint": "ΔL = L₀ × α × ΔT = 2.000 mm × 0,000012 × 50.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Dalam analisis dampak pembangunan kota, perubahan lahan sawah menjadi beton rapat paling langsung memengaruhi siklus air pada tahap apa?",
         "opsi": [
-          "Berkurangnya infiltrasi (peresapan air ke dalam tanah)",
+          "Perubahan fisika sementara",
           "Hilangnya proses penguapan laut",
+          "Berkurangnya infiltrasi",
           "Berhentinya angin di atmosfer"
         ],
-        "kunci": "Berkurangnya infiltrasi (peresapan air ke dalam tanah)",
+        "kunci": "Berkurangnya infiltrasi",
         "hint": "Permukaan beton kedap air menghalangi air hujan masuk ke pori tanah.",
         "langkah": [
           "Akibatnya aliran permukaan (runoff) meningkat dan berisiko banjir.",
@@ -307,7 +327,8 @@
         "opsi": [
           "Keputusan tertutup tanpa transparansi",
           "Partisipasi warga tanpa memandang usia",
-          "Pembatasan suara generasi muda"
+          "Pembatasan suara generasi muda",
+          "Mempersulit pelajar pergi ke sekolah"
         ],
         "kunci": "Partisipasi warga tanpa memandang usia",
         "hint": "Demokrasi menghargai aspirasi seluruh kelompok masyarakat termasuk anak.",
@@ -320,10 +341,11 @@
         "tanya": "Mengapa penataan bangunan di sepanjang bantaran sungai harus mematuhi aturan sempadan sungai?",
         "opsi": [
           "Agar sungai tidak pernah terlihat warga",
-          "Hanya untuk mengurangi jumlah jembatan",
-          "Melindungi warga dari risiko banjir dan menjaga kelestarian ekosistem sungai"
+          "Melindungi warga",
+          "Menimbulkan ketakutan antarwarga",
+          "Hanya untuk mengurangi jumlah jembatan"
         ],
-        "kunci": "Melindungi warga dari risiko banjir dan menjaga kelestarian ekosistem sungai",
+        "kunci": "Melindungi warga",
         "hint": "Sempadan sungai berfungsi sebagai ruang resapan dan pengaman luapan air.",
         "langkah": [
           "Mematuhi tata ruang melindungi keselamatan jiwa serta menjaga air tetap bersih.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Saat mengerjakan proyek maket kota hemat energi, satu kelompok menggunakan bahan bekas kardus dan botol secara kreatif tanpa membeli mahal. Nilai karakter apa yang menonjol?",
         "opsi": [
-          "Kreatif, hemat, dan peduli lingkungan",
-          "Malas dan asal-asalan",
-          "Suka pamer barang mahal"
+          "Suka pamer barang mahal",
+          "Menghambat komunikasi antarsiswa",
+          "Kreatif, hemat",
+          "Malas dan asal-asalan"
         ],
-        "kunci": "Kreatif, hemat, dan peduli lingkungan",
+        "kunci": "Kreatif, hemat",
         "hint": "Kreativitas tidak harus selalu berbiaya tinggi.",
         "langkah": [
           "Pemanfaatan ulang limbah melatih inovasi sekaligus mengurangi sampah.",
@@ -348,10 +371,11 @@
         "tanya": "Bila melihat proyek pembangunan jalan di dekat sekolah belum memasang rambu peringatan lubang galian, langkah warga peduli adalah apa?",
         "opsi": [
           "Membiarkan pengendara terjatuh",
-          "Mengingatkan pelaksana proyek atau melapor ke pihak berwenang agar dipasang rambu",
-          "Mencabut batas pengaman lainnya"
+          "Menyembunyikan gejala agar tetap jajan di kantin",
+          "Mencabut batas pengaman lainnya",
+          "Mengingatkan pelaksana proyek atau melapor ke pihak berwenang"
         ],
-        "kunci": "Mengingatkan pelaksana proyek atau melapor ke pihak berwenang agar dipasang rambu",
+        "kunci": "Mengingatkan pelaksana proyek atau melapor ke pihak berwenang",
         "hint": "Keselamatan publik di jalan raya adalah kepentingan semua orang.",
         "langkah": [
           "Pemasangan rambu mencegah kecelakaan siswa dan warga sekitar.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Kearifan lokal masyarakat adat dalam memilih kayu secukupnya dan menanam kembali bibit pohon baru saat membangun rumah menunjukkan keseimbangan apa?",
         "opsi": [
+          "Keseimbangan kebutuhan manusia",
           "Eksploitasi hutan tanpa batas",
-          "Penolakan terhadap kemajuan ilmu",
-          "Keseimbangan kebutuhan manusia dan kelestarian alam"
+          "Bidang perlombaan antarnegara",
+          "Penolakan terhadap kemajuan ilmu"
         ],
-        "kunci": "Keseimbangan kebutuhan manusia dan kelestarian alam",
+        "kunci": "Keseimbangan kebutuhan manusia",
         "hint": "Pemanfaatan sumber daya alam secara bijak menjaga keberlanjutan hutan.",
         "langkah": [
           "Nilai luhur Nusantara ini sejalan dengan prinsip pembangunan berkelanjutan.",

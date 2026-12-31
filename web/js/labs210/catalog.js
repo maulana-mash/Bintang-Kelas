@@ -227,8 +227,8 @@
       'smp-jantung',
       'Detak Jantung',
       'Tubuh',
-      'Amati denyut dan pemulihan.',
-      'bpm:Denyut per menit:50:180:90',
+      'Ikuti denyut jantung dan perjalanan darah.',
+      'bpm:Denyut per menit:50:180:90|view:Tampilan:Denyut & EKG/Peredaran Darah & Jantung Terbuka',
     ],
     [
       'smp-energi',
@@ -284,7 +284,7 @@
       'smp-peluang',
       'Peluang',
       'Matematika',
-      'Bandingkan hasil lemparan.',
+      'Lempar dadu atau koin dan amati hasilnya.',
       'kind:Benda:Dadu/Koin|face:Hasil:1:6:4',
     ],
     [

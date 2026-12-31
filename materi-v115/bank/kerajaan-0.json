@@ -20,8 +20,8 @@
         "tanya": "Di meja pesta kerajaan ada 5 gelas jus jeruk dan 1 gelas jus apel. Berapa gelas semuanya?",
         "opsi": [
           "5 gelas",
-          "7 gelas",
-          "6 gelas"
+          "6 gelas",
+          "7 gelas"
         ],
         "kunci": "6 gelas",
         "hint": "Tambahkan 1 pada angka 5.",
@@ -33,9 +33,9 @@
       {
         "tanya": "Mahkota kerajaan punya hiasan berbentuk segitiga di puncaknya. Berapa jumlah sisi pada satu segitiga?",
         "opsi": [
+          "2 sisi",
           "3 sisi",
-          "4 sisi",
-          "2 sisi"
+          "4 sisi"
         ],
         "kunci": "3 sisi",
         "hint": "Sesuai namanya: segi-tiga.",
@@ -61,8 +61,8 @@
       {
         "tanya": "Di depan gerbang ada 2 penjaga di kiri dan 2 penjaga di kanan. Mana yang lebih banyak: sisi kiri atau sisi kanan?",
         "opsi": [
-          "Sisi kiri",
           "Sisi kanan",
+          "Sisi kiri",
           "Sama banyak"
         ],
         "kunci": "Sama banyak",
@@ -80,9 +80,9 @@
       {
         "tanya": "Di Teater Beludru ada panggung boneka tentang burung hantu bijak bernama Lumi. Hewan apakah Lumi?",
         "opsi": [
-          "Burung hantu",
+          "Ikan pari",
           "Kuda poni",
-          "Ikan pari"
+          "Burung hantu"
         ],
         "kunci": "Burung hantu",
         "hint": "Ingat kalimat pertama pertanyaan tadi.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Kata 'raja' dimulai dengan bunyi huruf apa?",
         "opsi": [
+          "A",
           "J",
-          "R",
-          "A"
+          "R"
         ],
         "kunci": "R",
         "hint": "Dengarkan bunyi paling awal saat mengucapkan ra-ja.",
@@ -109,8 +109,8 @@
         "tanya": "Sebelum panggung boneka mulai, tirai masih tertutup. Saat pertunjukan dimulai, tirai pun menjadi apa?",
         "opsi": [
           "Basah",
-          "Hilang",
-          "Terbuka"
+          "Terbuka",
+          "Hilang"
         ],
         "kunci": "Terbuka",
         "hint": "Lawan kata dari tertutup.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Penjaga Gerbang Naga menunjuk bulan purnama dan berkata 'Moon!'. Apa arti 'Moon'?",
         "opsi": [
-          "Bunga",
+          "Bulan",
           "Awan",
-          "Bulan"
+          "Bunga"
         ],
         "kunci": "Bulan",
         "hint": "Benda langit bulat terang yang muncul malam hari.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Penjaga bertanya kata sandi warna ungu. Apa bahasa Inggris untuk warna ungu?",
         "opsi": [
-          "Purple",
+          "Yellow",
           "White",
-          "Yellow"
+          "Purple"
         ],
         "kunci": "Purple",
         "hint": "Warna tirai beludru dan galaksi Koko.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Saat gerbang dibuka, penjaga berkata 'Open!'. Apa arti kata 'Open'?",
         "opsi": [
-          "Tutup",
           "Buka",
-          "Duduk"
+          "Duduk",
+          "Tutup"
         ],
         "kunci": "Buka",
         "hint": "Kebalikan dari close (tutup).",
@@ -197,8 +197,8 @@
       {
         "tanya": "Raja tersenyum di gerbang istana. Dalam bahasa Inggris, raja disebut apa?",
         "opsi": [
-          "Book",
           "Fish",
+          "Book",
           "King"
         ],
         "kunci": "King",
@@ -212,8 +212,8 @@
         "tanya": "Penjaga meminta Koko tersenyum sebelum masuk dengan berkata 'Smile!'. Apa arti 'Smile'?",
         "opsi": [
           "Tersenyum",
-          "Menangis",
-          "Tidur"
+          "Tidur",
+          "Menangis"
         ],
         "kunci": "Tersenyum",
         "hint": "Ekspresi wajah ceria saat berfoto atau menyapa teman.",
@@ -230,11 +230,11 @@
       {
         "tanya": "Di tepi Danau Cermin yang airnya sangat tenang, Koko melihat ada bayangan bulan di permukaan air. Mengapa bulan tampak di air?",
         "opsi": [
+          "Ikan memegang bulan di air",
           "Bulan jatuh tercebur ke danau",
-          "Air tenang memantulkan cahaya bulan seperti cermin",
-          "Ikan memegang bulan di air"
+          "Air tenang memantulkan cahaya bulan"
         ],
-        "kunci": "Air tenang memantulkan cahaya bulan seperti cermin",
+        "kunci": "Air tenang memantulkan cahaya bulan",
         "hint": "Saat melihat ke air tenang, wajah kita sendiri juga bisa tampak di sana.",
         "langkah": [
           "Permukaan air yang tenang dapat memantulkan bayangan benda di atasnya.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Ketika malam tiba di istana, langit berubah gelap. Benda langit apa yang tampak berkelip banyak di malam cerah?",
         "opsi": [
+          "Bintang-bintang",
           "Matahari terik",
-          "Pelangi siang",
-          "Bintang-bintang"
+          "Pelangi siang"
         ],
         "kunci": "Bintang-bintang",
         "hint": "Titik-titik cahaya mungil yang bertaburan di langit malam.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Burung hantu Lumi paling aktif mencari makan dan terbang pada waktu kapan?",
         "opsi": [
-          "Siang bolong terik",
+          "Di dalam air laut",
           "Malam hari",
-          "Di dalam air laut"
+          "Siang bolong terik"
         ],
         "kunci": "Malam hari",
         "hint": "Hewan ini memiliki mata besar yang tajam melihat saat gelap.",
@@ -286,11 +286,11 @@
       {
         "tanya": "Lilin di meja jamuan menyala terang dan terasa hangat. Bagaimana sikap aman anak di dekat api lilin?",
         "opsi": [
-          "Mendekatkan kertas ke api",
           "Memegang nyala api dengan jari",
-          "Menjaga jarak aman dan tidak menyentuh api"
+          "Mendekatkan kertas ke api",
+          "Menjaga jarak aman"
         ],
-        "kunci": "Menjaga jarak aman dan tidak menyentuh api",
+        "kunci": "Menjaga jarak aman",
         "hint": "Api itu panas dan bisa melukai kulit jika disentuh.",
         "langkah": [
           "Api sangat panas sehingga tidak boleh dimainkan anak-anak.",
@@ -319,9 +319,9 @@
       {
         "tanya": "Saat pertunjukan boneka di Teater Beludru berlangsung, sikap penonton yang sopan adalah apa?",
         "opsi": [
+          "Berteriak menutupi suara cerita",
           "Berlari naik ke atas panggung",
-          "Duduk rapi dan tidak berisik",
-          "Berteriak menutupi suara cerita"
+          "Duduk rapi dan tidak berisik"
         ],
         "kunci": "Duduk rapi dan tidak berisik",
         "hint": "Penonton lain juga ingin mendengar cerita boneka dengan jelas.",
@@ -333,9 +333,9 @@
       {
         "tanya": "Ketika jamuan makan bersama selesai, seorang teman mengajak bertepuk tangan untuk juru masak. Mengapa kita menghargai orang yang memasak?",
         "opsi": [
+          "Karena mereka sudah bekerja keras menyiapkan makanan lezat",
           "Karena kita mau pulang cepat",
-          "Karena piringnya kosong",
-          "Karena mereka sudah bekerja keras menyiapkan makanan lezat"
+          "Karena piringnya kosong"
         ],
         "kunci": "Karena mereka sudah bekerja keras menyiapkan makanan lezat",
         "hint": "Berterima kasih adalah cara baik menghargai jasa orang lain.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Di pesta kerajaan, tamu yang baru tiba tampak bingung mencari kursi kosong. Apa yang dilakukan Koko?",
         "opsi": [
-          "Menunjukkan kursi kosong dengan senyum ramah",
           "Menaruh tas di semua kursi kosong",
-          "Pura-pura tidak melihat"
+          "Pura-pura tidak melihat",
+          "Menunjukkan kursi kosong"
         ],
-        "kunci": "Menunjukkan kursi kosong dengan senyum ramah",
+        "kunci": "Menunjukkan kursi kosong",
         "hint": "Menyambut tamu dengan baik adalah budi pekerti mulia.",
         "langkah": [
           "Menolong tamu mencari tempat duduk menunjukkan keramahan.",
@@ -361,11 +361,11 @@
       {
         "tanya": "Bila kita tidak jadi memilih permainan kesukaan kita karena teman lain memilih permainan berbeda, bagaimana sikap lapang dada?",
         "opsi": [
-          "Ngambek lalu merusak mainan",
-          "Tetap ikut bermain bersama dengan hati senang",
-          "Pulang sambil marah-marah"
+          "Tetap ikut bermain bersama",
+          "Menyimpan mainan tanpa berbagi",
+          "Pulang tanpa berpamitan dulu"
         ],
-        "kunci": "Tetap ikut bermain bersama dengan hati senang",
+        "kunci": "Tetap ikut bermain bersama",
         "hint": "Lain waktu giliran permainan kesukaan kita yang dimainkan.",
         "langkah": [
           "Menerima kesepakatan bersama menjaga persahabatan tetap hangat.",

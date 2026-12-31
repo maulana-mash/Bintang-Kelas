@@ -5,9 +5,10 @@
       {
         "tanya": "Maket pameran Rumah Gadang dibuat dengan skala 1 : 100. Jika tinggi sebenarnya atap gonjong adalah 12 meter, berapa sentimeter tinggi atap pada maket tersebut?",
         "opsi": [
-          "120 cm",
+          "1,2 cm",
           "12 cm",
-          "1,2 cm"
+          "22,8 cm",
+          "33,6 cm"
         ],
         "kunci": "12 cm",
         "hint": "Ubah 12 meter menjadi 1.200 cm dahulu, lalu bagi dengan angka skala 100.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Perbandingan jumlah gonjong Rumah Gadang kecil dan besar adalah 2 : 3. Jika Rumah Gadang kecil punya 4 gonjong, berapa gonjong pada Rumah Gadang besar?",
         "opsi": [
-          "5 gonjong",
+          "9 gonjong",
           "8 gonjong",
-          "6 gonjong"
+          "6 gonjong",
+          "5 gonjong"
         ],
         "kunci": "6 gonjong",
         "hint": "Cari nilai 1 bagian (4 : 2 = 2), lalu kalikan dengan 3.",
@@ -31,25 +33,27 @@
         ]
       },
       {
-        "tanya": "Sebuah lumbung padi (rangkiang) berbentuk balok berukuran panjang 4 m, lebar 2,5 m, dan tinggi 3 m. Berapa m3 volume ruang dalam lumbung tersebut?",
+        "tanya": "Sebuah lumbung padi (rangkiang) berbentuk balok berukuran panjang 4 m, lebar 2,5 m, dan tinggi 3 m. Berapa m³ volume ruang dalam lumbung tersebut?",
         "opsi": [
-          "30 m3",
-          "25 m3",
-          "35 m3"
+          "25 m³",
+          "30 m³",
+          "35 m³",
+          "40 m³"
         ],
-        "kunci": "30 m3",
+        "kunci": "30 m³",
         "hint": "Kalikan 4 x 2,5 lebih dulu menjadi 10, lalu kalikan dengan 3.",
         "langkah": [
-          "4 x 2,5 = 10 m2.",
-          "Volume = 10 x 3 = 30 m3."
+          "4 x 2,5 = 10 m².",
+          "Volume = 10 x 3 = 30 m³."
         ]
       },
       {
         "tanya": "Di galeri budaya, 3/5 bagian koleksi berupa kain tenun dan 1/4 bagian berupa miniatur rumah adat. Berapa bagian gabungan kedua koleksi itu?",
         "opsi": [
           "4/9 bagian",
-          "17/20 bagian",
-          "13/20 bagian"
+          "13/20 bagian",
+          "17/21 bagian",
+          "17/20 bagian"
         ],
         "kunci": "17/20 bagian",
         "hint": "Samakan penyebut menjadi 20 (12/20 + 5/20).",
@@ -61,9 +65,10 @@
       {
         "tanya": "Jumlah pengunjung rumah adat selama 5 hari berturut-turut adalah 120, 150, 130, 160, dan 140 orang. Berapa rata-rata pengunjung per hari?",
         "opsi": [
+          "155 orang",
           "150 orang",
-          "135 orang",
-          "140 orang"
+          "140 orang",
+          "135 orang"
         ],
         "kunci": "140 orang",
         "hint": "Jumlahkan kelima data (total 700), lalu bagi dengan 5 hari.",
@@ -80,9 +85,10 @@
       {
         "tanya": "Bacalah: 'Atap Tongkonan yang melengkung tajam adalah mahkota budaya masyarakat Toraja.' Majas yang menyamakan atap Tongkonan langsung dengan mahkota budaya disebut apa?",
         "opsi": [
-          "Metafora",
           "Hiperbola",
-          "Eufemisme"
+          "Eufemisme",
+          "Metafora",
+          "Repetisi"
         ],
         "kunci": "Metafora",
         "hint": "Perbandingan langsung tanpa kata pembanding seperti 'bagai' atau 'ibarat'.",
@@ -95,8 +101,9 @@
         "tanya": "Perhatikan kalimat: 'Lantai Tongkonan ditopang tiang kayu kokoh agar terhindar dari kelembapan tanah.' Jenis kalimat majemuk bertingkat apakah itu?",
         "opsi": [
           "Hubungan waktu",
-          "Hubungan tujuan",
-          "Hubungan syarat"
+          "Hubungan syarat",
+          "Perlawanan",
+          "Hubungan tujuan"
         ],
         "kunci": "Hubungan tujuan",
         "hint": "Perhatikan kata penghubung 'agar' di awal anak kalimat.",
@@ -108,9 +115,10 @@
       {
         "tanya": "Manakah kata berimbuhan 'pe-...-an' yang tepat dari kata dasar 'ukir' untuk menyebut tempat atau proses membuat ukiran Tongkonan?",
         "opsi": [
-          "Penukiran",
+          "Pengukiran",
           "Peukiran",
-          "Pengukiran"
+          "Penukiran",
+          "Mengukiran"
         ],
         "kunci": "Pengukiran",
         "hint": "Kata dasar berawalan vokal (u) memakai bentuk 'peng-...-an'.",
@@ -122,11 +130,12 @@
       {
         "tanya": "Bacalah teks singkat ini: 'Tiap motif ukiran pada dinding Tongkonan memiliki makna filosofis. Motif kerbau melambangkan kemakmuran, sedangkan motif matahari melambangkan sumber kehidupan.' Pernyataan mana yang sesuai isi teks?",
         "opsi": [
-          "Motif ukiran Tongkonan mengandung makna simbolis seperti kemakmuran dan kehidupan",
+          "Motif matahari melambangkan hujan deras",
+          "Motif ukiran Tongkonan mengandung makna simbolis",
           "Ukiran dinding Tongkonan hanya dibuat secara acak tanpa arti",
-          "Motif matahari melambangkan hujan deras"
+          "Jalan setapak kecil di belakang dapur rumah"
         ],
-        "kunci": "Motif ukiran Tongkonan mengandung makna simbolis seperti kemakmuran dan kehidupan",
+        "kunci": "Motif ukiran Tongkonan mengandung makna simbolis",
         "hint": "Cocokkan pernyataan dengan makna motif kerbau dan matahari pada teks.",
         "langkah": [
           "Teks menjelaskan bahwa motif ukiran sarat nilai budaya, bukan sekadar hiasan acak.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Saat membuat brosur wisata rumah adat Tongkonan, bagian kalimat ajakan persuasif yang paling tepat adalah yang mana?",
         "opsi": [
+          "Kapan kamu pernah pergi ke Sulawesi Selatan?",
           "Tongkonan memiliki lantai kayu di atas tiang.",
-          "Mari kunjungi dan lestarikan keindahan warisan arsitektur Tongkonan Toraja!",
-          "Kapan kamu pernah pergi ke Sulawesi Selatan?"
+          "Mari kunjungi",
+          "Mengurangi kejelasan bacaan"
         ],
-        "kunci": "Mari kunjungi dan lestarikan keindahan warisan arsitektur Tongkonan Toraja!",
+        "kunci": "Mari kunjungi",
         "hint": "Kalimat persuasif mengajak pembaca melakukan sesuatu dengan kata 'mari' atau 'ayo'.",
         "langkah": [
           "Brosur wisata membutuhkan kalimat ajakan yang ramah dan informatif.",
@@ -156,10 +166,11 @@
         "tanya": "Read Koko's travel journal: 'Last month, my class visited a cultural park and saw a real Honai house from Papua.' When did the class visit the park?",
         "opsi": [
           "Every Friday",
+          "Tell",
           "Tomorrow morning",
-          "Last month (bulan lalu)"
+          "Last month"
         ],
-        "kunci": "Last month (bulan lalu)",
+        "kunci": "Last month",
         "hint": "Lihat keterangan waktu lampau di awal kalimat jurnal Koko.",
         "langkah": [
           "Last month = bulan lalu; kata kerja 'visited' dan 'saw' juga berbentuk lampau.",
@@ -171,6 +182,7 @@
         "opsi": [
           "Menahan panas agar tetap hangat di dalam ruangan",
           "Membuang semua udara panas ke luar",
+          "Energi yang hanya ada di malam hari",
           "Membekukan air di lantai"
         ],
         "kunci": "Menahan panas agar tetap hangat di dalam ruangan",
@@ -183,9 +195,10 @@
       {
         "tanya": "Complete the comparison: 'Among all houses in the highland village, the chief's Honai is the ... .' (paling besar)",
         "opsi": [
-          "larger",
           "largest",
-          "large"
+          "large",
+          "larger",
+          "best"
         ],
         "kunci": "largest",
         "hint": "'Among all houses' membandingkan lebih dari dua rumah sehingga memakai bentuk superlative.",
@@ -197,8 +210,9 @@
       {
         "tanya": "Koko plans to learn more about Papua: 'Next holiday, I ... read a book about traditional houses of Indonesia.'",
         "opsi": [
-          "was",
+          "were",
           "did",
+          "was",
           "will"
         ],
         "kunci": "will",
@@ -211,9 +225,10 @@
       {
         "tanya": "A visitor asks, 'Did the guide explain how Honai keeps people warm?' Choose the correct short positive answer.",
         "opsi": [
-          "Yes, he did.",
           "Yes, he does.",
-          "Yes, he is."
+          "Yes, he is.",
+          "No, he isn't.",
+          "Yes, he did."
         ],
         "kunci": "Yes, he did.",
         "hint": "Samakan kata bantu jawabannya dengan kata tanya pembuka 'Did'.",
@@ -230,11 +245,12 @@
       {
         "tanya": "Pada rumah adat Joglo, empat tiang saka guru menyangga atap tajug yang tinggi di tengah. Secara prinsip fisika kalor, mengapa ruang di bawah atap tinggi Joglo tetap sejuk di siang terik?",
         "opsi": [
+          "Konveksi alami: udara panas naik ke puncak atap",
           "Karena atap genteng menghasilkan angin dingin sendiri",
-          "Konveksi alami: udara panas naik ke puncak atap dan udara sejuk masuk dari pendopo",
-          "Karena sinar matahari tidak menyinari Pulau Jawa"
+          "Karena sinar matahari tidak menyinari Pulau Jawa",
+          "Supaya jika satu lampu putus, seluruh rumah langsung gelap"
         ],
-        "kunci": "Konveksi alami: udara panas naik ke puncak atap dan udara sejuk masuk dari pendopo",
+        "kunci": "Konveksi alami: udara panas naik ke puncak atap",
         "hint": "Ingat arah aliran udara hangat (lebih ringan) dan udara sejuk (lebih berat).",
         "langkah": [
           "Konveksi alami mengangkat udara panas ke bagian atap tertinggi yang jauh dari posisi duduk penghuni.",
@@ -244,11 +260,12 @@
       {
         "tanya": "Kayu jati yang sering dipakai sebagai tiang saka guru Joglo memiliki minyak alami di seratnya. Apa keunggulan sains kayu jati bagi bangunan tradisional?",
         "opsi": [
+          "Atap tetap rata sempurna melayang di udara",
           "Tembus cahaya seperti kaca bening",
-          "Sangat lunak seperti busa sehingga mudah ditekuk",
-          "Kuat menahan beban berat, tahan cuaca tropis, dan tidak mudah dimakan rayap"
+          "Kuat menahan beban berat, tahan cuaca tropis",
+          "Sangat lunak seperti busa sehingga mudah ditekuk"
         ],
-        "kunci": "Kuat menahan beban berat, tahan cuaca tropis, dan tidak mudah dimakan rayap",
+        "kunci": "Kuat menahan beban berat, tahan cuaca tropis",
         "hint": "Minyak alami kayu jati melindungi serat kayu dari pelapukan dan serangga perusak.",
         "langkah": [
           "Kepadatan serat tinggi memberi kekuatan tekan yang besar bagi tiang penyangga.",
@@ -258,11 +275,12 @@
       {
         "tanya": "Indonesia terletak di pertemuan lempeng bumi aktif sehingga sering mengalami gempa. Bagaimana rumah adat kayu seperti Rumah Gadang dan Joglo beradaptasi terhadap getaran gempa?",
         "opsi": [
-          "Memakai konstruksi kayu ringan dengan sambungan pasak dan batu umpak yang lentur meredam getaran",
+          "Membuat ruangan di bawah terasa pengap",
           "Membuat seluruh atap dari batu gunung utuh tanpa tiang",
-          "Menanam seluruh dinding di bawah air laut"
+          "Menanam seluruh dinding di bawah air laut",
+          "Memakai konstruksi kayu ringan"
         ],
-        "kunci": "Memakai konstruksi kayu ringan dengan sambungan pasak dan batu umpak yang lentur meredam getaran",
+        "kunci": "Memakai konstruksi kayu ringan",
         "hint": "Tiang yang diletakkan di atas batu umpak dan disambung pasak tidak kaku patah saat tanah bergoyang.",
         "langkah": [
           "Batu umpak memisahkan tiang kayu dari kelembapan tanah sekaligus menjadi peredam getaran alami.",
@@ -272,11 +290,12 @@
       {
         "tanya": "Di sekitar kampung adat, masyarakat memanfaatkan hasil hutan, pertanian, dan kerajinan tenun untuk kegiatan ekonomi. Pengrajin yang membuat kain songket dan ukiran kayu berperan dalam kegiatan ekonomi apa?",
         "opsi": [
+          "Produksi",
           "Konsumsi saja",
-          "Produksi (menghasilkan barang bernilai guna)",
-          "Penimbunan barang"
+          "Penimbunan barang",
+          "Ekspor bahan tambang"
         ],
-        "kunci": "Produksi (menghasilkan barang bernilai guna)",
+        "kunci": "Produksi",
         "hint": "Bedakan tiga kegiatan ekonomi utama: produksi (membuat), distribusi (menyalurkan), konsumsi (memakai).",
         "langkah": [
           "Mengubah benang menjadi kain songket atau kayu menjadi ukiran adalah kegiatan produksi.",
@@ -287,10 +306,11 @@
         "tanya": "Mengapa genteng tanah liat pada rumah Joglo mampu meredam panas matahari lebih baik daripada atap seng tipis tanpa lapisan peredam?",
         "opsi": [
           "Karena genteng terbuat dari air beku",
-          "Karena seng tidak bisa terkena sinar matahari",
-          "Karena tanah liat bersifat isolator panas lebih baik daripada logam seng yang merupakan konduktor"
+          "Karena tanah liat bersifat isolator panas lebih baik daripada logam seng",
+          "Karena lampu LED tidak membutuhkan listrik sama sekali",
+          "Karena seng tidak bisa terkena sinar matahari"
         ],
-        "kunci": "Karena tanah liat bersifat isolator panas lebih baik daripada logam seng yang merupakan konduktor",
+        "kunci": "Karena tanah liat bersifat isolator panas lebih baik daripada logam seng",
         "hint": "Bandingkan daya hantar panas tanah liat (keramik) dengan logam (seng).",
         "langkah": [
           "Logam seng cepat menghantarkan panas ke ruangan di bawahnya.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Rumah Betang di Kalimantan dapat dihuni puluhan keluarga dalam satu atap panjang. Nilai luhur apa yang membuat kehidupan bersama di Rumah Betang menjadi cerminan kuat Pancasila?",
         "opsi": [
-          "Kesetaraan, gotong royong, musyawarah adat, dan rasa persaudaraan tanpa membeda-bedakan",
+          "Keinginan memisahkan diri dari masyarakat",
+          "Sikap individualis tanpa peduli tetangga",
           "Persaingan mengumpulkan barang terbanyak sendiri",
-          "Keinginan memisahkan diri dari masyarakat"
+          "Kesetaraan, gotong royong, musyawarah adat"
         ],
-        "kunci": "Kesetaraan, gotong royong, musyawarah adat, dan rasa persaudaraan tanpa membeda-bedakan",
+        "kunci": "Kesetaraan, gotong royong, musyawarah adat",
         "hint": "Hidup rukun banyak keluarga dalam satu ruang bersama menuntut solidaritas tinggi.",
         "langkah": [
           "Nilai persatuan, musyawarah, dan keadilan sosial terwujud langsung dalam keseharian warga Rumah Betang.",
@@ -320,10 +341,11 @@
         "tanya": "Dalam perumusan dasar negara Indonesia, nilai-nilai Pancasila tidak diciptakan dari nol, melainkan digali dari kearifan lokal Nusantara seperti gotong royong di Rumah Betang dan Subak. Apa maknanya bagi kita?",
         "opsi": [
           "Pancasila hanya cocok untuk satu daerah tertentu",
-          "Pancasila berakar kuat pada kepribadian dan budaya asli bangsa Indonesia sendiri",
-          "Budaya daerah harus ditinggalkan agar modern"
+          "Budaya daerah harus ditinggalkan agar modern",
+          "Sikap membedakan golongan",
+          "Pancasila berakar kuat"
         ],
-        "kunci": "Pancasila berakar kuat pada kepribadian dan budaya asli bangsa Indonesia sendiri",
+        "kunci": "Pancasila berakar kuat",
         "hint": "Bung Karno menyebut Pancasila digali dari bumi Indonesia sendiri.",
         "langkah": [
           "Nilai ketuhanan, kemanusiaan, persatuan, musyawarah, dan keadilan telah lama hidup di masyarakat Nusantara.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Ketika mempelajari ragam suku dan rumah adat di kelas 5, kita melihat setiap provinsi punya keunggulan unik. Sikap apakah yang HARUS dihindari agar keutuhan NKRI tetap terjaga?",
         "opsi": [
-          "Sikap bangga memakai batik Nusantara",
+          "Sikap merasa suku sendiri paling unggul",
           "Sikap ingin mengenal tarian daerah lain",
-          "Sikap merasa suku sendiri paling unggul dan merendahkan budaya daerah lain"
+          "Sikap bangga memakai batik Nusantara",
+          "Menyela pembicaraan guru dengan nada tinggi"
         ],
-        "kunci": "Sikap merasa suku sendiri paling unggul dan merendahkan budaya daerah lain",
+        "kunci": "Sikap merasa suku sendiri paling unggul",
         "hint": "Sikap merendahkan suku lain (primordialisme sempit) dapat memecah belah persatuan.",
         "langkah": [
           "Semua suku dan budaya di Indonesia berkedudukan setara dalam bingkai NKRI.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Salah satu cara melestarikan rumah adat dan cagar budaya Nusantara yang mulai lapuk dimakan usia adalah apa?",
         "opsi": [
-          "Mendukung pemugaran yang menjaga keasliannya, mengenalkannya lewat edukasi, dan tidak merusaknya",
-          "Merobohkan seluruh rumah adat agar diganti beton semua",
-          "Melarang pelajar mengetahui sejarah rumah adat"
+          "Menganggap makanan tradisional kuno dan memalukan",
+          "Mendukung pemugaran",
+          "Melarang pelajar mengetahui sejarah rumah adat",
+          "Merobohkan seluruh rumah adat agar diganti beton semua"
         ],
-        "kunci": "Mendukung pemugaran yang menjaga keasliannya, mengenalkannya lewat edukasi, dan tidak merusaknya",
+        "kunci": "Mendukung pemugaran",
         "hint": "Pelestarian memadukan perawatan fisik dengan pewarisan pengetahuan kepada generasi muda.",
         "langkah": [
           "Pemugaran bertanggung jawab dan dokumentasi digital membantu warisan budaya bertahan lintas generasi.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Jika di lingkungan tempat tinggalmu warga dari beragam suku sepakat mengadakan malam kesenian bersama, manfaat sosial utamanya adalah apa?",
         "opsi": [
-          "Membuat warga saling bersaing tidak sehat",
-          "Mempererat silaturahmi, saling mengenal kekayaan budaya, dan menumbuhkan rasa persatuan",
-          "Menghabiskan waktu tanpa manfaat apa pun"
+          "Menghabiskan waktu tanpa manfaat apa pun",
+          "Menambah pekerjaan tanpa hasil",
+          "Mempererat silaturahmi",
+          "Membuat warga saling bersaing tidak sehat"
         ],
-        "kunci": "Mempererat silaturahmi, saling mengenal kekayaan budaya, dan menumbuhkan rasa persatuan",
+        "kunci": "Mempererat silaturahmi",
         "hint": "Kebersamaan lintas budaya mengubah perbedaan menjadi sumber kebahagiaan bersama.",
         "langkah": [
           "Interaksi langsung menumbuhkan empati dan saling pengertian antarwarga.",

@@ -6,8 +6,9 @@
         "tanya": "Tangki bahan bakar roket Koko berisi 2/3 liter pada tabung A dan 1/4 liter pada tabung B. Berapa liter bahan bakar gabungan kedua tabung itu?",
         "opsi": [
           "11/12 liter",
-          "3/7 liter",
-          "9/12 liter"
+          "11/13 liter",
+          "9/12 liter",
+          "3/7 liter"
         ],
         "kunci": "11/12 liter",
         "hint": "Samakan penyebut pecahan menjadi 12 sebelum menjumlahkan pembilangnya.",
@@ -17,25 +18,27 @@
         ]
       },
       {
-        "tanya": "Kotak kargo roket berbentuk balok berukuran panjang 12 dm, lebar 5 dm, dan tinggi 4 dm. Berapa dm3 volume kotak kargo tersebut?",
+        "tanya": "Kotak kargo roket berbentuk balok berukuran panjang 12 dm, lebar 5 dm, dan tinggi 4 dm. Berapa dm³ volume kotak kargo tersebut?",
         "opsi": [
-          "120 dm3",
-          "240 dm3",
-          "210 dm3"
+          "120 dm³",
+          "210 dm³",
+          "240 dm³",
+          "270 dm³"
         ],
-        "kunci": "240 dm3",
+        "kunci": "240 dm³",
         "hint": "Volume balok diperoleh dengan mengalikan panjang, lebar, dan tingginya.",
         "langkah": [
           "V = 12 x 5 x 4.",
-          "60 x 4 = 240 dm3."
+          "60 x 4 = 240 dm³."
         ]
       },
       {
         "tanya": "Pesawat ulang-alik melaju 360 km dalam waktu 3 jam dengan kecepatan konstan. Berapa km/jam kecepatan pesawat tersebut?",
         "opsi": [
-          "90 km/jam",
+          "132 km/jam",
+          "120 km/jam",
           "108 km/jam",
-          "120 km/jam"
+          "90 km/jam"
         ],
         "kunci": "120 km/jam",
         "hint": "Gunakan rumus kecepatan sama dengan jarak dibagi waktu tempuh.",
@@ -48,8 +51,9 @@
         "tanya": "Stasiun orbit mencatat persediaan 250.480 gram oksigen cadangan. Angka 5 pada bilangan tersebut menempati nilai tempat apa?",
         "opsi": [
           "Puluh ribuan",
+          "Ribuan",
           "Ratus ribuan",
-          "Ribuan"
+          "Sudut lurus"
         ],
         "kunci": "Puluh ribuan",
         "hint": "Hitung posisi angka 5 mulai dari satuan di paling kanan.",
@@ -61,9 +65,10 @@
       {
         "tanya": "Dari 40 paket ransum astronot, sebanyak 25% berupa makanan hangat. Berapa paket makanan hangat yang dibawa Koko?",
         "opsi": [
-          "15 paket",
+          "8 paket",
           "10 paket",
-          "8 paket"
+          "15 paket",
+          "17 paket"
         ],
         "kunci": "10 paket",
         "hint": "Ingat bahwa 25% setara dengan pecahan seperempat (1/4).",
@@ -81,8 +86,9 @@
         "tanya": "Di perpustakaan planet tertulis kalimat: 'Koko adalah bintang lapangan saat latihan navigasi.' Majas perbandingan langsung tanpa kata 'seperti' itu disebut apa?",
         "opsi": [
           "Hiperbola",
-          "Personifikasi",
-          "Metafora"
+          "Repetisi",
+          "Metafora",
+          "Personifikasi"
         ],
         "kunci": "Metafora",
         "hint": "Bintang lapangan mengiaskan seseorang yang sangat menonjol kemampuannya.",
@@ -96,7 +102,8 @@
         "opsi": [
           "Kalimat majemuk setara perlawanan",
           "Kalimat majemuk setara pemilihan",
-          "Kalimat tunggal"
+          "Kalimat tunggal",
+          "Kalimat majemuk setara penambahan"
         ],
         "kunci": "Kalimat majemuk setara perlawanan",
         "hint": "Perhatikan kata hubung 'sedangkan' yang membandingkan dua kegiatan berbeda.",
@@ -109,10 +116,11 @@
         "tanya": "Pada buku panduan orbit terdapat akronim 'Rudal' yang berasal dari 'peluru kendali'. Apa perbedaan akronim dengan singkatan seperti 'SD'?",
         "opsi": [
           "Akronim hanya boleh ditulis huruf kapital semua",
-          "Akronim dilafalkan seperti satu kata utuh, sedangkan singkatan dieja per huruf",
-          "Singkatan selalu berasal dari bahasa asing"
+          "Menampilkan iklan mainan terbaru",
+          "Singkatan selalu berasal dari bahasa asing",
+          "Akronim dilafalkan seperti satu kata utuh"
         ],
-        "kunci": "Akronim dilafalkan seperti satu kata utuh, sedangkan singkatan dieja per huruf",
+        "kunci": "Akronim dilafalkan seperti satu kata utuh",
         "hint": "Coba ucapkan 'rudal' dibandingkan mengeja huruf 'S-D'.",
         "langkah": [
           "Akronim menggabungkan suku kata atau huruf hingga membentuk kata baru yang bisa dilafalkan.",
@@ -122,9 +130,10 @@
       {
         "tanya": "Kata sifat 'sabar' jika diberi imbuhan 'pe-' menjadi sebutan bagi orang yang memiliki sifat sabar. Bentuk baku katanya adalah apa?",
         "opsi": [
-          "Pensabar",
+          "Mengsabar",
+          "Penyabar",
           "Pesabar",
-          "Penyabar"
+          "Pensabar"
         ],
         "kunci": "Penyabar",
         "hint": "Huruf 's' di awal kata dasar luluh menjadi 'ny' saat bertemu awalan pe-.",
@@ -136,8 +145,9 @@
       {
         "tanya": "Bacalah: 'Mesin roket bekerja dengan memancarkan gas panas ke bawah sehingga badan roket terdorong ke atas.' Teks yang menjelaskan proses terjadinya suatu fenomena itu termasuk teks apa?",
         "opsi": [
-          "Teks eksplanasi",
+          "Biodata pengirim",
           "Teks fabel",
+          "Teks eksplanasi",
           "Teks pantun"
         ],
         "kunci": "Teks eksplanasi",
@@ -156,8 +166,9 @@
         "tanya": "Yesterday Koko visited the Planet Library and met a friendly visitor. Which past tense verb completes: 'We ... about stars last night'?",
         "opsi": [
           "talk",
-          "talked",
-          "talking"
+          "talks",
+          "talking",
+          "talked"
         ],
         "kunci": "talked",
         "hint": "Keterangan waktu 'last night' memerlukan kata kerja bentuk kedua (Verb 2).",
@@ -169,9 +180,10 @@
       {
         "tanya": "Koko looks at three rockets: Rocket A is fast, Rocket B is faster, and Rocket C is the fastest. What does 'the fastest' mean?",
         "opsi": [
+          "Yang paling cepat",
           "Sama cepatnya",
           "Lebih cepat sedikit",
-          "Yang paling cepat"
+          "Yang paling lemah"
         ],
         "kunci": "Yang paling cepat",
         "hint": "Bentuk superlative dengan 'the' dan akhiran '-est' menyatakan tingkat paling tinggi.",
@@ -183,9 +195,10 @@
       {
         "tanya": "The galactic friend plans a trip tomorrow: 'I ... visit Earth next week.' Which auxiliary shows a future plan?",
         "opsi": [
-          "will",
+          "were",
           "did",
-          "was"
+          "was",
+          "will"
         ],
         "kunci": "will",
         "hint": "Keterangan waktu 'next week' menunjukkan rencana masa depan.",
@@ -197,11 +210,12 @@
       {
         "tanya": "Read Koko's space postcard: 'Dear Zora, I arrived safely on Mars yesterday. The red dust looks amazing!' When did Koko arrive on Mars?",
         "opsi": [
-          "Next Monday",
-          "Yesterday (kemarin)",
-          "Every morning"
+          "Yesterday",
+          "Every morning",
+          "Build",
+          "Next Monday"
         ],
-        "kunci": "Yesterday (kemarin)",
+        "kunci": "Yesterday",
         "hint": "Cari keterangan waktu lampau pada kalimat pertama kartu pos.",
         "langkah": [
           "Kalimat menyatakan 'arrived safely on Mars yesterday'.",
@@ -212,6 +226,7 @@
         "tanya": "An alien guest looks tired after a long flight. Which English advice using 'should' is most caring?",
         "opsi": [
           "You should throw away your map.",
+          "You should remove all wheels from Bip.",
           "You should jump on the control panel.",
           "You should take a rest and drink warm water."
         ],
@@ -230,8 +245,9 @@
       {
         "tanya": "Di Planet Sains, Koko melihat cahaya dari bintang masuk ke mata lalu difokuskan ke bagian belakang bola mata tempat bayangan jatuh. Bagian mata penangkap bayangan itu disebut apa?",
         "opsi": [
-          "Retina",
           "Kelopak mata",
+          "Kornea",
+          "Retina",
           "Alis mata"
         ],
         "kunci": "Retina",
@@ -244,9 +260,10 @@
       {
         "tanya": "Bagian mata yang mengatur besar kecilnya pupil sehingga jumlah cahaya yang masuk tidak menyilaukan disebut apa?",
         "opsi": [
-          "Bulu mata",
           "Iris",
-          "Kelenjar air mata"
+          "Kelenjar air mata",
+          "Pupil",
+          "Bulu mata"
         ],
         "kunci": "Iris",
         "hint": "Bagian berwarna (cokelat, hitam, atau biru) yang mengelilingi lubang hitam pupil.",
@@ -258,6 +275,7 @@
       {
         "tanya": "Saat astronot bernapas di dalam kabin roket, udara masuk melalui hidung menuju tenggorokan (trakea), bronkus, hingga kantong udara kecil di paru-paru tempat pertukaran oksigen. Kantong kecil itu disebut apa?",
         "opsi": [
+          "Paru-paru",
           "Lambung",
           "Kerongkongan",
           "Alveolus"
@@ -273,8 +291,9 @@
         "tanya": "Pada percobaan laboratorium, Koko menyorotkan cahaya putih senter melewati prisma kaca sehingga terurai menjadi warna merah hingga ungu. Peristiwa penguraian cahaya putih ini disebut apa?",
         "opsi": [
           "Dispersi cahaya",
+          "Konduksi panas",
           "Pemantulan baur",
-          "Konduksi panas"
+          "Ungu, nila, biru"
         ],
         "kunci": "Dispersi cahaya",
         "hint": "Proses fisika yang sama dengan terbentuknya pelangi oleh titik air hujan.",
@@ -286,6 +305,7 @@
       {
         "tanya": "Koko menguji kecepatan rambat bunyi di tiga medium: besi, air, dan udara. Di medium manakah bunyi merambat paling cepat?",
         "opsi": [
+          "Klip kertas meleleh",
           "Gas (udara)",
           "Benda padat (besi)",
           "Ruang hampa"
@@ -307,6 +327,7 @@
         "opsi": [
           "Pramuka",
           "Koperasi Desa",
+          "Karang Taruna",
           "BPUPKI"
         ],
         "kunci": "BPUPKI",
@@ -320,8 +341,9 @@
         "tanya": "Setelah sidang BPUPKI, dibentuk Panitia Sembilan yang menghasilkan rumusan dasar negara tertanggal 22 Juni 1945. Dokumen bersejarah itu dikenal dengan nama apa?",
         "opsi": [
           "Piagam Jakarta",
-          "Sumpah Palapa",
-          "Perjanjian Linggarjati"
+          "Teks Proklamasi",
+          "Perjanjian Linggarjati",
+          "Sumpah Palapa"
         ],
         "kunci": "Piagam Jakarta",
         "hint": "Disebut juga Jakarta Charter, cikal bakal Pembukaan UUD 1945.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Para pendiri bangsa rela menyepakati perubahan rumusan sila pertama pada 18 Agustus 1945 demi menjaga persatuan seluruh wilayah Indonesia. Sikap teladan apakah yang mereka tunjukkan?",
         "opsi": [
-          "Memaksakan kehendak kelompok sendiri",
-          "Lapang dada, toleransi, dan mengutamakan persatuan bangsa",
-          "Menunda kemerdekaan selama sepuluh tahun"
+          "Menunda kemerdekaan selama sepuluh tahun",
+          "Lapang dada, toleransi",
+          "Memihak konflik antarnegara",
+          "Memaksakan kehendak kelompok sendiri"
         ],
-        "kunci": "Lapang dada, toleransi, dan mengutamakan persatuan bangsa",
+        "kunci": "Lapang dada, toleransi",
         "hint": "Kepentingan persatuan seluruh rakyat ditempatkan di atas kepentingan golongan.",
         "langkah": [
           "Kelapangan hati tokoh-tokoh bangsa melahirkan rumusan 'Ketuhanan Yang Maha Esa'.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Di Planet Harmoni, tim Koko meneladani semangat musyawarah para pendiri bangsa saat memilih proyek kelas. Jika voting terpaksa dilakukan setelah musyawarah buntu, bagaimana syarat agar tetap adil?",
         "opsi": [
-          "Yang kalah boleh membatalkan kegiatan",
+          "Menyalahkan teman saat waktu hampir habis",
+          "Setiap anggota memiliki satu suara setara",
           "Ketua boleh menghitung suaranya sepuluh kali lipat",
-          "Setiap anggota memiliki satu suara setara dan semua menerima hasilnya dengan ikhlas"
+          "Yang kalah boleh membatalkan kegiatan"
         ],
-        "kunci": "Setiap anggota memiliki satu suara setara dan semua menerima hasilnya dengan ikhlas",
+        "kunci": "Setiap anggota memiliki satu suara setara",
         "hint": "Prinsip kesetaraan hak suara menjaga keadilan dalam pengambilan keputusan.",
         "langkah": [
           "Pemungutan suara yang jujur dan setara menjadi jalan keluar demokratis saat mufakat sulit dicapai.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Sebagai siswa kelas 5, bagaimana cara mengamalkan semangat gotong royong dan persatuan dari sila ketiga Pancasila di lingkungan sekolah?",
         "opsi": [
-          "Bekerja sama dalam piket, menghargai teman beda latar belakang, dan menjaga nama baik sekolah",
-          "Membentuk kelompok eksklusif yang menjauhi teman lain",
-          "Hanya membantu teman yang rumahnya berdekatan"
+          "Karena pekerjaan ditunda menunggu orang dari kota lain",
+          "Hanya membantu teman yang rumahnya berdekatan",
+          "Bekerja sama dalam piket, menghargai teman beda latar belakang",
+          "Membentuk kelompok eksklusif yang menjauhi teman lain"
         ],
-        "kunci": "Bekerja sama dalam piket, menghargai teman beda latar belakang, dan menjaga nama baik sekolah",
+        "kunci": "Bekerja sama dalam piket, menghargai teman beda latar belakang",
         "hint": "Persatuan diwujudkan melalui kebersamaan tanpa membeda-bedakan.",
         "langkah": [
           "Sikap terbuka dan peduli memperkuat kerukunan seluruh warga sekolah.",

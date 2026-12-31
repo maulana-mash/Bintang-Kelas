@@ -5,8 +5,9 @@
       {
         "tanya": "Di Peti Ombak, rasionalkan penyebut bentuk akar koordinat layar: 10 / akar(5).",
         "opsi": [
-          "5 akar(2)",
           "5 akar(5)",
+          "5 akar(2)",
+          "(-14, 10)",
           "2 akar(5)"
         ],
         "kunci": "2 akar(5)",
@@ -17,25 +18,27 @@
         ]
       },
       {
-        "tanya": "Sebuah pelampung mercusuar terdiri atas gabungan tabung (jari-jari 7 dm, tinggi 10 dm) dan setengah bola di atasnya (pi = 22/7). Berapa dm3 volume total bagian tabung saja ditambah 1/2 bola?",
+        "tanya": "Sebuah pelampung mercusuar terdiri atas gabungan tabung (jari-jari 7 dm, tinggi 10 dm) dan setengah bola di atasnya (pi = 22/7). Berapa dm³ volume total bagian tabung saja ditambah 1/2 bola?",
         "opsi": [
-          "2.258,67 dm3",
-          "1.540 dm3",
-          "2.977,33 dm3"
+          "1.540 dm³",
+          "2.258,67 dm³",
+          "2.977,33 dm³",
+          "3695,99 dm³"
         ],
-        "kunci": "2.258,67 dm3",
-        "hint": "Volume tabung = 1.540 dm3; volume 1/2 bola = (2/3) x (22/7) x 343 = 718,67 dm3; jumlahkan keduanya.",
+        "kunci": "2.258,67 dm³",
+        "hint": "Volume tabung = 1.540 dm³; volume 1/2 bola = (2/3) x (22/7) x 343 = 718,67 dm³; jumlahkan keduanya.",
         "langkah": [
-          "V tabung = (22/7) x 49 x 10 = 1.540 dm3.",
-          "V setengah bola = (2/3) x 22 x 49 = 2.156 : 3 = 718,67 dm3; total = 2.258,67 dm3."
+          "V tabung = (22/7) x 49 x 10 = 1.540 dm³.",
+          "V setengah bola = (2/3) x 22 x 49 = 2.156 : 3 = 718,67 dm³; total = 2.258,67 dm³."
         ]
       },
       {
         "tanya": "Pada sebuah segitiga navigasi ABC, garis DE sejajar alas BC dengan AD = 4 cm, DB = 6 cm, dan DE = 8 cm. Dengan kesebangunan, berapa cm panjang alas BC?",
         "opsi": [
           "12 cm",
+          "16 cm",
           "20 cm",
-          "16 cm"
+          "24 cm"
         ],
         "kunci": "20 cm",
         "hint": "AD / AB = DE / BC dengan AB = AD + DB = 4 + 6 = 10 cm, jadi 4 / 10 = 8 / BC.",
@@ -47,8 +50,9 @@
       {
         "tanya": "Akar-akar persamaan kuadrat laju arus x^2 - 5x - 14 = 0 adalah berapa?",
         "opsi": [
-          "x = 7 atau x = 2",
           "x = -7 atau x = 2",
+          "x^2 - 8x + 15 = 0",
+          "x = 7 atau x = 2",
           "x = 7 atau x = -2"
         ],
         "kunci": "x = 7 atau x = -2",
@@ -63,7 +67,8 @@
         "opsi": [
           "(3, -2)",
           "(12, -8)",
-          "(-3, 2)"
+          "(-3, 2)",
+          "(−3, −2)"
         ],
         "kunci": "(3, -2)",
         "hint": "Kalikan kedua koordinat dengan faktor skala 1/2.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Di Pos Botol ditemukan teks diskusi tentang pembangunan pelabuhan besar dekat kampung nelayan tradisional. Mengapa penulis harus mewawancarai pihak pengembang sekaligus perwakilan nelayan?",
         "opsi": [
-          "Agar hanya pihak pengembang yang bicara",
-          "Agar argumen pro dan kontra tersaji berimbang berdasarkan fakta nyata dari pihak terkait",
-          "Agar tulisan tidak perlu kesimpulan"
+          "Agar argumen pro dan kontra tersaji berimbang",
+          "Pekerja tidak perlu diberi pelatihan apa pun",
+          "Agar tulisan tidak perlu kesimpulan",
+          "Agar hanya pihak pengembang yang bicara"
         ],
-        "kunci": "Agar argumen pro dan kontra tersaji berimbang berdasarkan fakta nyata dari pihak terkait",
+        "kunci": "Agar argumen pro dan kontra tersaji berimbang",
         "hint": "Keseimbangan narasumber (cover both sides) adalah etika jurnalistik dan teks diskusi.",
         "langkah": [
           "Mendengar semua pihak mengungkap manfaat ekonomi sekaligus kebutuhan perlindungan nelayan.",
@@ -94,9 +100,10 @@
       {
         "tanya": "Bacalah kalimat laporan percobaan daya apung: 'Bola plastisin padat tenggelam di air, sebaliknya plastisin yang dibentuk cekung seperti perahu mampu mengapung.' Kata hubung 'sebaliknya' berfungsi untuk apa?",
         "opsi": [
-          "Mengawali salam pembuka",
           "Menambahkan nama alat baru",
-          "Mengontraskan dua hasil perlakuan berbeda secara tegas"
+          "Mengawali salam pembuka",
+          "Mengontraskan dua hasil perlakuan berbeda secara tegas",
+          "Membuat laporan tampak penuh warna saja"
         ],
         "kunci": "Mengontraskan dua hasil perlakuan berbeda secara tegas",
         "hint": "Membandingkan bentuk padat (tenggelam) dengan bentuk berongga cekung (mengapung).",
@@ -108,11 +115,12 @@
       {
         "tanya": "Pada teks rekon faktual pelayaran bersejarah kapal Pinisi Nusantara melintasi samudra menuju pameran maritim internasional, unsur penting yang membuat tulisan informatif adalah apa?",
         "opsi": [
-          "Urutan tanggal rute pelayaran, tantangan nyata di laut, dan pencapaian diplomasi maritimnya",
+          "Pola acak tanpa penyebutan tahun",
           "Percakapan khayalan dengan ikan duyung",
-          "Daftar harga tiket bioskop"
+          "Daftar harga tiket bioskop",
+          "Urutan tanggal rute pelayaran"
         ],
-        "kunci": "Urutan tanggal rute pelayaran, tantangan nyata di laut, dan pencapaian diplomasi maritimnya",
+        "kunci": "Urutan tanggal rute pelayaran",
         "hint": "Rekon faktual mencatat kejadian nyata secara kronologis dan akurat.",
         "langkah": [
           "Fakta rute, tantangan cuaca, dan misi budaya menumbuhkan kebanggaan maritim pembaca.",
@@ -122,9 +130,10 @@
       {
         "tanya": "Bacalah paragraf ini: 'Mercusuar lama di tanjung itu hampir roboh diterjang ombak. Akhirnya, warga pesisir bersama petugas bahari merenovasinya menjadi menara aktif sekaligus museum.' Kata 'Akhirnya,' menjaga kohesi apa?",
         "opsi": [
-          "Hubungan pilihan dua barang",
           "Kohesi urutan kronologis menuju penyelesaian peristiwa",
-          "Definisi istilah fisika"
+          "Huruf kapital pada awal paragraf",
+          "Definisi istilah fisika",
+          "Hubungan pilihan dua barang"
         ],
         "kunci": "Kohesi urutan kronologis menuju penyelesaian peristiwa",
         "hint": "Konjungsi antarkalimat penanda tahap penutup rangkaian kejadian.",
@@ -136,9 +145,10 @@
       {
         "tanya": "Dalam menyunting teks prosedur infografik 'Evakuasi Darurat di Kapal Feri', manakah kalimat yang paling efektif, lugas, dan bebas kata mubazir?",
         "opsi": [
-          "Pelampung warna jingga disimpan rapi di bawah kursi penumpang.",
           "Harap sekalian semua penumpang tetap tenang lalu kemudian pakai pelampungnya serta ikut jalur.",
-          "Tetap tenang, kenakan pelampung, dan ikuti jalur hijau menuju titik kumpul dek atas."
+          "Ukur panjang ruangan mengunakan meteran lalu, bagi hasilnya dengan skala.",
+          "Tetap tenang, kenakan pelampung, dan ikuti jalur hijau menuju titik kumpul dek atas.",
+          "Pelampung warna jingga disimpan rapi di bawah kursi penumpang."
         ],
         "kunci": "Tetap tenang, kenakan pelampung, dan ikuti jalur hijau menuju titik kumpul dek atas.",
         "hint": "Saat darurat, kalimat prosedur harus pendek, langsung ke aksi, dan mudah dipindai mata dalam sedetik.",
@@ -155,11 +165,12 @@
       {
         "tanya": "Read this report text: 'Lighthouses emit strong light signals for maritime navigation. Modern lighthouses are often powered by solar panels and automated sensors.' How are modern ones often powered?",
         "opsi": [
-          "By solar panels and automated sensors",
           "By burning wooden sails",
+          "By solar panels",
+          "Greeting salutation",
           "By hand-held candles only"
         ],
-        "kunci": "By solar panels and automated sensors",
+        "kunci": "By solar panels",
         "hint": "Baca kalimat kedua yang memakai bentuk pasif 'are often powered by...'.",
         "langkah": [
           "Emit = memancarkan, automated sensors = sensor otomatis.",
@@ -169,9 +180,10 @@
       {
         "tanya": "Complete the Second Conditional sentence: 'If our sailboat had an electric backup engine, we ... easily cross the bay even without wind.'",
         "opsi": [
+          "did",
+          "could",
           "will",
-          "would",
-          "did"
+          "would"
         ],
         "kunci": "would",
         "hint": "Klausa If memakai Verb 2 ('had'), sehingga induk kalimatnya memakai 'would + V1'.",
@@ -183,9 +195,10 @@
       {
         "tanya": "Complete the Present Perfect sentence: 'Captain Koko ... sailed across three seas since he started his adventure.'",
         "opsi": [
-          "was",
+          "has",
           "have",
-          "has"
+          "was",
+          "had"
         ],
         "kunci": "has",
         "hint": "Subjek tunggal ('Captain Koko') + 'since he started' memakai 'has + Verb 3'.",
@@ -197,11 +210,12 @@
       {
         "tanya": "Read the folk tale sentence: 'By the time the storm calmed down, the brave sailors had already tied every sail securely.' What did the sailors finish BEFORE the storm calmed down?",
         "opsi": [
-          "Tying every sail securely (mengikat semua layar dengan aman)",
+          "Flying back to the city",
           "Leaving the harbor",
+          "Tying every sail securely",
           "Selling their ship"
         ],
-        "kunci": "Tying every sail securely (mengikat semua layar dengan aman)",
+        "kunci": "Tying every sail securely",
         "hint": "Past Perfect ('had already tied') selalu tuntas lebih dulu sebelum aksi Simple Past ('calmed down').",
         "langkah": [
           "Securely = dengan aman/kuat.",
@@ -211,11 +225,12 @@
       {
         "tanya": "Ara says, 'I hope our maritime museum project gets selected for the provincial exhibition!' Choose the warmest English reply expressing wish/support.",
         "opsi": [
+          "Boats float on water.",
+          "Fingers crossed! I truly hope it gets selected.",
           "I forgot where the museum is.",
-          "Fingers crossed! I truly hope it gets selected because you all worked tirelessly.",
-          "Boats float on water."
+          "I went to the island last year."
         ],
-        "kunci": "Fingers crossed! I truly hope it gets selected because you all worked tirelessly.",
+        "kunci": "Fingers crossed! I truly hope it gets selected.",
         "hint": "'Fingers crossed!' adalah ungkapan akrab berharap keberuntungan dan keberhasilan.",
         "langkah": [
           "Tirelessly = tanpa kenal lelah.",
@@ -228,25 +243,27 @@
     "key": "G-v19-bajak-sains-9",
     "soal": [
       {
-        "tanya": "Di Layar Ungu, kapal kayu bermassa total 2.000 kg (berat 20.000 N) mengapung stabil di permukaan air laut (massa jenis 1.000 kg/m3, g = 10 m/s2). Menurut Hukum Archimedes, berapa m3 volume lambung kapal yang tercelup di bawah permukaan air?",
+        "tanya": "Di Layar Ungu, kapal kayu bermassa total 2.000 kg (berat 20.000 N) mengapung stabil di permukaan air laut (massa jenis 1.000 kg/m³, g = 10 m/s2). Menurut Hukum Archimedes, berapa m³ volume lambung kapal yang tercelup di bawah permukaan air?",
         "opsi": [
-          "0,5 m3",
-          "20 m3",
-          "2 m3"
+          "0,5 m³",
+          "2 m³",
+          "3,5 m³",
+          "5 m³"
         ],
-        "kunci": "2 m3",
+        "kunci": "2 m³",
         "hint": "Saat mengapung, gaya apung sama dengan berat kapal (rho x g x V tercelup = W): 10.000 x V = 20.000.",
         "langkah": [
           "1.000 x 10 x V tercelup = 20.000.",
-          "V tercelup = 20.000 : 10.000 = 2 m3."
+          "V tercelup = 20.000 : 10.000 = 2 m³."
         ]
       },
       {
         "tanya": "Lampu sorot Mercusuar Rubi memiliki hambatan 40 ohm dan dihubungkan ke tegangan 200 volt. Berapa ampere kuat arus yang mengalir pada lampu mercusuar itu?",
         "opsi": [
+          "11 A",
+          "8 A",
           "5 A",
-          "0,2 A",
-          "8 A"
+          "0,2 A"
         ],
         "kunci": "5 A",
         "hint": "Gunakan Hukum Ohm I = V : R = 200 : 40.",
@@ -259,10 +276,11 @@
         "tanya": "Pada sistem pengaman korosi lambung kapal baja di air laut asin, teknisi menempelkan balok logam seng (Zn) atau magnesium (Mg) di lambung kapal agar logam itu yang lebih dulu teroksidasi melindungi baja. Metode ini disebut apa?",
         "opsi": [
           "Reaksi fotosintesis",
-          "Perlindungan katodik (anoda korban)",
-          "Penyaringan filtrasi"
+          "Filtrasi biasa",
+          "Penyaringan filtrasi",
+          "Perlindungan katodik"
         ],
-        "kunci": "Perlindungan katodik (anoda korban)",
+        "kunci": "Perlindungan katodik",
         "hint": "Logam yang lebih mudah bereaksi (Zn/Mg) 'berkorban' berkarat lebih dulu sehingga besi lambung kapal awet.",
         "langkah": [
           "Perlindungan katodik adalah aplikasi elektrokimia nyata di dunia teknik perkapalan dan pipa bawah laut.",
@@ -272,11 +290,12 @@
       {
         "tanya": "Di anjungan kapal terdapat generator listrik darurat dan motor listrik penarik jangkar. Apa perbedaan utama perubahan energi pada generator dibanding motor listrik?",
         "opsi": [
-          "Generator dan motor sama-sama tidak memakai magnet",
           "Keduanya mengubah cahaya menjadi panas saja",
-          "Generator mengubah gerak jadi listrik, sedangkan motor listrik mengubah listrik jadi gerak"
+          "Generator dan motor sama-sama tidak memakai magnet",
+          "Perubahan fisika yang hilang jika ditiup",
+          "Generator mengubah gerak jadi listrik"
         ],
-        "kunci": "Generator mengubah gerak jadi listrik, sedangkan motor listrik mengubah listrik jadi gerak",
+        "kunci": "Generator mengubah gerak jadi listrik",
         "hint": "Generator memakai induksi elektromagnetik (Faraday), sedangkan motor memanfaatkan gaya Lorentz pada kawat berarus dalam medan magnet.",
         "langkah": [
           "Generator dan motor listrik bekerja berkebalikan namun sama-sama mengandalkan hubungan listrik dan magnet.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Di pelabuhan, alat pengukur tekanan udara (barometer) menunjukkan tekanan udara turun mendadak di bawah 1 atm (76 cmHg). Apa makna meteorologis penurunan tekanan udara mendadak tersebut bagi pelaut?",
         "opsi": [
-          "Tanda potensi datangnya angin kencang atau badai sehingga pelayaran perlu diwaspadai",
+          "Tanda potensi datangnya angin kencang atau badai",
+          "Tanda gravitasi Bumi mengurangi",
           "Tanda air laut akan membeku",
-          "Tanda gravitasi Bumi menghilang"
+          "Agar jendela bisa dibuka di atas awan"
         ],
-        "kunci": "Tanda potensi datangnya angin kencang atau badai sehingga pelayaran perlu diwaspadai",
+        "kunci": "Tanda potensi datangnya angin kencang atau badai",
         "hint": "Udara selalu mengalir kencang dari daerah bertekanan tinggi menuju pusat tekanan rendah (siklon/badai).",
         "langkah": [
           "Barometer adalah alat pemantau tekanan gas atmosfer yang sangat penting dalam navigasi cuaca maritim.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Indonesia berhasil memperjuangkan konsep Negara Kepulauan (Archipelagic State) hingga diakui resmi dunia dalam Konvensi Hukum Laut PBB (UNCLOS 1982). Apa manfaat hukum internasional terbesar dari pengakuan tersebut?",
         "opsi": [
+          "Kedaulatan perairan antarpulau",
           "Kapal negara lain bebas mengambil ikan di perairan kita",
-          "Kedaulatan perairan antarpulau serta hak ZEE 200 mil laut Indonesia diakui hukum dunia",
+          "Membiarkan pencemaran limbah di pantai",
           "Luas wilayah Indonesia menyusut separuh"
         ],
-        "kunci": "Kedaulatan perairan antarpulau serta hak ZEE 200 mil laut Indonesia diakui hukum dunia",
+        "kunci": "Kedaulatan perairan antarpulau",
         "hint": "Keberhasilan diplomasi maritim Indonesia sejak Deklarasi Djuanda 1957 hingga UNCLOS 1982.",
         "langkah": [
           "UNCLOS 1982 memberi hak berdaulat bagi Indonesia mengelola kekayaan perikanan dan energi di ZEE untuk kemakmuran rakyat.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Di Dermaga Kembar, warga nelayan ikut melaporkan kapal asing ilegal yang masuk tanpa izin ke aparat Bakamla dan TNI AL. Bentuk kerja sama rakyat dan TNI-Polri dalam pertahanan negara Indonesia dikenal sebagai sistem apa?",
         "opsi": [
-          "Sistem pemerintahan daerah",
           "Sistem pasar bebas",
-          "Sishankamrata (Sistem Pertahanan dan Keamanan Rakyat Semesta)"
+          "Sishankamrata",
+          "Individualisme",
+          "Sistem pemerintahan daerah"
         ],
-        "kunci": "Sishankamrata (Sistem Pertahanan dan Keamanan Rakyat Semesta)",
+        "kunci": "Sishankamrata",
         "hint": "Diatur dalam Pasal 30 ayat (2) UUD NRI 1945 dengan TNI dan Polri sebagai kekuatan utama dan rakyat sebagai kekuatan pendukung.",
         "langkah": [
           "Sishankamrata menyatukan seluruh potensi bangsa menjaga kedaulatan darat, laut, dan udara NKRI.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Pembukaan UUD NRI 1945 alinea pertama menegaskan bahwa 'penjajahan di atas dunia harus dihapuskan, karena tidak sesuai dengan perikemanusiaan dan perikeadilan'. Sikap politik luar negeri Indonesia yang mencerminkan alinea ini adalah apa?",
         "opsi": [
-          "Mendukung kemerdekaan bangsa-bangsa terjajah dan menolak segala bentuk penindasan antarnegara",
           "Ikut menjajah wilayah negara kecil",
-          "Acuh tak acuh terhadap pelanggaran kemanusiaan global"
+          "Menyerahkan pulau terluar tanpa penjagaan",
+          "Acuh tak acuh terhadap pelanggaran kemanusiaan global",
+          "Mendukung kemerdekaan bangsa-bangsa terjajah"
         ],
-        "kunci": "Mendukung kemerdekaan bangsa-bangsa terjajah dan menolak segala bentuk penindasan antarnegara",
+        "kunci": "Mendukung kemerdekaan bangsa-bangsa terjajah",
         "hint": "Landasan moral perjuangan diplomasi Indonesia di PBB dan GNB sejak 1945.",
         "langkah": [
           "Indonesia konsisten mendukung kemerdekaan bangsa yang masih terjajah serta misi kemanusiaan internasional.",
@@ -347,9 +370,10 @@
       {
         "tanya": "Apabila suatu peraturan di bawah Undang-Undang (misalnya Peraturan Menteri tentang tarif pelabuhan) dianggap bertentangan dengan Undang-Undang Pelayaran, warga dapat mengajukan uji materi ke lembaga apa?",
         "opsi": [
-          "Mahkamah Konstitusi (MK)",
           "Mahkamah Agung (MA)",
-          "Komisi Pemilihan Umum (KPU)"
+          "Dewan Perwakilan Daerah",
+          "Komisi Pemilihan Umum (KPU)",
+          "Mahkamah Konstitusi (MK)"
         ],
         "kunci": "Mahkamah Agung (MA)",
         "hint": "Bedakan: MK menguji UU terhadap UUD 1945; sedangkan lembaga peradilan tertinggi ini menguji peraturan di bawah UU terhadap UU.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Sebagai bangsa maritim di jalur perdagangan dunia (Selat Malaka, Selat Sunda, Selat Lombok), bagaimana cara pelajar SMP ikut memperkuat posisi Indonesia sebagai Poros Maritim Dunia di masa depan?",
         "opsi": [
+          "Menyerahkan seluruh kerja sosial hanya kepada orang tua",
           "Melupakan sejarah kejayaan maritim Nusantara",
-          "Menganggap laut hanya tempat membuang sampah",
-          "Belajar sains kelautan, teknik perkapalan, bahasa asing, serta menjaga laut tetap bersih"
+          "Belajar sains kelautan, teknik perkapalan, bahasa asing",
+          "Menganggap laut hanya tempat membuang sampah"
         ],
-        "kunci": "Belajar sains kelautan, teknik perkapalan, bahasa asing, serta menjaga laut tetap bersih",
+        "kunci": "Belajar sains kelautan, teknik perkapalan, bahasa asing",
         "hint": "Kualitas generasi muda menentukan daya saing maritim Indonesia di abad ke-21.",
         "langkah": [
           "Penguasaan IPTEK maritim dan karakter Pancasila membawa manfaat besar bagi ekonomi dan kedaulatan bangsa.",

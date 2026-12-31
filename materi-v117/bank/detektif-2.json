@@ -5,9 +5,9 @@
       {
         "tanya": "Kasus Jejak Angka: Kode gembok terdiri dari 2 angka. Puluhannya 4 dan jumlah kedua angkanya 9. Berapa kode gembok itu?",
         "opsi": [
-          "54",
+          "45",
           "49",
-          "45"
+          "54"
         ],
         "kunci": "45",
         "hint": "Cari angka satuan yang jika ditambah 4 hasilnya 9.",
@@ -19,8 +19,8 @@
       {
         "tanya": "Catatan penjaga: Piala masih terlihat pukul 08.00, lalu diketahui hilang 2 jam 30 menit sesudahnya. Pukul berapa piala hilang?",
         "opsi": [
-          "Pukul 10.30",
           "Pukul 09.30",
+          "Pukul 10.30",
           "Pukul 11.00"
         ],
         "kunci": "Pukul 10.30",
@@ -33,9 +33,9 @@
       {
         "tanya": "Lupi menemukan petunjuk di loker 5, 10, 15, dan 20. Di nomor loker berapa petunjuk kelima disembunyikan?",
         "opsi": [
-          "Loker 22",
           "Loker 25",
-          "Loker 30"
+          "Loker 30",
+          "Loker 22"
         ],
         "kunci": "Loker 25",
         "hint": "Tambahkan 5 pada nomor loker keempat (20).",
@@ -48,8 +48,8 @@
         "tanya": "Di gudang detektif ada 3 kotak identik dengan berat total 18 kg. Berapa kg berat 1 kotak saja?",
         "opsi": [
           "5 kg",
-          "9 kg",
-          "6 kg"
+          "6 kg",
+          "9 kg"
         ],
         "kunci": "6 kg",
         "hint": "Bagilah 18 dengan 3.",
@@ -61,8 +61,8 @@
       {
         "tanya": "Teka-teki angka: Aku berada di antara 25 dan 30, dan aku hasil perkalian 4. Bilangan berapakah aku?",
         "opsi": [
-          "28",
           "26",
+          "28",
           "29"
         ],
         "kunci": "28",
@@ -81,8 +81,8 @@
         "tanya": "Pesan Rahasia: Aku terbuka lebar saat hujan turun untuk melindungimu, dan aku dilipat ramping saat cuaca cerah. Benda apakah aku?",
         "opsi": [
           "Sepatu bot",
-          "Payung",
-          "Selimut"
+          "Selimut",
+          "Payung"
         ],
         "kunci": "Payung",
         "hint": "Pikirkan benda yang bisa dibuka-lipat dan melindungi kepala dari hujan.",
@@ -95,8 +95,8 @@
         "tanya": "Catatan saksi: Bima tiba sebelum Rara, sedangkan Tono tiba sesudah Rara. Siapakah yang datang paling awal?",
         "opsi": [
           "Rara",
-          "Tono",
-          "Bima"
+          "Bima",
+          "Tono"
         ],
         "kunci": "Bima",
         "hint": "Urutkan dari yang paling dulu: Bima → Rara → Tono.",
@@ -109,8 +109,8 @@
         "tanya": "Sandi surat rahasia: Ambil huruf pertama tiap kata pada kalimat 'Taman Ada Mawar Asri Nyaman'. Kata apa yang terbentuk?",
         "opsi": [
           "TAMAN",
-          "MAWAR",
-          "TANAM"
+          "TANAM",
+          "MAWAR"
         ],
         "kunci": "TAMAN",
         "hint": "Ambil huruf awal: T - A - M - A - N.",
@@ -122,11 +122,11 @@
       {
         "tanya": "Mana bagian dari pernyataan saksi 'Aku melihat pelangi matahari di tengah malam gelap' yang janggal?",
         "opsi": [
+          "Malam hari langit tampak gelap",
           "Pelangi memiliki banyak warna",
-          "Pelangi matahari tidak muncul di tengah malam gelap",
-          "Malam hari langit tampak gelap"
+          "Pelangi matahari tidak muncul"
         ],
-        "kunci": "Pelangi matahari tidak muncul di tengah malam gelap",
+        "kunci": "Pelangi matahari tidak muncul",
         "hint": "Ingat syarat utama terbentuknya pelangi adalah cahaya matahari dan titik hujan.",
         "langkah": [
           "Di tengah malam tidak ada cahaya matahari langsung di langit.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Teka-teki lokasi: Di dalamku berjejer rapi banyak rak buku dan anak-anak membaca dengan tenang. Tempat apakah aku?",
         "opsi": [
-          "Stadion bola",
           "Pasar ikan",
-          "Perpustakaan"
+          "Perpustakaan",
+          "Stadion bola"
         ],
         "kunci": "Perpustakaan",
         "hint": "Cari ruangan khusus meminjam dan membaca buku.",
@@ -155,9 +155,9 @@
       {
         "tanya": "English Case Clue: 'You come here to read and borrow books quietly.' Tempat apakah ini?",
         "opsi": [
-          "Library",
+          "Playground",
           "Kitchen",
-          "Playground"
+          "Library"
         ],
         "kunci": "Library",
         "hint": "Cari kata bahasa Inggris untuk perpustakaan.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Read the clues: 'Dina is taller than Edo. Sari is shorter than Edo.' Who is the tallest?",
         "opsi": [
+          "Sari",
           "Edo",
-          "Dina",
-          "Sari"
+          "Dina"
         ],
         "kunci": "Dina",
         "hint": "Order them from tallest to shortest: Dina, then Edo, then Sari.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Ruang Sidik Riddle: 'I have a face and two hands, yet I cannot clap. I tell you the time.' What am I?",
         "opsi": [
-          "A rabbit",
+          "A clock",
           "A bicycle",
-          "A clock"
+          "A rabbit"
         ],
         "kunci": "A clock",
         "hint": "'Hands' on this object are the hour and minute hands.",
@@ -198,8 +198,8 @@
         "tanya": "Code puzzle: Take the first letter of each word 'Big Owl Xylophone'. What English word appears?",
         "opsi": [
           "BOX",
-          "BOY",
-          "FOX"
+          "FOX",
+          "BOY"
         ],
         "kunci": "BOX",
         "hint": "Combine B + O + X.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Clue observation: 'Rani wore a raincoat and the street was full of puddles.' What was the weather like?",
         "opsi": [
+          "Snowy",
           "Sunny and dry",
-          "Rainy",
-          "Snowy"
+          "Rainy"
         ],
         "kunci": "Rainy",
         "hint": "Raincoat and puddles indicate falling rain.",
@@ -231,8 +231,8 @@
         "tanya": "Bukti Ruang Sidik: Potongan kawat logam berwarna kemerahan ditemukan di dekat brankas, tetapi tidak menempel pada magnet. Logam apakah itu?",
         "opsi": [
           "Besi murni",
-          "Baja karbon",
-          "Tembaga"
+          "Tembaga",
+          "Baja karbon"
         ],
         "kunci": "Tembaga",
         "hint": "Ingat percobaan Lab Magnet: logam kemerahan penghantar listrik yang non-magnetis.",
@@ -244,11 +244,11 @@
       {
         "tanya": "Kasus Mati Lampu: Dua lampu di lorong disusun seri. Saat satu bohlam dicabut, lampu kedua langsung ikut padam. Mengapa?",
         "opsi": [
-          "Pada rangkaian seri hanya ada satu jalur arus sehingga jalur terputus",
+          "Pada rangkaian seri hanya ada satu jalur arus",
           "Baterainya langsung hilang",
           "Lampu kedua berubah warna"
         ],
-        "kunci": "Pada rangkaian seri hanya ada satu jalur arus sehingga jalur terputus",
+        "kunci": "Pada rangkaian seri hanya ada satu jalur arus",
         "hint": "Rangkaian seri mengalirkan arus melewati satu lintasan tunggal.",
         "langkah": [
           "Melepas satu lampu memutus seluruh aliran listrik.",
@@ -259,8 +259,8 @@
         "tanya": "Gelas bukti tertutup rapat berisi air es, tetapi bagian luarnya basah. Dari mana asal titik air di dinding luar gelas itu?",
         "opsi": [
           "Air menembus kaca padat",
-          "Uap air di udara sekitar mengembun terkena dinding gelas dingin",
-          "Es melompat keluar tutup"
+          "Es melompat keluar tutup",
+          "Uap air di udara sekitar mengembun terkena dinding gelas dingin"
         ],
         "kunci": "Uap air di udara sekitar mengembun terkena dinding gelas dingin",
         "hint": "Udara di sekitar kita mengandung uap air tak terlihat.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Di cermin datar ruang kasus, tangan kanan Koko terlihat seperti tangan kiri bayangan. Sifat cahaya apakah yang bekerja pada cermin?",
         "opsi": [
-          "Penyerapan bunyi",
           "Penguapan air",
-          "Pemantulan cahaya"
+          "Pemantulan cahaya",
+          "Penyerapan bunyi"
         ],
         "kunci": "Pemantulan cahaya",
         "hint": "Cermin memantulkan berkas cahaya secara teratur.",
@@ -286,9 +286,9 @@
       {
         "tanya": "Petunjuk bahan bukti: Benda ini keras, tembus pandang, tidak ditarik magnet, dan mudah pecah jika jatuh. Bahan apakah itu?",
         "opsi": [
-          "Kaca",
           "Karet penghapus",
-          "Kain katun"
+          "Kain katun",
+          "Kaca"
         ],
         "kunci": "Kaca",
         "hint": "Cocokkan keempat ciri: bening, keras, non-magnetis, mudah pecah.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Kunci lemari kelas terselip setelah jam piket. Apa sikap paling kompak dan bertanggung jawab dari regu piket?",
         "opsi": [
+          "Bekerja sama mencari",
           "Saling tunjuk dan bertengkar",
-          "Pulang diam-diam tanpa melapor",
-          "Bekerja sama mencari dengan tenang dan melapor jujur ke guru"
+          "Pulang diam-diam tanpa melapor"
         ],
-        "kunci": "Bekerja sama mencari dengan tenang dan melapor jujur ke guru",
+        "kunci": "Bekerja sama mencari",
         "hint": "Masalah bersama diselesaikan dengan tenang dan jujur.",
         "langkah": [
           "Kerja sama mempercepat pencarian dan menjaga kerukunan.",
@@ -348,10 +348,10 @@
         "tanya": "Dalam lomba teka-teki kelas, mengapa mengintip kunci jawaban merupakan sikap yang harus ditolak?",
         "opsi": [
           "Karena terlalu mudah dilakukan",
-          "Tidak jujur dan merugikan tim lain yang berusaha sungguh-sungguh",
-          "Agar lomba cepat berakhir"
+          "Agar lomba cepat berakhir",
+          "Tidak jujur"
         ],
-        "kunci": "Tidak jujur dan merugikan tim lain yang berusaha sungguh-sungguh",
+        "kunci": "Tidak jujur",
         "hint": "Kemenangan sejati diraih dengan usaha sendiri dan kejujuran.",
         "langkah": [
           "Kecurangan merusak sportivitas dan membuat kita tidak benar-benar belajar.",
@@ -362,8 +362,8 @@
         "tanya": "Jika menemukan kotak pensil teman tertinggal di taman saat bel pulang, tindakan terbaikmu adalah apa?",
         "opsi": [
           "Membiarkannya kehujanan",
-          "Mengambil isi pulpennya saja",
-          "Mengamankannya dan menitipkan ke guru piket atau mengembalikannya langsung"
+          "Mengamankannya dan menitipkan ke guru piket atau mengembalikannya langsung",
+          "Mengambil isi pulpennya saja"
         ],
         "kunci": "Mengamankannya dan menitipkan ke guru piket atau mengembalikannya langsung",
         "hint": "Menjaga barang teman yang tertinggal adalah wujud kepedulian.",

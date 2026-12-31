@@ -5,9 +5,10 @@
       {
         "tanya": "Brankas Logika terkunci persamaan x² − 9x + 20 = 0. Dua angka akar persamaan yang membuka brankas adalah berapa?",
         "opsi": [
-          "4 dan 5",
+          "3 dan 6",
           "2 dan 10",
-          "3 dan 6"
+          "{2, 6}",
+          "4 dan 5"
         ],
         "kunci": "4 dan 5",
         "hint": "Cari dua bilangan yang jumlahnya 9 dan hasil kalinya 20.",
@@ -21,7 +22,8 @@
         "opsi": [
           "150 cm",
           "160 cm",
-          "175 cm"
+          "175 cm",
+          "185 cm"
         ],
         "kunci": "160 cm",
         "hint": "Gunakan perbandingan kesebangunan: tinggi / 200 = 120 / 150.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Sebuah brankas memakai pin 2 huruf BERBEDA dari himpunan {K, O, L, P} (urutan diperhatikan, misal KO ≠ OK). Berapa total kemungkinan pin?",
         "opsi": [
+          "20 susunan",
           "16 susunan",
-          "6 susunan",
-          "12 susunan"
+          "12 susunan",
+          "6 susunan"
         ],
         "kunci": "12 susunan",
         "hint": "Pilihan huruf pertama = 4, huruf kedua (tanpa ulang) = 3; kalikan 4 × 3.",
@@ -47,9 +50,10 @@
       {
         "tanya": "Di kantong bukti ada 3 kunci emas dan 2 kunci perak. Jika diambil 1 kunci, dicatat lalu dikembalikan, kemudian diambil lagi, berapa peluang keduanya emas?",
         "opsi": [
-          "9/25",
+          "6/25",
           "3/10",
-          "6/25"
+          "9/26",
+          "9/25"
         ],
         "kunci": "9/25",
         "hint": "Karena dikembalikan, kejadian saling bebas: P = (3/5) × (3/5).",
@@ -61,9 +65,10 @@
       {
         "tanya": "Teka-Teki Alibi Mobil: Jarak pergi 60 km ditempuh dalam 1 jam, lalu pulang 60 km ditempuh dalam 2 jam. Berapa kecepatan rata-rata seluruh perjalanan?",
         "opsi": [
-          "45 km/jam",
           "40 km/jam",
-          "50 km/jam"
+          "45 km/jam",
+          "50 km/jam",
+          "55 km/jam"
         ],
         "kunci": "40 km/jam",
         "hint": "Kecepatan rata-rata = Total jarak ÷ Total waktu (bukan rata-rata 60 dan 30!).",
@@ -81,10 +86,11 @@
         "tanya": "Dalam model argumen Toulmin, jika Klaim menyebut 'B tidak mungkin memanjat pagar' dengan Bukti 'kaki B digips dan pagar setinggi 3 meter', fungsi penalaran (warrant) adalah apa?",
         "opsi": [
           "Mengubah topik ke warna pagar",
+          "Menceritakan dongeng binatang",
           "Menambahkan nama saksi palsu",
-          "Menghubungkan bukti fisik gips kaki dengan ketidakmungkinan memanjat pagar tinggi"
+          "Menghubungkan bukti fisik gips kaki"
         ],
-        "kunci": "Menghubungkan bukti fisik gips kaki dengan ketidakmungkinan memanjat pagar tinggi",
+        "kunci": "Menghubungkan bukti fisik gips kaki",
         "hint": "Warrant menjelaskan alasan logis mengapa bukti benar-benar mendukung klaim.",
         "langkah": [
           "Kaki yang digips membatasi gerak memanjat pagar 3 meter sehingga klaim kuat.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Menyimpulkan 'seluruh siswa kelas 9 tidak disiplin' hanya dari 2 siswa yang lupa mengembalikan buku termasuk kekeliruan logika apa?",
         "opsi": [
-          "Generalisasi tergesa-gesa (hasty generalization)",
+          "Generalisasi tergesa-gesa",
           "Silogisme deduktif valid",
+          "Deduksi matematika murni",
           "Analisis statistik representatif"
         ],
-        "kunci": "Generalisasi tergesa-gesa (hasty generalization)",
+        "kunci": "Generalisasi tergesa-gesa",
         "hint": "Sampel terlalu kecil tidak boleh digeneralisasikan untuk menghakimi seluruh kelompok.",
         "langkah": [
           "Penalaran adil membutuhkan data representatif dan tidak menyamaratakan.",
@@ -109,10 +116,11 @@
         "tanya": "Lupi memeriksa surat perjanjian bukti bertanggal '30 Februari 2026' dan langsung tahu surat itu bermasalah. Mengapa?",
         "opsi": [
           "Tahun 2026 tidak memiliki bulan Februari",
-          "Bulan Februari hanya memiliki 28 atau 29 hari, tidak pernah ada tanggal 30 Februari",
+          "Tidak perlu mencantumkan tanggal surat",
+          "Bulan Februari hanya memiliki 28 atau 29 hari",
           "Tanggal harus ditulis angka Romawi"
         ],
-        "kunci": "Bulan Februari hanya memiliki 28 atau 29 hari, tidak pernah ada tanggal 30 Februari",
+        "kunci": "Bulan Februari hanya memiliki 28 atau 29 hari",
         "hint": "Ketelitian mengecek detail kalender langsung membongkar pemalsuan dokumen.",
         "langkah": [
           "Februari 2026 hanya sampai tanggal 28.",
@@ -123,10 +131,11 @@
         "tanya": "Data menunjukkan penjualan es krim dan jumlah perenang sama-sama naik di bulan panas. Simpulan ilmiah paling tepat adalah apa?",
         "opsi": [
           "Makan es krim langsung memaksa orang pergi berenang",
+          "Keduanya berkorelasi",
           "Berenang menciptakan es krim di toko",
-          "Keduanya berkorelasi karena dipengaruhi faktor ketiga yang sama, yaitu cuaca panas"
+          "Tujuan percobaan"
         ],
-        "kunci": "Keduanya berkorelasi karena dipengaruhi faktor ketiga yang sama, yaitu cuaca panas",
+        "kunci": "Keduanya berkorelasi",
         "hint": "Korelasi (naik bersama) tidak otomatis berarti yang satu menyebabkan yang lain.",
         "langkah": [
           "Variabel perancu (suhu udara panas) menjelaskan kedua tren secara logis.",
@@ -136,9 +145,10 @@
       {
         "tanya": "Susunan bagian laporan penyelidikan ilmiah yang paling sistematis dan objektif adalah apa?",
         "opsi": [
-          "Latar belakang kasus → metode & pengumpulan bukti → analisis fakta → simpulan berbasis bukti",
+          "Layanan kantin kapal ini paling nyaman di Jawa Timur",
           "Simpulan tuduhan dulu → baru mencari alasan yang cocok saja",
-          "Opini pribadi → gosip → penutup"
+          "Opini pribadi → gosip → penutup",
+          "Latar belakang kasus → metode & pengumpulan bukti → analisis fakta → simpulan berbasis bukti"
         ],
         "kunci": "Latar belakang kasus → metode & pengumpulan bukti → analisis fakta → simpulan berbasis bukti",
         "hint": "Laporan objektif membangun kesimpulan dari bukti, bukan mencari bukti demi membenarkan prasangka.",
@@ -155,11 +165,12 @@
       {
         "tanya": "Logic Masterpiece: Three boxes ('Apples', 'Oranges', 'Mixed') ALL have WRONG labels. You pick 1 fruit from the 'Mixed' box and get an Apple. What is truly inside the box labeled 'Oranges'?",
         "opsi": [
+          "Apples only",
           "Oranges only",
-          "Mixed (campuran)",
-          "Apples only"
+          "Mixed",
+          "Membeku"
         ],
-        "kunci": "Mixed (campuran)",
+        "kunci": "Mixed",
         "hint": "Since 'Mixed' is mislabeled and gave an Apple, 'Mixed' MUST be pure Apples! Now 'Oranges' cannot be Oranges and cannot be Apples...",
         "langkah": [
           "If 'Mixed' = Apples, then 'Oranges' cannot be Oranges (mislabeled) or Apples (already taken), so 'Oranges' MUST be Mixed!",
@@ -169,9 +180,10 @@
       {
         "tanya": "Read the sentence: 'Although ice cream sales and sunburns rise together in summer, eating ice cream does not cause sunburn.' What fallacy is explained?",
         "opsi": [
-          "Menyangkal bahwa musim panas itu hangat",
           "Melarang penjualan es krim",
-          "Menganggap korelasi sebagai hubungan sebab-akibat"
+          "Menggoreng ubi dalam banyak minyak",
+          "Menganggap korelasi sebagai hubungan sebab-akibat",
+          "Menyangkal bahwa musim panas itu hangat"
         ],
         "kunci": "Menganggap korelasi sebagai hubungan sebab-akibat",
         "hint": "Two trends moving together share a common third cause (hot sunny weather).",
@@ -183,9 +195,10 @@
       {
         "tanya": "Technical Report: 'The security circuit stopped because excessive current melted the safety fuse.' What is the purpose of a fuse (sekering)?",
         "opsi": [
-          "Memutus arus berlebih secara otomatis untuk mencegah kerusakan atau kebakaran",
           "Menaikkan arus listrik hingga tak terbatas",
-          "Menyimpan gambar kamera pengawas"
+          "Menyimpan gambar kamera pengawas",
+          "Because hydroponic plants never need water",
+          "Memutus arus berlebih secara otomatis untuk mencegah kerusakan atau kebakaran"
         ],
         "kunci": "Memutus arus berlebih secara otomatis untuk mencegah kerusakan atau kebakaran",
         "hint": "A fuse is a deliberate weak link that melts safely during overload/short circuit.",
@@ -199,7 +212,8 @@
         "opsi": [
           "The person who opened the safe must knowing the code.",
           "The person who opened the safe must have known the secret code.",
-          "The person who opened the safe might to know the code."
+          "The person who opened the safe might to know the code.",
+          "The emergency radio are checked every six hours."
         ],
         "kunci": "The person who opened the safe must have known the secret code.",
         "hint": "Strong past deduction uses 'must have + past participle (known)'.",
@@ -211,11 +225,12 @@
       {
         "tanya": "When fact-checking a viral science claim in English, which source is generally the most trustworthy?",
         "opsi": [
+          "A peer-reviewed science journal",
+          "To persuade readers to buy tickets",
           "An anonymous post with no references and all-caps shouting",
-          "A random comment promising instant miracles",
-          "A peer-reviewed science journal or official university/research institution page"
+          "A random comment promising instant miracles"
         ],
-        "kunci": "A peer-reviewed science journal or official university/research institution page",
+        "kunci": "A peer-reviewed science journal",
         "hint": "Credible sources cite verifiable data, authors, and institutional review.",
         "langkah": [
           "Fact-checking protects against misinformation.",
@@ -230,8 +245,9 @@
       {
         "tanya": "Lab Forensik Listrik: Alarm berhambatan 6 Ω dihubungkan ke baterai 12 V dengan sekering batas 3 A. Berapa arus yang mengalir dan apakah sekering putus?",
         "opsi": [
-          "Arus 2 A, sehingga sekering TIDAK putus",
           "Arus 6 A, sehingga sekering langsung putus",
+          "Arus 2 A, sehingga sekering TIDAK putus",
+          "Kereta melaju dua kali lebih cepat ke depan",
           "Arus 0,5 A, sehingga baterai terbakar"
         ],
         "kunci": "Arus 2 A, sehingga sekering TIDAK putus",
@@ -244,9 +260,10 @@
       {
         "tanya": "Teknologi forensik modern memanfaatkan profil DNA karena urutan basa DNA hampir unik pada setiap individu (kecuali kembar identik). Di organel mana DNA utama sel manusia tersimpan?",
         "opsi": [
+          "Vakuola tumbuhan",
+          "Penyaringan pasir",
           "Dinding sel selulosa",
-          "Inti sel (nukleus)",
-          "Vakuola tumbuhan"
+          "Inti sel (nukleus)"
         ],
         "kunci": "Inti sel (nukleus)",
         "hint": "Nukleus menyimpan kromosom yang tersusun atas DNA pembawa informasi genetik.",
@@ -258,9 +275,10 @@
       {
         "tanya": "Lab Forensik Kimia: Suatu gas tak berwarna dari botol reaksi dialirkan ke air kapur jernih sehingga air kapur berubah keruh putih. Gas apakah itu?",
         "opsi": [
-          "Oksigen murni (O₂)",
           "Nitrogen (N₂)",
-          "Karbon dioksida (CO₂)"
+          "Tembaga (8,9 g/cm³)",
+          "Karbon dioksida (CO₂)",
+          "Oksigen murni (O₂)"
         ],
         "kunci": "Karbon dioksida (CO₂)",
         "hint": "Uji air kapur adalah uji klasik untuk mendeteksi gas CO₂.",
@@ -272,9 +290,10 @@
       {
         "tanya": "Kunci brankas elektrik memanfaatkan kumparan kawat berarus yang melilit inti besi lunak sehingga menarik selot saat arus menyala dan melepasnya saat arus mati. Prinsip ini disebut apa?",
         "opsi": [
+          "Fotosintesis",
           "Elektromagnet",
-          "Magnet permanen alami",
-          "Fotosintesis"
+          "Efek fermentasi",
+          "Magnet permanen alami"
         ],
         "kunci": "Elektromagnet",
         "hint": "Arus listrik menghasilkan medan magnet di sekitar kumparan (percobaan Oersted).",
@@ -287,10 +306,11 @@
         "tanya": "Saat membersihkan tumpahan cairan asam ringan di meja lab menggunakan basa lemah, reaksi antara asam dan basa tersebut disebut reaksi netralisasi yang menghasilkan apa?",
         "opsi": [
           "Logam besi dan api",
-          "Garam dan air (serta gas CO₂ jika memakai bikarbonat)",
+          "Fermentasi tape",
+          "Garam dan air",
           "Minyak bumi murni"
         ],
-        "kunci": "Garam dan air (serta gas CO₂ jika memakai bikarbonat)",
+        "kunci": "Garam dan air",
         "hint": "Reaksi netralisasi mengembalikan pH larutan mendekati netral (pH 7).",
         "langkah": [
           "Asam + basa → garam + air.",
@@ -306,10 +326,11 @@
         "tanya": "Di era AI, rekaman suara atau video palsu (deepfake) bisa dipakai menyebarkan fitnah. Langkah paling tepat saat menerima video sensasional yang mencurigakan adalah apa?",
         "opsi": [
           "Langsung percaya karena ada videonya",
-          "Membuat video palsu balasan",
-          "Memverifikasi ke sumber berita resmi/cek fakta dan tidak ikut menyebarkan sebelum terbukti benar"
+          "Melupakan sejarah maritim daerah lain",
+          "Memverifikasi ke sumber berita resmi fakta",
+          "Membuat video palsu balasan"
         ],
-        "kunci": "Memverifikasi ke sumber berita resmi/cek fakta dan tidak ikut menyebarkan sebelum terbukti benar",
+        "kunci": "Memverifikasi ke sumber berita resmi fakta",
         "hint": "Bukti digital kini mudah dimanipulasi sehingga verifikasi silang makin penting.",
         "langkah": [
           "Sikap kritis dan etis menjaga ruang publik tetap sehat dan adil.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Saat mencatat laporan keuangan kegiatan OSIS, terdapat selisih lebih Rp50.000 uang kembalian. Tindakan berintegritas yang tepat adalah apa?",
         "opsi": [
-          "Mencatatnya jujur dan mengembalikannya ke kas panitia disertai bukti nota",
+          "Membuang nota belanjanya",
+          "Mengabaikan pelajaran sekolah",
           "Menyimpannya pribadi karena tidak ada yang sadar",
-          "Membuang nota belanjanya"
+          "Mencatatnya jujur"
         ],
-        "kunci": "Mencatatnya jujur dan mengembalikannya ke kas panitia disertai bukti nota",
+        "kunci": "Mencatatnya jujur",
         "hint": "Budaya antikorupsi dibangun dari kejujuran hal kecil dan transparansi pencatatan.",
         "langkah": [
           "Mengembalikan dana ke kas menjaga amanah seluruh siswa.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Mengapa praktik menyebarkan data pribadi orang lain di internet tanpa izin (doxing) bertentangan dengan hukum dan nilai kemanusiaan?",
         "opsi": [
+          "Menulis komentar mengejek di unggahan itu",
+          "Mengancam keselamatan, melanggar hak privasi",
           "Karena membuat internet lebih lambat saja",
-          "Mengancam keselamatan, melanggar hak privasi, dan membuka peluang perundungan atau kejahatan",
           "Diperbolehkan jika sedang berbeda pendapat"
         ],
-        "kunci": "Mengancam keselamatan, melanggar hak privasi, dan membuka peluang perundungan atau kejahatan",
+        "kunci": "Mengancam keselamatan, melanggar hak privasi",
         "hint": "Setiap warga berhak atas rasa aman dan perlindungan data pribadinya.",
         "langkah": [
           "Perbedaan pendapat harus diselesaikan dengan argumen santun, bukan menyerang data pribadi.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Dalam diskusi publik, mengapa membantah ide dengan data valid jauh lebih bermartabat daripada menyerang pribadi lawan bicara?",
         "opsi": [
-          "Karena menyerang pribadi membuat diskusi lebih cepat bubar",
+          "Menghormati martabat manusia",
+          "Mempersulit pelajar pergi ke sekolah",
           "Supaya data tidak perlu dicari",
-          "Menghormati martabat manusia sekaligus membantu forum menemukan solusi paling benar"
+          "Karena menyerang pribadi membuat diskusi lebih cepat bubar"
         ],
-        "kunci": "Menghormati martabat manusia sekaligus membantu forum menemukan solusi paling benar",
+        "kunci": "Menghormati martabat manusia",
         "hint": "Bantah gagasannya secara logis, bukan merendahkan orangnya.",
         "langkah": [
           "Budaya diskusi sehat adalah fondasi demokrasi yang dewasa.",
@@ -361,6 +385,7 @@
       {
         "tanya": "Pendekatan penyelesaian masalah siswa di sekolah yang berfokus pada mengakui kekeliruan, memperbaiki dampak, dan mendidik agar tidak terulang disebut apa?",
         "opsi": [
+          "Menimbulkan perpecahan antarkelas",
           "Keadilan restoratif (pemulihan)",
           "Hukuman balas dendam tanpa pembinaan",
           "Pembiaran tanpa tanggung jawab"

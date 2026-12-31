@@ -20,8 +20,8 @@
         "tanya": "Penjaga desa wisata menata 35 bendera merah putih dan 28 bendera hias warna-warni di halaman Rumah Gadang. Berapa jumlah semua bendera itu?",
         "opsi": [
           "53 bendera",
-          "65 bendera",
-          "63 bendera"
+          "63 bendera",
+          "65 bendera"
         ],
         "kunci": "63 bendera",
         "hint": "Jumlahkan satuan 5 + 8 = 13 lalu simpan 1 ke puluhan.",
@@ -33,8 +33,8 @@
       {
         "tanya": "Seorang pengrajin memiliki 20 helai kain songket yang akan disimpan sama banyak ke dalam 4 lemari kayu. Berapa helai kain di tiap lemari?",
         "opsi": [
-          "5 helai",
           "4 helai",
+          "5 helai",
           "6 helai"
         ],
         "kunci": "5 helai",
@@ -47,9 +47,9 @@
       {
         "tanya": "Panjang teras Rumah Gadang adalah 9 meter, sedangkan panjang lumbung padi di depannya adalah 3 meter. Berapa meter selisih panjang keduanya?",
         "opsi": [
-          "12 meter",
+          "5 meter",
           "6 meter",
-          "5 meter"
+          "12 meter"
         ],
         "kunci": "6 meter",
         "hint": "Selisih dicari dengan mengurangkan ukuran lebih panjang dengan yang lebih pendek.",
@@ -62,8 +62,8 @@
         "tanya": "Di pasar kerajinan dekat Rumah Gadang, harga 1 gantungan kunci miniatur gonjong adalah Rp2.000. Jika Koko membeli 3 buah, berapa uang yang harus dibayar?",
         "opsi": [
           "Rp5.000",
-          "Rp8.000",
-          "Rp6.000"
+          "Rp6.000",
+          "Rp8.000"
         ],
         "kunci": "Rp6.000",
         "hint": "Jumlahkan Rp2.000 sebanyak tiga kali.",
@@ -80,11 +80,11 @@
       {
         "tanya": "Bacalah teks singkat ini: 'Kedua ujung atap Tongkonan melengkung tinggi mirip perahu. Di bawah lantainya berdiri tiang-tiang kayu yang kuat.' Apa isi utama bacaan tersebut?",
         "opsi": [
-          "Ciri bentuk atap dan tiang penyangga rumah adat Tongkonan",
           "Cara memasak nasi goreng di dapur",
-          "Jadwal keberangkatan kapal laut"
+          "Jadwal keberangkatan kapal laut",
+          "Ciri bentuk atap"
         ],
-        "kunci": "Ciri bentuk atap dan tiang penyangga rumah adat Tongkonan",
+        "kunci": "Ciri bentuk atap",
         "hint": "Perhatikan benda dan bagian-bagian yang digambarkan dalam kedua kalimat.",
         "langkah": [
           "Kalimat pertama menggambarkan atap Tongkonan dan kalimat kedua menggambarkan tiangnya.",
@@ -95,10 +95,10 @@
         "tanya": "Pada kalimat 'Tiang kayu menopang lantai Tongkonan.', apa arti kata 'menopang'?",
         "opsi": [
           "Mendorong jatuh ke samping",
-          "Menyangga dari bawah agar tidak roboh",
+          "Menyangga dari bawah",
           "Menutupi dari atas"
         ],
-        "kunci": "Menyangga dari bawah agar tidak roboh",
+        "kunci": "Menyangga dari bawah",
         "hint": "Bayangkan tugas kaki meja atau tiang rumah di bawah lantai.",
         "langkah": [
           "Menopang berarti menyokong atau menyangga beban dari bawah.",
@@ -122,8 +122,8 @@
       {
         "tanya": "Pilih kata tanya yang tepat untuk melengkapi kalimat: '... bentuk atap rumah adat Tongkonan?' jika jawabannya 'melengkung mirip perahu'.",
         "opsi": [
-          "Bagaimana",
           "Siapa",
+          "Bagaimana",
           "Kapan"
         ],
         "kunci": "Bagaimana",
@@ -136,9 +136,9 @@
       {
         "tanya": "Lantai rumah Tongkonan berada tinggi di atas tanah. Kata yang berlawanan makna dengan 'di atas' adalah apa?",
         "opsi": [
-          "Di samping",
           "Di bawah",
-          "Di depan"
+          "Di depan",
+          "Di samping"
         ],
         "kunci": "Di bawah",
         "hint": "Kebalikan arah vertikal dari atas.",
@@ -155,8 +155,8 @@
       {
         "tanya": "Read this description: 'Honai has a round wooden wall and a thick grass roof.' What material is the roof made of?",
         "opsi": [
-          "Iron (besi)",
           "Glass (kaca)",
+          "Iron (besi)",
           "Grass (jerami atau rumput kering)"
         ],
         "kunci": "Grass (jerami atau rumput kering)",
@@ -183,8 +183,8 @@
       {
         "tanya": "Complete the sentence about Honai: 'People feel ... inside the Honai when the night is cold.'",
         "opsi": [
-          "wet",
           "warm",
+          "wet",
           "angry"
         ],
         "kunci": "warm",
@@ -211,9 +211,9 @@
       {
         "tanya": "A friend asks, 'Is the wall of Honai square or round?' Based on the facts, which answer is right?",
         "opsi": [
-          "It is round.",
+          "It has no wall.",
           "It is square.",
-          "It has no wall."
+          "It is round."
         ],
         "kunci": "It is round.",
         "hint": "Ingat bentuk dinding kayu Honai yang melingkar.",
@@ -230,11 +230,11 @@
       {
         "tanya": "Di bagian tengah rumah adat Joglo terdapat 4 tiang kayu utama yang disebut saka guru. Mengapa bahan tiang tersebut dipilih dari kayu yang keras dan padat?",
         "opsi": [
-          "Agar tiang bisa ditekuk seperti karet",
-          "Agar kuat menyangga beban atap tinggi dalam waktu lama",
-          "Agar tiang mudah terbawa angin"
+          "Agar tiang mudah terbawa angin",
+          "Agar kuat menyangga beban atap tinggi",
+          "Agar tiang bisa ditekuk seperti karet"
         ],
-        "kunci": "Agar kuat menyangga beban atap tinggi dalam waktu lama",
+        "kunci": "Agar kuat menyangga beban atap tinggi",
         "hint": "Benda keras dan kokoh mampu menahan beban berat tanpa patah.",
         "langkah": [
           "Sifat kayu jati yang padat dan keras cocok untuk menopang atap Joglo.",
@@ -259,8 +259,8 @@
         "tanya": "Genteng pada atap Joglo umumnya dibuat dari tanah liat yang dibakar hingga keras. Wujud bahan genteng tersebut adalah apa?",
         "opsi": [
           "Benda padat",
-          "Benda cair",
-          "Benda gas"
+          "Benda gas",
+          "Benda cair"
         ],
         "kunci": "Benda padat",
         "hint": "Bentuknya tetap, keras, dan tidak mengalir.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Bandingkan posisi 4 tiang saka guru yang berdiri tegak lurus ke lantai dengan tongkat yang dipasang miring longgar. Mana yang lebih kokoh menahan beban dari atas?",
         "opsi": [
-          "Tongkat yang miring dan longgar",
+          "Keduanya mudah jatuh sendiri",
           "Tiang yang berdiri tegak lurus dan tertanam rapi",
-          "Keduanya mudah jatuh sendiri"
+          "Tongkat yang miring dan longgar"
         ],
         "kunci": "Tiang yang berdiri tegak lurus dan tertanam rapi",
         "hint": "Tiang tegak menyalurkan berat langsung ke dasar lantai.",
@@ -286,11 +286,11 @@
       {
         "tanya": "Pendopo Joglo tidak berdinding penuh di sekelilingnya sehingga cahaya matahari pagi mudah masuk. Apa manfaat cahaya matahari pagi bagi rumah?",
         "opsi": [
-          "Kayu rumah berubah menjadi kaca",
           "Lantai rumah menjadi basah",
-          "Ruangan terang alami tanpa lampu dan tidak lembap"
+          "Kayu rumah berubah menjadi kaca",
+          "Ruangan terang alami"
         ],
-        "kunci": "Ruangan terang alami tanpa lampu dan tidak lembap",
+        "kunci": "Ruangan terang alami",
         "hint": "Rumah yang mendapat sinar matahari cukup terasa sehat dan hemat listrik.",
         "langkah": [
           "Cahaya matahari pagi menerangi ruangan secara alami dan mengurangi kelembapan.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Rumah Betang berdiri di atas tiang tinggi dan dihuni banyak keluarga bersama-sama. Bagaimana sikap terpuji antar-keluarga agar rumah panjang itu selalu damai?",
         "opsi": [
-          "Saling menghormati, bekerja sama, dan menjaga kebersihan ruang bersama",
           "Memasang pagar tinggi di tengah serambi agar tidak bertemu",
+          "Saling menghormati, bekerja sama",
           "Memutar suara keras saat tetangga tidur"
         ],
-        "kunci": "Saling menghormati, bekerja sama, dan menjaga kebersihan ruang bersama",
+        "kunci": "Saling menghormati, bekerja sama",
         "hint": "Kerukunan tumbuh dari sikap tenggang rasa dan gotong royong.",
         "langkah": [
           "Menghormati tetangga dan merawat fasilitas bersama menjaga keharmonisan.",
@@ -335,9 +335,9 @@
         "opsi": [
           "Menyuruhnya berhenti bercerita",
           "Menirukan logatnya untuk bahan ejekan",
-          "Mendengarkan ceritanya dengan ramah dan menghormati bahasanya"
+          "Mendengarkan ceritanya"
         ],
-        "kunci": "Mendengarkan ceritanya dengan ramah dan menghormati bahasanya",
+        "kunci": "Mendengarkan ceritanya",
         "hint": "Bahasa dan logat daerah adalah kekayaan budaya bangsa Indonesia.",
         "langkah": [
           "Tidak mengejek logat daerah menunjukkan sikap santun dan bersatu.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Koko melihat teman dari daerah lain membawa kue tradisional yang bentuknya unik saat piknik kelas. Apa ucapan paling sopan jika ingin mengenalnya?",
         "opsi": [
-          "Wah, kuenya unik sekali! Namanya kue apa dan dari daerah mana?",
-          "Kue apa itu, aneh sekali bentuknya!",
-          "Buang saja kue itu!"
+          "Wah, kuenya unik sekali! Namanya kue apa",
+          "Buang saja kue itu!",
+          "Kue apa itu, aneh sekali bentuknya!"
         ],
-        "kunci": "Wah, kuenya unik sekali! Namanya kue apa dan dari daerah mana?",
+        "kunci": "Wah, kuenya unik sekali! Namanya kue apa",
         "hint": "Rasa ingin tahu yang ramah membuat teman bangga mengenalkan budayanya.",
         "langkah": [
           "Bertanya dengan ramah menunjukkan penghargaan terhadap keberagaman kuliner.",
@@ -361,11 +361,11 @@
       {
         "tanya": "Rumah Gadang, Tongkonan, Honai, Joglo, dan Rumah Betang memiliki bentuk berbeda-beda sesuai daerahnya. Apa persamaan nilai dari semua rumah adat itu?",
         "opsi": [
+          "Semuanya tidak punya manfaat bagi warga",
           "Semuanya hanya boleh dilihat oleh satu suku saja",
-          "Semuanya merupakan kekayaan budaya bangsa Indonesia yang patut dijaga bersama",
-          "Semuanya tidak punya manfaat bagi warga"
+          "Semuanya merupakan kekayaan budaya bangsa Indonesia"
         ],
-        "kunci": "Semuanya merupakan kekayaan budaya bangsa Indonesia yang patut dijaga bersama",
+        "kunci": "Semuanya merupakan kekayaan budaya bangsa Indonesia",
         "hint": "Keberagaman budaya Nusantara adalah kebanggaan kita bersama.",
         "langkah": [
           "Setiap rumah adat menyimpan kearifan lokal yang cerdas.",

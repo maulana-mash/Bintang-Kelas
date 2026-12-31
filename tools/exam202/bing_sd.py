@@ -1,15 +1,16 @@
 # -*- coding: utf-8 -*-
 """Bahasa Inggris STS & SAS SD Kelas 3–6 (8 paket: 230 soal unik, EYD V pada pembahasan)."""
 
-def pg(tanya, kunci, distractors, langkah, stimulus=None):
+def pg(tanya, kunci, distractors, langkah, stimulus=None, n_opts=None):
     k = str(kunci)
     opts = [k]
     for d in distractors:
         ds = str(d)
         if ds != k and ds not in opts:
             opts.append(ds)
-    assert len(opts) >= 4, f"Kurang opsi: {tanya}"
-    item = {"type": "pg", "tanya": tanya, "opsi": opts[:4], "kunci": k, "langkah": list(langkah)}
+    target = n_opts if n_opts is not None else len(opts)
+    assert len(opts) >= target, f"Kurang opsi: {tanya}"
+    item = {"type": "pg", "tanya": tanya, "opsi": opts[:target], "kunci": k, "langkah": list(langkah)}
     if stimulus:
         item["stimulus"] = stimulus
     return item
@@ -21,60 +22,60 @@ def build_all():
     packs = []
     # --- KELAS 3 STS (25 soal) ---
     packs.append(pack("STS", 3, 60, "Separuh awal Semester 1 kelas 3: greetings, classroom objects, colors, numbers, food, and pronouns.", [
-        pg("A: \"Good afternoon, Ms. Dini.\" B: \"____, Budi.\"", "Good afternoon", ["Good night", "Good bye", "Thank you"], ["Balasan sapaan siang adalah 'Good afternoon'."]),
-        pg("The English word for 'penggaris' is ....", "ruler", ["eraser", "pencil", "sharpener"], ["Ruler = penggaris; eraser = penghapus."]),
-        pg("Rani: \"How are you today?\" Sinta: \"____\"", "I am fine, thank you.", ["My name is Sinta.", "I am nine years old.", "I live in Surabaya."], ["Menjawab kabar kondisi diri."]),
-        pg("Twelve plus seven equals ....", "nineteen", ["eighteen", "seventeen", "twenty"], ["12 + 7 = 19 (nineteen)."]),
-        pg("What color is a ripe banana?", "Yellow", ["Blue", "Purple", "Black"], ["Pisang matang berwarna kuning (yellow)."]),
-        pg("Choose the right pronoun: \"____ is my brother. His name is Andi.\"", "He", ["She", "It", "They"], ["'He' digunakan untuk laki-laki tunggal."]),
-        pg("Choose the right pronoun: \"____ are my classmates.\"", "They", ["He", "She", "I"], ["'They' dipakai dengan 'are' untuk orang jamak."]),
-        pg("\"Look! There ____ three cats under the chair.\"", "are", ["is", "am", "be"], ["Subjek jamak 'three cats' menggunakan 'are'."]),
-        pg("Where do you borrow books at school?", "Library", ["Canteen", "Parking lot", "Bathroom"], ["Library = perpustakaan."]),
-        pg("The opposite of 'big' is ....", "small", ["tall", "long", "heavy"], ["Big >< small."]),
-        pg("What is the English phrase for 'selamat malam sebelum tidur'?", "Good night", ["Good morning", "Good afternoon", "See you morning"], ["'Good night' diucapkan saat berpisah/hendak tidur malam."]),
-        pg("My mother cooks food in the ....", "kitchen", ["bedroom", "garage", "garden"], ["Kitchen = dapur."]),
-        pg("How many days are there in one week?", "Seven", ["Five", "Six", "Eight"], ["Ada 7 hari dalam seminggu."]),
-        pg("The day after Tuesday is ....", "Wednesday", ["Monday", "Thursday", "Sunday"], ["Tuesday (Selasa) → Wednesday (Rabu)."]),
-        pg("The day before Saturday is ....", "Friday", ["Thursday", "Sunday", "Monday"], ["Friday (Jumat) → Saturday (Sabtu)."]),
-        pg("Doni drinks a glass of ____ every morning before school.", "milk", ["chair", "shoe", "paper"], ["Milk = susu."]),
-        pg("Choose the right article: \"That is ____ elephant.\"", "an", ["a", "two", "are"], ["'Elephant' diawali bunyi vokal, gunakan 'an'."]),
-        pg("Choose the right article: \"I have ____ blue bag.\"", "a", ["an", "am", "are"], ["'Blue' diawali bunyi konsonan, gunakan 'a'."]),
-        pg("What is the meaning of \"Open your book, please\"?", "Tolong buka bukumu", ["Tolong tutup pintunya", "Silakan berdiri", "Tolong duduk"], ["Open = buka; book = buku."]),
-        pg("This tall yellow animal with brown spots eats leaves high in trees. Which animal is it?", "Giraffe", ["Rabbit", "Turtle", "Duck"], ["Giraffe = jerapah."]),
-        pg("The English word for 'lima belas' is ....", "fifteen", ["fifty", "fourteen", "five"], ["15 = fifteen; 50 = fifty."]),
-        pg("Lisa: \"Thank you for your help.\" Edo: \"____\"", "You are welcome.", ["I am sorry.", "Good morning.", "Nice to eat."], ["Balasan sopan ucapan terima kasih."]),
-        pg("We use our ____ to hear music.", "ears", ["eyes", "nose", "hands"], ["Ears = telinga."]),
-        pg("We write on the whiteboard using a ....", "marker", ["spoon", "pillow", "comb"], ["Marker = spidol."]),
-        pg("Choose the correct sentence:", "She likes apples.", ["She like apples.", "She liking apples.", "She are like apples."], ["Subjek 'She' + Verb-s pada Simple Present."]),
+        pg("A: \"Good afternoon, Ms. Dini.\" B: \"____, Budi.\"", "Good afternoon", ["Good night", "Thank you"], ["Balasan sapaan siang adalah 'Good afternoon'."]),
+        pg("The English word for 'penggaris' is ....", "ruler", ["eraser", "pencil"], ["Ruler = penggaris; eraser = penghapus."]),
+        pg("Rani: \"How are you today?\" Sinta: \"____\"", "I am fine.", ["I am nine years old.", "I live in Surabaya."], ["Menjawab kabar kondisi diri."]),
+        pg("Twelve plus seven equals ....", "nineteen", ["eighteen", "seventeen"], ["12 + 7 = 19 (nineteen)."]),
+        pg("What color is a ripe banana?", "Yellow", ["Purple", "Black"], ["Pisang matang berwarna kuning (yellow)."]),
+        pg("Choose the right pronoun: \"____ is my brother. His name is Andi.\"", "He", ["She", "It"], ["'He' digunakan untuk laki-laki tunggal."]),
+        pg("Choose the right pronoun: \"____ are my classmates.\"", "They", ["He", "She"], ["'They' dipakai dengan 'are' untuk orang jamak."]),
+        pg("\"Look! There ____ three cats under the chair.\"", "are", ["am", "be"], ["Subjek jamak 'three cats' menggunakan 'are'."]),
+        pg("Where do you borrow books at school?", "Library", ["Canteen", "Bathroom"], ["Library = perpustakaan."]),
+        pg("The opposite of 'big' is ....", "small", ["long", "heavy"], ["Big >< small."]),
+        pg("What is the English phrase for 'selamat malam sebelum tidur'?", "Good night", ["Good morning", "Good afternoon"], ["'Good night' diucapkan saat berpisah/hendak tidur malam."]),
+        pg("My mother cooks food in the ....", "kitchen", ["bedroom", "garden"], ["Kitchen = dapur."]),
+        pg("How many days are there in one week?", "Seven", ["Five", "Eight"], ["Ada 7 hari dalam seminggu."]),
+        pg("The day after Tuesday is ....", "Wednesday", ["Thursday", "Sunday"], ["Tuesday (Selasa) → Wednesday (Rabu)."]),
+        pg("The day before Saturday is ....", "Friday", ["Sunday", "Monday"], ["Friday (Jumat) → Saturday (Sabtu)."]),
+        pg("Doni drinks a glass of ____ every morning before school.", "milk", ["shoe", "paper"], ["Milk = susu."]),
+        pg("Choose the right article: \"That is ____ elephant.\"", "an", ["two", "are"], ["'Elephant' diawali bunyi vokal, gunakan 'an'."]),
+        pg("Choose the right article: \"I have ____ blue bag.\"", "a", ["an", "am"], ["'Blue' diawali bunyi konsonan, gunakan 'a'."]),
+        pg("What is the meaning of \"Open your book, please\"?", "Tolong buka bukumu", ["Tolong tutup pintunya", "Silakan berdiri"], ["Open = buka; book = buku."]),
+        pg("This tall yellow animal with brown spots eats leaves high in trees. Which animal is it?", "Giraffe", ["Rabbit", "Turtle"], ["Giraffe = jerapah."]),
+        pg("The English word for 'lima belas' is ....", "fifteen", ["fifty", "fourteen"], ["15 = fifteen; 50 = fifty."]),
+        pg("Lisa: \"Thank you for your help.\" Edo: \"____\"", "You are welcome.", ["Good morning.", "Nice to eat."], ["Balasan sopan ucapan terima kasih."]),
+        pg("We use our ____ to hear music.", "ears", ["eyes", "nose"], ["Ears = telinga."]),
+        pg("We write on the whiteboard using a ....", "marker", ["spoon", "pillow"], ["Marker = spidol."]),
+        pg("Choose the correct sentence:", "She likes apples.", ["She like apples.", "She liking apples."], ["Subjek 'She' + Verb-s pada Simple Present."]),
     ]))
 
     # --- KELAS 3 SAS (25 soal) ---
     packs.append(pack("SAS", 3, 75, "Satu semester penuh kelas 3: rooms, family, weather, clothes, preposition, and short reading.", [
-        pg("My father's brother is my ....", "uncle", ["aunt", "cousin", "grandfather"], ["Uncle = paman."]),
-        pg("My mother's sister is my ....", "aunt", ["uncle", "niece", "brother"], ["Aunt = bibi/tante."]),
-        pg("When it is raining outside, we should carry an ....", "umbrella", ["ice cream", "envelope", "eraser"], ["Umbrella = payung."]),
-        pg("The opposite of 'hot' is ....", "cold", ["warm", "sunny", "fast"], ["Hot (panas) >< cold (dingin)."]),
-        pg("The cat is sleeping ____ the box. (di dalam)", "in", ["on", "under", "between"], ["In = di dalam."]),
-        pg("The lamp hangs ____ the ceiling. (di atas/permukaan atas)", "above", ["under", "behind", "next"], ["Above = di atas tanpa menempel; on = menempel."]),
-        pg("Beni wears a ____ on his head when the sun is bright.", "hat", ["sock", "belt", "shoe"], ["Hat = topi."]),
-        pg("Which month comes right after October?", "November", ["September", "December", "August"], ["Urutan bulan: October → November."]),
-        pg("Independence Day in Indonesia is celebrated in ....", "August", ["July", "June", "January"], ["17 Agustus = August."]),
-        pg("Read: \"Maya has two rabbits. They are white and love carrots.\" What do the rabbits love?", "Carrots", ["Fish", "Meat", "Bread"], ["Tersurat pada teks: love carrots."]),
-        pg("What time is '07.00' in English?", "It is seven o'clock.", ["It is half past seven.", "It is seven ten.", "It is six o'clock."], ["Tepat pukul tujuh = seven o'clock."]),
-        pg("A place where doctors and nurses help sick people is a ....", "hospital", ["bakery", "museum", "cinema"], ["Hospital = rumah sakit."]),
-        pg("Choose the correct spelling for 'lima puluh':", "fifty", ["fivety", "fifteen", "fiftie"], ["50 = fifty."]),
-        pg("They ____ football in the yard every Sunday.", "play", ["plays", "playing", "is play"], ["Subjek 'They' memakai Verb-1 tanpa -s."]),
-        pg("Tom ____ not like spicy noodles.", "does", ["do", "is", "are"], ["Negatif Simple Present untuk He/She/It memakai 'does not'."]),
-        pg("We keep fresh vegetables cold inside the ....", "refrigerator", ["wardrobe", "bookshelf", "oven"], ["Refrigerator/fridge = kulkas."]),
-        pg("The English word for 'sepatu' is ....", "shoes", ["shirt", "skirt", "pants"], ["Shoes = sepatu."]),
-        pg("A bird uses its ____ to fly in the sky.", "wings", ["fins", "tails", "teeth"], ["Wings = sayap."]),
-        pg("A fish swims in the pond using its ....", "fins", ["wings", "ears", "fingers"], ["Fins = sirip."]),
-        pg("What is the Indonesian meaning of 'Excuse me, may I go to the toilet?'", "Permisi, bolehkah saya pergi ke toilet?", ["Selamat tinggal teman", "Saya mau makan siang", "Tutup bukumu sekarang"], ["Kalimat izin sopan di kelas."]),
-        pg("The opposite of 'clean' is ....", "dirty", ["tidy", "bright", "soft"], ["Clean >< dirty."]),
-        pg("How many months are there in a year?", "Twelve", ["Ten", "Eleven", "Seven"], ["Ada 12 bulan dalam setahun."]),
-        pg("Rearrange: 'is – name – My – Dara'.", "My name is Dara.", ["Name my is Dara.", "Is Dara my name.", "Dara name my is."], ["Kalimat perkenalan standar."]),
-        pg("Which vehicle travels on railway tracks?", "Train", ["Ship", "Airplane", "Bicycle"], ["Train = kereta api."]),
-        pg("A: \"Whose pencil is this?\" B: \"It is ____ pencil.\" (milikku)", "my", ["I", "me", "mine"], ["Possessive adjective sebelum kata benda adalah 'my'."]),
+        pg("My father's brother is my ....", "uncle", ["aunt", "cousin"], ["Uncle = paman."]),
+        pg("My mother's sister is my ....", "aunt", ["uncle", "niece"], ["Aunt = bibi/tante."]),
+        pg("When it is raining outside, we should carry an ....", "umbrella", ["ice cream", "envelope"], ["Umbrella = payung."]),
+        pg("The opposite of 'hot' is ....", "cold", ["warm", "fast"], ["Hot (panas) >< cold (dingin)."]),
+        pg("The cat is sleeping ____ the box. (di dalam)", "in", ["on", "under"], ["In = di dalam."]),
+        pg("The lamp hangs ____ the ceiling. (di atas/permukaan atas)", "above", ["under", "behind"], ["Above = di atas tanpa menempel; on = menempel."]),
+        pg("Beni wears a ____ on his head when the sun is bright.", "hat", ["belt", "shoe"], ["Hat = topi."]),
+        pg("Which month comes right after October?", "November", ["September", "December"], ["Urutan bulan: October → November."]),
+        pg("Independence Day in Indonesia is celebrated in ....", "August", ["June", "January"], ["17 Agustus = August."]),
+        pg("Read: \"Maya has two rabbits. They are white and love carrots.\" What do the rabbits love?", "Carrots", ["Meat", "Bread"], ["Tersurat pada teks: love carrots."]),
+        pg("What time is '07.00' in English?", "It is seven o'clock.", ["It is half past seven.", "It is six o'clock."], ["Tepat pukul tujuh = seven o'clock."]),
+        pg("A place where doctors and nurses help sick people is a ....", "hospital", ["museum", "cinema"], ["Hospital = rumah sakit."]),
+        pg("Choose the correct spelling for 'lima puluh':", "fifty", ["fivety", "fiftie"], ["50 = fifty."]),
+        pg("They ____ football in the yard every Sunday.", "play", ["plays", "is play"], ["Subjek 'They' memakai Verb-1 tanpa -s."]),
+        pg("Tom ____ not like spicy noodles.", "does", ["is", "are"], ["Negatif Simple Present untuk He/She/It memakai 'does not'."]),
+        pg("We keep fresh vegetables cold inside the ....", "refrigerator", ["wardrobe", "bookshelf"], ["Refrigerator/fridge = kulkas."]),
+        pg("The English word for 'sepatu' is ....", "shoes", ["skirt", "pants"], ["Shoes = sepatu."]),
+        pg("A bird uses its ____ to fly in the sky.", "wings", ["tails", "teeth"], ["Wings = sayap."]),
+        pg("A fish swims in the pond using its ....", "fins", ["wings", "ears"], ["Fins = sirip."]),
+        pg("What is the Indonesian meaning of 'Excuse me, may I go to the toilet?'", "Permisi, bolehkah saya pergi ke toilet?", ["Selamat tinggal teman", "Tutup bukumu sekarang"], ["Kalimat izin sopan di kelas."]),
+        pg("The opposite of 'clean' is ....", "dirty", ["bright", "soft"], ["Clean >< dirty."]),
+        pg("How many months are there in a year?", "Twelve", ["Eleven", "Seven"], ["Ada 12 bulan dalam setahun."]),
+        pg("Rearrange: 'is – name – My – Dara'.", "My name is Dara.", ["Is Dara my name.", "Dara name my is."], ["Kalimat perkenalan standar."]),
+        pg("Which vehicle travels on railway tracks?", "Train", ["Ship", "Bicycle"], ["Train = kereta api."]),
+        pg("A: \"Whose pencil is this?\" B: \"It is ____ pencil.\" (milikku)", "my", ["me", "mine"], ["Possessive adjective sebelum kata benda adalah 'my'."]),
     ]))
 
     # --- KELAS 4 STS (25 soal) ---
@@ -160,7 +161,7 @@ def build_all():
         pg("How ____ is that blue jacket? It is Rp120.000.", "much", ["many", "long", "tall"], ["Menanyakan harga memakai 'How much'."]),
         pg("My sister is wearing a red ____ and white trousers.", "blouse", ["sock", "helmet", "boots"], ["Blouse = blus/kemeja."]),
         pg("The phrase 'a bar of soap' means ....", "sebatang sabun", ["sebotol sampo", "sepasang handuk", "segelas air"], ["Bar = batangan."]),
-        pg("The phrase 'a loaf of bread' means ....", "sepotong besar/sebuah roti tawar utuh", ["sebotol susu", "sekantong gula", "sebutir telur"], ["Unit hitung roti tawar utuh."]),
+        pg("The phrase 'a loaf of bread' means ....", "sepotong besar roti tawar utuh", ["sebotol susu", "sekantong gula", "sebutir telur"], ["Unit hitung roti tawar utuh."]),
         pg("Which adverb means 'sering'?", "often", ["never", "rarely", "seldom"], ["Always (selalu) > often (sering) > sometimes > rarely > never."]),
         pg("Which adverb means 'tidak pernah'?", "never", ["usually", "often", "always"], ["0% frekuensi."]),
         pg("He ____ gets up late because he sets an alarm at 05.00.", "never", ["always", "usually", "often"], ["Logika kalimat dengan alarm pukul 05.00."]),
@@ -170,7 +171,7 @@ def build_all():
         pg("Dika ____ already finished his homework.", "has", ["have", "is", "are"], ["Present Perfect untuk subjek tunggal 'Dika': has + V3."]),
         pg("I ____ seen that movie twice.", "have", ["has", "am", "was"], ["Subjek 'I' + have + V3."]),
         pg("What is the English notice for 'Dilarang Berlari'?", "Do not run!", ["Please run fast!", "Keep running!", "Don't walk!"], ["Kalimat larangan = Do not + V1."]),
-        pg("Notice: \"Keep off the grass!\" What must visitors do?", "Stay on the walkway and do not step on the grass.", ["Sit on the grass.", "Water the grass.", "Cut the grass."], ["Keep off = jangan menginjak."]),
+        pg("Notice: \"Keep off the grass!\" What must visitors do?", "Stay on the walkway.", ["Sit on the grass.", "Water the grass.", "Cut the grass."], ["Keep off = jangan menginjak."]),
         pg("The bakery is ____ the bookstore and the bank.", "between", ["on", "into", "at"], ["Di antara dua tempat."]),
         pg("Could you please ____ the window? It is hot here.", "open", ["opening", "opened", "opens"], ["Setelah 'could please' pakai Verb-1."]),
     ]))
@@ -195,7 +196,7 @@ def build_all():
         pg("Choose the synonym of 'happy':", "joyful", ["angry", "tired", "nervous"], ["Joyful = gembira."]),
         pg("Choose the antonym of 'polite':", "rude", ["kind", "friendly", "gentle"], ["Rude = kasar/tidak sopan."]),
         pg("Choose the synonym of 'tidy':", "neat", ["messy", "dirty", "broken"], ["Neat = rapi."]),
-        pg("Notice: \"Silence please! Exam in progress.\" Where do you usually see this sign?", "Outside a test room or school hall", ["At a rock concert", "Inside a soccer field", "In a busy market"], ["Pengumuman ketenangan ujian."]),
+        pg("Notice: \"Silence please! Exam in progress.\" Where do you usually see this sign?", "Outside a test room", ["At a rock concert", "Inside a soccer field", "In a busy market"], ["Pengumuman ketenangan ujian."]),
         pg("She ____ very tired after running two kilometers.", "felt", ["feel", "feels", "feeling"], ["Lampau dari 'feel' adalah 'felt'."]),
         pg("Don't forget to bring your raincoat ____ it might rain later.", "because", ["but", "or", "so"], ["'Because' memberi alasan."]),
         pg("He studied hard, ____ he passed the test easily.", "so", ["because", "although", "but"], ["'So' menyatakan akibat."]),
@@ -209,7 +210,7 @@ def build_all():
         pg("Choose the correct sentence describing past action:", "They sang a folk song last night.", ["They sing a folk song last night.", "They singing last night.", "They are sing last night."], ["sing → sang (V2)."]),
         pg("Choose the correct negative sentence in Future Simple:", "She will not forget your birthday.", ["She will not forgets your birthday.", "She does not will forget.", "She no will forget."], ["will not + V1."]),
         pg("What does 'fragile' on a shipping box mean?", "Mudah pecah / hati-hati", ["Sangat berat", "Tahan air", "Dapat dimakan"], ["Peringatan paket kaca/pecah belah."]),
-        pg("Complete the dialogue: \"Thank you for lending me the dictionary.\" — \"____\"", "No problem, anytime.", ["Never mind, I hate it.", "Go away.", "Yes, I am."], ["Respons ramah."]),
+        pg("Complete the dialogue: \"Thank you for lending me the dictionary.\" — \"____\"", "No problem.", ["Never mind, I hate it.", "Go away.", "Yes, I am."], ["Respons ramah."]),
         pg("How many syllables are in the word 'banana'?", "3 (ba-na-na)", ["1", "2", "4"], ["ba-na-na."]),
         pg("Read: \"Bima always helps his mom sweep the floor after dinner.\" What word best describes Bima?", "Helpful", ["Lazy", "Selfish", "Noisy"], ["Helpful = suka menolong."]),
     ]
@@ -219,14 +220,14 @@ def build_all():
     packs.append(pack("STS", 6, 75, "Separuh awal Semester 1 kelas 6: past narrative, comparisons, invitations, obligations, and short dialogues.", [
         pg("Choose the correct Past Continuous: \"At 8 p.m. last night, I ____ my project.\"", "was doing", ["am doing", "were doing", "do"], ["I + was + V-ing."]),
         pg("While my parents ____ TV, the doorbell rang.", "were watching", ["was watching", "watched", "are watching"], ["'My parents' jamak → were + V-ing."]),
-        pg("Which invitation phrase is polite?", "Would you like to join my study group this Saturday?", ["Come to my house right now or else!", "You must attend!", "Study with me, hurry!"], ["Kalimat ajakan sopan."]),
+        pg("Which invitation phrase is polite?", "Would you like", ["Come to my house right now or else!", "You must attend!", "Study with me, hurry!"], ["Kalimat ajakan sopan."]),
         pg("Accepting an invitation: \"Sure, ____!\"", "I'd love to", ["I am busy", "I can't", "No way"], ["'I'd love to' menerima ajakan dengan antusias."]),
         pg("Refusing politely: \"I'm sorry, ____ I have a dentist appointment.\"", "but", ["and", "so", "because of"], ["Menyatakan penolakan santun dengan alasan."]),
         pg("What is the meaning of the notice \"Keep Your Distance\"?", "Jaga jarak aman", ["Tutup pintu rapat", "Beli tiket di sini", "Berlarilah cepat"], ["Notice ruang publik."]),
         pg("Which word is the correct comparative of 'good'?", "better", ["gooder", "more good", "best"], ["Irregular: good → better → best."]),
         pg("Which word is the correct superlative of 'bad'?", "worst", ["baddest", "worse", "more bad"], ["Irregular: bad → worse → worst."]),
-        pg("If you want to borrow a friend's tablet politely, you say:", "Could I borrow your tablet for a moment, please?", ["Give me your tablet now!", "I take your tablet.", "Tablet is mine."], ["Permohonan sopan."]),
-        pg("Read: \"Caution: Wet Floor.\" What might happen if you run there?", "You could slip and fall.", ["You could fly.", "You could freeze.", "You could disappear."], ["Peringatan lantai licin."]),
+        pg("If you want to borrow a friend's tablet politely, you say:", "Could I borrow your tablet", ["Give me your tablet now!", "I take your tablet.", "Tablet is mine."], ["Permohonan sopan."]),
+        pg("Read: \"Caution: Wet Floor.\" What might happen if you run there?", "You could slip.", ["You could fly.", "You could freeze.", "You could disappear."], ["Peringatan lantai licin."]),
         pg("Choose the right reflexive pronoun: \"Lina made this origami boat by ____.\"", "herself", ["himself", "myself", "themselves"], ["She/Lina → herself."]),
         pg("Choose the right reflexive pronoun: \"The boys cleaned the field by ____.\"", "themselves", ["himself", "ourselves", "itself"], ["Jamak 'The boys' → themselves."]),
         pg("I have lived in Surabaya ____ 2018.", "since", ["for", "from", "at"], ["Titik awal waktu memakai 'since'; durasi memakai 'for'."]),
@@ -240,8 +241,8 @@ def build_all():
         pg("Notice: \"No Littering.\" It means visitors must ....", "put trash into the bin", ["throw garbage anywhere", "burn leaves here", "step on flowers"], ["Littering = membuang sampah sembarangan."]),
         pg("Choose the correct spelling:", "beautiful", ["beatiful", "beautifull", "beutyful"], ["Ejaan benar: b-e-a-u-t-i-f-u-l."]),
         pg("Choose the right verb: \"Everyone ____ happy at the festival.\"", "is", ["are", "am", "be"], ["'Everyone' selalu dianggap tunggal → is."]),
-        pg("Read: \"My brother is taller than me, but my father is the tallest.\" Who is the shortest?", "The writer (me)", ["The brother", "The father", "All are equal"], ["Writer < brother < father."]),
-        pg("What is the purpose of a birthday invitation card?", "To invite someone to attend a birthday celebration.", ["To warn people about fire.", "To explain how to cook rice.", "To report rainfall."], ["Fungsi sosial kartu undangan."]),
+        pg("Read: \"My brother is taller than me, but my father is the tallest.\" Who is the shortest?", "The writer", ["The brother", "The father", "All are equal"], ["Writer < brother < father."]),
+        pg("What is the purpose of a birthday invitation card?", "To invite someone.", ["To warn people about fire.", "To explain how to cook rice.", "To report rainfall."], ["Fungsi sosial kartu undangan."]),
     ]))
 
     # --- KELAS 6 SAS (35 soal) ---
@@ -256,8 +257,8 @@ def build_all():
         pg("Choose the synonym of 'ancient':", "very old", ["modern", "brand new", "young"], ["Ancient = kuno/sangat tua."]),
         pg("Choose the antonym of 'succeed':", "fail", ["win", "achieve", "pass"], ["Succeed >< fail."]),
         pg("Modal obligation: \"Students ____ wear neat uniforms on Monday ceremony.\"", "must", ["might", "could not", "rarely"], ["Kewajiban aturan sekolah."]),
-        pg("A notice saying \"Out of Order\" on an elevator means ....", "the elevator is broken and cannot be used", ["the elevator is free to buy", "the elevator goes faster", "go inside now"], ["Out of order = sedang rusak."]),
-        pg("A short note from Mom: \"Rani, lunch is in the fridge. Heat it for 2 minutes.\" What should Rani do?", "Warm up her lunch from the refrigerator.", ["Buy dinner outside.", "Throw the food away.", "Wash the fridge."], ["Pesan singkat (short message)."]),
+        pg("A notice saying \"Out of Order\" on an elevator means ....", "the elevator is broken", ["the elevator is free to buy", "the elevator goes faster", "go inside now"], ["Out of order = sedang rusak."]),
+        pg("A short note from Mom: \"Rani, lunch is in the fridge. Heat it for 2 minutes.\" What should Rani do?", "Warm up her lunch.", ["Buy dinner outside.", "Throw the food away.", "Wash the fridge."], ["Pesan singkat (short message)."]),
         pg("Which word completes: \"The boy ____ wears glasses is my cousin.\"", "who", ["which", "where", "when"], ["Relative pronoun untuk orang = who."]),
         pg("Which word completes: \"The book ____ I borrowed yesterday is exciting.\"", "which", ["who", "whose", "where"], ["Relative pronoun untuk benda = which/that."]),
         pg("Which word completes: \"Surabaya is the city ____ I was born.\"", "where", ["who", "which", "whom"], ["Relative pronoun tempat = where."]),
@@ -265,15 +266,15 @@ def build_all():
         pg("Tag question: \"They don't eat meat, ____?\"", "do they", ["don't they", "are they", "did they"], ["Negatif 'don't' → positif 'do'."]),
         pg("Read: \"Recycle paper, glass, and plastic to protect Earth.\" What is the text encouraging?", "Saving the environment through recycling", ["Buying more plastic bags", "Burning dry leaves", "Wasting paper"], ["Kalimat ajakan lingkungan."]),
         pg("Which sentence uses correct punctuation?", "Wait, don't forget your wallet!", ["Wait dont forget your wallet", "wait, don't forget your wallet", "Wait! Don't, forget your wallet."], ["Huruf kapital, apostrof, dan tanda seru tepat."]),
-        pg("What is the purpose of a recipe text?", "To show steps to prepare food or drink", ["To invite guests to a party", "To describe a famous beach", "To tell a fairy tale"], ["Procedure text."]),
-        pg("In a letter, \"Dear Grandpa,\" is called the ....", "salutation (greeting)", ["signature", "body", "date"], ["Salam pembuka surat."]),
+        pg("What is the purpose of a recipe text?", "To show steps", ["To invite guests to a party", "To describe a famous beach", "To tell a fairy tale"], ["Procedure text."]),
+        pg("In a letter, \"Dear Grandpa,\" is called the ....", "salutation", ["signature", "body", "date"], ["Salam pembuka surat."]),
         pg("In a letter, \"With love, Dita\" is called the ....", "closing and signature", ["title", "address", "opening"], ["Bagian penutup surat."]),
         pg("Choose the right verb: \"One of my friends ____ in Bali.\"", "lives", ["live", "living", "are live"], ["'One' adalah subjek tunggal → lives."]),
         pg("What does \"Keep out of reach of children\" on a detergent bottle mean?", "Jauhkan dari jangkauan anak-anak", ["Aman diminum anak-anak", "Mainan untuk anak-anak", "Simpan di kamar tidur"], ["Peringatan keamanan rumah tangga."]),
         pg("Choose the correct word: \"It is important ____ wash hands before eating.\"", "to", ["for", "at", "in"], ["Pola: It is + adj + to + V1."]),
         pg("Choose the synonym of 'enormous':", "huge", ["tiny", "narrow", "short"], ["Enormous = sangat besar (huge)."]),
-        pg("Choose the antonym of 'generous':", "stingy (selfish)", ["kind", "helpful", "warm"], ["Generous = dermawan; stingy = pelit."]),
-        pg("Read: \"Bima woke up late, missed the bus, and arrived at school ten minutes after the bell.\" Why was he late?", "Because he woke up late and missed the bus.", ["Because the bus was broken.", "Because he rode a bike.", "Because the bell rang early."], ["Hubungan sebab-akibat tersurat."]),
+        pg("Choose the antonym of 'generous':", "stingy", ["kind", "helpful", "warm"], ["Generous = dermawan; stingy = pelit."]),
+        pg("Read: \"Bima woke up late, missed the bus, and arrived at school ten minutes after the bell.\" Why was he late?", "Because he woke up late.", ["Because the bus was broken.", "Because he rode a bike.", "Because the bell rang early."], ["Hubungan sebab-akibat tersurat."]),
         pg("A person who repairs broken water pipes is a ....", "plumber", ["barber", "tailor", "baker"], ["Plumber = tukang pipa/ledeng."]),
         pg("A person who makes and fixes clothes is a ....", "tailor", ["pilot", "plumber", "surgeon"], ["Tailor = penjahit."]),
         pg("What is the past form (V2) of 'teach'?", "taught", ["teached", "teach", "teaching"], ["teach → taught."]),

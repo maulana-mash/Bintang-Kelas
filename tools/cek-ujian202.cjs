@@ -130,7 +130,8 @@ for (const p of packs) {
     assert.ok(!/(>=|<=|!=|\bTODO\b|\bFIXME\b|\bPlaceholder\b)/.test(joined), `Format terlarang: ${ref}`);
 
     if (q.type === 'pg') {
-      assert.ok([3, 4].includes(q.opsi.length), `Jumlah opsi PG salah: ${ref}`);
+      const expectedN = p.kelas <= 3 ? 3 : 4;
+      assert.equal(q.opsi.length, expectedN, `Jumlah opsi PG salah (wajib ${expectedN}): ${ref}`);
       assert.equal(new Set(q.opsi).size, q.opsi.length, `Opsi PG ganda: ${ref}`);
       const kIdx = q.opsi.indexOf(q.kunci);
       assert.ok(kIdx >= 0, `Kunci PG tidak ada di opsi: ${ref}`);

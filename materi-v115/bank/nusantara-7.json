@@ -5,6 +5,7 @@
       {
         "tanya": "Lantai ruang utama Rumah Gadang berbentuk persegi panjang dengan keliling 52 meter. Jika panjangnya (3x + 2) meter dan lebarnya (2x - 1) meter, berapa nilai x?",
         "opsi": [
+          "7",
           "6",
           "5",
           "4"
@@ -21,7 +22,8 @@
         "opsi": [
           "Rp145.000",
           "Rp148.500",
-          "Rp150.000"
+          "Rp150.000",
+          "Rp151.500"
         ],
         "kunci": "Rp150.000",
         "hint": "Harga jual = 90% dari harga modal, maka modal = (100/90) x Rp135.000.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Sudut puncak sebuah gonjong berbentuk segitiga sama kaki memiliki besar sudut puncak 36 derajat. Berapa derajat besar masing-masing sudut alasnya?",
         "opsi": [
+          "68 derajat",
           "72 derajat",
           "74 derajat",
-          "68 derajat"
+          "76 derajat"
         ],
         "kunci": "72 derajat",
         "hint": "Jumlah sudut dalam segitiga 180 derajat; kurangi 36 lalu bagi dua sama besar.",
@@ -47,9 +50,10 @@
       {
         "tanya": "Dalam survei 40 siswa tentang minat kunjungan budaya, 24 memilih Rumah Gadang, 22 memilih Tongkonan, dan 10 memilih keduanya. Berapa siswa yang tidak memilih keduanya?",
         "opsi": [
-          "6 siswa",
+          "2 siswa",
           "4 siswa",
-          "2 siswa"
+          "6 siswa",
+          "8 siswa"
         ],
         "kunci": "4 siswa",
         "hint": "Hitung gabungan pemilih (24 + 22 - 10 = 36), lalu kurangkan dari 40.",
@@ -59,17 +63,18 @@
         ]
       },
       {
-        "tanya": "Sebuah papan ukiran khas Minangkabau berbentuk jajargenjang dengan alas 24 cm dan tinggi 15 cm. Berapa cm2 luas papan ukiran tersebut?",
+        "tanya": "Sebuah papan ukiran khas Minangkabau berbentuk jajargenjang dengan alas 24 cm dan tinggi 15 cm. Berapa cm² luas papan ukiran tersebut?",
         "opsi": [
-          "78 cm2",
-          "180 cm2",
-          "360 cm2"
+          "78 cm²",
+          "180 cm²",
+          "360 cm²",
+          "462 cm²"
         ],
-        "kunci": "360 cm2",
+        "kunci": "360 cm²",
         "hint": "Luas jajargenjang = alas x tinggi (24 x 15).",
         "langkah": [
           "L = 24 x 15.",
-          "24 x 10 = 240 dan 24 x 5 = 120, total = 360 cm2."
+          "24 x 10 = 240 dan 24 x 5 = 120, total = 360 cm²."
         ]
       }
     ]
@@ -80,9 +85,10 @@
       {
         "tanya": "Bacalah: 'Tongkonan adalah rumah adat masyarakat Toraja di Sulawesi Selatan yang atapnya melengkung menyerupai perahu dan ditopang tiang kayu kokoh.' Kalimat tersebut merupakan bagian struktur LHO apa?",
         "opsi": [
+          "Koda cerita fantasi",
+          "Orientasi cerita",
           "Definisi umum",
-          "Deskripsi manfaat",
-          "Koda cerita fantasi"
+          "Deskripsi manfaat"
         ],
         "kunci": "Definisi umum",
         "hint": "Ditandai oleh kata definisi 'adalah' yang memperkenalkan objek secara umum di awal teks.",
@@ -95,10 +101,11 @@
         "tanya": "Pada teks deskripsi Tongkonan tertulis: 'Tiang-tiang kayu besar itu berdiri gagah menopang lantai rumah, sementara ukiran warna merah dan kuning memikat mata pengunjung.' Kesan umum yang dibangun penulis adalah apa?",
         "opsi": [
           "Kesuraman rumah kosong tak terawat",
-          "Kekokohan struktur dan keindahan seni ukir Tongkonan",
-          "Kerapuhan bangunan kayu"
+          "Kerapuhan bangunan kayu",
+          "Menjulang dan menembus",
+          "Kekokohan struktur"
         ],
-        "kunci": "Kekokohan struktur dan keindahan seni ukir Tongkonan",
+        "kunci": "Kekokohan struktur",
         "hint": "Perhatikan pilihan kata 'berdiri gagah' dan 'memikat mata'.",
         "langkah": [
           "Diksi indrawi positif membentuk citra kokoh dan artistik di benak pembaca.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Dalam penulisan berita festival budaya Toraja, wartawan menulis judul singkat: 'Festival Tongkonan 2026 Tarik Ribuan Wisatawan'. Mengapa judul berita menggunakan kalimat aktif ringkas?",
         "opsi": [
-          "Agar pembaca bingung mencari lokasinya",
           "Agar berita tidak perlu isi paragraf",
-          "Agar langsung menarik minat pembaca dan menyampaikan inti peristiwa dalam sekali baca"
+          "Agar pembaca bingung mencari lokasinya",
+          "Agar langsung menarik minat pembaca",
+          "Karena hanya menebak perasaan penumpang"
         ],
-        "kunci": "Agar langsung menarik minat pembaca dan menyampaikan inti peristiwa dalam sekali baca",
+        "kunci": "Agar langsung menarik minat pembaca",
         "hint": "Judul berita harus lugas, faktual, dan menggugah rasa ingin tahu.",
         "langkah": [
           "Judul aktif ringkas langsung memperlihatkan subjek (Festival Tongkonan) dan dampaknya.",
@@ -122,11 +130,12 @@
       {
         "tanya": "Bacalah pantun budaya Nusantara: 'Bunga melati harum mewangi, / Tumbuh subur di tepi taman. / Budaya negeri wajib dijaga lagi, / Agar dikenal sepanjang zaman.' Amanat pantun tersebut adalah apa?",
         "opsi": [
-          "Ajakan melestarikan budaya bangsa agar bertahan lintas generasi",
-          "Cara menanam melati di pot kecil",
-          "Larangan berkunjung ke taman kota"
+          "Ajakan melestarikan budaya bangsa",
+          "Larangan berkunjung ke taman kota",
+          "Kritik pedas terhadap wisatawan",
+          "Cara menanam melati di pot kecil"
         ],
-        "kunci": "Ajakan melestarikan budaya bangsa agar bertahan lintas generasi",
+        "kunci": "Ajakan melestarikan budaya bangsa",
         "hint": "Bacalah isi pantun pada baris ketiga dan keempat.",
         "langkah": [
           "Baris 3-4 menyampaikan pesan utama agar budaya negeri terus dijaga sepanjang zaman.",
@@ -136,6 +145,7 @@
       {
         "tanya": "Pada kalimat 'Rumah adat Tongkonan berasal dari Kabupaten Tana Toraja, Provinsi Sulawesi Selatan.', mengapa kata 'Kabupaten' ditulis kapital?",
         "opsi": [
+          "Karena surat pribadi tidak perlu sopan santun",
           "Karena langsung diikuti nama diri wilayah administratifnya",
           "Karena terletak di tengah kalimat berita",
           "Karena merupakan nama benda mati"
@@ -155,11 +165,12 @@
       {
         "tanya": "Read this descriptive paragraph: 'Honai is a small round house from highland Papua. It has a thick grass roof and a low wooden door to keep cold air outside.' What is the main topic of the paragraph?",
         "opsi": [
+          "The structure",
+          "The pilot's plane",
           "Schedules of flights to Papua",
-          "Cooking recipes from eastern Indonesia",
-          "The structure and purpose of a traditional Honai house"
+          "Cooking recipes from eastern Indonesia"
         ],
-        "kunci": "The structure and purpose of a traditional Honai house",
+        "kunci": "The structure",
         "hint": "Seluruh kalimat menggambarkan bentuk fisik Honai dan fungsinya menahan dingin.",
         "langkah": [
           "Kalimat identifikasi mengenalkan Honai, lalu kalimat deskripsi merinci atap dan pintunya.",
@@ -169,9 +180,10 @@
       {
         "tanya": "Complete the description of Honai: 'The wooden walls ... no wide windows so the warmth stays inside.'",
         "opsi": [
+          "is",
           "have",
-          "has",
-          "is"
+          "having",
+          "has"
         ],
         "kunci": "have",
         "hint": "Subjeknya jamak ('The wooden walls' berakhiran -s) pada Simple Present Tense.",
@@ -183,9 +195,10 @@
       {
         "tanya": "A guide explains to visitors: 'Take off your shoes before entering the traditional house, and speak softly inside.' What kind of sentences does the guide use?",
         "opsi": [
+          "Dehidrasi membantu meningkatkan daya ingat",
+          "Past tense stories",
           "Interrogative sentences asking questions",
-          "Imperative sentences giving polite instructions",
-          "Past tense stories"
+          "Imperative sentences giving polite instructions"
         ],
         "kunci": "Imperative sentences giving polite instructions",
         "hint": "Dimulai dengan kata kerja dasar 'Take off' dan 'speak'.",
@@ -199,7 +212,8 @@
         "opsi": [
           "Museum hanya buka bagi guru",
           "Pelajar tidak diperbolehkan masuk",
-          "Pelajar dapat masuk gratis tanpa membayar tiket"
+          "Pelajar dapat masuk gratis tanpa membayar tiket",
+          "Membeli lebih banyak botol sekali pakai"
         ],
         "kunci": "Pelajar dapat masuk gratis tanpa membayar tiket",
         "hint": "'Free' berarti gratis dan 'entry' berarti akses masuk.",
@@ -212,6 +226,7 @@
         "tanya": "A classmate asks, 'Where does the Honai house come from?' Choose the grammatically correct answer.",
         "opsi": [
           "It comes from the highlands of Papua.",
+          "It leaves from Pier 2.",
           "It come from the highlands of Papua.",
           "It coming from the highlands of Papua."
         ],
@@ -230,11 +245,12 @@
       {
         "tanya": "Pada rumah adat Joglo, empat tiang saka guru menyangga atap berat yang luas dengan beban terdistribusi merata. Menurut Hukum I Newton (kelembaman), bangunan tetap berdiri diam stabil ketika resultan gaya yang bekerja bernilai berapa?",
         "opsi": [
+          "Suhu tubuh ikut naik menjadi 60 °C",
+          "Nol (seimbang antara gaya berat ke bawah",
           "Selalu tak terhingga ke samping",
-          "Nol (seimbang antara gaya berat ke bawah dan gaya topang tiang ke atas)",
           "Negatif tak terukur"
         ],
-        "kunci": "Nol (seimbang antara gaya berat ke bawah dan gaya topang tiang ke atas)",
+        "kunci": "Nol (seimbang antara gaya berat ke bawah",
         "hint": "Benda diam akan tetap diam jika jumlah seluruh gaya yang bekerja padanya saling meniadakan (sigma F = 0).",
         "langkah": [
           "Hukum I Newton menyatakan benda dalam kesetimbangan diam bila resultan gaya sama dengan nol.",
@@ -245,8 +261,9 @@
         "tanya": "Pada bagian tengah atap Joglo yang menjulang tinggi, udara hangat dari aktivitas penghuni bergerak naik lalu keluar lewat celah atap. Perpindahan kalor yang disertai aliran massa udara tersebut adalah apa?",
         "opsi": [
           "Sublimasi padat",
-          "Konduksi logam",
-          "Konveksi alami"
+          "Pembuluh arteri",
+          "Konveksi alami",
+          "Konduksi logam"
         ],
         "kunci": "Konveksi alami",
         "hint": "Udara panas memiliki massa jenis lebih kecil daripada udara dingin sehingga naik ke atas.",
@@ -256,27 +273,29 @@
         ]
       },
       {
-        "tanya": "Sebatang balok kayu jati bahan saka guru memiliki massa 350 kg dan volume 0,5 m3. Berapa kg/m3 massa jenis kayu jati tersebut?",
+        "tanya": "Sebatang balok kayu jati bahan saka guru memiliki massa 350 kg dan volume 0,5 m³. Berapa kg/m³ massa jenis kayu jati tersebut?",
         "opsi": [
-          "700 kg/m3",
-          "175 kg/m3",
-          "350 kg/m3"
+          "175 kg/m³",
+          "350 kg/m³",
+          "700 kg/m³",
+          "875 kg/m³"
         ],
-        "kunci": "700 kg/m3",
+        "kunci": "700 kg/m³",
         "hint": "Massa jenis = massa : volume (350 : 0,5 = 350 x 2).",
         "langkah": [
-          "rho = 350 : 0,5 = 700 kg/m3.",
-          "Karena lebih kecil dari massa jenis air (1.000 kg/m3), kayu jati mengapung di air."
+          "rho = 350 : 0,5 = 700 kg/m³.",
+          "Karena lebih kecil dari massa jenis air (1.000 kg/m³), kayu jati mengapung di air."
         ]
       },
       {
         "tanya": "Pohon jati (Tectona grandis) yang dipakai membangun Joglo termasuk tumbuhan berbiji tertutup (Angiospermae) berkeping dua. Ciri khas akar dan tulang daun tumbuhan dikotil ini adalah apa?",
         "opsi": [
+          "Berakar tunggang dan bertulang daun menyirip",
+          "Agar pengamatan dilakukan secara acak",
           "Berakar serabut dan bertulang daun sejajar",
-          "Berakar tunggang dan bertulang daun menyirip/menjari",
           "Tidak memiliki bunga maupun batang berkayu"
         ],
-        "kunci": "Berakar tunggang dan bertulang daun menyirip/menjari",
+        "kunci": "Berakar tunggang dan bertulang daun menyirip",
         "hint": "Bandingkan dikotil (jati, mangga) dengan monokotil (padi, kelapa, jagung).",
         "langkah": [
           "Dikotil memiliki akar tunggang, batang berkambium yang bisa membesar, dan tulang daun menyirip atau menjari.",
@@ -288,6 +307,7 @@
         "opsi": [
           "Evaporasi",
           "Konduksi",
+          "Isolasi",
           "Radiasi"
         ],
         "kunci": "Radiasi",
@@ -305,11 +325,12 @@
       {
         "tanya": "Di Rumah Betang, beberapa keluarga dari latar keyakinan berbeda dapat hidup rukun di satu atap panjang. Dalam kajian keberagaman SARA di Indonesia, sikap toleran antarpemeluk agama diwujudkan dengan cara apa?",
         "opsi": [
-          "Menghormati ibadah warga lain, tidak memaksakan agama, dan tetap bekerja sama dalam urusan sosial",
+          "Menolak bertetangga dengan warga beda agama",
+          "Menghormati ibadah warga lain, tidak memaksakan agama",
           "Mencampuradukkan tata cara ibadah semua agama",
-          "Menolak bertetangga dengan warga beda agama"
+          "Menganggap hanya satu suku yang berhak melaut"
         ],
-        "kunci": "Menghormati ibadah warga lain, tidak memaksakan agama, dan tetap bekerja sama dalam urusan sosial",
+        "kunci": "Menghormati ibadah warga lain, tidak memaksakan agama",
         "hint": "Toleransi menghargai kebebasan berkeyakinan sekaligus menjaga solidaritas sosial kemasyarakatan.",
         "langkah": [
           "Toleransi sejati tidak mengurangi keyakinan sendiri, melainkan menjaga rasa aman semua umat.",
@@ -320,10 +341,11 @@
         "tanya": "Keberagaman rumah adat (Rumah Gadang, Tongkonan, Honai, Joglo, Rumah Betang) dipengaruhi oleh kondisi geografis kepulauan Indonesia. Faktor geografis apakah yang mendorong lahirnya ragam budaya lokal itu?",
         "opsi": [
           "Semua pulau memiliki bentuk tanah identik",
-          "Bentuk negara kepulauan, iklim mikro, dan perbedaan sumber daya alam setempat",
+          "Supaya siswa tidak belajar ilmu sains",
+          "Bentuk negara kepulauan, iklim mikro",
           "Ketiadaan hubungan antarmanusia"
         ],
-        "kunci": "Bentuk negara kepulauan, iklim mikro, dan perbedaan sumber daya alam setempat",
+        "kunci": "Bentuk negara kepulauan, iklim mikro",
         "hint": "Setiap pulau dan daerah pegunungan/pesisir mengembangkan adaptasi budaya masing-masing.",
         "langkah": [
           "Faktor geografis Indonesia menghasilkan ratusan suku bangsa, bahasa daerah, dan kearifan arsitektur.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Dalam sejarah perjuangan bangsa, mengapa keberagaman daerah tidak memecah belah Indonesia saat menghadapi penjajahan hingga merdeka?",
         "opsi": [
-          "Karena budaya daerah dihapus seluruhnya",
           "Karena hanya satu daerah yang berjuang",
-          "Tumbuh rasa senasib sepenanggungan dan tekad persatuan Sumpah Pemuda serta Proklamasi"
+          "Karena budaya daerah dihapus seluruhnya",
+          "Setiap daerah sebaiknya mengisolasi diri",
+          "Tumbuh rasa senasib sepenanggungan"
         ],
-        "kunci": "Tumbuh rasa senasib sepenanggungan dan tekad persatuan Sumpah Pemuda serta Proklamasi",
+        "kunci": "Tumbuh rasa senasib sepenanggungan",
         "hint": "Persatuan nasional lahir dari kesadaran bersama seluruh rakyat Nusantara.",
         "langkah": [
           "Pengalaman sejarah bersama mengikat daerah-daerah dari Sabang sampai Merauke menjadi NKRI.",
@@ -347,9 +370,10 @@
       {
         "tanya": "Tradisi gotong royong membangun atau memindahkan rumah adat bersama (seperti Mappalette Bola di Sulawesi atau kerja bakti Rumah Betang) merupakan contoh kerja sama di bidang apa?",
         "opsi": [
-          "Bidang kehidupan sosial budaya masyarakat",
+          "Bidang perselisihan hukum",
           "Bidang perlombaan antarnegara",
-          "Bidang perselisihan hukum"
+          "Aturan persaingan bebas tanpa batas",
+          "Bidang kehidupan sosial budaya masyarakat"
         ],
         "kunci": "Bidang kehidupan sosial budaya masyarakat",
         "hint": "Kegiatan tolong-menolong warga dalam kehidupan bertetangga dan adat setempat.",
@@ -362,10 +386,11 @@
         "tanya": "Ketika menemukan komentar media sosial yang menghina suku atau rumah adat daerah tertentu, sikap pelajar SMP yang bijak menjaga persatuan NKRI adalah apa?",
         "opsi": [
           "Ikut membalas dengan menghina suku pengirim",
-          "Tidak ikut menyebar ejekan, melapor ujaran kebencian, dan berbagi info budaya yang benar",
-          "Menyebarkannya ke grup kelas agar ramai"
+          "Tidak ikut menyebar ejekan, melapor ujaran kebencian",
+          "Menyebarkannya ke grup kelas agar ramai",
+          "Meniru perilaku negatif dari luar tanpa filter"
         ],
-        "kunci": "Tidak ikut menyebar ejekan, melapor ujaran kebencian, dan berbagi info budaya yang benar",
+        "kunci": "Tidak ikut menyebar ejekan, melapor ujaran kebencian",
         "hint": "Membalas kebencian dengan kebencian hanya memperluas perpecahan.",
         "langkah": [
           "Menjadi penjaga perdamaian di ruang digital adalah wujud nyata cinta NKRI masa kini.",

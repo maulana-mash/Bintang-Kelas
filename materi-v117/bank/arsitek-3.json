@@ -5,9 +5,9 @@
       {
         "tanya": "Lantai Menara Bangun Ruang berbentuk persegi dengan panjang sisi 8 meter. Berapa keliling lantai tersebut?",
         "opsi": [
-          "64 meter",
+          "16 meter",
           "32 meter",
-          "16 meter"
+          "64 meter"
         ],
         "kunci": "32 meter",
         "hint": "Keliling persegi adalah jumlah keempat sisinya (4 × sisi).",
@@ -20,8 +20,8 @@
         "tanya": "Kubi memotong pita pengukur sepanjang 45 meter menjadi 5 bagian sama panjang. Berapa meter setiap bagian?",
         "opsi": [
           "8 meter",
-          "10 meter",
-          "9 meter"
+          "9 meter",
+          "10 meter"
         ],
         "kunci": "9 meter",
         "hint": "Bagilah 45 dengan 5.",
@@ -33,8 +33,8 @@
       {
         "tanya": "Sebuah dinding membutuhkan 120 batu bata di baris bawah dan 135 batu bata di baris atas. Berapa total batu bata?",
         "opsi": [
-          "255 batu bata",
           "245 batu bata",
+          "255 batu bata",
           "265 batu bata"
         ],
         "kunci": "255 batu bata",
@@ -48,8 +48,8 @@
         "tanya": "Sudut yang terbentuk pada pojok pintu atau bingkai jendela persegi panjang berukuran tepat 90°. Jenis sudut itu disebut apa?",
         "opsi": [
           "Sudut lancip",
-          "Sudut siku-siku",
-          "Sudut tumpul"
+          "Sudut tumpul",
+          "Sudut siku-siku"
         ],
         "kunci": "Sudut siku-siku",
         "hint": "Sudut 90° berbentuk tegak lurus seperti huruf L.",
@@ -62,8 +62,8 @@
         "tanya": "Sebuah kubus mainan di Menara Bangun Ruang memiliki berapa banyak sisi datar yang sama bentuknya?",
         "opsi": [
           "4 sisi",
-          "8 sisi",
-          "6 sisi"
+          "6 sisi",
+          "8 sisi"
         ],
         "kunci": "6 sisi",
         "hint": "Hitung sisi depan, belakang, kiri, kanan, atas, dan bawah.",
@@ -80,11 +80,11 @@
       {
         "tanya": "Bacalah paragraf: 'Jembatan lengkung menyalurkan beban kendaraan ke kedua ujung tumpuan. Bentuk lengkung membuat jembatan mampu menahan beban berat.' Ide pokok paragraf itu adalah apa?",
         "opsi": [
-          "Cara kerja dan keunggulan jembatan lengkung",
           "Warna cat jembatan kota",
+          "Cara kerja",
           "Cara membuat kapal kayu"
         ],
-        "kunci": "Cara kerja dan keunggulan jembatan lengkung",
+        "kunci": "Cara kerja",
         "hint": "Cari inti bahasan yang didukung kedua kalimat.",
         "langkah": [
           "Kedua kalimat membahas bagaimana bentuk lengkung menopang beban kuat.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Kata 'simetris' dalam desain Taman Simetri memiliki arti apa?",
         "opsi": [
-          "Miring ke satu sisi saja",
           "Seimbang dan sama bentuk antara sisi kiri dan kanan",
-          "Acak tanpa pola sama sekali"
+          "Acak tanpa pola sama sekali",
+          "Miring ke satu sisi saja"
         ],
         "kunci": "Seimbang dan sama bentuk antara sisi kiri dan kanan",
         "hint": "Bayangkan bentuk sayap kupu-kupu atau lipatan kertas tepat di tengah.",
@@ -108,8 +108,8 @@
       {
         "tanya": "Manakah kalimat yang memakai awalan di- (kata kerja pasif) dan kata depan di (tempat) sekaligus dengan benar?",
         "opsi": [
-          "Denah gedung di simpan dimeja studio.",
           "Denah gedung disimpan dimeja studio.",
+          "Denah gedung di simpan dimeja studio.",
           "Denah gedung disimpan di meja studio."
         ],
         "kunci": "Denah gedung disimpan di meja studio.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Lawan kata dari HEMAT pada nama lokasi 'Rumah Hemat Energi' adalah apa?",
         "opsi": [
+          "Cermat",
           "Irit",
-          "Boros",
-          "Cermat"
+          "Boros"
         ],
         "kunci": "Boros",
         "hint": "Pikirkan perilaku memakai listrik dan air secara berlebihan.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Read the blueprint note: 'The bridge is 20 meters long and 4 meters wide.' How wide is the bridge?",
         "opsi": [
+          "4 meters",
           "20 meters",
-          "24 meters",
-          "4 meters"
+          "24 meters"
         ],
         "kunci": "4 meters",
         "hint": "Look for the number right before the word 'wide'.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Choose the correct plural noun for two buildings: 'There are two tall ___ in Tower City.'",
         "opsi": [
-          "buildings",
           "building",
-          "buildinges"
+          "buildinges",
+          "buildings"
         ],
         "kunci": "buildings",
         "hint": "Most regular nouns add '-s' for plural.",
@@ -184,8 +184,8 @@
         "tanya": "What is the English name for a 3D box shape with six equal square faces?",
         "opsi": [
           "Cone",
-          "Cube",
-          "Cylinder"
+          "Cylinder",
+          "Cube"
         ],
         "kunci": "Cube",
         "hint": "Think of a dice or Rubik's toy.",
@@ -197,9 +197,9 @@
       {
         "tanya": "Complete the sentence: 'Solar panels ___ sunlight into electricity.'",
         "opsi": [
-          "turns",
+          "turn",
           "turning",
-          "turn"
+          "turns"
         ],
         "kunci": "turn",
         "hint": "Plural subject 'Solar panels' takes the base verb without '-s'.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Kubi gives direction: 'Walk straight ahead, then turn left at the park.' What should you do first?",
         "opsi": [
+          "Duduk di taman",
           "Berjalan lurus ke depan",
-          "Langsung berbalik arah",
-          "Duduk di taman"
+          "Langsung berbalik arah"
         ],
         "kunci": "Berjalan lurus ke depan",
         "hint": "Check the action before the word 'then'.",
@@ -231,10 +231,10 @@
         "tanya": "Di Jembatan Lengkung, mengapa tiang jembatan yang menopang beban kendaraan dibuat dari beton bertulang baja?",
         "opsi": [
           "Agar jembatan mudah hanyut saat banjir",
-          "Kuat menahan gaya tekan dan gaya tarik sekaligus",
-          "Supaya jembatan terasa empuk"
+          "Supaya jembatan terasa empuk",
+          "Kuat menahan gaya tekan"
         ],
-        "kunci": "Kuat menahan gaya tekan dan gaya tarik sekaligus",
+        "kunci": "Kuat menahan gaya tekan",
         "hint": "Beton kuat menahan tekanan, sedangkan baja kuat menahan tarikan.",
         "langkah": [
           "Kombinasi beton dan baja menghasilkan struktur jembatan yang kokoh.",
@@ -258,8 +258,8 @@
       {
         "tanya": "Benda-benda di Rumah Hemat Energi yang memanfaatkan perubahan energi listrik menjadi energi gerak adalah apa?",
         "opsi": [
-          "Kipas angin",
           "Lampu tidur",
+          "Kipas angin",
           "Setrika"
         ],
         "kunci": "Kipas angin",
@@ -272,11 +272,11 @@
       {
         "tanya": "Mengapa jendela rumah yang menghadap utara dan selatan umumnya lebih sejuk daripada yang menghadap langsung barat di sore hari?",
         "opsi": [
-          "Matahari terbit dari arah selatan",
-          "Sinar matahari sore sangat menyengat dari arah barat",
-          "Angin tidak pernah bertiup dari utara"
+          "Sinar matahari sore sangat menyengat",
+          "Angin tidak pernah bertiup dari utara",
+          "Matahari terbit dari arah selatan"
         ],
-        "kunci": "Sinar matahari sore sangat menyengat dari arah barat",
+        "kunci": "Sinar matahari sore sangat menyengat",
         "hint": "Matahari sore berada rendah di barat dan langsung menyinari dinding barat.",
         "langkah": [
           "Orientasi bukaan jendela memengaruhi suhu alami ruangan.",
@@ -288,9 +288,9 @@
         "opsi": [
           "Besi murni tanpa pelapis",
           "Tembaga tipis",
-          "Kayu atau plastik agar tidak cepat panas saat dipegang"
+          "Kayu atau plastik"
         ],
-        "kunci": "Kayu atau plastik agar tidak cepat panas saat dipegang",
+        "kunci": "Kayu atau plastik",
         "hint": "Isolator panas menghambat perpindahan kalor ke tangan.",
         "langkah": [
           "Kayu dan plastik lambat menghantarkan panas sehingga nyaman digenggam.",
@@ -305,9 +305,9 @@
       {
         "tanya": "Di lingkungan perumahan, warga sepakat menyisakan lahan terbuka untuk taman bermain anak. Sikap ini mencerminkan kepedulian terhadap hak siapa?",
         "opsi": [
-          "Hak anak untuk bermain dan tumbuh di lingkungan sehat",
+          "Keuntungan satu orang saja",
           "Kepentingan parkir kendaraan saja",
-          "Keuntungan satu orang saja"
+          "Hak anak untuk bermain dan tumbuh di lingkungan sehat"
         ],
         "kunci": "Hak anak untuk bermain dan tumbuh di lingkungan sehat",
         "hint": "Ruang terbuka hijau sangat dibutuhkan anak-anak.",
@@ -319,9 +319,9 @@
       {
         "tanya": "Mengapa saat merancang gedung sekolah, tangga darurat dan jalur evakuasi tidak boleh dipakai menumpuk barang bekas?",
         "opsi": [
-          "Hanya supaya koridor terlihat kosong",
+          "Agar barang bekas hilang",
           "Menghambat keselamatan saat terjadi keadaan darurat",
-          "Agar barang bekas hilang"
+          "Hanya supaya koridor terlihat kosong"
         ],
         "kunci": "Menghambat keselamatan saat terjadi keadaan darurat",
         "hint": "Jalur evakuasi harus selalu bebas hambatan setiap saat.",
@@ -334,8 +334,8 @@
         "tanya": "Kubi menemukan gambar denah rumah adat dari berbagai provinsi di Indonesia. Sikap terbaik terhadap keberagaman arsitektur Nusantara adalah apa?",
         "opsi": [
           "Menganggap hanya satu daerah yang bagus",
-          "Melupakannya karena sudah tua",
-          "Bangga, menghargai, dan ikut melestarikannya"
+          "Bangga, menghargai, dan ikut melestarikannya",
+          "Melupakannya karena sudah tua"
         ],
         "kunci": "Bangga, menghargai, dan ikut melestarikannya",
         "hint": "Setiap rumah adat mencerminkan kearifan lokal yang menyesuaikan iklim setempat.",
@@ -347,9 +347,9 @@
       {
         "tanya": "Bila ada kegiatan perbaikan jembatan kampung secara swadaya, bagaimana pelajar dapat ikut membantu sesuai kemampuannya?",
         "opsi": [
-          "Membantu menyiapkan air minum atau membersihkan area aman sekitar",
+          "Bermain di dekat alat tajam",
           "Mengangkat balok beton berat sendirian",
-          "Bermain di dekat alat tajam"
+          "Membantu menyiapkan air minum atau membersihkan area aman sekitar"
         ],
         "kunci": "Membantu menyiapkan air minum atau membersihkan area aman sekitar",
         "hint": "Partisipasi sosial disesuaikan dengan usia dan keselamatan.",
@@ -361,9 +361,9 @@
       {
         "tanya": "Menjaga kebersihan dinding sekolah dengan tidak menempel stiker atau coretan sembarangan adalah wujud pelaksanaan apa?",
         "opsi": [
-          "Hak merusak barang umum",
           "Kewajiban menjaga fasilitas bersama",
-          "Kebebasan tanpa aturan"
+          "Kebebasan tanpa aturan",
+          "Hak mengabaikan perawatan barang umum"
         ],
         "kunci": "Kewajiban menjaga fasilitas bersama",
         "hint": "Setiap warga sekolah wajib merawat gedung yang dipakai belajar.",

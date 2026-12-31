@@ -132,12 +132,861 @@
       image('lab210-play', x, y, r * 2.3, r * 2.3, 8, 4);
     }
     function caption(s, x = 250, y = 271) {
-      c.font = '700 18px Fredoka, Nunito, sans-serif';
+      c.font = '700 19px Fredoka, Nunito, sans-serif';
       const w = c.measureText(s).width + 32;
       box(x - w / 2, y - 16, w, 32, 16, '#ffffffee');
-      label(s, x, y + 1, 18);
+      label(s, x, y + 1, 19);
     }
     return { c, line, path, box, dot, label, gradient, ball, image, arrow, apple, caption };
+  }
+  // Teaching schematic, frontal view. The anatomical right is on the viewer's left.
+  K.heartParts = {
+    body: [
+      'Seluruh Tubuh',
+      'Sel tubuh memakai oksigen dari darah. Darah kembali ke jantung membawa lebih sedikit oksigen.',
+    ],
+    brain: [
+      'Otak',
+      'Otak mendapat oksigen melalui cabang aorta. Darah dari otak kembali melalui vena kava bagian atas.',
+    ],
+    cava: ['Vena Kava', 'Vena kava membawa darah miskin oksigen dari tubuh dan kepala ke serambi kanan.'],
+    ra: [
+      'Serambi Kanan',
+      'Ruang ini menerima darah miskin oksigen dari vena kava dan menyalurkannya ke bilik kanan.',
+    ],
+    tricuspid: [
+      'Katup Trikuspid',
+      'Katup antara serambi kanan dan bilik kanan mencegah darah mengalir kembali ke serambi.',
+    ],
+    rv: ['Bilik Kanan', 'Bilik kanan memompa darah menuju paru-paru melalui arteri pulmonalis.'],
+    pulmonaryValve: [
+      'Katup Pulmonal',
+      'Katup ini membuka saat bilik kanan memompa, lalu menutup agar darah dari arteri pulmonalis tidak kembali.',
+    ],
+    pulmonary: [
+      'Arteri Pulmonalis',
+      'Pembuluh ini membawa darah miskin oksigen dari bilik kanan menuju paru-paru.',
+    ],
+    lungs: ['Paru-paru', 'Darah melepaskan karbon dioksida dan menerima oksigen dari udara di alveolus.'],
+    veins: ['Vena Pulmonalis', 'Vena pulmonalis membawa darah kaya oksigen dari paru-paru ke serambi kiri.'],
+    la: [
+      'Serambi Kiri',
+      'Ruang ini menerima darah kaya oksigen dari paru-paru dan menyalurkannya ke bilik kiri.',
+    ],
+    mitral: [
+      'Katup Mitral',
+      'Katup antara serambi kiri dan bilik kiri menjaga agar darah tidak kembali ke serambi saat bilik memompa.',
+    ],
+    lv: ['Bilik Kiri', 'Dinding otot bilik kiri tebal. Bilik ini memompa darah kaya oksigen ke aorta.'],
+    aorticValve: [
+      'Katup Aorta',
+      'Katup ini terbuka saat darah dipompa ke aorta dan menutup agar darah tidak mengalir kembali ke bilik kiri.',
+    ],
+    aorta: [
+      'Aorta',
+      'Pembuluh utama ini membawa darah kaya oksigen dari bilik kiri. Cabangnya menuju otak dan bagian tubuh lainnya.',
+    ],
+  };
+  K.heartHeight = 530;
+  K.energyScale = 244 / 500;
+  function heartDiagram(P, cam, beats, hide) {
+    const { c, line, box, dot, label, gradient, path, image } = P;
+    const rich = '#ba264d',
+      poor = '#1353a2',
+      sun = '#ffbf25';
+    const selected = hide ? null : cam.part;
+    const phase = beats % 1;
+    const pump = phase > 0.2 && phase < 0.53;
+    const systole = Math.exp(-(((phase - 0.33) * 10) ** 2));
+    box(0, 0, 500, 530, 0, gradient(0, 530, '#def5ff', '#fff9f3', '#e4edff'));
+    // Hits are stored in paint order, in canvas units. Foreground valves take precedence.
+    const targets = (cam.heartHits = []);
+    const region = (id, x, y, w, h) => targets.push({ id, x, y, w, h });
+    function words(id, x, y, lines, w, col = ink) {
+      const h = lines.length * 22 + 10;
+      box(
+        x - w / 2,
+        y - h / 2,
+        w,
+        h,
+        13,
+        selected === id ? '#fff4bb' : white,
+        selected === id ? sun : '#cee1ed',
+        selected === id ? 4 : 1.7,
+      );
+      lines.forEach((v, i) => label(v, x, y + (i - (lines.length - 1) / 2) * 22, 20, col));
+      region(id, x, y, w, h);
+    }
+    function vessel(id, points, isRed) {
+      const color = isRed ? rich : poor;
+      const lengths = points.slice(1).map(([x, y], i) => Math.hypot(x - points[i][0], y - points[i][1]));
+      if (selected === id) path(points, null, sun, 27, false);
+      path(points, null, '#ffffff', 20, false);
+      path(points, null, color, 15, false);
+      path(points, null, isRed ? '#ed4b58' : '#3186d4', 10, false);
+      // The white gaps at crossings separate vessels; branches meet in solid T joints.
+      let offset = 0;
+      lengths.forEach((len, i) => {
+        const [x, y] = points[i],
+          [u, v] = points[i + 1],
+          dx = (u - x) / len,
+          dy = (v - y) / len;
+        for (let d = (((beats * 59 - offset) % 52) + 52) % 52; d < len; d += 52) {
+          dot(x + dx * d, y + dy * d, 3.7, white);
+        }
+        offset += len;
+        targets.push({ id, segment: [x, y, u, v] });
+      });
+    }
+    function chevron(x, y, angle, col) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(angle);
+      path(
+        [
+          [-7, -9],
+          [4, 0],
+          [-7, 9],
+        ],
+        null,
+        col,
+        8,
+        false,
+      );
+      path(
+        [
+          [-7, -9],
+          [4, 0],
+          [-7, 9],
+        ],
+        null,
+        white,
+        4,
+        false,
+      );
+      c.restore();
+    }
+    // Systemic return and supply. The two beds are parallel, not one after the other.
+    for (const y of [418, 491]) {
+      vessel(
+        'cava',
+        [
+          [210, y],
+          [28, y],
+        ],
+        false,
+      );
+      vessel(
+        'aorta',
+        [
+          [472, y],
+          [290, y],
+        ],
+        true,
+      );
+      chevron(105, y, PI, poor);
+      chevron(398, y, PI, rich);
+    }
+    vessel(
+      'cava',
+      [
+        [28, 491],
+        [28, 196],
+        [180, 196],
+      ],
+      false,
+    );
+    vessel(
+      'aorta',
+      [
+        [324, 283],
+        [472, 283],
+        [472, 491],
+      ],
+      true,
+    );
+    for (const [x, color] of [
+      [28, poor],
+      [472, rich],
+    ])
+      dot(x, 418, 9, color);
+    chevron(28, 353, -PI / 2, poor);
+    chevron(472, 371, PI / 2, rich);
+    // Pulmonary circuit.
+    vessel(
+      'pulmonary',
+      [
+        [177, 283],
+        [104, 283],
+        [104, 52],
+        [235, 52],
+      ],
+      false,
+    );
+    vessel(
+      'veins',
+      [
+        [265, 52],
+        [395, 52],
+        [395, 196],
+        [320, 196],
+      ],
+      true,
+    );
+    chevron(160, 52, 0, poor);
+    chevron(342, 52, 0, rich);
+    chevron(104, 232, -PI / 2, poor);
+    chevron(395, 161, PI / 2, rich);
+    chevron(65, 196, 0, poor);
+    chevron(421, 283, 0, rich);
+    words('cava', 56, 150, ['Vena', 'Kava'], 88, poor);
+    words('pulmonary', 95, 93, ['Arteri', 'Pulmonalis'], 135, poor);
+    words('veins', 405, 93, ['Vena', 'Pulmonalis'], 135, rich);
+    words('aorta', 413, 319, ['Aorta'], 94, rich);
+    if (selected === 'lungs') dot(250, 56, 60, '#ffe799', 52);
+    image('lab210-body', 250, 56, 106, 106, 6, 3);
+    region('lungs', 250, 56, 117, 98);
+    words('lungs', 250, 121, ['Paru-paru'], 126);
+    function shape(d, fill, stroke, w = 3) {
+      const p = new Path2D(d);
+      c.fillStyle = fill;
+      c.fill(p);
+      if (stroke) {
+        c.strokeStyle = stroke;
+        c.lineWidth = w;
+        c.stroke(p);
+      }
+    }
+    c.save();
+    c.translate(250, 242);
+    c.scale(1 - 0.016 * systole, 1 - 0.033 * systole);
+    c.translate(-250, -242);
+    shape(
+      'M249 163 C212 130 138 142 128 198 C116 280 172 330 277 356 Q312 365 334 340 C384 280 397 172 329 151 Q287 137 249 163Z',
+      gradient(155, 211, '#ffb2a0', '#ea7477', '#a7395d'),
+      '#963054',
+      4,
+    );
+    const chamber = (id, d, x, y, w, h, isRed) => {
+      const color = gradient(y - h / 2, h, ...(isRed ? ['#b52849', '#92173c'] : ['#186aba', '#153e8c']));
+      shape(d, color, selected === id ? sun : '#ffe3c6', selected === id ? 7 : 3);
+      const lines = K.heartParts[id][0].split(' ');
+      if (!hide) lines.forEach((word, i) => label(word, x, y - 10 + 21 * i, 20, white));
+      region(id, x, y, w, h);
+    };
+    chamber('ra', 'M142 200 Q148 150 205 161 Q247 163 240 220 Q193 233 145 220Z', 192, 195, 101, 68, false);
+    chamber('la', 'M259 177 Q325 128 357 190 L357 220 Q316 233 260 220Z', 308, 195, 100, 68, true);
+    chamber('rv', 'M143 252 Q187 238 239 252 L253 334 Q155 322 143 252Z', 201, 281, 103, 68, false);
+    chamber('lv', 'M261 251 Q311 238 350 252 Q352 305 311 337 Q291 349 271 333Z', 304, 286, 95, 80, true);
+    function valve(id, x, y, angle, open) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(angle);
+      dot(0, 0, 15, selected === id ? sun : '#562451', 15, selected === id ? '#77370c' : '#fff3be', 2.5);
+      for (const dir of [-1, 1])
+        line(dir * 11, -5, dir * (open ? 7 : 1), 6, selected === id ? ink : '#ffda62', 4);
+      if (open) dot(0, ((phase * 24) % 14) - 7, 2.8, white);
+      c.restore();
+      region(id, x, y, 44, 42);
+    }
+    valve('tricuspid', 190, 236, 0, !pump);
+    valve('mitral', 307, 236, 0, !pump);
+    valve('pulmonaryValve', 141, 283, PI / 2, pump);
+    valve('aorticValve', 354, 283, -PI / 2, pump);
+    c.restore();
+    if (!hide) {
+      box(153, 354, 194, 33, 16, '#ffefd0', '#eac48d', 1);
+      dot(175, 370, 11, '#562451');
+      line(169, 366, 175, 375, '#ffe168', 3);
+      line(181, 366, 175, 375, '#ffe168', 3);
+      label('Katup jantung', 259, 371, 19, '#683817');
+      region('tricuspid', 250, 370, 194, 33);
+    }
+    function bed(id, y, w) {
+      const x = 250 - w / 2;
+      box(
+        x,
+        y - 27,
+        w,
+        54,
+        24,
+        selected === id ? '#fff3b7' : white,
+        selected === id ? sun : '#bed6ee',
+        selected === id ? 4 : 2,
+      );
+      if (id === 'brain') {
+        for (const [u, v] of [
+          [11, -1],
+          [19, -9],
+          [31, -10],
+          [38, 0],
+          [19, 8],
+          [29, 5],
+        ])
+          dot(x + u + 6, y + v, 10, '#f28b9b');
+        for (const [u, v] of [
+          [22, -8],
+          [33, -1],
+          [24, 7],
+        ])
+          line(x + u, y + v, x + u + 3, y + v + 4, '#a84065', 2.8);
+      } else {
+        dot(x + 29, y - 13, 6, ink);
+        line(x + 29, y - 4, x + 29, y + 5, ink, 8);
+        for (const dir of [-1, 1]) {
+          line(x + 29, y - 4, x + 29 + dir * 12, y + 1, ink, 5);
+          line(x + 29, y + 4, x + 29 + dir * 7, y + 17, ink, 5);
+        }
+      }
+      label(K.heartParts[id][0], 270, y + 1, 21, ink);
+      region(id, 250, y, w, 57);
+    }
+    bed('brain', 418, 156);
+    bed('body', 491, 222);
+  }
+  K.heartHit = (cam, x, y) => {
+    let best = 19,
+      key;
+    for (const h of [...(cam.heartHits || [])].reverse()) {
+      if (!h.segment) {
+        if (abs(x - h.x) <= h.w / 2 && abs(y - h.y) <= h.h / 2) return h.id;
+      } else {
+        const [a, b, u, v] = h.segment,
+          dx = u - a,
+          dy = v - b;
+        const f = max(0, min(1, ((x - a) * dx + (y - b) * dy) / (dx * dx + dy * dy)));
+        const d = Math.hypot(x - a - f * dx, y - b - f * dy);
+        if (d < best) {
+          best = d;
+          key = h.id;
+        }
+      }
+    }
+    return key;
+  };
+  function pulsePanel(P, s, beats, hide) {
+    const { c, box, line, label, path, dot, image, gradient } = P;
+    const phase = beats % 1;
+    const spike = (x, w) => Math.exp(-(((phase - x) * w) ** 2));
+    const scale = 1 + 0.069 * spike(0.27, 21) + 0.024 * spike(0.48, 12);
+    const bg = c.createRadialGradient(120, 134, 18, 120, 134, 126);
+    bg.addColorStop(0, '#fff');
+    bg.addColorStop(1, '#ffd8c600');
+    dot(120, 135, 125, bg);
+    dot(119, 260, 59 / scale, '#953a5d25', 8);
+    c.save();
+    c.beginPath();
+    c.rect(8, 26, 220, 114 + 99 * scale);
+    c.clip();
+    image('lab210-body', 119, 140, 203 * scale, 203 * scale, 5, 3);
+    c.restore();
+    box(234, 45, 251, 199, 23, gradient(45, 200, '#20274a', '#0c2543'));
+    label('EKG', 255, 69, 19, '#c6f7f0', 'left');
+    if (!hide) label(s.bpm + ' bpm', 465, 69, 21, '#75ffdd', 'right');
+    for (let i = 0; i < 13; i++) line(249 + i * 18, 91, 249 + i * 18, 211, '#ffffff25', 1);
+    for (let i = 0; i < 7; i++) line(249, 94 + i * 19, 465, 94 + i * 19, '#ffffff25', 1);
+    // Fixed two-second window, so faster heart rates also bring the QRS peaks closer.
+    const pts = Array.from({ length: 433 }, (_, i) => {
+      const p = (((beats - (((432 - i) / 432) * s.bpm) / 30) % 1) + 1) % 1;
+      const g = (a, w) => Math.exp(-(((p - a) * w) ** 2));
+      return [
+        249 + i / 2,
+        164 -
+          62 *
+            (0.13 * g(0.11, 36) - 0.18 * g(0.22, 52) + g(0.26, 66) - 0.32 * g(0.3, 46) + 0.25 * g(0.55, 17)),
+      ];
+    });
+    path(pts, null, '#6ffad5', 3, false);
+    dot(...pts.at(-1), 4, '#ffffff');
+    label('2 detik', 358, 227, 17, '#d9fff6');
+    if (!hide) label('Denyut tokoh simulasi', 351, 270, 19, ink);
+  }
+  K.photoRate = (s) => Math.round(min(s.light, s.water) * 10);
+  K.photoStatus = (s) =>
+    !s.light && !s.water
+      ? 'Berhenti tanpa cahaya dan air'
+      : !s.light
+        ? 'Berhenti tanpa cahaya'
+        : !s.water
+          ? 'Berhenti tanpa air'
+          : s.light < s.water
+            ? 'Cahaya membatasi laju'
+            : s.water < s.light
+              ? 'Air membatasi laju'
+              : 'Cahaya dan air seimbang';
+  function drawPlant(P, s, t, hide) {
+    const { c, path, line, box, label, dot, arrow, gradient, ball } = P;
+    const rate = K.photoRate(s),
+      lit = s.light > 0;
+    function tag(text, x, y, w, bg = '#f7fffd', fg = '#123a44', size = 20) {
+      if (hide) return;
+      box(x - w / 2, y - 15, w, 30, 13, bg);
+      label(text, x, y + 1, size, fg);
+    }
+    function curve(d, fill, stroke, width = 2) {
+      const p = new Path2D(d);
+      if (fill) {
+        c.fillStyle = fill;
+        c.fill(p);
+      }
+      if (stroke) {
+        c.strokeStyle = stroke;
+        c.lineWidth = width;
+        c.stroke(p);
+      }
+    }
+    function leafAt(x, y, angle, k) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(angle);
+      c.scale(k, k);
+      curve(
+        'M0 0 Q34 -57 101 0 Q34 53 0 0Z',
+        gradient(-28, 56, '#9cdf35', '#42b948', '#0d784a'),
+        '#087144',
+        2.5,
+      );
+      line(0, 0, 90, 0, '#d1f697', 2.4);
+      for (let i = 1; i <= 4; i++) {
+        const a = 14 * i;
+        line(a, 0, a + 13, -14 + abs(3 - i) * 2, '#d1f697', 1.4);
+        line(a, 0, a + 13, 14 - abs(3 - i) * 2, '#c1f185', 1.4);
+      }
+      c.restore();
+    }
+    box(
+      0,
+      0,
+      500,
+      300,
+      0,
+      lit
+        ? gradient(0, 210, '#75d4ff', '#c4f4ff', '#fffad2')
+        : gradient(0, 210, '#152650', '#234875', '#46709b'),
+    );
+    if (lit) {
+      const g = c.createRadialGradient(54, 72, 12, 54, 72, 66);
+      g.addColorStop(0, '#fff9a8');
+      g.addColorStop(1, '#ffe88b00');
+      dot(54, 72, 66, g);
+      for (let i = 0; i < 12; i++) {
+        const a = t * 0.26 + (i * PI) / 6;
+        line(54 + cos(a) * 27, 72 + sin(a) * 27, 54 + cos(a) * 34, 72 + sin(a) * 34, '#f49307', 4);
+      }
+      dot(54, 72, 23, gradient(50, 45, '#fff25e', '#ffa024'), 23, '#f59b14', 2);
+      dot(47, 65, 6, '#fff6ca');
+      for (let i = 0; i < 3; i++) {
+        const a = 89 + i * 7,
+          b = 72 - i * 11,
+          x = 129 + i * 16,
+          y = 108 - i * 9;
+        const f = (t * (0.35 + s.light * 0.065) + i * 0.32) % 1;
+        arrow(a, b, x, y, '#ae5806', 5);
+        dot(a + (x - a) * f, b + (y - b) * f, 4, '#ffeb45');
+      }
+    } else {
+      dot(54, 73, 24, '#ffe78f');
+      dot(65, 64, 23, '#1b355d');
+      for (const [x, y] of [
+        [108, 80],
+        [25, 109],
+        [97, 48],
+        [77, 104],
+        [19, 42],
+      ])
+        path(star(x, y, 4), white);
+    }
+    tag(lit ? 'Cahaya Matahari' : 'Tanpa cahaya', 105, 20, 193, '#fff3ba', '#673909');
+    dot(168, 229, 212, '#73bf79', 46);
+    box(0, 209, 500, 96, 0, gradient(209, 91, '#ae6640', '#754530'));
+    line(0, 208, 500, 208, '#377b46', 7);
+    for (let i = 0; i < 49; i++) dot((i * 41) % 259, 218 + ((i * 13) % 80), 2 + (i % 3), '#fdd79052', 2);
+    for (const d of [
+      'M143 204 Q151 239 102 247 L91 264',
+      'M144 204 Q136 246 150 286',
+      'M144 209 C147 240 184 221 199 257 L227 267',
+      'M145 229 Q120 216 92 231',
+      'M140 250 Q175 247 175 278',
+      'M124 239 L103 231',
+      'M165 231 L191 222',
+      'M148 266 L129 282',
+    ])
+      curve(d, null, '#ffdfa5', 4);
+    curve('M144 210 Q145 151 159 97 Q165 81 182 68', null, '#12663a', 13);
+    curve('M144 210 Q145 151 159 97 Q165 81 182 68', null, '#80c447', 7);
+    leafAt(155, 116, -0.77, 0.91);
+    leafAt(152, 139, -2.99, 0.86);
+    leafAt(149, 157, -0.36, 1.03);
+    if (!lit) box(0, 37, 259, 263, 7, '#09204852');
+    if (s.water) {
+      for (let i = 0; i < 6; i++) {
+        const x = 22 + (i % 3) * 17,
+          y = 227 + floor(i / 3) * 19 + sin(t * 3 + i) * 2;
+        path(
+          [
+            [x, y - 10],
+            [x - 6, y],
+            [x + 6, y],
+          ],
+          '#72ddff',
+        );
+        dot(x, y, 6, '#72ddff');
+      }
+      arrow(66, 242, 118, 230, '#b7eeff', 4);
+      arrow(144, 219, 147, 159, '#075485', 7);
+      for (let j = 0; j < 4; j++) {
+        const f = (t * (0.22 + 0.055 * s.water) + j / 4) % 1;
+        dot(144 + f * 10, 230 - f * 109, 4, '#a6eeff', 4, '#006495', 1);
+      }
+    }
+    tag(s.water ? 'Air (H₂O)' : 'Tanpa air', 71, 279, 125, '#dbf6ff', '#064474');
+    if (rate) {
+      for (let i = 0; i < 4; i++) {
+        const u = (t * (rate / 160) + i / 4) % 1;
+        const x = 211 - u * 48,
+          y = 133 + u * 25;
+        path(
+          Array.from({ length: 6 }, (_, j) => [x + cos((j * PI) / 3) * 6, y + sin((j * PI) / 3) * 6]),
+          '#ffe764',
+          '#774713',
+          1.6,
+        );
+      }
+    }
+    tag('Glukosa (gula)', 72, 182, 133, rate ? '#fff2b3' : '#ebeef4', rate ? '#563303' : '#435064', 17);
+    // Dashed callout from the upper leaf to a pair of guard cells and their pore.
+    c.save();
+    c.setLineDash([5, 5]);
+    path(
+      [
+        [212, 72],
+        [254, 57],
+        [282, 95],
+      ],
+      null,
+      '#165536',
+      3,
+      false,
+    );
+    c.restore();
+    dot(203, 73, 16, '#ffffff36', 16, white, 3);
+    box(265, 11, 225, 279, 23, '#296e6640');
+    box(263, 7, 225, 279, 23, '#f5fffc', '#247962', 2.5);
+    if (!hide) label('Stomata', 376, 30, 22, '#094c39');
+    dot(376, 147, 82, '#d8f3c2', 76, '#a7d896', 2);
+    const opening = s.water ? 4 + min(9, s.water) : 1;
+    dot(376, 145, opening + 6, '#163f31', 37);
+    for (const sign of [-1, 1]) {
+      c.save();
+      c.translate(376 + sign * opening, 145);
+      c.scale(sign, 1);
+      curve(
+        'M0 -34 C-14 -59 10 -61 24 -49 C53 -26 50 29 24 49 C10 61 -15 59 0 34 Q19 0 0 -34Z',
+        gradient(-47, 95, '#a8de57', '#53b253', '#33915d'),
+        '#196334',
+        3,
+      );
+      for (const [x, y] of [
+        [17, -36],
+        [25, -19],
+        [26, 3],
+        [24, 25],
+        [12, 42],
+      ])
+        dot(x, y, 4, '#166635', 5);
+      c.restore();
+    }
+    const flow = (a, b, x, y, col) => {
+      if (!rate) return;
+      const f = (t * (0.25 + 0.01 * rate)) % 1;
+      // A white keyline keeps the arrow distinct even over the dark pore.
+      const angle = Math.atan2(y - b, x - a);
+      line(a, b, x, y, white, 11);
+      for (const d of [-0.45, 0.45]) line(x, y, x - 13 * cos(angle + d), y - 13 * sin(angle + d), white, 6);
+      arrow(a, b, x, y, col, 6);
+      ball(a + (x - a) * f, b + (y - b) * f, 5, '#eafdfd');
+    };
+    flow(295, 95, 366, 145, '#1d4388');
+    flow(386, 148, 461, 207, '#006344');
+    tag('CO₂ masuk', 352, 61, 154, '#173e7e', white);
+    tag('O₂ keluar', 399, 242, 150, '#006044', white);
+    if (!hide) label(rate ? 'Pertukaran gas' : 'Proses berhenti', 376, 270, 18, '#204843');
+  }
+  // Local skeletal hand. Each finger has a bent knuckle, a tip and a common palm.
+  function throwHand(P, hand, front) {
+    const { c, box, dot, line, path, gradient } = P;
+    const { x, y, angle, open, flick, coin } = hand;
+    const outline = '#aa563f',
+      skin = '#ffbf87';
+    c.save();
+    c.translate(x, y);
+    c.rotate(angle);
+    function finger(points, w) {
+      path(points, null, outline, w + 4, false);
+      path(points, null, skin, w, false);
+      const [a, b] = points.at(-1);
+      dot(a - 2, b - 3, w * 0.29, '#ffd9ac', w * 0.21);
+    }
+    if (!front) {
+      // The cuff overlaps the wrist, then the palm covers the knuckles.
+      c.save();
+      c.translate(-47, 27);
+      c.rotate(-0.54);
+      box(-128, -29, 141, 63, 19, '#142963');
+      box(-124, -27, 138, 56, 18, gradient(-27, 56, '#729eff', '#3463c7', '#254697'));
+      box(-27, -33, 45, 67, 11, '#13316b');
+      box(-25, -31, 41, 62, 10, gradient(-31, 62, '#ffffff', '#d7eaff', '#91bbf7'));
+      dot(-8, 14, 5, '#334991');
+      dot(-9, 13, 2, white);
+      c.restore();
+      for (let i = 0; i < 4; i++) {
+        const anchor = [12, 5 + i * 6],
+          reach = [55, 67, 61, 50][i];
+        const joint = [38 + open * 10, -3 - 24 * open + i * 9];
+        const tip = [24 + (reach + 10 - 24) * open, -28 + i * 10 - open * (22 - i * 2)];
+        finger([anchor, joint, tip], 17 - i * 0.8);
+      }
+      c.beginPath();
+      c.moveTo(-56, 10);
+      c.quadraticCurveTo(-44, -19, -17, -17);
+      c.bezierCurveTo(3, -17, 19, 3, 39, -6);
+      c.bezierCurveTo(61, 0, 46, 18, 24, 28);
+      c.quadraticCurveTo(2, 39, -24, 39);
+      c.lineTo(-39, 47);
+      c.closePath();
+      c.fillStyle = gradient(-15, 64, '#ffd9ac', skin, '#ee9767');
+      c.fill();
+      c.lineWidth = 2;
+      c.strokeStyle = outline;
+      c.stroke();
+      c.beginPath();
+      c.moveTo(-6, 8);
+      c.quadraticCurveTo(10, 15, 24, 5);
+      c.strokeStyle = '#d97d54';
+      c.lineWidth = 2;
+      c.stroke();
+    } else {
+      // The thumb passes in front of the held object, then snaps up on release.
+      const rise = coin ? flick : 0;
+      const tip = [-5 - 35 * open + 24 * rise, -25 - 36 * rise + 4 * open];
+      finger([[-26, 16], [-36, -3], tip], 23);
+      dot(tip[0], tip[1] - 2, 7, '#ffe0bc', 6);
+      if (!coin && open < 0.9)
+        for (let i = 0; i < 3; i++) {
+          const x = 25 + i * 10;
+          c.save();
+          c.globalAlpha = 1 - open;
+          finger(
+            [
+              [x, 6 + i * 3],
+              [x + 8, -14 + i * 4],
+              [x - 3, -22 + i * 4],
+            ],
+            16,
+          );
+          c.restore();
+        }
+    }
+    c.restore();
+  }
+  const dicePips = [
+    [],
+    [[0, 0]],
+    [
+      [-1, -1],
+      [1, 1],
+    ],
+    [
+      [-1, -1],
+      [0, 0],
+      [1, 1],
+    ],
+    [
+      [-1, -1],
+      [1, 1],
+      [1, -1],
+      [-1, 1],
+    ],
+    [
+      [-1, -1],
+      [0, 0],
+      [1, 1],
+      [1, -1],
+      [-1, 1],
+    ],
+    [
+      [-1, -1],
+      [1, 1],
+      [1, -1],
+      [-1, 1],
+      [-1, 0],
+      [1, 0],
+    ],
+  ];
+  function spinningDie(P, x, y, r, face, turn, shake, hide) {
+    const { c, box, dot, gradient } = P;
+    // Three pairs of opposite faces. Rotate the chosen normal toward the viewer.
+    const basis = [
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1],
+    ];
+    const faces = [
+      [3, 4],
+      [2, 5],
+      [1, 6],
+    ];
+    const axis = faces.findIndex((pair) => pair.includes(face));
+    const sign = faces[axis][0] === face ? 1 : -1;
+    const a = turn * 2 * tau,
+      b = turn * tau,
+      z = turn * tau + shake;
+    function rotate(p) {
+      const u = p[(axis + 1) % 3] * sign,
+        v = p[(axis + 2) % 3],
+        w = p[axis] * sign;
+      const q = u * cos(a) - w * sin(a),
+        k = w * cos(a) + u * sin(a);
+      const l = v * cos(b) + k * sin(b);
+      return [q * cos(z) - l * sin(z), q * sin(z) + l * cos(z), k * cos(b) - v * sin(b)];
+    }
+    const vectors = basis.map(rotate);
+    c.save();
+    c.translate(x, y);
+    c.scale(r, r);
+    box(-0.97, -0.93, 1.94, 2.02, 0.22, '#593ea7');
+    for (let i = 0; i < 3; i++) {
+      const n = vectors[i],
+        u = vectors[(i + 1) % 3],
+        v = vectors[(i + 2) % 3];
+      const side = n[2] > 0 ? 1 : -1;
+      if (abs(n[2]) < 0.001) continue;
+      const result = faces[i][side === 1 ? 0 : 1];
+      c.save();
+      c.transform(u[0], u[1], v[0], v[1], side * n[0], side * n[1]);
+      const light = abs(n[2]);
+      box(
+        -1,
+        -1,
+        2,
+        2,
+        0.16,
+        gradient(-1, 2, light > 0.72 ? white : '#e8ecff', light > 0.72 ? '#e2e6ff' : '#abb3ef'),
+        '#6854bb',
+        0.04,
+      );
+      if (!hide)
+        for (const [dx, dy] of dicePips[result]) {
+          const cx = dx * 0.55,
+            cy = dy * 0.55;
+          dot(cx, cy + 0.032, 0.172, '#fff');
+          dot(cx, cy, 0.17, result === 1 ? '#cc3654' : '#422e8e');
+          dot(cx - 0.024, cy - 0.045, 0.105, result === 1 ? '#ee5673' : '#6951c8');
+        }
+      c.restore();
+    }
+    c.restore();
+  }
+  function spinningCoin(P, x, y, r, face, turn, hide) {
+    const { c, dot, path, label, gradient } = P;
+    const angle = turn * tau * 3 + (face === 2 ? PI : 0);
+    const scale = abs(cos(angle)),
+      edge = r * (0.092 + 0.13 * abs(sin(angle)));
+    const depth = max(0.015, scale) * r;
+    // Stacked rims keep the coin visible even when the face is edge-on.
+    for (let i = 0; i < 8; i++) dot(x, y + edge * (0.5 - i / 7), r, i % 2 ? '#ca6a0a' : '#ed9a13', depth);
+    if (scale > 0.035) {
+      c.save();
+      c.translate(x, y - edge * 0.5);
+      c.scale(1, scale);
+      dot(0, 0, r, gradient(-r, 2 * r, '#fff7a2', '#f5ac15', '#ffd855'), r, '#ae6002', 2);
+      dot(0, 0, 0.83 * r, '#ffcc3d', 0.83 * r, '#e68e08', 3);
+      for (let i = 0; i < 24; i++)
+        dot(0.91 * r * cos((i * PI) / 12), 0.91 * r * sin((i * PI) / 12), r * 0.028, '#fff6ac');
+      if (!hide) {
+        if (cos(angle) > 0) label('1', 0, 2, Math.round(1.05 * r), '#874000');
+        else path(star(0, 0, 0.66 * r), '#9b4f04', '#fff5a8', 2.5);
+      }
+      c.restore();
+    }
+  }
+  function throwStage(P, s, cam, hide) {
+    const { c, line, dot, box, path, label, gradient } = P;
+    const coin = s.kind === 'Koin',
+      p = cam.roll?.p ?? 1,
+      face = cam.roll?.face ?? s.face;
+    const unit = (x) => min(1, max(0, x)),
+      smooth = (x) => unit(x) ** 2 * (3 - 2 * unit(x));
+    const wind = smooth(p / 0.23),
+      launch = unit((p - 0.23) / 0.515),
+      returning = smooth((p - 0.25) / 0.34);
+    const lift = 4 * launch * (1 - launch);
+    const shake = sin(p * tau * 10) * sin(wind * PI) * (coin ? 3 : 12);
+    const open = smooth((p - 0.14) / 0.14);
+    const hand = {
+      x: 103 + wind * 24 - returning * 53 + shake,
+      y: 192 - 24 * wind + returning * 47 + shake * 0.35,
+      angle: -0.1 + 0.13 * cos(wind * PI) + returning * 0.17,
+      open,
+      coin,
+      flick: coin ? smooth((p - 0.15) / 0.09) * (1 - smooth((p - 0.26) / 0.18)) : 0,
+    };
+    const drift = unit((p - 0.745) / 0.24);
+    const bounce = drift < 0.65 ? sin((PI * drift) / 0.65) * 22 : sin((PI * (drift - 0.65)) / 0.35) * 6;
+    const r = (coin ? 34 : 30) + (coin ? 24 : 19) * launch + smooth(drift) * 7;
+    const x = p < 0.23 ? hand.x + 12 : 139 + 143 * launch + 22 * drift;
+    const height = lift * (coin ? 92 : 82) + bounce;
+    const y = p < 0.23 ? hand.y - 42 : 126 + (237 - r - 126) * launch - height;
+    const spin = smooth(launch) * 0.965 + 0.035 * smooth(drift);
+    box(0, 0, 500, 300, 0, gradient(0, 300, '#e4ddff', '#fcfaff'));
+    for (let i = 0; i < 6; i++)
+      path(star([55, 181, 355, 436, 244, 94][i], [47, 102, 47, 86, 23, 109][i], i % 2 ? 7 : 12), '#ffffffdf');
+    box(-3, 130, 506, 171, 20, '#885128');
+    box(-3, 128, 506, 153, 20, gradient(128, 140, '#ffdb95', '#eb9a4e'));
+    box(11, 139, 478, 131, 25, gradient(139, 130, '#368884', '#125956'), '#ad6530', 3);
+    c.save();
+    c.setLineDash([6, 7]);
+    box(22, 150, 456, 109, 18, null, '#ffffff6e', 1.7);
+    c.restore();
+    dot(
+      x,
+      239,
+      r * (1.13 - height / 210),
+      'rgba(5,29,48,' + (0.34 - height / 425) + ')',
+      max(4, 11 - height / 14),
+    );
+    if (p > 0.23 && p < 0.745) {
+      for (let i = 1; i <= 4; i++) {
+        const u = launch - i * 0.055;
+        if (u <= 0) continue;
+        dot(
+          139 + 143 * u,
+          126 + (237 - r - 126) * u - 4 * u * (1 - u) * (coin ? 92 : 82),
+          7 - i,
+          '#8467d6aa',
+        );
+      }
+    }
+    throwHand(P, hand, false);
+    if (coin) spinningCoin(P, x, y, r, face, spin, hide);
+    else spinningDie(P, x, y, r, face, spin, shake * 0.018, hide);
+    throwHand(P, hand, true);
+    if (p >= 0.745 && p < 0.89)
+      for (const dir of [-1, 1])
+        for (let i = 0; i < 3; i++) {
+          const x0 = x + dir * (r + 10 + i * 8),
+            y0 = 218 - i * 10;
+          line(x0, y0, x0 + dir * 8, y0 - 8, '#fff6b0', 3);
+        }
+    if (!hide && p === 1) {
+      const str = coin ? (s.face === 1 ? 'Angka 1' : 'Bintang ★') : 'Mata dadu ' + s.face;
+      box(188, 22, 230, 51, 25, white);
+      label(str, 303, 48, 25, ink);
+      if (cam.history?.length) {
+        box(55, 261, 390, 36, 18, white);
+        label(cam.history.map((n) => (coin ? (n === 1 ? '1' : '★') : n)).join('   ·   '), 250, 279, 18, ink);
+      }
+    }
   }
   K.draw = function (c, lab, s, t, asset, redraw, cam = {}, hide = false) {
     const { id, fields } = lab;
@@ -390,8 +1239,8 @@
       case 'sd-magnet': {
         const gap = s.distance * 1.38 + 15;
         const magnet = (x, flip) => {
-          box(x, 120, 141, 62, 10, flip ? blue : red);
-          box(x + 71, 120, 70, 62, 9, flip ? red : blue);
+          box(x, 120, 141, 62, 10, flip ? '#1754a9' : '#bd2941');
+          box(x + 71, 120, 70, 62, 9, flip ? '#bd2941' : '#1754a9');
           box(x + 7, 125, 127, 8, 4, '#ffffff55');
           label(flip ? 'S' : 'U', x + 35, 154, 28, white);
           label(flip ? 'U' : 'S', x + 106, 154, 28, white);
@@ -444,24 +1293,13 @@
         break;
       }
       case 'sd-foto':
+        drawPlant(P, s, t, hide);
+        break;
       case 'paud-tanaman': {
         dot(250, 287, 340, '#7bc960', 78);
         toy(7, 408, 62, 46 + s.light * 6);
         toy(4, 82, 91 + float, 110);
-        if (s.day === undefined) {
-          body(8, 241, 134, 196);
-          if (s.light) arrow(370, 80, 306, 98, gold, 7);
-          c.save();
-          if (!s.light || !s.water) c.globalAlpha = 0.22;
-          arrow(112, 110, 184, 124);
-          arrow(273, 173, 368, 177, teal);
-          label('CO₂', 85, 105, 24);
-          label('O₂', 398, 177, 24);
-          c.restore();
-          if (s.water) arrow(170, 245, 195, 200, blue, 2 + s.water * 0.6);
-          label('Air', 144, 251);
-          for (let i = 0; i < s.water; i++) dot(119 - (i % 2) * 11, 238 - i * 7, 3, blue, 5);
-        } else {
+        {
           const h = min(1, s.day / 23) * min(1, s.light / 4, s.water / 4);
           shadow(249, 270, 102);
           if (!h) {
@@ -548,10 +1386,10 @@
       }
       case 'sd-takaran':
         vessel(226, 261, 176, 222, s.volume / 1000, gradient(49, 210, '#78edfc', blue));
-        for (let i = 0; i <= 2; i++) label(i * 500 + ' ml', 80, 257 - 106 * i, 17);
+        for (let i = 0; i <= 2; i++) label(i * 500 + ' mL', 76, 257 - 106 * i, 20);
         dot(388, 99, 17 + s.spoon * 0.47, '#8faece', 32);
         line(388, 125, 388, 223, ink, 12);
-        label(s.spoon + ' ml', 388, 252);
+        label(s.spoon + ' mL', 388, 252);
         break;
       case 'sd-nilai': {
         const digits = String(s.number).padStart(3, '0');
@@ -594,8 +1432,8 @@
           ],
           '#10183eab',
         );
-        label('Bumi', b, 225, 17, white);
-        label('Bulan', x, 225, 17, white);
+        label('Bumi', b, 233, 20, white);
+        label('Bulan', x, 233, 20, white);
         caption('Ilustrasi tanpa skala');
         break;
       }
@@ -692,9 +1530,9 @@
         }
         for (let j = 0; j < 5; j++) {
           const y = 39 + j * 55;
-          box(330, y - 23, 138, 46, 15, i === j ? ink : '#fff9');
-          body(j, 357, y, 40);
-          label(fields[0].options[j], 416, y, 17, j === i ? white : ink);
+          box(307, y - 23, 172, 46, 15, i === j ? ink : '#fff9');
+          body(j, 335, y, 40);
+          label(fields[0].options[j], 414, y, 20, j === i ? white : ink);
         }
         break;
       }
@@ -764,7 +1602,7 @@
           c.lineWidth = 9;
           c.stroke();
           arrow(84, 206, 84, 225 + v * 48, purple);
-          label('Diafragma', 250, 282, 17);
+          label('Diafragma', 250, 284, 20);
         } else {
           for (let i = 0; i < 10; i++)
             ball(
@@ -787,54 +1625,40 @@
         break;
       }
       case 'smp-jantung': {
-        const u = ((t * s.bpm) / 60) % 1,
-          pulse = Math.exp(-(((u - 0.22) * 16) ** 2));
-        body(5, 144, 150, 193 + pulse * 12);
-        for (let i = 0; i < 9; i++) {
-          const a = (u / 3 + i / 9) * tau;
-          ball(137 + cos(a) * 100, 148 + sin(a) * 119, 5, cos(a) > 0 ? red : blue);
-        }
-        box(253, 70, 217, 140, 18, ink);
-        for (let i = 0; i < 8; i++) line(268 + i * 26, 82, 268 + i * 26, 198, '#ffffff20', 1);
-        const pulseAt = (a) =>
-          Math.exp(-(((a - 0.22) * 28) ** 2)) -
-          0.35 * Math.exp(-(((a - 0.31) * 19) ** 2)) +
-          0.14 * Math.exp(-(((a - 0.58) * 13) ** 2));
-        path(
-          Array.from({ length: 188 }, (_, i) => [268 + i, 149 - 54 * pulseAt((u + 2 - (187 - i) / 100) % 1)]),
-          null,
-          '#4dffe8',
-          3,
-          false,
-        );
-        label(s.bpm + ' denyut/menit', 362, 237, 19);
+        const beats = cam.beats ?? (t * s.bpm) / 60;
+        if (s.view === 'Peredaran Darah & Jantung Terbuka' && !hide) heartDiagram(P, cam, beats, hide);
+        else pulsePanel(P, s, beats, hide);
         break;
       }
       case 'smp-energi': {
         // Preload kedua pose agar transisi Koko bugar <-> Koko lelah langsung mulus tanpa kedip
         picture(asset, 'koko-dokter', redraw);
         picture(asset, 'koko-dokter-lelah', redraw);
-        const diff = s.input - s.output;
-        const tired = diff < 0;
+        const input = round(s.input),
+          output = round(s.output);
+        const diff = input - output;
+        const tired = !hide && diff < 0;
         image(tired ? 'koko-dokter-lelah' : 'koko-dokter', 112, 146 + (tired ? float * 0.35 : float), 172);
-        [s.input, s.output].forEach((v, i) => {
+        [input, output].forEach((v, i) => {
           const yBar = i ? 178 : 96;
           label(i ? 'Terpakai' : 'Masuk', 214, yBar - 18, 19, ink, 'left');
-          if (!hide) label(v + ' kkal', 456, yBar - 18, 16, i ? '#b91c1c' : '#0f766e', 'right');
+          if (!hide) label(v + ' kkal', 456, yBar - 18, 19, i ? '#b91c1c' : '#0f766e', 'right');
           box(212, yBar, 244, 34, 15, white, '#cbd5e1', 1.5);
-          if (v) box(212, yBar, Math.min(244, v * 0.488), 34, 15, i ? red : teal);
+          const len = min(244, (cam.barValues?.[i] ?? v) * K.energyScale);
+          if (len > 0) box(212, yBar, len, 34, 15, i ? red : teal);
+          dot(212 + len, yBar + 17, 10, white, 10, i ? '#a4233c' : '#006352', 3);
         });
         if (!hide) {
           const pillText = tired
-            ? 'Kurang energi (−' + abs(diff) + ' kkal)'
+            ? 'Kurang ' + abs(diff) + ' kkal'
             : diff === 0
               ? 'Seimbang (0 kkal)'
-              : 'Energi cukup (+' + diff + ' kkal)';
+              : 'Lebih ' + diff + ' kkal';
           const pillFill = tired ? '#b91c1c' : diff === 0 ? '#253465' : '#0f766e';
-          c.font = '700 15px Fredoka, Nunito, sans-serif';
+          c.font = '700 20px Fredoka, Nunito, sans-serif';
           const pw = max(172, c.measureText(pillText).width + 26);
           box(334 - pw / 2, 223, pw, 28, 14, pillFill);
-          label(pillText, 334, 238, 15, white);
+          label(pillText, 334, 238, 20, white);
         }
         caption('Simulasi tokoh rekaan', 250, 276);
         break;
@@ -1199,10 +2023,10 @@
           ];
           tags.forEach(([txt, tx, ty], i) => {
             const on = i === stage;
-            const fs = on ? 13.5 : 12;
+            const fs = on ? 19 : 17;
             c.font = '700 ' + fs + 'px Fredoka, Nunito, sans-serif';
             const pw = c.measureText(txt).width + (on ? 22 : 16);
-            const ph = on ? 25 : 22;
+            const ph = on ? 29 : 26;
             box(tx - pw / 2, ty - ph / 2, pw, ph, ph / 2, on ? '#1e2b58' : '#ffffffee', on ? '#ffdc5e' : '#64748b', on ? 2.6 : 1.2);
             label(txt, tx, ty + 0.5, fs, on ? white : '#1e2b58');
           });
@@ -1286,7 +2110,7 @@
           }
           for (let i = 0; i <= 14; i++) {
             box(41 + i * 28, 245, 27, 19, 4, col(i));
-            if (i % 2 === 0) label(i, 54 + i * 28, 279, 14);
+            if (i % 2 === 0) label(i, 54 + i * 28, 279, 19);
           }
           if (!hide) label('pH ' + s.ph, 379, 153, 26);
         }
@@ -1300,7 +2124,7 @@
         for (let i = 0; i < 9; i++) {
           const y = 229 - i * 23.5;
           line(122, y, 136, y, ink);
-          if (i % 2 === 0) label(i * 25 - 50, 167, y, 16);
+          if (i % 2 === 0) label(String(i * 25 - 50).replace('-', '−'), 172, y, 19);
         }
         vessel(333, 238, 173, 158, 0.74, s.temp <= 0 ? '#c1e9ff' : s.temp < 65 ? '#48c5ff' : '#ff9872');
         if (s.temp <= 0)
@@ -1329,8 +2153,8 @@
         );
         line(56, y(56), 444, y(444), ink, 13);
         ball(x, 166, 12, teal);
-        box(a - 38, y(a) - 54, 76, 46, 8, red);
-        label(s.load + ' N', a, y(a) - 29, 17, white);
+        box(a - 35, y(a) - 54, 70, 46, 8, '#bc2641');
+        label(s.load + ' N', a, y(a) - 29, 20, white);
         arrow(b, y(b) + (kind ? -9 : -78), b, y(b) + (kind ? -78 : -9), blue, 7);
         label(s.force + ' N', b, max(14, y(b) - 96), 18);
         break;
@@ -1401,38 +2225,9 @@
         }
         break;
       }
-      case 'smp-peluang': {
-        shadow(250, 253, 113);
-        if (cam.history?.length && !hide)
-          caption(
-            cam.history.map((n) => (s.kind === 'Koin' ? (n === 1 ? '1' : '★') : n)).join('   ·   '),
-            250,
-            276,
-          );
-        const y = 144 + float;
-        if (s.kind === 'Koin') {
-          dot(250, y + 7, 94, '#b77017');
-          dot(250, y, 93, gold, 93, '#ffe393', 7);
-          if (s.face === 1) label('1', 250, y, 75);
-          else path(star(250, y, 60), white);
-        } else {
-          box(155, y - 84, 190, 190, 33, purple);
-          box(155, y - 95, 190, 190, 33, white);
-          const dots = [
-            [0, 0],
-            [-1, -1],
-            [1, 1],
-            [1, -1],
-            [-1, 1],
-            [-1, 0],
-            [1, 0],
-          ];
-          [[0], [1, 2], [1, 0, 2], [1, 2, 3, 4], [0, 1, 2, 3, 4], [1, 2, 3, 4, 5, 6]][s.face - 1].forEach(
-            (i) => ball(250 + dots[i][0] * 55, y + dots[i][1] * 55, 15, purple),
-          );
-        }
+      case 'smp-peluang':
+        throwStage(P,s,cam,hide);
         break;
-      }
       case 'smp-koordinat': {
         for (let i = -9; i <= 9; i++)
           line(250 + i * 24, 12, 250 + i * 24, 288, i ? '#30227e22' : ink, i ? 1 : 3);
@@ -1912,6 +2707,13 @@
             ' cm di ruangan sebenarnya.',
         ];
       case 'smp-jantung':
+        if (s.view === 'Peredaran Darah & Jantung Terbuka')
+          return (
+            K.heartParts[cam.part] || [
+              'Dua jalur peredaran darah',
+              'Jalur kecil menghubungkan jantung dengan paru-paru. Jalur besar menghubungkannya dengan otak dan bagian tubuh lain. Sisi kanan jantung tampak di kiri gambar.',
+            ]
+          );
         return [
           s.bpm + ' denyut per menit',
           'Jantung memompa darah ke seluruh tubuh. Semakin sering berdenyut, semakin rapat puncak pada grafik simulasi.',

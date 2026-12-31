@@ -5,9 +5,10 @@
       {
         "tanya": "Suhu di dalam igloo 14°C, sedangkan suhu di luar igloo saat badai salju adalah -9°C. Berapa °C perbedaan suhu di dalam dan di luar igloo?",
         "opsi": [
-          "23°C",
+          "-23°C",
           "5°C",
-          "-23°C"
+          "23°C",
+          "41°C"
         ],
         "kunci": "23°C",
         "hint": "Hitung selisih suhu tinggi dikurangi suhu rendah: 14 - (-9).",
@@ -17,39 +18,42 @@
         ]
       },
       {
-        "tanya": "Kubah setengah bola es di pintu pos ekspedisi memiliki alas lingkaran berjari-jari 10 dm. Dengan pi = 3,14, berapa dm2 luas alas lingkaran tersebut?",
+        "tanya": "Kubah setengah bola es di pintu pos ekspedisi memiliki alas lingkaran berjari-jari 10 dm. Dengan pi = 3,14, berapa dm² luas alas lingkaran tersebut?",
         "opsi": [
-          "62,8 dm2",
-          "314 dm2",
-          "628 dm2"
+          "62,8 dm²",
+          "314 dm²",
+          "628 dm²",
+          "879,2 dm²"
         ],
-        "kunci": "314 dm2",
+        "kunci": "314 dm²",
         "hint": "Luas lingkaran = pi x r x r (3,14 x 10 x 10).",
         "langkah": [
           "L = 3,14 x 100.",
-          "Hasilnya adalah 314 dm2."
+          "Hasilnya adalah 314 dm²."
         ]
       },
       {
-        "tanya": "Sebuah termos silinder (tabung) berjari-jari 7 cm dan tinggi 20 cm. Dengan pi = 22/7, berapa cm3 volume bagian dalam termos tersebut?",
+        "tanya": "Sebuah termos silinder (tabung) berjari-jari 7 cm dan tinggi 20 cm. Dengan pi = 22/7, berapa cm³ volume bagian dalam termos tersebut?",
         "opsi": [
-          "880 cm3",
-          "1.540 cm3",
-          "3.080 cm3"
+          "880 cm³",
+          "1.540 cm³",
+          "3.080 cm³",
+          "3.740 cm³"
         ],
-        "kunci": "3.080 cm3",
+        "kunci": "3.080 cm³",
         "hint": "Volume tabung = (22/7) x 7 x 7 x 20.",
         "langkah": [
-          "Luas alas = (22/7) x 7 x 7 = 154 cm2.",
-          "Volume = 154 x 20 = 3.080 cm3."
+          "Luas alas = (22/7) x 7 x 7 = 154 cm².",
+          "Volume = 154 x 20 = 3.080 cm³."
         ]
       },
       {
         "tanya": "Suhu harian pos es selama 5 hari adalah -4°C, -2°C, -6°C, -3°C, dan -5°C. Berapa °C rata-rata (mean) suhu selama 5 hari tersebut?",
         "opsi": [
-          "-4°C",
           "-5°C",
-          "-3°C"
+          "-4°C",
+          "-3°C",
+          "−2°C"
         ],
         "kunci": "-4°C",
         "hint": "Jumlahkan kelima bilangan negatif (-20), lalu bagi dengan 5 hari.",
@@ -62,8 +66,9 @@
         "tanya": "Hitung hasil operasi bilangan bulat: (-48) : 6 - (-10).",
         "opsi": [
           "-18",
+          "-2",
           "2",
-          "-2"
+          "6"
         ],
         "kunci": "2",
         "hint": "Bagi (-48) dengan 6 menjadi -8 dahulu, lalu ingat dikurangi negatif sama dengan ditambah.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Bacalah paragraf dari perpustakaan salju: 'Pencairan es kutub yang meningkat dipicu pemanasan global. Akibatnya, permukaan air laut perlahan naik dan mengancam wilayah pesisir rendah.' Bagian teks eksplanasi apakah kutipan ini?",
         "opsi": [
-          "Salam pembuka pidato",
+          "Deretan penjelas",
           "Judul sampul buku",
-          "Deretan penjelas (sebab-akibat)"
+          "Salam pembuka pidato",
+          "Isi pokok pidato"
         ],
-        "kunci": "Deretan penjelas (sebab-akibat)",
+        "kunci": "Deretan penjelas",
         "hint": "Memaparkan rangkaian penyebab (pemanasan global) serta dampaknya (kenaikan muka laut).",
         "langkah": [
           "Deretan penjelas merinci urutan sebab dan akibat suatu fenomena ilmiah.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Manakah kalimat penutup pidato kampanye hemat energi yang paling sopan dan persuasif?",
         "opsi": [
-          "Demikian ajakan saya; mari mulai hemat listrik dari rumah demi menjaga bumi kita. Terima kasih.",
-          "Sudah selesai ya, kalian harus hemat atau tidak usah pulang.",
-          "Sekian pidato ini karena saya sudah lelah berdiri."
+          "Kalian harus jadi ilmuwan atau tidak akan punya teman.",
+          "Sudah selesai ya, kalian harus hemat atau tidak perlu segera pulang.",
+          "Sekian pidato ini karena saya sudah lelah berdiri.",
+          "Demikian ajakan saya; mari mulai hemat listrik dari rumah."
         ],
-        "kunci": "Demikian ajakan saya; mari mulai hemat listrik dari rumah demi menjaga bumi kita. Terima kasih.",
+        "kunci": "Demikian ajakan saya; mari mulai hemat listrik dari rumah.",
         "hint": "Penutup pidato yang baik merangkum ajakan, berterima kasih, dan bersikap hormat kepada pendengar.",
         "langkah": [
           "Opsi pertama memadukan penegasan ajakan positif dan ucapan terima kasih secara santun.",
@@ -110,7 +117,8 @@
         "opsi": [
           "atmosfir",
           "atmosfer",
-          "atmusfer"
+          "atmusfer",
+          "sehingga"
         ],
         "kunci": "atmosfer",
         "hint": "Lapisan udara penyelubung Bumi yang akhiran bakunya memakai huruf 'e', bukan 'i'.",
@@ -122,11 +130,12 @@
       {
         "tanya": "Perhatikan kalimat laporan: 'Di daerah kutub yang sangat dingin sekali, suhu bisa turun di bawah nol.' Mengapa kalimat tersebut tidak efektif?",
         "opsi": [
-          "Karena diawali kata depan di",
           "Karena menyebut kata suhu",
-          "Karena terdapat pemborosan kata 'sangat ... sekali' yang bermakna sama"
+          "Karena diawali kata depan di",
+          "Karena terdapat pemborosan kata 'sangat ... sekali'",
+          "Karena menyuruh menghemat lampu"
         ],
-        "kunci": "Karena terdapat pemborosan kata 'sangat ... sekali' yang bermakna sama",
+        "kunci": "Karena terdapat pemborosan kata 'sangat ... sekali'",
         "hint": "Cukup pilih salah satu: 'sangat dingin' atau 'dingin sekali'.",
         "langkah": [
           "Menggabungkan 'sangat' dan 'sekali' sekaligus adalah bentuk pleonasme (boros kata).",
@@ -136,11 +145,12 @@
       {
         "tanya": "Ketika mengisi formulir pengiriman paket jaket hangat ke pos es, mengapa kode pos dan nomor telepon penerima harus ditulis lengkap dan benar?",
         "opsi": [
-          "Agar kurir dapat menemukan alamat tepat dan menghubungi penerima bila ada kendala",
+          "Agar biaya pengiriman menjadi nol",
+          "Agar bus berhenti di dalam ruang kelas",
           "Agar berat paket menjadi lebih ringan",
-          "Agar biaya pengiriman menjadi nol"
+          "Agar kurir dapat menemukan alamat tepat"
         ],
-        "kunci": "Agar kurir dapat menemukan alamat tepat dan menghubungi penerima bila ada kendala",
+        "kunci": "Agar kurir dapat menemukan alamat tepat",
         "hint": "Kelengkapan data pengiriman menjamin barang tiba ke tangan yang tepat.",
         "langkah": [
           "Kode pos mempercepat penyortiran wilayah, sedangkan nomor telepon memudahkan konfirmasi pengiriman.",
@@ -156,8 +166,9 @@
         "tanya": "Read the pilot's log: 'When the radio rang, Koko was checking the temperature gauge outside the igloo.' Which action was already in progress?",
         "opsi": [
           "The radio rang all night",
-          "Koko was checking the temperature gauge",
-          "The plane took off tomorrow"
+          "The plane took off tomorrow",
+          "The waterfall is falling tomorrow",
+          "Koko was checking the temperature gauge"
         ],
         "kunci": "Koko was checking the temperature gauge",
         "hint": "Aksi yang sedang berlangsung di masa lampau ditandai pola 'was/were + V-ing'.",
@@ -169,9 +180,10 @@
       {
         "tanya": "Choose the correct quantifier: 'We still have ... warm soup left in the pot, so everyone can take a cup.'",
         "opsi": [
+          "some",
           "few",
-          "many",
-          "some"
+          "any",
+          "many"
         ],
         "kunci": "some",
         "hint": "'Warm soup' adalah benda tak terhitung pada kalimat berita positif.",
@@ -183,11 +195,12 @@
       {
         "tanya": "Read the expedition notice: 'Glaciers are melting faster as global temperatures rise. Saving electricity helps slow down climate change.' What helps slow down climate change according to the notice?",
         "opsi": [
-          "Saving electricity (menghemat listrik)",
+          "It disappears into iron",
           "Burning more coal",
-          "Leaving heaters on in empty rooms"
+          "Leaving heaters on in empty rooms",
+          "Saving electricity"
         ],
-        "kunci": "Saving electricity (menghemat listrik)",
+        "kunci": "Saving electricity",
         "hint": "Lihat subjek kalimat kedua pada pengumuman tersebut.",
         "langkah": [
           "Kalimat kedua menyatakan 'Saving electricity helps slow down climate change'.",
@@ -197,9 +210,10 @@
       {
         "tanya": "Complete the conditional warning: 'If we do not close the igloo curtain tightly, cold wind ... enter quickly.'",
         "opsi": [
-          "did",
           "will",
-          "were"
+          "were",
+          "did",
+          "are"
         ],
         "kunci": "will",
         "hint": "Hasil yang akan terjadi di masa depan jika tirai tidak ditutup rapat.",
@@ -211,9 +225,10 @@
       {
         "tanya": "The pilot writes a polite email to base camp: 'May we land at Runway 2 due to strong crosswinds on Runway 1?' What does 'May we...' express?",
         "opsi": [
+          "Menutup kubah bintang selamanya",
           "Menceritakan kejadian tahun lalu",
-          "Memberi perintah kepada atasan",
-          "Meminta izin secara resmi dan santun"
+          "Meminta izin secara resmi dan santun",
+          "Memberi perintah kepada atasan"
         ],
         "kunci": "Meminta izin secara resmi dan santun",
         "hint": "Modal 'May I/we...?' digunakan untuk meminta izin secara formal.",
@@ -230,11 +245,12 @@
       {
         "tanya": "Di laboratorium es, Koko mempelajari perubahan iklim global. Gas apakah yang jumlahnya meningkat tajam akibat pembakaran bahan bakar fosil sehingga memerangkap panas di atmosfer (efek rumah kaca berlebih)?",
         "opsi": [
-          "Karbon dioksida (CO2)",
-          "Oksigen murni",
-          "Gas neon"
+          "Gas neon",
+          "Karbon dioksida",
+          "Konduksi panas",
+          "Oksigen murni"
         ],
-        "kunci": "Karbon dioksida (CO2)",
+        "kunci": "Karbon dioksida",
         "hint": "Gas yang keluar dari knalpot kendaraan bermotor dan cerobong pembangkit batu bara.",
         "langkah": [
           "Peningkatan CO2 dan metana memperkuat efek rumah kaca sehingga suhu rata-rata Bumi naik.",
@@ -244,11 +260,12 @@
       {
         "tanya": "Mengapa pinguin di daerah bersalju tidak membeku saat berdiri di atas es dan berenang di air sangat dingin?",
         "opsi": [
+          "Mewarnai jalan menjadi kuning",
+          "Pinguin selalu memakai sepatu karet",
           "Darah pinguin terbuat dari air mendidih",
-          "Memiliki lapisan lemak tebal di bawah kulit dan bulu rapat kedap air sebagai isolator alami",
-          "Pinguin selalu memakai sepatu karet"
+          "Memiliki lapisan lemak tebal"
         ],
-        "kunci": "Memiliki lapisan lemak tebal di bawah kulit dan bulu rapat kedap air sebagai isolator alami",
+        "kunci": "Memiliki lapisan lemak tebal",
         "hint": "Kombinasi adaptasi struktur tubuh (morfologi) dan pengatur suhu tubuh (fisiologi).",
         "langkah": [
           "Lapisan lemak (blubber) dan bulu berminyak mencegah air dingin menyentuh kulit langsung.",
@@ -258,11 +275,12 @@
       {
         "tanya": "Bumi berotasi pada poros yang miring sebesar 23,5 derajat sambil mengelilingi Matahari (revolusi Bumi). Akibat utama kemiringan sumbu dan revolusi Bumi di belahan Bumi utara dan selatan adalah apa?",
         "opsi": [
+          "Terjadinya pergantian empat musim",
           "Bulan berhenti mengorbit Bumi",
-          "Terjadinya gerhana Matahari setiap minggu",
-          "Terjadinya pergantian empat musim (semi, panas, gugur, dingin) dan perbedaan lama siang-malam"
+          "Agar menampung tumpukan salju tebal",
+          "Terjadinya gerhana Matahari setiap minggu"
         ],
-        "kunci": "Terjadinya pergantian empat musim (semi, panas, gugur, dingin) dan perbedaan lama siang-malam",
+        "kunci": "Terjadinya pergantian empat musim",
         "hint": "Ketika kutub utara condong ke Matahari terjadi musim panas di utara dan musim dingin di selatan.",
         "langkah": [
           "Revolusi Bumi selama sekitar 365,25 hari dengan sumbu miring mengubah sudut datang sinar matahari sepanjang tahun.",
@@ -272,11 +290,12 @@
       {
         "tanya": "Beruang kutub dan sebagian mamalia kutub melakukan hibernasi atau tidur panjang di musim dingin ekstrem. Mengapa hibernasi membantu hewan bertahan hidup?",
         "opsi": [
-          "Menurunkan detak jantung dan penggunaan energi tubuh saat makanan amat sulit ditemukan",
           "Agar tubuhnya tumbuh dua kali lebih tinggi dalam semalam",
-          "Agar bulunya berubah menjadi sisik ikan"
+          "Menurunkan detak jantung",
+          "Agar bulunya berubah menjadi sisik ikan",
+          "Kelelawar, lumba-lumba, dan paus"
         ],
-        "kunci": "Menurunkan detak jantung dan penggunaan energi tubuh saat makanan amat sulit ditemukan",
+        "kunci": "Menurunkan detak jantung",
         "hint": "Menghemat cadangan lemak tubuh selama musim bersalju panjang.",
         "langkah": [
           "Hibernasi adalah bentuk adaptasi fisiologi dan tingkah laku untuk menghemat energi.",
@@ -286,9 +305,10 @@
       {
         "tanya": "Kalender Masehi (syamsiah) yang kita pakai setiap hari memiliki 365 hari (dan 366 hari pada tahun kabisat). Perhitungan kalender Masehi didasarkan pada peredaran apa?",
         "opsi": [
-          "Rotasi Bulan pada porosnya",
+          "Revolusi Mars mengelilingi Jupiter",
+          "Menarik hujan turun langsung ke pot",
           "Revolusi Bumi mengelilingi Matahari",
-          "Revolusi Mars mengelilingi Jupiter"
+          "Rotasi Bulan pada porosnya"
         ],
         "kunci": "Revolusi Bumi mengelilingi Matahari",
         "hint": "Satu kali Bumi mengorbit Matahari memakan waktu sekitar 365 seperempat hari.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Perubahan iklim dan mencairnya es kutub berdampak pada kenaikan air laut di negara kepulauan seperti Indonesia. Sebagai warga dunia dan pelajar Pancasila, sikap bertanggung jawab kita adalah apa?",
         "opsi": [
+          "Membiarkan kawasan cagar alam rusak demi keuntungan sesaat",
           "Meningkatkan pemborosan energi di rumah",
           "Merasa masalah iklim hanya urusan negara kutub saja",
-          "Mengurangi jejak karbon harian (hemat listrik, kurangi plastik, tanam pohon) dan mengajak sekitar"
+          "Mengurangi jejak karbon harian dan mengajak sekitar"
         ],
-        "kunci": "Mengurangi jejak karbon harian (hemat listrik, kurangi plastik, tanam pohon) dan mengajak sekitar",
+        "kunci": "Mengurangi jejak karbon harian dan mengajak sekitar",
         "hint": "Bumi adalah rumah bersama seluruh umat manusia; aksi lokal berdampak global.",
         "langkah": [
           "Kepedulian terhadap iklim mencerminkan sila pertama (menjaga ciptaan Tuhan) dan sila kedua (kemanusiaan global).",
@@ -319,11 +340,12 @@
       {
         "tanya": "Ketika terjadi bencana alam seperti banjir bandang atau gempa di salah satu provinsi Indonesia, seluruh daerah lain bergotong royong mengirim bantuan logistik. Fenomena ini menunjukkan apa?",
         "opsi": [
-          "Kuatnya rasa persatuan, kemanusiaan, dan solidaritas sebangsa dalam bingkai NKRI",
-          "Setiap provinsi tidak peduli dengan provinsi lain",
-          "Bencana hanya ditangani warga yang terdampak saja"
+          "Kuatnya rasa persatuan, kemanusiaan",
+          "Bencana hanya ditangani warga yang terdampak saja",
+          "Mengabaikan sejarah lahirnya bangsa sendiri",
+          "Setiap provinsi kurang memperhatikan dengan provinsi lain"
         ],
-        "kunci": "Kuatnya rasa persatuan, kemanusiaan, dan solidaritas sebangsa dalam bingkai NKRI",
+        "kunci": "Kuatnya rasa persatuan, kemanusiaan",
         "hint": "Sakit satu daerah dirasakan oleh seluruh rakyat Indonesia.",
         "langkah": [
           "Solidaritas kebencanaan adalah bukti hidup sila kedua dan ketiga Pancasila.",
@@ -334,10 +356,11 @@
         "tanya": "Dalam tim ekspedisi internasional di pos es, anggota berasal dari beberapa negara dengan bahasa dan kebiasaan berbeda. Bagaimana cara menjaga kerja sama yang harmonis?",
         "opsi": [
           "Hanya mau bekerja sama dengan orang yang satu bahasa ibu",
-          "Menjunjung saling hormat, terbuka belajar budaya lain, dan berkomunikasi jujur demi misi bersama",
+          "Menjunjung saling hormat, terbuka belajar budaya lain",
+          "Mengurangi kualitas barang saat pembeli tidak melihat",
           "Meremehkan kebiasaan makan anggota dari negara lain"
         ],
-        "kunci": "Menjunjung saling hormat, terbuka belajar budaya lain, dan berkomunikasi jujur demi misi bersama",
+        "kunci": "Menjunjung saling hormat, terbuka belajar budaya lain",
         "hint": "Kemanusiaan yang Adil dan Beradab mengajarkan penghormatan terhadap martabat semua bangsa.",
         "langkah": [
           "Sikap menghormati bangsa lain adalah cerminan politik luar negeri bebas aktif dan perdamaian dunia.",
@@ -349,9 +372,10 @@
         "opsi": [
           "Menebang semua pohon peneduh jalan",
           "Membuang limbah ke sungai lalu menuntut air bersih",
-          "Ikut menjaga kebersihan lingkungan, tidak mencemari air-udara, dan taat aturan lingkungan"
+          "Ikut menjaga kebersihan lingkungan",
+          "Menghapus pelajaran seni daerah di sekolah"
         ],
-        "kunci": "Ikut menjaga kebersihan lingkungan, tidak mencemari air-udara, dan taat aturan lingkungan",
+        "kunci": "Ikut menjaga kebersihan lingkungan",
         "hint": "Hak atas lingkungan sehat tercapai jika setiap warga menjalankan kewajiban menjaganya.",
         "langkah": [
           "Keseimbangan hak dan kewajiban warga negara diatur dalam konstitusi UUD 1945.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Dalam musyawarah menyiapkan tempat berteduh tim, semua ide dari anggota paling senior hingga termuda dicatat di papan sebelum diputuskan. Nilai demokrasi apakah yang diterapkan?",
         "opsi": [
-          "Kesetaraan hak berpendapat tanpa diskriminasi usia atau jabatan",
+          "Kesetaraan hak berpendapat",
           "Dominasi suara senior saja",
+          "Ketidakadilan sosial",
           "Keputusan acak tanpa pertimbangan"
         ],
-        "kunci": "Kesetaraan hak berpendapat tanpa diskriminasi usia atau jabatan",
+        "kunci": "Kesetaraan hak berpendapat",
         "hint": "Setiap anggota tim memiliki suara dan gagasan yang berharga untuk keselamatan bersama.",
         "langkah": [
           "Musyawarah inklusif menggali ide terbaik dari seluruh anggota.",

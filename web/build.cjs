@@ -21,6 +21,9 @@ const modules = [
   'nusantara',
   'worlds',
   'examBank202',
+  'modulData220',
+  'modulMap220',
+  'modulUi220',
   'learn',
   'galaxy',
   'play',
@@ -52,7 +55,10 @@ const modules = [
   'app',
 ];
 // Semua modul memakai named exports, dependency lokal dan nama unik pada tingkat modul.
-const source = require('../tools/assets200.cjs').data200() + modules
+const modulCss220 = fs.existsSync(path.join(__dirname, 'modul220.css'))
+  ? 'const MODUL_CSS_220 = ' + JSON.stringify(read('modul220.css')) + ';\n'
+  : 'const MODUL_CSS_220 = "";\n';
+const source = require('../tools/assets200.cjs').data200() + modulCss220 + modules
   .map((name) => {
     const file = 'js/' + name + '.js';
     const body = read(file)

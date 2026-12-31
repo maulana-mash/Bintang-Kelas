@@ -5,8 +5,8 @@
       {
         "tanya": "Di Neraca Ajaib, piringan kiri berisi benda seberat 400 gram dan 200 gram. Berapa gram anak timbangan yang harus ditaruh di piringan kanan agar seimbang?",
         "opsi": [
-          "600 gram",
           "500 gram",
+          "600 gram",
           "700 gram"
         ],
         "kunci": "600 gram",
@@ -19,9 +19,9 @@
       {
         "tanya": "Koko menimbang 1 kantong pasir percobaan seberat 1 kilogram. Berapa gram berat kantong pasir tersebut?",
         "opsi": [
+          "10 gram",
           "100 gram",
-          "1.000 gram",
-          "10 gram"
+          "1.000 gram"
         ],
         "kunci": "1.000 gram",
         "hint": "Ingat hubungan baku satuan berat kilogram dan gram.",
@@ -34,8 +34,8 @@
         "tanya": "Piringan kiri neraca berisi 3 balok sama berat masing-masing 100 gram. Piringan kanan baru terisi 100 gram. Berapa gram lagi yang harus ditambah ke piringan kanan?",
         "opsi": [
           "100 gram",
-          "300 gram",
-          "200 gram"
+          "200 gram",
+          "300 gram"
         ],
         "kunci": "200 gram",
         "hint": "Hitung berat total sisi kiri (3 x 100), lalu kurangi 100.",
@@ -47,8 +47,8 @@
       {
         "tanya": "Di meja lab ada 50 ml air di gelas A dan 35 ml air di gelas B. Berapa mililiter jumlah air jika keduanya dituang ke satu gelas besar?",
         "opsi": [
-          "85 ml",
           "75 ml",
+          "85 ml",
           "95 ml"
         ],
         "kunci": "85 ml",
@@ -80,9 +80,9 @@
       {
         "tanya": "Di Mesin Catat, Koko menuliskan laporan singkat: 'Es batu di piring mencair setelah diletakkan di meja selama 10 menit.' Berapa lama es batu itu mencair menurut catatan?",
         "opsi": [
-          "2 menit",
+          "10 menit",
           "1 jam",
-          "10 menit"
+          "2 menit"
         ],
         "kunci": "10 menit",
         "hint": "Baca angka waktu di akhir kalimat laporan Koko.",
@@ -94,11 +94,11 @@
       {
         "tanya": "Manakah kalimat catatan yang paling tepat menggunakan kata 'larut' untuk hasil percobaan air dan garam?",
         "opsi": [
-          "Garam larut merata setelah diaduk di dalam air hangat.",
           "Batu kerikil larut menjadi awan di gelas.",
+          "Garam larut merata setelah diaduk.",
           "Sendok besi larut terbang ke jendela."
         ],
-        "kunci": "Garam larut merata setelah diaduk di dalam air hangat.",
+        "kunci": "Garam larut merata setelah diaduk.",
         "hint": "Pilih pernyataan yang masuk akal sesuai sifat zat dan bahasa baku.",
         "langkah": [
           "Garam dan gula dapat larut dalam air, sedangkan batu dan besi tidak.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Pada catatan percobaan tertulis: 'Aduk air pelan-pelan agar tidak tumpah!' Kalimat tersebut merupakan kalimat apa?",
         "opsi": [
+          "Kalimat sapaan",
           "Kalimat tanya",
-          "Kalimat perintah atau petunjuk kerja",
-          "Kalimat sapaan"
+          "Kalimat perintah atau petunjuk kerja"
         ],
         "kunci": "Kalimat perintah atau petunjuk kerja",
         "hint": "Diawali kata kerja 'Aduk' dan diakhiri tanda seru.",
@@ -122,11 +122,11 @@
       {
         "tanya": "Air di tabung A tampak jernih, sedangkan air di tabung B yang dicampur tanah tampak keruh. Apa arti kata 'keruh'?",
         "opsi": [
-          "Berbau wangi seperti bunga",
+          "Buram dan tidak bening",
           "Sangat bening seperti kaca",
-          "Buram dan tidak bening karena tercampur kotoran atau tanah"
+          "Berbau wangi seperti bunga"
         ],
-        "kunci": "Buram dan tidak bening karena tercampur kotoran atau tanah",
+        "kunci": "Buram dan tidak bening",
         "hint": "Lawan kata dari jernih.",
         "langkah": [
           "Keruh adalah lawan kata dari jernih.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Perhatikan urutan langkah mencatat percobaan yang acak: (1) Tulis hasil yang benar-benar terlihat. (2) Siapkan alat dan bahan. (3) Lakukan percobaan sesuai langkah. Urutan yang benar adalah yang mana?",
         "opsi": [
+          "(3) - (1) - (2)",
           "(2) - (3) - (1)",
-          "(1) - (2) - (3)",
-          "(3) - (1) - (2)"
+          "(1) - (2) - (3)"
         ],
         "kunci": "(2) - (3) - (1)",
         "hint": "Alat disiapkan dulu, lalu dicoba, baru hasilnya dicatat.",
@@ -169,8 +169,8 @@
       {
         "tanya": "The sky observer tells Koko: 'Put the glass on the desk.' Di mana Koko harus meletakkan gelas?",
         "opsi": [
-          "Di dalam lemari",
           "Di bawah kursi",
+          "Di dalam lemari",
           "Di atas meja"
         ],
         "kunci": "Di atas meja",
@@ -197,8 +197,8 @@
       {
         "tanya": "The astronomer asks Koko, 'Do you like science?' Jika Koko suka sains, jawaban singkat yang benar adalah apa?",
         "opsi": [
-          "Yes, it is.",
           "Yes, I do.",
+          "Yes, it is.",
           "No, thank you."
         ],
         "kunci": "Yes, I do.",
@@ -211,8 +211,8 @@
       {
         "tanya": "Complete the dome rule: 'Wash your ... after painting with colors.'",
         "opsi": [
-          "shoes",
           "books",
+          "shoes",
           "hands"
         ],
         "kunci": "hands",
@@ -230,11 +230,11 @@
       {
         "tanya": "Di Lab Es Lumer, Koko memasukkan es batu ke gelas lalu menaruhnya di dekat jendela yang terkena matahari. Setelah beberapa menit es habis menjadi air. Apa penyebab es berubah wujud?",
         "opsi": [
-          "Es menerima panas dari sinar matahari dan udara hangat",
-          "Es terkena tiupan angin dingin kulkas",
-          "Gelasnya berwarna bening"
+          "Gelasnya berwarna bening",
+          "Es menerima panas",
+          "Es terkena tiupan angin dingin kulkas"
         ],
-        "kunci": "Es menerima panas dari sinar matahari dan udara hangat",
+        "kunci": "Es menerima panas",
         "hint": "Perubahan padat menjadi cair memerlukan tambahan energi panas.",
         "langkah": [
           "Energi panas menaikkan suhu es hingga mencair menjadi air.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Koko menuang air dari gelas tinggi ke mangkuk lebar, lalu ke botol kecil. Volume air tidak bertambah atau berkurang, tetapi bentuknya selalu berubah. Ini ciri wujud benda apa?",
         "opsi": [
-          "Benda padat",
           "Benda cair",
-          "Benda keras"
+          "Benda keras",
+          "Benda padat"
         ],
         "kunci": "Benda cair",
         "hint": "Air selalu mengikuti bentuk wadah tempat ia berada.",
@@ -258,9 +258,9 @@
       {
         "tanya": "Di Studio Warna, Koko mencampur warna primer merah, kuning, dan biru berpasangan. Pasangan warna primer manakah yang menghasilkan warna hijau?",
         "opsi": [
+          "Kuning dan biru",
           "Merah dan hitam",
-          "Merah dan kuning",
-          "Kuning dan biru"
+          "Merah dan kuning"
         ],
         "kunci": "Kuning dan biru",
         "hint": "Merah + kuning menghasilkan jingga; coba ingat campuran untuk warna daun.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Koko mengaduk satu sendok gula di gelas air dingin dan satu sendok gula di gelas air hangat. Di gelas mana gula lebih cepat larut?",
         "opsi": [
-          "Di gelas air hangat",
           "Di gelas air dingin beku",
-          "Gula tidak bisa larut di air"
+          "Gula tidak bisa larut di air",
+          "Di gelas air hangat"
         ],
         "kunci": "Di gelas air hangat",
         "hint": "Suhu air yang lebih hangat mempercepat butiran gula terurai dan bercampur.",
@@ -286,9 +286,9 @@
       {
         "tanya": "Alat di laboratorium manakah yang membantu mata Koko melihat tulisan sangat kecil atau semut mungil tampak jauh lebih besar?",
         "opsi": [
-          "Penggaris kayu",
+          "Timbangan berat",
           "Kaca pembesar (lup)",
-          "Timbangan berat"
+          "Penggaris kayu"
         ],
         "kunci": "Kaca pembesar (lup)",
         "hint": "Alat berlensa cembung bertangkai yang biasa dipakai peneliti cilik.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Di Studio Warna, dua kelompok ingin membandingkan hasil pencampuran warna mereka. Sebelum menilai, apa kesepakatan adil yang perlu dibuat bersama?",
         "opsi": [
-          "Memberi nilai buruk pada kelompok lain",
           "Menyembunyikan warna sendiri",
-          "Memakai ukuran tetes cat dan jumlah air yang sama agar perbandingan jujur"
+          "Memberi nilai buruk pada kelompok lain",
+          "Memakai ukuran tetes cat"
         ],
-        "kunci": "Memakai ukuran tetes cat dan jumlah air yang sama agar perbandingan jujur",
+        "kunci": "Memakai ukuran tetes cat",
         "hint": "Perbandingan adil memakai aturan dan takaran yang sama bagi semua kelompok.",
         "langkah": [
           "Takaran yang sama membuat hasil percobaan bisa dibandingkan secara jujur.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Saat kerja kelompok di laboratorium sekolah, setiap anak memegang tanggung jawabnya: satu menimbang, satu mencatat, satu merapikan alat. Mengapa sikap bertanggung jawab penting bagi kelompok?",
         "opsi": [
-          "Agar percobaan berhasil tepat waktu dan tidak ada teman yang terbebani sendiri",
+          "Agar percobaan berhasil tepat waktu",
           "Agar percobaan menjadi lama sekali",
           "Agar hanya satu anak yang belajar"
         ],
-        "kunci": "Agar percobaan berhasil tepat waktu dan tidak ada teman yang terbebani sendiri",
+        "kunci": "Agar percobaan berhasil tepat waktu",
         "hint": "Jika satu anggota lalai, seluruh kelompok ikut kesulitan.",
         "langkah": [
           "Tanggung jawab setiap anggota adalah kunci keberhasilan kerja tim.",
@@ -333,11 +333,11 @@
       {
         "tanya": "Ketika sebuah gelas ukur plastik terjatuh karena tersenggol tidak sengaja, sikap jujur yang harus ditunjukkan siswa adalah apa?",
         "opsi": [
-          "Diam saja lalu menyalahkan meja",
-          "Segera mengakui, meminta maaf, dan merapikannya bersama teman",
-          "Menendangnya ke bawah lemari"
+          "Menendangnya ke bawah lemari",
+          "Segera mengakui, meminta maaf",
+          "Diam saja lalu menyalahkan meja"
         ],
-        "kunci": "Segera mengakui, meminta maaf, dan merapikannya bersama teman",
+        "kunci": "Segera mengakui, meminta maaf",
         "hint": "Mengakui kekeliruan secara jujur lebih terhormat daripada menutupinya.",
         "langkah": [
           "Sikap jujur dan bertanggung jawab menjaga keselamatan ruang belajar.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Di papan dinding laboratorium terdapat lima aturan keselamatan percobaan. Mengapa kita harus membacanya sebelum menyentuh alat?",
         "opsi": [
+          "Supaya semua siswa selamat",
           "Supaya cat warna cepat habis",
-          "Supaya tidak boleh ikut percobaan",
-          "Supaya semua siswa selamat dan alat laboratorium tetap awet"
+          "Supaya tidak boleh ikut percobaan"
         ],
-        "kunci": "Supaya semua siswa selamat dan alat laboratorium tetap awet",
+        "kunci": "Supaya semua siswa selamat",
         "hint": "Aturan keselamatan melindungi diri kita sendiri dan teman sekelas.",
         "langkah": [
           "Memahami aturan sejak awal mencegah kecelakaan kecil di ruang praktik.",
@@ -361,11 +361,11 @@
       {
         "tanya": "Setelah kelompok lain selesai memaparkan hasil percobaan warna di depan kelas, sikap menghargai yang baik adalah apa?",
         "opsi": [
-          "Memberi tepuk tangan dan mengajukan pertanyaan dengan sopan",
+          "Menertawakan suara mereka",
           "Berbicara keras sendiri saat mereka tampil",
-          "Menertawakan suara mereka"
+          "Memberi tepuk tangan"
         ],
-        "kunci": "Memberi tepuk tangan dan mengajukan pertanyaan dengan sopan",
+        "kunci": "Memberi tepuk tangan",
         "hint": "Semua siswa berani tampil jika penonton bersikap ramah dan menghargai.",
         "langkah": [
           "Tepuk tangan dan pertanyaan santun membesarkan hati teman yang tampil.",

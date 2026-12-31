@@ -6,8 +6,9 @@
         "tanya": "Sebuah kaleng silinder kaldu sayur memiliki jari-jari 5 cm dan tinggi 14 cm (π = 22/7). Berapa luas label kertas yang melingkari seluruh selimut kaleng?",
         "opsi": [
           "220 cm²",
+          "440 cm²",
           "1.100 cm²",
-          "440 cm²"
+          "1.320 cm²"
         ],
         "kunci": "440 cm²",
         "hint": "Luas selimut tabung = 2 × π × r × t.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Dalam sebuah eksperimen fermentasi, jumlah sel ragi tumbuh mengikuti pola N(t) = 100 × 2^t (t dalam periode 2 jam). Berapa sel ragi setelah 6 jam?",
         "opsi": [
-          "800 sel",
+          "400 sel",
           "600 sel",
-          "400 sel"
+          "800 sel",
+          "1.000 sel"
         ],
         "kunci": "800 sel",
         "hint": "6 jam berarti t = 6 ÷ 2 = 3 periode penggandaan.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Koki Cici mengemas 2 ukuran toples rempah sebangun dengan perbandingan jari-jari 2 : 3. Jika toples kecil memuat 160 g rempah, berapa gram muatan toples besar?",
         "opsi": [
+          "240 gram",
           "360 gram",
           "540 gram",
-          "240 gram"
+          "660 gram"
         ],
         "kunci": "540 gram",
         "hint": "Perbandingan volume bangun sebangun adalah pangkat tiga perbandingan rusuk/jari-jari (2³ : 3³ = 8 : 27).",
@@ -47,9 +50,10 @@
       {
         "tanya": "Rata-rata berat 8 kue bolu sebelum ditambahkan 2 kue baru adalah 450 g. Setelah 2 kue baru masuk, rata-rata 10 kue menjadi 460 g. Berapa rata-rata berat 2 kue baru itu?",
         "opsi": [
-          "470 gram",
+          "510 gram",
+          "500 gram",
           "480 gram",
-          "500 gram"
+          "470 gram"
         ],
         "kunci": "500 gram",
         "hint": "Total 10 kue = 4.600 g; total 8 kue awal = 3.600 g; selisihnya adalah berat 2 kue baru.",
@@ -61,9 +65,10 @@
       {
         "tanya": "Sebuah cetakan tumpeng berbentuk kerucut berjari-jari 7 cm dan tinggi 15 cm (π = 22/7). Berapa cm³ volume nasi kuning yang mengisi penuh cetakan itu?",
         "opsi": [
-          "770 cm³",
+          "3.080 cm³",
           "2.310 cm³",
-          "1.540 cm³"
+          "1.540 cm³",
+          "770 cm³"
         ],
         "kunci": "770 cm³",
         "hint": "Volume kerucut = 1/3 × π × r² × t.",
@@ -82,7 +87,8 @@
         "opsi": [
           "Opini pribadi tanpa variabel suhu",
           "Klaim perbandingan disertai mekanisme biologis sebagai alasan",
-          "Langkah mencuci alat dapur"
+          "Langkah mencuci alat dapur",
+          "Salam pembuka, isi surat pribadi, dan koda"
         ],
         "kunci": "Klaim perbandingan disertai mekanisme biologis sebagai alasan",
         "hint": "Kalimat membandingkan dua variabel bebas (30 °C vs 18 °C) beserta penjelasan ilmiahnya.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Dalam teks diskusi mengenai makanan olahan ultra-proses (ultra-processed food), argumen penyeimbang yang objektif membahas dua sisi apa?",
         "opsi": [
-          "Hanya memuji rasanya tanpa data gizi",
           "Menuduh semua makanan kemasan beracun tanpa bukti",
-          "Kepraktisan distribusi/umur simpan vs risiko kelebihan gula, garam, dan lemak jenuh"
+          "Kepraktisan distribusi simpan vs risiko kelebihan gula, garam",
+          "Memaksakan satu pendapat tanpa mendengarkan sisi lain",
+          "Hanya memuji rasanya tanpa data gizi"
         ],
-        "kunci": "Kepraktisan distribusi/umur simpan vs risiko kelebihan gula, garam, dan lemak jenuh",
+        "kunci": "Kepraktisan distribusi simpan vs risiko kelebihan gula, garam",
         "hint": "Teks diskusi seimbang memetakan manfaat praktis sekaligus dampak kesehatannya.",
         "langkah": [
           "Pembaca didorong bijak membaca label dan memprioritaskan pangan segar.",
@@ -108,9 +115,10 @@
       {
         "tanya": "Manakah kalimat dengan penggunaan kata serapan dan tanda baca paling baku untuk artikel pangan?",
         "opsi": [
-          "Bioteknologi konvensional memanfaatkan mikroorganisme alami, seperti ragi, untuk pangan.",
+          "Pertunjukan boneka itu di laksanakan diTeater Beludru dan di saksikan ratusan siswa.",
+          "Bioteknologi konvensional memanfaat-kan mikroorganisme alami; seperti ragi.",
           "Bio-teknologi konfensional memanfaat kan mikro-organisme alami seperti: ragi, dan bakteri.",
-          "Bioteknologi konvensional memanfaat-kan mikroorganisme alami; seperti ragi."
+          "Bioteknologi konvensional memanfaatkan mikroorganisme alami, seperti ragi, untuk pangan."
         ],
         "kunci": "Bioteknologi konvensional memanfaatkan mikroorganisme alami, seperti ragi, untuk pangan.",
         "hint": "Periksa gabungan 'bioteknologi', 'konvensional' (dengan v), 'mikroorganisme', dan koma pengapit keterangan tambahan.",
@@ -122,11 +130,12 @@
       {
         "tanya": "Pada pidato persuasif tentang pengurangan limbah pangan sekolah, kalimat 'Bayangkan jika setiap hari 1 sendok nasi terbuang dari 500 siswa, dalam sebulan kita membuang puluhan kilogram pangan layak' menggunakan strategi persuasi apa?",
         "opsi": [
-          "Ancaman keras tanpa alasan",
-          "Konkretisasi data sederhana untuk menggugah kesadaran etis audiens",
-          "Lelucon yang tidak berkaitan dengan topik"
+          "Lelucon yang tidak berkaitan dengan topik",
+          "Ancaman keras tanpa pertimbangan bersama",
+          "Konkretisasi data sederhana",
+          "Pendekatan rumus matematika"
         ],
-        "kunci": "Konkretisasi data sederhana untuk menggugah kesadaran etis audiens",
+        "kunci": "Konkretisasi data sederhana",
         "hint": "Mengubah kebiasaan kecil menjadi skala nyata (500 siswa × 30 hari) membuat dampak mudah dibayangkan.",
         "langkah": [
           "Strategi ini efektif menggerakkan tindakan nyata.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Jika sebuah studi kuliner mengutip resep turun-temurun dari narasumber daerah, mengapa penting mencantumkan nama daerah asal dan narasumbernya?",
         "opsi": [
+          "Menjaga akurasi ilmiah",
+          "Menggantikan judul berita",
           "Agar naskah tidak perlu disunting",
-          "Supaya resep tidak boleh dicoba orang lain",
-          "Menjaga akurasi ilmiah sekaligus menghormati kekayaan budaya dan sumber pengetahuan lokal"
+          "Supaya resep tidak boleh dicoba orang lain"
         ],
-        "kunci": "Menjaga akurasi ilmiah sekaligus menghormati kekayaan budaya dan sumber pengetahuan lokal",
+        "kunci": "Menjaga akurasi ilmiah",
         "hint": "Atribusi sumber adalah etika penulisan dan penelitian yang jujur.",
         "langkah": [
           "Menghargai pengetahuan lokal menjaga martabat budaya Nusantara.",
@@ -156,7 +166,8 @@
         "tanya": "Read the excerpt: 'Traditional fermentation not only preserves food without synthetic chemicals, but also enhances vitamin availability and gut-friendly probiotics.' What are two stated benefits?",
         "opsi": [
           "Mengawetkan makanan alami dan meningkatkan ketersediaan vitamin serta probiotik",
-          "Menghilangkan semua rasa makanan dan menambah pengawet kimia",
+          "Menutup semua jendela dan ventilasi rapat-rapat",
+          "mengurangi semua rasa makanan dan menambah pengawet kimia",
           "Mengurangi kandungan gizi demi warna cerah"
         ],
         "kunci": "Mengawetkan makanan alami dan meningkatkan ketersediaan vitamin serta probiotik",
@@ -170,10 +181,11 @@
         "tanya": "Choose the accurate sentence using a participle clause:",
         "opsi": [
           "Fermenting for 40 hours by itself, the soybeans turned into tempeh.",
-          "Fermented for 40 hours at room temperature, the soybeans turned into firm white tempeh.",
-          "Fermented for 40 hours, the kitchen turned into tempeh."
+          "The engineer which designed the solar bridge won an award.",
+          "Fermented for 40 hours, the kitchen turned into tempeh.",
+          "Fermented for 40 hours at room temperature."
         ],
-        "kunci": "Fermented for 40 hours at room temperature, the soybeans turned into firm white tempeh.",
+        "kunci": "Fermented for 40 hours at room temperature.",
         "hint": "The subject right after the comma ('the soybeans') must match the passive participle 'Fermented'.",
         "langkah": [
           "Option 1 avoids a dangling modifier and is grammatically sound.",
@@ -183,9 +195,10 @@
       {
         "tanya": "In a food-waste report: 'Approximately one-third of all food produced globally is lost or wasted along the supply chain.' What fraction is 'one-third'?",
         "opsi": [
-          "1/4 (seperempat)",
+          "1/3 (sepertiga)",
           "3/1 (tiga kali lipat)",
-          "1/3 (sepertiga)"
+          "1/4 (seperempat)",
+          "mengurangi seketika"
         ],
         "kunci": "1/3 (sepertiga)",
         "hint": "'One-third' translates directly to 1/3.",
@@ -197,9 +210,10 @@
       {
         "tanya": "Complete the sentence: 'The chef asked the students whether they ___ checked the oven temperature before baking.'",
         "opsi": [
-          "had",
           "have",
-          "are"
+          "has",
+          "are",
+          "had"
         ],
         "kunci": "had",
         "hint": "Reported speech after past reporting verb 'asked' backshifts present perfect ('have checked') to past perfect ('had checked').",
@@ -212,10 +226,11 @@
         "tanya": "What does 'food sovereignty' (kedaulatan pangan) emphasize?",
         "opsi": [
           "Ketergantungan penuh pada impor satu jenis makanan",
-          "Kemandirian bangsa menentukan sistem pangan sehat, lokal, dan berkelanjutan",
+          "Menutup semua jendela dan ventilasi rapat-rapat",
+          "Kemandirian bangsa menentukan sistem pangan sehat",
           "Pelarangan seluruh petani menanam tanaman lokal"
         ],
-        "kunci": "Kemandirian bangsa menentukan sistem pangan sehat, lokal, dan berkelanjutan",
+        "kunci": "Kemandirian bangsa menentukan sistem pangan sehat",
         "hint": "'Sovereignty' means kedaulatan/kemandirian menentukan kebijakan sendiri.",
         "langkah": [
           "Supporting local diverse crops strengthens national resilience.",
@@ -231,10 +246,11 @@
         "tanya": "Dalam bioteknologi pangan, perbedaan utama antara bioteknologi konvensional (seperti tempe, kecap, yogurt) dan bioteknologi modern (seperti kedelai unggul tahan hama) adalah apa?",
         "opsi": [
           "Konvensional tidak memakai mikroorganisme sama sekali",
+          "Konvensional memakai fermentasi mikroba utuh",
           "Modern tidak memerlukan ilmu biologi",
-          "Konvensional memakai fermentasi mikroba utuh, modern memakai rekayasa genetika DNA"
+          "Keduanya mengubah cahaya menjadi panas saja"
         ],
-        "kunci": "Konvensional memakai fermentasi mikroba utuh, modern memakai rekayasa genetika DNA",
+        "kunci": "Konvensional memakai fermentasi mikroba utuh",
         "hint": "Tempe dan yogurt mengandalkan fermentasi alami mikroba tanpa menyunting DNA.",
         "langkah": [
           "Bioteknologi modern memodifikasi gen secara terarah untuk sifat unggul tertentu.",
@@ -244,11 +260,12 @@
       {
         "tanya": "Pada reaksi fermentasi alkohol oleh ragi Saccharomyces cerevisiae pada adonan roti (respirasi anaerob), glukosa (C₆H₁₂O₆) diuraikan tanpa oksigen menjadi apa?",
         "opsi": [
-          "Etanol, gas karbon dioksida (CO₂), dan sedikit energi",
-          "Oksigen murni dan garam dapur",
-          "Batu kapur dan hidrogen"
+          "Etanol, gas karbon dioksida",
+          "Batu kapur dan hidrogen",
+          "Reaksi netralisasi asam-basa",
+          "Oksigen murni dan garam dapur"
         ],
-        "kunci": "Etanol, gas karbon dioksida (CO₂), dan sedikit energi",
+        "kunci": "Etanol, gas karbon dioksida",
         "hint": "Persamaan ringkas fermentasi alkohol: C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂ + energi.",
         "langkah": [
           "Saat dipanggang di oven, gas CO₂ mengembangkan roti dan jejak etanol menguap habis.",
@@ -258,11 +275,12 @@
       {
         "tanya": "Mengapa makanan berprotein tinggi seperti daging dan ikan yang dipanggang pada suhu sekitar 140–165 °C menghasilkan aroma sedap dan warna cokelat keemasan?",
         "opsi": [
-          "Terjadi pembekuan air di dalam daging",
-          "Terjadi reaksi Maillard antara asam amino (protein) dan gula pereduksi",
-          "Logam wajan meleleh masuk ke daging"
+          "Logam wajan meleleh masuk ke daging",
+          "Darah berubah menjadi air murni",
+          "Terjadi reaksi Maillard antara asam amino",
+          "Terjadi pembekuan air di dalam daging"
         ],
-        "kunci": "Terjadi reaksi Maillard antara asam amino (protein) dan gula pereduksi",
+        "kunci": "Terjadi reaksi Maillard antara asam amino",
         "hint": "Reaksi Maillard adalah reaksi kimia non-enzimatik paling terkenal dalam ilmu kuliner.",
         "langkah": [
           "Suhu tepat menciptakan aroma lezat tanpa membentuk arang gosong.",
@@ -272,9 +290,10 @@
       {
         "tanya": "Sebuah pemanggang roti listrik (toaster) berdaya 600 watt dipasang pada tegangan 220 volt. Jika dipakai selama 5 menit (1/12 jam), berapa kilojoule (kJ) energi listrik yang berubah menjadi kalor?",
         "opsi": [
+          "180 kJ",
           "300 kJ",
-          "3.000 kJ",
-          "180 kJ"
+          "420 kJ",
+          "540 kJ"
         ],
         "kunci": "180 kJ",
         "hint": "Hitung energi W = P × t dalam detik: 5 menit = 300 detik.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Dalam pengujian kualitas air bersih untuk memasak, mengapa air dengan pH terlalu rendah (sangat asam) atau keruh tidak layak langsung dipakai memasak?",
         "opsi": [
-          "Berisiko mengandung cemaran biologis/kimia dan dapat melarutkan logam dari pipa air",
+          "Karena air asam tidak bisa dipanaskan",
+          "Mempertebal cangkang kerang secara instan",
           "Karena air keruh lebih manis daripada sirup",
-          "Karena air asam tidak bisa dipanaskan"
+          "Berisiko mengandung cemaran biologis"
         ],
-        "kunci": "Berisiko mengandung cemaran biologis/kimia dan dapat melarutkan logam dari pipa air",
+        "kunci": "Berisiko mengandung cemaran biologis",
         "hint": "Air layak konsumsi harus jernih, tidak berbau, pH netral (6,5–8,5), dan bebas bakteri patogen.",
         "langkah": [
           "Penyaringan dan perebusan hingga mendidih menjaga keamanan air dapur.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Dalam sistem perdagangan pangan yang adil (fair trade), mengapa rantai distribusi yang transparan dan harga beli layak bagi petani penting diperjuangkan?",
         "opsi": [
-          "Supaya petani tidak mau bertani lagi",
-          "Menjamin kesejahteraan petani sebagai produsen utama sekaligus keberlanjutan produksi pangan bangsa",
-          "Agar harga tidak perlu dihitung"
+          "Agar harga tidak perlu dihitung",
+          "Menjamin kesejahteraan petani sebagai produsen utama",
+          "Menutup akses jalan desa menuju pasar",
+          "Supaya petani tidak mau bertani lagi"
         ],
-        "kunci": "Menjamin kesejahteraan petani sebagai produsen utama sekaligus keberlanjutan produksi pangan bangsa",
+        "kunci": "Menjamin kesejahteraan petani sebagai produsen utama",
         "hint": "Jika petani terus merugi, regenerasi petani terancam dan ketahanan pangan melemah.",
         "langkah": [
           "Perdagangan adil mewujudkan nilai kemanusiaan dan keadilan sosial Pancasila.",
@@ -321,9 +342,10 @@
         "opsi": [
           "Karena gudang menjadi terlalu rapi",
           "Hanya masalah selera dagang biasa",
-          "Mengganggu hak rakyat atas pangan terjangkau dan melanggar keadilan ekonomi"
+          "Mengganggu hak rakyat atas pangan terjangkau",
+          "Menyebarkan gosip tanpa mengecek fakta"
         ],
-        "kunci": "Mengganggu hak rakyat atas pangan terjangkau dan melanggar keadilan ekonomi",
+        "kunci": "Mengganggu hak rakyat atas pangan terjangkau",
         "hint": "Pasal 33 UUD NRI 1945 mengamanatkan perekonomian untuk sebesar-besarnya kemakmuran rakyat.",
         "langkah": [
           "Penimbunan merugikan masyarakat luas, terutama keluarga rentan.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Pelajar SMP yang aktif di media sosial dapat berkontribusi mempromosikan kuliner sehat Nusantara dengan cara yang etis, yaitu apa?",
         "opsi": [
-          "Mengulas jujur nilai gizi, sejarah lokal, dan UMKM tanpa menjatuhkan usaha lain",
-          "Membuat konten membuang-buang makanan demi viral",
-          "Menjelek-jelekkan warung kecil tanpa bukti"
+          "Mengulas jujur nilai gizi, sejarah lokal, dan UMKM",
+          "Mengubah makna adat sembarangan untuk bahan olokan",
+          "Menjelek-jelekkan warung kecil tanpa bukti",
+          "Membuat konten membuang-buang makanan demi viral"
         ],
-        "kunci": "Mengulas jujur nilai gizi, sejarah lokal, dan UMKM tanpa menjatuhkan usaha lain",
+        "kunci": "Mengulas jujur nilai gizi, sejarah lokal, dan UMKM",
         "hint": "Konten digital yang positif ikut memajukan UMKM kuliner daerah.",
         "langkah": [
           "Menghindari tren pemborosan makanan menunjukkan kepekaan sosial tinggi.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Mengapa pelestarian plasma nutfah (varietas lokal seperti padi lokal, sagu, rempah asli Nusantara) merupakan bagian penting dari bela negara nonfisik?",
         "opsi": [
-          "Karena tanaman lokal tidak bisa tumbuh di Indonesia",
-          "Menjaga kekayaan hayati dan kemandirian pangan Indonesia dari krisis iklim",
-          "Hanya untuk dipajang di museum"
+          "Memicu keributan antarpelajar",
+          "Hanya untuk dipajang di museum",
+          "Menjaga kekayaan hayati",
+          "Karena tanaman lokal tidak bisa tumbuh di Indonesia"
         ],
-        "kunci": "Menjaga kekayaan hayati dan kemandirian pangan Indonesia dari krisis iklim",
+        "kunci": "Menjaga kekayaan hayati",
         "hint": "Keanekaragaman varietas lokal menyimpan ketahanan alami terhadap hama dan cuaca.",
         "langkah": [
           "Menjaga sumber daya hayati bangsa adalah wujud cinta tanah air yang nyata.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Saat merancang program 'Jumat Sehat Tanpa Kemasan Sekali Pakai' di OSIS, bagaimana cara agar seluruh warga sekolah bersemangat ikut serta?",
         "opsi": [
+          "Menutup diri dari seluruh perkembangan teknologi dunia",
+          "Melibatkan perwakilan kelas dan kantin, memberi teladan",
           "Langsung menghukum keras tanpa sosialisasi dulu",
-          "Membuat aturan rumit yang tidak bisa dijalankan kantin",
-          "Melibatkan perwakilan kelas dan kantin, memberi teladan, serta mengapresiasi konsistensi"
+          "Membuat aturan rumit yang tidak bisa dijalankan kantin"
         ],
-        "kunci": "Melibatkan perwakilan kelas dan kantin, memberi teladan, serta mengapresiasi konsistensi",
+        "kunci": "Melibatkan perwakilan kelas dan kantin, memberi teladan",
         "hint": "Perubahan budaya sekolah berhasil lewat partisipasi, keteladanan, dan apresiasi positif.",
         "langkah": [
           "Semua pihak merasa menjadi bagian dari solusi.",

@@ -2,7 +2,8 @@
 
 # Lembar Peninjauan Guru (Audit Pedagogis) ? Bintang Kelas v1.15.0
 
-> **Status Validasi Teknis:** LULUS PENUH (`130/130` paket ? `650/650` tujuan ? `3.250/3.250` soal unik)  
+> **Status Validasi Teknis:** LULUS PENUH (`130/130` paket · `650/650` tujuan · `3.250/3.250` soal unik)  
+> **Pembaruan Struktur Opsi (17 Kaidah Puspendik & EYD V):** `PAUD/TK & SD 1–3` = **3 opsi (A–C)**; `SD 4–6 & SMP 7–9` = **4 opsi (A–D)** dengan distribusi kunci seimbang dan opsi numerik terurut.  
 > **Status Peninjauan Pedagogis:** `PERLU PENINJAUAN GURU` (siap diisi & ditandatangani peninjau)  
 > **Tanggal Pembuatan Lembar:** 2026-12-29 08:25 WIB  
 > **Sumber Data:** `materi-v115/bank/*.json`, `web/js/bank19.js`, `materi-v115/Peta-Soal-19.json`
@@ -48,7 +49,7 @@ Gunakan kriteria berikut saat memeriksa berkas paket di `materi-v115/bank/{dunia
 
 1. `[ ]` **Kesesuaian Fase & Usia:** Kompleksitas bahasa, angka, dan konteks cerita sesuai fase perkembangan (Fondasi PAUD/TK, Fase A?C SD, Fase D SMP).
 2. `[ ]` **Ketepatan Materi & Kunci Jawaban:** Kebenaran konsep Matematika, Bahasa Indonesia (EYD V & KBBI), Bahasa Inggris, IPA/IPAS, dan Pendidikan Pancasila (UUD NRI 1945 & Pancasila).
-3. `[ ]` **Kualitas Pengecoh (Distractor):** Ketiga opsi jawaban homogen, masuk akal, tidak ambigu, dan hanya memiliki satu kunci jawaban mutlak.
+3. `[ ]` **Kualitas Pengecoh (Distractor):** Seluruh opsi jawaban (3 opsi A–C untuk PAUD/TK & SD 1–3; 4 opsi A–D untuk SD 4–6 & SMP 7–9) homogen, masuk akal, tidak ambigu, dan hanya memiliki satu kunci jawaban mutlak.
 4. `[ ]` **Kualitas Hint & Pembahasan (`langkah`):** Petunjuk membantu penalaran tanpa membocorkan jawaban langsung, dan langkah pembahasan runtut serta mendidik.
 5. `[ ]` **Keamanan & Inklusivitas:** Bebas bias SARA, bebas kekerasan/konten sensitif, ramah anak, serta kontekstual dengan 13 tema dunia Bintang Kelas.
 

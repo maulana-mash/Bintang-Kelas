@@ -5,8 +5,8 @@
       {
         "tanya": "Di Neraca Ajaib, piringan kiri berisi beban 250 gram dan 150 gram. Berapa gram beban yang harus ditaruh di piringan kanan agar neraca seimbang?",
         "opsi": [
-          "400 gram",
           "350 gram",
+          "400 gram",
           "450 gram"
         ],
         "kunci": "400 gram",
@@ -19,9 +19,9 @@
       {
         "tanya": "Piringan kiri neraca memuat benda seberat 1 kilogram. Piringan kanan sudah terisi 650 gram. Berapa gram lagi yang perlu ditambahkan ke piringan kanan?",
         "opsi": [
-          "450 gram",
+          "250 gram",
           "350 gram",
-          "250 gram"
+          "450 gram"
         ],
         "kunci": "350 gram",
         "hint": "Ubah 1 kilogram menjadi 1.000 gram dahulu, lalu kurangi 650 gram.",
@@ -33,9 +33,9 @@
       {
         "tanya": "Di sisi kiri neraca ada 3 anak timbangan masing-masing 200 gram. Di sisi kanan akan diletakkan 2 balok yang beratnya sama persis agar seimbang. Berapa gram berat tiap balok?",
         "opsi": [
-          "200 gram",
+          "300 gram",
           "250 gram",
-          "300 gram"
+          "200 gram"
         ],
         "kunci": "300 gram",
         "hint": "Hitung berat total sisi kiri (3 x 200), lalu bagi 2.",
@@ -47,9 +47,9 @@
       {
         "tanya": "Gelas ukur laboratorium mula-mula berisi 750 mililiter air. Koko menuangkan 285 mililiter ke tabung reaksi. Berapa mililiter air yang tersisa di gelas ukur?",
         "opsi": [
+          "455 ml",
           "465 ml",
-          "475 ml",
-          "455 ml"
+          "475 ml"
         ],
         "kunci": "465 ml",
         "hint": "Hitung pengurangan 750 - 285 dengan teliti.",
@@ -61,9 +61,9 @@
       {
         "tanya": "Piringan kiri neraca menampung satu wadah seberat 1 kg 200 gram. Piringan kanan seimbang saat diisi 4 batu koral yang beratnya sama. Berapa gram berat satu batu koral?",
         "opsi": [
-          "400 gram",
+          "250 gram",
           "300 gram",
-          "250 gram"
+          "400 gram"
         ],
         "kunci": "300 gram",
         "hint": "Ubah 1 kg 200 gram menjadi 1.200 gram lalu bagi dengan 4.",
@@ -80,8 +80,8 @@
       {
         "tanya": "Di Mesin Catat, Koko mengetik laporan hasil percobaan. Manakah kalimat yang berisi fakta hasil pengamatan nyata, bukan sekadar dugaan?",
         "opsi": [
-          "Air ini pasti ingin menjadi awan sore nanti.",
           "Es batu mungkin merasa sedih karena berada di meja.",
+          "Air ini pasti ingin menjadi awan sore nanti.",
           "Es batu mencair dalam waktu 8 menit di suhu ruang."
         ],
         "kunci": "Es batu mencair dalam waktu 8 menit di suhu ruang.",
@@ -109,10 +109,10 @@
         "tanya": "Bacalah catatan Titik: 'Daun tanaman A yang terkena matahari berwarna hijau segar. Daun tanaman B yang disimpan di lemari gelap tampak pucat.' Apa perbedaan kedua tanaman tersebut?",
         "opsi": [
           "Bentuk potnya berbeda ukuran",
-          "Tanaman A hijau segar, sedangkan tanaman B tampak pucat",
+          "Tanaman A hijau segar",
           "Kedua tanaman sama-sama layu"
         ],
-        "kunci": "Tanaman A hijau segar, sedangkan tanaman B tampak pucat",
+        "kunci": "Tanaman A hijau segar",
         "hint": "Bandingkan warna daun pada kalimat pertama dan kalimat kedua.",
         "langkah": [
           "Catatan membandingkan hasil pengamatan warna daun tanaman A dan B.",
@@ -122,9 +122,9 @@
       {
         "tanya": "Pada judul laporan 'Mengamati Bayangan Pensil di Halaman', mengapa kata 'di' ditulis dengan huruf kecil?",
         "opsi": [
-          "Karena semua kata judul harus huruf kecil",
+          "Karena 'di' adalah kata depan di tengah judul",
           "Karena 'di' adalah nama tempat",
-          "Karena 'di' adalah kata depan di tengah judul"
+          "Karena semua kata judul harus huruf kecil"
         ],
         "kunci": "Karena 'di' adalah kata depan di tengah judul",
         "hint": "Dalam aturan penulisan judul EYD V, kata tugas pendek di tengah judul tidak memakai kapital.",
@@ -136,11 +136,11 @@
       {
         "tanya": "Mengapa laporan pengamatan di Mesin Catat perlu menuliskan alat, langkah kerja, dan hasil yang sebenarnya tanpa dikarang?",
         "opsi": [
-          "Agar laporan jujur dan percobaan bisa diulang serta diperiksa orang lain",
           "Agar jumlah halaman catatan menjadi sangat tebal",
-          "Agar teman lain tidak tahu hasil percobaan"
+          "Agar teman lain tidak tahu hasil percobaan",
+          "Agar laporan jujur"
         ],
-        "kunci": "Agar laporan jujur dan percobaan bisa diulang serta diperiksa orang lain",
+        "kunci": "Agar laporan jujur",
         "hint": "Ilmu pengetahuan bertumpu pada kejujuran data dan keterbukaan pembuktian.",
         "langkah": [
           "Catatan yang jujur dan rinci memungkinkan orang lain menguji ulang langkah yang sama.",
@@ -156,8 +156,8 @@
         "tanya": "In the Star Dome, the astronomer gives Koko a note: 'Look through the telescope at night.' When should Koko observe the sky?",
         "opsi": [
           "Pada siang hari",
-          "Pada malam hari",
-          "Pada pagi hari"
+          "Pada pagi hari",
+          "Pada malam hari"
         ],
         "kunci": "Pada malam hari",
         "hint": "Terjemahkan frasa 'at night' dalam bahasa Inggris.",
@@ -169,9 +169,9 @@
       {
         "tanya": "The sky observer asks Koko, 'What do you see in the sky?' Koko sees a bright full moon. Which answer is correct?",
         "opsi": [
+          "I see the bright moon.",
           "I wear the bright moon.",
-          "I eat the bright moon.",
-          "I see the bright moon."
+          "I eat the bright moon."
         ],
         "kunci": "I see the bright moon.",
         "hint": "Kata kerja bahasa Inggris untuk 'melihat' adalah 'see'.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Read this lab label: 'Handle the glass carefully!' What does 'glass' mean in Indonesian?",
         "opsi": [
-          "Kaca",
           "Kain",
-          "Kertas"
+          "Kertas",
+          "Kaca"
         ],
         "kunci": "Kaca",
         "hint": "Bahan bening mudah pecah yang dipakai untuk lensa dan tabung percobaan.",
@@ -197,8 +197,8 @@
       {
         "tanya": "The astronomer counts stars with Koko: 'Count from eleven to fifteen.' Which number comes right after twelve?",
         "opsi": [
-          "Ten",
           "Thirteen",
+          "Ten",
           "Fifteen"
         ],
         "kunci": "Thirteen",
@@ -230,11 +230,11 @@
       {
         "tanya": "Di Lab Es Lumer, Koko menaruh balok es di cawan lalu mendekatkannya ke lampu hangat. Balok es berubah menjadi air karena menerima apa?",
         "opsi": [
-          "Energi panas (kalor)",
-          "Energi bunyi",
-          "Gaya magnet"
+          "Energi panas",
+          "Gaya magnet",
+          "Energi bunyi"
         ],
-        "kunci": "Energi panas (kalor)",
+        "kunci": "Energi panas",
         "hint": "Suhu es naik saat menyerap panas dari lingkungan yang lebih hangat.",
         "langkah": [
           "Es berwujud padat mencair menjadi air ketika menyerap energi panas (kalor).",
@@ -245,8 +245,8 @@
         "tanya": "Koko memanaskan air di ketel kaca bersama guru hingga air mendidih dan keluar uap air ke udara. Perubahan dari air cair menjadi uap gas disebut apa?",
         "opsi": [
           "Membeku",
-          "Menguap",
-          "Mengembun"
+          "Mengembun",
+          "Menguap"
         ],
         "kunci": "Menguap",
         "hint": "Perhatikan perubahan dari wujud cair menjadi uap (gas).",
@@ -259,8 +259,8 @@
         "tanya": "Koko menaruh es batu ukuran sama di dua wadah: gelas terbuka di bawah matahari dan kotak termos tertutup. Di mana es lebih awet tidak cepat mencair?",
         "opsi": [
           "Keduanya mencair dalam 1 detik",
-          "Di gelas terbuka di bawah matahari",
-          "Di dalam kotak termos tertutup"
+          "Di dalam kotak termos tertutup",
+          "Di gelas terbuka di bawah matahari"
         ],
         "kunci": "Di dalam kotak termos tertutup",
         "hint": "Termos dirancang untuk menghambat perpindahan panas dari luar masuk ke dalam.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Koko membandingkan es batu utuh sebesar kepalan tangan dengan es bermassa sama yang dipecah menjadi potongan kecil. Mana yang lebih cepat mencair di piring?",
         "opsi": [
-          "Potongan-potongan es kecil",
           "Es batu utuh yang besar",
-          "Keduanya tidak bisa mencair"
+          "Keduanya tidak bisa mencair",
+          "Potongan-potongan es kecil"
         ],
         "kunci": "Potongan-potongan es kecil",
         "hint": "Potongan kecil memiliki bidang permukaan lebih luas yang langsung bersentuhan dengan udara hangat.",
@@ -287,10 +287,10 @@
         "tanya": "Setelah es di cawan mencair seluruhnya menjadi air, lalu Koko memasukkannya kembali ke ruang pembeku, air menjadi es lagi. Kesimpulan yang tepat adalah apa?",
         "opsi": [
           "Air yang sudah mencair tidak akan pernah bisa membeku lagi",
-          "Perubahan wujud air antara padat dan cair bersifat dapat kembali (reversibel)",
+          "Perubahan wujud air antara padat",
           "Es berubah menjadi batu permanen"
         ],
-        "kunci": "Perubahan wujud air antara padat dan cair bersifat dapat kembali (reversibel)",
+        "kunci": "Perubahan wujud air antara padat",
         "hint": "Wujud es menjadi air dan kembali menjadi es hanya berubah bentuk fisiknya, bukan jenis zatnya.",
         "langkah": [
           "Mencair dan membeku adalah perubahan fisika yang dapat dibalik dengan mengatur suhu.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Di Studio Warna, dua kelompok mendapatkan hasil pencampuran warna yang sedikit berbeda. Cara ilmiah dan rukun untuk membandingkan hasilnya adalah apa?",
         "opsi": [
-          "Menyembunyikan catatan agar tidak dilihat siapa pun",
           "Mencoret hasil kelompok lain karena dianggap pasti salah",
-          "Membandingkan catatan takaran masing-masing dengan tenang dan saling menghargai"
+          "Membandingkan catatan takaran masing-masing",
+          "Menyembunyikan catatan agar tidak dilihat siapa pun"
         ],
-        "kunci": "Membandingkan catatan takaran masing-masing dengan tenang dan saling menghargai",
+        "kunci": "Membandingkan catatan takaran masing-masing",
         "hint": "Perbedaan hasil percobaan adalah kesempatan belajar bersama, bukan alasan bertengkar.",
         "langkah": [
           "Memeriksa takaran dan langkah kerja secara terbuka membantu menemukan penyebab perbedaan.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Sebelum mulai membandingkan warna di kelompok, mengapa semua anggota perlu menyepakati aturan pemakaian kuas dan cat bersama?",
         "opsi": [
-          "Agar alat tetap bersih, tidak tertukar, dan semua anggota dapat giliran",
-          "Agar hanya satu anak yang boleh menyentuh kuas",
-          "Agar cat cepat tumpah di meja"
+          "Agar cat cepat tumpah di meja",
+          "Agar alat tetap bersih, tidak tertukar",
+          "Agar hanya satu anak yang boleh menyentuh kuas"
         ],
-        "kunci": "Agar alat tetap bersih, tidak tertukar, dan semua anggota dapat giliran",
+        "kunci": "Agar alat tetap bersih, tidak tertukar",
         "hint": "Kesepakatan awal mencegah perebutan alat saat kegiatan kelompok berlangsung.",
         "langkah": [
           "Aturan bersama menjaga kebersihan alat lab dan keadilan pemakaian.",
@@ -334,8 +334,8 @@
         "tanya": "Saat presentasi kelompok di Studio Warna, seorang teman gugup dan sempat salah menyebut nama warna. Apa sikap suportif yang tepat dari penonton?",
         "opsi": [
           "Menertawakannya keras-keras",
-          "Mendengarkan dengan tenang lalu memberi masukan dengan sopan setelah selesai",
-          "Langsung pergi meninggalkan ruangan"
+          "Langsung pergi meninggalkan ruangan",
+          "Mendengarkan dengan tenang lalu memberi masukan dengan sopan setelah selesai"
         ],
         "kunci": "Mendengarkan dengan tenang lalu memberi masukan dengan sopan setelah selesai",
         "hint": "Menghargai teman yang berani tampil membantu menumbuhkan rasa percaya dirinya.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Sebuah kelompok tergoda mengubah angka catatan agar sama persis dengan kelompok lain padahal hasil percobaannya berbeda. Mengapa hal itu tidak boleh dilakukan?",
         "opsi": [
-          "Karena warna tidak bisa dibandingkan",
+          "Karena melanggar kejujuran",
           "Karena kertas catatan tidak boleh diisi angka",
-          "Karena melanggar kejujuran dan menghilangkan manfaat belajar dari percobaan nyata"
+          "Karena warna tidak bisa dibandingkan"
         ],
-        "kunci": "Karena melanggar kejujuran dan menghilangkan manfaat belajar dari percobaan nyata",
+        "kunci": "Karena melanggar kejujuran",
         "hint": "Kejujuran adalah nilai utama baik dalam Pancasila maupun dalam ilmu pengetahuan.",
         "langkah": [
           "Hasil berbeda justru membantu kita mengetahui faktor apa yang memengaruhi percobaan.",
@@ -361,11 +361,11 @@
       {
         "tanya": "Setelah percobaan di Studio Warna selesai, meja masih basah dan kuas perlu dicuci. Bagaimana sikap adil anggota kelompok sebelum meninggalkan ruangan?",
         "opsi": [
-          "Bekerja sama membersihkan meja, mencuci kuas, dan mengembalikan alat ke raknya",
           "Menyuruh anggota terakhir saja yang membereskan semuanya",
+          "Bekerja sama membersihkan meja, mencuci kuas",
           "Membiarkan meja kotor untuk kelompok berikutnya"
         ],
-        "kunci": "Bekerja sama membersihkan meja, mencuci kuas, dan mengembalikan alat ke raknya",
+        "kunci": "Bekerja sama membersihkan meja, mencuci kuas",
         "hint": "Ruang belajar bersama harus ditinggalkan bersih melalui kerja sama seluruh kelompok.",
         "langkah": [
           "Gotong royong membereskan alat menunjukkan tanggung jawab bersama.",

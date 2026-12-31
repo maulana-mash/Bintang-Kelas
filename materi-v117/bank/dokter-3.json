@@ -5,8 +5,8 @@
       {
         "tanya": "Pos Gizi membagi 36 apel sama banyak ke dalam 4 keranjang pasien. Berapa apel di setiap keranjang?",
         "opsi": [
-          "9 apel",
           "8 apel",
+          "9 apel",
           "10 apel"
         ],
         "kunci": "9 apel",
@@ -19,8 +19,8 @@
       {
         "tanya": "Sebuah jeruk dipotong Dugi menjadi 4 bagian sama besar. Koko memakan 1 bagian. Pecahan bagian yang dimakan Koko adalah berapa?",
         "opsi": [
-          "1/2",
           "1/4",
+          "1/2",
           "3/4"
         ],
         "kunci": "1/4",
@@ -34,8 +34,8 @@
         "tanya": "Koko Dokter berjalan 125 meter dari ruang periksa ke apotek, lalu 145 meter ke taman. Berapa total jarak tempuh Koko?",
         "opsi": [
           "260 meter",
-          "280 meter",
-          "270 meter"
+          "270 meter",
+          "280 meter"
         ],
         "kunci": "270 meter",
         "hint": "Jumlahkan ratusan, puluhan, dan satuannya.",
@@ -47,8 +47,8 @@
       {
         "tanya": "Sebotol air mineral berisi 600 ml. Jika Dugi meminum 250 ml, berapa mililiter air yang tersisa?",
         "opsi": [
-          "350 ml",
           "300 ml",
+          "350 ml",
           "450 ml"
         ],
         "kunci": "350 ml",
@@ -80,9 +80,9 @@
       {
         "tanya": "Bacalah paragraf: 'Air putih membantu melancarkan pencernaan. Selain itu, air menjaga suhu tubuh tetap stabil.' Gagasan pokok paragraf tersebut adalah apa?",
         "opsi": [
-          "Cara memasak air dingin",
           "Warna botol air minum",
-          "Manfaat air putih bagi tubuh"
+          "Manfaat air putih bagi tubuh",
+          "Cara memasak air dingin"
         ],
         "kunci": "Manfaat air putih bagi tubuh",
         "hint": "Cari kalimat utama yang merangkum keseluruhan isi.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Pada kemasan obat sirup tertulis: 'Simpan di tempat sejuk dan terhindar dari sinar matahari.' Kalimat itu termasuk jenis teks apa?",
         "opsi": [
-          "Petunjuk penyimpanan",
+          "Dongeng binatang",
           "Puisi anak",
-          "Dongeng binatang"
+          "Petunjuk penyimpanan"
         ],
         "kunci": "Petunjuk penyimpanan",
         "hint": "Perhatikan tujuan kalimat memberi aturan cara merawat barang.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Penulisan kata baku yang tepat sesuai KBBI untuk tempat membeli obat resmi adalah apa?",
         "opsi": [
-          "Apotik",
           "Apotek",
-          "Apotheek"
+          "Apotheek",
+          "Apotik"
         ],
         "kunci": "Apotek",
         "hint": "Ingat huruf vokal e pada suku kata terakhir bentuk bakunya.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Pilih kalimat bahasa Inggris yang benar untuk menyatakan 'Saya makan buah setiap hari'.",
         "opsi": [
+          "Fruit eat I every day.",
           "I eating fruit yesterday.",
-          "I eat fruit every day.",
-          "Fruit eat I every day."
+          "I eat fruit every day."
         ],
         "kunci": "I eat fruit every day.",
         "hint": "Gunakan bentuk simple present (Subjek + Verb 1).",
@@ -169,9 +169,9 @@
       {
         "tanya": "Di Ruang Detak Jantung, pasien berkata: 'I have a stomachache.' Keluhan apa yang dirasakan pasien?",
         "opsi": [
+          "Sakit perut",
           "Sakit telinga",
-          "Sakit gigi",
-          "Sakit perut"
+          "Sakit gigi"
         ],
         "kunci": "Sakit perut",
         "hint": "Kata 'stomach' berarti perut dan '-ache' berarti rasa nyeri.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Manakah kalimat nasihat dokter yang tepat jika temanmu kelelahan?",
         "opsi": [
-          "You should take a rest.",
+          "You should skip dinner.",
           "You should run faster.",
-          "You should skip dinner."
+          "You should take a rest."
         ],
         "kunci": "You should take a rest.",
         "hint": "'Take a rest' berarti beristirahat.",
@@ -197,8 +197,8 @@
       {
         "tanya": "Lengkapi dialog: Nurse: 'What do you need?' Child: 'I need a ___ for my cut finger.'",
         "opsi": [
-          "Pillow",
           "Bandage",
+          "Pillow",
           "Ruler"
         ],
         "kunci": "Bandage",
@@ -211,9 +211,9 @@
       {
         "tanya": "Kata bahasa Inggris untuk sayuran hijau seperti bayam dan brokoli secara umum adalah apa?",
         "opsi": [
-          "Candies",
+          "Vegetables",
           "Toys",
-          "Vegetables"
+          "Candies"
         ],
         "kunci": "Vegetables",
         "hint": "Kelompok bahan pangan nabati ini kaya serat dan vitamin.",
@@ -230,8 +230,8 @@
       {
         "tanya": "Kacang-kacangan, telur, ikan, dan tempe adalah makanan kaya zat gizi apa yang membantu pertumbuhan tubuh?",
         "opsi": [
-          "Protein",
           "Plastik",
+          "Protein",
           "Pewarna"
         ],
         "kunci": "Protein",
@@ -258,9 +258,9 @@
       {
         "tanya": "Mengapa kita dianjurkan memakai masker saat sedang flu di ruang ramai?",
         "opsi": [
-          "Agar suara lebih keras",
+          "Mencegah penularan percikan batuk",
           "Supaya wajah lebih panas",
-          "Mencegah penularan percikan batuk"
+          "Agar suara lebih keras"
         ],
         "kunci": "Mencegah penularan percikan batuk",
         "hint": "Virus flu menyebar melalui percikan kecil dari hidung dan mulut.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Organ tubuh yang bekerja terus-menerus memompa darah ke seluruh tubuh bahkan saat kita tidur adalah apa?",
         "opsi": [
-          "Jantung",
           "Kuku",
-          "Alis"
+          "Alis",
+          "Jantung"
         ],
         "kunci": "Jantung",
         "hint": "Organ ini berdetak di dada sebelah kiri dan terdengar lewat stetoskop.",
@@ -286,9 +286,9 @@
       {
         "tanya": "Sayuran dan buah-buahan mengandung banyak serat. Apa manfaat utama serat bagi tubuh?",
         "opsi": [
-          "Membuat rambut bercahaya lampu",
           "Melancarkan buang air besar",
-          "Menghentikan detak jantung"
+          "Menghentikan detak jantung",
+          "Membuat rambut bercahaya lampu"
         ],
         "kunci": "Melancarkan buang air besar",
         "hint": "Serat bekerja di saluran pencernaan.",
@@ -305,9 +305,9 @@
       {
         "tanya": "Di Klinik P3K, petugas membersihkan ruang tunggu tanpa membeda-bedakan siapa pasiennya. Ini mencerminkan sila ke berapa Pancasila?",
         "opsi": [
-          "Bukan nilai Pancasila",
           "Aturan permainan saja",
-          "Sila kelima"
+          "Sila kelima",
+          "Bukan nilai Pancasila"
         ],
         "kunci": "Sila kelima",
         "hint": "Ingat nilai keadilan sosial bagi seluruh rakyat Indonesia.",
@@ -319,9 +319,9 @@
       {
         "tanya": "Saat ada teman dari daerah lain sakit di sekolah, bagaimana cara terbaik menunjukkan persatuan?",
         "opsi": [
-          "Menjenguk dan mendoakannya bersama",
+          "kurang memperhatikan padanya",
           "Hanya menolong teman satu daerah",
-          "Tidak peduli padanya"
+          "Menjenguk dan mendoakannya bersama"
         ],
         "kunci": "Menjenguk dan mendoakannya bersama",
         "hint": "Persatuan dibangun dengan kepedulian lintas latar belakang.",
@@ -333,11 +333,11 @@
       {
         "tanya": "Mengapa kita dilarang memotret pasien yang sedang sakit lalu menyebarkannya tanpa izin?",
         "opsi": [
+          "Melanggar privasi",
           "Membuat baterai habis saja",
-          "Melanggar privasi dan perasaan orang lain",
           "Karena kamera tidak jelas"
         ],
-        "kunci": "Melanggar privasi dan perasaan orang lain",
+        "kunci": "Melanggar privasi",
         "hint": "Setiap orang berhak atas martabat dan rasa nyaman saat sedang lemah.",
         "langkah": [
           "Menjaga privasi pasien adalah bentuk penghormatan terhadap martabat manusia.",
@@ -347,8 +347,8 @@
       {
         "tanya": "Jika kamu melihat genangan air di lantai selasar klinik yang licin, langkah bertanggung jawab adalah apa?",
         "opsi": [
-          "Berlari melewatinya",
           "Menertawakan jika ada yang terpeleset",
+          "Berlari melewatinya",
           "Melapor petugas agar segera dipel"
         ],
         "kunci": "Melapor petugas agar segera dipel",
@@ -361,11 +361,11 @@
       {
         "tanya": "Membiasakan hidup bersih di rumah dan sekolah adalah kewajiban siapa?",
         "opsi": [
-          "Semua anggota keluarga dan warga sekolah",
-          "Petugas kebersihan saja",
-          "Dokter klinik saja"
+          "Dokter klinik saja",
+          "Semua anggota keluarga",
+          "Petugas kebersihan saja"
         ],
-        "kunci": "Semua anggota keluarga dan warga sekolah",
+        "kunci": "Semua anggota keluarga",
         "hint": "Kebersihan lingkungan butuh peran bersama.",
         "langkah": [
           "Jika semua ikut menjaga kebersihan, penyakit mudah dicegah.",

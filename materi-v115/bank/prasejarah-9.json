@@ -5,9 +5,10 @@
       {
         "tanya": "Usia sebuah lapisan fosil diperkirakan 6,4 x 10^7 tahun. Dalam penulisan bilangan biasa, angka tersebut sama dengan berapa tahun?",
         "opsi": [
+          "179.200.000 tahun",
+          "121.600.000 tahun",
           "64.000.000 tahun",
-          "6.400.000 tahun",
-          "640.000.000 tahun"
+          "6.400.000 tahun"
         ],
         "kunci": "64.000.000 tahun",
         "hint": "Geser koma pada 6,4 sebanyak 7 langkah ke kanan (1 langkah jadi 64, ditambah 6 angka nol).",
@@ -21,7 +22,8 @@
         "opsi": [
           "48 cm",
           "60 cm",
-          "72 cm"
+          "72 cm",
+          "84 cm"
         ],
         "kunci": "60 cm",
         "hint": "Faktor skala = 15 : 6 = 2,5; keliling kecil = 6 + 8 + 10 = 24 cm, lalu kalikan 24 x 2,5.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Persamaan kuadrat penampang lengkung Gua Gema adalah 2x^2 - 5x - 3 = 0. Berapa hasil kali kedua akarnya (x1 . x2)?",
         "opsi": [
+          "-3/2",
+          "-3/3",
           "3/2",
-          "5/2",
-          "-3/2"
+          "5/2"
         ],
         "kunci": "-3/2",
         "hint": "Gunakan rumus hasil kali akar x1 . x2 = c / a dengan a = 2 dan c = -3.",
@@ -45,25 +48,27 @@
         ]
       },
       {
-        "tanya": "Sebuah fosil telur purba berbentuk hampir bulat sempurna (bola) berjari-jari 6 cm (pi = 3,14). Berapa cm3 volume bola tersebut?",
+        "tanya": "Sebuah fosil telur purba berbentuk hampir bulat sempurna (bola) berjari-jari 6 cm (pi = 3,14). Berapa cm³ volume bola tersebut?",
         "opsi": [
-          "904,32 cm3",
-          "452,16 cm3",
-          "678,24 cm3"
+          "452,16 cm³",
+          "678,24 cm³",
+          "904,32 cm³",
+          "1130,4 cm³"
         ],
-        "kunci": "904,32 cm3",
+        "kunci": "904,32 cm³",
         "hint": "Volume bola = (4/3) x 3,14 x 6^3 = (4/3) x 3,14 x 216.",
         "langkah": [
           "216 : 3 = 72, lalu 4 x 72 = 288.",
-          "288 x 3,14 = 904,32 cm3."
+          "288 x 3,14 = 904,32 cm³."
         ]
       },
       {
         "tanya": "Titik fosil F(-2, 5) direfleksikan terhadap garis y = x pada peta ekskavasi. Di mana koordinat bayangan F'?",
         "opsi": [
+          "(2, -5)",
+          "(5, 2)",
           "(-5, 2)",
-          "(5, -2)",
-          "(2, -5)"
+          "(5, -2)"
         ],
         "kunci": "(5, -2)",
         "hint": "Refleksi terhadap garis y = x menukar posisi koordinat x dan y: (x, y) menjadi (y, x).",
@@ -80,11 +85,12 @@
       {
         "tanya": "Di Gua Gema, Koko menulis teks laporan percobaan cetakan fosil memakai gips dan tanah liat. Mengapa bagian 'Hasil dan Pembahasan' harus memisahkan data amatan dengan analisis penyebabnya?",
         "opsi": [
+          "Salam pembuka, isi surat pribadi, dan koda",
           "Agar langkah kerja bisa dihilangkan",
-          "Agar laporan tidak memiliki kesimpulan",
-          "Agar pembaca dapat melihat fakta hasil percobaan secara jernih sebelum membaca penafsiran ilmiahnya"
+          "Agar pembaca dapat melihat fakta hasil percobaan",
+          "Agar laporan tidak memiliki kesimpulan"
         ],
-        "kunci": "Agar pembaca dapat melihat fakta hasil percobaan secara jernih sebelum membaca penafsiran ilmiahnya",
+        "kunci": "Agar pembaca dapat melihat fakta hasil percobaan",
         "hint": "Pemisahan data nyata dan interpretasi menjaga objektivitas laporan ilmiah.",
         "langkah": [
           "Data amatan menjawab 'apa yang terjadi', sedangkan pembahasan menjawab 'mengapa hal itu terjadi'.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Bacalah isu teks diskusi situs purba: 'Apakah kawasan situs fosil sebaiknya dibuka bebas untuk wisata massal atau dibatasi ketat khusus penelitian dan edukasi terjadwal?' Tujuan kalimat tanya di awal teks diskusi adalah apa?",
         "opsi": [
-          "Memperkenalkan isu kontroversial yang akan dibahas dari dua sisi pro dan kontra",
-          "Menjawab sendiri seluruh persoalan tanpa bukti",
-          "Menutup diskusi secara sepihak"
+          "Memperkenalkan isu kontroversial",
+          "Menutup diskusi secara sepihak",
+          "Menyembunyikan dampak kesehatan",
+          "Menjawab sendiri seluruh persoalan tanpa bukti"
         ],
-        "kunci": "Memperkenalkan isu kontroversial yang akan dibahas dari dua sisi pro dan kontra",
+        "kunci": "Memperkenalkan isu kontroversial",
         "hint": "Paragraf pembuka teks diskusi (isu) memancing pembaca berpikir tentang dilema utama.",
         "langkah": [
           "Isu yang dirumuskan tajam memandu alur argumen pro, argumen kontra, dan simpulan jalan tengah.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Dalam teks rekon faktual penemuan situs Sangiran oleh peneliti geologi, mengapa kronologi tahun penemuan dan nama peneliti harus ditulis berdasarkan sumber sejarah sahih?",
         "opsi": [
+          "Agar pembaca bingung mengurutkan kejadian",
+          "Percakapan khayalan dengan ikan duyung",
           "Agar cerita terasa seperti dongeng khayalan",
-          "Untuk menjaga akurasi faktual dan menghargai rekam jejak ilmu pengetahuan",
-          "Agar pembaca bingung mengurutkan kejadian"
+          "Untuk menjaga akurasi faktual"
         ],
-        "kunci": "Untuk menjaga akurasi faktual dan menghargai rekam jejak ilmu pengetahuan",
+        "kunci": "Untuk menjaga akurasi faktual",
         "hint": "Rekon faktual bersifat nonfiksi sehingga kebenaran tanggal, tempat, dan tokoh wajib terverifikasi.",
         "langkah": [
           "Ketepatan kronologi memudahkan pembaca memahami perkembangan penelitian arkeologi di Indonesia.",
@@ -122,9 +130,10 @@
       {
         "tanya": "Bacalah paragraf ini: 'Batuan sedimen mengawetkan jejak hewan purba selama jutaan tahun. Oleh sebab itu, peneliti mampu merekonstruksi bentuk tubuh serta pola makan dinosaurus.' Kepaduan hubungan sebab-akibat antarkalimat itu disebut apa?",
         "opsi": [
-          "Dialog drama",
+          "Tanda tanya (?)",
           "Rima syair",
-          "Koherensi kausalitas"
+          "Koherensi kausalitas",
+          "Dialog drama"
         ],
         "kunci": "Koherensi kausalitas",
         "hint": "Kalimat kedua merupakan konsekuensi logis dari fakta di kalimat pertama, dihubungkan oleh 'Oleh sebab itu,'.",
@@ -136,6 +145,7 @@
       {
         "tanya": "Pada cerita pendek inspiratif tentang penjaga situs fosil yang menolak tawaran uang besar dari kolektor ilegal demi menyerahkan fosil gajah purba ke museum negara, amanat utamanya adalah apa?",
         "opsi": [
+          "Budaya lama tidak bisa berjalan bersama teknologi modern",
           "Integritas dan pengabdian pada ilmu pengetahuan serta bangsa lebih mulia daripada keuntungan pribadi",
           "Menjual benda cagar budaya adalah hal biasa",
           "Fosil sebaiknya disimpan di kamar pribadi"
@@ -155,9 +165,10 @@
       {
         "tanya": "Read this report text: 'Fossils are preserved remains or traces of ancient organisms embedded in rock. Trace fossils, such as footprints and burrows, reveal how extinct animals moved and lived.' What do trace fossils reveal?",
         "opsi": [
+          "Increasing noise in libraries",
+          "Modern weather forecasts",
           "The exact color of their eyes",
-          "How extinct animals moved and lived",
-          "Modern weather forecasts"
+          "How extinct animals moved and lived"
         ],
         "kunci": "How extinct animals moved and lived",
         "hint": "Baca kalimat kedua sesudah kata kerja 'reveal' (mengungkapkan).",
@@ -170,8 +181,9 @@
         "tanya": "Complete the Past Perfect narrative: 'After the paleontologists ... carefully brushed away the clay, a complete dinosaur footprint became visible.'",
         "opsi": [
           "were",
-          "have",
-          "had"
+          "had",
+          "has",
+          "have"
         ],
         "kunci": "had",
         "hint": "Aksi menyikat tanah liat selesai lebih dulu sebelum jejak terlihat ('became visible'), jadi pakai Past Perfect.",
@@ -184,6 +196,7 @@
         "tanya": "Complete the Second Conditional sentence: 'If scientists discovered a living dinosaur in a hidden valley, the whole world ... be amazed.'",
         "opsi": [
           "would",
+          "could",
           "will",
           "did"
         ],
@@ -198,10 +211,11 @@
         "tanya": "Read the museum dialogue: Dino: 'Do you agree that replica fossils are better for hands-on school workshops than real ones?' Koko: 'Yes, I completely agree, because real fossils are too fragile and priceless.' Why does Koko agree?",
         "opsi": [
           "Because real fossils do not exist",
-          "Because real fossils are too fragile and priceless to risk damaging",
+          "They left the museum early",
+          "Because real fossils are too fragile",
           "Because replicas are made of ice"
         ],
-        "kunci": "Because real fossils are too fragile and priceless to risk damaging",
+        "kunci": "Because real fossils are too fragile",
         "hint": "'Fragile' = rapuh dan 'priceless' = tak ternilai harganya.",
         "langkah": [
           "Hands-on workshop = lokakarya praktik langsung memegang alat/benda.",
@@ -213,6 +227,7 @@
         "opsi": [
           "protecting",
           "is protected",
+          "is monitored",
           "are protected"
         ],
         "kunci": "are protected",
@@ -230,9 +245,10 @@
       {
         "tanya": "Di Tapak Raksasa, Koko mempelajari bagaimana sifat fisik hewan diwariskan dari induk ke keturunannya melalui molekul pembawa informasi genetik di dalam inti sel. Molekul heliks ganda pembawa kode genetik tersebut disebut apa?",
         "opsi": [
-          "DNA (Asam Deoksiribonukleat)",
           "HCl (Asam Klorida)",
-          "CO2 (Karbon Dioksida)"
+          "Sitoplasma cair saja",
+          "CO2 (Karbon Dioksida)",
+          "DNA (Asam Deoksiribonukleat)"
         ],
         "kunci": "DNA (Asam Deoksiribonukleat)",
         "hint": "Tersusun dalam kromosom di dalam nukleus sel setiap makhluk hidup.",
@@ -244,9 +260,10 @@
       {
         "tanya": "Pada persilangan monohibrid intermediet, bunga merah (MM) x putih (mm) menghasilkan F1 merah muda (Mm). Jika F1 disilangkan sesamanya (Mm x Mm), berapa rasio fenotipe merah : merah muda : putih di F2?",
         "opsi": [
-          "3 : 1",
+          "2 : 1",
+          "1 : 1",
           "1 : 2 : 1",
-          "2 : 1"
+          "3 : 1"
         ],
         "kunci": "1 : 2 : 1",
         "hint": "MM = merah (1), Mm = merah muda (2), mm = putih (1).",
@@ -258,11 +275,12 @@
       {
         "tanya": "Dalam pertumbuhan dan perkembangan hewan, pertumbuhan bersifat kuantitatif (bertambah ukuran/massa yang dapat diukur dan tidak kembali mengecil), sedangkan perkembangan bersifat kualitatif yaitu apa?",
         "opsi": [
-          "Berubahnya warna batu di gua",
+          "Berolahraga lari di bawah hujan abu",
+          "Proses menuju kedewasaan fungsi organ",
           "Bertambahnya panjang tulang semata",
-          "Proses menuju kedewasaan fungsi organ dan reproduksi yang bersifat kualitatif tak terukur cm"
+          "Berubahnya warna batu di gua"
         ],
-        "kunci": "Proses menuju kedewasaan fungsi organ dan reproduksi yang bersifat kualitatif tak terukur cm",
+        "kunci": "Proses menuju kedewasaan fungsi organ",
         "hint": "Contoh perkembangan pada tumbuhan adalah mulai berbunga/berbuah, dan pada manusia adalah pubertas serta kematangan organ.",
         "langkah": [
           "Pertumbuhan diukur satuan baku (cm, kg); perkembangan dinilai dari kematangan fungsi biologis.",
@@ -273,8 +291,9 @@
         "tanya": "Koko menemukan bahwa air di Gua Gema yang mengandung gas CO2 terlarut bersifat agak asam (pH sekitar 5,5) sehingga perlahan melarutkan batuan kapur (CaCO3) membentuk lorong gua. Jika diuji dengan lakmus biru, apa yang terjadi?",
         "opsi": [
           "Lakmus biru berubah menjadi merah",
-          "Lakmus merah berubah menjadi biru",
-          "Lakmus tidak mengalami perubahan apa pun"
+          "Lakmus tidak mengalami perubahan apa pun",
+          "Mempertebal cangkang kerang secara instan",
+          "Lakmus merah berubah menjadi biru"
         ],
         "kunci": "Lakmus biru berubah menjadi merah",
         "hint": "Sifat larutan asam (pH di bawah 7) selalu memerahkan kertas lakmus biru.",
@@ -284,11 +303,12 @@
         ]
       },
       {
-        "tanya": "Sebuah fosil batu besar seberat 1.200 N memiliki luas penampang bawah 0,4 m2 diletakkan di meja pameran museum. Berapa Pascal tekanan yang diterima meja dari fosil batu tersebut?",
+        "tanya": "Sebuah fosil batu besar seberat 1.200 N memiliki luas penampang bawah 0,4 m² diletakkan di meja pameran museum. Berapa Pascal tekanan yang diterima meja dari fosil batu tersebut?",
         "opsi": [
+          "300 Pa",
           "480 Pa",
-          "3.000 Pa",
-          "300 Pa"
+          "1.740 Pa",
+          "3.000 Pa"
         ],
         "kunci": "3.000 Pa",
         "hint": "Gunakan rumus tekanan P = F : A = 1.200 : 0,4.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Situs prasejarah dilindungi UU No. 11 Tahun 2010 tentang Cagar Budaya. Kasus pidana pencurian artefak purba diadili oleh peradilan umum di bawah lingkungan lembaga apa?",
         "opsi": [
-          "Dewan Perwakilan Daerah",
           "BPK",
-          "Mahkamah Agung (MA)"
+          "Dewan Perwakilan Daerah",
+          "Koperasi Desa",
+          "Mahkamah Agung"
         ],
-        "kunci": "Mahkamah Agung (MA)",
+        "kunci": "Mahkamah Agung",
         "hint": "Empat lingkungan peradilan di bawah MA adalah Peradilan Umum, Agama, Militer, dan Tata Usaha Negara.",
         "langkah": [
           "Pengadilan Negeri, Pengadilan Tinggi, hingga kasasi di Mahkamah Agung menegakkan hukum pidana dan perdata.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Di Telaga Tanduk, dua kawanan berbagi sumber air secara damai. Di tingkat dunia, Indonesia mendorong penyelesaian sengketa antarnegara lewat diplomasi damai di forum apa?",
         "opsi": [
-          "Perserikatan Bangsa-Bangsa (PBB) dan forum regional seperti ASEAN",
-          "Pertikaian bersenjata sepihak",
-          "Pemutusan seluruh komunikasi global"
+          "Perserikatan Bangsa-Bangsa",
+          "Pengurus RT",
+          "Pemutusan seluruh komunikasi global",
+          "Pertikaian bersenjata sepihak"
         ],
-        "kunci": "Perserikatan Bangsa-Bangsa (PBB) dan forum regional seperti ASEAN",
+        "kunci": "Perserikatan Bangsa-Bangsa",
         "hint": "Indonesia menjunjung tinggi perdamaian abadi sesuai Pembukaan UUD NRI 1945.",
         "langkah": [
           "Penyelesaian sengketa secara damai melalui diplomasi mencegah jatuhnya korban jiwa dan kerugian kemanusiaan.",
@@ -333,9 +355,10 @@
       {
         "tanya": "Hak setiap warga negara mendapatkan informasi, ilmu pengetahuan, dan akses museum bersejarah harus diimbangi kewajiban menjaga keutuhan cagar budaya. Keseimbangan hak dan kewajiban ini mencerminkan sila keberapa?",
         "opsi": [
-          "Sikap memonopoli ilmu",
+          "Sikap mengabaikan perawatan fasilitas publik",
           "Sila kelima: Keadilan Sosial bagi Seluruh Rakyat Indonesia",
-          "Sikap merusak fasilitas publik"
+          "Sikap memaksakan kerja hanya pada satu orang",
+          "Sikap memonopoli ilmu"
         ],
         "kunci": "Sila kelima: Keadilan Sosial bagi Seluruh Rakyat Indonesia",
         "hint": "Salah satu nilai utama sila kelima adalah menjaga keseimbangan antara hak dan kewajiban.",
@@ -348,10 +371,11 @@
         "tanya": "Komisi Yudisial (KY) dibentuk berdasarkan Pasal 24B UUD NRI 1945 sebagai lembaga mandiri. Apa tugas pokok Komisi Yudisial dalam menjaga peradilan yang bersih dan berwibawa?",
         "opsi": [
           "Memimpin pasukan keamanan negara",
-          "Membuat undang-undang APBN",
-          "Mengusulkan pengangkatan hakim agung serta menjaga dan menegakkan kehormatan serta perilaku hakim"
+          "Mengusulkan pengangkatan hakim agung",
+          "Mengabaikan tata tertib sekolah",
+          "Membuat undang-undang APBN"
         ],
-        "kunci": "Mengusulkan pengangkatan hakim agung serta menjaga dan menegakkan kehormatan serta perilaku hakim",
+        "kunci": "Mengusulkan pengangkatan hakim agung",
         "hint": "KY mengawasi kode etik hakim agar putusan pengadilan tetap jujur dan adil.",
         "langkah": [
           "Pengawasan etik oleh KY memperkuat kepercayaan publik terhadap lembaga peradilan Indonesia.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Sebagai warga muda Indonesia yang akan memasuki jenjang SMA/SMK, bagaimana cara menjaga keutuhan NKRI di tengah derasnya arus budaya global?",
         "opsi": [
-          "Memperkuat karakter Pancasila, menghargai keberagaman lokal, kritis terhadap hoaks, dan berprestasi",
-          "Meninggalkan identitas bangsa demi meniru semua tren luar",
-          "Menutup diri dari seluruh perkembangan teknologi dunia"
+          "Memperkuat karakter Pancasila",
+          "Menutup diri dari seluruh perkembangan teknologi dunia",
+          "Menghapus kebebasan berpendapat",
+          "Meninggalkan identitas bangsa demi meniru semua tren luar"
         ],
-        "kunci": "Memperkuat karakter Pancasila, menghargai keberagaman lokal, kritis terhadap hoaks, dan berprestasi",
+        "kunci": "Memperkuat karakter Pancasila",
         "hint": "Generasi tangguh mampu bersaing global sambil tetap kokoh berakar pada nilai kebangsaan.",
         "langkah": [
           "Bela negara modern terwujud dalam kualitas sumber daya manusia yang unggul dan berintegritas.",

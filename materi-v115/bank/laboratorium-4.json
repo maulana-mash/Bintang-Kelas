@@ -5,9 +5,10 @@
       {
         "tanya": "Di Neraca Ajaib, piringan kiri memuat 2 beban masing-masing 0,75 kg. Berapa gram total beban di piringan kanan agar neraca seimbang?",
         "opsi": [
-          "1.500 gram",
           "750 gram",
-          "1.250 gram"
+          "1.250 gram",
+          "1.500 gram",
+          "1.750 gram"
         ],
         "kunci": "1.500 gram",
         "hint": "Hitung 2 x 0,75 kg dahulu menjadi 1,5 kg, lalu kalikan 1.000 untuk mengubah ke gram.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Piringan kiri berisi 3 balok sama berat ditambah beban 250 gram. Piringan kanan berisi beban 1.000 gram dan neraca tepat seimbang. Berapa gram berat 1 balok?",
         "opsi": [
-          "300 gram",
+          "200 gram",
           "250 gram",
-          "200 gram"
+          "300 gram",
+          "350 gram"
         ],
         "kunci": "250 gram",
         "hint": "Kurangkan 1.000 dengan 250 dulu untuk mendapat berat 3 balok, lalu bagi 3.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Dalam percobaan campuran warna, Koko mencampur 2/5 liter air kuning dan 1/5 liter air biru. Berapa liter campuran warna hijau yang dihasilkan dalam bentuk desimal?",
         "opsi": [
-          "0,5 liter",
           "0,3 liter",
-          "0,6 liter"
+          "0,5 liter",
+          "0,6 liter",
+          "0,7 liter"
         ],
         "kunci": "0,6 liter",
         "hint": "Jumlahkan 2/5 + 1/5 = 3/5, lalu ubah ke persepuluhan (6/10).",
@@ -45,11 +48,12 @@
         ]
       },
       {
-        "tanya": "Meja percobaan laboratorium berbentuk persegi panjang memiliki luas 240 dm2 dan panjang 20 dm. Berapa desimeter lebar meja tersebut?",
+        "tanya": "Meja percobaan laboratorium berbentuk persegi panjang memiliki luas 240 dm² dan panjang 20 dm. Berapa desimeter lebar meja tersebut?",
         "opsi": [
-          "12 dm",
           "10 dm",
-          "14 dm"
+          "12 dm",
+          "14 dm",
+          "16 dm"
         ],
         "kunci": "12 dm",
         "hint": "Lebar = luas : panjang (240 : 20).",
@@ -63,7 +67,8 @@
         "opsi": [
           "4 menit",
           "6 menit",
-          "8 menit"
+          "8 menit",
+          "10 menit"
         ],
         "kunci": "6 menit",
         "hint": "Cari waktu terbesar (12) dan terkecil (6) dalam satuan menit, lalu hitung pengurangannya.",
@@ -82,6 +87,7 @@
         "opsi": [
           "Panaskan",
           "Manas",
+          "Taman",
           "Panas"
         ],
         "kunci": "Panas",
@@ -94,11 +100,12 @@
       {
         "tanya": "Dalam teks laporan percobaan ilmiah, bagian yang memuat alat, bahan, dan urutan cara kerja disusun secara runtut agar pembaca dapat melakukan apa?",
         "opsi": [
-          "Mengulangi percobaan dengan langkah yang sama untuk membuktikan hasilnya",
-          "Mengarang cerita fiksi bebas",
-          "Menebak hasil tanpa melakukan percobaan"
+          "Menebak hasil tanpa melakukan percobaan",
+          "Menjual produk minuman manis",
+          "Mengulangi percobaan",
+          "Mengarang cerita fiksi bebas"
         ],
-        "kunci": "Mengulangi percobaan dengan langkah yang sama untuk membuktikan hasilnya",
+        "kunci": "Mengulangi percobaan",
         "hint": "Sains bersifat terbuka dan dapat diuji ulang oleh orang lain.",
         "langkah": [
           "Laporan percobaan yang jelas memungkinkan orang lain memverifikasi hasil pengamatan.",
@@ -108,9 +115,10 @@
       {
         "tanya": "Manakah kalimat berikut yang merupakan opini (pendapat pribadi), bukan fakta hasil pengamatan laboratorium?",
         "opsi": [
-          "Suhu es yang sedang mencair pada termometer menunjukkan 0 derajat Celsius.",
           "Warna hijau hasil campuran kelompok kami adalah warna paling indah di seluruh dunia.",
-          "Garam sebanyak satu sendok larut dalam 200 ml air hangat setelah diaduk 20 detik."
+          "Percobaan neraca hari ini terasa jauh lebih seru daripada kemarin.",
+          "Garam sebanyak satu sendok larut dalam 200 ml air hangat setelah diaduk 20 detik.",
+          "Suhu es yang sedang mencair pada termometer menunjukkan 0 derajat Celsius."
         ],
         "kunci": "Warna hijau hasil campuran kelompok kami adalah warna paling indah di seluruh dunia.",
         "hint": "Fakta dapat diukur objektif, sedangkan opini bersifat penilaian selera pribadi.",
@@ -122,9 +130,10 @@
       {
         "tanya": "Perhatikan kalimat ini: 'Air di tabung reaksi membeku dengan cepat di ruang pendingin.' Mengapa kalimat ini disebut kalimat intransitif?",
         "opsi": [
+          "Karena memakai tanda tanya",
+          "Karena predikat 'membeku' tidak memerlukan objek",
           "Karena menggunakan tanda seru",
-          "Karena tidak memiliki subjek",
-          "Karena predikat 'membeku' tidak memerlukan objek"
+          "Karena tidak memiliki subjek"
         ],
         "kunci": "Karena predikat 'membeku' tidak memerlukan objek",
         "hint": "'Dengan cepat' adalah keterangan cara dan 'di ruang pendingin' adalah keterangan tempat.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Bacalah: 'Sebelum percobaan, siswa menyusun hipotesis atau dugaan sementara. Selanjutnya, dugaan diuji lewat eksperimen terukur hingga ditarik kesimpulan.' Apa arti 'hipotesis' menurut bacaan?",
         "opsi": [
-          "Dugaan sementara yang perlu diuji kebenarannya melalui percobaan",
-          "Daftar nama alat kaca di lemari",
-          "Hasil akhir setelah percobaan selesai"
+          "Sambil bercanda ribut",
+          "Dugaan sementara",
+          "Hasil akhir setelah percobaan selesai",
+          "Daftar nama alat kaca di lemari"
         ],
-        "kunci": "Dugaan sementara yang perlu diuji kebenarannya melalui percobaan",
+        "kunci": "Dugaan sementara",
         "hint": "Definisi kata tersebut sudah dijelaskan langsung pada kalimat pertama.",
         "langkah": [
           "Kalimat pertama menyebut 'hipotesis atau dugaan sementara'.",
@@ -155,9 +165,10 @@
       {
         "tanya": "In the Star Dome, the astronomer writes: 'The lens of this big telescope is clearer than the small one.' What does 'clearer than' mean?",
         "opsi": [
-          "Lebih buram daripada",
           "Lebih jernih atau jelas daripada",
-          "Lebih berat daripada"
+          "Energi yang harus dicuci dengan sabun",
+          "Lebih berat daripada",
+          "Lebih buram daripada"
         ],
         "kunci": "Lebih jernih atau jelas daripada",
         "hint": "'Clear' berarti jernih atau jelas.",
@@ -169,9 +180,10 @@
       {
         "tanya": "Read Koko's lab journal: 'Titik is measuring the temperature of melting ice with a thermometer.' What tool is Titik using?",
         "opsi": [
+          "Termometer untuk mengukur suhu",
           "Kompas untuk menentukan arah",
-          "Penggaris untuk mengukur panjang",
-          "Termometer untuk mengukur suhu"
+          "Listrik rumah menjadi lebih boros",
+          "Penggaris untuk mengukur panjang"
         ],
         "kunci": "Termometer untuk mengukur suhu",
         "hint": "'Temperature' berarti suhu dan 'thermometer' berarti termometer.",
@@ -183,9 +195,10 @@
       {
         "tanya": "Complete the science fact in Simple Present Tense: 'Ice always ... into liquid water when it gets warm.'",
         "opsi": [
-          "melts",
           "melting",
-          "melted"
+          "melted",
+          "turns",
+          "melts"
         ],
         "kunci": "melts",
         "hint": "Fakta alam yang selalu benar ('always') dengan subjek benda tunggal ('Ice') memakai V1 + -s.",
@@ -197,9 +210,10 @@
       {
         "tanya": "The sky observer invites Koko: 'Come back to the dome at half past eight tonight to see Saturn.' Pukul berapakah Koko diajak kembali?",
         "opsi": [
-          "08.30",
+          "20.45",
           "20.30",
-          "20.15"
+          "20.15",
+          "08.30"
         ],
         "kunci": "20.30",
         "hint": "Eight tonight = pukul 20.00 (malam); 'half past' = lewat 30 menit.",
@@ -211,9 +225,10 @@
       {
         "tanya": "Choose the right safety instruction for the color studio: 'You ... wash your hands before eating after lab work.'",
         "opsi": [
+          "must",
           "are",
-          "is",
-          "must"
+          "were",
+          "is"
         ],
         "kunci": "must",
         "hint": "Kata bantu keharusan yang diikuti kata kerja dasar 'wash'.",
@@ -230,8 +245,9 @@
       {
         "tanya": "Di Lab Es Lumer, Koko mengamati air dalam panci yang dipanaskan di atas kompor: air hangat dari dasar panci bergerak naik, sedangkan air lebih dingin di atas turun menggantikannya. Perpindahan panas disertai aliran zat cair ini disebut apa?",
         "opsi": [
-          "Konveksi",
           "Konduksi",
+          "Konveksi",
+          "Isolasi",
           "Radiasi"
         ],
         "kunci": "Konveksi",
@@ -244,11 +260,12 @@
       {
         "tanya": "Pada percobaan pelarutan di lab, Koko mencampur air dengan gula (tercampur merata tidak terlihat batasnya) dan air dengan minyak goreng (terpisah membentuk dua lapisan). Pernyataan manakah yang tepat?",
         "opsi": [
+          "Minyak larut sempurna di dalam air dingin",
+          "Gaya mengubah warna tanah menjadi biru",
           "Keduanya menghasilkan zat padat baru",
-          "Air-gula membentuk campuran homogen (larutan), sedangkan air-minyak campuran heterogen",
-          "Minyak larut sempurna di dalam air dingin"
+          "Air-gula membentuk campuran homogen"
         ],
-        "kunci": "Air-gula membentuk campuran homogen (larutan), sedangkan air-minyak campuran heterogen",
+        "kunci": "Air-gula membentuk campuran homogen",
         "hint": "Homogen berarti tercampur merata sempurna, heterogen berarti zat penyusunnya masih tampak terpisah.",
         "langkah": [
           "Gula larut merata di air sehingga disebut campuran homogen.",
@@ -259,6 +276,7 @@
         "tanya": "Di Studio Warna, Koko meneteskan tinta pada ujung kertas tisu yang dicelupkan ke sedikit air. Warna tinta perlahan merambat naik ke atas melawan gravitasi melalui pori-pori kertas. Peristiwa naiknya air lewat celah sempit itu disebut apa?",
         "opsi": [
           "Pembiasan",
+          "Evaporasi",
           "Gravitasi",
           "Kapilaritas"
         ],
@@ -272,11 +290,12 @@
       {
         "tanya": "Koko mengukur massa sebuah batu menggunakan neraca sama lengan. Mengapa hasil pengukuran massa dengan neraca lebih akurat dibandingkan hanya menebak dengan mengangkat pakai tangan?",
         "opsi": [
-          "Karena neraca menggunakan satuan baku yang tetap dan hasilnya sama meski diukur orang berbeda",
+          "Karena neraca membuat batu menjadi lebih ringan",
+          "Karena neraca menggunakan satuan baku",
           "Karena tangan manusia tidak bisa menyentuh batu",
-          "Karena neraca membuat batu menjadi lebih ringan"
+          "Karena kompos mengubah tanah menjadi beton"
         ],
-        "kunci": "Karena neraca menggunakan satuan baku yang tetap dan hasilnya sama meski diukur orang berbeda",
+        "kunci": "Karena neraca menggunakan satuan baku",
         "hint": "Pengukuran baku (gram, kilogram) bersifat objektif dan seragam di seluruh dunia.",
         "langkah": [
           "Perkiraan tangan bersifat subjektif dan berbeda-beda antarorang.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Jika Koko membandingkan waktu mencair es batu yang dibungkus kain wol tebal dengan es batu di piring logam terbuka, es di dalam kain wol mencair jauh lebih lambat. Mengapa?",
         "opsi": [
+          "Karena kain wol adalah isolator",
           "Karena kain wol menghasilkan suhu beku sendiri",
-          "Karena kain wol adalah isolator yang menghambat masuknya panas dari udara luar ke es",
+          "Karena sendok kayu terbuat dari es",
           "Karena piring logam menyerap es menjadi udara"
         ],
-        "kunci": "Karena kain wol adalah isolator yang menghambat masuknya panas dari udara luar ke es",
+        "kunci": "Karena kain wol adalah isolator",
         "hint": "Isolator tidak hanya menjaga benda panas tetap panas, tetapi juga menjaga benda dingin tetap dingin.",
         "langkah": [
           "Kain wol menghambat perpindahan kalor dari udara ruangan menuju es batu.",
@@ -307,9 +327,10 @@
         "opsi": [
           "Agar aturan mudah diubah sepihak di akhir",
           "Agar kelompok yang kalah tidak boleh bertanya",
-          "Agar penilaian objektif, transparan, dan adil bagi semua kelompok"
+          "Agar sebagian anak hanya menonton",
+          "Agar penilaian objektif, transparan"
         ],
-        "kunci": "Agar penilaian objektif, transparan, dan adil bagi semua kelompok",
+        "kunci": "Agar penilaian objektif, transparan",
         "hint": "Aturan yang jelas sejak awal mencegah prasangka dan rasa tidak adil.",
         "langkah": [
           "Kriteria terbuka membuat semua peserta tahu standar yang harus dicapai.",
@@ -319,8 +340,9 @@
       {
         "tanya": "Saat melakukan pengamatan di laboratorium, kelompok Koko mendapat hasil yang sedikit berbeda dari dugaan awal (hipotesis). Sikap jujur ilmuwan yang sejalan dengan nilai Pancasila adalah apa?",
         "opsi": [
-          "Melaporkan hasil nyata apa adanya lalu mendiskusikan mengapa hasilnya berbeda dari dugaan",
           "Mengubah angka di tabel agar cocok dengan dugaan awal",
+          "Menolak kritik dan merasa kelompok sendiri selalu sempurna",
+          "Melaporkan hasil nyata apa adanya lalu mendiskusikan mengapa hasilnya berbeda dari dugaan",
           "Menyalin angka milik kelompok sebelah"
         ],
         "kunci": "Melaporkan hasil nyata apa adanya lalu mendiskusikan mengapa hasilnya berbeda dari dugaan",
@@ -333,9 +355,10 @@
       {
         "tanya": "Dalam kerja kelompok sains kelas 4, ada siswa yang sangat terampil menulis laporan dan ada siswa yang teliti menimbang bahan. Bagaimana cara terbaik memanfaatkan keberagaman kemampuan anggota?",
         "opsi": [
+          "Mengejek teman yang tulisannya belum rapi",
+          "Menyebarkan berita belum pasti agar jadi yang pertama tahu",
           "Membiarkan hanya satu anak pintar mengerjakan semuanya",
-          "Saling menghargai kelebihan masing-masing sambil tetap memberi kesempatan belajar peran lain",
-          "Mengejek teman yang tulisannya belum rapi"
+          "Saling menghargai kelebihan masing-masing sambil tetap memberi kesempatan belajar peran lain"
         ],
         "kunci": "Saling menghargai kelebihan masing-masing sambil tetap memberi kesempatan belajar peran lain",
         "hint": "Keberagaman bakat membuat kelompok kuat sekaligus menjadi ruang saling belajar.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Ketika ruang laboratorium digunakan bergantian oleh kelas 4A dan kelas 4B, apa kewajiban kelas 4A sebelum meninggalkan ruangan?",
         "opsi": [
+          "Membiarkan teman kehabisan",
+          "Mengembalikan semua alat",
           "Membawa pulang kaca pembesar milik sekolah",
-          "Meninggalkan gelas ukur kotor agar dicuci kelas 4B",
-          "Mengembalikan semua alat dalam keadaan bersih dan utuh serta memastikan meja kering rapi"
+          "Meninggalkan gelas ukur kotor agar dicuci kelas 4B"
         ],
-        "kunci": "Mengembalikan semua alat dalam keadaan bersih dan utuh serta memastikan meja kering rapi",
+        "kunci": "Mengembalikan semua alat",
         "hint": "Menghormati hak pengguna berikutnya adalah wujud tenggang rasa dan disiplin.",
         "langkah": [
           "Merapikan ruang praktik memudahkan kelas berikutnya langsung belajar nyaman.",
@@ -362,6 +386,7 @@
         "tanya": "Pada sesi tanya jawab hasil percobaan, seorang teman mengajukan pertanyaan kritis tentang cara kelompok kita mengukur suhu. Bagaimana tanggapan yang santun dan terbuka?",
         "opsi": [
           "Berterima kasih atas pertanyaannya lalu menjelaskan langkah pengukuran kita dengan tenang",
+          "Melarangnya ikut memegang apa pun dan mengucilkannya",
           "Marah karena merasa tidak dipercaya",
           "Mengabaikan pertanyaannya tanpa menjawab"
         ],

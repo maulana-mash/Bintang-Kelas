@@ -7,7 +7,8 @@
         "opsi": [
           "6 kotak",
           "12 kotak",
-          "18 kotak"
+          "18 kotak",
+          "24 kotak"
         ],
         "kunci": "12 kotak",
         "hint": "Cari faktor persekutuan terbesar (FPB) dari 24 dan 36.",
@@ -21,6 +22,7 @@
         "opsi": [
           "1/8 bagian",
           "5/16 bagian",
+          "5/9 bagian",
           "5/8 bagian"
         ],
         "kunci": "5/8 bagian",
@@ -33,9 +35,10 @@
       {
         "tanya": "Bentuk desimal dari pecahan 3/10 liter sampel air karang yang diambil Koko adalah berapa?",
         "opsi": [
+          "3,10 liter",
+          "1,7 liter",
           "0,3 liter",
-          "0,03 liter",
-          "3,10 liter"
+          "0,03 liter"
         ],
         "kunci": "0,3 liter",
         "hint": "Pecahan persepuluhan memiliki satu angka di belakang koma.",
@@ -47,23 +50,25 @@
       {
         "tanya": "Peta konservasi laut berbentuk persegi dengan panjang sisi 16 cm. Berapa sentimeter persegi luas peta tersebut?",
         "opsi": [
-          "64 cm2",
-          "256 cm2",
-          "216 cm2"
+          "64 cm²",
+          "216 cm²",
+          "256 cm²",
+          "296 cm²"
         ],
-        "kunci": "256 cm2",
+        "kunci": "256 cm²",
         "hint": "Luas persegi adalah sisi x sisi (16 x 16).",
         "langkah": [
           "Luas = 16 x 16.",
-          "16 x 10 = 160 dan 16 x 6 = 96, sehingga 160 + 96 = 256 cm2."
+          "16 x 10 = 160 dan 16 x 6 = 96, sehingga 160 + 96 = 256 cm²."
         ]
       },
       {
         "tanya": "Kapal selam berbelok membentuk sudut siku-siku tepat ke kanan untuk menghindari palung. Berapa derajat besar sudut siku-siku?",
         "opsi": [
           "45 derajat",
+          "90 derajat",
           "180 derajat",
-          "90 derajat"
+          "225 derajat"
         ],
         "kunci": "90 derajat",
         "hint": "Sudut tegak lurus seperti sudut pada pojok buku tulis.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Di dalam botol karang tertulis: 'Buih melihat bisa ular laut di buku ensiklopedia, dan ia juga bisa berenang sangat cepat.' Kata 'bisa' pada kalimat itu termasuk contoh apa?",
         "opsi": [
-          "Homonim (ejaan dan bunyi sama, makna berbeda)",
-          "Sinonim",
-          "Singkatan"
+          "Homonim",
+          "Antonim",
+          "Singkatan",
+          "Sinonim"
         ],
-        "kunci": "Homonim (ejaan dan bunyi sama, makna berbeda)",
+        "kunci": "Homonim",
         "hint": "'Bisa' pertama berarti racun, sedangkan 'bisa' kedua berarti mampu atau dapat.",
         "langkah": [
           "Homonim adalah kata yang tulisan dan lafalnya sama tetapi memiliki arti berbeda.",
@@ -96,6 +102,7 @@
         "opsi": [
           "Di tengah paragraf saja",
           "Di awal paragraf (kalimat pertama)",
+          "Jenis makanan ringan para pilot",
           "Tidak memiliki kalimat utama"
         ],
         "kunci": "Di awal paragraf (kalimat pertama)",
@@ -108,9 +115,10 @@
       {
         "tanya": "Manakah bentukan kata berimbuhan 'me-' yang benar untuk kata dasar 'tulis' ketika Koko menulis catatan dalam botol?",
         "opsi": [
-          "Metulis",
           "Mentulis",
-          "Menulis"
+          "Metulis",
+          "Menulis",
+          "Mengulis"
         ],
         "kunci": "Menulis",
         "hint": "Huruf 't' pada kata dasar diikuti vokal 'u' akan luluh saat bertemu awalan me-.",
@@ -122,9 +130,10 @@
       {
         "tanya": "Perhatikan kalimat ini: 'Karena angin kencang, kapal nelayan menunda keberangkatan.' Hubungan makna antarklausa pada kalimat majemuk tersebut adalah apa?",
         "opsi": [
+          "Perbandingan",
           "Sebab-akibat",
-          "Pertentangan",
-          "Pilihan"
+          "Pilihan",
+          "Pertentangan"
         ],
         "kunci": "Sebab-akibat",
         "hint": "Perhatikan kata hubung 'Karena' yang mengawali alasan terjadinya penundaan.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Koko hendak mewawancarai penjaga pantai tentang penyelamatan penyu. Pertanyaan wawancara manakah yang paling terbuka dan menggali penjelasan lengkap?",
         "opsi": [
-          "Apakah penyu hidup di laut?",
-          "Bagaimana langkah petugas menjaga sarang telur penyu di pantai ini?",
-          "Berapa warna baju Bapak hari ini?"
+          "Bagaimana langkah petugas menjaga sarang telur penyu",
+          "Berapa warna baju Bapak hari ini?",
+          "Membuat artikel menjadi dongeng fiksi",
+          "Apakah penyu hidup di laut?"
         ],
-        "kunci": "Bagaimana langkah petugas menjaga sarang telur penyu di pantai ini?",
+        "kunci": "Bagaimana langkah petugas menjaga sarang telur penyu",
         "hint": "Pertanyaan wawancara yang baik bukan sekadar dijawab ya/tidak dan relevan dengan topik.",
         "langkah": [
           "Kata tanya 'bagaimana' mendorong narasumber menjelaskan proses secara rinci.",
@@ -155,6 +165,7 @@
       {
         "tanya": "Inside the yellow submarine, Koko reports: 'The divers are checking the coral reef right now.' What are the divers doing?",
         "opsi": [
+          "Karena cuaca di luar sangat panas",
           "Akan tidur minggu depan",
           "Sudah pulang kemarin sore",
           "Sedang memeriksa terumbu karang sekarang"
@@ -171,6 +182,7 @@
         "opsi": [
           "A blue whale is bigger than a dolphin.",
           "A dolphin is bigger than a blue whale.",
+          "A hidden letter were discover under the bench.",
           "A blue whale is small than a dolphin."
         ],
         "kunci": "A blue whale is bigger than a dolphin.",
@@ -183,9 +195,10 @@
       {
         "tanya": "Koko reads the dive clock: 'We must return to the surface at a quarter past ten.' Pukul berapakah mereka harus kembali ke permukaan?",
         "opsi": [
-          "10.30",
           "10.15",
-          "10.45"
+          "10.30",
+          "10.45",
+          "11.00"
         ],
         "kunci": "10.15",
         "hint": "'A quarter' berarti seperempat jam (15 menit), dan 'past' berarti lewat.",
@@ -197,8 +210,9 @@
       {
         "tanya": "Read the submarine safety sign: 'Every passenger must wear a safety belt before diving.' What does the word 'must' show?",
         "opsi": [
-          "Kegiatan masa lalu",
           "Pilihan boleh diabaikan",
+          "Kegiatan masa lalu",
+          "Untuk berlari secepat mungkin",
           "Kewajiban yang harus dipatuhi"
         ],
         "kunci": "Kewajiban yang harus dipatuhi",
@@ -211,9 +225,10 @@
       {
         "tanya": "Complete the submarine captain's log: 'Yesterday the sea was calm, ... today the waves are higher.'",
         "opsi": [
-          "but",
+          "under",
           "because",
-          "under"
+          "see",
+          "but"
         ],
         "kunci": "but",
         "hint": "Kalimat membandingkan dua kondisi berlawanan: kemarin tenang, hari ini ombak lebih tinggi.",
@@ -230,9 +245,10 @@
       {
         "tanya": "Di laboratorium bawah laut, Koko mengamati ikan badut berlindung di antara tentakel anemon laut, sementara anemon mendapat sisa makanan dan kebersihan dari ikan badut. Hubungan saling menguntungkan ini disebut apa?",
         "opsi": [
-          "Simbiosis parasitisme",
+          "Kompetisi bebas",
           "Simbiosis mutualisme",
-          "Kompetisi bebas"
+          "Simbiosis amensalisme",
+          "Simbiosis parasitisme"
         ],
         "kunci": "Simbiosis mutualisme",
         "hint": "Kedua makhluk hidup sama-sama mendapatkan keuntungan.",
@@ -246,9 +262,10 @@
         "opsi": [
           "Karena air laut berubah jadi tinta hitam",
           "Karena matahari tidak menyinari lautan",
-          "Karena cahaya matahari tidak mampu menembus lapisan air laut yang sangat dalam"
+          "Karena cahaya matahari tidak mampu menembus lapisan air laut",
+          "Karena siripnya tidak bisa bergerak di dalam air"
         ],
-        "kunci": "Karena cahaya matahari tidak mampu menembus lapisan air laut yang sangat dalam",
+        "kunci": "Karena cahaya matahari tidak mampu menembus lapisan air laut",
         "hint": "Semakin dalam air laut, semakin banyak cahaya matahari yang terserap sebelum mencapai dasar.",
         "langkah": [
           "Cahaya matahari hanya efektif menembus zona laut dangkal (sekitar 200 meter teratas).",
@@ -258,11 +275,12 @@
       {
         "tanya": "Benda bermassa besar seperti kapal baja dapat tetap mengapung di permukaan laut, sedangkan sebatang paku baja kecil langsung tenggelam. Faktor rancangan apa yang membuat kapal baja mengapung?",
         "opsi": [
-          "Lambung berongga berisi udara membuat massa jenis totalnya lebih kecil dari air laut",
-          "Baja pada kapal berbeda berat dari paku karena ditarik awan",
-          "Air laut di bawah kapal membeku"
+          "Lambung berongga berisi udara membuat massa jenis totalnya lebih kecil",
+          "Karena semua alat menyala hanya jika dinyalakan bersamaan",
+          "Air laut di bawah kapal membeku",
+          "Baja pada kapal berbeda berat dari paku karena ditarik awan"
         ],
-        "kunci": "Lambung berongga berisi udara membuat massa jenis totalnya lebih kecil dari air laut",
+        "kunci": "Lambung berongga berisi udara membuat massa jenis totalnya lebih kecil",
         "hint": "Rongga udara yang sangat besar membuat gaya apung air laut lebih besar dari berat kapal.",
         "langkah": [
           "Bentuk lambung berongga memindahkan volume air laut yang besar sehingga gaya angkat ke atas sangat kuat.",
@@ -273,8 +291,9 @@
         "tanya": "Sebagian besar air di Bumi berada di lautan. Dalam siklus air alami, panas matahari menyebabkan air laut berubah menjadi uap air naik ke atmosfer. Tahap ini disebut apa?",
         "opsi": [
           "Presipitasi (hujan)",
-          "Evaporasi (penguapan)",
-          "Infiltrasi (peresapan)"
+          "Perubahan arah kompas",
+          "Infiltrasi (peresapan)",
+          "Evaporasi (penguapan)"
         ],
         "kunci": "Evaporasi (penguapan)",
         "hint": "Tahap awal daur air ketika air cair di permukaan berubah menjadi uap gas.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Nelayan tradisional di pantai Indonesia banyak memanfaatkan sumber daya laut seperti ikan, rumput laut, dan garam. Bagaimana cara memanfaatkan hasil laut secara berkelanjutan?",
         "opsi": [
-          "Menangkap semua anak ikan kecil sampai habis",
+          "Membuat penonton tidak perlu datang atau menonton",
           "Menggunakan bahan peledak agar ikan cepat terkumpul",
-          "Menangkap ikan dengan jaring ramah lingkungan tanpa merusak terumbu karang"
+          "Menangkap ikan dengan jaring ramah lingkungan",
+          "Menangkap semua anak ikan kecil sampai habis"
         ],
-        "kunci": "Menangkap ikan dengan jaring ramah lingkungan tanpa merusak terumbu karang",
+        "kunci": "Menangkap ikan dengan jaring ramah lingkungan",
         "hint": "Kelestarian laut terjaga bila habitat ikan dan ikan-ikan muda dibiarkan tumbuh berkembang biak.",
         "langkah": [
           "Alat tangkap ramah lingkungan menjaga terumbu karang dan populasi ikan tetap lestari.",
@@ -305,9 +325,10 @@
       {
         "tanya": "Di pantai wisata terdapat larangan membuang limbah ke laut yang ditetapkan pemerintah daerah dan memiliki sanksi tegas. Aturan resmi bernegara seperti ini termasuk norma apa?",
         "opsi": [
-          "Norma hukum",
+          "Norma agama",
+          "Norma permainan",
           "Norma kesopanan",
-          "Norma permainan"
+          "Norma hukum"
         ],
         "kunci": "Norma hukum",
         "hint": "Dibuat oleh lembaga resmi negara dan bersifat mengikat dengan sanksi tegas.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Kelompok penyelam dan warga pesisir bergotong royong menanam 500 bibit bakau di sepanjang pantai. Mengapa kolaborasi masyarakat lebih efektif daripada bekerja sendiri?",
         "opsi": [
+          "Tenaga dan ide terkumpul bersama",
           "Agar tanggung jawab dialihkan hanya kepada ketua desa",
-          "Tenaga dan ide terkumpul bersama sehingga pekerjaan besar selesai cepat dan mempererat persatuan",
-          "Agar penanaman bisa ditunda sampai tahun depan"
+          "Agar penanaman bisa ditunda sampai tahun depan",
+          "Membiarkannya karena bukan saudara"
         ],
-        "kunci": "Tenaga dan ide terkumpul bersama sehingga pekerjaan besar selesai cepat dan mempererat persatuan",
+        "kunci": "Tenaga dan ide terkumpul bersama",
         "hint": "Gotong royong adalah kekuatan sosial masyarakat Indonesia dalam menyelesaikan tugas bersama.",
         "langkah": [
           "Menanam ratusan bibit butuh banyak tangan agar selesai sebelum air pasang.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Nelayan dari dua kampung berbeda pendapat soal batas zona penangkapan ikan dekat area konservasi karang. Cara penyelesaian paling tepat sesuai nilai Pancasila adalah apa?",
         "opsi": [
-          "Merusak pelampung batas konservasi di malam hari",
+          "Memutuskan pertemanan hanya karena beda pendapat",
+          "Duduk bermusyawarah bersama tokoh masyarakat",
           "Saling mengusir perahu di tengah laut",
-          "Duduk bermusyawarah bersama tokoh masyarakat dan petugas kelautan untuk menyepakati batas adil"
+          "mengabaikan perawatan pelampung batas konservasi di malam hari"
         ],
-        "kunci": "Duduk bermusyawarah bersama tokoh masyarakat dan petugas kelautan untuk menyepakati batas adil",
+        "kunci": "Duduk bermusyawarah bersama tokoh masyarakat",
         "hint": "Konflik kepentingan sumber daya alam diselesaikan secara damai melalui musyawarah.",
         "langkah": [
           "Musyawarah melibatkan semua pihak agar aturan zona konservasi adil dan ditaati bersama.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Indonesia dikenal sebagai negara maritim dengan ribuan pulau dari Sabang sampai Merauke. Apa tanggung jawab generasi muda dalam menjaga persatuan negara kepulauan ini?",
         "opsi": [
-          "Menghormati keberagaman suku dan budaya antarpulau serta menjaga kelestarian laut Nusantara",
           "Menganggap hanya pulau tempat tinggal sendiri yang penting",
-          "Tidak peduli dengan budaya masyarakat pesisir"
+          "kurang memperhatikan dengan budaya masyarakat pesisir",
+          "Menghormati keberagaman suku",
+          "Menunda kemerdekaan selama sepuluh tahun"
         ],
-        "kunci": "Menghormati keberagaman suku dan budaya antarpulau serta menjaga kelestarian laut Nusantara",
+        "kunci": "Menghormati keberagaman suku",
         "hint": "Laut di Indonesia bukan pemisah, melainkan penghubung antarpulau dalam satu kesatuan NKRI.",
         "langkah": [
           "Sila ketiga Pancasila mendorong kita mencintai seluruh wilayah dan budaya Nusantara.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Saat kerja kelompok membuat laporan pelestarian laut, seorang anggota kesulitan mencari data karena tidak punya buku referensi. Apa sikap keadilan sosial dalam kelompok?",
         "opsi": [
+          "Menertawakan keterbatasannya di depan kelas",
           "Mengeluarkannya dari daftar nama kelompok",
-          "Berbagi buku sumber bersama di perpustakaan dan saling membantu menyusun laporan",
-          "Menertawakan keterbatasannya di depan kelas"
+          "Berbagi buku sumber bersama",
+          "Memarahinya di depan seluruh kelas"
         ],
-        "kunci": "Berbagi buku sumber bersama di perpustakaan dan saling membantu menyusun laporan",
+        "kunci": "Berbagi buku sumber bersama",
         "hint": "Keadilan sosial berarti peduli dan memberi kesempatan setara agar semua bisa berkembang.",
         "langkah": [
           "Berbagi sumber belajar membantu setiap anggota berkontribusi maksimal.",

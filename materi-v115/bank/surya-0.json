@@ -6,8 +6,8 @@
         "tanya": "Di Istana Emas ada 4 lentera menyala dan 2 lentera belum menyala. Berapa lentera semuanya?",
         "opsi": [
           "5",
-          "7",
-          "6"
+          "6",
+          "7"
         ],
         "kunci": "6",
         "hint": "Angkat 4 jari lalu tambah 2 jari lagi.",
@@ -20,8 +20,8 @@
         "tanya": "Suri punya 3 mahkota kecil dan Koko punya 1 mahkota kecil. Siapa yang mahkotanya lebih banyak?",
         "opsi": [
           "Suri",
-          "Koko",
-          "Sama banyak"
+          "Sama banyak",
+          "Koko"
         ],
         "kunci": "Suri",
         "hint": "Bandingkan jumlah 3 dengan 1.",
@@ -34,8 +34,8 @@
         "tanya": "Matahari di langit tampak bulat bersinar. Manakah benda yang berbentuk lingkaran?",
         "opsi": [
           "Penggaris lurus",
-          "Piring bundar",
-          "Buku gambar"
+          "Buku gambar",
+          "Piring bundar"
         ],
         "kunci": "Piring bundar",
         "hint": "Cari benda yang tepinya melingkar utuh tanpa sudut.",
@@ -48,8 +48,8 @@
         "tanya": "Di meja istana ada 8 keping emas lalu 3 keping disimpan ke kotak. Berapa keping emas yang masih di meja?",
         "opsi": [
           "4 keping",
-          "6 keping",
-          "5 keping"
+          "5 keping",
+          "6 keping"
         ],
         "kunci": "5 keping",
         "hint": "Hitung mundur 3 langkah dari angka 8: 7, 6, ...",
@@ -80,8 +80,8 @@
       {
         "tanya": "Di halaman buku zamrud ada gambar matahari terbit. Kapan matahari mulai terbit?",
         "opsi": [
-          "Tengah malam",
           "Pagi hari",
+          "Tengah malam",
           "Saat tidur nyenyak"
         ],
         "kunci": "Pagi hari",
@@ -108,9 +108,9 @@
       {
         "tanya": "Ruangan istana terang saat lampu menyala, lalu menjadi apa ketika semua lampu dimatikan malam hari?",
         "opsi": [
+          "Berat",
           "Gelap",
-          "Basah",
-          "Berat"
+          "Basah"
         ],
         "kunci": "Gelap",
         "hint": "Lawan kata dari terang.",
@@ -122,9 +122,9 @@
       {
         "tanya": "Dengarkan kisah buku zamrud: 'Burung api hinggap di menara tinggi.' Hewan apa yang disebut dalam kisah itu?",
         "opsi": [
-          "Ikan mas",
+          "Kelinci",
           "Burung api",
-          "Kelinci"
+          "Ikan mas"
         ],
         "kunci": "Burung api",
         "hint": "Ingat nama hewan di awal kalimat tadi.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Berapa tepukan suku kata pada kata 'si-nar'?",
         "opsi": [
-          "3 tepukan",
           "1 tepukan",
-          "2 tepukan"
+          "2 tepukan",
+          "3 tepukan"
         ],
         "kunci": "2 tepukan",
         "hint": "Tepuk pelan saat menyebut si lalu nar.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Penjelajah langit menunjuk matahari dan berkata 'Sun!'. Apa arti 'Sun'?",
         "opsi": [
-          "Matahari",
+          "Hujan",
           "Awan",
-          "Hujan"
+          "Matahari"
         ],
         "kunci": "Matahari",
         "hint": "Benda terang di langit siang hari.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Pagi hari di Istana Senja, Koko menyapa 'Good morning!'. Kapan sapaan itu dipakai?",
         "opsi": [
-          "Saat malam hari",
           "Saat pagi hari",
-          "Saat hujan lebat"
+          "Saat hujan lebat",
+          "Saat malam hari"
         ],
         "kunci": "Saat pagi hari",
         "hint": "Morning berarti pagi.",
@@ -183,8 +183,8 @@
       {
         "tanya": "Mahkota emas Pangeran Surya berwarna kuning keemasan. Apa bahasa Inggris untuk emas?",
         "opsi": [
-          "Tree",
           "Milk",
+          "Tree",
           "Gold"
         ],
         "kunci": "Gold",
@@ -212,8 +212,8 @@
         "tanya": "Penjelajah langit menunjuk langit biru cerah dan berkata 'Sky'. Apa arti 'Sky'?",
         "opsi": [
           "Tanah",
-          "Langit",
-          "Laut"
+          "Laut",
+          "Langit"
         ],
         "kunci": "Langit",
         "hint": "Tempat awan, matahari, dan bintang berada di atas kita.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Ibu menjemur baju basah di halaman yang terkena sinar matahari. Lama-lama baju basah menjadi apa?",
         "opsi": [
+          "Makin basah",
           "Kering",
-          "Membeku",
-          "Makin basah"
+          "Membeku"
         ],
         "kunci": "Kering",
         "hint": "Panas matahari membuat air pada baju menguap ke udara.",
@@ -258,9 +258,9 @@
       {
         "tanya": "Benda manakah yang bisa memantulkan wajah Koko saat Koko bercermin di menara?",
         "opsi": [
-          "Batu bata",
           "Cermin kaca",
-          "Kain handuk"
+          "Kain handuk",
+          "Batu bata"
         ],
         "kunci": "Cermin kaca",
         "hint": "Benda mengilap yang biasa ada di kamar untuk merapikan rambut.",
@@ -287,8 +287,8 @@
         "tanya": "Ketika hujan mulai reda dan matahari bersinar lagi, lengkungan warna-warni indah kadang muncul di langit. Apa namanya?",
         "opsi": [
           "Pelangi",
-          "Kabut",
-          "Awan gelap"
+          "Awan gelap",
+          "Kabut"
         ],
         "kunci": "Pelangi",
         "hint": "Warnanya merah, jingga, kuning, hijau, biru, nila, ungu.",
@@ -307,7 +307,7 @@
         "opsi": [
           "Berteriak sampai teman menangis",
           "Berbicara baik-baik lalu bergantian main keduanya",
-          "Merusak gambar milik teman"
+          "Mengambil mainan tanpa izin"
         ],
         "kunci": "Berbicara baik-baik lalu bergantian main keduanya",
         "hint": "Dengan bergantian, semua anak bisa menikmati permainan kesukaannya.",
@@ -319,9 +319,9 @@
       {
         "tanya": "Koko diberi 2 kue madu untuk dimakan berdua bersama Suri. Bagaimana cara membaginya dengan adil?",
         "opsi": [
-          "Membuang kue ke taman",
+          "Koko 1 kue dan Suri 1 kue",
           "Koko ambil 2 kue semuanya",
-          "Koko 1 kue dan Suri 1 kue"
+          "Membuang kue ke taman"
         ],
         "kunci": "Koko 1 kue dan Suri 1 kue",
         "hint": "Adil berarti masing-masing mendapat bagian yang sama.",
@@ -333,8 +333,8 @@
       {
         "tanya": "Saat keluar dari kamar siang hari yang sudah terang benderang, apa yang sebaiknya dilakukan pada lampu kamar?",
         "opsi": [
-          "Mematikan lampu agar hemat listrik",
           "Menyalakan semua lampu di rumah",
+          "Mematikan lampu agar hemat listrik",
           "Membiarkan lampu menyala terus"
         ],
         "kunci": "Mematikan lampu agar hemat listrik",
@@ -347,11 +347,11 @@
       {
         "tanya": "Teman Koko sedang bercerita di depan kelas kecil Istana Senja. Apa sikap pendengar yang sopan?",
         "opsi": [
-          "Menutup telinga sambil berteriak",
-          "Duduk tenang dan mendengarkan sampai selesai",
-          "Berjalan keluar ruangan"
+          "Duduk tenang",
+          "Berjalan keluar ruangan",
+          "Menutup telinga sambil berteriak"
         ],
-        "kunci": "Duduk tenang dan mendengarkan sampai selesai",
+        "kunci": "Duduk tenang",
         "hint": "Kita juga ingin didengarkan saat giliran kita bercerita.",
         "langkah": [
           "Mendengarkan dengan tenang menunjukkan rasa hormat kepada teman.",

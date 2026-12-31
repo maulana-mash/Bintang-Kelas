@@ -7,7 +7,8 @@
         "opsi": [
           "40 ml",
           "80 ml",
-          "100 ml"
+          "100 ml",
+          "120 ml"
         ],
         "kunci": "80 ml",
         "hint": "Jumlah rasio = 4 + 1 + 95 = 100 bagian; gula mendapat 4/100.",
@@ -21,7 +22,8 @@
         "opsi": [
           "4 °C",
           "10 °C",
-          "12 °C"
+          "12 °C",
+          "14 °C"
         ],
         "kunci": "12 °C",
         "hint": "Hitung selisih antara 8 dan −4 pada garis bilangan.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Seorang pelari muda menempuh 2,4 km dalam 15 menit saat uji kebugaran. Berapa kecepatan rata-ratanya dalam km/jam?",
         "opsi": [
-          "9,6 km/jam",
           "7,2 km/jam",
-          "12 km/jam"
+          "9,6 km/jam",
+          "12 km/jam",
+          "14,4 km/jam"
         ],
         "kunci": "9,6 km/jam",
         "hint": "15 menit = 1/4 jam, jadi kecepatan = jarak ÷ (1/4) = jarak × 4.",
@@ -47,9 +50,10 @@
       {
         "tanya": "Dugi mencatat kebutuhan kalori harian anak usia SMP sekitar 2.100 kkal. Jika sarapan menyumbang 25%, berapa kkal dari sarapan?",
         "opsi": [
-          "420 kkal",
+          "725 kkal",
+          "625 kkal",
           "525 kkal",
-          "625 kkal"
+          "420 kkal"
         ],
         "kunci": "525 kkal",
         "hint": "25% sama dengan 1/4 dari 2.100.",
@@ -61,8 +65,9 @@
       {
         "tanya": "Tiga jenis paket vitamin A, B, dan C dibeli dengan persamaan 2x + 15.000 = 55.000 (x adalah harga 1 paket A). Berapa nilai x?",
         "opsi": [
-          "Rp25.000",
+          "Rp40.000",
           "Rp35.000",
+          "Rp25.000",
           "Rp20.000"
         ],
         "kunci": "Rp20.000",
@@ -80,11 +85,12 @@
       {
         "tanya": "Dalam teks laporan hasil observasi tentang apotek hidup sekolah, bagian yang menjelaskan definisi umum tanaman obat disebut apa?",
         "opsi": [
-          "Definisi umum (pernyataan umum)",
+          "Definisi umum",
+          "Orientasi dongeng",
           "Resolusi konflik",
-          "Orientasi dongeng"
+          "Judul percobaan"
         ],
-        "kunci": "Definisi umum (pernyataan umum)",
+        "kunci": "Definisi umum",
         "hint": "Struktur teks LHO dimulai dari pengenalan objek secara umum.",
         "langkah": [
           "Definisi umum memuat pengertian dan pengelompokan objek yang diamati.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Bacalah teks prosedur: '1) Ukur denyut nadi di pergelangan tangan dengan dua jari. 2) Hitung selama 30 detik. 3) Kalikan dua.' Mengapa tidak memakai ibu jari?",
         "opsi": [
-          "Ibu jari terlalu pendek untuk menyentuh kulit",
-          "Ibu jari memiliki denyut sendiri yang dapat mengganggu hasil",
-          "Ibu jari tidak punya saraf peraba"
+          "Ibu jari tidak punya saraf peraba",
+          "Karena bolu tidak butuh uap panas",
+          "Ibu jari memiliki denyut sendiri",
+          "Ibu jari terlalu pendek untuk menyentuh kulit"
         ],
-        "kunci": "Ibu jari memiliki denyut sendiri yang dapat mengganggu hasil",
+        "kunci": "Ibu jari memiliki denyut sendiri",
         "hint": "Pada teks prosedur kesehatan, ketepatan teknik mencegah kesalahan ukur.",
         "langkah": [
           "Denyut pada ibu jari bisa rancu dengan denyut pergelangan tangan.",
@@ -109,10 +116,11 @@
         "tanya": "Kalimat mana yang merupakan fakta (bukan opini) dalam artikel kesehatan remaja?",
         "opsi": [
           "Minum jus alpukat terasa paling lezat di dunia.",
+          "Denyut nadi istirahat rata-rata remaja berada.",
           "Olahraga lari jauh lebih membosankan daripada bersepeda.",
-          "Denyut nadi istirahat rata-rata remaja berada di kisaran 60–100 kali per menit."
+          "Salam rindu dari seluruh awak kapal Layar Ungu."
         ],
-        "kunci": "Denyut nadi istirahat rata-rata remaja berada di kisaran 60–100 kali per menit.",
+        "kunci": "Denyut nadi istirahat rata-rata remaja berada.",
         "hint": "Fakta dapat dibuktikan dan diukur secara objektif.",
         "langkah": [
           "Kisaran 60–100 BPM adalah data medis terukur, bukan penilaian selera.",
@@ -124,6 +132,7 @@
         "opsi": [
           "Catatan rekam medis disimpan di lemari arsip klinik.",
           "Catatan rekam medis di simpan dilemari arsip klinik.",
+          "Peta bintang di simpan didalam laci ruang kendali.",
           "Catatan rekam medis disimpan dilemari arsip klinik."
         ],
         "kunci": "Catatan rekam medis disimpan di lemari arsip klinik.",
@@ -136,9 +145,10 @@
       {
         "tanya": "Dalam teks deskripsi Ruang Detak Jantung, kalimat 'Cahaya matahari pagi menembus tirai putih dan menghangatkan sudut baca' memanfaatkan citraan apa?",
         "opsi": [
+          "Tengah malam gulita",
           "Pengecapan dan penciuman",
-          "Penglihatan dan perabaan",
-          "Pendengaran saja"
+          "Pendengaran saja",
+          "Penglihatan dan perabaan"
         ],
         "kunci": "Penglihatan dan perabaan",
         "hint": "Perhatikan kata 'menembus tirai putih' (mata) dan 'menghangatkan' (kulit).",
@@ -155,9 +165,10 @@
       {
         "tanya": "Read the notice: 'Students must bring a reusable water bottle to reduce plastic waste and stay hydrated.' What are the two goals?",
         "opsi": [
-          "Membeli lebih banyak botol sekali pakai",
+          "Mengurangi sampah plastik dan menjaga tubuh terhidrasi",
           "Menghindari minum air di sekolah",
-          "Mengurangi sampah plastik dan menjaga tubuh terhidrasi"
+          "Membeli lebih banyak botol sekali pakai",
+          "Rasa haus selalu muncul sebelum belajar dimulai"
         ],
         "kunci": "Mengurangi sampah plastik dan menjaga tubuh terhidrasi",
         "hint": "Look at the phrases 'reduce plastic waste' and 'stay hydrated'.",
@@ -169,9 +180,10 @@
       {
         "tanya": "Choose the correct instruction in a health leaflet: '___ your hands with soap for at least 20 seconds.'",
         "opsi": [
-          "Rub",
           "Rubbing",
-          "Rubbed"
+          "Rubs",
+          "Rubbed",
+          "Rub"
         ],
         "kunci": "Rub",
         "hint": "Imperative instructions begin with the base form of the verb.",
@@ -183,8 +195,9 @@
       {
         "tanya": "What does the underlined word mean? 'Regular exercise helps improve stamina and prevent fatigue.' (fatigue)",
         "opsi": [
-          "Kegembiraan",
           "Kelelahan",
+          "Kegembiraan",
+          "Membeku",
           "Ketinggian"
         ],
         "kunci": "Kelelahan",
@@ -197,8 +210,9 @@
       {
         "tanya": "Complete the sentence: 'If you sleep less than six hours, you ___ feel unfocused in class.'",
         "opsi": [
-          "were",
+          "for",
           "did",
+          "were",
           "will"
         ],
         "kunci": "will",
@@ -212,6 +226,7 @@
         "tanya": "Read the schedule: 'Clinic hours: Mon–Fri 07.30–14.00, Sat 08.00–11.30, Sun Closed.' Can a student visit on Saturday at 10.00?",
         "opsi": [
           "Ya, karena hari Sabtu buka sampai 11.30",
+          "Air dingin yang membeku di dalam oven",
           "Tidak, karena hari Sabtu tutup",
           "Ya, karena buka 24 jam penuh"
         ],
@@ -231,8 +246,9 @@
         "tanya": "Satuan baku internasional (SI) yang digunakan untuk mengukur suhu tubuh di laboratorium adalah apa?",
         "opsi": [
           "Kilogram",
-          "Kelvin",
-          "Meter"
+          "Meter",
+          "Metamorfosis",
+          "Kelvin"
         ],
         "kunci": "Kelvin",
         "hint": "Di klinik sering dipakai Celsius, tetapi satuan SI suhu adalah skala mutlak.",
@@ -244,9 +260,10 @@
       {
         "tanya": "Sel merupakan unit struktural dan fungsional terkecil makhluk hidup. Organel sel yang menghasilkan energi dari glukosa dan oksigen adalah apa?",
         "opsi": [
-          "Dinding sel",
           "Kloroplas",
-          "Mitokondria"
+          "Mitokondria",
+          "Membran sel",
+          "Dinding sel"
         ],
         "kunci": "Mitokondria",
         "hint": "Organel ini sering dijuluki pembangkit energi sel.",
@@ -259,8 +276,9 @@
         "tanya": "Urutan tingkat organisasi kehidupan pada tubuh manusia dari yang paling sederhana ke paling kompleks adalah apa?",
         "opsi": [
           "Sel → jaringan → organ → sistem organ → organisme",
-          "Organ → sel → jaringan → organisme → sistem organ",
-          "Jaringan → sistem organ → sel → organ → organisme"
+          "Jaringan → sistem organ → sel → organ → organisme",
+          "Larutan baking soda → air murni → air jeruk nipis",
+          "Organ → sel → jaringan → organisme → sistem organ"
         ],
         "kunci": "Sel → jaringan → organ → sistem organ → organisme",
         "hint": "Mulai dari unit terkecil (sel) hingga satu tubuh utuh.",
@@ -272,11 +290,12 @@
       {
         "tanya": "Perbedaan utama antara bakteri patogen dan virus dalam dunia kesehatan adalah apa?",
         "opsi": [
-          "Virus jauh lebih besar daripada sel manusia",
-          "Bakteri adalah sel hidup mandiri, sedangkan virus butuh sel inang untuk berkembang biak",
-          "Bakteri tidak memiliki materi genetik sama sekali"
+          "Bakteri adalah sel hidup mandiri",
+          "Bakteri tidak memiliki materi genetik sama sekali",
+          "Modern tidak memerlukan ilmu biologi",
+          "Virus jauh lebih besar daripada sel manusia"
         ],
-        "kunci": "Bakteri adalah sel hidup mandiri, sedangkan virus butuh sel inang untuk berkembang biak",
+        "kunci": "Bakteri adalah sel hidup mandiri",
         "hint": "Ingat struktur seluler bakteri vs sifat parasit obligat virus.",
         "langkah": [
           "Bakteri merupakan organisme uniseluler prokariotik; virus bukan sel utuh dan bergantung pada inang.",
@@ -286,9 +305,10 @@
       {
         "tanya": "Pengukuran suhu badan anak menunjukkan 37 °C. Jika dinyatakan dalam skala Kelvin (pembulatan 273), berapakah nilainya?",
         "opsi": [
-          "236 K",
           "300 K",
-          "310 K"
+          "310 K",
+          "320 K",
+          "330 K"
         ],
         "kunci": "310 K",
         "hint": "Tambahkan 273 pada suhu dalam derajat Celsius.",
@@ -305,8 +325,9 @@
       {
         "tanya": "Dalam kegiatan PMR (Palang Merah Remaja) di SMP, siswa dari berbagai agama dan suku bekerja sama menangani pos P3K upacara. Nilai apa yang menonjol?",
         "opsi": [
-          "Toleransi dan gotong royong kemanusiaan",
           "Diskriminasi antaranggota",
+          "Toleransi dan gotong royong kemanusiaan",
+          "Kegiatan tanpa manfaat sosial",
           "Sikap menang sendiri"
         ],
         "kunci": "Toleransi dan gotong royong kemanusiaan",
@@ -319,11 +340,12 @@
       {
         "tanya": "Mengapa seorang petugas UKS siswa wajib menjaga kerahasiaan data keluhan kesehatan temannya?",
         "opsi": [
+          "Menghormati hak privasi",
+          "Supaya guru tidak tahu apa pun",
           "Agar buku catatan tetap kosong",
-          "Menghormati hak privasi dan mencegah perundungan",
-          "Supaya guru tidak tahu apa pun"
+          "Membuat undang-undang APBN"
         ],
-        "kunci": "Menghormati hak privasi dan mencegah perundungan",
+        "kunci": "Menghormati hak privasi",
         "hint": "Data kesehatan bersifat pribadi dan sensitif.",
         "langkah": [
           "Menjaga kerahasiaan pasien (kecuali kepada guru/medis berwenang) membangun rasa aman dan etika.",
@@ -333,9 +355,10 @@
       {
         "tanya": "Ketika terjadi wabah flu di sekolah, norma kepatuhan apa yang mencerminkan tanggung jawab warga sekolah?",
         "opsi": [
-          "Tetap memaksakan bermain berdesakan tanpa masker",
           "Menyembunyikan gejala agar tetap jajan di kantin",
-          "Memakai masker, mencuci tangan, dan istirahat di rumah jika demam"
+          "Membuat aturan rumit yang tidak bisa dijalankan kantin",
+          "Memakai masker, mencuci tangan, dan istirahat di rumah jika demam",
+          "Tetap memaksakan bermain berdesakan tanpa masker"
         ],
         "kunci": "Memakai masker, mencuci tangan, dan istirahat di rumah jika demam",
         "hint": "Kepentingan keselamatan bersama harus diutamakan.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Saat merumuskan tata tertib kantin sehat di OSIS, mengapa pendapat pedagang kantin juga harus didengar?",
         "opsi": [
-          "Mencapai kesepakatan adil yang dapat dijalankan bersama",
           "Supaya pedagang tidak boleh berjualan lagi",
-          "Hanya untuk memperlama rapat"
+          "Hanya untuk memperlama rapat",
+          "Mencapai kesepakatan adil",
+          "Pengumuman papan mading"
         ],
-        "kunci": "Mencapai kesepakatan adil yang dapat dijalankan bersama",
+        "kunci": "Mencapai kesepakatan adil",
         "hint": "Musyawarah yang adil menghargai semua pihak terdampak.",
         "langkah": [
           "Mendengar masukan pedagang menghasilkan solusi menu sehat yang tetap terjangkau.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Hak atas lingkungan bersih dan sehat tercantum dalam konstitusi kita. Bentuk nyata peran pelajar SMP untuk menjaganya adalah apa?",
         "opsi": [
+          "Mengurangi sampah sekali pakai",
           "Menunggu pemerintah saja tanpa berbuat apa-apa",
-          "Mengurangi sampah sekali pakai dan memilah sampah sekolah",
-          "Membuang sampah di luar pagar sekolah"
+          "Membuang sampah di luar pagar sekolah",
+          "Menolak kerja sama lintas profesi"
         ],
-        "kunci": "Mengurangi sampah sekali pakai dan memilah sampah sekolah",
+        "kunci": "Mengurangi sampah sekali pakai",
         "hint": "Pelajar ikut memikul tanggung jawab menjaga lingkungan sehari-hari.",
         "langkah": [
           "Aksi kecil konsisten di sekolah memberi dampak besar bagi kesehatan lingkungan.",

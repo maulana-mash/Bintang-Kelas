@@ -5,9 +5,10 @@
       {
         "tanya": "Di Kincir Emas, satu karung beras memiliki bruto 50 kg dan neto 49 kg. Berapa persen tara (berat karung) terhadap bruto tersebut?",
         "opsi": [
-          "1%",
+          "5%",
+          "4%",
           "2%",
-          "4%"
+          "1%"
         ],
         "kunci": "2%",
         "hint": "Tara = 50 - 49 = 1 kg; persentase tara = (1 : 50) x 100%.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Petani Koko membeli 20 kg jeruk seharga Rp300.000 lalu menjual semuanya seharga Rp18.000/kg. Berapa persen keuntungan Koko?",
         "opsi": [
-          "25%",
           "15%",
-          "20%"
+          "20%",
+          "25%",
+          "30%"
         ],
         "kunci": "20%",
         "hint": "Total jual = 20 x 18.000 = Rp360.000; untung = Rp60.000; bagi 60.000 dengan modal 300.000.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Untuk menyiram 4 petak kebun dibutuhkan 60 liter air. Dengan perbandingan senilai, berapa liter air yang dibutuhkan untuk menyiram 10 petak kebun seukuran?",
         "opsi": [
+          "270 liter",
+          "240 liter",
           "150 liter",
-          "120 liter",
-          "240 liter"
+          "120 liter"
         ],
         "kunci": "150 liter",
         "hint": "Cari kebutuhan 1 petak (60 : 4 = 15 liter), lalu kalikan dengan 10 petak.",
@@ -47,9 +50,10 @@
       {
         "tanya": "Harga 3 kg apel dan 1 kg jeruk adalah Rp65.000. Jika harga 1 kg jeruk Rp20.000 dan harga 1 kg apel dimisalkan x, berapa nilai x?",
         "opsi": [
-          "Rp18.000",
+          "Rp12.000",
           "Rp15.000",
-          "Rp12.000"
+          "Rp18.000",
+          "Rp21.000"
         ],
         "kunci": "Rp15.000",
         "hint": "Selesaikan persamaan linear 3x + 20.000 = 65.000.",
@@ -61,9 +65,10 @@
       {
         "tanya": "Hasil penyederhanaan bentuk aljabar luas petak kebun 2(3m + 4n) - (m - 2n) adalah apa?",
         "opsi": [
-          "7m + 6n",
+          "5m + 10n",
           "5m + 6n",
-          "5m + 10n"
+          "7m + 6n",
+          "3a + 6b"
         ],
         "kunci": "5m + 10n",
         "hint": "Jabarkan menjadi 6m + 8n - m + 2n, ingat tanda minus bertemu minus (-(-2n)) menjadi +2n.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Bacalah teks prosedur kebun Pohon Pendongeng: 'Siapkan pot berlubang, isi campuran tanah dan kompos 1:1, lalu siram secukupnya.' Mengapa pot dianjurkan memiliki lubang di bagian bawah?",
         "opsi": [
-          "Agar kelebihan air siraman dapat keluar sehingga akar tidak busuk",
+          "Sebagai hiasan saja",
+          "Agar kelebihan air siraman dapat keluar",
           "Agar tanah keluar seluruhnya saat disiram",
-          "Sebagai hiasan saja"
+          "Agar cerita terasa menegangkan"
         ],
-        "kunci": "Agar kelebihan air siraman dapat keluar sehingga akar tidak busuk",
+        "kunci": "Agar kelebihan air siraman dapat keluar",
         "hint": "Memahami alasan tersirat di balik bahan pada teks prosedur membuat praktik berhasil.",
         "langkah": [
           "Lubang drainase pot menjaga kelembapan tanah seimbang tanpa tergenang air.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Pada sebuah berita panen raya tertulis judul: 'Panen Raya Padi Organik Meningkat 18 Persen Tahun Ini'. Mengapa wartawan perlu menuliskan sumber data kenaikan panen di tubuh berita?",
         "opsi": [
+          "Agar kebenaran angka dapat diverifikasi",
+          "Agar berita berubah menjadi puisi",
           "Agar pembaca sulit membaca angka",
-          "Agar kebenaran angka dapat diverifikasi dan berita bebas dari klaim tak berdasar",
-          "Agar berita berubah menjadi puisi"
+          "Agar berita tidak perlu isi paragraf"
         ],
-        "kunci": "Agar kebenaran angka dapat diverifikasi dan berita bebas dari klaim tak berdasar",
+        "kunci": "Agar kebenaran angka dapat diverifikasi",
         "hint": "Akurasi dan sumber data resmi adalah syarat utama jurnalisme faktual.",
         "langkah": [
           "Mencantumkan sumber seperti Dinas Pertanian atau BPS menjaga kredibilitas berita.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Bacalah gurindam bertema pertanian: 'Jika tanah dijaga suburnya, / Kelak melimpah hasil panennya.' Pesan moral yang terkandung dalam gurindam itu adalah apa?",
         "opsi": [
+          "Menyembunyikan dampak kesehatan",
           "Panen terjadi tanpa menanam",
-          "Tanah tidak perlu dirawat agar subur",
-          "Merawat kesuburan tanah secara telaten akan membuahkan hasil panen melimpah"
+          "Merawat kesuburan tanah",
+          "Tanah tidak perlu dirawat agar subur"
         ],
-        "kunci": "Merawat kesuburan tanah secara telaten akan membuahkan hasil panen melimpah",
+        "kunci": "Merawat kesuburan tanah",
         "hint": "Hubungan sebab-akibat antara merawat tanah (baris 1) dan hasil panen (baris 2).",
         "langkah": [
           "Gurindam menyajikan nasihat sebab-akibat secara padat dan indah.",
@@ -122,9 +130,10 @@
       {
         "tanya": "Di teks LHO tentang tanaman padi tertulis: 'Padi (Oryza sativa) adalah tanaman pangan utama masyarakat Indonesia yang termasuk famili rumput-rumputan.' Penggunaan kata 'adalah' menandai kalimat apa?",
         "opsi": [
+          "Kalimat seru",
           "Kalimat definisi",
-          "Kalimat perintah",
-          "Kalimat seru"
+          "Kata ganti orang",
+          "Kalimat perintah"
         ],
         "kunci": "Kalimat definisi",
         "hint": "Kalimat yang menjelaskan pengertian suatu objek pada bagian pernyataan umum teks LHO.",
@@ -137,8 +146,9 @@
         "tanya": "Manakah kalimat surat pribadi Koko kepada sepupunya di desa tentang liburan panen yang memakai sapaan akrab dan ejaan benar?",
         "opsi": [
           "Dengan hormat, kami mengundang Dimas untuk hadir di rapat kebun.",
-          "Halo Dimas, bagaimana kabar kebun apel di desa minggu ini?",
-          "halo dimas bagaimana kabar kebun apel didesa minggu ini"
+          "Hai Pak Kepala, boleh dong kapal kami parkir sebentar besok ya!",
+          "halo dimas bagaimana kabar kebun apel didesa minggu ini",
+          "Halo Dimas, bagaimana kabar kebun apel di desa minggu ini?"
         ],
         "kunci": "Halo Dimas, bagaimana kabar kebun apel di desa minggu ini?",
         "hint": "Surat pribadi memakai salam akrab namun tetap memperhatikan huruf kapital, tanda koma, dan tanda tanya.",
@@ -155,11 +165,12 @@
       {
         "tanya": "Read Koko's shop description at Rainbow Market: 'Our fruit stall is clean and colorful. We arrange fresh mangoes, papayas, and melons neatly on wooden shelves.' How are the fruits arranged?",
         "opsi": [
-          "Inside locked metal drums",
+          "Lost it on the bus",
+          "Neatly on wooden shelves",
           "On the wet ground",
-          "Neatly on wooden shelves (rapi di rak kayu)"
+          "Inside locked metal drums"
         ],
-        "kunci": "Neatly on wooden shelves (rapi di rak kayu)",
+        "kunci": "Neatly on wooden shelves",
         "hint": "Cari keterangan cara dan tempat pada kalimat kedua.",
         "langkah": [
           "Neatly = dengan rapi, wooden shelves = rak kayu.",
@@ -171,6 +182,7 @@
         "opsi": [
           "cut",
           "cuts",
+          "open",
           "cutting"
         ],
         "kunci": "cut",
@@ -184,8 +196,9 @@
         "tanya": "A customer asks Pipi at the market, 'How often do you harvest fresh tomatoes from the greenhouse?' Choose the best frequency answer.",
         "opsi": [
           "We harvested yesterday morning.",
-          "We harvest them three times a week.",
-          "They are red and round."
+          "They are red and round.",
+          "It come from the highlands of Papua.",
+          "We harvest them three times a week."
         ],
         "kunci": "We harvest them three times a week.",
         "hint": "'How often' menanyakan frekuensi kegiatan rutin.",
@@ -198,10 +211,11 @@
         "tanya": "Read the market notice: 'BRING YOUR OWN REUSABLE BAG AND GET RP1.000 DISCOUNT.' What is the main purpose of this notice?",
         "opsi": [
           "To close the market early",
-          "To sell more plastic bags",
-          "To encourage shoppers to reduce single-use plastic bags"
+          "To encourage shoppers",
+          "To tell a funny past story",
+          "To sell more plastic bags"
         ],
-        "kunci": "To encourage shoppers to reduce single-use plastic bags",
+        "kunci": "To encourage shoppers",
         "hint": "'Reusable bag' adalah tas belanja pakai ulang yang ramah lingkungan.",
         "langkah": [
           "Memberi potongan Rp1.000 mendorong pembeli membawa tas kain sendiri.",
@@ -211,9 +225,10 @@
       {
         "tanya": "Complete the sentence about greenhouse care: 'Koko ... forgets to check the morning dew on the seedlings.' (tidak pernah)",
         "opsi": [
+          "seldom",
+          "often",
           "never",
-          "always",
-          "often"
+          "always"
         ],
         "kunci": "never",
         "hint": "Adverb of frequency bahasa Inggris yang berarti 0% (tidak pernah).",
@@ -230,11 +245,12 @@
       {
         "tanya": "Di Rumah Embun, Koko mempelajari perubahan zat: buah apel yang dikupas berubah kecokelatan di udara dan daun gugur membusuk menjadi kompos. Kedua proses tersebut termasuk perubahan apa?",
         "opsi": [
-          "Perubahan fisika sementara",
-          "Perubahan kimia karena terbentuk zat baru yang tidak kembali ke bentuk awal",
-          "Perubahan bentuk wujud es"
+          "Perkecambahan hipogeal",
+          "Perubahan bentuk wujud es",
+          "Perubahan kimia",
+          "Perubahan fisika sementara"
         ],
-        "kunci": "Perubahan kimia karena terbentuk zat baru yang tidak kembali ke bentuk awal",
+        "kunci": "Perubahan kimia",
         "hint": "Ciri perubahan kimia meliputi perubahan warna permanen, bau baru, timbul gas, atau pembusukan.",
         "langkah": [
           "Pencokelatan apel (oksidasi enzimatis) dan pembusukan kompos melibatkan reaksi kimia menghasilkan zat baru.",
@@ -244,11 +260,12 @@
       {
         "tanya": "Dalam klasifikasi 5 kingdom, jamur merang dan jamur tiram yang dibudidayakan petani tidak masuk kingdom Plantae (tumbuhan) melainkan kingdom Fungi. Apa alasan utamanya?",
         "opsi": [
-          "Jamur selalu hidup di dasar samudra",
+          "Agar pengamatan dilakukan secara acak",
           "Jamur dapat berlari cepat di kebun",
-          "Jamur tidak memiliki klorofil sehingga tidak dapat berfotosintesis sendiri"
+          "Jamur selalu hidup di dasar samudra",
+          "Jamur tidak memiliki klorofil"
         ],
-        "kunci": "Jamur tidak memiliki klorofil sehingga tidak dapat berfotosintesis sendiri",
+        "kunci": "Jamur tidak memiliki klorofil",
         "hint": "Tumbuhan bersifat autotrof berklorofil, sedangkan jamur menyerap zat organik dari lingkungan (heterotrof).",
         "langkah": [
           "Kingdom Fungi bersifat eukariotik, berdinding sel kitin, dan heterotrof (saprofit atau parasit).",
@@ -258,11 +275,12 @@
       {
         "tanya": "Di lahan pertanian, bakteri Rhizobium hidup di bintil akar tanaman kacang-kacangan: bakteri mengikat nitrogen udara untuk tanaman, sementara bakteri mendapat makanan dari akar. Hubungan ini adalah apa?",
         "opsi": [
-          "Simbiosis mutualisme yang menyuburkan tanah pertanian",
-          "Simbiosis parasitisme yang mematikan kacang",
-          "Predasi antarhewan"
+          "Kompetisi",
+          "Simbiosis mutualisme",
+          "Predasi antarhewan",
+          "Simbiosis parasitisme yang mematikan kacang"
         ],
-        "kunci": "Simbiosis mutualisme yang menyuburkan tanah pertanian",
+        "kunci": "Simbiosis mutualisme",
         "hint": "Kedua organisme (bakteri dan tanaman polong-polongan) sama-sama diuntungkan.",
         "langkah": [
           "Fiksasi nitrogen oleh Rhizobium menambah unsur hara nitrogen alami di tanah.",
@@ -272,11 +290,12 @@
       {
         "tanya": "Ketika petani menggunakan pupuk kimia sintetis secara berlebihan, sisa pupuk yang terbawa air hujan ke sungai memicu ledakan ganggang (eutrofikasi). Apa dampak eutrofikasi bagi ikan di sungai?",
         "opsi": [
+          "Kadar oksigen terlarut di air menurun drastis",
           "Air sungai menjadi makin jernih dan kaya oksigen",
-          "Kadar oksigen terlarut di air menurun drastis sehingga banyak ikan mati",
+          "Mempertebal cangkang kerang secara instan",
           "Ikan berubah menjadi tumbuhan"
         ],
-        "kunci": "Kadar oksigen terlarut di air menurun drastis sehingga banyak ikan mati",
+        "kunci": "Kadar oksigen terlarut di air menurun drastis",
         "hint": "Ganggang menutupi permukaan air menghalangi cahaya dan pembusukannya menguras oksigen air.",
         "langkah": [
           "Eutrofikasi merusak keseimbangan ekosistem perairan akibat kelebihan unsur hara (fosfat dan nitrat).",
@@ -287,11 +306,12 @@
         "tanya": "Untuk mengukur luas sebidang lahan kebun dan kecepatan aliran air irigasi, kedua besaran tersebut dalam fisika termasuk kelompok besaran apa?",
         "opsi": [
           "Besaran tidak terukur",
+          "Sublimasi padat",
           "Besaran pokok SI",
-          "Besaran turunan karena diturunkan dari besaran pokok"
+          "Besaran turunan"
         ],
-        "kunci": "Besaran turunan karena diturunkan dari besaran pokok",
-        "hint": "Luas (m2) diturunkan dari panjang x panjang; kecepatan (m/s) dari panjang dibagi waktu.",
+        "kunci": "Besaran turunan",
+        "hint": "Luas (m²) diturunkan dari panjang x panjang; kecepatan (m/s) dari panjang dibagi waktu.",
         "langkah": [
           "Besaran turunan tersusun dari kombinasi dua atau lebih besaran pokok.",
           "Contoh lain: volume, massa jenis, gaya, dan energi."
@@ -305,11 +325,12 @@
       {
         "tanya": "Koperasi petani di desa pertanian merupakan wujud kerja sama bidang ekonomi sesuai Pasal 33 ayat (1) UUD 1945. Apa ciri utama usaha bersama berdasar asas kekeluargaan itu?",
         "opsi": [
-          "Keanggotaan sukarela, pengelolaan demokratis oleh anggota, dan hasil dibagi secara adil",
+          "Bidang perlombaan antarnegara",
+          "Keanggotaan sukarela",
           "Dikuasai satu pemilik modal secara mutlak",
           "Menutup keanggotaan bagi petani kecil"
         ],
-        "kunci": "Keanggotaan sukarela, pengelolaan demokratis oleh anggota, dan hasil dibagi secara adil",
+        "kunci": "Keanggotaan sukarela",
         "hint": "Prinsip koperasi menempatkan kesejahteraan seluruh anggota sebagai tujuan bersama.",
         "langkah": [
           "Rapat Anggota Tahunan (RAT) adalah pemegang kekuasaan tertinggi koperasi melalui musyawarah.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Keberagaman daerah agraris (penghasil padi, sayur, kopi) dan daerah pesisir (penghasil ikan, garam) di Indonesia menciptakan ketergantungan positif antarwilayah. Makna persatuan dari kondisi ini adalah apa?",
         "opsi": [
+          "Semua pulau memiliki bentuk tanah identik",
+          "Setiap daerah sebaiknya mengisolasi diri",
           "Daerah pesisir tidak membutuhkan hasil desa pegunungan",
-          "Setiap daerah saling melengkapi kebutuhan pangan sehingga memperkuat kesatuan ekonomi NKRI",
-          "Setiap daerah sebaiknya mengisolasi diri"
+          "Setiap daerah saling melengkapi kebutuhan pangan"
         ],
-        "kunci": "Setiap daerah saling melengkapi kebutuhan pangan sehingga memperkuat kesatuan ekonomi NKRI",
+        "kunci": "Setiap daerah saling melengkapi kebutuhan pangan",
         "hint": "Perdagangan antardaerah menyalurkan hasil bumi pegunungan ke pantai dan hasil laut ke pegunungan.",
         "langkah": [
           "Perbedaan karakteristik sumber daya daerah justru menjadi perekat persatuan ekonomi nasional.",
@@ -335,9 +357,10 @@
         "opsi": [
           "Mengurangi jumlah ternak warga",
           "Membuat kendaraan tidak boleh lewat desa",
-          "Mencegah kecelakaan, menumbuhkan tenggang rasa, dan menjaga kedamaian lingkungan desa"
+          "Mencegah kecelakaan",
+          "Menimbulkan ketakutan antarwarga"
         ],
-        "kunci": "Mencegah kecelakaan, menumbuhkan tenggang rasa, dan menjaga kedamaian lingkungan desa",
+        "kunci": "Mencegah kecelakaan",
         "hint": "Tenggang rasa di ruang publik mencegah konflik antara pengendara dan warga sekitar.",
         "langkah": [
           "Norma kesopanan melengkapi aturan hukum lalu lintas dengan sikap saling menghormati.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Jika di kelas SMP terdapat program kebun hidroponik sekolah yang dikelola bergilir oleh semua kelas, bagaimana cara menjaga keadilan pembagian hasil panen?",
         "opsi": [
-          "Sepakati awal lewat musyawarah OSIS agar hasil dibagi adil atau dipakai kegiatan sosial",
-          "Hanya kelas yang memanen di hari akhir mengambil seluruhnya",
-          "Membiarkan sayuran layu tanpa dipanen"
+          "Membiarkan sayuran layu tanpa dipanen",
+          "Sepakati awal lewat musyawarah OSIS",
+          "Diam saja saat melihat teman dikucilkan",
+          "Hanya kelas yang memanen di hari akhir mengambil seluruhnya"
         ],
-        "kunci": "Sepakati awal lewat musyawarah OSIS agar hasil dibagi adil atau dipakai kegiatan sosial",
+        "kunci": "Sepakati awal lewat musyawarah OSIS",
         "hint": "Kesepakatan transparan mencegah rasa tidak adil antarkelas.",
         "langkah": [
           "Musyawarah di awal program melatih tata kelola organisasi yang adil dan terbuka.",
@@ -362,10 +386,11 @@
         "tanya": "Menghargai jerih payah petani, buruh tani, dan pedagang pasar tradisional tanpa memandang rendah profesi mereka merupakan pengamalan nilai Pancasila yang mana?",
         "opsi": [
           "Sikap membedakan status sosial",
-          "Sila kedua (kemanusiaan) dan sila kelima (keadilan sosial)",
-          "Sikap konsumtif berlebihan"
+          "Sikap konsumtif berlebihan",
+          "Sikap pilih kasih antarkelas",
+          "Sila kedua dan sila kelima"
         ],
-        "kunci": "Sila kedua (kemanusiaan) dan sila kelima (keadilan sosial)",
+        "kunci": "Sila kedua dan sila kelima",
         "hint": "Setiap pekerjaan halal memiliki martabat mulia dan berjasa bagi ketahanan pangan bangsa.",
         "langkah": [
           "Tanpa petani, masyarakat perkotaan tidak akan memperoleh bahan pangan pokok setiap hari.",

@@ -20,8 +20,8 @@
         "tanya": "Tersedia 85 balok salju di halaman es. Sebanyak 37 balok sudah dipasang pada dinding igloo. Berapa balok salju yang masih tersisa?",
         "opsi": [
           "46 balok",
-          "52 balok",
-          "48 balok"
+          "48 balok",
+          "52 balok"
         ],
         "kunci": "48 balok",
         "hint": "Lakukan pengurangan bersusun 85 - 37 dengan meminjam 1 puluhan.",
@@ -61,9 +61,9 @@
       {
         "tanya": "Tim es membuat 63 balok salju lalu menyimpannya sama banyak pada 9 kereta luncur. Jika 2 kereta luncur ditarik ke utara, berapa balok yang dibawa ke utara?",
         "opsi": [
-          "18 balok",
           "12 balok",
-          "14 balok"
+          "14 balok",
+          "18 balok"
         ],
         "kunci": "14 balok",
         "hint": "Cari isi satu kereta luncur dulu dengan 63 : 9, lalu kalikan 2.",
@@ -80,9 +80,9 @@
       {
         "tanya": "Di perpustakaan salju, Koko membaca kalimat: 'Udara kutub sangat dingin sehingga tim memakai jaket tebal.' Sinonim atau persamaan kata tebal pada pakaian adalah apa?",
         "opsi": [
-          "Lapisan rapat dan padat",
+          "Tipis",
           "Tembus",
-          "Tipis"
+          "Lapisan rapat dan padat"
         ],
         "kunci": "Lapisan rapat dan padat",
         "hint": "Pakaian tebal dibuat berlapis rapat supaya menahan angin dingin.",
@@ -94,8 +94,8 @@
       {
         "tanya": "Bacalah pesan di rak es: 'Simpan senter cadangan di tas depan!' Kalimat tersebut termasuk kalimat apa?",
         "opsi": [
-          "Kalimat tanya",
           "Kalimat perintah",
+          "Kalimat tanya",
           "Kalimat berita"
         ],
         "kunci": "Kalimat perintah",
@@ -108,9 +108,9 @@
       {
         "tanya": "Koko merapikan kata berimbuhan di catatan ekspedisi. Kata dasar dari kata 'membeku' adalah apa?",
         "opsi": [
+          "Beku",
           "Baku",
-          "Buku",
-          "Beku"
+          "Buku"
         ],
         "kunci": "Beku",
         "hint": "Hilangkan awalan 'mem-' di depan kata tersebut.",
@@ -122,11 +122,11 @@
       {
         "tanya": "Bacalah pengumuman perpustakaan salju: 'Badai salju diperkirakan datang pukul 16.00. Seluruh penjelajah diminta kembali ke igloo sebelum pukul 15.30.' Mengapa mereka harus kembali sebelum 15.30?",
         "opsi": [
-          "Agar sudah aman di dalam igloo sebelum badai datang",
+          "Karena perpustakaan salju tutup sepanjang minggu",
           "Karena lampu igloo rusak",
-          "Karena perpustakaan salju tutup sepanjang minggu"
+          "Agar sudah aman"
         ],
-        "kunci": "Agar sudah aman di dalam igloo sebelum badai datang",
+        "kunci": "Agar sudah aman",
         "hint": "Bandingkan waktu kembali (15.30) dengan waktu badai (16.00).",
         "langkah": [
           "Pukul 15.30 adalah setengah jam sebelum badai pukul 16.00.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Kalimat mana yang menggunakan tanda koma secara tepat untuk merinci perlengkapan salju Koko?",
         "opsi": [
-          "Koko, membawa sarung tangan syal, dan kacamata salju.",
+          "Koko membawa sarung tangan syal dan, kacamata salju.",
           "Koko membawa sarung tangan, syal, dan kacamata salju.",
-          "Koko membawa sarung tangan syal dan, kacamata salju."
+          "Koko, membawa sarung tangan syal, dan kacamata salju."
         ],
         "kunci": "Koko membawa sarung tangan, syal, dan kacamata salju.",
         "hint": "Tanda koma memisahkan setiap benda dalam daftar perincian tiga hal.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Koko passes a radio message to the snow pilot: 'Wear your warm coat.' What item should the pilot wear?",
         "opsi": [
-          "Mantel hangat",
+          "Sandal pantai",
           "Kacamata renang",
-          "Sandal pantai"
+          "Mantel hangat"
         ],
         "kunci": "Mantel hangat",
         "hint": "'Warm' berarti hangat dan 'coat' adalah pakaian luar pelindung dingin.",
@@ -183,9 +183,9 @@
       {
         "tanya": "The pilot asks, 'Where is the penguin?' Koko sees Pinu beside the igloo. Which English answer is correct?",
         "opsi": [
-          "Pinu is twenty years old.",
           "Pinu is beside the igloo.",
-          "Pinu likes warm milk."
+          "Pinu likes warm milk.",
+          "Pinu is twenty years old."
         ],
         "kunci": "Pinu is beside the igloo.",
         "hint": "Pertanyaan 'Where' menanyakan letak atau posisi.",
@@ -197,8 +197,8 @@
       {
         "tanya": "Before taking off, the pilot asks, 'Are you ready, Koko?' How should Koko answer if he is ready?",
         "opsi": [
-          "No, it is snow.",
           "Yes, it is Monday.",
+          "No, it is snow.",
           "Yes, I am ready!"
         ],
         "kunci": "Yes, I am ready!",
@@ -231,8 +231,8 @@
         "tanya": "Di laboratorium es, Koko memasukkan segelas air ke dalam ruang pembeku bersuhu sangat dingin. Air berubah menjadi es batu. Peristiwa itu disebut apa?",
         "opsi": [
           "Menguap",
-          "Membeku",
-          "Menyublim"
+          "Menyublim",
+          "Membeku"
         ],
         "kunci": "Membeku",
         "hint": "Perubahan wujud dari cair menjadi padat karena melepaskan panas.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Koko mengembuskan napas hangat di dekat kaca jendela laboratorium yang dingin, lalu muncul titik-titik air di kaca. Peristiwa ini disebut apa?",
         "opsi": [
-          "Membeku",
           "Mencair",
-          "Mengembun"
+          "Mengembun",
+          "Membeku"
         ],
         "kunci": "Mengembun",
         "hint": "Uap air berwujud gas berubah menjadi titik air cair saat menyentuh permukaan dingin.",
@@ -259,8 +259,8 @@
         "tanya": "Mengapa pinguin seperti Pinu tetap bisa bertahan hidup di lingkungan es yang sangat dingin?",
         "opsi": [
           "Karena tubuhnya memiliki bulu rapat dan lapisan lemak tebal",
-          "Karena pinguin menyalakan api di dalam air",
-          "Karena pinguin tidak pernah menyentuh air laut"
+          "Karena pinguin tidak pernah menyentuh air laut",
+          "Karena pinguin menyalakan api di dalam air"
         ],
         "kunci": "Karena tubuhnya memiliki bulu rapat dan lapisan lemak tebal",
         "hint": "Ingat ciri khusus tubuh hewan kutub yang menahan panas tubuh.",
@@ -272,8 +272,8 @@
       {
         "tanya": "Di meja lab, Koko meletakkan dua mangkuk es batu: mangkuk A di tempat teduh dingin dan mangkuk B di dekat lampu hangat. Apa yang akan terjadi lebih dulu?",
         "opsi": [
-          "Es di mangkuk A mencair lebih cepat",
           "Es di mangkuk B mencair lebih cepat",
+          "Es di mangkuk A mencair lebih cepat",
           "Kedua es bertambah besar ukurannya"
         ],
         "kunci": "Es di mangkuk B mencair lebih cepat",
@@ -319,8 +319,8 @@
       {
         "tanya": "Saat membagikan selimut hangat di pos es, seorang anggota baru lupa membawa syal dan tampak kedinginan. Sikap peduli yang tepat adalah apa?",
         "opsi": [
-          "Menertawakan kecerobohannya",
           "Meminjamkan syal cadangan kepadanya",
+          "Menertawakan kecerobohannya",
           "Menyuruhnya menunggu di luar pos"
         ],
         "kunci": "Meminjamkan syal cadangan kepadanya",
@@ -334,8 +334,8 @@
         "tanya": "Di dalam tempat berteduh yang sempit, setiap anggota ingin duduk di dekat pemanas. Bagaimana aturan paling adil yang bisa disepakati tim?",
         "opsi": [
           "Anggota paling kuat duduk di dekat pemanas terus-menerus",
-          "Mematikan pemanas agar semua sama-sama dingin",
-          "Duduk melingkar rapi dan bergantian bila tempat terbatas"
+          "Duduk melingkar rapi dan bergantian bila tempat terbatas",
+          "Mematikan pemanas agar semua sama-sama dingin"
         ],
         "kunci": "Duduk melingkar rapi dan bergantian bila tempat terbatas",
         "hint": "Cari cara agar kehangatan dapat dirasakan semua anggota secara merata.",
@@ -347,9 +347,9 @@
       {
         "tanya": "Salah satu anggota tim tanpa sengaja menjatuhkan dua balok salju saat membantu menyusun dinding. Bagaimana reaksi yang baik dari teman lainnya?",
         "opsi": [
-          "Membantunya merapikan kembali dan memberi semangat",
+          "Melarangnya ikut membantu kegiatan apa pun",
           "Menyalahkannya terus-menerus di depan tim",
-          "Melarangnya ikut membantu kegiatan apa pun"
+          "Membantunya merapikan kembali dan memberi semangat"
         ],
         "kunci": "Membantunya merapikan kembali dan memberi semangat",
         "hint": "Kesalahan tidak disengaja sebaiknya diselesaikan bersama, bukan dengan ejekan.",
@@ -361,9 +361,9 @@
       {
         "tanya": "Tim ekspedisi selesai berteduh dan cuaca kembali cerah. Sebelum melanjutkan perjalanan, mengapa tim perlu memeriksa apakah semua anggota sudah lengkap dan siap?",
         "opsi": [
-          "Agar perjalanan menjadi lebih lama dan santai",
           "Sebagai bentuk tanggung jawab menjaga keselamatan seluruh anggota tim",
-          "Supaya barang bawaan bisa ditinggalkan di igloo"
+          "Supaya barang bawaan bisa ditinggalkan di igloo",
+          "Agar perjalanan menjadi lebih lama dan santai"
         ],
         "kunci": "Sebagai bentuk tanggung jawab menjaga keselamatan seluruh anggota tim",
         "hint": "Dalam tim yang solid, tidak boleh ada satu pun teman yang tertinggal.",

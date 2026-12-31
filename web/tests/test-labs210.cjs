@@ -53,6 +53,27 @@ for (const lab of K.labs) {
 assert.deepEqual(alreadyMatching, [], 'P1-01: Tidak boleh ada tantangan yang sudah memenuhi target pada parameter defaults!');
 console.log(`PASS UNIT 1: 45 Lab (8 PAUD, 22 SD, 15 SMP), ${totalChallenges} tantangan valid (0 auto-pass, 0 default-match)`);
 
+// Nilai pada metrik, langkah hitung, dan catatan harus tetap bulat.
+assert.equal(totalChallenges, 135);
+for (let input = 0; input <= 500; input += 5) {
+  for (let output = 0; output <= 500; output += 5) {
+    const energy = D.computeLab210('smp-energi', { input, output });
+    const gap = Math.abs(input - output);
+    assert.equal(energy.metrics[0].value, gap + ' kkal');
+    assert.ok(energy.steps.join(' ').includes(Math.round(gap * 4184 / 1000) + ' kJ'));
+    assert.doesNotMatch(JSON.stringify(energy), /\d[.,]\d/);
+  }
+}
+for (let bpm = 50; bpm <= 180; bpm++) {
+  const heart = D.computeLab210('smp-jantung', { bpm });
+  assert.ok(heart.metrics.some(m => m.value.includes((70 * bpm) + ' mL/menit')));
+}
+for (const [light, water, rate] of [[0, 9, 0], [9, 0, 0], [0, 0, 0], [10, 10, 100], [6, 8, 60]]) {
+  const photo = D.computeLab210('sd-foto', { light, water });
+  assert.ok(photo.metrics[0].value.startsWith(rate + '%'));
+  if (!rate) assert.match(photo.metrics[0].value, /Berhenti/);
+}
+
 // 1.2 Kasus matematis batas + P0-02 (Ohm seri/paralel) + P1-03 (540 kombinasi tuas)
 const tab314 = D.computeGeometry3D210({ shape: 'Tabung', radius: 7, height: 20, piMode: '3,14', experiment: 'Model' });
 assert.ok(Math.abs(tab314.area - 1186.92) < 1e-6);
@@ -726,6 +747,36 @@ function copyToScratch(rel) {
       assert.equal(await page.innerText('.question'), qBefore, 'Kembali dari mini-lab tidak boleh mengubah soal!');
       assert.equal(await page.evaluate(() => document.activeElement?.id), 'tryLab200', 'Fokus tombol soal harus kembali utuh');
       console.log('PASS E2E 5: P0-01 Mini-lab hideAnswer 3 jalur (angka, objek, waktu) + pemulihan pasca jawab + integritas soal & fokus');
+
+      // Gerak terbatas harus menyelesaikan lemparan segera tanpa membocorkan hasil di mini-lab.
+      await page.evaluate(() => { location.hash = '#/lab/smp-peluang'; });
+      await page.waitForSelector('#lab-smp-peluang .kl-roll-bar');
+      for (const kind of ['Dadu', 'Koin']) {
+        await page.selectOption('#lab-smp-peluang [data-k="kind"]', kind);
+        await page.locator('#lab-smp-peluang [data-act="run"]').click();
+        const roll = await page.evaluate(() => {
+          const panel = document.querySelector('#lab-smp-peluang');
+          return {
+            face: Number(panel.querySelector('[data-k=face]').value),
+            result: panel.querySelector('.kl-roll-bar output').textContent,
+            busy: panel.querySelector('canvas').getAttribute('aria-busy'),
+          };
+        });
+        assert.equal(roll.busy, 'false');
+        assert.equal(roll.result, kind === 'Dadu' ? 'Mata dadu ' + roll.face : roll.face === 1 ? 'Angka 1' : 'Bintang ★');
+      }
+      await page.evaluate(() => { location.hash = '#/lab/smp-jantung'; });
+      await page.waitForSelector('#lab-smp-jantung [data-heart="1"]');
+      await page.click('#lab-smp-jantung [data-heart="1"]');
+      assert.equal(await page.locator('.kl-heart-picker option').count(), 16);
+      await page.locator('.kl-heart-picker select').evaluate((select) => {
+        select.value = 'lv';
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      assert.match(await page.innerText('#lab-smp-jantung .kl-lesson'), /Bilik Kiri/);
+      await page.click('#lab-smp-jantung [data-heart="0"]');
+      assert.equal(await page.locator('.kl-heart-picker').isVisible(), false);
+      console.log('PASS E2E: dua panel jantung, pilihan anatomi dan lemparan gerak terbatas');
 
       // 2.5b Uji E2E pembaruan sd-jaring (11 bentuk), smp-energi (Koko lelah vs bugar), & sd-air (7 tahap ilmiah)
       await page.evaluate(() => { location.hash = '#/lab/sd-jaring'; });

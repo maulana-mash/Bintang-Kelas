@@ -5,8 +5,8 @@
       {
         "tanya": "Di Jembatan Lengkung, Kubi butuh 34 baut besar dan 28 baut kecil. Berapa jumlah seluruh baut yang diperlukan?",
         "opsi": [
-          "62 baut",
           "52 baut",
+          "62 baut",
           "64 baut"
         ],
         "kunci": "62 baut",
@@ -19,9 +19,9 @@
       {
         "tanya": "Tinggi sebuah menara kardus adalah 75 cm. Bagian puncaknya setinggi 18 cm dilepas untuk diperbaiki. Berapa tinggi sisanya?",
         "opsi": [
-          "67 cm",
+          "53 cm",
           "57 cm",
-          "53 cm"
+          "67 cm"
         ],
         "kunci": "57 cm",
         "hint": "Kurangkan 75 dengan 18 dengan teknik meminjam.",
@@ -47,9 +47,9 @@
       {
         "tanya": "Panjang papan kayu adalah 2 meter. Jika diubah ke sentimeter, berapa panjang papan itu?",
         "opsi": [
-          "200 cm",
           "20 cm",
-          "2.000 cm"
+          "200 cm",
+          "380 cm"
         ],
         "kunci": "200 cm",
         "hint": "Ingat bahwa 1 meter sama dengan 100 sentimeter.",
@@ -61,9 +61,9 @@
       {
         "tanya": "Bangun ruang berbentuk tabung seperti tiang pilar jembatan memiliki alas dan tutup berbentuk apa?",
         "opsi": [
-          "Segitiga",
           "Lingkaran",
-          "Trapesium"
+          "Trapesium",
+          "Segitiga"
         ],
         "kunci": "Lingkaran",
         "hint": "Bayangkan bentuk kaleng susu atau pipa pilar.",
@@ -94,8 +94,8 @@
       {
         "tanya": "Kata 'bangun' jika diberi imbuhan me- menjadi kata kerja baku apa?",
         "opsi": [
-          "Membangun",
           "Menbangun",
+          "Membangun",
           "Mebangun"
         ],
         "kunci": "Membangun",
@@ -108,9 +108,9 @@
       {
         "tanya": "Bacalah petunjuk arah: 'Dari gerbang, berjalanlah lurus lalu belok kiri menuju Taman Simetri.' Kata penunjuk arah dalam kalimat itu adalah apa?",
         "opsi": [
-          "Gerbang dan taman",
           "Lurus dan belok kiri",
-          "Berjalanlah dan menuju"
+          "Berjalanlah dan menuju",
+          "Gerbang dan taman"
         ],
         "kunci": "Lurus dan belok kiri",
         "hint": "Cari kata yang memberi tahu ke mana kaki melangkah.",
@@ -123,8 +123,8 @@
         "tanya": "Manakah penulisan tanda koma yang benar dalam merinci bahan maket?",
         "opsi": [
           "Koko menyiapkan, kardus lem gunting dan penggaris.",
-          "Koko, menyiapkan kardus, lem, gunting dan, penggaris.",
-          "Koko menyiapkan kardus, lem, gunting, dan penggaris."
+          "Koko menyiapkan kardus, lem, gunting, dan penggaris.",
+          "Koko, menyiapkan kardus, lem, gunting dan, penggaris."
         ],
         "kunci": "Koko menyiapkan kardus, lem, gunting, dan penggaris.",
         "hint": "Tanda koma diletakkan di antara unsur perincian, termasuk sebelum 'dan'.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Sinonim dari kata KOKOH pada kalimat 'Tiang jembatan itu berdiri kokoh' adalah apa?",
         "opsi": [
-          "Kuat",
           "Rapuh",
-          "Miring"
+          "Miring",
+          "Kuat"
         ],
         "kunci": "Kuat",
         "hint": "Cari kata yang artinya tahan lama dan tidak mudah roboh.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Look at the blueprint: 'The library is next to the garden.' Where is the library?",
         "opsi": [
+          "Di bawah kolam",
           "Di atas atap",
-          "Di sebelah taman",
-          "Di bawah kolam"
+          "Di sebelah taman"
         ],
         "kunci": "Di sebelah taman",
         "hint": "'Next to' is a preposition of place meaning beside.",
@@ -197,9 +197,9 @@
       {
         "tanya": "In a house diagram, where do people usually cook healthy food?",
         "opsi": [
-          "In the garage",
           "In the kitchen",
-          "On the roof"
+          "On the roof",
+          "In the garage"
         ],
         "kunci": "In the kitchen",
         "hint": "Match the room name with the activity of cooking.",
@@ -230,11 +230,11 @@
       {
         "tanya": "Mengapa atap rumah tradisional di daerah yang sering hujan lebat dibuat miring, bukan datar?",
         "opsi": [
-          "Agar air hujan cepat mengalir turun dan tidak menggenang",
           "Supaya air hujan tertampung penuh di atap",
-          "Agar rumah makin berat"
+          "Agar rumah makin berat",
+          "Agar air hujan cepat mengalir turun"
         ],
-        "kunci": "Agar air hujan cepat mengalir turun dan tidak menggenang",
+        "kunci": "Agar air hujan cepat mengalir turun",
         "hint": "Air yang menggenang di atap bisa menyebabkan kebocoran.",
         "langkah": [
           "Kemiringan atap mengalirkan air hujan ke talang dengan lancar.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Di Studio Denah, Kubi membandingkan besi dan spons untuk rangka menara. Sifat besi yang membuatnya cocok untuk rangka adalah apa?",
         "opsi": [
-          "Sangat lentur seperti karet",
           "Keras dan kuat menahan beban",
-          "Mudah sobek saat terkena air"
+          "Mudah sobek saat terkena air",
+          "Sangat lentur seperti karet"
         ],
         "kunci": "Keras dan kuat menahan beban",
         "hint": "Rangka bangunan harus mampu menopang berat di atasnya.",
@@ -259,10 +259,10 @@
         "tanya": "Penggunaan cat dinding berwarna terang seperti putih atau krem di dalam kamar membantu menghemat listrik karena apa?",
         "opsi": [
           "Menghasilkan listrik sendiri",
-          "Menyerap semua cahaya sampai gelap",
-          "Memantulkan cahaya lebih baik sehingga kamar tampak terang"
+          "Memantulkan cahaya lebih baik",
+          "Menyerap semua cahaya sampai gelap"
         ],
-        "kunci": "Memantulkan cahaya lebih baik sehingga kamar tampak terang",
+        "kunci": "Memantulkan cahaya lebih baik",
         "hint": "Warna terang memantulkan sebagian besar sinar yang mengenainya.",
         "langkah": [
           "Ruangan bercat terang tidak memerlukan banyak lampu di siang hari.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Bentuk rangka segitiga sering dipakai pada jembatan besi karena sifat rangka segitiga adalah bagaimana?",
         "opsi": [
+          "Tidak memiliki sudut sama sekali",
           "Stabil dan tidak mudah berubah bentuk saat ditekan",
-          "Mudah roboh ke samping",
-          "Tidak memiliki sudut sama sekali"
+          "Mudah roboh ke samping"
         ],
         "kunci": "Stabil dan tidak mudah berubah bentuk saat ditekan",
         "hint": "Bandingkan rangka persegi dari sedotan dengan rangka segitiga.",
@@ -286,11 +286,11 @@
       {
         "tanya": "Menanam pohon peneduh di sekitar Rumah Hemat Energi bermanfaat bagi suhu ruangan karena apa?",
         "opsi": [
-          "Membuat kamar menjadi panas sekali",
-          "Mengurangi terik panas matahari dan menyejukkan udara",
-          "Menghilangkan semua oksigen"
+          "Mengurangi terik panas matahari",
+          "mengurangi semua oksigen",
+          "Membuat kamar menjadi panas sekali"
         ],
-        "kunci": "Mengurangi terik panas matahari dan menyejukkan udara",
+        "kunci": "Mengurangi terik panas matahari",
         "hint": "Daun pohon menyerap panas dan menghasilkan oksigen.",
         "langkah": [
           "Bayangan pohon menurunkan suhu sekitar rumah secara alami.",
@@ -305,9 +305,9 @@
       {
         "tanya": "Di Kota Menara, jalur khusus kursi roda dibuat landai tanpa tangga curam. Nilai luhur apa yang diterapkan arsitek?",
         "opsi": [
-          "Mengutamakan orang cepat saja",
+          "Kepedulian dan keadilan bagi semua pengguna",
           "Menambah hiasan mahal saja",
-          "Kepedulian dan keadilan bagi semua pengguna"
+          "Mengutamakan orang cepat saja"
         ],
         "kunci": "Kepedulian dan keadilan bagi semua pengguna",
         "hint": "Bangunan ramah difabel memastikan semua warga bisa masuk dengan nyaman.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Saat mendesain taman baca kampung bersama warga, mengapa penting mendengar usulan anak-anak juga?",
         "opsi": [
-          "Karena anak-anak ikut memakai taman sehingga kebutuhannya terpenuhi",
+          "Karena anak-anak ikut memakai taman",
           "Supaya orang dewasa tidak perlu bekerja",
           "Agar taman tidak jadi dibangun"
         ],
-        "kunci": "Karena anak-anak ikut memakai taman sehingga kebutuhannya terpenuhi",
+        "kunci": "Karena anak-anak ikut memakai taman",
         "hint": "Pengguna ruang publik berhak menyampaikan aspirasi.",
         "langkah": [
           "Usulan anak membuat taman aman, seru, dan nyaman dipakai belajar.",
@@ -333,11 +333,11 @@
       {
         "tanya": "Jika melihat fasilitas lampu taman kota yang sengaja dirusak orang tidak bertanggung jawab, sikap warga yang baik adalah apa?",
         "opsi": [
+          "Membawa pulang kabelnya",
           "Ikut memecahkan lampu lainnya",
-          "Melapor ke pengurus lingkungan agar segera diperbaiki",
-          "Membawa pulang kabelnya"
+          "Melapor ke pengurus lingkungan"
         ],
-        "kunci": "Melapor ke pengurus lingkungan agar segera diperbaiki",
+        "kunci": "Melapor ke pengurus lingkungan",
         "hint": "Fasilitas umum dibangun dari dana bersama untuk kepentingan semua.",
         "langkah": [
           "Melapor ke pengurus menjaga keamanan jalan di malam hari.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Memisahkan sampah kardus dan plastik bekas proyek maket ke tempat daur ulang mencerminkan sikap apa?",
         "opsi": [
-          "Pemborosan bahan",
           "Ketidakpedulian",
-          "Tanggung jawab terhadap kelestarian lingkungan"
+          "Tanggung jawab",
+          "Pemborosan bahan"
         ],
-        "kunci": "Tanggung jawab terhadap kelestarian lingkungan",
+        "kunci": "Tanggung jawab",
         "hint": "Bahan daur ulang dapat diolah kembali dan mengurangi tumpukan sampah.",
         "langkah": [
           "Memilah sampah menjaga Kota Menara tetap bersih dan hijau.",
@@ -361,11 +361,11 @@
       {
         "tanya": "Dalam rapat tim arsitek cilik, pendapatmu belum terpilih karena ukuran meja terlalu sempit. Bagaimana sikap sportif yang benar?",
         "opsi": [
-          "Menerima keputusan bersama dan tetap membantu tim",
-          "Marah lalu merobek kertas denah",
-          "Berhenti bekerja sama selamanya"
+          "Menerima keputusan bersama",
+          "Berhenti bekerja sama selamanya",
+          "Marah lalu merobek kertas denah"
         ],
-        "kunci": "Menerima keputusan bersama dan tetap membantu tim",
+        "kunci": "Menerima keputusan bersama",
         "hint": "Dalam musyawarah, kepentingan bersama lebih utama daripada keinginan pribadi.",
         "langkah": [
           "Sikap lapang dada menjaga kekompakan tim.",

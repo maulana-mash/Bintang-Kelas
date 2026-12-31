@@ -5,9 +5,9 @@
       {
         "tanya": "Di stasiun Planet Angka tertulis nomor kapsul 2.450. Angka 4 pada bilangan tersebut menempati nilai tempat apa?",
         "opsi": [
-          "Ratusan",
           "Ribuan",
-          "Puluhan"
+          "Puluhan",
+          "Ratusan"
         ],
         "kunci": "Ratusan",
         "hint": "Hitung posisi angka dari kanan: satuan, puluhan, lalu posisi ketiga.",
@@ -47,8 +47,8 @@
       {
         "tanya": "Roket Koko membutuhkan 500 liter bahan bakar agar penuh. Tangki sekarang sudah terisi 325 liter. Berapa liter lagi yang harus ditambahkan?",
         "opsi": [
-          "175 liter",
           "165 liter",
+          "175 liter",
           "185 liter"
         ],
         "kunci": "175 liter",
@@ -80,9 +80,9 @@
       {
         "tanya": "Koko membaca papan bertuliskan 'Di mana letak peta bintang'. Tanda baca yang tepat untuk mengakhiri kalimat itu adalah apa?",
         "opsi": [
-          "Tanda seru (!)",
+          "Tanda tanya (?)",
           "Tanda koma (,)",
-          "Tanda tanya (?)"
+          "Tanda seru (!)"
         ],
         "kunci": "Tanda tanya (?)",
         "hint": "Perhatikan kata 'di mana' yang dipakai untuk menanyakan tempat.",
@@ -94,8 +94,8 @@
       {
         "tanya": "Di perpustakaan planet tertulis pesan, 'Jaga buku ini agar tetap rapi.' Lawan kata dari rapi adalah apa?",
         "opsi": [
-          "Berantakan",
           "Tenang",
+          "Berantakan",
           "Teratur"
         ],
         "kunci": "Berantakan",
@@ -108,9 +108,9 @@
       {
         "tanya": "Pada kalimat 'Koko pergi ke Planet Kata hari Senin.', kata manakah yang wajib memakai huruf kapital karena merupakan nama hari?",
         "opsi": [
+          "Hari",
           "Pergi",
-          "Senin",
-          "Hari"
+          "Senin"
         ],
         "kunci": "Senin",
         "hint": "Huruf kapital dipakai pada nama hari seperti Senin sampai Minggu, bukan kata 'hari'.",
@@ -122,9 +122,9 @@
       {
         "tanya": "Bacalah catatan ini: 'Lampu perpustakaan padam saat badai meteor. Koko menyalakan senter kecil agar tetap bisa membaca petunjuk.' Mengapa Koko menyalakan senter?",
         "opsi": [
-          "Karena buku petunjuk hilang",
           "Karena Koko mencari teman",
-          "Karena lampu perpustakaan padam"
+          "Karena lampu perpustakaan padam",
+          "Karena buku petunjuk hilang"
         ],
         "kunci": "Karena lampu perpustakaan padam",
         "hint": "Lihat penyebab yang dijelaskan pada kalimat pertama.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Koko meets a new friend on Planet Explorer in the morning. What greeting should Koko say?",
         "opsi": [
+          "See you later!",
           "Good night!",
-          "Good morning!",
-          "See you later!"
+          "Good morning!"
         ],
         "kunci": "Good morning!",
         "hint": "Perhatikan waktu pertemuan mereka pada pagi hari.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Teman dari galaksi lain bertanya kepada Koko, 'What is your name?' Jawaban bahasa Inggris yang tepat adalah yang mana?",
         "opsi": [
-          "It is a big star.",
+          "My name is Koko.",
           "I am fine today.",
-          "My name is Koko."
+          "It is a big star."
         ],
         "kunci": "My name is Koko.",
         "hint": "Pertanyaan itu menanyakan nama dirimu.",
@@ -184,8 +184,8 @@
         "tanya": "A friendly astronaut gives Koko a glowing star map. What should Koko say to show gratitude?",
         "opsi": [
           "Thank you!",
-          "I am sorry.",
-          "Excuse me."
+          "Excuse me.",
+          "I am sorry."
         ],
         "kunci": "Thank you!",
         "hint": "Pilih ungkapan berterima kasih saat menerima pemberian.",
@@ -197,9 +197,9 @@
       {
         "tanya": "Piko asks a friend from another galaxy, 'How are you today?' Which reply matches the question?",
         "opsi": [
+          "My rocket is fast.",
           "It is a blue planet.",
-          "I am fine, thank you.",
-          "My rocket is fast."
+          "I am fine, thank you."
         ],
         "kunci": "I am fine, thank you.",
         "hint": "'How are you?' menanyakan kabar atau keadaan seseorang.",
@@ -211,8 +211,8 @@
       {
         "tanya": "Koko wants to tell his new friend that he has three small rockets. Which English sentence is correct?",
         "opsi": [
-          "I am three small rockets.",
           "I has three small rocket.",
+          "I am three small rockets.",
           "I have three small rockets."
         ],
         "kunci": "I have three small rockets.",
@@ -230,8 +230,8 @@
       {
         "tanya": "Di laboratorium Planet Sains, Koko menuang air dari gelas ke botol. Bentuk air berubah mengikuti wadahnya. Sifat ini dimiliki oleh benda berwujud apa?",
         "opsi": [
-          "Cair",
           "Gas",
+          "Cair",
           "Padat"
         ],
         "kunci": "Cair",
@@ -244,9 +244,9 @@
       {
         "tanya": "Koko mengamati tanaman percobaan di dekat jendela tumbuh segar ke arah sinar terang. Sumber cahaya alami terbesar bagi Bumi adalah apa?",
         "opsi": [
-          "Lampu meja",
           "Matahari",
-          "Senter kapsul"
+          "Senter kapsul",
+          "Lampu meja"
         ],
         "kunci": "Matahari",
         "hint": "Pilih sumber cahaya dari alam, bukan buatan manusia.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Di meja percobaan ada paku besi, pensil kayu, dan penghapus karet. Saat Koko mendekatkan magnet batang, benda mana yang tertarik kuat?",
         "opsi": [
-          "Paku besi",
+          "Pensil kayu",
           "Penghapus karet",
-          "Pensil kayu"
+          "Paku besi"
         ],
         "kunci": "Paku besi",
         "hint": "Magnet hanya menarik benda dari jenis logam tertentu.",
@@ -286,8 +286,8 @@
       {
         "tanya": "Koko menduga biji kacang hijau membutuhkan air agar cepat berkecambah. Cara paling tepat untuk menguji dugaan itu adalah apa?",
         "opsi": [
-          "Menyiram semua pot dengan air sebanyak mungkin setiap jam",
           "Menanam dua pot sama, satu disiram rutin dan satu dibiarkan kering",
+          "Menyiram semua pot dengan air sebanyak mungkin setiap jam",
           "Menyimpan seluruh biji di dalam kotak logam tertutup rapat"
         ],
         "kunci": "Menanam dua pot sama, satu disiram rutin dan satu dibiarkan kering",
@@ -305,9 +305,9 @@
       {
         "tanya": "Tim penjelajah Koko memiliki dua usul rute penerbangan yang berbeda. Cara terbaik memilih rute bersama sesuai nilai Pancasila adalah apa?",
         "opsi": [
-          "Memilih suara paling keras",
+          "Bermusyawarah dengan tenang",
           "Mengundi tanpa berdiskusi",
-          "Bermusyawarah dengan tenang"
+          "Memilih suara paling keras"
         ],
         "kunci": "Bermusyawarah dengan tenang",
         "hint": "Ingat cara pengambilan keputusan bersama pada sila keempat Pancasila.",
@@ -333,11 +333,11 @@
       {
         "tanya": "Ada tiga tugas di pos jaga: mengecek radar, menata logistik, dan menyapu kabin. Agar adil bagi tiga anggota tim, bagaimana pembagian yang baik?",
         "opsi": [
+          "Hanya anggota baru yang bekerja",
           "Satu orang mengerjakan semua tugas",
-          "Setiap anggota mendapat satu tugas sesuai kesepakatan",
-          "Hanya anggota baru yang bekerja"
+          "Setiap anggota mendapat satu tugas"
         ],
-        "kunci": "Setiap anggota mendapat satu tugas sesuai kesepakatan",
+        "kunci": "Setiap anggota mendapat satu tugas",
         "hint": "Keadilan berarti beban dibagi secara seimbang bersama-sama.",
         "langkah": [
           "Membebankan semua pekerjaan pada satu orang tidak adil.",
@@ -347,9 +347,9 @@
       {
         "tanya": "Dalam musyawarah memilih warna bendera tim, usul Koko tidak terpilih karena teman lain sepakat warna berbeda. Apa sikap terpuji Koko?",
         "opsi": [
-          "Keluar dari tim saat itu juga",
           "Mengubah bendera diam-diam",
-          "Menerima dan mendukung keputusan bersama"
+          "Menerima dan mendukung keputusan bersama",
+          "Keluar dari tim saat itu juga"
         ],
         "kunci": "Menerima dan mendukung keputusan bersama",
         "hint": "Keputusan hasil mufakat wajib dihormati semua peserta rapat.",
@@ -361,9 +361,9 @@
       {
         "tanya": "Hanya ada satu teleskop di pos pengamatan, sedangkan empat anggota ingin memakainya malam ini. Solusi paling adil untuk semua adalah apa?",
         "opsi": [
-          "Membuat jadwal bergiliran dengan lama waktu yang sama",
           "Memberikannya hanya pada yang datang paling awal sepanjang malam",
-          "Mengunci teleskop agar tidak ada yang bisa melihat bintang"
+          "Mengunci teleskop agar tidak ada yang bisa melihat bintang",
+          "Membuat jadwal bergiliran dengan lama waktu yang sama"
         ],
         "kunci": "Membuat jadwal bergiliran dengan lama waktu yang sama",
         "hint": "Pikirkan cara agar keempat anggota sama-sama mendapat kesempatan.",

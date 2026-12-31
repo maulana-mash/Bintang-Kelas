@@ -5,9 +5,10 @@
       {
         "tanya": "Di Neraca Ajaib, piringan kiri berisi 4 balok seberat x gram ditambah 30 gram, sedangkan piringan kanan berisi 1 balok seberat x gram ditambah 150 gram dalam posisi seimbang. Berapa nilai x?",
         "opsi": [
+          "30 gram",
           "40 gram",
           "60 gram",
-          "30 gram"
+          "70 gram"
         ],
         "kunci": "40 gram",
         "hint": "Susun persamaan 4x + 30 = x + 150, kurangi x di kedua ruas lalu kurangi 30.",
@@ -20,8 +21,9 @@
         "tanya": "Dalam percobaan Studio Warna, campuran 3 liter cat kuning dan 5 liter cat biru menghasilkan warna hijau tepat. Jika Koko memakai 12 liter cat kuning, berapa liter cat biru dibutuhkan?",
         "opsi": [
           "15 liter",
+          "18 liter",
           "20 liter",
-          "18 liter"
+          "22 liter"
         ],
         "kunci": "20 liter",
         "hint": "Perbandingan senilai: 12 adalah 4 kali dari 3, maka kalikan 5 dengan 4.",
@@ -35,6 +37,7 @@
         "opsi": [
           "3a + 6b",
           "2a + 9b",
+          "7m + 6n",
           "2a + 3b"
         ],
         "kunci": "2a + 3b",
@@ -47,9 +50,10 @@
       {
         "tanya": "Dari 35 siswa di kelas praktikum lab, 20 memakai kaca pembesar, 18 memakai mikroskop, dan 8 memakai keduanya. Berapa siswa yang tidak memakai keduanya?",
         "opsi": [
-          "5 siswa",
           "3 siswa",
-          "7 siswa"
+          "5 siswa",
+          "7 siswa",
+          "9 siswa"
         ],
         "kunci": "5 siswa",
         "hint": "Gunakan diagram Venn: yang memakai minimal satu alat = 20 + 18 - 8 = 30, lalu kurangkan dari 35.",
@@ -59,8 +63,9 @@
         ]
       },
       {
-        "tanya": "Sebuah cawan kaca uji berbentuk jajargenjang memiliki luas 144 cm2 dan tinggi 9 cm. Berapa sentimeter panjang alas cawan tersebut?",
+        "tanya": "Sebuah cawan kaca uji berbentuk jajargenjang memiliki luas 144 cm² dan tinggi 9 cm. Berapa sentimeter panjang alas cawan tersebut?",
         "opsi": [
+          "20 cm",
           "18 cm",
           "16 cm",
           "14 cm"
@@ -80,11 +85,12 @@
       {
         "tanya": "Di Mesin Catat, Koko menuliskan teks LHO mengenai termometer air raksa dan termometer digital. Kalimat manakah yang merupakan kalimat klasifikasi dalam teks LHO?",
         "opsi": [
+          "Minum jus alpukat terasa paling lezat di dunia.",
+          "Berdasarkan cara pembacaannya.",
           "Letakkan termometer di bawah lidah selama satu menit!",
-          "Termometer digital sangat keren digunakan di sekolah kami.",
-          "Berdasarkan cara pembacaannya, termometer dibedakan atas termometer analog dan termometer digital."
+          "Termometer digital sangat keren digunakan di sekolah kami."
         ],
-        "kunci": "Berdasarkan cara pembacaannya, termometer dibedakan atas termometer analog dan termometer digital.",
+        "kunci": "Berdasarkan cara pembacaannya.",
         "hint": "Kalimat klasifikasi mengelompokkan objek memakai kata 'dibedakan atas', 'terbagi menjadi', atau 'meliputi'.",
         "langkah": [
           "Klasifikasi membagi objek ke dalam jenis-jenis berdasarkan kriteria tertentu secara objektif.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Pada teks prosedur kalibrasi Neraca Ajaib tertulis: 'Putar sekrup pengatur hingga jarum tepat menunjuk angka nol sebelum menimbang benda.' Mengapa langkah awal ini penting?",
         "opsi": [
-          "Agar hasil pengukuran massa akurat tanpa kesalahan titik nol",
           "Agar neraca menjadi lebih berat",
-          "Agar piringan neraca miring ke kiri"
+          "Agar hasil pengukuran massa akurat",
+          "Agar piringan neraca miring ke kiri",
+          "Agar cerita terasa menegangkan"
         ],
-        "kunci": "Agar hasil pengukuran massa akurat tanpa kesalahan titik nol",
+        "kunci": "Agar hasil pengukuran massa akurat",
         "hint": "Menyetel titik nol (kalibrasi) memastikan angka yang terbaca adalah massa murni benda.",
         "langkah": [
           "Langkah persiapan alat dalam teks prosedur lab menjamin keakuratan data ilmiah.",
@@ -108,8 +115,9 @@
       {
         "tanya": "Bacalah pantun lab sains: 'Bening air di dalam gelas, / Diaduk pelan bersama gula. / Catat data dengan jelas, / Agar percobaan tak sia-sia.' Rima akhir pantun tersebut berpola apa?",
         "opsi": [
-          "a-a-b-b",
           "a-b-a-b",
+          "a-b-b-a",
+          "a-a-b-b",
           "a-a-a-a"
         ],
         "kunci": "a-b-a-b",
@@ -122,11 +130,12 @@
       {
         "tanya": "Laboratorium sekolah mengirim surat dinas kepada orang tua siswa tentang jadwal praktikum akhir pekan. Bagian penutup surat dinas yang mencantumkan jabatan, tanda tangan, dan nama kepala laboratorium disebut apa?",
         "opsi": [
-          "Lampiran foto",
           "Perihal surat",
-          "Pengirim surat (penanggung jawab surat)"
+          "Salam penutup",
+          "Lampiran foto",
+          "Pengirim surat"
         ],
-        "kunci": "Pengirim surat (penanggung jawab surat)",
+        "kunci": "Pengirim surat",
         "hint": "Terletak di pojok kanan bawah surat dinas sebagai pengesahan resmi.",
         "langkah": [
           "Identitas dan tanda tangan pejabat berwenang mengesahkan keabsahan surat dinas.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Pada penulisan nama ilmiah tanaman padi 'Oryza sativa' sesuai EYD V dan tata nama biologi, bagaimana aturan huruf kapitalnya?",
         "opsi": [
-          "Kata pertama (genus) diawali kapital dan kata kedua (spesies) huruf kecil semua",
-          "Kedua kata ditulis huruf kapital seluruhnya",
-          "Kata pertama huruf kecil dan kata kedua kapital"
+          "Makan es krim langsung memaksa orang pergi berenang",
+          "Kata pertama huruf kecil dan kata kedua kapital",
+          "Kata pertama diawali kapital dan kata kedua huruf kecil semua",
+          "Kedua kata ditulis huruf kapital seluruhnya"
         ],
-        "kunci": "Kata pertama (genus) diawali kapital dan kata kedua (spesies) huruf kecil semua",
+        "kunci": "Kata pertama diawali kapital dan kata kedua huruf kecil semua",
         "hint": "Ingat kaidah binomial nomenklatur pada contoh Oryza sativa.",
         "langkah": [
           "Genus diawali kapital (Oryza), penunjuk spesies huruf kecil (sativa).",
@@ -155,9 +165,10 @@
       {
         "tanya": "In the Star Dome, the astronomer gives a lab rule: 'Handle glass lenses carefully and store them in the padded box after use.' What does 'handle carefully' mean?",
         "opsi": [
+          "Cuci dengan air mendidih",
+          "Pelajar tidak diperbolehkan masuk",
           "Lempar ke dalam kotak",
-          "Pegang dan gunakan dengan sangat hati-hati",
-          "Cuci dengan air mendidih"
+          "Pegang dan gunakan dengan sangat hati-hati"
         ],
         "kunci": "Pegang dan gunakan dengan sangat hati-hati",
         "hint": "'Handle' berarti memegang/menangani dan 'carefully' berarti dengan hati-hati.",
@@ -169,9 +180,10 @@
       {
         "tanya": "Read Koko's description of the Color Studio: 'It is a bright room with large windows, three long sinks, and shelves full of safe natural dyes.' What is the room mainly used for?",
         "opsi": [
-          "Sleeping overnight",
+          "Mixing and testing safe natural colors",
+          "Inside locked metal drums",
           "Parking heavy trucks",
-          "Mixing and testing safe natural colors"
+          "Sleeping overnight"
         ],
         "kunci": "Mixing and testing safe natural colors",
         "hint": "Perhatikan petunjuk benda 'sinks' (wastafel) dan 'natural dyes' (pewarna alami).",
@@ -183,9 +195,10 @@
       {
         "tanya": "Complete the science class schedule: 'Our biology lab session ... at 09.15 every Tuesday.'",
         "opsi": [
-          "starts",
+          "starting",
           "start",
-          "starting"
+          "starts",
+          "opening"
         ],
         "kunci": "starts",
         "hint": "Jadwal rutin dengan subjek tunggal ('Our biology lab session') memakai Simple Present + -s.",
@@ -197,11 +210,12 @@
       {
         "tanya": "Read the lab notice: 'WEAR SAFETY GOGGLES WHEN HEATING LIQUIDS.' When must students wear safety goggles?",
         "opsi": [
+          "Turn off your headlamp",
+          "When they are heating liquids",
           "Only when reading textbooks",
-          "When they are heating liquids (saat memanaskan cairan)",
           "After leaving the laboratory"
         ],
-        "kunci": "When they are heating liquids (saat memanaskan cairan)",
+        "kunci": "When they are heating liquids",
         "hint": "'Safety goggles' adalah kacamata pelindung percikan cairan panas di laboratorium.",
         "langkah": [
           "Cairan yang dipanaskan dapat memercik tiba-tiba dan melukai mata.",
@@ -211,6 +225,7 @@
       {
         "tanya": "Titik asks Koko, 'Does salt dissolve faster in warm water than in cold water?' Choose the scientifically and grammatically correct short answer.",
         "opsi": [
+          "No, it don't.",
           "Yes, it is.",
           "No, it doesn't.",
           "Yes, it does."
@@ -230,11 +245,12 @@
       {
         "tanya": "Di Lab Es Lumer, Koko memanaskan es bersuhu -10°C hingga menjadi air bersuhu 20°C. Pada grafik suhu terhadap waktu, mengapa garis grafik mendatar (suhu tetap 0°C) selama es melebur?",
         "opsi": [
-          "Seluruh kalor dipakai memutus ikatan zat padat menjadi cair, bukan menaikkan suhu",
+          "Karena jeruk menyimpan baterai pabrik di dalamnya",
           "Karena kompor mati sendiri tepat pada 0°C",
-          "Karena termometer selalu macet di angka nol"
+          "Karena termometer selalu macet di angka nol",
+          "Seluruh kalor dipakai memutus ikatan zat padat menjadi cair"
         ],
-        "kunci": "Seluruh kalor dipakai memutus ikatan zat padat menjadi cair, bukan menaikkan suhu",
+        "kunci": "Seluruh kalor dipakai memutus ikatan zat padat menjadi cair",
         "hint": "Kalor yang mengubah wujud zat tanpa mengubah suhunya disebut kalor laten (kalor lebur).",
         "langkah": [
           "Selama peleburan pada 0°C, kalor laten Q = m x L dipakai mengubah wujud padat menjadi cair.",
@@ -244,9 +260,10 @@
       {
         "tanya": "Koko mengukur massa sebuah kubus logam di Neraca Ajaib (neraca Ohauss tiga lengan): lengan ratusan 200 g, lengan puluhan 40 g, dan lengan satuan 6,5 g. Berapa gram massa kubus logam tersebut?",
         "opsi": [
-          "264,5 gram",
+          "240,65 gram",
           "246,5 gram",
-          "240,65 gram"
+          "264,5 gram",
+          "270,4 gram"
         ],
         "kunci": "246,5 gram",
         "hint": "Jumlahkan ketiga pembacaan lengan neraca: 200 + 40 + 6,5.",
@@ -258,9 +275,10 @@
       {
         "tanya": "Di Studio Warna, Koko meneteskan tinta spidol hitam di kertas saring lalu mencelupkan ujung bawah kertas ke sedikit air hingga warna biru, kuning, dan merah memisah naik. Teknik pemisahan campuran ini disebut apa?",
         "opsi": [
-          "Sublimasi",
+          "Kromatografi kertas",
+          "Filtrasi biasa",
           "Dekantasi",
-          "Kromatografi kertas"
+          "Sublimasi"
         ],
         "kunci": "Kromatografi kertas",
         "hint": "Memisahkan zat warna penyusun tinta berdasarkan perbedaan kecepatan merambat di kertas saring.",
@@ -270,11 +288,12 @@
         ]
       },
       {
-        "tanya": "Sebuah benda memiliki massa jenis 0,8 g/cm3 dimasukkan ke dalam gelas berisi air murni (massa jenis 1 g/cm3). Bagaimana posisi benda tersebut di dalam air?",
+        "tanya": "Sebuah benda memiliki massa jenis 0,8 g/cm³ dimasukkan ke dalam gelas berisi air murni (massa jenis 1 g/cm³). Bagaimana posisi benda tersebut di dalam air?",
         "opsi": [
-          "Mengapung di permukaan air",
           "Tenggelam ke dasar gelas",
-          "Langsung menguap menjadi gas"
+          "Langsung menguap menjadi gas",
+          "Aluminium (2,7 g/cm³)",
+          "Mengapung di permukaan air"
         ],
         "kunci": "Mengapung di permukaan air",
         "hint": "Bandingkan massa jenis benda (0,8) dengan massa jenis air (1,0).",
@@ -286,11 +305,12 @@
       {
         "tanya": "Di laboratorium sains, seorang peneliti wajib memakai jas lab, sarung tangan saat memegang zat asam, dan tidak makan-minum di meja praktikum. Apa tujuan utama keselamatan kerja (K3) laboratorium?",
         "opsi": [
+          "Mengarang data tanpa eksperimen",
           "Membuat kegiatan praktikum terasa menakutkan",
-          "Melindungi kesehatan dan keselamatan pengamat dari risiko bahan kimia, panas, serta pecahan kaca",
+          "Melindungi kesehatan",
           "Memperbanyak pakaian yang dicuci"
         ],
-        "kunci": "Melindungi kesehatan dan keselamatan pengamat dari risiko bahan kimia, panas, serta pecahan kaca",
+        "kunci": "Melindungi kesehatan",
         "hint": "Pencegahan kecelakaan jauh lebih baik daripada penanganan sesudah cedera terjadi.",
         "langkah": [
           "Prosedur K3 laboratorium memastikan eksperimen sains berjalan aman, tertib, dan produktif.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Di Studio Warna, lima kelompok SMP menyepakati cara objektif membandingkan hasil eksperimen agar penilaian adil. Sikap objektif dan tidak memihak teman dekat saja mencerminkan pelaksanaan sila keberapa?",
         "opsi": [
-          "Sikap menang sendiri",
+          "Sila kedua serta sila kelima",
           "Sikap pilih kasih kelompok",
-          "Sila kedua (adil dan beradab) serta sila kelima (keadilan sosial)"
+          "Sikap menang sendiri",
+          "Sikap menyalahkan orang lain"
         ],
-        "kunci": "Sila kedua (adil dan beradab) serta sila kelima (keadilan sosial)",
+        "kunci": "Sila kedua serta sila kelima",
         "hint": "Menilai berdasarkan bukti nyata, bukan kedekatan pribadi, adalah kunci keadilan.",
         "langkah": [
           "Kejujuran penilaian menumbuhkan rasa percaya dan semangat berprestasi di kelas.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Salah satu keteladanan para tokoh perumus Pancasila dan UUD 1945 adalah keberanian berpikir jernih dan mengutamakan kebenaran bagi bangsa. Bagaimana pelajar SMP menerapkannya saat praktikum dan diskusi ilmiah?",
         "opsi": [
-          "Melaporkan data percobaan secara jujur apa adanya dan berani menyampaikan pendapat santun",
           "Mengubah data agar terlihat sempurna meski salah",
-          "Ikut-ikutan menyalin laporan kelompok lain"
+          "Membuat aturan tergesa-gesa tanpa diskusi",
+          "Ikut-ikutan menyalin laporan kelompok lain",
+          "Melaporkan data percobaan"
         ],
-        "kunci": "Melaporkan data percobaan secara jujur apa adanya dan berani menyampaikan pendapat santun",
+        "kunci": "Melaporkan data percobaan",
         "hint": "Integritas ilmiah berakar pada kejujuran hati nurani (norma kesusilaan).",
         "langkah": [
           "Data jujur membantu guru dan siswa memahami letak kekeliruan percobaan.",
@@ -334,10 +356,11 @@
         "tanya": "Saat kerja kelompok di lab IPA, siswa dibagi secara acak tanpa memandang suku, agama, atau latar belakang sosial. Apa manfaat positif pembagian kelompok beragam seperti itu?",
         "opsi": [
           "Menghambat komunikasi antarsiswa",
-          "Melatih toleransi, memperluas pergaulan lintas latar belakang, dan memperkaya sudut pandang tim",
-          "Membuat kelompok gagal bekerja"
+          "Membuat kelompok gagal bekerja",
+          "Melatih toleransi",
+          "Sikap eksklusif kelompok"
         ],
-        "kunci": "Melatih toleransi, memperluas pergaulan lintas latar belakang, dan memperkaya sudut pandang tim",
+        "kunci": "Melatih toleransi",
         "hint": "Bekerja sama dalam keberagaman mempraktikkan Bhinneka Tunggal Ika langsung di kelas.",
         "langkah": [
           "Interaksi lintas latar menghilangkan prasangka dan membangun persahabatan baru.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Di laboratorium terdapat tata tertib tertulis yang disetujui sekolah dan wajib dipatuhi seluruh siswa. Jika ada siswa melanggar aturan keselamatan dengan bercanda membawa tabung kaca, sikap peduli teman adalah apa?",
         "opsi": [
+          "Ikut bercanda menaruh sembarangan alat kaca",
+          "Segera menegur dengan sopan",
           "Merekamnya diam-diam sambil menunggu jatuh",
-          "Ikut bercanda melempar alat kaca",
-          "Segera menegur dengan sopan agar ia berhenti demi keselamatan bersama"
+          "Hak istimewa bagi kelompok tertentu"
         ],
-        "kunci": "Segera menegur dengan sopan agar ia berhenti demi keselamatan bersama",
+        "kunci": "Segera menegur dengan sopan",
         "hint": "Saling mengingatkan dalam kebaikan melindungi seluruh kelas dari bahaya pecahan kaca.",
         "langkah": [
           "Kepedulian aktif mencegah kecelakaan sebelum terjadi.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Gotong royong membersihkan meja praktikum, mencuci gelas ukur, dan mengembalikan neraca ke lemari selesai percobaan merupakan tanggung jawab siapa?",
         "opsi": [
-          "Seluruh anggota kelompok secara bersama-sama sesuai pembagian tugas",
+          "Petugas kebersihan sekolah saja",
+          "Bidang perlombaan antarnegara",
           "Hanya satu anggota yang paling rajin",
-          "Petugas kebersihan sekolah saja"
+          "Seluruh anggota kelompok"
         ],
-        "kunci": "Seluruh anggota kelompok secara bersama-sama sesuai pembagian tugas",
+        "kunci": "Seluruh anggota kelompok",
         "hint": "Yang memakai alat bersama bertanggung jawab pula merapikannya bersama.",
         "langkah": [
           "Tanggung jawab bersama membuat pekerjaan beres cepat dan adil.",

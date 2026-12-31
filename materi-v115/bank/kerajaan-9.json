@@ -3,25 +3,27 @@
     "key": "G-v19-kerajaan-angka-9",
     "soal": [
       {
-        "tanya": "Di Menara Dentang, sebuah kubah setengah bola berdiameter 20 m akan dicat bagian luar lengkungnya (pi = 3,14). Berapa m2 luas permukaan lengkung setengah bola tersebut?",
+        "tanya": "Di Menara Dentang, sebuah kubah setengah bola berdiameter 20 m akan dicat bagian luar lengkungnya (pi = 3,14). Berapa m² luas permukaan lengkung setengah bola tersebut?",
         "opsi": [
-          "1.256 m2",
-          "628 m2",
-          "314 m2"
+          "1.570 m²",
+          "1.256 m²",
+          "628 m²",
+          "314 m²"
         ],
-        "kunci": "628 m2",
+        "kunci": "628 m²",
         "hint": "Jari-jari r = 10 m; luas lengkung setengah bola = 2 x pi x r^2.",
         "langkah": [
           "L = 2 x 3,14 x 10 x 10 = 2 x 314.",
-          "Hasilnya adalah 628 m2."
+          "Hasilnya adalah 628 m²."
         ]
       },
       {
         "tanya": "Bentuk pangkat paling sederhana dari (a^6 x b^4) : (a^2 x b^3) untuk rumus akustik Teater Beludru adalah apa?",
         "opsi": [
+          "a^4 b",
           "a^3 b",
           "a^8 b^7",
-          "a^4 b"
+          "5 akar(39)"
         ],
         "kunci": "a^4 b",
         "hint": "Kurangkan pangkat variabel yang sama: a^(6-2) dan b^(4-3).",
@@ -33,9 +35,10 @@
       {
         "tanya": "Dua buah bingkai lukisan di aula istana berbentuk persegi panjang sebangun. Bingkai kecil 20 cm x 30 cm. Jika lebar bingkai besar 50 cm, berapa cm panjang bingkai besar?",
         "opsi": [
-          "75 cm",
           "60 cm",
-          "80 cm"
+          "75 cm",
+          "80 cm",
+          "85 cm"
         ],
         "kunci": "75 cm",
         "hint": "Faktor skala = 50 : 20 = 2,5; kalikan panjang bingkai kecil (30 cm) dengan 2,5.",
@@ -47,9 +50,10 @@
       {
         "tanya": "Titik properti panggung T(-4, 2) dicerminkan terhadap titik asal O(0, 0) lalu digeser oleh translasi T(3, -1). Di mana koordinat akhirnya?",
         "opsi": [
+          "(1, 1)",
           "(-1, 1)",
-          "(7, -3)",
-          "(1, -3)"
+          "(1, -3)",
+          "(7, -3)"
         ],
         "kunci": "(7, -3)",
         "hint": "Refleksi terhadap O(0, 0) membalik tanda keduanya menjadi (4, -2), lalu tambah (3, -1).",
@@ -61,8 +65,9 @@
       {
         "tanya": "Persamaan kuadrat yang akar-akarnya adalah x1 = 5 dan x2 = -3 dapat disusun menjadi apa?",
         "opsi": [
-          "x^2 - 8x + 15 = 0",
+          "x = -7 atau x = 2",
           "x^2 + 2x - 15 = 0",
+          "x^2 - 8x + 15 = 0",
           "x^2 - 2x - 15 = 0"
         ],
         "kunci": "x^2 - 2x - 15 = 0",
@@ -80,11 +85,12 @@
       {
         "tanya": "Di Teater Beludru diadakan forum teks diskusi tentang 'Apakah pementasan wayang dan teater klasik sebaiknya dipadukan animasi digital modern?'. Argumen pro yang paling logis adalah apa?",
         "opsi": [
-          "Animasi modern menarik minat remaja mengenal filosofi tradisi tanpa menghapus pesan luhurnya",
           "Animasi digital harus menghapus seluruh dalang dan pemain",
-          "Penonton dilarang datang ke gedung teater"
+          "Memaksakan satu pendapat tanpa mendengarkan sisi lain",
+          "Penonton dilarang datang ke gedung teater",
+          "Animasi modern menarik minat remaja mengenal filosofi tradisi"
         ],
-        "kunci": "Animasi modern menarik minat remaja mengenal filosofi tradisi tanpa menghapus pesan luhurnya",
+        "kunci": "Animasi modern menarik minat remaja mengenal filosofi tradisi",
         "hint": "Argumen pro mendukung gagasan dengan alasan manfaat rasional yang tetap menghormati seni tradisi.",
         "langkah": [
           "Inovasi visual menjembatani selera remaja dengan kekayaan sastra dan seni tradisi.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Bacalah paragraf cerita inspiratif dari Teater Beludru: 'Meski suaranya sempat serak sebelum pementasan, Lumi tetap tenang melatih pernapasan dan tampil sepenuh hati hingga penonton berdiri bertepuk tangan.' Watak tokoh yang menginspirasi adalah apa?",
         "opsi": [
-          "Keputusasaan saat ada hambatan",
-          "Ketenangan menghadapi kendala, keteguhan tekad, dan dedikasi tinggi",
-          "Sikap sombong sebelum tampil"
+          "Sikap sombong sebelum tampil",
+          "Ketenangan menghadapi kendala",
+          "Keinginan menertawakan korban",
+          "Keputusasaan saat ada hambatan"
         ],
-        "kunci": "Ketenangan menghadapi kendala, keteguhan tekad, dan dedikasi tinggi",
+        "kunci": "Ketenangan menghadapi kendala",
         "hint": "Amati respons tenang Lumi ketika menghadapi ujian mendadak sebelum naik panggung.",
         "langkah": [
           "Sikap tenang dan berusaha maksimal mengubah hambatan menjadi momen mengesankan.",
@@ -108,9 +115,10 @@
       {
         "tanya": "Pada teks laporan percobaan akustik ruang Teater Beludru tertulis: 'Dinding berlapis tirai beludru menurunkan waktu dengung sebesar 65% dibanding dinding beton polos.' Mengapa pernyataan ini merupakan bukti kuat laporan ilmiah?",
         "opsi": [
+          "Menunjukkan perbandingan terkontrol antara dua kondisi memakai data persentase terukur",
           "Memakai kalimat seru emosional",
           "Berupa tebakan bebas tanpa pengukuran",
-          "Menunjukkan perbandingan terkontrol antara dua kondisi memakai data persentase terukur"
+          "Menolak semua ilmu biologi tanpa pertimbangan bersama"
         ],
         "kunci": "Menunjukkan perbandingan terkontrol antara dua kondisi memakai data persentase terukur",
         "hint": "Ada kondisi pembanding (dinding beton polos) dan angka penurunan terukur (65%).",
@@ -122,9 +130,10 @@
       {
         "tanya": "Bacalah: 'Majapahit mencapai kejayaan abad ke-14 di bawah Hayam Wuruk dan Gajah Mada, sehingga pasti semua penduduk saat itu tidak pernah punya masalah.' Bagian manakah asumsi keliru?",
         "opsi": [
-          "Pasti semua penduduk saat itu tidak pernah mengalami masalah",
+          "Dipimpin Hayam Wuruk dan Mahapatih Gajah Mada",
           "Majapahit mencapai puncak kejayaan pada abad ke-14",
-          "Dipimpin Hayam Wuruk dan Mahapatih Gajah Mada"
+          "Layanan kantin kapal ini paling nyaman di Jawa Timur",
+          "Pasti semua penduduk saat itu tidak pernah mengalami masalah"
         ],
         "kunci": "Pasti semua penduduk saat itu tidak pernah mengalami masalah",
         "hint": "Kata 'pasti semua ... tidak pernah' adalah generalisasi berlebihan tanpa bukti sejarah.",
@@ -136,9 +145,10 @@
       {
         "tanya": "Dalam menyusun teks rekon pribadi tentang pengalaman menjadi sutradara drama perpisahan kelas 9, struktur akhir yang merefleksikan makna pengalaman tersebut bagi pertumbuhan diri penulis disebut apa?",
         "opsi": [
-          "Abstrak percobaan",
+          "Resolusi",
           "Reorientasi",
-          "Argumen kontra"
+          "Argumen kontra",
+          "Abstrak percobaan"
         ],
         "kunci": "Reorientasi",
         "hint": "Struktur teks rekon: orientasi, urutan peristiwa, dan penutup reflektif ini.",
@@ -155,9 +165,10 @@
       {
         "tanya": "Read this report text: 'Wayang Kulit is a traditional shadow puppet art performed with carved leather puppets and gamelan music. It is recognized by UNESCO.' What accompanies the show?",
         "opsi": [
-          "Plastic whistles",
           "Electric rock guitars only",
-          "Gamelan music"
+          "Gamelan music",
+          "Diesel generators",
+          "Plastic whistles"
         ],
         "kunci": "Gamelan music",
         "hint": "Perhatikan nama alat musik tradisional Nusantara di akhir kalimat pertama.",
@@ -169,9 +180,10 @@
       {
         "tanya": "Complete the Second Conditional sentence at the Round Table: 'If I were the chairperson of the festival, I ... invite traditional musicians from every province.'",
         "opsi": [
-          "would",
+          "did",
           "will",
-          "did"
+          "could",
+          "would"
         ],
         "kunci": "would",
         "hint": "Pola 'If I were...' adalah penanda khas Conditional Type 2, berpasangan dengan 'would + V1'.",
@@ -183,9 +195,10 @@
       {
         "tanya": "Complete the Present Perfect sentence: 'The Velvet Theater ... hosted annual student drama festivals for fifteen years.'",
         "opsi": [
-          "have",
           "has",
-          "were"
+          "were",
+          "had",
+          "have"
         ],
         "kunci": "has",
         "hint": "Subjek tunggal ('The Velvet Theater') + durasi 'for fifteen years' memakai 'has + V3'.",
@@ -199,7 +212,8 @@
         "opsi": [
           "The banquet ended",
           "The knight reached Dragon Gate",
-          "The wise owl solved the ancient riddle"
+          "The wise owl solved the ancient riddle",
+          "The transmitter must be turned off forever"
         ],
         "kunci": "The wise owl solved the ancient riddle",
         "hint": "Klausa Past Perfect ('had already solved') selalu terjadi sebelum aksi Simple Past ('reached').",
@@ -211,11 +225,12 @@
       {
         "tanya": "Koko says, 'I wish our class drama inspires younger students to love Indonesian literature!' Choose the warmest English reply agreeing and supporting his wish.",
         "opsi": [
-          "Amen to that! With our heartfelt script, I'm sure it will inspire them.",
+          "I went to the island last year.",
+          "We watched a show last Tuesday.",
           "No, the gate is silver.",
-          "We watched a show last Tuesday."
+          "Amen to that! With our heartfelt script."
         ],
-        "kunci": "Amen to that! With our heartfelt script, I'm sure it will inspire them.",
+        "kunci": "Amen to that! With our heartfelt script.",
         "hint": "'Heartfelt script' berarti naskah yang tulus menyentuh hati.",
         "langkah": [
           "Respons mendukung harapan Koko dengan penuh semangat dan optimisme.",
@@ -231,10 +246,11 @@
         "tanya": "Di tepi Danau Cermin, air danau jernih memiliki pH netral 7,0. Jika pengamat menguji tiga sampel cairan dengan indikator universal: cuka (pH 3), air danau (pH 7), dan air sabun (pH 10), manakah urutan dari asam ke basa?",
         "opsi": [
           "Air sabun (asam), air danau (basa), cuka (netral)",
-          "Cuka (asam), air danau (netral), dan air sabun (basa)",
-          "Semuanya bersifat netral"
+          "Semuanya bersifat netral",
+          "Cuka (asam), air danau (netral)",
+          "Kedua kertas lakmus berubah menjadi hitam"
         ],
-        "kunci": "Cuka (asam), air danau (netral), dan air sabun (basa)",
+        "kunci": "Cuka (asam), air danau (netral)",
         "hint": "Skala pH berkisar 0 sampai 14: di bawah 7 asam, tepat 7 netral, di atas 7 basa.",
         "langkah": [
           "pH 3 = asam, pH 7 = netral, pH 10 = basa.",
@@ -246,7 +262,8 @@
         "opsi": [
           "2 ohm",
           "200 ohm",
-          "400 ohm"
+          "400 ohm",
+          "598 ohm"
         ],
         "kunci": "400 ohm",
         "hint": "Dari P = V^2 / R, maka R = V^2 : P = (200 x 200) : 100.",
@@ -258,11 +275,12 @@
       {
         "tanya": "Di taman istana, bunga mawar merah batang tinggi heterozigot (MmTt) disilangkan dengan sesamanya. Mengapa keturunan tumbuhan yang berkembang biak secara generatif (biji) memiliki variasi sifat lebih beragam daripada hasil setek?",
         "opsi": [
-          "Generatif menggabungkan gen dari dua sel kelamin induk melalui rekombinasi genetik",
-          "Karena setek memakai dua biji berbeda",
-          "Karena bunga tidak memiliki DNA"
+          "Generatif menggabungkan gen",
+          "Karena bunga tidak memiliki DNA",
+          "Keduanya bersifat garam netral",
+          "Karena setek memakai dua biji berbeda"
         ],
-        "kunci": "Generatif menggabungkan gen dari dua sel kelamin induk melalui rekombinasi genetik",
+        "kunci": "Generatif menggabungkan gen",
         "hint": "Vegetatif (setek/cangkok) menghasilkan klon identik satu induk, sedangkan generatif mencampur alel jantan dan betina.",
         "langkah": [
           "Variasi genetik membuat spesies lebih adaptif menghadapi perubahan lingkungan dan hama baru.",
@@ -272,11 +290,12 @@
       {
         "tanya": "Memasuki masa pubertas, kelenjar endokrin menghasilkan hormon pemicu perubahan fisik sekunder. Kelenjar kecil di dasar otak yang dijuluki 'master gland' pengendali hormon lain adalah apa?",
         "opsi": [
+          "Kelenjar keringat",
+          "Induksi magnetik",
           "Kelenjar ludah",
-          "Kelenjar hipofisis (pituitari)",
-          "Kelenjar keringat"
+          "Kelenjar hipofisis"
         ],
-        "kunci": "Kelenjar hipofisis (pituitari)",
+        "kunci": "Kelenjar hipofisis",
         "hint": "Berukuran sebesar kacang polong di dasar otak yang mengatur kerja kelenjar hormon lainnya.",
         "langkah": [
           "Hipofisis menghasilkan hormon pertumbuhan (GH) serta hormon pengatur kelenjar tiroid dan reproduksi.",
@@ -286,9 +305,10 @@
       {
         "tanya": "Di dalam kubah istana, teknisi memasang trafo step-up untuk pengeras suara khusus dengan kumparan primer 200 lilitan (10 V) dan kumparan sekunder 800 lilitan. Berapa volt tegangan sekunder keluarannya?",
         "opsi": [
+          "57,5 V",
+          "40 V",
           "20 V",
-          "2,5 V",
-          "40 V"
+          "2,5 V"
         ],
         "kunci": "40 V",
         "hint": "Rasio lilitan Ns : Np = 800 : 200 = 4 kali, maka Vs = 4 x 10 V.",
@@ -305,9 +325,10 @@
       {
         "tanya": "Di Meja Bundar, keputusan diambil lewat perwakilan warga yang amanah dan selalu mendengar aspirasi rakyatnya. Dalam sistem pemerintahan Indonesia, lembaga legislatif pusat yang memiliki fungsi legislasi, anggaran, dan pengawasan adalah apa?",
         "opsi": [
-          "DPR (Dewan Perwakilan Rakyat)",
+          "BPK",
           "Mahkamah Agung",
-          "BPK"
+          "DPR (Dewan Perwakilan Rakyat)",
+          "Kerahasiaan penuh tanpa audit"
         ],
         "kunci": "DPR (Dewan Perwakilan Rakyat)",
         "hint": "Diatur dalam Pasal 20A UUD NRI 1945 sebagai wakil rakyat hasil pemilihan umum.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Pembukaan UUD NRI 1945 terdiri atas 4 alinea yang memiliki makna mendalam. Alinea ketiga ('Atas berkat rakhmat Allah Yang Maha Kuasa...') menegaskan pengakuan bangsa Indonesia akan apa?",
         "opsi": [
+          "Negara tidak mengakui nilai ketuhanan",
           "Kemerdekaan terjadi tanpa perjuangan rakyat",
-          "Kemerdekaan Indonesia adalah anugerah Tuhan Yang Maha Esa selain hasil perjuangan luhur bangsa",
-          "Negara tidak mengakui nilai ketuhanan"
+          "Kemerdekaan Indonesia adalah anugerah Tuhan",
+          "Menyerahkan pulau terluar tanpa penjagaan"
         ],
-        "kunci": "Kemerdekaan Indonesia adalah anugerah Tuhan Yang Maha Esa selain hasil perjuangan luhur bangsa",
+        "kunci": "Kemerdekaan Indonesia adalah anugerah Tuhan",
         "hint": "Menunjukkan kesadaran spiritual sekaligus dorongan keinginan luhur untuk hidup berkebangsaan yang bebas.",
         "langkah": [
           "Alinea ketiga memadukan motivasi spiritual (rahmat Tuhan) dan motivasi moral (keinginan luhur bangsa).",
@@ -334,10 +356,11 @@
         "tanya": "Dalam kehidupan berdemokrasi di sekolah dan masyarakat, apabila keputusan mayoritas sudah ditetapkan secara sah, bagaimana sikap terhadap hak-hak kelompok minoritas?",
         "opsi": [
           "Suara minoritas dilarang berbicara selamanya",
-          "Kelompok minoritas kehilangan seluruh haknya",
-          "Hak dasar kelompok minoritas tetap dilindungi, dihormati, dan tidak boleh ditindas"
+          "Hak dasar kelompok minoritas tetap dilindungi, dihormati",
+          "Menganggap hanya satu suku yang berhak melaut",
+          "Kelompok minoritas kehilangan seluruh haknya"
         ],
-        "kunci": "Hak dasar kelompok minoritas tetap dilindungi, dihormati, dan tidak boleh ditindas",
+        "kunci": "Hak dasar kelompok minoritas tetap dilindungi, dihormati",
         "hint": "Demokrasi Pancasila bukan tirani mayoritas, melainkan mengayomi seluruh warga secara adil.",
         "langkah": [
           "Perlindungan HAM berlaku universal bagi mayoritas maupun minoritas sesuai sila kedua dan kelima.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Organisasi internasional PBB didirikan untuk menjaga perdamaian dunia dan kerja sama kemanusiaan. Indonesia pernah beberapa kali terpilih menjadi anggota tidak tetap Dewan Keamanan PBB. Makna pencapaian ini adalah apa?",
         "opsi": [
-          "Kepercayaan tinggi dunia internasional terhadap diplomasi damai dan peran bebas aktif Indonesia",
+          "Menghentikan produksi angkutan dalam negeri",
+          "Indonesia keluar dari kerja sama ASEAN",
           "Indonesia menutup hubungan dengan negara tetangga",
-          "Indonesia keluar dari kerja sama ASEAN"
+          "Kepercayaan tinggi dunia internasional"
         ],
-        "kunci": "Kepercayaan tinggi dunia internasional terhadap diplomasi damai dan peran bebas aktif Indonesia",
+        "kunci": "Kepercayaan tinggi dunia internasional",
         "hint": "Indonesia dikenal sebagai juru damai yang menjembatani dialog antarnegara.",
         "langkah": [
           "Diplomasi Indonesia di PBB memperjuangkan keadilan global, hak kemerdekaan, dan bantuan kemanusiaan.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Sebagai alumni SMP yang kelak terjun ke masyarakat luas, menjaga kerukunan antarumat beragama, antarsuku, dan antargolongan merupakan tanggung jawab siapa?",
         "opsi": [
+          "Seluruh warga negara Indonesia bersama-sama",
+          "Hanya satu anggota yang paling rajin",
           "Hanya pejabat pemerintah di ibu kota",
-          "Seluruh warga negara Indonesia bersama-sama tanpa terkecuali",
           "Hanya tokoh adat tertentu saja"
         ],
-        "kunci": "Seluruh warga negara Indonesia bersama-sama tanpa terkecuali",
+        "kunci": "Seluruh warga negara Indonesia bersama-sama",
         "hint": "Persatuan Indonesia adalah ikhtiar kolektif setiap generasi dari lingkup keluarga hingga negara.",
         "langkah": [
           "Setiap individu yang bersikap toleran, jujur, dan adil sedang memperkuat pondasi NKRI.",

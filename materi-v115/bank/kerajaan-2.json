@@ -19,9 +19,9 @@
       {
         "tanya": "Pesta kerajaan berlangsung selama 2 jam dimulai pukul 16.00. Pukul berapakah pesta itu selesai?",
         "opsi": [
-          "Pukul 19.00",
           "Pukul 17.00",
-          "Pukul 18.00"
+          "Pukul 18.00",
+          "Pukul 19.00"
         ],
         "kunci": "Pukul 18.00",
         "hint": "Tambahkan 2 jam pada angka 16.",
@@ -33,8 +33,8 @@
       {
         "tanya": "Di aula istana disiapkan 6 meja bundar. Setiap meja dikelilingi 6 kursi tamu. Berapa jumlah seluruh kursi di aula?",
         "opsi": [
-          "36 kursi",
           "30 kursi",
+          "36 kursi",
           "42 kursi"
         ],
         "kunci": "36 kursi",
@@ -62,8 +62,8 @@
         "tanya": "Di taman istana ada 64 bunga mawar putih dan 28 bunga mawar merah. Berapa jumlah semua bunga mawar di taman itu?",
         "opsi": [
           "82 bunga",
-          "94 bunga",
-          "92 bunga"
+          "92 bunga",
+          "94 bunga"
         ],
         "kunci": "92 bunga",
         "hint": "Jumlahkan satuan 4 + 8 = 12 lalu simpan 1 ke puluhan.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Bacalah kalimat dialog panggung boneka: 'Terima kasih, Lumi! Berkat bantuanmu aku bisa pulang.' Ungkapan apakah yang diucapkan kelinci?",
         "opsi": [
-          "Ungkapan permintaan maaf",
+          "Kalimat larangan",
           "Ungkapan terima kasih",
-          "Kalimat larangan"
+          "Ungkapan permintaan maaf"
         ],
         "kunci": "Ungkapan terima kasih",
         "hint": "Lihat dua kata pertama pada dialog tersebut.",
@@ -108,8 +108,8 @@
       {
         "tanya": "Pada papan pengumuman Teater Beludru tertulis: 'Pertunjukan boneka dimulai pada hari Minggu pukul sepuluh pagi.' Kapan pertunjukan itu dimulai?",
         "opsi": [
-          "Hari Minggu pukul 08.00",
           "Hari Sabtu pukul 10.00",
+          "Hari Minggu pukul 08.00",
           "Hari Minggu pukul 10.00"
         ],
         "kunci": "Hari Minggu pukul 10.00",
@@ -122,8 +122,8 @@
       {
         "tanya": "Lumi dikenal sebagai burung hantu yang bijak. Persamaan arti (sinonim) dari kata 'bijak' adalah apa?",
         "opsi": [
-          "Pandai dan arif mengambil keputusan",
           "Ceroboh dan terburu-buru",
+          "Pandai dan arif mengambil keputusan",
           "Pemalas"
         ],
         "kunci": "Pandai dan arif mengambil keputusan",
@@ -136,9 +136,9 @@
       {
         "tanya": "Susun kata acak berikut menjadi kalimat yang baik: 'bertepuk tangan - penonton - selesai - setelah - cerita'.",
         "opsi": [
+          "Selesai penonton cerita bertepuk tangan setelah.",
           "Cerita bertepuk tangan setelah penonton selesai.",
-          "Penonton bertepuk tangan setelah cerita selesai.",
-          "Selesai penonton cerita bertepuk tangan setelah."
+          "Penonton bertepuk tangan setelah cerita selesai."
         ],
         "kunci": "Penonton bertepuk tangan setelah cerita selesai.",
         "hint": "Pelaku yang bisa bertepuk tangan adalah 'Penonton'.",
@@ -170,8 +170,8 @@
         "tanya": "The guard gives Koko a riddle: 'I shine in the night sky and look round when full. What am I?'",
         "opsi": [
           "The moon",
-          "The chair",
-          "The shoe"
+          "The shoe",
+          "The chair"
         ],
         "kunci": "The moon",
         "hint": "Benda langit malam yang tampak bulat saat purnama.",
@@ -183,9 +183,9 @@
       {
         "tanya": "The palace hall has 16 silver lamps. How do you read 16 in English?",
         "opsi": [
+          "Six",
           "Sixty",
-          "Sixteen",
-          "Six"
+          "Sixteen"
         ],
         "kunci": "Sixteen",
         "hint": "Six (6) ditambah akhiran belasan (-teen).",
@@ -197,8 +197,8 @@
       {
         "tanya": "The guard says, 'Excuse me, may I check your invitation?' Koko answers politely. Which reply is best?",
         "opsi": [
-          "It is a dog.",
           "Go away now.",
+          "It is a dog.",
           "Yes, here it is."
         ],
         "kunci": "Yes, here it is.",
@@ -230,11 +230,11 @@
       {
         "tanya": "Di tepi Danau Cermin yang tenang, Koko melihat bayangan pohon dan bulan tampak jelas di air. Mengapa permukaan air tenang bisa memantulkan bayangan mirip cermin?",
         "opsi": [
-          "Karena pohon tumbuh terbalik di bawah air",
-          "Karena permukaan air yang rata memantulkan cahaya secara teratur",
-          "Karena air danau berubah menjadi kaca padat"
+          "Karena air danau berubah menjadi kaca padat",
+          "Karena permukaan air yang rata memantulkan cahaya",
+          "Karena pohon tumbuh terbalik di bawah air"
         ],
-        "kunci": "Karena permukaan air yang rata memantulkan cahaya secara teratur",
+        "kunci": "Karena permukaan air yang rata memantulkan cahaya",
         "hint": "Bandingkan permukaan rata yang licin dengan permukaan bergelombang.",
         "langkah": [
           "Permukaan rata dan tenang memantulkan berkas cahaya ke arah teratur menuju mata kita.",
@@ -244,11 +244,11 @@
       {
         "tanya": "Benda manakah di istana yang berbentuk bangun ruang tabung (silinder) seperti menara bundar dan kaleng biskuit?",
         "opsi": [
-          "Kertas tipis datar",
           "Dadu kubus",
-          "Gelas silinder dan kaleng susu"
+          "Gelas silinder",
+          "Kertas tipis datar"
         ],
-        "kunci": "Gelas silinder dan kaleng susu",
+        "kunci": "Gelas silinder",
         "hint": "Bangun ruang tabung memiliki alas dan tutup berbentuk lingkaran.",
         "langkah": [
           "Tabung memiliki sisi lengkung serta alas dan tutup lingkaran.",
@@ -258,9 +258,9 @@
       {
         "tanya": "Di panggung Teater Beludru, lampu sorot menyorot boneka tangan hingga bayangannya tampak di layar putih. Apa yang terjadi jika layar digeser lebih jauh dari boneka?",
         "opsi": [
-          "Bayangan pada layar tampak semakin besar",
           "Bayangan berubah menjadi warna hijau",
-          "Lampu sorot langsung mati"
+          "Lampu sorot langsung mati",
+          "Bayangan pada layar tampak semakin besar"
         ],
         "kunci": "Bayangan pada layar tampak semakin besar",
         "hint": "Cahaya menyebar lurus dari lampu melewati tepi boneka menuju layar.",
@@ -272,11 +272,11 @@
       {
         "tanya": "Di taman kerajaan, Koko mendengar lonceng Menara Dentang berbunyi lebih pelan ketika Koko berjalan makin jauh dari menara. Mengapa?",
         "opsi": [
+          "Karena suara terdengar makin lemah seiring bertambahnya jarak",
           "Karena lonceng berhenti bergetar saat kita berjalan",
-          "Karena suara terdengar makin lemah seiring bertambahnya jarak dari sumber bunyi",
           "Karena telinga hilang saat jauh"
         ],
-        "kunci": "Karena suara terdengar makin lemah seiring bertambahnya jarak dari sumber bunyi",
+        "kunci": "Karena suara terdengar makin lemah seiring bertambahnya jarak",
         "hint": "Bandingkan suara bel sekolah saat berdiri di dekat bel dan saat di ujung lapangan.",
         "langkah": [
           "Energi bunyi menyebar ke segala arah saat merambat di udara.",
@@ -286,9 +286,9 @@
       {
         "tanya": "Pada malam hari di Danau Cermin, air danau terasa sejuk dan banyak katak bersuara di tepi air. Katak termasuk hewan yang dapat hidup di dua alam, yaitu di mana saja?",
         "opsi": [
+          "Di darat dan di air",
           "Hanya di atas awan",
-          "Di udara dan di api",
-          "Di darat dan di air"
+          "Di udara dan di api"
         ],
         "kunci": "Di darat dan di air",
         "hint": "Kecebong hidup di air, sedangkan katak dewasa melompat di darat dan berenang di air.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Di Meja Bundar, para tamu memilih permainan kelompok dengan cara bermusyawarah. Mengapa keputusan musyawarah lebih baik daripada paksaan satu orang?",
         "opsi": [
-          "Karena semua suara didengar sehingga keputusan terasa adil dan disepakati bersama",
           "Karena rapat jadi berlangsung tiga hari",
+          "Karena semua suara didengar",
           "Karena hanya pemimpin yang boleh senang"
         ],
-        "kunci": "Karena semua suara didengar sehingga keputusan terasa adil dan disepakati bersama",
+        "kunci": "Karena semua suara didengar",
         "hint": "Musyawarah mufakat adalah nilai luhur sila keempat Pancasila.",
         "langkah": [
           "Keputusan yang melibatkan pendapat bersama lebih mudah diterima semua pihak.",
@@ -319,8 +319,8 @@
       {
         "tanya": "Dalam permainan tebak peran di istana, kelompok Koko kalah tipis dari kelompok lain. Bagaimana sikap sportif yang patut diteladani?",
         "opsi": [
-          "Menuduh pemenang curang tanpa bukti",
           "Mengucapkan selamat kepada kelompok pemenang dengan senyum",
+          "Menuduh pemenang curang tanpa bukti",
           "Langsung meninggalkan aula sambil marah"
         ],
         "kunci": "Mengucapkan selamat kepada kelompok pemenang dengan senyum",
@@ -333,11 +333,11 @@
       {
         "tanya": "Sebaliknya, saat kelompok Koko berhasil menang lomba cerita boneka, sikap rendah hati yang tepat adalah apa?",
         "opsi": [
-          "Mengaku menang karena hebat sendirian",
+          "Bersyukur, berterima kasih",
           "Menertawakan kelompok lain keras-keras",
-          "Bersyukur, berterima kasih, dan tidak mengejek kelompok yang kalah"
+          "Mengaku menang karena hebat sendirian"
         ],
-        "kunci": "Bersyukur, berterima kasih, dan tidak mengejek kelompok yang kalah",
+        "kunci": "Bersyukur, berterima kasih",
         "hint": "Pemenang sejati tetap santun dan menghormati peserta lain.",
         "langkah": [
           "Tidak sombong saat menang membuat teman-teman tetap menyukai kita.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Saat pertunjukan Teater Beludru dimulai, ada anak yang duduk di barisan belakang dan terhalang topi tinggi penonton di depannya. Apa tindakan sopan pemilik topi itu saat menyadari hal tersebut?",
         "opsi": [
-          "Melepas topinya sebentar agar anak di belakang bisa melihat panggung",
-          "Memakai topi lebih tinggi lagi",
-          "Menyuruh anak di belakang pindah ke luar"
+          "Menyuruh anak di belakang pindah ke luar",
+          "Melepas topinya sebentar",
+          "Memakai topi lebih tinggi lagi"
         ],
-        "kunci": "Melepas topinya sebentar agar anak di belakang bisa melihat panggung",
+        "kunci": "Melepas topinya sebentar",
         "hint": "Tenggang rasa berarti peduli pada kenyamanan orang di sekitar kita.",
         "langkah": [
           "Melepas topi membantu penonton di belakang menikmati pertunjukan dengan jelas.",
@@ -361,11 +361,11 @@
       {
         "tanya": "Di aula istana hadir tamu dengan keyakinan agama berbeda-beda. Sebelum makan jamuan, setiap tamu berdoa menurut agama masing-masing. Bagaimana sikap toleransi yang benar?",
         "opsi": [
+          "Menertawakan cara berdoa orang lain",
           "Mengganggu teman yang sedang berdoa",
-          "Menghormati setiap tamu yang sedang berdoa dengan tenang",
-          "Menertawakan cara berdoa orang lain"
+          "Menghormati setiap tamu"
         ],
-        "kunci": "Menghormati setiap tamu yang sedang berdoa dengan tenang",
+        "kunci": "Menghormati setiap tamu",
         "hint": "Toleransi beragama adalah pengamalan sila pertama Pancasila.",
         "langkah": [
           "Setiap warga berhak beribadah sesuai agama dan kepercayaannya.",

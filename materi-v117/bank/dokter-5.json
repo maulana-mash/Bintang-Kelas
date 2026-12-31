@@ -6,8 +6,9 @@
         "tanya": "Dalam 1 kotak susu 250 ml terdapat 150 kalori. Jika seorang siswa minum 2 kotak, berapa total kalori yang masuk?",
         "opsi": [
           "250 kalori",
+          "300 kalori",
           "400 kalori",
-          "300 kalori"
+          "450 kalori"
         ],
         "kunci": "300 kalori",
         "hint": "Kalikan jumlah kalori per kotak dengan banyak kotak.",
@@ -19,6 +20,7 @@
       {
         "tanya": "Piring Gizi berisi 1/2 bagian sayur dan buah, serta 1/4 bagian makanan pokok. Berapa bagian sisa piring untuk lauk protein?",
         "opsi": [
+          "1/5 bagian",
           "1/4 bagian",
           "1/2 bagian",
           "3/4 bagian"
@@ -33,9 +35,10 @@
       {
         "tanya": "Dari 40 siswa kelas 5 yang diperiksa di Klinik Bintang, 85% memiliki gigi sehat. Berapa banyak siswa yang giginya sehat?",
         "opsi": [
-          "32 siswa",
+          "38 siswa",
+          "36 siswa",
           "34 siswa",
-          "36 siswa"
+          "32 siswa"
         ],
         "kunci": "34 siswa",
         "hint": "Hitung 85/100 dikalikan 40.",
@@ -48,8 +51,9 @@
         "tanya": "Sebuah wadah infus latihan berisi 1,5 liter air garam. Jika tiap percobaan memakai 0,25 liter, berapa kali percobaan bisa dilakukan?",
         "opsi": [
           "4 kali",
+          "6 kali",
           "8 kali",
-          "6 kali"
+          "10 kali"
         ],
         "kunci": "6 kali",
         "hint": "Bagi 1,5 dengan 0,25 (sama seperti 150 ÷ 25).",
@@ -61,8 +65,9 @@
       {
         "tanya": "Data suhu tubuh 5 hari pasien (dalam °C): 37, 38, 37, 36, 37. Berapa rata-rata suhu tubuh pasien selama 5 hari itu?",
         "opsi": [
-          "37 °C",
+          "38 °C",
           "37,5 °C",
+          "37 °C",
           "36,5 °C"
         ],
         "kunci": "37 °C",
@@ -80,9 +85,10 @@
       {
         "tanya": "Bacalah: 'Kurang minum air membuat tubuh cepat lelah karena aliran darah menjadi kurang lancar.' Hubungan antarklausa dalam kalimat itu adalah apa?",
         "opsi": [
-          "Pertentangan",
+          "Pilihan",
+          "Definisi",
           "Sebab-akibat",
-          "Pilihan"
+          "Pertentangan"
         ],
         "kunci": "Sebab-akibat",
         "hint": "Perhatikan kata penghubung 'karena' di tengah kalimat.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Manakah kalimat yang menggunakan kata hubung pertentangan secara tepat dalam bacaan kesehatan?",
         "opsi": [
-          "Budi suka makan buah dan ia rajin minum air.",
+          "Budi suka makan buah.",
+          "Karena ... sehingga ...",
           "Budi makan buah karena rasanya manis.",
-          "Budi suka makan buah, tetapi ia masih jarang makan sayur."
+          "Budi suka makan buah dan ia rajin minum air."
         ],
-        "kunci": "Budi suka makan buah, tetapi ia masih jarang makan sayur.",
+        "kunci": "Budi suka makan buah.",
         "hint": "Kata hubung pertentangan antara lain 'tetapi', 'namun', atau 'sedangkan'.",
         "langkah": [
           "Kalimat pertama mempertentangkan dua kebiasaan dengan kata 'tetapi'.",
@@ -108,9 +115,10 @@
       {
         "tanya": "Pada teks penjelasan tentang cara kerja paru-paru, istilah teknis 'oksigen' dan 'diafragma' digunakan agar tulisan bersifat bagaimana?",
         "opsi": [
-          "Ilmiah dan akurat",
           "Fiktif seperti dongeng",
-          "Samar dan membingungkan"
+          "Kedokteran hewan",
+          "Samar dan membingungkan",
+          "Ilmiah dan akurat"
         ],
         "kunci": "Ilmiah dan akurat",
         "hint": "Teks eksplanasi ilmiah memakai istilah tepat sesuai bidang ilmunya.",
@@ -122,9 +130,10 @@
       {
         "tanya": "Perhatikan kalimat: 'Dokter Koko menasihati agar kita tidur delapan jam setiap malam.' Bentuk kalimat langsung yang benar adalah apa?",
         "opsi": [
-          "Dokter Koko berkata \"tidurlah delapan jam setiap malam\"",
+          "Lumi berseru, Mari kita cari petunjuk di tepi Danau Cermin!",
+          "Dokter Koko berkata: tidurlah delapan jam setiap malam.",
           "Dokter Koko berkata, \"Tidurlah delapan jam setiap malam.\"",
-          "Dokter Koko berkata: tidurlah delapan jam setiap malam."
+          "Dokter Koko berkata \"tidurlah delapan jam setiap malam\""
         ],
         "kunci": "Dokter Koko berkata, \"Tidurlah delapan jam setiap malam.\"",
         "hint": "Kalimat langsung memakai tanda koma sebelum tanda petik ganda dan diawali huruf kapital.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Jika kamu meringkas artikel sepanjang 4 paragraf tentang gizi seimbang, langkah paling tepat adalah apa?",
         "opsi": [
-          "Menyalin ulang seluruh kata dari awal sampai akhir",
+          "Membuat artikel menjadi dongeng fiksi",
           "Menghapus semua informasi penting",
-          "Menggabungkan gagasan pokok tiap paragraf dengan kalimat sendiri"
+          "Menyalin ulang seluruh kata dari awal sampai akhir",
+          "Menggabungkan gagasan pokok tiap paragraf"
         ],
-        "kunci": "Menggabungkan gagasan pokok tiap paragraf dengan kalimat sendiri",
+        "kunci": "Menggabungkan gagasan pokok tiap paragraf",
         "hint": "Ringkasan mempertahankan inti bacaan dalam bentuk lebih singkat.",
         "langkah": [
           "Menemukan gagasan pokok tiap paragraf lalu merangkainya menjaga keutuhan makna.",
@@ -155,11 +165,12 @@
       {
         "tanya": "Read the notice: 'Keep the clinic quiet. Patients need to rest.' What should visitors do?",
         "opsi": [
-          "Speak softly and avoid making noise",
+          "Speak softly",
+          "Buoys are broken",
           "Play loud music in the hall",
           "Run around the beds"
         ],
-        "kunci": "Speak softly and avoid making noise",
+        "kunci": "Speak softly",
         "hint": "'Quiet' means calm and not noisy.",
         "langkah": [
           "Visitors must speak softly so patients can rest comfortably.",
@@ -169,9 +180,10 @@
       {
         "tanya": "Choose the correct sentence giving health advice with 'should not':",
         "opsi": [
+          "The orangutan is the most smartly ape.",
+          "You not should eat too much sugar.",
           "You should not eating too much sugar.",
-          "You should not eat too much sugary snack.",
-          "You not should eat too much sugar."
+          "You should not eat too much sugary snack."
         ],
         "kunci": "You should not eat too much sugary snack.",
         "hint": "After modal 'should not', always use the base verb (Verb 1).",
@@ -183,9 +195,10 @@
       {
         "tanya": "In a science chart, 'The heart pumps blood throughout the body.' What does 'pumps' mean here?",
         "opsi": [
-          "Memotong",
+          "Memompa",
+          "Diizinkan",
           "Menyimpan",
-          "Memompa"
+          "Memotong"
         ],
         "kunci": "Memompa",
         "hint": "Think of how the heart pushes blood through vessels.",
@@ -197,9 +210,10 @@
       {
         "tanya": "Complete the question: '___ hours do you sleep every night?' (menanyakan jumlah jam yang dapat dihitung)",
         "opsi": [
-          "How many",
           "How much",
-          "How tall"
+          "Simple Future Tense",
+          "How tall",
+          "How many"
         ],
         "kunci": "How many",
         "hint": "Pilih kata tanya untuk benda jamak yang bisa dihitung satu per satu (countable).",
@@ -212,8 +226,9 @@
         "tanya": "Which food group provides the most vitamin C in an English nutrition poster?",
         "opsi": [
           "Butter and cooking oil",
-          "Oranges and guavas",
-          "White sugar and salt"
+          "White sugar and salt",
+          "Contains heavy plastic",
+          "Oranges and guavas"
         ],
         "kunci": "Oranges and guavas",
         "hint": "Citrus fruits and guava are famous vitamin C sources.",
@@ -230,9 +245,10 @@
       {
         "tanya": "Dalam sistem peredaran darah manusia, pembuluh darah yang membawa darah keluar dari jantung ke seluruh tubuh disebut apa?",
         "opsi": [
+          "Arteri (pembuluh nadi)",
           "Vena (pembuluh balik)",
-          "Trakea",
-          "Arteri (pembuluh nadi)"
+          "Rongga hidung",
+          "Trakea"
         ],
         "kunci": "Arteri (pembuluh nadi)",
         "hint": "Ingat pembuluh berdinding tebal yang mengalirkan darah dari jantung.",
@@ -246,6 +262,7 @@
         "opsi": [
           "Alveolus",
           "Kerongkongan",
+          "Paru-paru",
           "Usus besar"
         ],
         "kunci": "Alveolus",
@@ -258,6 +275,7 @@
       {
         "tanya": "Di saluran pencernaan manusia, penyerapan sebagian besar sari-sari makanan ke dalam darah terjadi di organ mana?",
         "opsi": [
+          "Usus besar",
           "Kerongkongan",
           "Usus halus",
           "Tenggorokan"
@@ -272,11 +290,12 @@
       {
         "tanya": "Sel darah putih (leukosit) di Lab Imun memiliki peran utama yang sangat penting, yaitu apa?",
         "opsi": [
-          "Mengangkut oksigen saja",
           "Menguatkan enamel gigi",
-          "Melawan kuman dan bibit penyakit"
+          "Melawan kuman",
+          "Mengangkut oksigen saja",
+          "Musim salju"
         ],
-        "kunci": "Melawan kuman dan bibit penyakit",
+        "kunci": "Melawan kuman",
         "hint": "Anggap sel ini sebagai pasukan penjaga pertahanan tubuh.",
         "langkah": [
           "Leukosit memakan dan menetralkan bakteri serta virus yang masuk.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Penyakit anemia ditandai tubuh mudah lemas dan pucat karena kekurangan zat besi pembentuk hemoglobin. Makanan pencegahnya adalah apa?",
         "opsi": [
-          "Bayam, hati, dan daging tanpa lemak",
+          "Es batu murni",
           "Permen kapas dan sirup",
-          "Es batu murni"
+          "Produsen utama",
+          "Bayam, hati"
         ],
-        "kunci": "Bayam, hati, dan daging tanpa lemak",
+        "kunci": "Bayam, hati",
         "hint": "Tubuh memerlukan sumber zat besi untuk membentuk sel darah merah.",
         "langkah": [
           "Sayuran hijau tua dan lauk hewani kaya zat besi membantu mencegah anemia.",
@@ -305,9 +325,10 @@
       {
         "tanya": "Program posyandu di kampung memberikan penimbangan balita dan edukasi gizi gratis bagi warga. Nilai Pancasila yang tampak jelas adalah apa?",
         "opsi": [
+          "Persaingan siapa cepat dia dapat",
+          "Sikap acuh tak acuh",
           "Individualisme",
-          "Kemanusiaan dan keadilan sosial",
-          "Sikap acuh tak acuh"
+          "Kemanusiaan dan keadilan sosial"
         ],
         "kunci": "Kemanusiaan dan keadilan sosial",
         "hint": "Layanan kesehatan merata menolong sesama tanpa memandang status ekonomi.",
@@ -319,9 +340,10 @@
       {
         "tanya": "Ketika seorang teman pulang dari perawatan rumah sakit dan tertinggal pelajaran, bentuk solidaritas terbaik kelas adalah apa?",
         "opsi": [
+          "Menyalahkan teman saat waktu hampir habis",
+          "Membantunya meminjamkan catatan dan belajar bersama",
           "Membiarkannya mengejar sendiri tanpa bantuan",
-          "Menertawakan nilainya yang tertinggal",
-          "Membantunya meminjamkan catatan dan belajar bersama"
+          "Menertawakan nilainya yang tertinggal"
         ],
         "kunci": "Membantunya meminjamkan catatan dan belajar bersama",
         "hint": "Solidaritas berarti saling menguatkan saat ada yang kesulitan.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Mengapa aturan larangan merokok di sekitar sekolah dan klinik wajib ditaati semua orang?",
         "opsi": [
-          "Melindungi pernapasan anak dan pasien dari asap berbahaya",
-          "Hanya supaya ruangan terlihat kosong",
-          "Agar warna cat dinding tidak berubah"
+          "Mengejek aroma ikan di rumahnya",
+          "Agar warna cat dinding tidak berubah",
+          "Melindungi pernapasan anak",
+          "Hanya supaya ruangan terlihat kosong"
         ],
-        "kunci": "Melindungi pernapasan anak dan pasien dari asap berbahaya",
+        "kunci": "Melindungi pernapasan anak",
         "hint": "Asap rokok membahayakan perokok pasif di sekitarnya.",
         "langkah": [
           "Udara bersih adalah hak anak dan pasien yang sedang memulihkan diri.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Jika kamu melihat iklan obat kuat ajaib di internet yang menjanjikan sembuh dalam 1 detik tanpa izin BPOM, apa sikap bijakmu?",
         "opsi": [
-          "Langsung membeli dalam jumlah banyak",
-          "Tidak percaya dan tetap berkonsultasi pada tenaga medis",
-          "Menyuruh semua teman mencobanya"
+          "Tidak percaya",
+          "Menyuruh semua teman mencobanya",
+          "Sikap membedakan golongan",
+          "Langsung membeli dalam jumlah banyak"
         ],
-        "kunci": "Tidak percaya dan tetap berkonsultasi pada tenaga medis",
+        "kunci": "Tidak percaya",
         "hint": "Produk kesehatan aman harus teruji dan terdaftar resmi.",
         "langkah": [
           "Klaim berlebihan tanpa izin resmi berbahaya bagi kesehatan.",
@@ -362,6 +386,7 @@
         "tanya": "Dalam kelompok proyek poster kesehatan sekolah, dua teman berbeda pendapat tentang warna latar. Bagaimana penyelesaian demokratisnya?",
         "opsi": [
           "Ketua kelompok memarahi keduanya",
+          "Saling mengejek sampai suasana kelas ricuh",
           "Proyek dibatalkan saja",
           "Berdiskusi membandingkan keterbacaan lalu memilih bersama"
         ],

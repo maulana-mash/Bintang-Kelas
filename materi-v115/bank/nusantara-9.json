@@ -5,6 +5,7 @@
       {
         "tanya": "Miniatur Rumah Gadang dibuat sebangun dengan bangunan aslinya. Jika panjang bangunan asli 18 m, lebar 12 m, dan panjang miniatur 45 cm, berapa cm lebar miniatur itu?",
         "opsi": [
+          "42 cm",
           "36 cm",
           "30 cm",
           "24 cm"
@@ -19,11 +20,12 @@
       {
         "tanya": "Dua buah papan ukiran motif segitiga pada dinding Rumah Gadang dikatakan kongruen apabila memenuhi syarat apa?",
         "opsi": [
+          "Bentuk sama",
           "Sudut sama tetapi ukurannya jauh berbeda",
           "Hanya warnanya saja yang sama",
-          "Bentuk sama dan seluruh sisi serta sudut bersesuaian sama besar persis"
+          "Kuadran IV"
         ],
-        "kunci": "Bentuk sama dan seluruh sisi serta sudut bersesuaian sama besar persis",
+        "kunci": "Bentuk sama",
         "hint": "Bedakan sebangun (bentuk sama, ukuran sebanding) dengan kongruen (bentuk dan ukuran sama persis).",
         "langkah": [
           "Bangun kongruen dapat saling menutupi tepat jika ditumpuk.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Suatu motif simetri lipat ukiran titik M(-3, 4) direfleksikan terhadap sumbu-Y. Di mana koordinat bayangan M'?",
         "opsi": [
-          "(3, 4)",
+          "(−3, 4)",
+          "(4, -3)",
           "(-3, -4)",
-          "(4, -3)"
+          "(3, 4)"
         ],
         "kunci": "(3, 4)",
         "hint": "Refleksi terhadap sumbu-Y membalik tanda x dan mempertahankan y: (-x, y).",
@@ -47,9 +50,10 @@
       {
         "tanya": "Lengkung atap gonjong dimodelkan oleh parabola y = x^2 - 4x + 5. Berapa koordinat titik puncak (minimum) lengkungan tersebut?",
         "opsi": [
+          "(-2, 1)",
           "(2, 5)",
-          "(2, 1)",
-          "(-2, 1)"
+          "(−2, 5)",
+          "(2, 1)"
         ],
         "kunci": "(2, 1)",
         "hint": "Sumbu simetri x = -(-4)/(2 x 1) = 2, lalu substitusi x = 2 ke y = 2^2 - 4(2) + 5.",
@@ -61,9 +65,10 @@
       {
         "tanya": "Hitung nilai bentuk pangkat pecahan ukuran kayu adat: 27^(2/3) + 16^(1/2).",
         "opsi": [
-          "17",
           "11",
-          "13"
+          "13",
+          "17",
+          "19"
         ],
         "kunci": "13",
         "hint": "27 = 3^3 sehingga 27^(2/3) = 3^2 = 9, dan 16^(1/2) = akar(16) = 4.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Dalam teks diskusi mengenai modernisasi desa adat Tongkonan, pihak pro mendukung fasilitas wisata modern sementara pihak kontra mengkhawatirkan lunturnya keaslian adat. Bagaimana sikap penulis teks diskusi yang baik?",
         "opsi": [
-          "Netral menyajikan kedua argumen secara berimbang lalu menawarkan solusi moderat di simpulan",
-          "Mengejek pihak kontra agar diam",
-          "Menghapus seluruh argumen pro"
+          "Menghapus seluruh argumen pro",
+          "Mengusir semua penduduk pulau",
+          "Netral menyajikan kedua argumen",
+          "Mengejek pihak kontra agar diam"
         ],
-        "kunci": "Netral menyajikan kedua argumen secara berimbang lalu menawarkan solusi moderat di simpulan",
+        "kunci": "Netral menyajikan kedua argumen",
         "hint": "Ciri teks diskusi bermutu adalah kenetralan paparan argumen dan solusi saling menguntungkan.",
         "langkah": [
           "Solusi moderatnya bisa berupa penataan zona wisata di luar inti kampung adat agar keaslian terjaga.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Bacalah teks deskripsi kompleks Tongkonan: 'Atap bambu berlapis yang melengkung anggun itu bukan sekadar pelindung hujan, melainkan lambang penghormatan pada leluhur.' Kata hubung korelatif pada kalimat itu adalah apa?",
         "opsi": [
+          "Baik ... maupun ...",
+          "Bukan sekadar ...",
           "Jika ... maka ...",
-          "Bukan sekadar ... melainkan ...",
-          "Baik ... maupun ..."
+          "Pertentangan makna."
         ],
-        "kunci": "Bukan sekadar ... melainkan ...",
+        "kunci": "Bukan sekadar ...",
         "hint": "Konjungsi korelatif baku memasangkan 'bukan' dengan 'melainkan' (bukan dengan 'tetapi').",
         "langkah": [
           "Pasangan baku EYD V: 'bukan ..., melainkan ...' dan 'tidak ..., tetapi ...'.",
@@ -109,10 +116,11 @@
         "tanya": "Pada proyek infografik 5 Rumah Adat Nusantara, siswa kelas 9 diminta menyajikan perbandingan tinggi atap, bahan utama, dan provinsi asal. Mengapa infografik perlu mencantumkan sumber rujukan di bagian bawah?",
         "opsi": [
           "Karena diwajibkan menyembunyikan nama pembuatnya",
+          "Karena merupakan nama benda mati",
           "Agar tulisan makin penuh sesak",
-          "Untuk menghargai sumber data dan membuktikan keakuratan informasi budaya yang ditampilkan"
+          "Untuk menghargai sumber data"
         ],
-        "kunci": "Untuk menghargai sumber data dan membuktikan keakuratan informasi budaya yang ditampilkan",
+        "kunci": "Untuk menghargai sumber data",
         "hint": "Pencantuman sumber adalah etika literasi informasi sekaligus bukti validitas data.",
         "langkah": [
           "Pembaca dapat menelusuri informasi lebih lanjut dari sumber kredibel seperti Kemendikbudristek atau museum.",
@@ -124,6 +132,7 @@
         "opsi": [
           "Rekon faktual sejarah budaya",
           "Rekon imajinatif fiksi",
+          "Daftar harga tiket bioskop",
           "Teks prosedur memasak"
         ],
         "kunci": "Rekon faktual sejarah budaya",
@@ -137,10 +146,11 @@
         "tanya": "Dalam cerita pendek inspiratif tentang remaja pewaris pengukir Tongkonan yang memadukan motif tradisi dengan desain produk modern, amanat utama yang dipetik pembaca adalah apa?",
         "opsi": [
           "Budaya lama tidak bisa berjalan bersama teknologi modern",
-          "Generasi muda dapat melestarikan warisan budaya sekaligus berinovasi kreatif mengikuti zaman",
+          "Keinginan mengalahkan semua orang dengan curang",
+          "Generasi muda dapat melestarikan warisan budaya",
           "Remaja sebaiknya meninggalkan tradisi daerahnya"
         ],
-        "kunci": "Generasi muda dapat melestarikan warisan budaya sekaligus berinovasi kreatif mengikuti zaman",
+        "kunci": "Generasi muda dapat melestarikan warisan budaya",
         "hint": "Tradisi dan inovasi modern dapat berkolaborasi mengangkat ekonomi kreatif lokal.",
         "langkah": [
           "Cerita inspiratif mendorong siswa bangga menjadi penerus sekaligus inovator budaya Nusantara.",
@@ -155,9 +165,10 @@
       {
         "tanya": "Read this report text on Honai: 'Honai is a circular wooden dwelling found in the Baliem Valley of Papua. Its thick thatched roof acts as natural insulation against freezing mountain nights.' What does 'insulation' mean here?",
         "opsi": [
-          "Bahan pewarna kain",
+          "Penyekat atau penahan panas agar ruangan tidak mudah dingin",
           "Alat pengeras suara",
-          "Penyekat atau penahan panas agar ruangan tidak mudah dingin"
+          "Because hydroponic plants never need water",
+          "Bahan pewarna kain"
         ],
         "kunci": "Penyekat atau penahan panas agar ruangan tidak mudah dingin",
         "hint": "Konteks 'against freezing mountain nights' menjelaskan fungsi penahan panas atap jerami.",
@@ -169,8 +180,9 @@
       {
         "tanya": "Complete the passive report sentence about Joglo: 'In traditional Javanese architecture, the four central pillars ... saka guru.'",
         "opsi": [
-          "are called",
           "is calling",
+          "are carry",
+          "are called",
           "called"
         ],
         "kunci": "are called",
@@ -183,9 +195,10 @@
       {
         "tanya": "Complete the Present Perfect sentence: 'Indonesian craftspeople ... passed down the art of weaving songket for centuries.'",
         "opsi": [
-          "has",
+          "having",
           "have",
-          "were"
+          "were",
+          "has"
         ],
         "kunci": "have",
         "hint": "Subjek jamak ('craftspeople') + durasi 'for centuries' (selama berabad-abad) memakai Present Perfect.",
@@ -197,9 +210,10 @@
       {
         "tanya": "Read the dialogue: Rani: 'I wish I could visit all five traditional houses in Indonesia someday.' Koko: 'Me too! If we ... enough time and savings, we would travel from Sumatra to Papua.'",
         "opsi": [
-          "will have",
+          "had",
+          "has",
           "have",
-          "had"
+          "will have"
         ],
         "kunci": "had",
         "hint": "Induk kalimatnya memakai 'would travel' (Conditional Type 2), jadi klausa If memakai Verb 2 dari 'have'.",
@@ -211,8 +225,9 @@
       {
         "tanya": "Read this folk tale sentence: 'Before the villagers built the new longhouse, they had gathered strong ironwood timber from the nearby forest.' Which action happened FIRST?",
         "opsi": [
-          "Gathering strong ironwood timber",
           "Building the new longhouse",
+          "The rescue helicopter arriving",
+          "Gathering strong ironwood timber",
           "Celebrating the harvest festival"
         ],
         "kunci": "Gathering strong ironwood timber",
@@ -228,14 +243,15 @@
     "key": "G-v19-nusantara-sains-9",
     "soal": [
       {
-        "tanya": "Pada rumah adat Joglo, empat tiang saka guru menopang beban atap total 40.000 N secara merata (10.000 N per tiang). Jika luas dasar batu umpak setiap tiang 0,25 m2, berapa Pascal tekanan pada tanah di bawah tiap umpak?",
+        "tanya": "Pada rumah adat Joglo, empat tiang saka guru menopang beban atap total 40.000 N secara merata (10.000 N per tiang). Jika luas dasar batu umpak setiap tiang 0,25 m², berapa Pascal tekanan pada tanah di bawah tiap umpak?",
         "opsi": [
           "2.500 Pa",
+          "10.000 Pa",
           "40.000 Pa",
-          "10.000 Pa"
+          "47.500 Pa"
         ],
         "kunci": "40.000 Pa",
-        "hint": "Gunakan P = F : A = 10.000 N : 0,25 m2 (membagi 0,25 sama dengan mengalikan 4).",
+        "hint": "Gunakan P = F : A = 10.000 N : 0,25 m² (membagi 0,25 sama dengan mengalikan 4).",
         "langkah": [
           "Beban tiap tiang = 40.000 : 4 = 10.000 N.",
           "P = 10.000 : 0,25 = 40.000 Pa; batu umpak yang lebar mengurangi tekanan agar tiang tidak amblas ke tanah."
@@ -246,9 +262,10 @@
         "opsi": [
           "Induksi magnetik",
           "Hukum Pascal",
-          "Pewarisan sifat (genetika Hukum Mendel)"
+          "Tanaman hidroponik biasa",
+          "Pewarisan sifat"
         ],
-        "kunci": "Pewarisan sifat (genetika Hukum Mendel)",
+        "kunci": "Pewarisan sifat",
         "hint": "Menggabungkan sifat unggul dari dua induk berbeda melalui persilangan lalu menyeleksi keturunan terbaik.",
         "langkah": [
           "Pemuliaan tanaman (breeding) menerapkan hukum pewarisan sifat untuk menghasilkan bibit unggul berproduksi tinggi.",
@@ -258,9 +275,10 @@
       {
         "tanya": "Proses fermentasi kedelai menjadi tempe khas Nusantara memakai kapang Rhizopus oligosporus, sedangkan fermentasi singkong menjadi tapai memakai ragi Saccharomyces cerevisiae. Keduanya adalah contoh produk apa?",
         "opsi": [
-          "Bioteknologi pangan konvensional Nusantara",
+          "Oksigen murni dan garam dapur",
+          "Reaksi netralisasi asam-basa",
           "Rekayasa kloning hewan",
-          "Reaksi netralisasi asam-basa"
+          "Bioteknologi pangan konvensional Nusantara"
         ],
         "kunci": "Bioteknologi pangan konvensional Nusantara",
         "hint": "Kearifan lokal pangan Indonesia telah memanfaatkan fermentasi mikroorganisme selama berabad-abad.",
@@ -274,7 +292,8 @@
         "opsi": [
           "Rp4.500",
           "Rp9.000",
-          "Rp18.000"
+          "Rp18.000",
+          "Rp22.500"
         ],
         "kunci": "Rp9.000",
         "hint": "Daya total 40 W x 5 jam = 200 Wh/hari; 30 hari = 6.000 Wh = 6 kWh; kalikan 6 x Rp1.500.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Pada sistem pengawetan alami bambu dan kayu rumah adat Nusantara (seperti merendam bambu di aliran sungai agar patinya larut sehingga tidak dimakan kumbang bubuk), prinsip ilmiah ramah lingkungan yang diterapkan adalah apa?",
         "opsi": [
-          "Menambah racun ke air sungai",
+          "Menghilangkan sumber makanan serangga perusak",
           "Mengubah bambu menjadi logam besi",
-          "Menghilangkan sumber makanan serangga perusak tanpa memakai bahan kimia beracun"
+          "Menambah racun ke air sungai",
+          "Menambah sampah di tempat pembuangan akhir"
         ],
-        "kunci": "Menghilangkan sumber makanan serangga perusak tanpa memakai bahan kimia beracun",
+        "kunci": "Menghilangkan sumber makanan serangga perusak",
         "hint": "Kumbang bubuk memakan zat tepung (pati) di dalam batang bambu.",
         "langkah": [
           "Perendaman alami melarutkan pati bambu sehingga bambu jauh lebih awet dan tahan rayap/bubuk.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Kehidupan komunal puluhan keluarga di Rumah Betang Kalimantan menunjukkan keseimbangan antara hak individu dan kewajiban sosial. Dalam Pembukaan UUD 1945, semangat keadilan sosial ini termuat pada Pokok Pikiran keberapa?",
         "opsi": [
-          "Pokok Pikiran kedua (negara hendak mewujudkan keadilan sosial bagi seluruh rakyat)",
+          "Tidak tercantum dalam Pembukaan",
           "Pokok Pikiran keempat saja",
-          "Tidak tercantum dalam Pembukaan"
+          "Pasal penutup tambahan",
+          "Pokok Pikiran kedua"
         ],
-        "kunci": "Pokok Pikiran kedua (negara hendak mewujudkan keadilan sosial bagi seluruh rakyat)",
+        "kunci": "Pokok Pikiran kedua",
         "hint": "Pokok Pikiran kedua merupakan penjabaran langsung dari sila kelima Pancasila.",
         "langkah": [
           "Keadilan sosial menghendaki setiap warga memperoleh hak dan melaksanakan kewajiban secara seimbang.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Dalam menjaga keutuhan NKRI yang majemuk, ancaman perpecahan di era media sosial kerap muncul dalam bentuk politik identitas dan hoaks SARA. Sikap tangguh pelajar kelas 9 menjaga persatuan adalah apa?",
         "opsi": [
+          "Hanya bergaul dengan teman sesuku",
+          "Memegang teguh Bhinneka Tunggal Ika",
           "Ikut memanaskan konflik antar-daerah di komentar",
-          "Memegang teguh Bhinneka Tunggal Ika, melakukan cek fakta, dan menolak segala provokasi kebencian",
-          "Hanya bergaul dengan teman sesuku"
+          "Menyebarkan kepanikan saat terjadi gempa"
         ],
-        "kunci": "Memegang teguh Bhinneka Tunggal Ika, melakukan cek fakta, dan menolak segala provokasi kebencian",
+        "kunci": "Memegang teguh Bhinneka Tunggal Ika",
         "hint": "Keutuhan NKRI di era digital membutuhkan kecerdasan literasi sekaligus kedewasaan toleransi.",
         "langkah": [
           "Pelajar menjadi agen perdamaian yang mengutamakan persatuan Indonesia di ruang nyata maupun maya.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Sistem otonomi daerah di Indonesia mengakui daerah istimewa dan otonomi khusus (seperti Aceh, DKI Jakarta, DI Yogyakarta, dan Papua) sesuai Pasal 18B ayat (1) UUD 1945. Apa tujuan pengakuan kekhususan tersebut?",
         "opsi": [
-          "Menghapus UUD 1945 di daerah tersebut",
           "Memisahkan daerah khusus dari negara Indonesia",
-          "Menghormati sejarah dan kearifan lokal daerah sekaligus memperkokoh persatuan dalam NKRI"
+          "Menghapus UUD 1945 di daerah tersebut",
+          "Menyerahkan pulau terluar tanpa penjagaan",
+          "Menghormati sejarah dan kearifan lokal daerah"
         ],
-        "kunci": "Menghormati sejarah dan kearifan lokal daerah sekaligus memperkokoh persatuan dalam NKRI",
+        "kunci": "Menghormati sejarah dan kearifan lokal daerah",
         "hint": "NKRI tetap satu kesatuan, namun memberi ruang penghormatan pada sejarah serta adat unik daerah.",
         "langkah": [
           "Pengakuan kekhususan daerah mempercepat kesejahteraan lokal dan menjaga harmonisasi pusat-daerah.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Dalam pergaulan internasional, Indonesia mempromosikan rumah adat, batik, gamelan, angklung, dan pencak silat melalui diplomasi budaya di UNESCO dan forum ASEAN. Manfaat diplomasi budaya ini adalah apa?",
         "opsi": [
-          "Meningkatkan pengakuan dunia, melestarikan warisan bangsa, dan mendorong ekonomi kreatif rakyat",
-          "Menghilangkan hak cipta masyarakat Indonesia",
-          "Menutup kunjungan wisatawan budaya"
+          "Meningkatkan pengakuan dunia",
+          "Menutup kunjungan wisatawan budaya",
+          "mengurangi hak cipta masyarakat Indonesia",
+          "Mengabaikan kebutuhan dalam negeri"
         ],
-        "kunci": "Meningkatkan pengakuan dunia, melestarikan warisan bangsa, dan mendorong ekonomi kreatif rakyat",
+        "kunci": "Meningkatkan pengakuan dunia",
         "hint": "Diplomasi budaya (soft power) memperkenalkan wajah ramah dan kaya peradaban Indonesia ke dunia.",
         "langkah": [
           "Pengakuan UNESCO memberi perlindungan moral sekaligus kebanggaan bagi generasi muda.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Pasal 28C ayat (1) UUD NRI 1945 menjamin hak setiap orang mengembangkan diri melalui ilmu pengetahuan, seni, dan budaya demi meningkatkan kualitas hidup. Bagaimana cara pelajar kelas 9 memanfaatkan hak ini secara bertanggung jawab?",
         "opsi": [
-          "Menjiplak karya seni daerah lain lalu mengakuinya sendiri",
-          "Tekun mengasah bakat sains maupun seni budaya sambil menghargai karya dan hak orang lain",
-          "Mengabaikan kewajiban belajar di sekolah"
+          "Mengabaikan kewajiban belajar di sekolah",
+          "Menyerahkan seluruh kerja sosial hanya kepada orang tua",
+          "Tekun mengasah bakat sains maupun seni budaya sambil menghargai karya",
+          "Menjiplak karya seni daerah lain lalu mengakuinya sendiri"
         ],
-        "kunci": "Tekun mengasah bakat sains maupun seni budaya sambil menghargai karya dan hak orang lain",
+        "kunci": "Tekun mengasah bakat sains maupun seni budaya sambil menghargai karya",
         "hint": "Hak pengembangan diri berjalan seiring dengan kejujuran berkarya dan disiplin belajar.",
         "langkah": [
           "Pelajar yang kreatif dan beretika menjadi modal utama kemajuan Indonesia Emas.",

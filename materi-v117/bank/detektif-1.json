@@ -20,8 +20,8 @@
         "tanya": "Kotak bukti awalnya berisi 15 kelereng, kini tinggal 8 kelereng. Berapa kelereng yang dipinjam Dito?",
         "opsi": [
           "6 kelereng",
-          "8 kelereng",
-          "7 kelereng"
+          "7 kelereng",
+          "8 kelereng"
         ],
         "kunci": "7 kelereng",
         "hint": "Kurangkan 15 dengan sisa 8.",
@@ -33,8 +33,8 @@
       {
         "tanya": "Lupi mengikuti jejak batu bernomor: 2, 4, 6, 8, ___. Angka batu berikutnya adalah berapa?",
         "opsi": [
-          "10",
           "9",
+          "10",
           "12"
         ],
         "kunci": "10",
@@ -48,8 +48,8 @@
         "tanya": "Teka-teki Lupi: Umur kucing Cici adalah 3 tahun lebih tua dari 5 tahun. Berapa tahun umur kucing Cici?",
         "opsi": [
           "2 tahun",
-          "8 tahun",
-          "7 tahun"
+          "7 tahun",
+          "8 tahun"
         ],
         "kunci": "8 tahun",
         "hint": "Lebih tua berarti dijumlahkan.",
@@ -62,8 +62,8 @@
         "tanya": "Dua kantong bukti berisi total 12 koin. Jika kantong kiri berisi 5 koin, berapa koin di kantong kanan?",
         "opsi": [
           "6 koin",
-          "8 koin",
-          "7 koin"
+          "7 koin",
+          "8 koin"
         ],
         "kunci": "7 koin",
         "hint": "Kurangkan total 12 dengan isi kantong kiri 5.",
@@ -80,9 +80,9 @@
       {
         "tanya": "Misteri Pesan Rahasia: Aku terbuat dari karet, bukan makanan, dan tugasku menghapus coretan pensil. Benda apakah aku?",
         "opsi": [
+          "Gunting",
           "Penghapus",
-          "Penggaris besi",
-          "Gunting"
+          "Penggaris besi"
         ],
         "kunci": "Penghapus",
         "hint": "Pikirkan alat tulis kecil pendamping pensil.",
@@ -94,8 +94,8 @@
       {
         "tanya": "Kasus Topi Merah: Ani bertopi biru dan Budi bertopi kuning. Hanya ada satu topi merah di antara Ani, Budi, dan Caca. Siapa pemilik topi merah?",
         "opsi": [
-          "Ani",
           "Caca",
+          "Ani",
           "Budi"
         ],
         "kunci": "Caca",
@@ -108,8 +108,8 @@
       {
         "tanya": "Lupi menemukan sandi terbalik: 'UKUB'. Jika dibaca dari belakang ke depan, kata apakah yang muncul?",
         "opsi": [
-          "KUBU",
           "KUKU",
+          "KUBU",
           "BUKU"
         ],
         "kunci": "BUKU",
@@ -122,8 +122,8 @@
       {
         "tanya": "Siapakah pendamping Koko Detektif? Aku burung bermata bundar besar yang aktif di malam hari.",
         "opsi": [
-          "Burung hantu",
           "Ayam jantan",
+          "Burung hantu",
           "Ikan mas"
         ],
         "kunci": "Burung hantu",
@@ -136,8 +136,8 @@
       {
         "tanya": "Kode rahasia Lupi: Ambil huruf pertama dari tiap kata 'Pagi Ini Nenek Tulis Ulang'. Kata apa yang terbentuk?",
         "opsi": [
-          "PANTU",
           "PINTU",
+          "PANTU",
           "PINTA"
         ],
         "kunci": "PINTU",
@@ -155,8 +155,8 @@
       {
         "tanya": "English Riddle: 'I am made of wood and you use me to write on paper.' Benda apakah aku?",
         "opsi": [
-          "Plate",
           "Pillow",
+          "Plate",
           "Pencil"
         ],
         "kunci": "Pencil",
@@ -183,8 +183,8 @@
       {
         "tanya": "Clue Note: 'Lina lost something in class. You fill it with water and drink from it.' Benda apakah yang hilang?",
         "opsi": [
-          "Blackboard",
           "Water bottle",
+          "Blackboard",
           "Eraser"
         ],
         "kunci": "Water bottle",
@@ -197,8 +197,8 @@
       {
         "tanya": "Case Clue: 'The sky is dark, stars twinkle, and it is time to sleep.' Waktu apakah ini dalam bahasa Inggris?",
         "opsi": [
-          "Morning",
           "Noon",
+          "Morning",
           "Night"
         ],
         "kunci": "Night",
@@ -212,8 +212,8 @@
         "tanya": "Lupi's puzzle: Dari tiga kata 'Apple, Banana, Chair', mana kata yang BUKAN termasuk kelompok buah?",
         "opsi": [
           "Chair",
-          "Apple",
-          "Banana"
+          "Banana",
+          "Apple"
         ],
         "kunci": "Chair",
         "hint": "Cari benda yang tidak bisa dimakan.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Di dalam kotak kertas tertutup ada satu benda misterius yang ikut bergerak saat magnet digeser di luar kotak. Kemungkinan benda itu adalah apa?",
         "opsi": [
+          "Klip baja",
           "Penghapus karet",
-          "Kelereng kaca",
-          "Klip baja"
+          "Kelereng kaca"
         ],
         "kunci": "Klip baja",
         "hint": "Magnet tetap bisa menarik benda besi/baja menembus kertas tipis.",
@@ -258,9 +258,9 @@
       {
         "tanya": "Petunjuk jam hilang: Matahari tepat berada di atas kepala dan bayangan tiang sangat pendek. Sekitar pukul berapa kejadian itu?",
         "opsi": [
-          "Pukul 12 siang",
+          "Pukul 8 malam",
           "Pukul 6 pagi",
-          "Pukul 8 malam"
+          "Pukul 12 siang"
         ],
         "kunci": "Pukul 12 siang",
         "hint": "Bayangan paling pendek terjadi saat matahari berada di titik tertinggi.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Di meja dapur ada gelas berisi cairan bening. Koki mencicipi setetes dan terasa asin. Cairan apakah itu?",
         "opsi": [
+          "Susu cokelat",
           "Air gula manis",
-          "Larutan air garam",
-          "Susu cokelat"
+          "Larutan air garam"
         ],
         "kunci": "Larutan air garam",
         "hint": "Garam larut bening dalam air dan memberi rasa asin.",
@@ -286,9 +286,9 @@
       {
         "tanya": "Tanaman pot di ruang rahasia mendadak layu dan pucat. Apa dua kebutuhan utama yang tidak didapat tanaman itu?",
         "opsi": [
-          "Batu dan plastik",
+          "Air dan cahaya matahari",
           "Musik dan televisi",
-          "Air dan cahaya matahari"
+          "Batu dan plastik"
         ],
         "kunci": "Air dan cahaya matahari",
         "hint": "Tumbuhan hidup memerlukan air serta cahaya matahari untuk membuat makanan.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Brankas Logika: Pensil Roni tidak ada di meja. Sebelum menuduh teman, langkah adil pertama yang wajib dilakukan Roni adalah apa?",
         "opsi": [
-          "Memeriksa tas dan kolong mejanya sendiri dengan tenang",
+          "Memeriksa tas",
           "Langsung memarahi Edo",
           "Mengambil pensil teman lain diam-diam"
         ],
-        "kunci": "Memeriksa tas dan kolong mejanya sendiri dengan tenang",
+        "kunci": "Memeriksa tas",
         "hint": "Memeriksa barang sendiri dulu mencegah tuduhan keliru.",
         "langkah": [
           "Ternyata sering kali barang hanya terselip di tas sendiri.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Saat guru bertanya siapa yang tidak sengaja memecahkan pot bunga, sikap jujur saksi yang baik adalah apa?",
         "opsi": [
-          "Mengarang cerita palsu",
-          "Menceritakan kejadian sebenarnya dengan sopan tanpa melebih-lebihkan",
-          "Menuduh anak yang tidak ada di tempat"
+          "Menceritakan kejadian sebenarnya dengan sopan",
+          "Menuduh anak yang tidak ada di tempat",
+          "Mengarang cerita palsu"
         ],
-        "kunci": "Menceritakan kejadian sebenarnya dengan sopan tanpa melebih-lebihkan",
+        "kunci": "Menceritakan kejadian sebenarnya dengan sopan",
         "hint": "Kejujuran membantu masalah diselesaikan dengan adil.",
         "langkah": [
           "Berkata apa adanya dan sopan adalah ciri anak berintegritas.",
@@ -334,10 +334,10 @@
         "tanya": "Kasus keamanan anak: Jika orang yang tidak dikenal menanyakan alamat rumahmu saat menunggu jemputan, tindakan amanmu adalah apa?",
         "opsi": [
           "Memberi tahu semua rahasia rumah",
-          "Langsung ikut naik mobilnya",
-          "Tidak memberi tahu dan segera mendekat ke guru atau satpam sekolah"
+          "Tidak memberi tahu",
+          "Langsung ikut naik mobilnya"
         ],
-        "kunci": "Tidak memberi tahu dan segera mendekat ke guru atau satpam sekolah",
+        "kunci": "Tidak memberi tahu",
         "hint": "Data alamat rumah bersifat pribadi demi keselamatan.",
         "langkah": [
           "Selalu berlindung dan melapor ke guru/satpam bila merasa tidak nyaman.",
@@ -347,9 +347,9 @@
       {
         "tanya": "Tim detektif beranggotakan 3 anak mendapat 6 stiker bintang. Bagaimana pembagian yang adil untuk semua anggota?",
         "opsi": [
-          "Masing-masing anak mendapat 2 stiker",
+          "Stiker dibuang saja",
           "Ketua mengambil 6 stiker sendiri",
-          "Stiker dibuang saja"
+          "Masing-masing anak mendapat 2 stiker"
         ],
         "kunci": "Masing-masing anak mendapat 2 stiker",
         "hint": "Bagilah 6 stiker sama rata untuk 3 anak.",
@@ -362,10 +362,10 @@
         "tanya": "Jika dua temanmu berselisih, cara bijak seorang penengah adalah apa?",
         "opsi": [
           "Hanya membela sahabat terdekat saja",
-          "Mendengarkan cerita keduanya secara adil sebelum memberi saran",
-          "Ikut berteriak memarahi keduanya"
+          "Ikut berteriak memarahi keduanya",
+          "Mendengarkan cerita keduanya"
         ],
-        "kunci": "Mendengarkan cerita keduanya secara adil sebelum memberi saran",
+        "kunci": "Mendengarkan cerita keduanya",
         "hint": "Penengah yang adil tidak berat sebelah.",
         "langkah": [
           "Mendengar kedua belah pihak mengungkap duduk perkara yang sebenarnya.",

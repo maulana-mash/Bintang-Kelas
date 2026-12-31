@@ -6,8 +6,8 @@
         "tanya": "Petunjuk Lupi: Kunci brankas ada di loker sesudah nomor 4 dan sebelum nomor 6. Nomor loker berapa itu?",
         "opsi": [
           "Nomor 5",
-          "Nomor 3",
-          "Nomor 7"
+          "Nomor 7",
+          "Nomor 3"
         ],
         "kunci": "Nomor 5",
         "hint": "Sebutkan urutan 4, ..., 6 pelan-pelan.",
@@ -33,9 +33,9 @@
       {
         "tanya": "Di piring awalnya ada 6 kue, lalu tersisa 4 kue. Berapa kue yang sudah dimakan?",
         "opsi": [
-          "3 kue",
           "1 kue",
-          "2 kue"
+          "2 kue",
+          "3 kue"
         ],
         "kunci": "2 kue",
         "hint": "Hitung dari 4 menuju 6.",
@@ -47,9 +47,9 @@
       {
         "tanya": "Lupi melihat kode brankas: merah, kuning, merah, kuning. Warna kartu berikutnya untuk membuka brankas adalah apa?",
         "opsi": [
-          "Merah",
           "Hijau",
-          "Hitam"
+          "Hitam",
+          "Merah"
         ],
         "kunci": "Merah",
         "hint": "Lihat dua warna yang berganti satu demi satu.",
@@ -61,8 +61,8 @@
       {
         "tanya": "Petunjuk: Topi Detektif disimpan di rak yang jumlah topinya lebih banyak (Rak A isi 3, Rak B isi 7). Di rak mana topi itu?",
         "opsi": [
-          "Rak A",
           "Rak B",
+          "Rak A",
           "Tidak ada di kedua rak"
         ],
         "kunci": "Rak B",
@@ -80,9 +80,9 @@
       {
         "tanya": "Teka-teki Lupi: Aku hewan besar, punya belalai panjang, dan telinga sangat lebar. Siapakah aku?",
         "opsi": [
-          "Semut",
           "Ikan",
-          "Gajah"
+          "Gajah",
+          "Semut"
         ],
         "kunci": "Gajah",
         "hint": "Ingat hewan darat terbesar yang punya belalai.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Teka-teki pesan rahasia: Aku menempel di dinding, punya angka 1 sampai 12, dan dua jarum berputar. Benda apakah aku?",
         "opsi": [
+          "Panci sup",
           "Jam dinding",
-          "Bantal tidur",
-          "Panci sup"
+          "Bantal tidur"
         ],
         "kunci": "Jam dinding",
         "hint": "Kita melihat benda ini untuk tahu pukul berapa sekarang.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Lupi menemukan kartu bertuliskan PAYUNG. Huruf pertama dari kata rahasia itu adalah huruf apa?",
         "opsi": [
-          "Y",
           "P",
-          "G"
+          "G",
+          "Y"
         ],
         "kunci": "P",
         "hint": "Perhatikan huruf paling depan saat mengeja kata itu.",
@@ -122,8 +122,8 @@
       {
         "tanya": "Baca catatan Lupi: 'Rara meminjamkan pensil kepada Budi.' Siapa anak yang membawa pensil untuk dipinjamkan?",
         "opsi": [
-          "Budi",
           "Kucing",
+          "Budi",
           "Rara"
         ],
         "kunci": "Rara",
@@ -136,9 +136,9 @@
       {
         "tanya": "Teka-teki kotak bekal: Kulitku berwarna kuning, bentukku melengkung, dan aku disukai monyet. Buah apakah aku?",
         "opsi": [
-          "Pisang",
           "Wortel",
-          "Batu"
+          "Batu",
+          "Pisang"
         ],
         "kunci": "Pisang",
         "hint": "Pikirkan buah kuning melengkung yang mudah dikupas.",
@@ -156,8 +156,8 @@
         "tanya": "Lupi's English riddle: 'I say Meow and I love milk.' Hewan apakah aku dalam bahasa Inggris?",
         "opsi": [
           "Dog",
-          "Cat",
-          "Bird"
+          "Bird",
+          "Cat"
         ],
         "kunci": "Cat",
         "hint": "Hewan berbulu lembut yang mengeong.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Teka-teki Ruang Sidik: 'I am yellow and I shine in the morning sky.' Benda langit apakah aku?",
         "opsi": [
-          "Moon",
+          "Sun",
           "Chair",
-          "Sun"
+          "Moon"
         ],
         "kunci": "Sun",
         "hint": "Benda terang hangat yang terbit di pagi hari.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Teka-teki warna Lupi: 'I am the color of fresh leaves and grass.' Warna apakah aku dalam bahasa Inggris?",
         "opsi": [
-          "Green",
           "Red",
-          "White"
+          "White",
+          "Green"
         ],
         "kunci": "Green",
         "hint": "Ingat warna daun dan rumput segar.",
@@ -197,9 +197,9 @@
       {
         "tanya": "Teka-teki mainan hilang: 'I am round and you can kick me on the field.' Benda apakah aku?",
         "opsi": [
-          "Book",
           "Ball",
-          "Cup"
+          "Cup",
+          "Book"
         ],
         "kunci": "Ball",
         "hint": "Mainan bulat yang sering ditendang di lapangan.",
@@ -211,8 +211,8 @@
       {
         "tanya": "Teka-teki buah: 'I am red, sweet, and my name starts with A.' Buah apakah aku dalam bahasa Inggris?",
         "opsi": [
-          "Banana",
           "Milk",
+          "Banana",
           "Apple"
         ],
         "kunci": "Apple",
@@ -244,7 +244,7 @@
       {
         "tanya": "Di meja detektif hanya tersisa air dingin, padahal tadi ada es batu di gelas. Ke mana perginya es batu itu?",
         "opsi": [
-          "Es terbang ke bulan",
+          "Es melayang di udara",
           "Es mencair menjadi air",
           "Es berubah menjadi batu bata"
         ],
@@ -258,8 +258,8 @@
       {
         "tanya": "Lupi melihat gambar gelap berbentuk kelinci di dinding saat senter dinyalakan. Gambar gelap itu disebut apa?",
         "opsi": [
-          "Pelangi",
           "Hujan",
+          "Pelangi",
           "Bayangan"
         ],
         "kunci": "Bayangan",
@@ -305,9 +305,9 @@
       {
         "tanya": "Kasus kejujuran: Koko menemukan penghapus biru di lantai kelas yang bukan miliknya. Apa yang harus Koko lakukan?",
         "opsi": [
-          "Langsung menyembunyikan di tas",
+          "Menyerahkan ke guru atau mencari pemiliknya",
           "Membuangnya ke luar jendela",
-          "Menyerahkan ke guru atau mencari pemiliknya"
+          "Langsung menyembunyikan di tas"
         ],
         "kunci": "Menyerahkan ke guru atau mencari pemiliknya",
         "hint": "Barang temuan harus dikembalikan kepada pemiliknya.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Di Brankas Logika, ada buku jatuh di lantai, tapi Koko tidak melihat kejadiannya. Sikap adil yang benar adalah apa?",
         "opsi": [
-          "Membantu memungutnya tanpa menuduh sembarangan",
           "Langsung memarahi teman terdekat",
+          "Membantu memungutnya",
           "Membiarkannya terinjak-injak"
         ],
-        "kunci": "Membantu memungutnya tanpa menuduh sembarangan",
+        "kunci": "Membantu memungutnya",
         "hint": "Detektif hebat tidak menuduh orang tanpa bukti.",
         "langkah": [
           "Membantu merapikan buku dan bertanya baik-baik adalah sikap adil.",
@@ -333,9 +333,9 @@
       {
         "tanya": "Hanya ada satu kaca pembesar mainan untuk berdua. Cara paling adil agar keduanya senang adalah apa?",
         "opsi": [
+          "Mematahkannya jadi dua",
           "Merebut lalu lari",
-          "Memakainya bergantian",
-          "Mematahkannya jadi dua"
+          "Memakainya bergantian"
         ],
         "kunci": "Memakainya bergantian",
         "hint": "Berbagi giliran membuat semua anak bisa mencoba.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Jika kita tidak sengaja menyenggol gelas hingga tumpah, sikap pemberani dan jujur adalah apa?",
         "opsi": [
-          "Menyalahkan adik yang tidak tahu apa-apa",
           "Berbohong dan kabur",
-          "Mengaku jujur, minta maaf, dan bantu mengelap"
+          "Mengaku jujur, minta maaf",
+          "Menyalahkan adik yang tidak tahu apa-apa"
         ],
-        "kunci": "Mengaku jujur, minta maaf, dan bantu mengelap",
+        "kunci": "Mengaku jujur, minta maaf",
         "hint": "Berani mengakui kesalahan adalah tanda anak hebat.",
         "langkah": [
           "Meminta maaf dan membantu membersihkan menunjukkan tanggung jawab.",
@@ -361,11 +361,11 @@
       {
         "tanya": "Untuk membuat kejutan kartu ucapan ulang tahun bagi guru, sikap kerja sama anak-anak adalah apa?",
         "opsi": [
-          "Ikut menggambar rapi dan menjaga suasana gembira",
-          "Merusak kartu teman",
-          "Tidak mau ikut dan mengejek"
+          "mengabaikan perawatan kartu teman",
+          "Tidak mau ikut dan mengejek",
+          "Ikut menggambar rapi"
         ],
-        "kunci": "Ikut menggambar rapi dan menjaga suasana gembira",
+        "kunci": "Ikut menggambar rapi",
         "hint": "Bekerja sama membuat kejutan terasa hangat.",
         "langkah": [
           "Setiap anak bisa menyumbang gambar atau ucapan manis.",

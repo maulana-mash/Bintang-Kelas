@@ -19,9 +19,9 @@
       {
         "tanya": "Mesin perakit memasang 6 baris baut pada panel robot. Setiap baris terdiri atas 9 baut. Berapa jumlah seluruh baut pada panel itu?",
         "opsi": [
-          "56 baut",
           "45 baut",
-          "54 baut"
+          "54 baut",
+          "56 baut"
         ],
         "kunci": "54 baut",
         "hint": "Hitung perkalian 6 x 9.",
@@ -33,9 +33,9 @@
       {
         "tanya": "Bip membawa 42 roda gigi kecil yang akan dipasang sama banyak pada 6 robot pembantu. Berapa roda gigi yang diterima tiap robot?",
         "opsi": [
+          "6 roda gigi",
           "7 roda gigi",
-          "8 roda gigi",
-          "6 roda gigi"
+          "8 roda gigi"
         ],
         "kunci": "7 roda gigi",
         "hint": "Bagi 42 dengan 6 menggunakan fakta perkalian 6.",
@@ -62,8 +62,8 @@
         "tanya": "Lampu penanda energi pada mesin menurun dengan pola tetap: 64, 56, 48, 40. Berapa angka berikutnya pada pola menurun tersebut?",
         "opsi": [
           "30",
-          "34",
-          "32"
+          "32",
+          "34"
         ],
         "kunci": "32",
         "hint": "Cari selisih penurunan antara 64 dan 56, lalu kurangkan dari 40.",
@@ -80,9 +80,9 @@
       {
         "tanya": "Di Radio Kresek, Koko menerima pesan terputus: 'Tolong kirim ... cadangan ke Menara Daya.' Kata benda yang paling tepat agar pesan jelas adalah apa?",
         "opsi": [
-          "baterai",
           "berlari",
-          "hijau"
+          "hijau",
+          "baterai"
         ],
         "kunci": "baterai",
         "hint": "Pilih nama benda penyimpan listrik yang dibutuhkan Menara Daya.",
@@ -123,8 +123,8 @@
         "tanya": "Bacalah pesan radio ini: 'Bip kehabisan daya di dekat jembatan besi. Koko segera membawa pengisi daya portabel.' Di manakah posisi Bip saat kehabisan daya?",
         "opsi": [
           "Di dekat jembatan besi",
-          "Di dalam gudang cat",
-          "Di atas atap pabrik"
+          "Di atas atap pabrik",
+          "Di dalam gudang cat"
         ],
         "kunci": "Di dekat jembatan besi",
         "hint": "Perhatikan keterangan tempat pada kalimat pertama.",
@@ -136,8 +136,8 @@
       {
         "tanya": "Saat menyampaikan laporan lewat radio yang kadang berbunyi kresek, mengapa kita perlu berbicara pelan, jelas, dan menyebut lokasi dengan tepat?",
         "opsi": [
-          "Agar baterai radio cepat habis di tengah jalan",
           "Agar penerima memahami isi laporan tanpa salah alamat",
+          "Agar baterai radio cepat habis di tengah jalan",
           "Agar tidak ada orang yang mendengar laporan itu"
         ],
         "kunci": "Agar penerima memahami isi laporan tanpa salah alamat",
@@ -155,8 +155,8 @@
       {
         "tanya": "At Bee Hangar, Koko guides the yellow drone with simple commands. What does 'Fly up!' mean?",
         "opsi": [
-          "Terbang ke bawah",
           "Berhenti di lantai",
+          "Terbang ke bawah",
           "Terbang ke atas"
         ],
         "kunci": "Terbang ke atas",
@@ -170,8 +170,8 @@
         "tanya": "The yellow drone is directly above the landing pad. Which English command tells it to go down gently?",
         "opsi": [
           "Move down!",
-          "Turn around!",
-          "Go far away!"
+          "Go far away!",
+          "Turn around!"
         ],
         "kunci": "Move down!",
         "hint": "Kebalikan dari 'up' (atas) adalah 'down' (bawah).",
@@ -184,8 +184,8 @@
         "tanya": "The control screen shows: 'Battery is low.' What should Koko do to the drone?",
         "opsi": [
           "Fly it higher into the clouds",
-          "Charge the battery soon",
-          "Paint the drone blue"
+          "Paint the drone blue",
+          "Charge the battery soon"
         ],
         "kunci": "Charge the battery soon",
         "hint": "'Low' berarti rendah atau hampir habis.",
@@ -197,9 +197,9 @@
       {
         "tanya": "Koko checks the landing pad letters: 'Pad A is open. Pad B is full.' Where should the yellow drone land?",
         "opsi": [
+          "On Pad A",
           "Outside the hangar",
-          "On Pad B",
-          "On Pad A"
+          "On Pad B"
         ],
         "kunci": "On Pad A",
         "hint": "'Open' berarti terbuka/kosong, sedangkan 'full' berarti penuh.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Complete Koko's sequence for the robot drone: 'First turn on the power, ... check the wings, and finally fly.'",
         "opsi": [
-          "then",
           "under",
-          "cold"
+          "cold",
+          "then"
         ],
         "kunci": "then",
         "hint": "Pilih kata urutan bahasa Inggris yang berarti 'kemudian' atau 'lalu'.",
@@ -230,9 +230,9 @@
       {
         "tanya": "Di Inti Kilat, Koko menekan sakelar tetapi lampu percobaan tidak menyala. Salah satu penyebab paling umum pada rangkaian sederhana adalah apa?",
         "opsi": [
-          "Warna meja percobaan terlalu terang",
           "Baterai habis atau sambungan kabel tidak terpasang rapat",
-          "Ruangan terlalu bersih dari debu"
+          "Ruangan terlalu bersih dari debu",
+          "Warna meja percobaan terlalu terang"
         ],
         "kunci": "Baterai habis atau sambungan kabel tidak terpasang rapat",
         "hint": "Lampu membutuhkan aliran listrik dari sumber daya melalui rangkaian tertutup.",
@@ -245,8 +245,8 @@
         "tanya": "Pada rangkaian lampu baterai kecil, bagian yang berfungsi menyambung dan memutus aliran listrik dengan aman disebut apa?",
         "opsi": [
           "Lensa kaca",
-          "Roda gigi",
-          "Sakelar"
+          "Sakelar",
+          "Roda gigi"
         ],
         "kunci": "Sakelar",
         "hint": "Tombol yang biasa kita tekan di dinding saat menyalakan atau mematikan lampu kamar.",
@@ -259,8 +259,8 @@
         "tanya": "Koko menguji tiga benda untuk menyambung dua ujung kabel baterai kecil: klip kertas besi, sedotan plastik, dan stik kayu. Benda mana yang dapat menghantarkan listrik?",
         "opsi": [
           "Klip kertas besi",
-          "Stik kayu",
-          "Sedotan plastik"
+          "Sedotan plastik",
+          "Stik kayu"
         ],
         "kunci": "Klip kertas besi",
         "hint": "Logam seperti tembaga dan besi merupakan penghantar listrik (konduktor).",
@@ -272,11 +272,11 @@
       {
         "tanya": "Mengapa kabel listrik di rumah dan bengkel robot dilapisi bungkus plastik atau karet di bagian luarnya?",
         "opsi": [
+          "Agar listrik keluar dari sisi kabel",
           "Agar kabel menjadi lebih berat",
-          "Agar tangan aman dari sengatan listrik karena plastik bersifat isolator",
-          "Agar listrik keluar dari sisi kabel"
+          "Agar tangan aman dari sengatan listrik"
         ],
-        "kunci": "Agar tangan aman dari sengatan listrik karena plastik bersifat isolator",
+        "kunci": "Agar tangan aman dari sengatan listrik",
         "hint": "Ingat perbedaan bahan penghantar (konduktor) dan penghambat listrik (isolator).",
         "langkah": [
           "Di dalam kabel terdapat kawat logam penghantar listrik.",
@@ -286,11 +286,11 @@
       {
         "tanya": "Saat memperbaiki rangkaian baterai di Inti Kilat, Koko mengganti lampu putus dengan lampu baru, namun masih belum menyala. Langkah pemeriksaan logis berikutnya adalah apa?",
         "opsi": [
-          "Menyiram baterai dengan air dingin",
           "Langsung membuang seluruh papan percobaan",
-          "Memeriksa daya baterai, posisi kutub baterai, dan sambungan kabel satu per satu"
+          "Memeriksa daya baterai, posisi kutub baterai",
+          "Menyiram baterai dengan air dingin"
         ],
-        "kunci": "Memeriksa daya baterai, posisi kutub baterai, dan sambungan kabel satu per satu",
+        "kunci": "Memeriksa daya baterai, posisi kutub baterai",
         "hint": "Pemecahan masalah teknis dilakukan berurutan dengan memeriksa komponen lain yang mungkin bermasalah.",
         "langkah": [
           "Jika lampu sudah baru tetapi tetap padam, sumber masalah bisa pada baterai atau kabel.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Di Bengkel Rukun, Koko dan dua temannya harus memperbaiki Bip yang rodanya lepas dan baterainya lemah. Bagaimana cara membagi tugas yang adil?",
         "opsi": [
-          "Membagi tugas sesuai kemampuan masing-masing agar selesai cepat bersama",
+          "Membagi tugas sesuai kemampuan masing-masing",
           "Satu orang memperbaiki semuanya sementara yang lain bermain",
           "Membiarkan Bip rusak sampai besok"
         ],
-        "kunci": "Membagi tugas sesuai kemampuan masing-masing agar selesai cepat bersama",
+        "kunci": "Membagi tugas sesuai kemampuan masing-masing",
         "hint": "Kerja tim menjadi ringan bila setiap anggota ikut berkontribusi.",
         "langkah": [
           "Ada tugas memasang roda, mengecek baterai, dan merapikan perkakas.",
@@ -333,8 +333,8 @@
       {
         "tanya": "Saat meminjam obeng kecil milik teman di bengkel, apa yang wajib dilakukan setelah selesai menggunakannya?",
         "opsi": [
-          "Menyimpannya di tas sendiri tanpa izin",
           "Meninggalkannya di lantai dekat pintu",
+          "Menyimpannya di tas sendiri tanpa izin",
           "Mengembalikannya dalam keadaan rapi dan mengucapkan terima kasih"
         ],
         "kunci": "Mengembalikannya dalam keadaan rapi dan mengucapkan terima kasih",
@@ -347,11 +347,11 @@
       {
         "tanya": "Ketika uji coba pertama robot Bip belum berhasil berjalan lurus, dua anggota mulai saling menyalahkan. Bagaimana cara Koko menenangkan situasi?",
         "opsi": [
-          "Mengajak tim fokus memeriksa penyebab masalah bersama tanpa menyalahkan",
+          "Mengajak tim fokus memeriksa penyebab masalah bersama",
           "Ikut berteriak menyalahkan anggota paling kecil",
           "Mematikan lampu bengkel lalu pergi"
         ],
-        "kunci": "Mengajak tim fokus memeriksa penyebab masalah bersama tanpa menyalahkan",
+        "kunci": "Mengajak tim fokus memeriksa penyebab masalah bersama",
         "hint": "Saling menyalahkan tidak memperbaiki robot; mencari solusi bersama jauh lebih berguna.",
         "langkah": [
           "Kegagalan uji coba adalah hal wajar dalam proses belajar.",
@@ -362,8 +362,8 @@
         "tanya": "Bip akhirnya menyala kembali berkat kerja sama semua anggota bengkel. Ketika guru memuji hasil kerja itu, ucapan paling adil dari ketua tim adalah apa?",
         "opsi": [
           "Mengaku bahwa semua perbaikan dilakukan sendiri tanpa bantuan teman",
-          "Mengakui keberhasilan tersebut sebagai hasil kerja bersama seluruh anggota tim",
-          "Menyebut hanya teman terdekat yang bekerja"
+          "Menyebut hanya teman terdekat yang bekerja",
+          "Mengakui keberhasilan tersebut sebagai hasil kerja bersama seluruh anggota tim"
         ],
         "kunci": "Mengakui keberhasilan tersebut sebagai hasil kerja bersama seluruh anggota tim",
         "hint": "Kejujuran dan sikap menghargai jasa teman adalah ciri pemimpin yang adil.",

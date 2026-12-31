@@ -19,8 +19,8 @@
       {
         "tanya": "Di gudang Klinik Bintang ada 52 masker anak. Sebanyak 26 masker dibagikan. Berapa sisa masker?",
         "opsi": [
-          "26 masker",
           "24 masker",
+          "26 masker",
           "36 masker"
         ],
         "kunci": "26 masker",
@@ -48,8 +48,8 @@
         "tanya": "Koko Dokter memeriksa pasien mulai pukul 08.00 selama 2 jam. Pukul berapa pemeriksaan selesai?",
         "opsi": [
           "Pukul 09.00",
-          "Pukul 11.00",
-          "Pukul 10.00"
+          "Pukul 10.00",
+          "Pukul 11.00"
         ],
         "kunci": "Pukul 10.00",
         "hint": "Tambahkan 2 jam sesudah angka 8.",
@@ -61,9 +61,9 @@
       {
         "tanya": "Panjang perban A adalah 35 cm dan perban B adalah 42 cm. Berapa selisih panjang keduanya?",
         "opsi": [
+          "6 cm",
           "7 cm",
-          "8 cm",
-          "6 cm"
+          "8 cm"
         ],
         "kunci": "7 cm",
         "hint": "Kurangkan ukuran yang lebih panjang dengan yang pendek.",
@@ -81,8 +81,8 @@
         "tanya": "Penulisan huruf kapital yang benar sesuai EYD untuk nama tempat berikut adalah apa?",
         "opsi": [
           "klinik bintang di kota",
-          "Klinik Bintang di Surabaya",
-          "Klinik Bintang Di Jalan"
+          "Klinik Bintang Di Jalan",
+          "Klinik Bintang di Surabaya"
         ],
         "kunci": "Klinik Bintang di Surabaya",
         "hint": "Huruf kapital dipakai di awal nama tempat dan nama kota.",
@@ -95,8 +95,8 @@
         "tanya": "Kata 'periksa' jika diberi awalan me- menjadi kata kerja baku apa?",
         "opsi": [
           "Meperiksa",
-          "Menperiksa",
-          "Memeriksa"
+          "Memeriksa",
+          "Menperiksa"
         ],
         "kunci": "Memeriksa",
         "hint": "Ingat peluluhan huruf p ketika bertemu awalan me-.",
@@ -122,9 +122,9 @@
       {
         "tanya": "Sinonim atau persamaan kata dari SEGAR pada kalimat 'Udara pagi di taman klinik terasa segar' adalah apa?",
         "opsi": [
+          "Kusam",
           "Pengap",
-          "Sejuk",
-          "Kusam"
+          "Sejuk"
         ],
         "kunci": "Sejuk",
         "hint": "Cari kata yang maknanya paling dekat dengan suasana nyaman pagi hari.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Kalimat mana yang merupakan kalimat ajakan hidup sehat?",
         "opsi": [
-          "Kapan klinik ini dibuka?",
           "Budi memakai sepatu biru.",
-          "Ayo makan sayur setiap hari!"
+          "Ayo makan sayur setiap hari!",
+          "Kapan klinik ini dibuka?"
         ],
         "kunci": "Ayo makan sayur setiap hari!",
         "hint": "Kalimat ajakan sering diawali kata 'ayo' atau 'mari'.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Dugi memegang botol minum dan berkata: 'Drink enough water.' Apa arti kalimat itu?",
         "opsi": [
-          "Minum air yang cukup",
           "Makan permen manis",
-          "Tidur di taman"
+          "Tidur di taman",
+          "Minum air yang cukup"
         ],
         "kunci": "Minum air yang cukup",
         "hint": "'Drink' berarti minum dan 'water' berarti air.",
@@ -170,8 +170,8 @@
         "tanya": "Manakah daftar tiga bagian tubuh manusia yang benar dalam bahasa Inggris?",
         "opsi": [
           "Table, chair, lamp",
-          "Head, shoulders, knees",
-          "Apple, banana, grape"
+          "Apple, banana, grape",
+          "Head, shoulders, knees"
         ],
         "kunci": "Head, shoulders, knees",
         "hint": "Pilih kelompok kata yang semuanya anggota badan.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Saat temanmu bersin dan berkata 'Excuse me', kalimat apa yang artinya 'Semoga lekas sembuh'?",
         "opsi": [
-          "Happy birthday",
+          "Get well soon",
           "See you later",
-          "Get well soon"
+          "Happy birthday"
         ],
         "kunci": "Get well soon",
         "hint": "Gunakan ungkapan doa kesembuhan dalam bahasa Inggris.",
@@ -212,8 +212,8 @@
         "tanya": "Buah sehat berwarna kuning melengkung di keranjang Pos Gizi disebut apa dalam bahasa Inggris?",
         "opsi": [
           "Tomato",
-          "Banana",
-          "Spinach"
+          "Spinach",
+          "Banana"
         ],
         "kunci": "Banana",
         "hint": "Buah ini berkulit kuning dan disukai anak-anak.",
@@ -230,9 +230,9 @@
       {
         "tanya": "Mengapa kita perlu menutup makanan di meja makan dengan tudung saji?",
         "opsi": [
-          "Agar makanan cepat dingin",
           "Supaya warnanya berubah",
-          "Agar tidak dihinggapi lalat"
+          "Agar tidak dihinggapi lalat",
+          "Agar makanan cepat dingin"
         ],
         "kunci": "Agar tidak dihinggapi lalat",
         "hint": "Serangga bisa membawa kuman dari tempat kotor ke makanan.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Olahraga ringan seperti berlari kecil membuat detak jantung menjadi bagaimana?",
         "opsi": [
-          "Lebih cepat",
           "Berhenti total",
-          "Hilang suaranya"
+          "Hilang suaranya",
+          "Lebih cepat"
         ],
         "kunci": "Lebih cepat",
         "hint": "Saat bergerak aktif, tubuh butuh lebih banyak oksigen.",
@@ -258,8 +258,8 @@
       {
         "tanya": "Bagian makanan yang berfungsi sebagai sumber tenaga utama untuk bermain dan belajar adalah apa?",
         "opsi": [
-          "Plastik pembungkus",
           "Karbohidrat seperti nasi",
+          "Plastik pembungkus",
           "Garam berlebihan"
         ],
         "kunci": "Karbohidrat seperti nasi",
@@ -272,9 +272,9 @@
       {
         "tanya": "Kuku tangan yang panjang dan kotor sebaiknya dirawat dengan cara apa?",
         "opsi": [
-          "Diwarnai spidol",
+          "Dipotong pendek secara rutin",
           "Dibiarkan terus memanjang",
-          "Dipotong pendek secara rutin"
+          "Diwarnai spidol"
         ],
         "kunci": "Dipotong pendek secara rutin",
         "hint": "Kotoran dan kuman mudah bersembunyi di balik kuku panjang.",
@@ -286,9 +286,9 @@
       {
         "tanya": "Saat kita menarik napas dalam-dalam di taman klinik, udara masuk ke tubuh lewat hidung menuju organ apa?",
         "opsi": [
-          "Paru-paru",
           "Lambung",
-          "Tulang kaki"
+          "Tulang kaki",
+          "Paru-paru"
         ],
         "kunci": "Paru-paru",
         "hint": "Organ ini berada di rongga dada dan mengembang saat bernapas.",
@@ -306,8 +306,8 @@
         "tanya": "Di Klinik P3K, jadwal piket menjaga kebersihan taman dibagi rata untuk semua anggota regu. Nilai apa yang diterapkan?",
         "opsi": [
           "Keegoisan",
-          "Keadilan dan kerja sama",
-          "Persaingan tidak sehat"
+          "Persaingan tidak sehat",
+          "Keadilan dan kerja sama"
         ],
         "kunci": "Keadilan dan kerja sama",
         "hint": "Semua anak mendapat tugas seimbang demi tujuan bersama.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Saat temanmu takut disuntik vitamin di sekolah, apa ucapan yang paling menenangkan?",
         "opsi": [
-          "Wah, pasti sakit sekali nanti!",
           "Kamu penakut sekali sih.",
-          "Tenang ya, sebentar saja kok, aku temani."
+          "Wah, pasti sakit sekali nanti!",
+          "Tenang ya."
         ],
-        "kunci": "Tenang ya, sebentar saja kok, aku temani.",
+        "kunci": "Tenang ya.",
         "hint": "Pilih kalimat yang menguatkan hati teman.",
         "langkah": [
           "Menenangkan dan menemani teman adalah bentuk empati.",
@@ -347,9 +347,9 @@
       {
         "tanya": "Jika melihat anak lebih kecil kesulitan mengambil air minum di dispenser klinik, apa sikapmu?",
         "opsi": [
-          "Membiarkannya kesulitan",
+          "Merebut gelasnya",
           "Membantunya menuangkan air",
-          "Merebut gelasnya"
+          "Membiarkannya kesulitan"
         ],
         "kunci": "Membantunya menuangkan air",
         "hint": "Tolong-menolong tanpa pamrih adalah kebiasaan baik.",
@@ -361,9 +361,9 @@
       {
         "tanya": "Ketika berdiskusi memilih menu buah bersama untuk acara kelas, cara terbaik menentukan pilihan adalah apa?",
         "opsi": [
-          "Memaksa pilihan sendiri",
+          "Bermusyawarah bersama",
           "Bertengkar sampai ribut",
-          "Bermusyawarah bersama"
+          "Memaksa pilihan sendiri"
         ],
         "kunci": "Bermusyawarah bersama",
         "hint": "Dengarkan pendapat semua teman agar keputusan diterima bersama.",

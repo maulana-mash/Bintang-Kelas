@@ -283,6 +283,7 @@ export function training(el, items, meta, state, done) {
   const qid210=index200>=0?(key+'#'+(index200+1)):babMatch210?(`bab-${babMatch210[1]}-${babMatch210[2]}#${(s.sourceIndex??i)+1}`):'';
   const case200=detectiveCases[key+'#'+(index200+1)];
   const lab200=labMatch200(s,grade200,case200,qid210);
+  const isExamRoute220 = /^#\/ujian\b/.test(location.hash || '');
   const feedback =
     prev === undefined
       ? ''
@@ -304,7 +305,7 @@ export function training(el, items, meta, state, done) {
   <div class="taskFoot">
    ${prev === undefined ? `<span>${ico('lightbulb', 18)} Pilih satu jawaban.</span>` : ''}
    ${!correct && prev !== undefined && !revealed ? `<button class="textBtn" id="show">${ico('eye', 19)} Lihat pembahasan</button>` : ''}
-   <button type="button" class="textBtn" id="kokoHelp201">${ico('sparkles', 18)} Bantuan Koko</button>
+   ${!isExamRoute220 ? `<button type="button" class="textBtn" id="kokoHelp201">${ico('book-open', 18)} Bantuan</button>` : ''}
    ${correct || revealed ? `<button class="btn primary" id="next">${i === items.length - 1 ? 'Lihat hasil' : 'Soal berikutnya'} ${ico('arrow-right')}</button>` : ''}
   </div></div>`;
   if (s.art?.includes('apple')) {
@@ -316,28 +317,37 @@ export function training(el, items, meta, state, done) {
   if (!(window.KokoDevice || 'speechSynthesis' in window)) speakBtn.hidden = true;
   const file200=index200>=0&&grade200===0?'paud-'+key+'-'+(index200+1)+'.m4a':null;
   speakBtn.onclick=()=>narrate200(s.tanya+(file200||s.choiceArt?'':' Pilih antara '+s.opsi.join(', ')),file200,0.95,{role:'question',pitch:1.0});
-  const hintSpeechText = s.hint || s.langkah?.[0]?.replace(/<[^>]+>/g, '') || '';
+  const openModulHelp220 = () => {
+    if (isExamRoute220) return;
+    const ko = $('.task .liveKo', el);
+    if (ko) {
+      setKoMood(ko.parentElement, ko.dataset.mood === 'wave' ? 'happy' : 'wave');
+      burst(ko);
+    }
+    if (typeof speakKokoEncourageModul220 === 'function') speakKokoEncourageModul220();
+    window.KokoModulUi220?.openModulForQuestion220?.({
+      qid: qid210,
+      key,
+      href,
+      title,
+      s,
+      grade: grade200,
+    });
+  };
   const helpBtn = $('#kokoHelp201', el);
-  if (helpBtn) {
-    helpBtn.onclick = () => {
-      const ko = $('.task .liveKo', el);
-      if (ko) {
-        setKoMood(ko.parentElement, ko.dataset.mood === 'wave' ? 'happy' : 'wave');
-        burst(ko);
-      }
-      speakKokoHelp201(hintSpeechText);
-    };
-  }
+  if (helpBtn) helpBtn.onclick = openModulHelp220;
   if(lab200)$('#tryLab200',el).onclick=()=>openMini200(lab200,s.tanya,{attempted:prev!==undefined});
   if(case200)$$('.case200 details',el).forEach((card,k)=>card.ontoggle=()=>{
     if(!card.isConnected)return;
     state.clues??={};state.clues[i]??={};state.clues[i][k]=card.open;
   });
-  $$('.task .liveKo',el).forEach(ko=>{
-    ko.removeAttribute('aria-hidden');ko.tabIndex=0;ko.setAttribute('role','button');ko.setAttribute('aria-label','Bantuan Koko');
-    ko.onclick=()=>{setKoMood(ko.parentElement,ko.dataset.mood==='wave'?'happy':'wave');burst(ko);speakKokoHelp201(hintSpeechText)};
-    ko.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();ko.click()}};
-  });
+  if (!isExamRoute220) {
+    $$('.task .liveKo',el).forEach(ko=>{
+      ko.removeAttribute('aria-hidden');ko.tabIndex=0;ko.setAttribute('role','button');ko.setAttribute('aria-label','Bantuan modul belajar');
+      ko.onclick=openModulHelp220;
+      ko.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();ko.click()}};
+    });
+  }
   const choices = $$('[data-opt]', el);
   choices.forEach((b, j) => {
     if (correct) {
@@ -517,6 +527,19 @@ export function lesson(n, key, i) {
     $$('[data-ws]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ws === tab));
     el.innerHTML = '';
     if (tab === 'ringkas') {
+      if (
+        window.KokoModulUi220?.renderLessonRingkas220?.(el, {
+          n,
+          key,
+          i,
+          bab,
+          lab,
+          onStartMisi: () => show('misi'),
+          onOpenLab: () => show('lab'),
+        })
+      ) {
+        return;
+      }
       el.innerHTML = `<h2>Inti materi</h2><ul>${bab.ringkas.map((t) => `<li>${t}</li>`).join('')}</ul>
     <aside>${koko()}<span><strong>Tips Koko</strong><br>${bab.tips}</span></aside>
     <div class="actions"><button class="btn primary" id="goMisi">Mulai latihan ${ico('arrow-right', 19)}</button><button class="btn soft" id="goLab">${lab ? 'Buka lab' : 'Coba contoh'}</button><button class="textBtn" id="print">${ico('printer', 19)} Cetak soal</button></div>`;

@@ -7,7 +7,8 @@
         "opsi": [
           "900 kg",
           "1.000 kg",
-          "1.200 kg"
+          "1.200 kg",
+          "1.300 kg"
         ],
         "kunci": "1.000 kg",
         "hint": "Hitung 100 x 8 lalu tambahkan dengan 25 x 8.",
@@ -21,7 +22,8 @@
         "opsi": [
           "5 kg",
           "10 kg",
-          "15 kg"
+          "15 kg",
+          "20 kg"
         ],
         "kunci": "15 kg",
         "hint": "Cari faktor persekutuan terbesar (FPB) dari 30 dan 45.",
@@ -33,23 +35,25 @@
       {
         "tanya": "Sebidang kebun apel berbentuk persegi panjang memiliki panjang 24 meter dan lebar 15 meter. Berapa meter persegi luas kebun apel tersebut?",
         "opsi": [
-          "360 m2",
-          "78 m2",
-          "340 m2"
+          "340 m²",
+          "360 m²",
+          "380 m²",
+          "400 m²"
         ],
-        "kunci": "360 m2",
+        "kunci": "360 m²",
         "hint": "Hitung 24 x 10 lalu tambahkan dengan 24 x 5.",
         "langkah": [
           "24 x 10 = 240 dan 24 x 5 = 120.",
-          "240 + 120 = 360 m2."
+          "240 + 120 = 360 m²."
         ]
       },
       {
         "tanya": "Hasil panen kedelai sebanyak 1/4 ton ditambah 2/4 ton dari petak sebelah. Berapa ton total hasil panen kedelai tersebut?",
         "opsi": [
           "3/8 ton",
-          "3/4 ton",
-          "1/2 ton"
+          "1/2 ton",
+          "3/5 ton",
+          "3/4 ton"
         ],
         "kunci": "3/4 ton",
         "hint": "Jumlahkan pembilang pecahan yang sudah sama penyebutnya (4).",
@@ -61,9 +65,10 @@
       {
         "tanya": "Di Pasar Pelangi, hasil penjualan sayur selama 5 hari berturut-turut adalah Rp40.000, Rp55.000, Rp45.000, Rp60.000, dan Rp50.000. Berapa total penjualan selama 5 hari itu?",
         "opsi": [
+          "Rp270.000",
           "Rp260.000",
-          "Rp240.000",
-          "Rp250.000"
+          "Rp250.000",
+          "Rp240.000"
         ],
         "kunci": "Rp250.000",
         "hint": "Pasangkan angka yang mudah jadi bulat: (40+60) + (55+45) + 50 ribu.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Pada cerita Pohon Pendongeng tertulis: 'Petani memetik buah apel merah dengan keranjang bambu.' Mengapa kalimat ini tergolong kalimat transitif?",
         "opsi": [
-          "Karena memiliki objek 'buah apel merah' yang dikenai pekerjaan memetik",
+          "Karena predikatnya kata sifat",
           "Karena hanya berisi keterangan alat",
-          "Karena predikatnya kata sifat"
+          "Karena memiliki objek 'buah apel merah'",
+          "Karena memakai tanda tanya"
         ],
-        "kunci": "Karena memiliki objek 'buah apel merah' yang dikenai pekerjaan memetik",
+        "kunci": "Karena memiliki objek 'buah apel merah'",
         "hint": "Kalimat transitif selalu membutuhkan objek sesudah predikat kata kerja aktif.",
         "langkah": [
           "Subjek = Petani, predikat = memetik, objek = buah apel merah, keterangan alat = dengan keranjang bambu.",
@@ -94,9 +100,10 @@
       {
         "tanya": "Kata dasar 'siram' jika diberi awalan 'me-' menjadi bentuk baku apa?",
         "opsi": [
+          "Mesiram",
+          "Mengsiram",
           "Mensiram",
-          "Menyiram",
-          "Mesiram"
+          "Menyiram"
         ],
         "kunci": "Menyiram",
         "hint": "Huruf 's' diikuti vokal 'i' luluh menjadi 'ny' saat bertemu awalan me-.",
@@ -108,9 +115,10 @@
       {
         "tanya": "Bacalah kalimat dari kebun apel: 'Pohon apel tua itu tersenyum lega melihat anak-anak desa merawat tunas barunya.' Majas apa yang digunakan pengarang?",
         "opsi": [
+          "Personifikasi",
           "Hiperbola",
-          "Metafora",
-          "Personifikasi"
+          "Repetisi",
+          "Metafora"
         ],
         "kunci": "Personifikasi",
         "hint": "Pohon digambarkan bisa 'tersenyum lega' seperti manusia.",
@@ -122,6 +130,7 @@
       {
         "tanya": "Bacalah: 'Sistem irigasi Subak di Bali membagi air sawah secara adil antarpetani. Aturan ini berlandaskan gotong royong dan kepedulian alam sehingga diakui sebagai warisan dunia.' Ide pokok paragraf itu adalah apa?",
         "opsi": [
+          "Daftar alat musik tradisional dari Pulau Jawa",
           "Keunggulan dan pengakuan sistem irigasi Subak di Bali",
           "Harga jual beras di pasar modern",
           "Cara menanam bunga di dalam ruangan"
@@ -136,9 +145,10 @@
       {
         "tanya": "Manakah kata penghubung pertentangan yang tepat melengkapi kalimat: 'Hujan turun cukup deras di kebun, ... para petani tetap bersemangat merawat saluran air.'",
         "opsi": [
+          "karena",
           "sehingga",
-          "namun",
-          "karena"
+          "atmosfir",
+          "namun"
         ],
         "kunci": "namun",
         "hint": "Pilih konjungsi yang menghubungkan dua keadaan yang berkebalikan.",
@@ -155,6 +165,7 @@
       {
         "tanya": "At Rainbow Market, Koko says to a buyer: 'This watermelon is heavier than that melon.' What does 'heavier than' mean?",
         "opsi": [
+          "Sama dingin dengan",
           "Lebih manis daripada",
           "Lebih ringan daripada",
           "Lebih berat daripada"
@@ -169,9 +180,10 @@
       {
         "tanya": "Read the market scene: 'Pipi is weighing three kilograms of potatoes for the first customer.' What is Pipi doing right now?",
         "opsi": [
-          "Sedang menimbang tiga kilogram kentang",
+          "Sudah pulang kemarin sore",
           "Sedang memasak sup kentang",
-          "Sedang menanam bibit padi"
+          "Sedang menanam bibit padi",
+          "Sedang menimbang tiga kilogram kentang"
         ],
         "kunci": "Sedang menimbang tiga kilogram kentang",
         "hint": "'Weighing' berasal dari kata 'weigh' (menimbang) dan 'potatoes' berarti kentang.",
@@ -183,9 +195,10 @@
       {
         "tanya": "Complete the farmer's daily schedule: 'Every Sunday morning, Koko ... fresh vegetables at Rainbow Market.'",
         "opsi": [
-          "selling",
           "sells",
-          "sold"
+          "sold",
+          "solds",
+          "selling"
         ],
         "kunci": "sells",
         "hint": "Kebiasaan tiap Minggu pagi (Every Sunday) dengan subjek tunggal Koko memakai V1 + -s.",
@@ -197,9 +210,10 @@
       {
         "tanya": "A customer asks, 'Excuse me, how much are two bunches of spinach?' Koko replies, 'They are six thousand rupiahs.' Berapa harga satu ikat bayam?",
         "opsi": [
-          "Rp12.000",
+          "Rp3.000",
           "Rp6.000",
-          "Rp3.000"
+          "Rp12.000",
+          "Rp15.000"
         ],
         "kunci": "Rp3.000",
         "hint": "'Two bunches' (2 ikat) harganya 'six thousand' (Rp6.000), jadi bagi dua.",
@@ -211,9 +225,10 @@
       {
         "tanya": "Choose the right English word for the market banner: 'Eat fresh fruits and vegetables every day to stay ... .'",
         "opsi": [
-          "healthy",
           "heavy",
-          "sleepy"
+          "sleepy",
+          "inside",
+          "healthy"
         ],
         "kunci": "healthy",
         "hint": "Kata sifat bahasa Inggris yang berarti sehat.",
@@ -230,11 +245,12 @@
       {
         "tanya": "Di Rumah Embun, Koko melihat tetesan air di kaca rumah bibit terbentuk saat uap air hangat dari tanaman menyentuh kaca yang sejuk di pagi hari. Perubahan uap air menjadi titik air cair melepaskan apa?",
         "opsi": [
+          "Mengembun lalu mengkristal",
           "Menyerap api secara langsung",
-          "Melepaskan energi panas (pendinginan)",
+          "Melepaskan energi panas",
           "Menghasilkan listrik statis"
         ],
-        "kunci": "Melepaskan energi panas (pendinginan)",
+        "kunci": "Melepaskan energi panas",
         "hint": "Pengembunan terjadi ketika uap air mendingin karena melepas kalor ke kaca sejuk.",
         "langkah": [
           "Saat uap air menyentuh kaca dingin, ia melepaskan kalor dan berubah wujud menjadi cairan embun.",
@@ -245,8 +261,9 @@
         "tanya": "Di kebun buah, bunga mangga dapat berkembang menjadi buah dan biji setelah serbuk sari jatuh ke kepala putik. Peristiwa jatuhnya serbuk sari ke kepala putik disebut apa?",
         "opsi": [
           "Pembekuan",
+          "Penyerbukan",
           "Penguapan",
-          "Penyerbukan"
+          "Pembiasan"
         ],
         "kunci": "Penyerbukan",
         "hint": "Sering dibantu oleh lebah, kupu-kupu, burung, maupun angin.",
@@ -259,8 +276,9 @@
         "tanya": "Pada Kincir Emas tradisional, angin memutar baling-baling kincir, lalu roda gigi menggerakkan batu giling untuk menghaluskan gandum. Perubahan atau aliran energi yang terjadi adalah apa?",
         "opsi": [
           "Energi gerak angin diteruskan menjadi energi gerak putaran batu giling",
+          "Energi kimia berubah menjadi es",
           "Energi cahaya diubah menjadi energi bunyi saja",
-          "Energi kimia berubah menjadi es"
+          "Ujung sendok logam panas saat dicelupkan ke sup"
         ],
         "kunci": "Energi gerak angin diteruskan menjadi energi gerak putaran batu giling",
         "hint": "Kincir memindahkan tenaga dorong angin ke poros roda giling.",
@@ -273,8 +291,9 @@
         "tanya": "Petani menanam pohon singkong dengan memotong batangnya lalu menancapkannya ke tanah gembur (setek batang). Cara perkembangbiakan tumbuhan tanpa melalui biji ini disebut apa?",
         "opsi": [
           "Metamorfosis sempurna",
-          "Perkembangbiakan vegetatif",
-          "Simbiosis parasitisme"
+          "Simbiosis mutualisme",
+          "Simbiosis parasitisme",
+          "Perkembangbiakan vegetatif"
         ],
         "kunci": "Perkembangbiakan vegetatif",
         "hint": "Generatif menggunakan biji hasil penyerbukan, sedangkan memakai bagian batang/umbi disebut cara ini.",
@@ -287,10 +306,11 @@
         "tanya": "Mengapa penggunaan pupuk kompos alami dari sisa tumbuhan lebih ramah bagi kesuburan tanah jangka panjang dibandingkan memakai pestisida kimia berlebihan?",
         "opsi": [
           "Karena pestisida membuat tanah selalu basah",
-          "Karena kompos mengubah tanah menjadi beton",
-          "Karena kompos menjaga mikroba dan cacing tanah tetap hidup sehingga struktur tanah tetap gembur"
+          "Karena kompos menjaga mikroba",
+          "Karena kendaraan pribadi tidak punya roda",
+          "Karena kompos mengubah tanah menjadi beton"
         ],
-        "kunci": "Karena kompos menjaga mikroba dan cacing tanah tetap hidup sehingga struktur tanah tetap gembur",
+        "kunci": "Karena kompos menjaga mikroba",
         "hint": "Pestisida kimia berlebihan dapat membunuh organisme baik penyubur tanah.",
         "langkah": [
           "Pupuk organik menambah humus dan menyehatkan ekosistem tanah.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Di desa pertanian terdapat tradisi gotong royong panen padi bersama yang membuat pekerjaan cepat selesai sebelum hujan. Manfaat sosial terpenting dari tradisi ini adalah apa?",
         "opsi": [
-          "Memperkuat persaudaraan, meringankan beban petani, dan menumbuhkan kepedulian bersama",
           "Membuat petani tidak perlu mengenal tetangganya",
-          "Mengurangi hasil panen sawah"
+          "Memperkuat persaudaraan",
+          "Mengurangi hasil panen sawah",
+          "Menambah pekerjaan tanpa hasil"
         ],
-        "kunci": "Memperkuat persaudaraan, meringankan beban petani, dan menumbuhkan kepedulian bersama",
+        "kunci": "Memperkuat persaudaraan",
         "hint": "Gotong royong membangun ikatan sosial yang kokoh di pedesaan maupun perkotaan.",
         "langkah": [
           "Tradisi gotong royong panen mempercepat pekerjaan sekaligus mempererat tali silaturahmi.",
@@ -320,10 +341,11 @@
         "tanya": "Di Pasar Pelangi, seorang pedagang menimbang buah dengan timbangan yang akurat dan tidak menyembunyikan buah busuk di bawah buah bagus. Nilai moral apa yang dijunjung pedagang tersebut?",
         "opsi": [
           "Sikap mencari untung sesaat",
-          "Kejujuran dan keadilan dalam bermuamalah (berdagang)",
+          "Sikap mengabaikan regenerasi",
+          "Kejujuran dan keadilan dalam bermuamalah",
           "Sikap ceroboh"
         ],
-        "kunci": "Kejujuran dan keadilan dalam bermuamalah (berdagang)",
+        "kunci": "Kejujuran dan keadilan dalam bermuamalah",
         "hint": "Kejujuran membuat pembeli percaya dan datang berbelanja kembali.",
         "langkah": [
           "Menimbang jujur menghormati hak pembeli mendapatkan barang sesuai bayarannya.",
@@ -333,9 +355,10 @@
       {
         "tanya": "Di Titian Bebek, warga desa sepakat membangun jalur aman agar pejalan kaki dan ternak warga tidak mengganggu jalan raya utama. Contoh kegiatan ini menunjukkan peran warga dalam hal apa?",
         "opsi": [
-          "Mengabaikan kebutuhan warga lain",
+          "Membiarkan jendela terbuka saat hujan deras masuk ke kamar",
           "Membuat jalan desa menjadi tertutup bagi semua orang",
-          "Musyawarah dan gotong royong menjaga ketertiban serta keselamatan lingkungan desa"
+          "Musyawarah dan gotong royong menjaga ketertiban serta keselamatan lingkungan desa",
+          "Mengabaikan kebutuhan warga lain"
         ],
         "kunci": "Musyawarah dan gotong royong menjaga ketertiban serta keselamatan lingkungan desa",
         "hint": "Solusi bersama melindungi keselamatan pengguna jalan sekaligus ternak warga.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Mengapa membeli dan menghargai produk buah, sayur, dan kerajinan hasil petani serta pengrajin lokal Indonesia merupakan wujud cinta tanah air?",
         "opsi": [
-          "Karena membantu menyejahterakan petani dan menggerakkan ekonomi masyarakat dalam negeri",
+          "Karena kita dilarang mengenal hasil bumi daerah lain",
+          "Karena membantu menyejahterakan petani",
           "Karena produk lokal tidak perlu dirawat",
-          "Karena kita dilarang mengenal hasil bumi daerah lain"
+          "Menambah jarak pengiriman lintas benua"
         ],
-        "kunci": "Karena membantu menyejahterakan petani dan menggerakkan ekonomi masyarakat dalam negeri",
+        "kunci": "Karena membantu menyejahterakan petani",
         "hint": "Dukungan kita pada produk lokal memperkuat kemandirian ekonomi bangsa.",
         "langkah": [
           "Bangga memakai dan mengonsumsi hasil bumi Nusantara mengamalkan sila ketiga dan kelima Pancasila.",
@@ -362,10 +386,11 @@
         "tanya": "Saat pembagian air irigasi di musim kemarau, petani hulu dan petani hilir bermusyawarah menyusun jadwal giliran pengairan sawah. Mengapa petani di bagian hulu tidak boleh menutup saluran bagi petani di hilir?",
         "opsi": [
           "Karena sawah di hilir tidak membutuhkan air",
-          "Air adalah sumber bersama sehingga semua petani berhak mendapat aliran irigasi adil",
-          "Karena petani hulu tidak punya cangkul"
+          "Harga bibit menjadi tidak terhitung",
+          "Karena petani hulu tidak punya cangkul",
+          "Air adalah sumber bersama"
         ],
-        "kunci": "Air adalah sumber bersama sehingga semua petani berhak mendapat aliran irigasi adil",
+        "kunci": "Air adalah sumber bersama",
         "hint": "Keadilan sosial menuntut pembagian sumber daya bersama secara proporsional.",
         "langkah": [
           "Jika saluran ditutup sepihak, sawah di hilir gagal panen dan memicu perselisihan.",

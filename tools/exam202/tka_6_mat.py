@@ -52,7 +52,7 @@ def build():
         {
             "type": "pg",
             "tanya": "Sebuah truk mengangkut 3.640 kg beras ke Gudang Barat, lalu menurunkan 1.285 kg di Toko Harapan dan memuat tambahan 750 kg di penggilingan. Massa beras di truk sekarang adalah ....",
-            "opsi": ["3.005 kg", "3.105 kg", "3.205 kg", "4.175 kg"],
+            "opsi": ["3.005 kg", "3.105 kg", "3.205 kg", "3.305 kg"],
             "kunci": "3.105 kg",
             "langkah": [
                 "Sisa setelah diturunkan: 3.640 − 1.285 = 2.355 kg.",

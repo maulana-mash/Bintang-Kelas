@@ -5,8 +5,8 @@
       {
         "tanya": "Koko melihat 3 bintang di kiri dan 1 bintang di kanan. Berapa bintang semuanya?",
         "opsi": [
-          "4",
           "3",
+          "4",
           "5"
         ],
         "kunci": "4",
@@ -19,9 +19,9 @@
       {
         "tanya": "Di meja roket ada 2 apel merah dan 3 apel hijau. Mana yang lebih banyak?",
         "opsi": [
-          "Apel merah",
           "Apel hijau",
-          "Sama banyak"
+          "Sama banyak",
+          "Apel merah"
         ],
         "kunci": "Apel hijau",
         "hint": "Bandingkan jumlah dua dan tiga dengan jarimu.",
@@ -34,8 +34,8 @@
         "tanya": "Jendela roket Koko berbentuk bulat seperti bola. Benda mana yang bentuknya juga bulat?",
         "opsi": [
           "Pintu kamar",
-          "Buku tulis",
-          "Roda sepeda"
+          "Roda sepeda",
+          "Buku tulis"
         ],
         "kunci": "Roda sepeda",
         "hint": "Cari benda yang melingkar dan tidak punya sudut tajam.",
@@ -47,9 +47,9 @@
       {
         "tanya": "Lampu jalur terbang menyala bergantian: kuning, biru, kuning, biru, lalu warna apa lagi?",
         "opsi": [
-          "Kuning",
+          "Hijau",
           "Merah",
-          "Hijau"
+          "Kuning"
         ],
         "kunci": "Kuning",
         "hint": "Lihat dua warna yang selalu bergantian satu per satu.",
@@ -80,9 +80,9 @@
       {
         "tanya": "Kata 'roket' dimulai dengan bunyi huruf apa?",
         "opsi": [
-          "M",
           "B",
-          "R"
+          "R",
+          "M"
         ],
         "kunci": "R",
         "hint": "Dengarkan bunyi paling depan saat menyebut ro-ket.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Piko menyapa Koko sebelum tidur malam. Ucapan mana yang paling tepat?",
         "opsi": [
+          "Selamat siang",
           "Selamat pagi",
-          "Selamat malam",
-          "Selamat siang"
+          "Selamat malam"
         ],
         "kunci": "Selamat malam",
         "hint": "Ingat waktu ketika bintang muncul dan kita bersiap tidur.",
@@ -122,9 +122,9 @@
       {
         "tanya": "Dengarkan bunyi kata 'bintang'. Berapa tepukan suku kata pada bin-tang?",
         "opsi": [
-          "4 tepukan",
           "1 tepukan",
-          "2 tepukan"
+          "2 tepukan",
+          "4 tepukan"
         ],
         "kunci": "2 tepukan",
         "hint": "Tepuk tangan pelan sambil mengucapkan bin lalu tang.",
@@ -137,8 +137,8 @@
         "tanya": "Koko bilang: 'Bulan bersinar di langit malam.' Di mana bulan berada?",
         "opsi": [
           "Di langit malam",
-          "Di dalam tas",
-          "Di bawah meja"
+          "Di bawah meja",
+          "Di dalam tas"
         ],
         "kunci": "Di langit malam",
         "hint": "Dengarkan ulang bagian akhir kalimat Koko.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Teman dari planet lain melambai dan berkata 'Hello!'. Apa arti kata 'Hello'?",
         "opsi": [
-          "Tidur",
           "Halo",
-          "Makan"
+          "Makan",
+          "Tidur"
         ],
         "kunci": "Halo",
         "hint": "Ini adalah sapaan paling sederhana saat bertemu teman baru.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Koko menunjuk satu bintang lalu menghitung dalam bahasa Inggris: 'One!' Angka berapa 'One'?",
         "opsi": [
+          "Satu",
           "Dua",
-          "Tiga",
-          "Satu"
+          "Tiga"
         ],
         "kunci": "Satu",
         "hint": "Ini angka pertama saat mulai berhitung: one, two, three.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Teman galaksi menunjuk jaket warna biru dan berkata 'Blue'. Warna apa itu?",
         "opsi": [
-          "Biru",
           "Merah",
-          "Kuning"
+          "Kuning",
+          "Biru"
         ],
         "kunci": "Biru",
         "hint": "Warnanya sama seperti langit cerah dan laut.",
@@ -198,8 +198,8 @@
         "tanya": "Sebelum berpisah dengan teman baru di Planet Explorer, ucapan pamit bahasa Inggris adalah apa?",
         "opsi": [
           "Sit down",
-          "Bye-bye",
-          "Jump up"
+          "Jump up",
+          "Bye-bye"
         ],
         "kunci": "Bye-bye",
         "hint": "Ucapan sambil melambaikan tangan saat hendak pulang.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Koko melihat bintang kuning di langit. Dalam bahasa Inggris, bintang disebut apa?",
         "opsi": [
-          "Cat",
+          "Star",
           "Cup",
-          "Star"
+          "Cat"
         ],
         "kunci": "Star",
         "hint": "Ingat lagu anak Twinkle, Twinkle, Little ...",
@@ -245,8 +245,8 @@
         "tanya": "Koko menyentuh kapas lembut dan batu keras di laboratorium. Benda mana yang terasa lembut?",
         "opsi": [
           "Batu",
-          "Kapas",
-          "Kunci besi"
+          "Kunci besi",
+          "Kapas"
         ],
         "kunci": "Kapas",
         "hint": "Bayangkan benda putih empuk yang ringan saat disentuh jari.",
@@ -258,9 +258,9 @@
       {
         "tanya": "Bagian tubuh mana yang Koko pakai untuk melihat bintang berkelip di malam hari?",
         "opsi": [
-          "Telinga",
           "Hidung",
-          "Mata"
+          "Mata",
+          "Telinga"
         ],
         "kunci": "Mata",
         "hint": "Indra penglihatan yang ada di wajah kita.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Koko meniup gelembung sabun di taman lab lalu gelembung melayang di udara. Apa yang mendorong gelembung bergerak?",
         "opsi": [
-          "Angin atau udara tiupan",
           "Pasir pantai",
-          "Batu besar"
+          "Batu besar",
+          "Angin atau udara tiupan"
         ],
         "kunci": "Angin atau udara tiupan",
         "hint": "Udara yang bergerak keluar dari mulut saat kita meniup.",
@@ -286,9 +286,9 @@
       {
         "tanya": "Di meja ada bunga mawar hidup dan boneka roket mainan. Mana yang termasuk makhluk hidup yang bisa tumbuh?",
         "opsi": [
-          "Boneka roket",
+          "Sendok plastik",
           "Bunga mawar",
-          "Sendok plastik"
+          "Boneka roket"
         ],
         "kunci": "Bunga mawar",
         "hint": "Makhluk hidup butuh air dan bisa tumbuh semakin besar.",
@@ -305,9 +305,9 @@
       {
         "tanya": "Teman Koko meminjamkan krayon warna ungu. Kata sopan apa yang harus Koko ucapkan?",
         "opsi": [
+          "Terima kasih",
           "Pergi sana",
-          "Diam saja",
-          "Terima kasih"
+          "Diam saja"
         ],
         "kunci": "Terima kasih",
         "hint": "Ucapan baik ketika menerima bantuan atau pinjaman.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Koko tidak sengaja menyenggol menara balok milik teman hingga roboh. Apa yang harus Koko lakukan?",
         "opsi": [
-          "Minta maaf dan bantu susun lagi",
+          "Menertawakan teman",
           "Lari bersembunyi",
-          "Menertawakan teman"
+          "Minta maaf"
         ],
-        "kunci": "Minta maaf dan bantu susun lagi",
+        "kunci": "Minta maaf",
         "hint": "Kalau berbuat salah tanpa sengaja, kita bersikap jujur dan peduli.",
         "langkah": [
           "Meminta maaf dengan tulus menunjukkan sikap anak baik.",
@@ -347,9 +347,9 @@
       {
         "tanya": "Setelah selesai bermain balok bintang bersama, mainan berserakan di karpet. Apa yang sebaiknya dilakukan bersama?",
         "opsi": [
-          "Menendang balok ke bawah kursi",
+          "Merapikan mainan ke kotak bersama",
           "Membiarkannya di lantai",
-          "Merapikan mainan ke kotak bersama"
+          "Menendang balok ke bawah kursi"
         ],
         "kunci": "Merapikan mainan ke kotak bersama",
         "hint": "Bekerja sama membereskan mainan membuat kamar rapi lagi.",

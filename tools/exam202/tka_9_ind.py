@@ -43,11 +43,11 @@ def build():
             "tanya": "Gagasan utama yang dikemukakan penulis pada Teks 1 adalah ....",
             "opsi": [
                 "Kekurangan fatal panel surya sehingga tidak cocok di Indonesia",
-                "Potensi, tantangan biaya awal, dan nilai edukasi panel surya di sekolah",
+                "Manfaat, biaya awal, dan nilai edukasi panel surya",
                 "Perbandingan harga kipas angin dengan lampu neon di kelas",
                 "Sejarah penemuan listrik tenaga air di negara tropis",
             ],
-            "kunci": "Potensi, tantangan biaya awal, dan nilai edukasi panel surya di sekolah",
+            "kunci": "Manfaat, biaya awal, dan nilai edukasi panel surya",
             "langkah": [
                 "Paragraf merangkum manfaat energi surya, kendala biaya awal yang dapat kembali, serta perannya sebagai sarana pembelajaran siswa.",
             ],
@@ -58,11 +58,11 @@ def build():
             "tanya": "Makna istilah 'energi terbarukan' dalam konteks Teks 1 adalah ....",
             "opsi": [
                 "Energi yang berasal dari bahan bakar fosil seperti batu bara",
-                "Sumber energi alam yang dapat diperbarui secara berkelanjutan seperti sinar matahari",
+                "Sumber energi alam yang dapat terus diperbarui",
                 "Energi listrik yang hanya dapat digunakan satu kali pakai",
                 "Biaya listrik bulanan yang terus meningkat setiap tahun",
             ],
-            "kunci": "Sumber energi alam yang dapat diperbarui secara berkelanjutan seperti sinar matahari",
+            "kunci": "Sumber energi alam yang dapat terus diperbarui",
             "langkah": [
                 "Panel surya memanfaatkan cahaya matahari yang tersedia terus-menerus dan tidak habis dalam skala manusia.",
             ],
@@ -71,8 +71,8 @@ def build():
             "type": "pg",
             "stimulus": TEKS_SURYA,
             "tanya": "Konjungsi 'Meski' pada kalimat ketiga Teks 1 berfungsi menyatakan hubungan ....",
-            "opsi": ["Sebab-akibat", "Syarat", "Pertentangan (konsesif)", "Tujuan"],
-            "kunci": "Pertentangan (konsesif)",
+            "opsi": ["Sebab-akibat", "Syarat", "Pertentangan", "Tujuan"],
+            "kunci": "Pertentangan",
             "langkah": [
                 "Kata 'meski' mempertentangkan biaya pemasangan awal yang tinggi dengan penurunan tagihan listrik bulanan.",
             ],
@@ -123,11 +123,11 @@ def build():
             "tanya": "Struktur argumen yang tampak pada Teks 3 secara berurutan adalah ....",
             "opsi": [
                 "Saran → Argumen kontra → Fakta sejarah → Orientasi",
-                "Argumen pro → Argumen kontra → Bukti pendukung → Simpulan/saran",
+                "Pro → Kontra → Bukti → Simpulan",
                 "Orientasi → Komplikasi → Klimaks → Koda",
                 "Definisi → Langkah alat → Penutup",
             ],
-            "kunci": "Argumen pro → Argumen kontra → Bukti pendukung → Simpulan/saran",
+            "kunci": "Pro → Kontra → Bukti → Simpulan",
             "langkah": [
                 "Teks (1) manfaat gawai, (2) risiko layar berlebih, (3) anjuran kesehatan tidur, (4) simpulan jalan tengah.",
             ],
@@ -147,11 +147,11 @@ def build():
             "tanya": "Kalimat yang menggunakan bentuk kata baku dan efektif sesuai EYD Edisi V adalah ....",
             "opsi": [
                 "Mereka saling bersalaman satu sama lain di depan ruang kelas.",
-                "Kami telah menganalisis data percobaan fisika tersebut secara cermat.",
+                "Kami telah menganalisis data percobaan tersebut.",
                 "Dia merubah jadwal latihan karena ada kegiatan mendadak.",
                 "Panitia menyusun rencana anggaran dengan sangat amat teliti sekali.",
             ],
-            "kunci": "Kami telah menganalisis data percobaan fisika tersebut secara cermat.",
+            "kunci": "Kami telah menganalisis data percobaan tersebut.",
             "langkah": [
                 "Bentuk baku adalah 'menganalisis' dan 'mengubah' (bukan 'merubah'). Opsi lain juga pleonastis.",
             ],
@@ -189,11 +189,11 @@ def build():
             "tanya": "Kalimat berikut yang mengandung makna KONOTATIF (kiasan) adalah ....",
             "opsi": [
                 "Tangan kanan ayah terkilir ketika mengangkat lemari kayu.",
-                "Dika menjadi tangan kanan ketua panitia dalam mengurus perlengkapan.",
+                "Dika menjadi tangan kanan ketua panitia pentas.",
                 "Panjang meja kerja itu tepat 120 sentimeter.",
                 "Air hujan menggenangi halaman parkir bagian timur.",
             ],
-            "kunci": "Dika menjadi tangan kanan ketua panitia dalam mengurus perlengkapan.",
+            "kunci": "Dika menjadi tangan kanan ketua panitia pentas.",
             "langkah": [
                 "'Tangan kanan' pada kalimat tentang Dika bermakna kiasan yaitu orang kepercayaan/pembantu utama.",
             ],
@@ -203,11 +203,11 @@ def build():
             "tanya": "Tujuan utama paragraf persuasi dalam sebuah artikel lingkungan sekolah adalah ....",
             "opsi": [
                 "Menghibur pembaca dengan kisah fiksi luar angkasa",
-                "Mengajak pembaca mengubah perilaku menjaga kebersihan melalui alasan logis",
+                "Mengajak pembaca menjaga kebersihan secara logis",
                 "Menjelaskan silsilah raja-raja Nusantara",
                 "Membuat laporan keuangan koperasi secara rinci",
             ],
-            "kunci": "Mengajak pembaca mengubah perilaku menjaga kebersihan melalui alasan logis",
+            "kunci": "Mengajak pembaca menjaga kebersihan secara logis",
             "langkah": [
                 "Teks persuasi bertujuan memengaruhi atau mengajak pembaca berdasarkan bukti dan penalaran.",
             ],
@@ -217,11 +217,11 @@ def build():
             "tanya": "Manakah penggunaan tanda titik koma (;) yang tepat sesuai EYD Edisi V?",
             "opsi": [
                 "Ayah; membeli kopi di pasar pagi.",
-                "Hari sudah malam; anak-anak masih berdiskusi di beranda.",
+                "Hari sudah malam; kami masih berdiskusi.",
                 "Kita harus rajin belajar; agar cepat lulus.",
                 "Rina membawa; buku, pensil, dan penggaris.",
             ],
-            "kunci": "Hari sudah malam; anak-anak masih berdiskusi di beranda.",
+            "kunci": "Hari sudah malam; kami masih berdiskusi.",
             "langkah": [
                 "Tanda titik koma dapat menggantikan kata penghubung untuk memisahkan kalimat setara di dalam kalimat majemuk.",
             ],
@@ -231,11 +231,11 @@ def build():
             "tanya": "Makna imbuhan me-kan pada kalimat \"Petugas menaikkan bendera Merah Putih dengan khidmat\" adalah ....",
             "opsi": [
                 "Melakukan pekerjaan untuk orang lain",
-                "Menyebabkan sesuatu menjadi naik (kausatif)",
+                "Menyebabkan sesuatu menjadi naik",
                 "Berubah menyerupai benda",
                 "Melakukan secara berulang-ulang",
             ],
-            "kunci": "Menyebabkan sesuatu menjadi naik (kausatif)",
+            "kunci": "Menyebabkan sesuatu menjadi naik",
             "langkah": [
                 "Menaikkan bermakna membuat bendera bergerak ke atas/menjadi naik.",
             ],

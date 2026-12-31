@@ -6,8 +6,8 @@
         "tanya": "Koko mengumpulkan 11 biji pinus di bawah pohon pertama dan 6 biji lagi di pohon kedua. Berapa jumlah biji pinus Koko?",
         "opsi": [
           "16 biji",
-          "18 biji",
-          "17 biji"
+          "17 biji",
+          "18 biji"
         ],
         "kunci": "17 biji",
         "hint": "Tambahkan satuannya 1 + 6 = 7, lalu gabungkan dengan 10.",
@@ -19,9 +19,9 @@
       {
         "tanya": "Tuni membawa 19 helai daun untuk kolase lalu 7 helai dipakai menghias bingkai. Berapa helai daun yang tersisa?",
         "opsi": [
+          "11 helai",
           "12 helai",
-          "13 helai",
-          "11 helai"
+          "13 helai"
         ],
         "kunci": "12 helai",
         "hint": "Kurangkan satuan 9 dengan 7, lalu gabungkan dengan 10.",
@@ -33,9 +33,9 @@
       {
         "tanya": "Koko membandingkan panjang ranting A (6 jengkal) dan ranting B (9 jengkal). Pernyataan mana yang benar?",
         "opsi": [
+          "Kedua ranting sama panjang",
           "Ranting A lebih panjang daripada ranting B",
-          "Ranting B lebih panjang daripada ranting A",
-          "Kedua ranting sama panjang"
+          "Ranting B lebih panjang daripada ranting A"
         ],
         "kunci": "Ranting B lebih panjang daripada ranting A",
         "hint": "Bandingkan angka 9 jengkal dengan 6 jengkal.",
@@ -48,8 +48,8 @@
         "tanya": "Pola susunan biji di tanah adalah: 3, 6, 9, 12. Jika selalu bertambah 3, angka berikutnya adalah berapa?",
         "opsi": [
           "14",
-          "16",
-          "15"
+          "15",
+          "16"
         ],
         "kunci": "15",
         "hint": "Hitung maju 3 langkah sesudah angka 12.",
@@ -61,8 +61,8 @@
       {
         "tanya": "Di kebun rimba ada 15 pot bibit bunga. Sebanyak 4 pot sudah disiram pagi ini dan 5 pot disiram siang ini. Berapa pot yang belum disiram?",
         "opsi": [
-          "6 pot",
           "5 pot",
+          "6 pot",
           "7 pot"
         ],
         "kunci": "6 pot",
@@ -80,9 +80,9 @@
       {
         "tanya": "Bacalah kalimat cerita rimba: 'Burung hantu tidur siang dan terbang malam.' Kapan burung hantu terbang?",
         "opsi": [
-          "Pada siang hari",
+          "Pada pagi hari",
           "Pada malam hari",
-          "Pada pagi hari"
+          "Pada siang hari"
         ],
         "kunci": "Pada malam hari",
         "hint": "Baca ulang bagian akhir kalimat tersebut.",
@@ -108,8 +108,8 @@
       {
         "tanya": "Susun kata berikut menjadi kalimat pendek yang rapi: 'air - pohon - membutuhkan'.",
         "opsi": [
-          "Pohon membutuhkan air.",
           "Air membutuhkan pohon.",
+          "Pohon membutuhkan air.",
           "Membutuhkan air pohon."
         ],
         "kunci": "Pohon membutuhkan air.",
@@ -122,9 +122,9 @@
       {
         "tanya": "Hutan rimba terasa sejuk karena banyak pohon rindang. Kata apa yang artinya dekat dengan 'sejuk'?",
         "opsi": [
-          "Panas terik",
+          "Pengap sekali",
           "Segar dan adem",
-          "Pengap sekali"
+          "Panas terik"
         ],
         "kunci": "Segar dan adem",
         "hint": "Rasa nyaman saat udara bertiup di bawah pohon rindang.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Di buku rimba ada cerita kera yang rajin menabung buah untuk musim hujan. Apa lawan kata dari 'rajin'?",
         "opsi": [
-          "Cepat",
+          "Malas",
           "Pintar",
-          "Malas"
+          "Cepat"
         ],
         "kunci": "Malas",
         "hint": "Sikap orang yang tidak mau berusaha atau bekerja.",
@@ -156,8 +156,8 @@
         "tanya": "Koko terbang di atas hutan dan melihat delapan burung putih. Apa bahasa Inggris untuk angka 8?",
         "opsi": [
           "Eight",
-          "Five",
-          "Two"
+          "Two",
+          "Five"
         ],
         "kunci": "Eight",
         "hint": "Hitung sesudah tujuh: six (6), seven (7), ... (8).",
@@ -169,8 +169,8 @@
       {
         "tanya": "Koko melihat daun besar dari atas lalu berkata: 'I see a big leaf.' Apa arti kata 'leaf'?",
         "opsi": [
-          "Batu",
           "Daun",
+          "Batu",
           "Awan"
         ],
         "kunci": "Daun",
@@ -198,8 +198,8 @@
         "tanya": "Koko ingin memberitahu temannya ada sungai di bawah hutan: 'There is a ... .' Kata bahasa Inggris untuk sungai adalah apa?",
         "opsi": [
           "river",
-          "chair",
-          "pen"
+          "pen",
+          "chair"
         ],
         "kunci": "river",
         "hint": "Aliran air panjang yang berkelok di tengah hutan.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Saat memandu terbang ke kiri menghindari dahan tinggi, kata arah kiri dalam bahasa Inggris adalah apa?",
         "opsi": [
+          "Up",
           "Right",
-          "Left",
-          "Up"
+          "Left"
         ],
         "kunci": "Left",
         "hint": "Kebalikan dari right (kanan).",
@@ -230,8 +230,8 @@
       {
         "tanya": "Koko mengamati bagian-bagian tumbuhan di bawah pohon ungu. Bagian tumbuhan yang tegak menopang daun dan cabang adalah apa?",
         "opsi": [
-          "Biji",
           "Akar serabut",
+          "Biji",
           "Batang"
         ],
         "kunci": "Batang",
@@ -245,8 +245,8 @@
         "tanya": "Manakah kelompok hewan di rimba yang semuanya bergerak dengan cara melompat?",
         "opsi": [
           "Katak dan kelinci",
-          "Ikan dan siput",
-          "Cacing dan ular"
+          "Cacing dan ular",
+          "Ikan dan siput"
         ],
         "kunci": "Katak dan kelinci",
         "hint": "Perhatikan hewan berkaki belakang kuat yang senang melompat.",
@@ -258,11 +258,11 @@
       {
         "tanya": "Di hutan, Koko menemukan batu kali dan semut merah. Apa ciri yang membedakan semut sebagai makhluk hidup dari batu?",
         "opsi": [
-          "Batu bisa makan daun setiap pagi",
-          "Semut bisa bergerak sendiri, makan, dan tumbuh",
-          "Semut tidak pernah bergerak"
+          "Semut tidak pernah bergerak",
+          "Semut bisa bergerak sendiri, makan",
+          "Batu bisa makan daun setiap pagi"
         ],
-        "kunci": "Semut bisa bergerak sendiri, makan, dan tumbuh",
+        "kunci": "Semut bisa bergerak sendiri, makan",
         "hint": "Ingat ciri utama makhluk hidup dibanding benda mati.",
         "langkah": [
           "Makhluk hidup bernapas, membutuhkan makanan, tumbuh, dan bergerak sendiri.",
@@ -272,8 +272,8 @@
       {
         "tanya": "Saat hujan turun di rimba, tanah kering berubah menjadi basah dan lembut. Dari manakah air hujan turun?",
         "opsi": [
-          "Dari batu gunung",
           "Dari dalam batang kayu",
+          "Dari batu gunung",
           "Dari awan mendung di langit"
         ],
         "kunci": "Dari awan mendung di langit",
@@ -286,11 +286,11 @@
       {
         "tanya": "Koko memetik daun kering yang sudah jatuh lalu meremasnya hingga berbunyi kresek. Mengapa daun kering lebih mudah patah daripada daun segar?",
         "opsi": [
-          "Karena daun kering sudah kehilangan banyak air sehingga rapuh",
-          "Karena daun kering terbuat dari kaca",
-          "Karena daun segar terbuat dari besi"
+          "Segar terbuat dari besi",
+          "Kering sudah kehilangan banyak air",
+          "Kering terbuat dari kaca"
         ],
-        "kunci": "Karena daun kering sudah kehilangan banyak air sehingga rapuh",
+        "kunci": "Kering sudah kehilangan banyak air",
         "hint": "Daun segar masih lentur karena mengandung cukup air.",
         "langkah": [
           "Kandungan air membuat daun hijau segar tetap lentur.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Koko dan teman sekelas merawat taman sekolah bersama. Apa manfaat merawat tanaman di lingkungan sekitar?",
         "opsi": [
+          "Lingkungan menjadi asri, teduh",
           "Halaman jadi penuh sampah",
-          "Lingkungan menjadi asri, teduh, dan udara segar",
           "Taman menjadi gersang dan panas"
         ],
-        "kunci": "Lingkungan menjadi asri, teduh, dan udara segar",
+        "kunci": "Lingkungan menjadi asri, teduh",
         "hint": "Tanaman hijau menyejukkan pemandangan dan menyegarkan udara.",
         "langkah": [
           "Merawat tanaman adalah bentuk tanggung jawab menjaga lingkungan.",
@@ -321,9 +321,9 @@
         "opsi": [
           "Berteriak marah dengan kata kasar",
           "Mendorongnya sampai jatuh",
-          "Mengingatkan dengan lembut agar bunga dibiarkan tumbuh"
+          "Mengingatkan dengan lembut"
         ],
-        "kunci": "Mengingatkan dengan lembut agar bunga dibiarkan tumbuh",
+        "kunci": "Mengingatkan dengan lembut",
         "hint": "Menasihati teman dengan bahasa sopan lebih mudah diterima.",
         "langkah": [
           "Bunga tetap indah jika dibiarkan tumbuh di tanah.",
@@ -333,9 +333,9 @@
       {
         "tanya": "Setiap hari Jumat, kelas Koko melakukan kerja bakti membersihkan halaman. Sikap apa yang harus ditunjukkan setiap siswa?",
         "opsi": [
+          "Menonton teman bekerja sambil mengejek",
           "Ikut bekerja sama sesuai tugas piket masing-masing",
-          "Bersembunyi di kantin sampai selesai",
-          "Menonton teman bekerja sambil mengejek"
+          "Bersembunyi di kantin sampai selesai"
         ],
         "kunci": "Ikut bekerja sama sesuai tugas piket masing-masing",
         "hint": "Kerja bakti adalah kegiatan bersama untuk kebersihan sekolah.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Saat berkunjung ke kebun binatang atau taman hutan, kita membawa hewan peliharaan di rumah atau melihat satwa. Bagaimana cara menyayangi hewan peliharaan di rumah?",
         "opsi": [
-          "Membiarkannya kelaparan seharian",
-          "Memberinya makan, minum, dan kandang bersih teratur",
-          "Menarik-narik ekornya saat tidur"
+          "Memberinya makan, minum",
+          "Menarik-narik ekornya saat tidur",
+          "Membiarkannya kelaparan seharian"
         ],
-        "kunci": "Memberinya makan, minum, dan kandang bersih teratur",
+        "kunci": "Memberinya makan, minum",
         "hint": "Hewan juga makhluk hidup yang butuh makan dan tempat bersih.",
         "langkah": [
           "Merawat hewan dengan baik adalah wujud kasih sayang pada makhluk Tuhan.",

@@ -5,8 +5,8 @@
       {
         "tanya": "Koko menyusun 2 balok salju di bawah dan 1 balok di atasnya. Berapa balok salju semuanya?",
         "opsi": [
-          "3 balok",
           "2 balok",
+          "3 balok",
           "4 balok"
         ],
         "kunci": "3 balok",
@@ -19,9 +19,9 @@
       {
         "tanya": "Balok salju untuk igloo berbentuk kotak segi empat. Benda mana yang bentuknya mirip kotak?",
         "opsi": [
+          "Koin uang",
           "Bola kasti",
-          "Kotak tisu",
-          "Koin uang"
+          "Kotak tisu"
         ],
         "kunci": "Kotak tisu",
         "hint": "Cari benda yang memiliki sisi lurus dan sudut kotak.",
@@ -34,8 +34,8 @@
         "tanya": "Pinu membawa 5 bola salju lalu 2 bola salju mencair. Berapa bola salju yang tersisa?",
         "opsi": [
           "2 bola",
-          "4 bola",
-          "3 bola"
+          "3 bola",
+          "4 bola"
         ],
         "kunci": "3 bola",
         "hint": "Dari 5 jari, lipat 2 jari lalu hitung sisanya.",
@@ -47,9 +47,9 @@
       {
         "tanya": "Di depan igloo ada 6 sarung tangan biru dan 3 sarung tangan merah. Warna mana yang lebih sedikit?",
         "opsi": [
-          "Merah",
+          "Sama banyak",
           "Biru",
-          "Sama banyak"
+          "Merah"
         ],
         "kunci": "Merah",
         "hint": "Bandingkan jumlah 6 dan 3; mana yang lebih kecil?",
@@ -61,9 +61,9 @@
       {
         "tanya": "Koko menaruh lentera es berurutan: 1, 2, 3, 4, lalu angka berapa berikutnya?",
         "opsi": [
-          "6",
+          "2",
           "5",
-          "2"
+          "6"
         ],
         "kunci": "5",
         "hint": "Lanjutkan hitungan setelah angka empat.",
@@ -81,8 +81,8 @@
         "tanya": "Di perpustakaan salju, Koko memakai syal dan jaket. Kapan kita perlu memakai jaket tebal?",
         "opsi": [
           "Saat tidur di pantai panas",
-          "Saat sedang mandi",
-          "Saat udara dingin"
+          "Saat udara dingin",
+          "Saat sedang mandi"
         ],
         "kunci": "Saat udara dingin",
         "hint": "Jaket menjaga tubuh kita tetap hangat.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Kata 'salju' diawali dengan huruf apa?",
         "opsi": [
-          "S",
+          "J",
           "L",
-          "J"
+          "S"
         ],
         "kunci": "S",
         "hint": "Dengarkan bunyi paling depan saat menyebut sal-ju.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Es batu terasa dingin, sedangkan teh hangat terasa panas. Lawan kata dari 'dingin' adalah apa?",
         "opsi": [
-          "Basah",
           "Panas",
-          "Putih"
+          "Putih",
+          "Basah"
         ],
         "kunci": "Panas",
         "hint": "Rasanya seperti air hangat atau sinar matahari siang.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Ada berapa tepukan suku kata pada kata 'pi-nguin'?",
         "opsi": [
+          "1 tepukan",
           "2 tepukan",
-          "4 tepukan",
-          "1 tepukan"
+          "4 tepukan"
         ],
         "kunci": "2 tepukan",
         "hint": "Ucapkan perlahan pi lalu nguin sambil bertepuk tangan.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Salju di sekitar igloo berwarna putih. Apa bahasa Inggris untuk warna putih?",
         "opsi": [
+          "Brown",
           "Green",
-          "White",
-          "Brown"
+          "White"
         ],
         "kunci": "White",
         "hint": "Warnanya sama dengan susu dan awan cerah.",
@@ -169,8 +169,8 @@
       {
         "tanya": "Pilot es memakai topi hangat dan berkata 'Hat'. Apa arti kata 'Hat'?",
         "opsi": [
-          "Sepatu",
           "Tas",
+          "Sepatu",
           "Topi"
         ],
         "kunci": "Topi",
@@ -184,8 +184,8 @@
         "tanya": "Koko melihat empat pinguin kecil berbaris. Apa bahasa Inggris angka empat?",
         "opsi": [
           "Four",
-          "Three",
-          "Two"
+          "Two",
+          "Three"
         ],
         "kunci": "Four",
         "hint": "Hitung urut: one, two, three, ...",
@@ -197,9 +197,9 @@
       {
         "tanya": "Saat suhu sangat dingin, pilot berkata 'Brrr, cold!'. Apa arti 'Cold'?",
         "opsi": [
+          "Besar",
           "Manis",
-          "Dingin",
-          "Besar"
+          "Dingin"
         ],
         "kunci": "Dingin",
         "hint": "Rasa yang kita rasakan ketika memegang es batu.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Pilot mengajak Koko pergi dengan berkata 'Let us go!'. Apa arti kata 'Go'?",
         "opsi": [
+          "Pergi atau jalan",
           "Tidur",
-          "Duduk",
-          "Pergi atau jalan"
+          "Duduk"
         ],
         "kunci": "Pergi atau jalan",
         "hint": "Kebalikan dari stop (berhenti).",
@@ -231,8 +231,8 @@
         "tanya": "Jika es batu dibiarkan di luar piring saat siang hangat, lama-lama es berubah menjadi apa?",
         "opsi": [
           "Air",
-          "Batu bata",
-          "Kertas"
+          "Kertas",
+          "Batu bata"
         ],
         "kunci": "Air",
         "hint": "Ingat apa yang terjadi pada es krim jika tidak cepat dimakan.",
@@ -258,8 +258,8 @@
       {
         "tanya": "Hewan manakah yang senang hidup di tempat bersalju dan pandai berenang di air dingin?",
         "opsi": [
-          "Belalang sawah",
           "Unta gurun",
+          "Belalang sawah",
           "Pinguin"
         ],
         "kunci": "Pinguin",
@@ -286,9 +286,9 @@
       {
         "tanya": "Mengapa jalan es yang licin membuat kita harus berjalan pelan dengan sepatu bergerigi?",
         "opsi": [
-          "Supaya bisa melompat ke awan",
+          "Supaya sepatu cepat kotor",
           "Supaya tidak mudah terpeleset jatuh",
-          "Supaya sepatu cepat kotor"
+          "Supaya bisa melompat ke awan"
         ],
         "kunci": "Supaya tidak mudah terpeleset jatuh",
         "hint": "Permukaan licin membuat kaki mudah tergelincir jika berlari.",
@@ -305,8 +305,8 @@
       {
         "tanya": "Tim ekspedisi sedang membangun tempat berteduh dari salju. Apa yang bisa dilakukan Koko untuk membantu?",
         "opsi": [
-          "Pergi bermain sendiri tanpa pamit",
           "Menghancurkan dinding yang sudah jadi",
+          "Pergi bermain sendiri tanpa pamit",
           "Ikut mengangkat balok kecil sesuai tenaga"
         ],
         "kunci": "Ikut mengangkat balok kecil sesuai tenaga",
@@ -320,8 +320,8 @@
         "tanya": "Di dalam igloo tersedia cokelat hangat untuk tim. Sebelum minum, sikap baik yang harus dibiasakan adalah apa?",
         "opsi": [
           "Berdoa dan menunggu giliran dengan rapi",
-          "Langsung merebut gelas teman",
-          "Menumpahkan minuman ke lantai"
+          "Menumpahkan minuman ke lantai",
+          "Langsung merebut gelas teman"
         ],
         "kunci": "Berdoa dan menunggu giliran dengan rapi",
         "hint": "Kebiasaan baik sebelum makan dan minum.",
@@ -333,9 +333,9 @@
       {
         "tanya": "Tangan teman tampak kedinginan karena lupa memakai sarung tangan. Apa tindakan sayang Koko?",
         "opsi": [
-          "Menyembunyikan jaket teman",
           "Meminjamkan sarung tangan cadangan",
-          "Menertawakan tangannya yang dingin"
+          "Menertawakan tangannya yang dingin",
+          "Menyembunyikan jaket teman"
         ],
         "kunci": "Meminjamkan sarung tangan cadangan",
         "hint": "Saling menolong saat teman kesulitan membuat hati hangat.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Saat bermain salju, teman sudah bilang capek dan ingin istirahat di igloo. Sikap baik Koko adalah apa?",
         "opsi": [
-          "Marah karena teman berhenti main",
           "Memaksanya terus berlari di salju",
-          "Menghargai keinginannya dan ikut beristirahat bersama"
+          "Marah karena teman berhenti main",
+          "Menghargai keinginannya"
         ],
-        "kunci": "Menghargai keinginannya dan ikut beristirahat bersama",
+        "kunci": "Menghargai keinginannya",
         "hint": "Teman yang baik mau mengerti kondisi temannya.",
         "langkah": [
           "Menghormati perasaan dan tenaga teman menjaga kerukunan.",
@@ -361,9 +361,9 @@
       {
         "tanya": "Sebelum keluar dari igloo untuk bermain, ibu berpesan agar pintu ditutup kembali supaya hangat di dalam tidak hilang. Apa yang dilakukan anak patuh?",
         "opsi": [
-          "Menutup pintu pelan-pelan setelah lewat",
+          "Membanting pintu keras-keras",
           "Membiarkan pintu terbuka lebar",
-          "Membanting pintu keras-keras"
+          "Menutup pintu pelan-pelan setelah lewat"
         ],
         "kunci": "Menutup pintu pelan-pelan setelah lewat",
         "hint": "Ingat pesan orang tua demi kenyamanan semua orang di dalam.",

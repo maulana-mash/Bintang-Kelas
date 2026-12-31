@@ -6,8 +6,8 @@
         "tanya": "Kereta Tutu berangkat dari Peron Uap pukul 08.00 dan sampai di stasiun tujuan pukul 10.00. Berapa jam lama perjalanan kereta itu?",
         "opsi": [
           "1 jam",
-          "3 jam",
-          "2 jam"
+          "2 jam",
+          "3 jam"
         ],
         "kunci": "2 jam",
         "hint": "Hitung selisih dari 8 menuju 10.",
@@ -19,8 +19,8 @@
       {
         "tanya": "Di gerbong pertama ada 10 penumpang dan di gerbong kedua ada 9 penumpang. Berapa jumlah penumpang di kedua gerbong itu?",
         "opsi": [
-          "19 penumpang",
           "18 penumpang",
+          "19 penumpang",
           "20 penumpang"
         ],
         "kunci": "19 penumpang",
@@ -61,9 +61,9 @@
       {
         "tanya": "Kereta melaju melewati stasiun bernomor: 20, 18, 16, 14. Jika selalu berkurang 2, berapa nomor stasiun berikutnya?",
         "opsi": [
+          "10",
           "12",
-          "13",
-          "10"
+          "13"
         ],
         "kunci": "12",
         "hint": "Kurangkan 2 dari bilangan 14.",
@@ -80,8 +80,8 @@
       {
         "tanya": "Di Halte Pelangi, sopir bus berkata: 'Bus ini menuju Taman Kota.' Ke mana tujuan bus tersebut?",
         "opsi": [
-          "Pelabuhan Selatan",
           "Taman Kota",
+          "Pelabuhan Selatan",
           "Gunung Salju"
         ],
         "kunci": "Taman Kota",
@@ -94,9 +94,9 @@
       {
         "tanya": "Orang yang tugasnya mengemudikan kereta api disebut apa?",
         "opsi": [
-          "Nakhoda",
           "Pilot",
-          "Masinis"
+          "Masinis",
+          "Nakhoda"
         ],
         "kunci": "Masinis",
         "hint": "Ingat julukan kostum Koko di Dunia Transportasi.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Susun kata berikut menjadi kalimat pendek yang benar: 'berhenti - halte - di - bus'.",
         "opsi": [
-          "Bus berhenti di halte.",
+          "Di bus halte berhenti.",
           "Halte berhenti di bus.",
-          "Di bus halte berhenti."
+          "Bus berhenti di halte."
         ],
         "kunci": "Bus berhenti di halte.",
         "hint": "Letakkan nama kendaraan ('Bus') di awal kalimat.",
@@ -123,8 +123,8 @@
         "tanya": "Kereta api berjalan cepat di rel, sedangkan sepeda ontel berjalan pelan. Apa lawan kata dari 'cepat'?",
         "opsi": [
           "Lurus",
-          "Lambat atau pelan",
-          "Tinggi"
+          "Tinggi",
+          "Lambat atau pelan"
         ],
         "kunci": "Lambat atau pelan",
         "hint": "Kebalikan dari bergerak kencang.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Pemenggalan suku kata yang tepat untuk kata 'halte' adalah yang mana?",
         "opsi": [
-          "halt-e",
+          "hal-te",
           "ha-lte",
-          "hal-te"
+          "halt-e"
         ],
         "kunci": "hal-te",
         "hint": "Pisahkan dua huruf konsonan (l dan t) di tengah kata.",
@@ -156,8 +156,8 @@
         "tanya": "Di Bandara Awan tertulis papan petunjuk: 'Gate 2: Airplane'. Kendaraan apakah 'airplane'?",
         "opsi": [
           "Pesawat terbang",
-          "Kereta api",
-          "Sepeda"
+          "Sepeda",
+          "Kereta api"
         ],
         "kunci": "Pesawat terbang",
         "hint": "Kendaraan yang lepas landas dari bandara.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Petugas bandara menunjuk ke arah kiri dan berkata: 'Go left!' Ke mana Koko harus berjalan?",
         "opsi": [
+          "Ke belakang",
           "Ke kanan",
-          "Ke kiri",
-          "Ke belakang"
+          "Ke kiri"
         ],
         "kunci": "Ke kiri",
         "hint": "Left berarti kiri, right berarti kanan.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Koko membawa tas koper kecil dan tiket pesawat. Kata bahasa Inggris untuk tas adalah apa?",
         "opsi": [
+          "Bag",
           "Bed",
-          "Bat",
-          "Bag"
+          "Bat"
         ],
         "kunci": "Bag",
         "hint": "Kata pendek tiga huruf yang dibaca 'beg'.",
@@ -197,9 +197,9 @@
       {
         "tanya": "Di papan ruang tunggu tertulis: 'Sit here.' Apa arti kalimat pendek itu?",
         "opsi": [
-          "Duduk di sini",
+          "Berdiri di luar",
           "Lari ke sana",
-          "Berdiri di luar"
+          "Duduk di sini"
         ],
         "kunci": "Duduk di sini",
         "hint": "'Sit' berarti duduk dan 'here' berarti di sini.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Pesawat siap terbang naik ke langit biru. Lengkapi kalimat: 'The plane flies in the ... .'",
         "opsi": [
-          "cup",
           "sky",
-          "box"
+          "box",
+          "cup"
         ],
         "kunci": "sky",
         "hint": "Pilih kata bahasa Inggris untuk langit.",
@@ -230,8 +230,8 @@
       {
         "tanya": "Di Rel Kilat, Koko mencoba menempelkan magnet pada paku besi, penggaris plastik, dan penghapus karet. Benda mana yang menempel pada magnet?",
         "opsi": [
-          "Penghapus karet",
           "Penggaris plastik",
+          "Penghapus karet",
           "Paku besi"
         ],
         "kunci": "Paku besi",
@@ -244,9 +244,9 @@
       {
         "tanya": "Ketika Koko mendorong kotak mainan yang berat di lantai keramik, kotak bergerak maju. Tindakan mendorong atau menarik benda disebut apa?",
         "opsi": [
+          "Cuaca",
           "Gaya",
-          "Warna",
-          "Cuaca"
+          "Warna"
         ],
         "kunci": "Gaya",
         "hint": "Dorongan dan tarikan dapat membuat benda diam menjadi bergerak.",
@@ -258,11 +258,11 @@
       {
         "tanya": "Mengapa ban sepeda yang kempis terasa berat saat dikayuh, sedangkan ban yang berisi udara cukup terasa ringan meluncur?",
         "opsi": [
+          "Karena udara membuat sepeda terbang",
           "Karena ban kempis terbuat dari besi",
-          "Karena ban berisi udara berbentuk bulat kokoh sehingga mudah berputar",
-          "Karena udara membuat sepeda terbang"
+          "Karena ban berisi udara berbentuk bulat kokoh"
         ],
-        "kunci": "Karena ban berisi udara berbentuk bulat kokoh sehingga mudah berputar",
+        "kunci": "Karena ban berisi udara berbentuk bulat kokoh",
         "hint": "Bentuk bulat penuh mengurangi hambatan ban terhadap jalan.",
         "langkah": [
           "Udara di dalam ban menjaga bentuk roda tetap bulat dan membal.",
@@ -272,11 +272,11 @@
       {
         "tanya": "Saat hari hujan deras, jalan aspal menjadi basah dan lebih licin. Bagaimana sebaiknya pengendara melaju di jalan basah?",
         "opsi": [
-          "Mematikan lampu kendaraan",
+          "Melaju lebih pelan",
           "Melaju secepat mungkin",
-          "Melaju lebih pelan dan berhati-hati agar tidak tergelincir"
+          "Mematikan lampu kendaraan"
         ],
-        "kunci": "Melaju lebih pelan dan berhati-hati agar tidak tergelincir",
+        "kunci": "Melaju lebih pelan",
         "hint": "Permukaan basah mengurangi cengkeraman ban pada jalan.",
         "langkah": [
           "Melaju pelan memberi waktu lebih aman saat mengerem di jalan licin.",
@@ -286,11 +286,11 @@
       {
         "tanya": "Kapal feri dapat membawa banyak penumpang menyeberangi laut, sedangkan pesawat membawa penumpang lewat udara. Apa persamaan keduanya?",
         "opsi": [
-          "Sama-sama alat transportasi yang memindahkan orang ke tempat tujuan",
-          "Sama-sama berjalan di atas rel besi",
-          "Sama-sama menggunakan pedal kaki"
+          "Sama-sama menggunakan pedal kaki",
+          "Sama-sama alat transportasi",
+          "Sama-sama berjalan di atas rel besi"
         ],
-        "kunci": "Sama-sama alat transportasi yang memindahkan orang ke tempat tujuan",
+        "kunci": "Sama-sama alat transportasi",
         "hint": "Pikirkan kegunaan utama kapal, pesawat, kereta, dan bus bagi manusia.",
         "langkah": [
           "Semua alat transportasi memudahkan manusia bepergian lebih cepat.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Di Feri Jingga, penumpang berpindah kapal lewat jembatan sempit. Mengapa kita tidak boleh berlari atau saling dorong di sana?",
         "opsi": [
-          "Agar kapal berangkat terlambat",
-          "Agar tidak ada penumpang yang terjatuh dan semua selamat",
-          "Agar jembatan jadi kotor"
+          "Agar jembatan jadi kotor",
+          "Agar tidak ada penumpang",
+          "Agar kapal berangkat terlambat"
         ],
-        "kunci": "Agar tidak ada penumpang yang terjatuh dan semua selamat",
+        "kunci": "Agar tidak ada penumpang",
         "hint": "Tertib di tempat umum melindungi keselamatan diri dan orang lain.",
         "langkah": [
           "Berjalan teratur mencegah kecelakaan di jembatan kapal.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Di jalan raya, lampu penyeberangan pejalan kaki menyala merah. Apa yang harus dilakukan pejalan kaki?",
         "opsi": [
-          "Berdiri di tengah jalan",
+          "Berhenti menunggu",
           "Langsung berlari menyeberang",
-          "Berhenti menunggu di trotoar sampai lampu pejalan kaki hijau"
+          "Berdiri di tengah jalan"
         ],
-        "kunci": "Berhenti menunggu di trotoar sampai lampu pejalan kaki hijau",
+        "kunci": "Berhenti menunggu",
         "hint": "Lampu merah selalu berarti berhenti demi keselamatan.",
         "langkah": [
           "Mematuhi rambu lalu lintas adalah aturan penting di jalan umum.",
@@ -333,9 +333,9 @@
       {
         "tanya": "Saat naik bus kota yang penuh, Koko melihat ibu hamil berdiri di dekat kursinya. Apa tindakan sopan Koko?",
         "opsi": [
-          "Berdiri dan menawarkan tempat duduk kepada ibu hamil",
           "Melihat ke lantai sambil pura-pura tidak tahu",
-          "Meletakkan tas di kursi kosong"
+          "Meletakkan tas di kursi kosong",
+          "Berdiri dan menawarkan tempat duduk kepada ibu hamil"
         ],
         "kunci": "Berdiri dan menawarkan tempat duduk kepada ibu hamil",
         "hint": "Ibu hamil, lansia, dan penyandang disabilitas berhak diprioritaskan duduk.",
@@ -348,10 +348,10 @@
         "tanya": "Di dalam kereta api, kita ingin berbicara dengan teman di sebelah. Bagaimana volume suara yang sopan?",
         "opsi": [
           "Berteriak keras dari ujung gerbong",
-          "Berbicara pelan secukupnya agar tidak mengganggu penumpang lain",
+          "Berbicara pelan secukupnya",
           "Menyetel video dengan suara penuh"
         ],
-        "kunci": "Berbicara pelan secukupnya agar tidak mengganggu penumpang lain",
+        "kunci": "Berbicara pelan secukupnya",
         "hint": "Penumpang lain mungkin sedang membaca atau beristirahat.",
         "langkah": [
           "Menjaga ketenangan menghargai kenyamanan bersama di ruang publik.",
@@ -361,11 +361,11 @@
       {
         "tanya": "Ketika turun dari bus dan melihat ada kakek kesulitan membawa dua kantong belanja, apa yang bisa dilakukan Koko bersama orang tua?",
         "opsi": [
-          "Menertawakan langkah kakek",
+          "Menawarkan bantuan membawakan kantong",
           "Berjalan cepat mendahului sambil menabrak",
-          "Menawarkan bantuan membawakan kantong yang ringan dengan sopan"
+          "Menertawakan langkah kakek"
         ],
-        "kunci": "Menawarkan bantuan membawakan kantong yang ringan dengan sopan",
+        "kunci": "Menawarkan bantuan membawakan kantong",
         "hint": "Menolong orang yang lebih tua adalah perbuatan mulia.",
         "langkah": [
           "Membantu sesuai kemampuan meringankan beban kakek.",

@@ -5,9 +5,10 @@
       {
         "tanya": "Peta Jejak: Dari titik awal, jejak kaki mengarah 9 m ke utara lalu berbelok 12 m ke timur. Berapa meter jarak lurus terpendek dari titik awal ke titik akhir?",
         "opsi": [
+          "23 meter",
           "21 meter",
-          "13 meter",
-          "15 meter"
+          "15 meter",
+          "13 meter"
         ],
         "kunci": "15 meter",
         "hint": "Gunakan Teorema Pythagoras: c = √(9² + 12²).",
@@ -19,9 +20,10 @@
       {
         "tanya": "Nota bukti di toko alat detektif: 2 kaca pembesar + 1 senter = Rp85.000, sedangkan 1 kaca pembesar + 1 senter = Rp55.000. Berapa harga 1 senter?",
         "opsi": [
+          "Rp20.000",
           "Rp25.000",
           "Rp30.000",
-          "Rp20.000"
+          "Rp35.000"
         ],
         "kunci": "Rp25.000",
         "hint": "Kurangkan kedua persamaan untuk dapat harga 1 kaca pembesar (30.000), lalu substitusikan.",
@@ -33,9 +35,10 @@
       {
         "tanya": "Kartu petunjuk bernomor mengikuti barisan aritmetika 7, 11, 15, 19, ... Berapakah nomor pada kartu petunjuk ke-10?",
         "opsi": [
-          "39",
+          "51",
+          "47",
           "43",
-          "47"
+          "39"
         ],
         "kunci": "43",
         "hint": "Gunakan U_n = a + (n − 1)b dengan a = 7, b = 4, dan n = 10.",
@@ -47,9 +50,10 @@
       {
         "tanya": "Dalam permainan Brankas Peluang, 1 koin dan 1 dadu dilempar bersama. Berapa peluang muncul sisi Angka pada koin DAN mata dadu genap?",
         "opsi": [
-          "1/2",
           "1/6",
-          "1/4"
+          "1/5",
+          "1/4",
+          "1/2"
         ],
         "kunci": "1/4",
         "hint": "P(Angka) = 1/2 dan P(dadu genap: 2,4,6) = 3/6 = 1/2; kalikan keduanya.",
@@ -61,9 +65,10 @@
       {
         "tanya": "Data tinggi badan 5 saksi (cm): 155, 160, 158, 162, 165. Berapakah median (nilai tengah) tinggi badan kelima saksi tersebut?",
         "opsi": [
-          "160 cm",
           "158 cm",
-          "162 cm"
+          "160 cm",
+          "162 cm",
+          "164 cm"
         ],
         "kunci": "160 cm",
         "hint": "Urutkan dulu dari terpendek ke tertinggi: 155, 158, 160, 162, 165.",
@@ -80,9 +85,10 @@
       {
         "tanya": "Dalam analisis logika, pernyataan 'Karena saya pakai kaus hijau lalu tim menang, berarti kaus hijau penyebab kemenangan' merupakan kekeliruan berpikir apa?",
         "opsi": [
+          "Meminta AI mengerjakan seluruh tugas tanpa belajar",
+          "Deduksi matematika murni",
           "Pembuktian ilmiah berbasis eksperimen",
-          "Menganggap dua peristiwa berurutan otomatis berhubungan sebab-akibat",
-          "Deduksi matematika murni"
+          "Menganggap dua peristiwa berurutan otomatis berhubungan sebab-akibat"
         ],
         "kunci": "Menganggap dua peristiwa berurutan otomatis berhubungan sebab-akibat",
         "hint": "Kemenangan tim ditentukan latihan dan strategi, bukan warna kaus penonton.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Saksi mengaku membaca buku cetak biasa dengan jelas di ruang tertutup tanpa jendela saat listrik padam tanpa senter. Kejanggalan utamanya adalah apa?",
         "opsi": [
+          "Memuat daftar tabel angka saja",
+          "Mata manusia membutuhkan pantulan cahaya",
           "Buku cetak tidak memiliki huruf",
-          "Pukul 19.30 adalah siang hari",
-          "Mata manusia membutuhkan pantulan cahaya untuk dapat membaca teks di ruang gelap total"
+          "Pukul 19.30 adalah siang hari"
         ],
-        "kunci": "Mata manusia membutuhkan pantulan cahaya untuk dapat membaca teks di ruang gelap total",
+        "kunci": "Mata manusia membutuhkan pantulan cahaya",
         "hint": "Tanpa sumber cahaya, tidak ada cahaya yang dipantulkan halaman buku ke mata.",
         "langkah": [
           "Keterangan saksi bertentangan dengan hukum fisika penglihatan.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Dalam penyelidikan fakta, mengapa catatan asli petugas yang menyaksikan langsung disebut sumber primer dan lebih kuat daripada cerita dari mulut ke mulut?",
         "opsi": [
-          "Sumber primer berasal langsung dari pengamatan pertama sehingga risiko distorsi lebih kecil",
+          "Sumber primer berasal langsung",
           "Cerita berantai selalu lebih lengkap",
+          "Menjatuhkan produk desa tetangga",
           "Catatan asli tidak perlu dibaca"
         ],
-        "kunci": "Sumber primer berasal langsung dari pengamatan pertama sehingga risiko distorsi lebih kecil",
+        "kunci": "Sumber primer berasal langsung",
         "hint": "Pesan yang berpindah dari mulut ke mulut rentan berubah atau ditambah-tambahi.",
         "langkah": [
           "Sumber primer memberikan bukti paling mendekati kejadian nyata.",
@@ -122,9 +130,10 @@
       {
         "tanya": "Sandi Vokal (A=1, I=2, U=3, E=4, O=5): Pecahkan catatan rahasia Lupi bertuliskan 'B3K3 B2R3'!",
         "opsi": [
-          "BAKU BARU",
+          "TAPE",
+          "BOKA BIRA",
           "BUKU BIRU",
-          "BOKA BIRA"
+          "BAKU BARU"
         ],
         "kunci": "BUKU BIRU",
         "hint": "Ganti angka 3 dengan U dan angka 2 dengan I.",
@@ -137,8 +146,9 @@
         "tanya": "Premis: Semua larutan dengan pH kurang dari 7 bersifat asam. Sampel K di ruang bukti memiliki pH 3,5. Simpulan deduktif yang tepat adalah apa?",
         "opsi": [
           "Sampel K adalah air murni",
+          "Sampel K bersifat asam",
           "Sampel K bersifat basa kuat",
-          "Sampel K bersifat asam"
+          "Agar laporan terlihat rumit"
         ],
         "kunci": "Sampel K bersifat asam",
         "hint": "Karena 3,5 kurang dari 7, maka sampel K memenuhi syarat premis umum.",
@@ -155,9 +165,10 @@
       {
         "tanya": "Forensic File: A metal fragment has a mass of 44.5 g and a volume of 5 cm³. Given Copper = 8.9 g/cm³ and Iron = 7.9 g/cm³, what metal is it?",
         "opsi": [
-          "Copper (tembaga)",
+          "New Year's Eve",
           "Iron (besi)",
-          "Plastic"
+          "Plastic",
+          "Copper (tembaga)"
         ],
         "kunci": "Copper (tembaga)",
         "hint": "Divide 44.5 by 5 to find density.",
@@ -169,8 +180,9 @@
       {
         "tanya": "Logic Riddle: Only ONE statement is true. A: 'B took the key.' B: 'C took the key.' C: 'B is lying.' Who actually took the key?",
         "opsi": [
-          "B took the key",
           "A took the key",
+          "Lost it on the bus",
+          "B took the key",
           "C took the key"
         ],
         "kunci": "A took the key",
@@ -183,9 +195,10 @@
       {
         "tanya": "Case Excerpt: 'All windows remained locked from inside, yet garden soil lay beside the back door with a bent latch.' What is the best inference?",
         "opsi": [
-          "Someone broke through a locked window",
           "No one entered the room at all",
-          "Someone entered through the back door"
+          "Someone entered through the back door",
+          "Because it only grows dry stones",
+          "Someone broke through a locked window"
         ],
         "kunci": "Someone entered through the back door",
         "hint": "Connect the soil trail and bent latch at the back door.",
@@ -198,8 +211,9 @@
         "tanya": "Choose the right verb form: 'Before Koko reached the room, someone ___ already turned off the lights.'",
         "opsi": [
           "had",
-          "has",
-          "was"
+          "was",
+          "have",
+          "has"
         ],
         "kunci": "had",
         "hint": "Use Past Perfect ('had + Verb 3') for an action completed earlier than another past event ('reached').",
@@ -211,9 +225,10 @@
       {
         "tanya": "In detective vocabulary, what does an 'alibi' prove?",
         "opsi": [
+          "Rasa haus selalu muncul sebelum belajar dimulai",
+          "Rencana perjalanan liburan",
           "Daftar benda yang dicuri",
-          "Bukti bahwa seseorang berada di tempat lain saat kejadian berlangsung",
-          "Rencana perjalanan liburan"
+          "Bukti bahwa seseorang berada di tempat lain saat kejadian berlangsung"
         ],
         "kunci": "Bukti bahwa seseorang berada di tempat lain saat kejadian berlangsung",
         "hint": "An alibi places a person elsewhere at the exact time of an incident.",
@@ -230,11 +245,12 @@
       {
         "tanya": "Lab Forensik: Noda cairan di tas bukti menunjukkan pH 10 pada indikator universal. Manakah bahan yang paling cocok dengan bukti noda tersebut?",
         "opsi": [
+          "Larutan detergen / air sabun (basa",
           "Sari jeruk nipis (asam, pH 3)",
           "Air mineral murni (netral, pH 7)",
-          "Larutan detergen / air sabun (basa, pH 10)"
+          "Memantulkan bunyi lebih keras lagi"
         ],
-        "kunci": "Larutan detergen / air sabun (basa, pH 10)",
+        "kunci": "Larutan detergen / air sabun (basa",
         "hint": "Nilai pH di atas 7 menunjukkan sifat basa; pH 10 cocok dengan air sabun atau detergen.",
         "langkah": [
           "Uji pH mempersempit asal noda secara akurat.",
@@ -244,9 +260,10 @@
       {
         "tanya": "Untuk membuka tuas pengunci brankas (lengan kuasa 80 cm, lengan beban 20 cm) dengan beban 200 N, berapa gaya kuasa minimal yang dibutuhkan Koko?",
         "opsi": [
-          "50 N",
-          "800 N",
-          "100 N"
+          "200 N",
+          "150 N",
+          "100 N",
+          "50 N"
         ],
         "kunci": "50 N",
         "hint": "Hitung KM = 80 ÷ 20 = 4, lalu gaya kuasa F = W ÷ KM.",
@@ -258,11 +275,12 @@
       {
         "tanya": "Di tanah taman yang lembek, dua orang bermassa sama lewat: A memakai sepatu beralas kecil sempit, B memakai sepatu olahraga beralas lebar. Jejak siapa yang lebih dalam?",
         "opsi": [
-          "Jejak Orang B, karena alas lebar tekanannya paling besar",
-          "Jejak Orang A, karena luas alas lebih kecil menghasilkan tekanan lebih besar",
-          "Kedalaman keduanya pasti persis sama"
+          "Pembuluh balik (vena)",
+          "Jejak Orang",
+          "Kedalaman keduanya pasti persis sama",
+          "Jejak Orang B, karena alas lebar tekanannya paling besar"
         ],
-        "kunci": "Jejak Orang A, karena luas alas lebih kecil menghasilkan tekanan lebih besar",
+        "kunci": "Jejak Orang",
         "hint": "Ingat rumus tekanan P = F / A: untuk gaya berat F sama, luas A kecil membuat tekanan P besar.",
         "langkah": [
           "Tekanan besar menekan tanah lunak lebih dalam.",
@@ -273,10 +291,11 @@
         "tanya": "Penjaga museum memasang cermin cembung di sudut lorong gelap. Mengapa cermin cembung dipilih untuk memantau area luas?",
         "opsi": [
           "Memperbesar benda menjadi terbalik",
-          "Menghilangkan seluruh cahaya di lorong",
-          "Menghasilkan bayangan maya, tegak, dan diperkecil sehingga jangkauan pandang sangat luas"
+          "mengurangi seluruh cahaya di lorong",
+          "Menghasilkan bayangan maya, tegak",
+          "Nyata, terbalik, dan diperbesar"
         ],
-        "kunci": "Menghasilkan bayangan maya, tegak, dan diperkecil sehingga jangkauan pandang sangat luas",
+        "kunci": "Menghasilkan bayangan maya, tegak",
         "hint": "Cermin cembung (divergen) selalu membentuk bayangan maya, tegak, diperkecil.",
         "langkah": [
           "Bidang pandangnya jauh lebih lebar daripada cermin datar.",
@@ -288,7 +307,8 @@
         "opsi": [
           "85 meter",
           "170 meter",
-          "340 meter"
+          "340 meter",
+          "425 meter"
         ],
         "kunci": "85 meter",
         "hint": "Gunakan rumus jarak pantul s = (v × t) ÷ 2 karena bunyi menempuh jalan pulang-pergi.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Mengapa menggeledah tas atau ponsel pribadi teman tanpa izin demi mencari bukti sendiri tidak dibenarkan?",
         "opsi": [
+          "Melanggar privasi; dugaan pelanggaran harus ditangani guru",
+          "Karena tas teman selalu kosong",
           "Boleh saja asal diam-diam",
-          "Melanggar privasi; dugaan pelanggaran harus ditangani guru secara prosedural",
-          "Karena tas teman selalu kosong"
+          "Menulis komentar mengejek di unggahan itu"
         ],
-        "kunci": "Melanggar privasi; dugaan pelanggaran harus ditangani guru secara prosedural",
+        "kunci": "Melanggar privasi; dugaan pelanggaran harus ditangani guru",
         "hint": "Cara mencari kebenaran pun harus tetap beretika dan sesuai aturan.",
         "langkah": [
           "Melapor ke guru menjaga prosedur tetap adil dan menghormati privasi.",
@@ -321,9 +342,10 @@
         "opsi": [
           "Membuat proses hukum tidak perlu ada",
           "Menunjukkan kepedulian sosial tinggi",
-          "Melanggar hak asasi, berisiko menghukum orang tak bersalah, dan memicu kekerasan"
+          "Melanggar hak asasi",
+          "Menimbulkan perpecahan antarkelas"
         ],
-        "kunci": "Melanggar hak asasi, berisiko menghukum orang tak bersalah, dan memicu kekerasan",
+        "kunci": "Melanggar hak asasi",
         "hint": "Negara hukum menetapkan pemeriksaan adil dan proporsional oleh pihak berwenang.",
         "langkah": [
           "Main hakim sendiri merusak keadilan dan rasa aman bersama.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Judul bombastis tanpa nama penulis jelas, tanpa sumber data, dan memaksa segera dibagikan merupakan ciri kuat dari apa?",
         "opsi": [
-          "Disinformasi atau berita bohong (hoaks)",
+          "Dikuasai satu pemilik modal secara mutlak",
+          "Berita resmi instansi negara",
           "Laporan ilmiah terverifikasi",
-          "Berita resmi instansi negara"
+          "Disinformasi atau berita bohong"
         ],
-        "kunci": "Disinformasi atau berita bohong (hoaks)",
+        "kunci": "Disinformasi atau berita bohong",
         "hint": "Ciri berita kredibel adalah adanya sumber jelas, tanggal, penulis, dan verifikasi fakta.",
         "langkah": [
           "Mengenali pola hoaks melindungi masyarakat dari adu domba.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Mengapa mengumumkan rubrik penilaian lomba sejak awal mencegah sengketa dan kecurigaan antarkelas?",
         "opsi": [
-          "Agar peserta tidak perlu berlatih",
-          "Semua peserta memahami aturan yang sama sehingga hasil terasa adil dan dapat dipertanggungjawabkan",
-          "Supaya panitia bebas mengubah aturan seenaknya"
+          "Saling menutup saluran air secara paksa",
+          "Semua peserta memahami aturan yang sama",
+          "Supaya panitia bebas mengubah aturan seenaknya",
+          "Agar peserta tidak perlu berlatih"
         ],
-        "kunci": "Semua peserta memahami aturan yang sama sehingga hasil terasa adil dan dapat dipertanggungjawabkan",
+        "kunci": "Semua peserta memahami aturan yang sama",
         "hint": "Keterbukaan aturan sejak awal adalah wujud keadilan prosedural.",
         "langkah": [
           "Kepercayaan terhadap penyelenggara pun meningkat.",
@@ -361,9 +385,10 @@
       {
         "tanya": "Mencatat pelanggaran aturan secara objektif tanpa mengecualikan sahabat dekat mencerminkan nilai integritas apa?",
         "opsi": [
-          "Tidak peduli pada persahabatan",
+          "Adil, jujur, dan tidak menyalahgunakan wewenang",
+          "Ikut mematahkan dahan tanaman lainnya",
           "Mencari-cari kesalahan orang lain",
-          "Adil, jujur, dan tidak menyalahgunakan wewenang"
+          "kurang memperhatikan pada persahabatan"
         ],
         "kunci": "Adil, jujur, dan tidak menyalahgunakan wewenang",
         "hint": "Aturan berlaku sama bagi siapa saja agar keadilan tegak.",

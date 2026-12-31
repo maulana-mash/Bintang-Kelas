@@ -5,8 +5,8 @@
       {
         "tanya": "Di Sarang Bintik ada 13 telur lalu 4 telur menetas pagi ini. Berapa telur yang belum menetas?",
         "opsi": [
-          "9 telur",
           "8 telur",
+          "9 telur",
           "10 telur"
         ],
         "kunci": "9 telur",
@@ -47,8 +47,8 @@
       {
         "tanya": "Dino berjalan menyusuri batu bernomor: 10, 12, 14, 16. Nomor batu berikutnya jika selalu ditambah 2 adalah berapa?",
         "opsi": [
-          "18",
           "17",
+          "18",
           "20"
         ],
         "kunci": "18",
@@ -80,9 +80,9 @@
       {
         "tanya": "Di mulut Gua Gema, Koko berteriak memanggil sahabatnya: 'Dino, mari keluar!' Tanda seru (!) dipakai untuk kalimat jenis apa?",
         "opsi": [
+          "Kalimat seruan atau ajakan",
           "Daftar belanja",
-          "Kalimat pertanyaan",
-          "Kalimat seruan atau ajakan"
+          "Kalimat pertanyaan"
         ],
         "kunci": "Kalimat seruan atau ajakan",
         "hint": "Kata 'mari' mengajak Dino keluar dari gua.",
@@ -94,8 +94,8 @@
       {
         "tanya": "Susun kata acak berikut menjadi kalimat pendek yang benar: 'gua - keluar - dari - Dino'.",
         "opsi": [
-          "Dino keluar dari gua.",
           "Gua keluar dari Dino.",
+          "Dino keluar dari gua.",
           "Dari gua Dino keluar."
         ],
         "kunci": "Dino keluar dari gua.",
@@ -109,8 +109,8 @@
         "tanya": "Suara di luar gua terdengar nyaring, sedangkan bisikan terdengar pelan. Lawan kata dari 'nyaring' adalah apa?",
         "opsi": [
           "Keras sekali",
-          "Pelan atau lirih",
-          "Tinggi"
+          "Tinggi",
+          "Pelan atau lirih"
         ],
         "kunci": "Pelan atau lirih",
         "hint": "Nyaring berarti terdengar keras dan jelas.",
@@ -122,9 +122,9 @@
       {
         "tanya": "Bacalah kalimat ini: 'Di dalam gua batu ada sarang kelelawar.' Hewan apa yang bersarang di dalam gua?",
         "opsi": [
+          "Kelelawar",
           "Ikan badut",
-          "Pinguin",
-          "Kelelawar"
+          "Pinguin"
         ],
         "kunci": "Kelelawar",
         "hint": "Lihat kata terakhir pada kalimat bacaan.",
@@ -136,8 +136,8 @@
       {
         "tanya": "Pemenggalan suku kata yang benar untuk kata 'jejak' adalah yang mana?",
         "opsi": [
-          "je-jak",
           "jej-ak",
+          "je-jak",
           "j-ejak"
         ],
         "kunci": "je-jak",
@@ -156,8 +156,8 @@
         "tanya": "Dari seberang Air Terjun Giok, Dino melambai sambil berkata: 'Hello, Koko! See the water!' Apa yang diminta Dino untuk dilihat?",
         "opsi": [
           "Api",
-          "Air",
-          "Batu"
+          "Batu",
+          "Air"
         ],
         "kunci": "Air",
         "hint": "Ingat arti kata 'water' dalam bahasa Inggris.",
@@ -184,8 +184,8 @@
         "tanya": "Batu di pinggir air terjun berwarna hijau giok. Lengkapi kalimat: 'The stone is ... .'",
         "opsi": [
           "green",
-          "run",
-          "sing"
+          "sing",
+          "run"
         ],
         "kunci": "green",
         "hint": "Isi dengan kata warna hijau dalam bahasa Inggris.",
@@ -197,9 +197,9 @@
       {
         "tanya": "Dino menunjuk dua jejak kaki besar dan berkata: 'Two big footprints.' Apa arti 'big'?",
         "opsi": [
-          "Kecil",
           "Besar",
-          "Tipis"
+          "Tipis",
+          "Kecil"
         ],
         "kunci": "Besar",
         "hint": "Ukuran jejak raksasa yang jauh lebih luas dari kaki Koko.",
@@ -211,8 +211,8 @@
       {
         "tanya": "Saat Dino berhasil menyeberang jembatan dengan aman, Koko berkata: 'I am happy!' Bagaimana perasaan Koko?",
         "opsi": [
-          "Takut",
           "Marah",
+          "Takut",
           "Senang"
         ],
         "kunci": "Senang",
@@ -230,11 +230,11 @@
       {
         "tanya": "Di Tapak Raksasa, Koko menginjak tanah liat basah lalu melihat bentuk telapak sepatunya tercetak jelas. Mengapa tanah liat bisa mencetak bentuk kaki?",
         "opsi": [
-          "Karena tanah liat basah lunak dan mudah mengikuti tekanan",
-          "Karena tanah liat sangat keras seperti besi",
-          "Karena tanah liat bisa terbang"
+          "Sangat keras seperti besi",
+          "Bisa terbang",
+          "Basah lunak"
         ],
-        "kunci": "Karena tanah liat basah lunak dan mudah mengikuti tekanan",
+        "kunci": "Basah lunak",
         "hint": "Sifatnya mirip plastisin atau adonan kue yang empuk.",
         "langkah": [
           "Benda lunak mudah berubah bentuk ketika ditekan.",
@@ -244,8 +244,8 @@
       {
         "tanya": "Koko menemukan cetakan jejak berjari tiga yang lancip seperti kaki burung besar. Hewan modern manakah yang juga bertelur dan berkaki cakar seperti itu?",
         "opsi": [
-          "Kucing dan kelinci",
           "Ayam dan burung",
+          "Kucing dan kelinci",
           "Ikan dan lumba-lumba"
         ],
         "kunci": "Ayam dan burung",
@@ -258,9 +258,9 @@
       {
         "tanya": "Di dekat Gua Gema, Koko mendengar suara pantulan ketika berteriak. Indra manakah yang menangkap suara gema?",
         "opsi": [
-          "Lidah",
           "Hidung",
-          "Telinga"
+          "Telinga",
+          "Lidah"
         ],
         "kunci": "Telinga",
         "hint": "Bagian tubuh yang berfungsi sebagai indra pendengaran.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Air terjun mengalir deras membasahi batu di bawahnya. Benda mana yang permukaannya lebih licin saat basah: batu berlumut atau keset sabut kasar?",
         "opsi": [
-          "Batu berlumut",
           "Keset sabut kasar",
-          "Karpet tebal kering"
+          "Karpet tebal kering",
+          "Batu berlumut"
         ],
         "kunci": "Batu berlumut",
         "hint": "Lumut yang basah membuat kaki mudah tergelincir.",
@@ -286,8 +286,8 @@
       {
         "tanya": "Mengapa daun pakis purba yang tumbuh di dekat air terjun tampak hijau segar, sedangkan rumput di batu kering tampak kecokelatan?",
         "opsi": [
-          "Karena batu kering terlalu dingin",
           "Karena tumbuhan dekat air terjun mendapat cukup air untuk tumbuh",
+          "Karena batu kering terlalu dingin",
           "Karena pakis tidak butuh air"
         ],
         "kunci": "Karena tumbuhan dekat air terjun mendapat cukup air untuk tumbuh",
@@ -307,9 +307,9 @@
         "opsi": [
           "Karena telaga akan ditutup",
           "Karena air jadi cepat habis",
-          "Karena semua kawanan bisa minum dengan aman tanpa ada yang terluka"
+          "Karena semua kawanan bisa minum dengan aman"
         ],
-        "kunci": "Karena semua kawanan bisa minum dengan aman tanpa ada yang terluka",
+        "kunci": "Karena semua kawanan bisa minum dengan aman",
         "hint": "Berebut bisa membuat teman terjatuh atau bertengkar.",
         "langkah": [
           "Berbagi dengan tertib mewujudkan keadilan dan kedamaian.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Di sekolah, teman Koko lupa membawa botol minum saat jam olahraga padahal ia sangat haus. Apa tindakan peduli Koko?",
         "opsi": [
-          "Berbagi air minum yang bersih atau menemaninya mengambil air di galon kelas",
+          "Berbagi air minum",
           "Menertawakannya karena lupa",
           "Menghabiskan air di depannya sambil mengejek"
         ],
-        "kunci": "Berbagi air minum yang bersih atau menemaninya mengambil air di galon kelas",
+        "kunci": "Berbagi air minum",
         "hint": "Membantu teman yang membutuhkan adalah pengamalan nilai kemanusiaan.",
         "langkah": [
           "Peduli terhadap teman yang kehausan menumbuhkan rasa persaudaraan.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Saat mengunjungi museum fosil bersama guru, ada garis pembatas di depan kerangka dinosaurus. Mengapa pengunjung tidak boleh melewati garis itu?",
         "opsi": [
-          "Karena lantai di dalam garis basah",
+          "Agar fosil berharga tidak rusak",
           "Agar tidak ada orang yang melihat fosil",
-          "Agar fosil berharga tidak rusak dan pengunjung tetap aman"
+          "Karena lantai di dalam garis basah"
         ],
-        "kunci": "Agar fosil berharga tidak rusak dan pengunjung tetap aman",
+        "kunci": "Agar fosil berharga tidak rusak",
         "hint": "Aturan museum melindungi benda sejarah agar bisa dilihat banyak orang.",
         "langkah": [
           "Fosil sangat rapuh dan berharga bagi ilmu pengetahuan.",
@@ -361,8 +361,8 @@
       {
         "tanya": "Koko dan Dino berjanji merapikan koleksi batu fosil sebelum makan sore. Jika waktunya hampir habis, apa sikap menepati janji?",
         "opsi": [
-          "Menyelesaikan merapikan batu bersama sesuai janji",
           "Pergi main lagi tanpa merapikan",
+          "Menyelesaikan merapikan batu bersama sesuai janji",
           "Menyuruh Dino merapikan sendirian"
         ],
         "kunci": "Menyelesaikan merapikan batu bersama sesuai janji",

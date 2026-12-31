@@ -5,9 +5,10 @@
       {
         "tanya": "Tangga kayu sepanjang 10 meter disandarkan pada dinding pos es yang tinggi ujung atasnya 8 meter dari tanah. Berapa meter jarak kaki tangga dari pangkal dinding?",
         "opsi": [
+          "11 meter",
+          "9 meter",
           "6 meter",
-          "4 meter",
-          "9 meter"
+          "4 meter"
         ],
         "kunci": "6 meter",
         "hint": "Sisi miring = 10 m, sisi tegak = 8 m; gunakan Pythagoras akar(10^2 - 8^2).",
@@ -17,25 +18,27 @@
         ]
       },
       {
-        "tanya": "Sebuah kotak logistik ekspedisi es berbentuk prisma segitiga dengan alas siku-siku (sisi siku 6 cm dan 8 cm, sisi miring 10 cm) serta tinggi prisma 15 cm. Berapa cm2 luas permukaan seluruh prisma itu?",
+        "tanya": "Sebuah kotak logistik ekspedisi es berbentuk prisma segitiga dengan alas siku-siku (sisi siku 6 cm dan 8 cm, sisi miring 10 cm) serta tinggi prisma 15 cm. Berapa cm² luas permukaan seluruh prisma itu?",
         "opsi": [
-          "360 cm2",
-          "408 cm2",
-          "384 cm2"
+          "360 cm²",
+          "384 cm²",
+          "408 cm²",
+          "432 cm²"
         ],
-        "kunci": "408 cm2",
+        "kunci": "408 cm²",
         "hint": "Luas permukaan = (2 x luas alas) + (keliling alas x tinggi prisma).",
         "langkah": [
-          "Luas alas = 1/2 x 6 x 8 = 24 cm2 (2 alas = 48 cm2); keliling alas = 6 + 8 + 10 = 24 cm.",
-          "Luas selimut = 24 x 15 = 360 cm2; total = 48 + 360 = 408 cm2."
+          "Luas alas = 1/2 x 6 x 8 = 24 cm² (2 alas = 48 cm²); keliling alas = 6 + 8 + 10 = 24 cm.",
+          "Luas selimut = 24 x 15 = 360 cm²; total = 48 + 360 = 408 cm²."
         ]
       },
       {
         "tanya": "Harga 3 pasang sarung tangan dan 2 syal di pos es Rp190.000, sedangkan 1 pasang sarung tangan dan 2 syal Rp110.000. Berapa harga 1 pasang sarung tangan?",
         "opsi": [
-          "Rp45.000",
           "Rp35.000",
-          "Rp40.000"
+          "Rp40.000",
+          "Rp45.000",
+          "Rp50.000"
         ],
         "kunci": "Rp40.000",
         "hint": "Eliminasi syal dengan mengurangkan persamaan pertama dan kedua: 2x = 80.000.",
@@ -49,21 +52,23 @@
         "opsi": [
           "1/2",
           "-2",
+          "y = 4x - 3",
           "2"
         ],
         "kunci": "1/2",
-        "hint": "Hasil kali gradien dua garis tegak lurus selalu -1 (m1 x m2 = -1).",
+        "hint": "Hasil kali gradien dua garis tegak lurus selalu -1 (m1 x m² = -1).",
         "langkah": [
-          "m1 = -2, maka (-2) x m2 = -1.",
-          "m2 = (-1) : (-2) = 1/2."
+          "m1 = -2, maka (-2) x m² = -1.",
+          "m² = (-1) : (-2) = 1/2."
         ]
       },
       {
         "tanya": "Catatan suhu pagi pos es terurut (dalam °C) selama 7 hari: -8, -6, -5, -4, -3, -2, -1. Berapa °C jangkauan (range) data suhu tersebut?",
         "opsi": [
-          "9°C",
+          "6°C",
           "7°C",
-          "6°C"
+          "9°C",
+          "10°C"
         ],
         "kunci": "7°C",
         "hint": "Jangkauan = nilai terbesar dikurangi nilai terkecil: (-1) - (-8).",
@@ -80,11 +85,12 @@
       {
         "tanya": "Di perpustakaan salju terdapat slogan keselamatan: 'Siapkan Diri Sebelum Badai, Pulang Selamat Tanpa Lalai.' Mengapa rima akhir (-ai) membuat slogan lebih efektif?",
         "opsi": [
+          "mengurangi makna keselamatan",
+          "Memuat daftar tabel angka saja",
           "Membuat teks terlalu rumit dibaca",
-          "Menghilangkan makna keselamatan",
-          "Memberi irama menarik sehingga pesan keselamatan cepat dihafal dan melekat di ingatan"
+          "Memberi irama menarik"
         ],
-        "kunci": "Memberi irama menarik sehingga pesan keselamatan cepat dihafal dan melekat di ingatan",
+        "kunci": "Memberi irama menarik",
         "hint": "Permainan bunyi yang selaras meningkatkan daya ingat pembaca terhadap pesan kampanye.",
         "langkah": [
           "Slogan persuasif sering memakai rima, paralelisme, dan diksi kuat.",
@@ -95,6 +101,7 @@
         "tanya": "Bacalah: 'Suhu kutub memengaruhi pola angin dunia sebagaimana pendingin ruangan menurunkan suhu seluruh kamar.' Kalimat dalam artikel ilmiah populer itu memakai pola pengembangan apa?",
         "opsi": [
           "Perbandingan atau analogi",
+          "Daftar belanja pasar",
           "Daftar riwayat tokoh",
           "Dialog drama"
         ],
@@ -108,11 +115,12 @@
       {
         "tanya": "Saat mengulas buku biografi penjelajah kutub, siswa menulis: 'Meskipun ilustrasi petanya sedikit kecil, kisah keberanian dan kerja sama timnya amat menginspirasi.' Kalimat ini menunjukkan sikap pengulas yang bagaimana?",
         "opsi": [
-          "Hanya mencari kesalahan penulis",
-          "Seimbang dan objektif dengan menyebutkan kekurangan sekaligus keunggulan karya",
-          "Memuji berlebihan tanpa membaca isi"
+          "Seimbang dan objektif dengan menyebutkan kekurangan",
+          "Memuji berlebihan tanpa membaca isi",
+          "Sepihak hanya memuji tanpa kritik",
+          "Hanya mencari kesalahan penulis"
         ],
-        "kunci": "Seimbang dan objektif dengan menyebutkan kekurangan sekaligus keunggulan karya",
+        "kunci": "Seimbang dan objektif dengan menyebutkan kekurangan",
         "hint": "Resensi yang baik bersifat konstruktif, adil, dan berimbang.",
         "langkah": [
           "Menyebut kekurangan kecil (peta) disertai kekuatan utama (inspirasi) membantu pembaca menilai utuh.",
@@ -123,10 +131,11 @@
         "tanya": "Pada pidato kesiapsiagaan bencana cuaca ekstrem di sekolah, pembicara menegaskan: 'Keselamatan bukan pilihan, melainkan tanggung jawab moral kita terhadap keluarga.' Pendekatan persuasi yang menonjol adalah apa?",
         "opsi": [
           "Pendekatan iklan dagang",
+          "Identitas surat dinas",
           "Pendekatan humor",
-          "Pendekatan etika (nilai tanggung jawab dan kewajiban moral)"
+          "Pendekatan etika"
         ],
-        "kunci": "Pendekatan etika (nilai tanggung jawab dan kewajiban moral)",
+        "kunci": "Pendekatan etika",
         "hint": "Etika (ethos) menyentuh kesadaran benar-salah dan tanggung jawab moral pendengar.",
         "langkah": [
           "Menghubungkan kesiapsiagaan dengan tanggung jawab kepada keluarga memperkuat kesadaran moral.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Bacalah teks LHO gletser: 'Gletser adalah bongkahan es raksasa yang bergerak sangat lambat di lembah pegunungan karena gaya gravitasi.' Unsur kebahasaan khas LHO pada kalimat itu adalah apa?",
         "opsi": [
-          "Penggunaan kata kerja definisi 'adalah' dan istilah teknis ilmiah 'gravitasi'",
           "Penggunaan kata ganti aku dan kamu",
-          "Penggunaan kalimat seru larangan"
+          "Penggunaan kata kerja definisi 'adalah'",
+          "Penggunaan kalimat seru larangan",
+          "Berisi cerita khayalan tokoh peri"
         ],
-        "kunci": "Penggunaan kata kerja definisi 'adalah' dan istilah teknis ilmiah 'gravitasi'",
+        "kunci": "Penggunaan kata kerja definisi 'adalah'",
         "hint": "Teks LHO objektif selalu memakai kata definisi, kata benda umum, dan istilah ilmiah bidangnya.",
         "langkah": [
           "Definisi umum memaparkan hakikat objek pengamatan secara ilmiah.",
@@ -155,11 +165,12 @@
       {
         "tanya": "Read Koko's recount: 'Last winter, we built a snow shelter. It took four hours, and we felt exhausted but proud at the end.' Which part is 'we felt exhausted but proud at the end'?",
         "opsi": [
+          "Re-orientation",
+          "Identification",
           "Orientation",
-          "Re-orientation (penutup dan kesan pribadi penulis)",
           "Complication"
         ],
-        "kunci": "Re-orientation (penutup dan kesan pribadi penulis)",
+        "kunci": "Re-orientation",
         "hint": "Bagian penutup recount text yang merangkum perasaan atau kesan akhir penulis setelah kejadian selesai.",
         "langkah": [
           "Exhausted = sangat lelah, proud = bangga.",
@@ -169,11 +180,12 @@
       {
         "tanya": "The pilot asks, 'Do you think we should wait another hour until the fog clears?' Choose a polite opinion agreeing with the pilot.",
         "opsi": [
-          "Yes, the snow was white yesterday.",
           "No, I bought a red coat.",
-          "Yes, I believe waiting is the safest choice for all of us."
+          "Yes, the snow was white yesterday.",
+          "No, I painted the wall blue yesterday.",
+          "Yes, I believe waiting is the safest choice."
         ],
-        "kunci": "Yes, I believe waiting is the safest choice for all of us.",
+        "kunci": "Yes, I believe waiting is the safest choice.",
         "hint": "Ungkapan pendapat santun bisa diawali 'I believe...' atau 'I think...'.",
         "langkah": [
           "'I believe waiting is the safest choice' menunjukkan persetujuan rasional demi keselamatan.",
@@ -183,9 +195,10 @@
       {
         "tanya": "Complete the expedition rule expressing necessity: 'All crew members ... carry a whistle and a thermal blanket during patrols.'",
         "opsi": [
+          "has to",
+          "was",
           "have to",
-          "may not",
-          "was"
+          "may not"
         ],
         "kunci": "have to",
         "hint": "Ungkapan kewajiban eksternal dua kata sesuai aturan keselamatan tim untuk subjek jamak.",
@@ -197,11 +210,12 @@
       {
         "tanya": "Read the rescue camp memo: 'To: Snow Patrol Team. Please check the radio batteries before 18.00 tonight. Temperature may drop to -12 C. - Captain.' What is the team asked to do?",
         "opsi": [
-          "Leave the camp immediately",
-          "Check the radio batteries before 18.00",
-          "Turn off all heaters"
+          "Check the radio batteries",
+          "Turn off all heaters",
+          "Close the school gate early",
+          "Leave the camp immediately"
         ],
-        "kunci": "Check the radio batteries before 18.00",
+        "kunci": "Check the radio batteries",
         "hint": "Baca instruksi langsung setelah kata 'Please' pada memo kapten.",
         "langkah": [
           "Suhu dingin ekstrem dapat menurunkan daya baterai lebih cepat sehingga perlu dicek rutin.",
@@ -211,9 +225,10 @@
       {
         "tanya": "Compare the three winter boots: 'Model C is ... than Model A, and it is the warmest pair in the store.'",
         "opsi": [
-          "more warm",
+          "smallest",
+          "warmer",
           "warmest",
-          "warmer"
+          "more warm"
         ],
         "kunci": "warmer",
         "hint": "Perbandingan dua model ('than Model A') memakai comparative dari kata sifat pendek 'warm'.",
@@ -232,7 +247,8 @@
         "opsi": [
           "100 N",
           "160 N",
-          "200 N"
+          "200 N",
+          "240 N"
         ],
         "kunci": "100 N",
         "hint": "Keuntungan mekanis bidang miring KM = s : h = 6 : 1,5 = 4; gaya F = W : KM = 400 : 4.",
@@ -246,7 +262,8 @@
         "opsi": [
           "40 J",
           "80 J",
-          "160 J"
+          "160 J",
+          "200 J"
         ],
         "kunci": "80 J",
         "hint": "Gunakan rumus energi kinetik Ek = 1/2 x m x v^2.",
@@ -259,10 +276,11 @@
         "tanya": "Dalam sistem pernapasan manusia saat udara dingin, udara yang masuk melalui rongga hidung dihangatkan oleh pembuluh darah kapiler, dilembapkan lendir, dan disaring debunya oleh apa?",
         "opsi": [
           "Katup jantung",
+          "Vitamin menjadi tulang",
           "Tulang rusuk",
-          "Rambut-rambut halus hidung (silia)"
+          "Rambut-rambut halus hidung"
         ],
-        "kunci": "Rambut-rambut halus hidung (silia)",
+        "kunci": "Rambut-rambut halus hidung",
         "hint": "Itulah mengapa bernapas lewat hidung jauh lebih sehat daripada lewat mulut.",
         "langkah": [
           "Rongga hidung menyaring kotoran, melembapkan, dan menyesuaikan suhu udara sebelum ke paru-paru.",
@@ -272,8 +290,9 @@
       {
         "tanya": "Dalam peredaran darah manusia di suhu dingin, darah yang dipompa dari jantung ke seluruh tubuh mengalir lewat pembuluh berdinding tebal dan elastis berdenyut yang disebut apa?",
         "opsi": [
-          "Pembuluh nadi (arteri)",
+          "Penyaringan pasir",
           "Pembuluh balik (vena)",
+          "Pembuluh nadi (arteri)",
           "Saluran bronkus"
         ],
         "kunci": "Pembuluh nadi (arteri)",
@@ -286,11 +305,12 @@
       {
         "tanya": "Indonesia rawan letusan gunung api karena terletak di pertemuan tiga lempeng tektonik besar (Indo-Australia, Eurasia, Pasifik). Saat terjadi hujan abu vulkanik, langkah mitigasi kesehatan paling tepat adalah apa?",
         "opsi": [
+          "Memakai masker",
+          "Membuka lebar semua jendela rumah",
           "Berolahraga lari di bawah hujan abu",
-          "Memakai masker dan kacamata pelindung serta menghindari menghirup debu abu di luar ruangan",
-          "Membuka lebar semua jendela rumah"
+          "Pasang surut biasa"
         ],
-        "kunci": "Memakai masker dan kacamata pelindung serta menghindari menghirup debu abu di luar ruangan",
+        "kunci": "Memakai masker",
         "hint": "Abu vulkanik berupa serpihan batuan sangat halus tajam yang berbahaya bagi paru-paru dan mata.",
         "langkah": [
           "Masker melindungi saluran pernapasan dari silika halus abu vulkanik.",
@@ -305,6 +325,7 @@
       {
         "tanya": "Di dalam pos ekspedisi, seluruh anggota tim mematuhi kesepakatan keselamatan meski tanpa pengawasan ketua. Kesadaran mematuhi aturan hukum karena merasa aturan itu baik dan melindungi bersama disebut apa?",
         "opsi": [
+          "Karena tidak ada guru di ruangan",
           "Pelanggaran hukum",
           "Kepatuhan terpaksa karena takut saja",
           "Kesadaran hukum yang tinggi"
@@ -319,11 +340,12 @@
       {
         "tanya": "Dalam tata urutan peraturan perundang-undangan Indonesia, peraturan yang ditetapkan Presiden untuk menjalankan Undang-Undang sebagaimana mestinya adalah apa?",
         "opsi": [
-          "Peraturan Pemerintah (PP)",
           "Ketetapan MPR",
-          "Tata tertib OSIS"
+          "Peraturan Pemerintah",
+          "Tata tertib OSIS",
+          "Pengurus RT saja"
         ],
-        "kunci": "Peraturan Pemerintah (PP)",
+        "kunci": "Peraturan Pemerintah",
         "hint": "Terletak tepat satu tingkat di bawah Undang-Undang/Perppu dan di atas Peraturan Presiden.",
         "langkah": [
           "Pasal 5 ayat (2) UUD 1945 menyatakan Presiden menetapkan Peraturan Pemerintah untuk menjalankan undang-undang.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Nilai luhur Sumpah Pemuda 1928 mencakup rasa cinta bangsa, persatuan, dan sikap rela berkorban. Contoh sikap rela berkorban pelajar kelas 8 saat daerah lain dilanda bencana alam adalah apa?",
         "opsi": [
+          "Menyisihkan sebagian uang saku",
+          "Memakai dana bantuan untuk membeli barang pribadi",
           "Mengabaikan kabar bencana karena jauh dari kota sendiri",
-          "Menyisihkan sebagian uang saku dan tenaga ikut aksi penggalangan bantuan kemanusiaan OSIS",
-          "Memakai dana bantuan untuk membeli barang pribadi"
+          "Menghapus seluruh bahasa daerah Nusantara"
         ],
-        "kunci": "Menyisihkan sebagian uang saku dan tenaga ikut aksi penggalangan bantuan kemanusiaan OSIS",
+        "kunci": "Menyisihkan sebagian uang saku",
         "hint": "Kepedulian nyata melatih solidaritas sebangsa dan setanah air.",
         "langkah": [
           "Bantuan sekecil apa pun yang dikumpulkan bersama sangat meringankan beban korban bencana.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Mengapa Pancasila disebut sebagai 'ideologi terbuka' yang tetap kokoh sejak 1945 hingga era teknologi modern saat ini?",
         "opsi": [
+          "Karena ditulis dengan tinta khusus saja",
           "Karena menutup diri dari kemajuan ilmu pengetahuan",
-          "Karena sila-silanya boleh diganti setiap tahun",
-          "Karena nilai dasarnya tetap abadi, sementara penerapannya luwes mengikuti perkembangan zaman"
+          "Karena nilai dasarnya tetap abadi",
+          "Karena sila-silanya boleh diganti setiap tahun"
         ],
-        "kunci": "Karena nilai dasarnya tetap abadi, sementara penerapannya luwes mengikuti perkembangan zaman",
+        "kunci": "Karena nilai dasarnya tetap abadi",
         "hint": "Lima nilai dasar Pancasila tidak berubah, namun bisa diterapkan untuk etika digital, iklim, dan demokrasi modern.",
         "langkah": [
           "Keterbukaan Pancasila membuatnya selalu relevan menghadapi tantangan globalisasi.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Saat mempersiapkan tempat berteduh darurat tim, perbedaan pendapat diselesaikan berdasarkan data cuaca dan suara bersama tanpa ada yang merasa dikucilkan. Ini mencerminkan penerapan nilai Pancasila sebagai apa?",
         "opsi": [
-          "Pedoman praktis penyelesaian masalah bersama (pandangan hidup)",
+          "Pedoman praktis penyelesaian masalah bersama",
           "Sekadar hafalan teks tanpa praktik",
-          "Alat memaksakan pendapat pribadi"
+          "Alat memaksakan pendapat pribadi",
+          "Pilih kasih kepada kenalan petugas"
         ],
-        "kunci": "Pedoman praktis penyelesaian masalah bersama (pandangan hidup)",
+        "kunci": "Pedoman praktis penyelesaian masalah bersama",
         "hint": "Pancasila hadir hidup dalam setiap pengambilan keputusan sehari-hari.",
         "langkah": [
           "Mengamalkan Pancasila sebagai pandangan hidup membuat tim kompak, adil, dan tangguh menghadapi krisis.",

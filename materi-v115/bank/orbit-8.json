@@ -5,9 +5,10 @@
       {
         "tanya": "Pola jumlah sel panel surya di Planet Angka membentuk barisan aritmetika: 5, 9, 13, 17, ... Berapa jumlah sel pada suku ke-10?",
         "opsi": [
+          "37",
           "41",
           "45",
-          "37"
+          "49"
         ],
         "kunci": "41",
         "hint": "Gunakan rumus Un = a + (n - 1)b dengan suku pertama a = 5 dan beda b = 4.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Satelit A berada di titik koordinat (2, 1) dan satelit B di (6, 4) pada peta Kartesius orbit. Berapa satuan jarak lurus kedua satelit tersebut?",
         "opsi": [
-          "7 satuan",
           "5 satuan",
-          "6 satuan"
+          "6 satuan",
+          "7 satuan",
+          "8 satuan"
         ],
         "kunci": "5 satuan",
         "hint": "Selisih x = 4 dan selisih y = 3; terapkan teorema Pythagoras akar(4^2 + 3^2).",
@@ -33,8 +35,9 @@
       {
         "tanya": "Fungsi jalur energi roket dirumuskan f(x) = 3x - 7. Berapa nilai f(6)?",
         "opsi": [
+          "17",
+          "15",
           "13",
-          "25",
           "11"
         ],
         "kunci": "11",
@@ -47,8 +50,9 @@
       {
         "tanya": "Garis lintasan kapsul melewati titik (1, 2) dan (4, 11). Berapa gradien (kemiringan) garis tersebut?",
         "opsi": [
-          "3",
+          "5",
           "4",
+          "3",
           "2"
         ],
         "kunci": "3",
@@ -61,9 +65,10 @@
       {
         "tanya": "Harga 2 baterai orbit dan 1 sensor adalah Rp50.000, sedangkan 1 baterai dan 1 sensor Rp35.000. Berapa harga 1 baterai orbit?",
         "opsi": [
-          "Rp20.000",
+          "Rp10.000",
           "Rp15.000",
-          "Rp10.000"
+          "Rp20.000",
+          "Rp25.000"
         ],
         "kunci": "Rp15.000",
         "hint": "Gunakan metode eliminasi SPLDV dengan mengurangkan persamaan pertama dan kedua.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Di perpustakaan planet terdapat poster ajakan membaca: 'Satu Buku, Sejuta Bintang Pengetahuan!' Ciri utama kalimat slogan seperti itu adalah apa?",
         "opsi": [
-          "Memuat daftar tabel angka saja",
           "Berupa paragraf panjang tiga halaman",
-          "Ringkas, padat, menarik, dan mudah diingat untuk mengajak atau memotivasi"
+          "Memuat daftar tabel angka saja",
+          "Ringkas, padat, menarik",
+          "Menceritakan dongeng binatang"
         ],
-        "kunci": "Ringkas, padat, menarik, dan mudah diingat untuk mengajak atau memotivasi",
+        "kunci": "Ringkas, padat, menarik",
         "hint": "Slogan mengutamakan kekuatan kata-kata pendek yang langsung melekat di benak pembaca.",
         "langkah": [
           "Berbeda dari poster yang mengutamakan paduan gambar-teks, slogan berfokus pada frasa singkat bermakna kuat.",
@@ -96,6 +102,7 @@
         "opsi": [
           "Analogi",
           "Sinonim mutlak",
+          "Dialog drama",
           "Daftar pustaka"
         ],
         "kunci": "Analogi",
@@ -108,11 +115,12 @@
       {
         "tanya": "Bacalah: 'Menurut laporan LAPAN, satelit mikro buatan Indonesia sukses memantau titik panas hutan. Menurut saya, desain satelitnya sangat indah.' Kalimat kedua tergolong pernyataan apa?",
         "opsi": [
-          "Kalimat objektif terukur",
-          "Kalimat subjektif (opini pribadi)",
-          "Kalimat definisi ilmiah"
+          "Kalimat definisi ilmiah",
+          "Imajinatif fiksi fantasi",
+          "Kalimat subjektif",
+          "Kalimat objektif terukur"
         ],
-        "kunci": "Kalimat subjektif (opini pribadi)",
+        "kunci": "Kalimat subjektif",
         "hint": "Perhatikan frasa 'Menurut saya' dan kata penilaian selera 'sangat indah'.",
         "langkah": [
           "Kalimat pertama objektif berbasis data lembaga, sedangkan kalimat kedua subjektif berdasarkan pandangan pribadi.",
@@ -122,11 +130,12 @@
       {
         "tanya": "Pada puisi modern tentang antariksa tertulis: 'Dentuman peluncuran menggetarkan dada, cahaya oranye menyapu gelap.' Citraan apakah yang paling kuat pada larik tersebut?",
         "opsi": [
-          "Citraan penciuman saja",
+          "Teks prosedur teknis",
           "Citraan pencecapan saja",
-          "Citraan pendengaran dan penglihatan"
+          "Citraan penciuman saja",
+          "Citraan pendengaran"
         ],
-        "kunci": "Citraan pendengaran dan penglihatan",
+        "kunci": "Citraan pendengaran",
         "hint": "'Dentuman' merangsang pendengaran dan 'cahaya oranye menyapu gelap' merangsang penglihatan.",
         "langkah": [
           "Citraan (imaji) membantu pembaca mengalami langsung suasana puisi melalui pancaindra.",
@@ -136,9 +145,10 @@
       {
         "tanya": "Ketika menulis resensi (ulasan) novel fiksi ilmiah tentang penjelajahan planet, bagian yang menguraikan kelebihan dan kekurangan buku secara objektif disebut apa?",
         "opsi": [
+          "Judul bab buku",
           "Evaluasi atau penilaian karya",
           "Identitas penerbit saja",
-          "Judul bab buku"
+          "Data survei harga tiket"
         ],
         "kunci": "Evaluasi atau penilaian karya",
         "hint": "Ulasan buku memuat identitas buku, sinopsis singkat, penilaian keunggulan-kelemahan, dan rekomendasi.",
@@ -155,11 +165,12 @@
       {
         "tanya": "Read Koko's recount text: 'Last month, our science club visited the Planetarium. First, we watched a star dome show. After that, we interviewed an astronomer.' What is the purpose of a recount text?",
         "opsi": [
-          "To explain how to build a rocket step by step",
-          "To retell past experiences or events in chronological order",
-          "To persuade readers to buy tickets"
+          "To retell past experiences",
+          "To persuade readers to buy tickets",
+          "To change the onion into salt",
+          "To explain how to build a rocket step by step"
         ],
-        "kunci": "To retell past experiences or events in chronological order",
+        "kunci": "To retell past experiences",
         "hint": "Perhatikan Simple Past ('visited', 'watched') dan urutan waktu ('First', 'After that').",
         "langkah": [
           "Struktur recount text: orientation, series of events, dan re-orientation.",
@@ -171,9 +182,10 @@
         "opsi": [
           "Please close the door now.",
           "I went to the library yesterday.",
-          "In my opinion, it is brilliant and very eco-friendly."
+          "The microscope has two lenses.",
+          "In my opinion, it is brilliant."
         ],
-        "kunci": "In my opinion, it is brilliant and very eco-friendly.",
+        "kunci": "In my opinion, it is brilliant.",
         "hint": "Ungkapan memberi pendapat lazim diawali 'In my opinion,' atau 'I think...'.",
         "langkah": [
           "'What do you think of...?' meminta pendapat (asking for opinion).",
@@ -183,9 +195,10 @@
       {
         "tanya": "Complete the space station rule expressing strong obligation: 'Every astronaut ... fasten their harness before a spacewalk.'",
         "opsi": [
-          "must",
           "might",
-          "could"
+          "could",
+          "must",
+          "will"
         ],
         "kunci": "must",
         "hint": "Modal yang menyatakan kewajiban mutlak demi keselamatan nyawa.",
@@ -197,9 +210,10 @@
       {
         "tanya": "Read the greeting card from Earth: 'Congratulations on winning the Galaxy Robotics Fair, Koko! We are so proud of your hard work.' Why did the sender write this card?",
         "opsi": [
-          "To ask Koko for a telescope",
           "To congratulate Koko on his achievement",
-          "To apologize for missing a class"
+          "To apologize for missing a class",
+          "To ask Koko for a telescope",
+          "A question about directions"
         ],
         "kunci": "To congratulate Koko on his achievement",
         "hint": "Lihat kata pertama kartu ucapan ('Congratulations on winning...').",
@@ -212,8 +226,9 @@
         "tanya": "Complete the past narrative: 'While Koko ... the star chart, a friendly signal beeped on the radio.'",
         "opsi": [
           "studies",
-          "studied",
-          "was studying"
+          "was studying",
+          "were crossing",
+          "studied"
         ],
         "kunci": "was studying",
         "hint": "Aksi lebih panjang yang sedang berlangsung di masa lampau saat sinyal berbunyi memakai Past Continuous.",
@@ -231,6 +246,7 @@
         "tanya": "Di laboratorium Planet Sains, Koko mengamati sel hewan dan sel tumbuhan melalui mikroskop. Organel sel yang hanya dimiliki sel tumbuhan untuk fotosintesis dan memberi bentuk kaku adalah apa?",
         "opsi": [
           "Kloroplas dan dinding sel",
+          "Luas (meter) dan suhu (gram)",
           "Mitokondria dan membran sel",
           "Inti sel dan ribosom"
         ],
@@ -244,9 +260,10 @@
       {
         "tanya": "Organel sel di dalam tubuh astronot maupun tumbuhan yang berfungsi sebagai pusat respirasi sel menghasilkan energi (ATP) sehingga dijuluki 'pembangkit tenaga sel' disebut apa?",
         "opsi": [
-          "Vakuola",
+          "Dinding sel",
           "Mitokondria",
-          "Dinding sel"
+          "Vakuola",
+          "Membran sel"
         ],
         "kunci": "Mitokondria",
         "hint": "Tempat pembakaran glukosa dengan oksigen menghasilkan energi aktivitas sel.",
@@ -260,7 +277,8 @@
         "opsi": [
           "7,5 J",
           "34 J",
-          "120 J"
+          "120 J",
+          "146,5 J"
         ],
         "kunci": "120 J",
         "hint": "Gunakan rumus usaha W = F x s (gaya dikali perpindahan searah).",
@@ -272,9 +290,10 @@
       {
         "tanya": "Jika Koko melakukan usaha 600 Joule dalam waktu 12 detik untuk memindahkan peti alat, berapa Watt daya (P) yang dikerahkan Koko?",
         "opsi": [
-          "50 Watt",
+          "116 Watt",
+          "94 Watt",
           "72 Watt",
-          "500 Watt"
+          "50 Watt"
         ],
         "kunci": "50 Watt",
         "hint": "Daya adalah laju usaha per satuan waktu: P = W : t.",
@@ -287,8 +306,9 @@
         "tanya": "Sebuah benda bermassa 2 kg berada di rak setinggi 5 meter (percepatan gravitasi g = 10 m/s2). Berapa Joule energi potensial gravitasi benda tersebut?",
         "opsi": [
           "20 J",
+          "50 J",
           "100 J",
-          "50 J"
+          "130 J"
         ],
         "kunci": "100 J",
         "hint": "Gunakan rumus energi potensial Ep = m x g x h.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Pancasila memiliki dua kedudukan pokok utama bagi bangsa dan negara Indonesia, yaitu sebagai dasar negara dan sebagai apa?",
         "opsi": [
-          "Pedoman satu partai politik",
           "Aturan sementara satu dekade",
-          "Pandangan hidup bangsa (way of life)"
+          "Kerja bakti antarkampung",
+          "Pandangan hidup bangsa",
+          "Pedoman satu partai politik"
         ],
-        "kunci": "Pandangan hidup bangsa (way of life)",
+        "kunci": "Pandangan hidup bangsa",
         "hint": "Menjadi pegangan moral dan petunjuk arah perilaku seluruh warga Indonesia sehari-hari.",
         "langkah": [
           "Sebagai dasar negara, Pancasila melandasi penyelenggaraan negara dan hukum.",
@@ -320,8 +341,9 @@
         "tanya": "Menurut UU No. 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan, peraturan tertulis yang menempati urutan paling tinggi dalam tata urutan hukum Indonesia adalah apa?",
         "opsi": [
           "UUD NRI Tahun 1945",
-          "Peraturan Daerah (Perda)",
-          "Peraturan Presiden (Perpres)"
+          "Peraturan Presiden (Perpres)",
+          "Pengurus RT saja",
+          "Peraturan Daerah (Perda)"
         ],
         "kunci": "UUD NRI Tahun 1945",
         "hint": "Seluruh peraturan di bawahnya tidak boleh bertentangan dengan hukum dasar tertulis tertinggi ini.",
@@ -333,9 +355,10 @@
       {
         "tanya": "Pada 20 Mei 1908 berdirilah organisasi modern pertama di Indonesia yang menandai awal perjuangan nasional melalui pendidikan dan persatuan. Nama organisasi tersebut adalah apa?",
         "opsi": [
+          "Sarekat Dagang",
           "Indische Partij",
-          "Budi Utomo",
-          "Sarekat Dagang"
+          "Pengurus RT saja",
+          "Budi Utomo"
         ],
         "kunci": "Budi Utomo",
         "hint": "Digagas dr. Wahidin Sudirohusodo dan didirikan dr. Soetomo dkk. di STOVIA; 20 Mei jadi Hari Kebangkitan Nasional.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Di Planet Harmoni, tim merancang aturan kelompok yang selaras dengan tata tertib sekolah. Mengapa konsistensi antara aturan kecil dan aturan induk sangat penting dalam sistem hukum?",
         "opsi": [
+          "Agar pedagang kesulitan berjualan",
+          "Mencegah tumpang tindih aturan",
           "Agar setiap orang membuat aturan sendiri sesuka hati",
-          "Agar aturan sulit dipahami warga",
-          "Mencegah tumpang tindih aturan sehingga tercipta kepastian hukum dan keadilan"
+          "Agar aturan sulit dipahami warga"
         ],
-        "kunci": "Mencegah tumpang tindih aturan sehingga tercipta kepastian hukum dan keadilan",
+        "kunci": "Mencegah tumpang tindih aturan",
         "hint": "Jika aturan bawah bertentangan dengan aturan atas, warga bingung mana yang harus ditaati.",
         "langkah": [
           "Keselarasan hierarki hukum menjaga ketertiban dan melindungi hak warga negara.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Sebagai pelajar kelas 8 SMP di era digital, bagaimana cara mewujudkan semangat Kebangkitan Nasional 1908 masa kini?",
         "opsi": [
-          "Meningkatkan literasi sains dan digital, berkarya inovatif, serta menjaga persatuan bangsa",
-          "Menolak kemajuan ilmu pengetahuan modern",
-          "Menyebarkan berita pemecah belah di media sosial"
+          "Menyebarkan berita pemecah belah di media sosial",
+          "Meningkatkan literasi sains",
+          "Mengejek gerakan relawan lingkungan",
+          "Menolak kemajuan ilmu pengetahuan modern"
         ],
-        "kunci": "Meningkatkan literasi sains dan digital, berkarya inovatif, serta menjaga persatuan bangsa",
+        "kunci": "Meningkatkan literasi sains",
         "hint": "Kebangkitan masa lalu lewat pendidikan STOVIA; kebangkitan masa kini lewat penguasaan ilmu dan karakter.",
         "langkah": [
           "Pelajar cerdas, kreatif, dan berkarakter Pancasila meneruskan cita-cita para pendiri bangsa.",

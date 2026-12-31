@@ -5,8 +5,8 @@
       {
         "tanya": "Koko menumpuk 12 balok salju untuk dinding igloo lalu Pinu membawa 5 balok tambahan. Berapa balok salju semuanya?",
         "opsi": [
-          "17 balok",
           "16 balok",
+          "17 balok",
           "18 balok"
         ],
         "kunci": "17 balok",
@@ -33,9 +33,9 @@
       {
         "tanya": "Pintu igloo ditutup oleh papan berbentuk persegi panjang. Berapa banyak sisi lurus pada persegi panjang?",
         "opsi": [
-          "5 sisi",
           "3 sisi",
-          "4 sisi"
+          "4 sisi",
+          "5 sisi"
         ],
         "kunci": "4 sisi",
         "hint": "Hitung sisi atas, bawah, kiri, dan kanan.",
@@ -47,9 +47,9 @@
       {
         "tanya": "Jam dinding di igloo menunjukkan jarum pendek di angka 7 dan jarum panjang di angka 12. Pukul berapakah itu?",
         "opsi": [
+          "Pukul 05.00",
           "Pukul 07.00",
-          "Pukul 12.00",
-          "Pukul 05.00"
+          "Pukul 12.00"
         ],
         "kunci": "Pukul 07.00",
         "hint": "Jarum pendek menunjuk jam, dan jarum panjang di 12 artinya tepat.",
@@ -81,8 +81,8 @@
         "tanya": "Bacalah pesan di perpustakaan salju: 'Pakai syal wol agar leher tetap hangat.' Apa guna syal wol menurut pesan?",
         "opsi": [
           "Menutup mata saat tidur",
-          "Melindungi kaki saat berenang",
-          "Menjaga leher tetap hangat"
+          "Menjaga leher tetap hangat",
+          "Melindungi kaki saat berenang"
         ],
         "kunci": "Menjaga leher tetap hangat",
         "hint": "Lihat bagian akhir kalimat setelah kata 'agar'.",
@@ -95,8 +95,8 @@
         "tanya": "Susun kata acak berikut menjadi kalimat yang baik: 'salju - putih - berwarna - sangat'.",
         "opsi": [
           "Salju berwarna sangat putih.",
-          "Putih sangat berwarna salju.",
-          "Berwarna salju putih sangat."
+          "Berwarna salju putih sangat.",
+          "Putih sangat berwarna salju."
         ],
         "kunci": "Salju berwarna sangat putih.",
         "hint": "Mulai dengan benda yang diceritakan, yaitu 'Salju'.",
@@ -109,8 +109,8 @@
         "tanya": "Di daftar hari ekspedisi tertulis nama hari setelah hari Rabu. Hari apakah setelah Rabu?",
         "opsi": [
           "Selasa",
-          "Kamis",
-          "Sabtu"
+          "Sabtu",
+          "Kamis"
         ],
         "kunci": "Kamis",
         "hint": "Urutkan nama hari: Senin, Selasa, Rabu, ...",
@@ -122,9 +122,9 @@
       {
         "tanya": "Pemenggalan suku kata yang benar untuk kata 'dingin' adalah yang mana?",
         "opsi": [
-          "d-ingin",
+          "di-ngin",
           "din-gin",
-          "di-ngin"
+          "d-ingin"
         ],
         "kunci": "di-ngin",
         "hint": "Huruf 'ng' merupakan satu kesatuan bunyi sehingga tidak dipisahkan.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Pilih kalimat ajakan yang tepat diucapkan Koko kepada Pinu di halaman salju.",
         "opsi": [
-          "Ayo kita buat boneka salju bersama!",
+          "Di mana topi biru milikmu?",
           "Boneka salju itu berwarna putih.",
-          "Di mana topi biru milikmu?"
+          "Ayo kita buat boneka salju bersama!"
         ],
         "kunci": "Ayo kita buat boneka salju bersama!",
         "hint": "Kalimat ajakan biasanya dimulai dengan kata 'ayo' atau 'mari'.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Pilot salju menghitung sembilan kotak bekal di pesawat. Apa bahasa Inggris untuk angka 9?",
         "opsi": [
+          "Three",
           "Seven",
-          "Nine",
-          "Three"
+          "Nine"
         ],
         "kunci": "Nine",
         "hint": "Satu angka sebelum ten (10).",
@@ -169,9 +169,9 @@
       {
         "tanya": "Pilot berkata kepada Koko: 'Close the door, please!' Apa yang diminta pilot?",
         "opsi": [
-          "Tolong nyalakan lampunya",
+          "Tolong tutup pintunya",
           "Tolong buka jendelanya",
-          "Tolong tutup pintunya"
+          "Tolong nyalakan lampunya"
         ],
         "kunci": "Tolong tutup pintunya",
         "hint": "'Close' berarti tutup dan 'door' berarti pintu.",
@@ -184,8 +184,8 @@
         "tanya": "Koko melihat sepatu bot hangat berwarna hitam. Kata bahasa Inggris untuk warna hitam adalah apa?",
         "opsi": [
           "Black",
-          "Blue",
-          "Pink"
+          "Pink",
+          "Blue"
         ],
         "kunci": "Black",
         "hint": "Kebalikan dari white (putih).",
@@ -198,8 +198,8 @@
         "tanya": "Lengkapi pesan pilot: 'I wear a warm ... on my head.' Benda hangat di kepala dalam bahasa Inggris adalah apa?",
         "opsi": [
           "cup",
-          "hat",
-          "fish"
+          "fish",
+          "hat"
         ],
         "kunci": "hat",
         "hint": "'On my head' berarti di kepalaku.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Koko membawa secangkir teh hangat dan berkata: 'The tea is hot.' Apa arti 'hot'?",
         "opsi": [
-          "Tinggi",
+          "Panas",
           "Dingin",
-          "Panas"
+          "Tinggi"
         ],
         "kunci": "Panas",
         "hint": "Lawan kata dari cold (dingin).",
@@ -230,9 +230,9 @@
       {
         "tanya": "Di laboratorium es, Koko menyentuh cangkir berisi air hangat dengan telapak tangan. Indra tubuh mana yang merasakan hangat dan dingin?",
         "opsi": [
-          "Kulit",
           "Telinga",
-          "Hidung"
+          "Hidung",
+          "Kulit"
         ],
         "kunci": "Kulit",
         "hint": "Indra peraba yang menyelimuti seluruh permukaan tubuh kita.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Saat cuaca hujan dan udara dingin, pakaian manakah yang paling tepat dipakai agar tubuh tetap hangat?",
         "opsi": [
+          "Baju renang pantai",
           "Baju tipis tanpa lengan",
-          "Jaket tebal dan kaus kaki",
-          "Baju renang pantai"
+          "Jaket tebal dan kaus kaki"
         ],
         "kunci": "Jaket tebal dan kaus kaki",
         "hint": "Pilih pakaian yang menahan angin dingin keluar dari tubuh.",
@@ -259,10 +259,10 @@
         "tanya": "Es krim yang dipegang Koko di bawah sinar matahari cepat meleleh menetes. Mengapa es krim meleleh?",
         "opsi": [
           "Karena piringnya berwarna putih",
-          "Karena es krim terkena angin dingin",
-          "Karena terkena panas dari matahari dan udara hangat"
+          "Karena terkena panas",
+          "Karena es krim terkena angin dingin"
         ],
-        "kunci": "Karena terkena panas dari matahari dan udara hangat",
+        "kunci": "Karena terkena panas",
         "hint": "Panas mengubah benda beku padat menjadi cair.",
         "langkah": [
           "Energi panas menyebabkan benda beku seperti es krim mencair.",
@@ -273,8 +273,8 @@
         "tanya": "Di antara kaus kaki wol, cermin kaca, dan amplas kasar, benda mana yang terasa halus dan lembut saat diraba?",
         "opsi": [
           "Kaus kaki wol",
-          "Amplas kasar",
-          "Batu kerikil tajam"
+          "Batu kerikil tajam",
+          "Amplas kasar"
         ],
         "kunci": "Kaus kaki wol",
         "hint": "Bahan benang kain yang nyaman dipakai di kaki saat dingin.",
@@ -287,8 +287,8 @@
         "tanya": "Mengapa di dalam igloo yang dindingnya tertutup rapat terasa lebih hangat daripada di luar saat angin salju bertiup?",
         "opsi": [
           "Karena di dalam igloo ada matahari kecil",
-          "Karena dinding igloo menghalangi angin dingin masuk langsung",
-          "Karena salju di dalam igloo terasa panas"
+          "Karena salju di dalam igloo terasa panas",
+          "Karena dinding igloo menghalangi angin dingin masuk langsung"
         ],
         "kunci": "Karena dinding igloo menghalangi angin dingin masuk langsung",
         "hint": "Ruang tertutup melindungi tubuh dari terpaan angin dingin.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Tim ekspedisi menyiapkan tempat berteduh bersama sebelum salju turun lebat. Mengapa semua anggota perlu kompak bekerja sama?",
         "opsi": [
+          "Agar tempat berteduh selesai tepat waktu",
           "Agar hanya ketua tim yang lelah",
-          "Agar pekerjaan jadi lebih lama",
-          "Agar tempat berteduh selesai tepat waktu untuk melindungi semua orang"
+          "Agar pekerjaan jadi lebih lama"
         ],
-        "kunci": "Agar tempat berteduh selesai tepat waktu untuk melindungi semua orang",
+        "kunci": "Agar tempat berteduh selesai tepat waktu",
         "hint": "Bekerja bersama membuat pekerjaan cepat selesai dan aman.",
         "langkah": [
           "Kekompakan dan gotong royong sangat penting saat menghadapi cuaca dingin.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Saat masuk ke dalam igloo dengan sepatu penuh lumpur salju, apa aturan sopan yang sebaiknya dilakukan?",
         "opsi": [
-          "Membersihkan atau melepas sepatu di dekat pintu agar lantai tetap bersih",
+          "Menaruh sepatu di depan pintu masuk",
           "Berjalan ke atas selimut dengan sepatu basah",
-          "Melempar sepatu ke tengah ruangan"
+          "Membersihkan atau melepas sepatu di dekat pintu"
         ],
-        "kunci": "Membersihkan atau melepas sepatu di dekat pintu agar lantai tetap bersih",
+        "kunci": "Membersihkan atau melepas sepatu di dekat pintu",
         "hint": "Ingat kebiasaan rapi ketika masuk ke dalam rumah.",
         "langkah": [
           "Melepas atau membersihkan sepatu menjaga lantai tetap kering dan bersih.",
@@ -333,11 +333,11 @@
       {
         "tanya": "Seorang teman sedang pilek dan kedinginan di pos istirahat. Sikap peduli yang paling tepat adalah apa?",
         "opsi": [
-          "Menyuruhnya duduk di luar dekat pintu dingin",
-          "Menawarkannya minuman hangat dan tempat duduk yang nyaman",
-          "Mengejek suaranya yang serak"
+          "Menawarkannya minuman hangat",
+          "Mengejek suaranya yang serak",
+          "Menyuruhnya duduk di luar dekat pintu dingin"
         ],
-        "kunci": "Menawarkannya minuman hangat dan tempat duduk yang nyaman",
+        "kunci": "Menawarkannya minuman hangat",
         "hint": "Menolong teman yang kurang sehat mencerminkan kasih sayang.",
         "langkah": [
           "Perhatian dan kepedulian membantu teman cepat pulih.",
@@ -349,9 +349,9 @@
         "opsi": [
           "Menyimpannya terus tanpa bilang kakak",
           "Membiarkannya jatuh di tanah basah",
-          "Memakainya hati-hati, menjaga tetap bersih, lalu mengembalikannya rapi"
+          "Memakainya hati-hati"
         ],
-        "kunci": "Memakainya hati-hati, menjaga tetap bersih, lalu mengembalikannya rapi",
+        "kunci": "Memakainya hati-hati",
         "hint": "Barang pinjaman harus dijaga seperti barang milik sendiri.",
         "langkah": [
           "Menjaga barang pinjaman menunjukkan tanggung jawab dan rasa hormat pada kakak.",

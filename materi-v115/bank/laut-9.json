@@ -5,9 +5,10 @@
       {
         "tanya": "Di Karang Angka, rasionalkan penyebut bentuk akar kedalaman arus: 12 / akar(3).",
         "opsi": [
+          "2 dan 10",
           "6 akar(3)",
-          "4 akar(3)",
-          "3 akar(3)"
+          "3 akar(3)",
+          "4 akar(3)"
         ],
         "kunci": "4 akar(3)",
         "hint": "Kalikan pembilang dan penyebut dengan akar(3): (12 akar(3)) : 3.",
@@ -17,25 +18,27 @@
         ]
       },
       {
-        "tanya": "Sebuah pelampung observasi laut berbentuk tabung berjari-jari 7 cm dan tinggi 10 cm (pi = 22/7). Berapa cm2 luas permukaan seluruh tabung tertutup tersebut?",
+        "tanya": "Sebuah pelampung observasi laut berbentuk tabung berjari-jari 7 cm dan tinggi 10 cm (pi = 22/7). Berapa cm² luas permukaan seluruh tabung tertutup tersebut?",
         "opsi": [
-          "594 cm2",
-          "440 cm2",
-          "748 cm2"
+          "440 cm²",
+          "594 cm²",
+          "748 cm²",
+          "902 cm²"
         ],
-        "kunci": "748 cm2",
+        "kunci": "748 cm²",
         "hint": "Luas permukaan tabung = 2 x pi x r x (r + t) = 2 x (22/7) x 7 x (7 + 10).",
         "langkah": [
           "2 x (22/7) x 7 = 44.",
-          "44 x (7 + 10) = 44 x 17 = 748 cm2."
+          "44 x (7 + 10) = 44 x 17 = 748 cm²."
         ]
       },
       {
         "tanya": "Dua segitiga peta terumbu karang saling sebangun dengan perbandingan panjang sisi 2 : 5. Jika panjang alas segitiga kecil 6 cm, berapa cm panjang alas segitiga besar?",
         "opsi": [
-          "15 cm",
           "12 cm",
-          "18 cm"
+          "15 cm",
+          "18 cm",
+          "21 cm"
         ],
         "kunci": "15 cm",
         "hint": "Pada bangun sebangun, sisi-sisi bersesuaian sebanding: 6 : alas besar = 2 : 5.",
@@ -48,8 +51,9 @@
         "tanya": "Nilai diskriminan (D = b^2 - 4ac) dari persamaan kuadrat jalur sonar x^2 - 6x + 9 = 0 adalah berapa?",
         "opsi": [
           "72",
-          "0 (memiliki satu akar kembar real)",
-          "-36"
+          "-36",
+          "x^2 - 8x + 15 = 0",
+          "0 (memiliki satu akar kembar real)"
         ],
         "kunci": "0 (memiliki satu akar kembar real)",
         "hint": "Substitusikan a = 1, b = -6, c = 9 ke rumus D = (-6)^2 - 4(1)(9).",
@@ -61,9 +65,10 @@
       {
         "tanya": "Titik karang A(4, -3) dicerminkan (direfleksikan) terhadap sumbu-X pada peta koordinat. Di mana koordinat bayangan A'?",
         "opsi": [
-          "(-4, 3)",
+          "(4, 3)",
           "(-4, -3)",
-          "(4, 3)"
+          "(-4, 3)",
+          "(4, −3)"
         ],
         "kunci": "(4, 3)",
         "hint": "Refleksi terhadap sumbu-X mempertahankan x dan membalik tanda y: (x, -y).",
@@ -80,11 +85,12 @@
       {
         "tanya": "Dalam teks diskusi tentang pembangunan resor wisata di pulau karang, argumen pro menyoroti lapangan kerja lokal, sementara argumen kontra menyoroti kerusakan ekosistem. Bagian simpulan teks diskusi sebaiknya berisi apa?",
         "opsi": [
-          "Jalan tengah seperti ekowisata beraturan ketat agar ekonomi dan karang sama-sama terjaga",
+          "Menghapus argumen kontra seluruhnya",
+          "Jalan tengah",
           "Mengusir semua penduduk pulau",
-          "Menghapus argumen kontra seluruhnya"
+          "Menceritakan dongeng binatang"
         ],
-        "kunci": "Jalan tengah seperti ekowisata beraturan ketat agar ekonomi dan karang sama-sama terjaga",
+        "kunci": "Jalan tengah",
         "hint": "Simpulan diskusi mencari solusi rekomendasi yang mempertimbangkan kedua sisi secara seimbang.",
         "langkah": [
           "Teks diskusi yang matang tidak berat sebelah, melainkan menyatukan kepentingan ekonomi dan kelestarian.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Di dalam botol karang ditemukan teks rekon faktual tentang kisah nyata penyelamatan paus terdampar oleh nelayan. Perbedaan teks rekon faktual dengan rekon pribadi adalah apa?",
         "opsi": [
+          "Rekon pribadi dilarang memakai kata 'saya'",
+          "Rekon faktual melaporkan kejadian nyata objektif",
           "Rekon faktual adalah dongeng fiksi",
-          "Rekon faktual melaporkan kejadian nyata objektif, sedangkan rekon pribadi kisah penulis",
-          "Rekon pribadi dilarang memakai kata 'saya'"
+          "Agar cerita terasa seperti dongeng khayalan"
         ],
-        "kunci": "Rekon faktual melaporkan kejadian nyata objektif, sedangkan rekon pribadi kisah penulis",
+        "kunci": "Rekon faktual melaporkan kejadian nyata objektif",
         "hint": "Tiga jenis teks rekon kelas 9: rekon pribadi, rekon faktual, dan rekon imajinatif.",
         "langkah": [
           "Rekon faktual menekankan akurasi kronologi peristiwa nyata yang diamati atau diteliti.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Bacalah paragraf teks laporan percobaan kadar garam: 'Pertama, larutkan 20 g garam di air tawar. Kedua, masukkan telur segar. Hasilnya, telur mengapung karena massa jenis air meningkat.' Hubungan kata 'karena' menyatakan apa?",
         "opsi": [
+          "Hubungan kausalitas",
+          "Walaupun demikian,",
           "Pertentangan makna",
-          "Urutan tempat",
-          "Hubungan kausalitas (sebab-akibat) yang menjelaskan hasil eksperimen"
+          "Urutan tempat"
         ],
-        "kunci": "Hubungan kausalitas (sebab-akibat) yang menjelaskan hasil eksperimen",
+        "kunci": "Hubungan kausalitas",
         "hint": "Menghubungkan fakta telur mengapung dengan alasan ilmiahnya.",
         "langkah": [
           "Laporan percobaan yang baik tidak hanya mencatat 'apa yang terjadi', tetapi juga menjelaskan 'mengapa'.",
@@ -122,11 +130,12 @@
       {
         "tanya": "Saat membaca infografik prosedur penyelamatan terumbu karang (transplantasi karang), kelebihan penyajian informasi berbasis infografik dibanding paragraf panjang adalah apa?",
         "opsi": [
-          "Memadukan ikon visual, angka kunci, dan teks ringkas sehingga alur cepat dipahami pembaca",
-          "Menghilangkan seluruh fakta penting",
-          "Membuat pembaca membaca sepuluh halaman"
+          "Membuat pembaca membaca sepuluh halaman",
+          "Menulis daftar merek lampu saja",
+          "mengurangi seluruh fakta penting",
+          "Memadukan ikon visual, angka kunci"
         ],
-        "kunci": "Memadukan ikon visual, angka kunci, dan teks ringkas sehingga alur cepat dipahami pembaca",
+        "kunci": "Memadukan ikon visual, angka kunci",
         "hint": "Infografik mengolah data dan langkah rumit menjadi sajian visual terstruktur.",
         "langkah": [
           "Literasi multimodal kelas 9 melatih siswa membaca sekaligus merancang infografik informatif.",
@@ -136,9 +145,10 @@
       {
         "tanya": "Bacalah: 'Sampah plastik butuh ratusan tahun terurai di laut. Namun, sebagian pengunjung masih membuang botol ke pantai.' Konjungsi antarkalimat 'Namun,' wajib diikuti tanda baca apa sesuai EYD V?",
         "opsi": [
-          "Tanda titik dua (:)",
+          "Tanda tanya (?)",
+          "Tanda seru (!)",
           "Tanda koma (,)",
-          "Tanda tanya (?)"
+          "Tanda titik dua (:)"
         ],
         "kunci": "Tanda koma (,)",
         "hint": "Konjungsi antarkalimat di awal kalimat seperti 'Namun' atau 'Oleh karena itu' selalu diikuti tanda jeda pendek.",
@@ -155,11 +165,12 @@
       {
         "tanya": "Read this report text excerpt: 'Coral reefs are marine ecosystems built by tiny animals called polyps. Although they cover less than 1% of the ocean floor, they support about 25% of all marine life.' What can we infer?",
         "opsi": [
-          "Polyp animals are larger than whales.",
           "Coral reefs are empty underwater deserts.",
-          "Coral reefs are extraordinarily rich and vital to ocean biodiversity despite their small area."
+          "Coral reefs are extraordinarily rich.",
+          "Polyp animals are larger than whales.",
+          "To retell Koko's personal holiday diary."
         ],
-        "kunci": "Coral reefs are extraordinarily rich and vital to ocean biodiversity despite their small area.",
+        "kunci": "Coral reefs are extraordinarily rich.",
         "hint": "Bandingkan luasnya (kurang dari 1%) dengan peran hidupnya (menopang 25% biota laut).",
         "langkah": [
           "Inferring implicit meaning berarti menyimpulkan gagasan penting dari kontras angka dalam teks.",
@@ -169,9 +180,10 @@
       {
         "tanya": "Complete the Present Perfect sentence: 'The marine biologists ... monitored this coral reef for ten years.'",
         "opsi": [
-          "have",
           "has",
-          "were"
+          "were",
+          "having",
+          "have"
         ],
         "kunci": "have",
         "hint": "Keterangan durasi 'for ten years' dengan subjek jamak ('The marine biologists') memakai Present Perfect.",
@@ -184,10 +196,11 @@
         "tanya": "Buih says, 'I think banning single-use plastic bottles on tourist islands is necessary.' Choose a strong, polite English disagreement offering an alternative.",
         "opsi": [
           "Plastic is green and tasty.",
-          "I understand your concern, yet adding free water refill stations first makes it practical.",
-          "I went to the island last year."
+          "I went to the island last year.",
+          "I understand your concern.",
+          "I forgot where the museum is."
         ],
-        "kunci": "I understand your concern, yet adding free water refill stations first makes it practical.",
+        "kunci": "I understand your concern.",
         "hint": "Diskusi kelas 9 menghargai pendapat lawan bicara sebelum menawarkan solusi alternatif konstruktif.",
         "langkah": [
           "'I understand your concern, yet...' menunjukkan sikap sopan dan solutif.",
@@ -197,9 +210,10 @@
       {
         "tanya": "Rewrite into passive voice for a scientific report: 'Ocean currents carry warm water across the globe.' ke 'Warm water ... across the globe by ocean currents.'",
         "opsi": [
+          "is carried",
           "carried",
           "are carry",
-          "is carried"
+          "was inspect"
         ],
         "kunci": "is carried",
         "hint": "Subjek tunggal tak terhitung ('Warm water') pada Simple Present Passive memakai 'is + Verb 3'.",
@@ -211,6 +225,7 @@
       {
         "tanya": "Read the diver's past perfect narrative: 'Before Koko surfaced, he had already recorded all five coral species in his waterproof slate.' Which event happened FIRST?",
         "opsi": [
+          "The rescue helicopter arriving",
           "Koko recorded all five coral species",
           "Koko surfaced to the boat",
           "Koko returned home"
@@ -228,25 +243,27 @@
     "key": "G-v19-laut-sains-9",
     "soal": [
       {
-        "tanya": "Di laboratorium bawah laut, penyelam berada pada kedalaman 10 meter di bawah permukaan air laut (massa jenis air 1.000 kg/m3, g = 10 m/s2). Berapa Pascal tekanan hidrostatis air di titik itu?",
+        "tanya": "Di laboratorium bawah laut, penyelam berada pada kedalaman 10 meter di bawah permukaan air laut (massa jenis air 1.000 kg/m³, g = 10 m/s2). Berapa Pascal tekanan hidrostatis air di titik itu?",
         "opsi": [
-          "10.000 Pa",
           "100.000 Pa",
+          "55.000 Pa",
+          "10.000 Pa",
           "1.000 Pa"
         ],
         "kunci": "100.000 Pa",
         "hint": "Gunakan rumus tekanan hidrostatis P = rho x g x h = 1.000 x 10 x 10.",
         "langkah": [
-          "P = 1.000 x 10 x 10 = 100.000 N/m2 (100.000 Pa atau 100 kPa).",
+          "P = 1.000 x 10 x 10 = 100.000 N/m² (100.000 Pa atau 100 kPa).",
           "Semakin dalam menyelam, tekanan hidrostatis semakin besar sehingga kapal selam berdinding baja tebal."
         ]
       },
       {
-        "tanya": "Sebuah kotak sampel bervolume 0,02 m3 tercelup seluruhnya di dalam air (massa jenis 1.000 kg/m3, g = 10 m/s2). Menurut Hukum Archimedes (Fa = rho x g x V), berapa Newton gaya ke atasnya?",
+        "tanya": "Sebuah kotak sampel bervolume 0,02 m³ tercelup seluruhnya di dalam air (massa jenis 1.000 kg/m³, g = 10 m/s2). Menurut Hukum Archimedes (Fa = rho x g x V), berapa Newton gaya ke atasnya?",
         "opsi": [
-          "2.000 N",
           "20 N",
-          "200 N"
+          "200 N",
+          "380 N",
+          "560 N"
         ],
         "kunci": "200 N",
         "hint": "Kalikan 1.000 x 10 x 0,02.",
@@ -258,9 +275,10 @@
       {
         "tanya": "Koko menguji sampel air laut yang terasa agak basa dan air cuka yang asam memakai kertas lakmus merah dan biru. Bagaimana perubahan warna lakmus saat dicelupkan ke larutan basa?",
         "opsi": [
+          "Larutan baking soda → air murni → air jeruk nipis",
+          "Kedua kertas lakmus berubah menjadi hitam",
           "Lakmus merah berubah menjadi biru, sedangkan lakmus biru tetap biru",
-          "Lakmus biru berubah menjadi merah, sedangkan merah tetap merah",
-          "Kedua kertas lakmus berubah menjadi hitam"
+          "Lakmus biru berubah menjadi merah, sedangkan merah tetap merah"
         ],
         "kunci": "Lakmus merah berubah menjadi biru, sedangkan lakmus biru tetap biru",
         "hint": "Ingat cara cepat: Asam memerahkan lakmus biru (pH di bawah 7), Basa membirukan lakmus merah (pH di atas 7).",
@@ -272,11 +290,12 @@
       {
         "tanya": "Peningkatan gas CO2 di atmosfer yang terserap ke lautan membentuk asam karbonat lemah sehingga menurunkan pH air laut (pengasaman laut). Apa dampak kimia langsung pengasaman laut bagi karang dan kerang?",
         "opsi": [
+          "Melemahkan pembentukan cangkang",
           "Mempertebal cangkang kerang secara instan",
-          "Melemahkan pembentukan cangkang dan rangka kalsium karbonat (CaCO3) terumbu karang",
-          "Mengubah air laut menjadi minyak"
+          "Mengubah air laut menjadi minyak",
+          "Lakmus merah berubah menjadi biru"
         ],
-        "kunci": "Melemahkan pembentukan cangkang dan rangka kalsium karbonat (CaCO3) terumbu karang",
+        "kunci": "Melemahkan pembentukan cangkang",
         "hint": "Asam bereaksi melarutkan karbonat seperti saat cuka diteteskan ke cangkang telur atau batu kapur.",
         "langkah": [
           "Pengasaman laut (ocean acidification) mengancam pertumbuhan terumbu karang dan biota bercangkang.",
@@ -286,9 +305,10 @@
       {
         "tanya": "Di laboratorium perikanan, teknik bioteknologi sederhana seperti fermentasi ikan menjadi terasi atau kecap ikan memanfaatkan bantuan mikroorganisme. Pengolahan pangan tradisional oleh bakteri atau jamur ini disebut bioteknologi apa?",
         "opsi": [
-          "Pemisahan distilasi",
+          "Tanaman hidroponik biasa",
+          "Bioteknologi konvensional",
           "Rekayasa genetika kloning",
-          "Bioteknologi konvensional"
+          "Pemisahan distilasi"
         ],
         "kunci": "Bioteknologi konvensional",
         "hint": "Menggunakan mikroorganisme utuh secara langsung lewat fermentasi, seperti tempe, tapai, yoghurt, dan kecap.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Dalam Pembukaan UUD NRI 1945 alinea keempat ditegaskan empat tujuan negara Indonesia, salah satunya 'melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia'. Wujud pelaksanaannya di wilayah laut adalah apa?",
         "opsi": [
-          "Menjaga kedaulatan perairan, melindungi nelayan, dan mencegah perusakan laut oleh pihak ilegal",
           "Menyerahkan pulau terluar tanpa penjagaan",
-          "Membiarkan pencemaran limbah di pantai"
+          "Mengabaikan nilai kemanusiaan demi keuntungan",
+          "Membiarkan pencemaran limbah di pantai",
+          "Menjaga kedaulatan perairan, melindungi nelayan"
         ],
-        "kunci": "Menjaga kedaulatan perairan, melindungi nelayan, dan mencegah perusakan laut oleh pihak ilegal",
+        "kunci": "Menjaga kedaulatan perairan, melindungi nelayan",
         "hint": "Seluruh tumpah darah Indonesia mencakup wilayah darat, perairan laut, dan ruang udara NKRI.",
         "langkah": [
           "Patroli keamanan laut dan perlindungan hak nelayan adalah bentuk nyata kehadiran negara.",
@@ -320,10 +341,11 @@
         "tanya": "Menurut Pasal 27 ayat (3) dan Pasal 30 ayat (1) UUD NRI 1945, setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara dan pertahanan keamanan negara. Contoh bela negara nonfisik pelajar SMP adalah apa?",
         "opsi": [
           "Memicu keributan antarpelajar",
-          "Menjaga lingkungan maritim, berprestasi akademik, mematuhi hukum, dan menangkal hoaks",
+          "Menghapus kebebasan berpendapat",
+          "Menjaga lingkungan maritim",
           "Mengabaikan tata tertib sekolah"
         ],
-        "kunci": "Menjaga lingkungan maritim, berprestasi akademik, mematuhi hukum, dan menangkal hoaks",
+        "kunci": "Menjaga lingkungan maritim",
         "hint": "Bela negara dapat dilakukan melalui pendidikan kewarganegaraan dan pengabdian sesuai profesi atau status pelajar.",
         "langkah": [
           "Pelajar yang cerdas, jujur, dan cinta lingkungan memperkuat ketahanan nasional Indonesia.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Ketika warga pesisir ingin menyampaikan aspirasi secara damai mengenai dampak reklamasi pantai kepada DPRD setempat, hak warga negara dalam demokrasi Pancasila tersebut dilindungi oleh undang-undang tentang apa?",
         "opsi": [
+          "Kemerdekaan menyampaikan pendapat",
           "Aturan perdagangan internasional",
-          "Larangan berpendapat bagi masyarakat",
-          "Kemerdekaan menyampaikan pendapat di muka umum secara damai dan tertib"
+          "Perselisihan tanpa akhir",
+          "Larangan berpendapat bagi masyarakat"
         ],
-        "kunci": "Kemerdekaan menyampaikan pendapat di muka umum secara damai dan tertib",
+        "kunci": "Kemerdekaan menyampaikan pendapat",
         "hint": "Diatur dalam UU No. 9 Tahun 1998 yang menjamin hak penyampaian aspirasi sambil menjaga ketertiban umum.",
         "langkah": [
           "Warga berhak berdialog dengan wakil rakyat (DPR/DPRD) untuk memperjuangkan kepentingan lingkungan dan kesejahteraan.",
@@ -347,9 +370,10 @@
       {
         "tanya": "Lembaga negara yang mewakili aspirasi kepentingan daerah-daerah provinsi (termasuk provinsi kepulauan) di tingkat nasional sesuai UUD NRI 1945 adalah apa?",
         "opsi": [
-          "DPD (Dewan Perwakilan Daerah)",
+          "Komisi Yudisial",
+          "Badan Pemeriksa Keuangan (BPK)",
           "Mahkamah Agung",
-          "Komisi Yudisial"
+          "DPD (Dewan Perwakilan Daerah)"
         ],
         "kunci": "DPD (Dewan Perwakilan Daerah)",
         "hint": "Diisi wakil dari setiap provinsi yang dipilih langsung rakyat melalui pemilu; bersama DPR membentuk MPR.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Indonesia bersama negara-negara anggota PBB menyepakati Tujuan Pembangunan Berkelanjutan (SDGs), termasuk SDGs 14 tentang Ekosistem Lautan. Keikutsertaan Indonesia dalam kesepakatan global ini mencerminkan apa?",
         "opsi": [
+          "Pengabaian kedaulatan nasional",
           "Keterisolasian Indonesia dari dunia",
-          "Peran aktif Indonesia menjaga kelestarian bumi dan kerja sama internasional untuk kemanusiaan",
-          "Pengabaian kedaulatan nasional"
+          "Peran aktif Indonesia menjaga kelestarian bumi",
+          "Bergabung dalam aliansi militer perang"
         ],
-        "kunci": "Peran aktif Indonesia menjaga kelestarian bumi dan kerja sama internasional untuk kemanusiaan",
+        "kunci": "Peran aktif Indonesia menjaga kelestarian bumi",
         "hint": "Sebagai negara maritim besar, komitmen Indonesia melindungi laut sangat berpengaruh bagi dunia.",
         "langkah": [
           "Kerja sama global melengkapi upaya lokal menjaga terumbu karang dan perikanan berkelanjutan.",

@@ -1,0 +1,550 @@
+/* Bintang Kelas v2.2.0 — Modul Belajar Mandiri & Floating Drawer (#modulDrawer220) */
+/* Diinjeksi melalui <style id="modulStyles220"> dari web/js/modulUi220.js tanpa menyentuh web/styles.css */
+
+/* === 1. Daftar Modul Belajar pada #/kelas/:n === */
+.modulKelasSec220 {
+  margin-top: 22px;
+}
+.modulKelasHead220 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+}
+.modulKelasHead220 h2 {
+  margin: 0;
+  font: 700 clamp(20px, 3vw, 24px)/1.2 var(--f-d, Fredoka, sans-serif);
+  color: var(--ink, #241e54);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modulKelasHead220 p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted, #565780);
+}
+.modulGrid220 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+}
+.modulMapelCard220 {
+  background: #fff;
+  border: 1px solid var(--edge, #dedff4);
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 8px 22px rgba(36, 30, 84, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.modulMapelTitle220 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  font: 700 17px/1.25 var(--f-d, Fredoka, sans-serif);
+  color: var(--ink, #241e54);
+}
+.modulMapelTitle220 .mLeft220 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.modulMapelCount220 {
+  flex: none;
+  font: 800 12px/1 var(--f-ui, Nunito, sans-serif);
+  color: var(--violet, #5840d6);
+  background: var(--soft, #eceaff);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.modulList220 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.modulItemBtn220 {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  background: #f8f7ff;
+  border: 1px solid #e4e2f7;
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--ink, #241e54);
+  font: 700 14px/1.35 var(--f-ui, Nunito, sans-serif);
+  transition: background 0.16s var(--ease, ease), border-color 0.16s var(--ease, ease), transform 0.16s var(--ease, ease);
+}
+.modulItemBtn220:hover {
+  background: #efecff;
+  border-color: #c5bcf7;
+  transform: translateY(-1px);
+}
+.modulItemBtn220:focus-visible {
+  outline: 3px solid #4bcfff;
+  outline-offset: 2px;
+}
+.modulItemMeta220 {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.modulItemMeta220 b {
+  font-weight: 800;
+  color: var(--ink, #241e54);
+  overflow-wrap: anywhere;
+}
+.modulItemMeta220 small {
+  font: 700 12px/1.25 var(--f-ui, Nunito, sans-serif);
+  color: var(--ink-muted, #565780);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.modulLabTag220 {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #e6f7f1;
+  color: #12654b;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* === 2. Konten Modul & Tab Ringkasan lesson() === */
+.modulWrap220 {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.modulTopMeta220 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.modulPill220 {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: 800 12px/1.2 var(--f-ui, Nunito, sans-serif);
+  background: var(--soft, #eceaff);
+  color: var(--violet, #5840d6);
+}
+.modulPill220.dur {
+  background: #fff5d6;
+  color: #7c5200;
+}
+.modulChips220 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.modulChip220 {
+  appearance: none;
+  border: 1px solid #d8d4f4;
+  background: #fff;
+  color: var(--ink, #241e54);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: 800 13px/1.2 var(--f-ui, Nunito, sans-serif);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.modulChip220:hover,
+.modulChip220[aria-current="true"] {
+  background: var(--violet, #5840d6);
+  border-color: var(--violet, #5840d6);
+  color: #fff;
+}
+.modulChip220:focus-visible {
+  outline: 3px solid #4bcfff;
+  outline-offset: 2px;
+}
+.modulSec220 {
+  background: #faf9ff;
+  border: 1.5px solid #e4e2f7;
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-margin-top: 16px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.modulSec220[data-sec-id="hati-hati"] {
+  background: #fffaf2;
+  border-color: #f4ddb5;
+}
+.modulSec220.isHighlight220 {
+  border-color: var(--violet, #5840d6);
+  background: #f2efff;
+  box-shadow: 0 0 0 3px rgba(88, 64, 214, 0.18);
+}
+.modulSecHead220 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.modulSec220 h3 {
+  margin: 0;
+  font: 700 16px/1.3 var(--f-d, Fredoka, sans-serif);
+  color: var(--ink, #241e54);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.modulSecTag220 {
+  font: 800 11px/1 var(--f-ui, Nunito, sans-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--violet, #5840d6);
+  background: #e9e4ff;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+.modulSec220[data-sec-id="hati-hati"] .modulSecTag220 {
+  background: #fde9c6;
+  color: #824d00;
+}
+.modulSec220 p {
+  margin: 0;
+  font: 600 14.5px/1.55 var(--f-ui, Nunito, sans-serif);
+  color: #2f2a59;
+}
+.modulSec220 ul {
+  margin: 2px 0 0;
+  padding-left: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font: 600 14px/1.48 var(--f-ui, Nunito, sans-serif);
+  color: #302b5c;
+}
+.modulFormulas220 {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+.modulFormula220 {
+  background: #fff;
+  border: 1px solid #d9d3fa;
+  border-left: 4px solid var(--violet, #5840d6);
+  border-radius: 12px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.modulFormula220 small {
+  font: 800 11.5px/1.2 var(--f-ui, Nunito, sans-serif);
+  color: var(--violet, #5840d6);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.modulFormula220 code {
+  font: 800 14px/1.4 var(--f-ui, Nunito, sans-serif);
+  color: var(--ink, #241e54);
+  background: none;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.modulAnalog220 {
+  background: #fff;
+  border: 1.5px dashed #b9aef2;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+}
+.modulAnalog220 .aLabel220 {
+  font: 800 12px/1.2 var(--f-ui, Nunito, sans-serif);
+  color: var(--violet, #5840d6);
+}
+.modulAnalog220 .aQ220 {
+  font: 800 14.5px/1.45 var(--f-ui, Nunito, sans-serif);
+  color: var(--ink, #241e54);
+}
+.modulAnalog220 ol {
+  margin: 0;
+  padding-left: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: 600 13.8px/1.45 var(--f-ui, Nunito, sans-serif);
+  color: #343060;
+}
+.modulAnalog220 .aRes220 {
+  background: #e9f8f2;
+  color: #0f5c43;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font: 800 13.8px/1.4 var(--f-ui, Nunito, sans-serif);
+}
+.modulQuick220 {
+  background: linear-gradient(135deg, #f3f0ff, #fff9e6);
+  border: 1px solid #dfd8fb;
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+.modulQuick220 h3 {
+  margin: 0 0 8px;
+  font: 700 15.5px/1.25 var(--f-d, Fredoka, sans-serif);
+  color: var(--ink, #241e54);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.modulQuick220 ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font: 700 14px/1.45 var(--f-ui, Nunito, sans-serif);
+  color: var(--ink, #241e54);
+}
+.modulActions220 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+/* === 3. Floating Window #modulDrawer220 (Bottom-Sheet < 800px · Side-Drawer ≥ 800px) === */
+#modulBackdrop220 {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 13, 52, 0.45);
+  z-index: 68;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+#modulBackdrop220.isOpen220 {
+  opacity: 1;
+  pointer-events: auto;
+}
+dialog#modulDrawer220 {
+  position: fixed;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid #d9d4f7;
+  background: #ffffff;
+  color: var(--ink, #241e54);
+  z-index: 70;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -10px 34px rgba(24, 17, 72, 0.24);
+  max-width: 100vw;
+  max-height: 75vh;
+  max-height: 75dvh;
+  inset: auto 0 0 0;
+  width: 100%;
+  border-radius: 24px 24px 0 0;
+  transform: translateY(16px);
+  opacity: 0;
+  transition: transform 0.22s var(--ease, ease), opacity 0.22s ease;
+}
+dialog#modulDrawer220[open] {
+  display: flex;
+  transform: translateY(0);
+  opacity: 1;
+}
+.modulDrawerHead220 {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: linear-gradient(180deg, #ffffff 85%, rgba(255, 255, 255, 0.94));
+  border-bottom: 1px solid var(--edge, #dedff4);
+  padding: 12px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.modulDrawerBar220 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.modulDrawerLeft220 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.modulBackSecBtn220 {
+  appearance: none;
+  border: 1px solid #d8d3f6;
+  background: #f4f1ff;
+  color: var(--violet, #5840d6);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font: 800 12.5px/1.1 var(--f-ui, Nunito, sans-serif);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.modulBackSecBtn220:hover {
+  background: #e6e0ff;
+}
+.modulCloseBtn220 {
+  appearance: none;
+  border: 1px solid #dedaf5;
+  background: #f7f6ff;
+  color: var(--ink, #241e54);
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 6px 12px;
+  font: 800 13px/1 var(--f-ui, Nunito, sans-serif);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+.modulCloseBtn220:hover {
+  background: #ebe7ff;
+}
+.modulCloseBtn220:focus-visible,
+.modulBackSecBtn220:focus-visible {
+  outline: 3px solid #4bcfff;
+  outline-offset: 2px;
+}
+.modulDrawerTitle220 {
+  margin: 0;
+  font: 700 17px/1.25 var(--f-d, Fredoka, sans-serif);
+  color: var(--ink, #241e54);
+  overflow-wrap: anywhere;
+}
+.modulDrawerBody220 {
+  position: relative;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overscroll-behavior: contain;
+}
+.modulContextNote220 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f2f0ff;
+  border: 1px solid #ddd6fb;
+  border-radius: 14px;
+  padding: 9px 11px;
+  font: 700 13px/1.38 var(--f-ui, Nunito, sans-serif);
+  color: #3a307a;
+}
+
+/* HP Lanskap & Desktop (≥ 800px): Side-drawer kanan berdampingan dengan soal */
+@media (min-width: 800px) {
+  #modulBackdrop220 {
+    display: none;
+  }
+  dialog#modulDrawer220 {
+    inset: 12px 12px 12px auto;
+    width: min(440px, 44vw);
+    max-width: calc(100vw - 24px);
+    height: calc(100vh - 24px);
+    height: calc(100dvh - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 22px;
+    box-shadow: -8px 12px 36px rgba(24, 17, 72, 0.22);
+    transform: translateX(18px);
+  }
+  dialog#modulDrawer220[open] {
+    transform: translateX(0);
+  }
+  body.modulDrawerOpen220 main#app {
+    padding-right: min(452px, calc(44vw + 12px));
+    transition: padding-right 0.22s ease;
+  }
+}
+
+/* Kurangi gerakan */
+@media (prefers-reduced-motion: reduce) {
+  .modulItemBtn220,
+  .modulChip220,
+  .modulSec220,
+  #modulBackdrop220,
+  dialog#modulDrawer220 {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+html.still .modulItemBtn220,
+html.still .modulChip220,
+html.still .modulSec220,
+html.still #modulBackdrop220,
+html.still dialog#modulDrawer220 {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Cetak Ringkasan Modul A4 bersih */
+#modulPrintSheet220 {
+  display: none;
+}
+@media print {
+  #modulBackdrop220,
+  dialog#modulDrawer220,
+  .modulKelasSec220 {
+    display: none !important;
+  }
+  body.modulPrintActive220 > *:not(#modulPrintSheet220) {
+    display: none !important;
+  }
+  body.modulPrintActive220 #modulPrintSheet220 {
+    display: block !important;
+    padding: 0;
+    color: #111;
+    font: 500 12pt/1.5 Nunito, system-ui, sans-serif;
+  }
+  body.modulPrintActive220 #modulPrintSheet220 h1 {
+    font-size: 16pt;
+    margin: 0 0 6pt;
+  }
+  body.modulPrintActive220 #modulPrintSheet220 .modulSec220,
+  body.modulPrintActive220 #modulPrintSheet220 .modulQuick220 {
+    break-inside: avoid;
+    border: 1px solid #bbb;
+    background: #fff;
+    margin-bottom: 10pt;
+    padding: 9pt 11pt;
+  }
+}

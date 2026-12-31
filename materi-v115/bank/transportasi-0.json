@@ -6,8 +6,8 @@
         "tanya": "Kereta Tutu memiliki 1 kepala kereta di depan dan 3 gerbong di belakangnya. Berapa bagian kereta semuanya?",
         "opsi": [
           "3 bagian",
-          "5 bagian",
-          "4 bagian"
+          "4 bagian",
+          "5 bagian"
         ],
         "kunci": "4 bagian",
         "hint": "Hitung 1 ditambah 3.",
@@ -19,8 +19,8 @@
       {
         "tanya": "Di Peron Uap, ada 2 penumpang naik di gerbong pertama dan 4 penumpang naik di gerbong kedua. Berapa penumpang semuanya?",
         "opsi": [
-          "6 penumpang",
           "5 penumpang",
+          "6 penumpang",
           "7 penumpang"
         ],
         "kunci": "6 penumpang",
@@ -33,9 +33,9 @@
       {
         "tanya": "Berapa jumlah roda pada sebuah sepeda roda dua?",
         "opsi": [
-          "4 roda",
+          "1 roda",
           "2 roda",
-          "1 roda"
+          "4 roda"
         ],
         "kunci": "2 roda",
         "hint": "Satu roda di depan dan satu roda di belakang.",
@@ -61,8 +61,8 @@
       {
         "tanya": "Di halte ada 7 anak menunggu bus, lalu 2 anak sudah naik bus pertama. Berapa anak yang masih menunggu?",
         "opsi": [
-          "5 anak",
           "4 anak",
+          "5 anak",
           "6 anak"
         ],
         "kunci": "5 anak",
@@ -80,9 +80,9 @@
       {
         "tanya": "Dengarkan bunyi kereta api melaju: 'Tut, tut, tut, jes, jes!' Kendaraan apakah yang berbunyi begitu?",
         "opsi": [
+          "Sepeda",
           "Perahu dayung",
-          "Kereta api",
-          "Sepeda"
+          "Kereta api"
         ],
         "kunci": "Kereta api",
         "hint": "Kendaraan panjang yang berjalan di atas rel besi.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Di Halte Pelangi, kendaraan besar yang berhenti menjemput penumpang disebut bus. Kata 'bus' dimulai huruf apa?",
         "opsi": [
-          "S",
+          "B",
           "U",
-          "B"
+          "S"
         ],
         "kunci": "B",
         "hint": "Lihat huruf pertama pada kata bus.",
@@ -122,9 +122,9 @@
       {
         "tanya": "Pesawat terbang bergerak di udara, sedangkan kapal laut bergerak di mana?",
         "opsi": [
+          "Di bawah tanah",
           "Di atas rel",
-          "Di atas air",
-          "Di bawah tanah"
+          "Di atas air"
         ],
         "kunci": "Di atas air",
         "hint": "Ingat tempat berlayar kapal feri dan perahu.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Ada berapa tepukan suku kata pada kata 'ke-re-ta'?",
         "opsi": [
-          "4 tepukan",
           "2 tepukan",
-          "3 tepukan"
+          "3 tepukan",
+          "4 tepukan"
         ],
         "kunci": "3 tepukan",
         "hint": "Tepuk pelan: ke - re - ta.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Di Bandara Awan, Koko menunjuk pesawat di langit dan berkata 'Plane!'. Kendaraan apakah itu?",
         "opsi": [
-          "Pesawat terbang",
+          "Kereta",
           "Mobil",
-          "Kereta"
+          "Pesawat terbang"
         ],
         "kunci": "Pesawat terbang",
         "hint": "Kendaraan bersayap yang berangkat dari bandara.",
@@ -169,8 +169,8 @@
       {
         "tanya": "Di jalan raya Koko melihat bus sekolah dan berkata 'Bus!'. Lalu mobil kecil disebut apa dalam bahasa Inggris?",
         "opsi": [
-          "Cat",
           "Car",
+          "Cat",
           "Cup"
         ],
         "kunci": "Car",
@@ -198,8 +198,8 @@
         "tanya": "Kereta Tutu meluncur di rel. Dalam bahasa Inggris, kereta api disebut apa?",
         "opsi": [
           "Train",
-          "Tree",
-          "Toy"
+          "Toy",
+          "Tree"
         ],
         "kunci": "Train",
         "hint": "Bunyinya 'trein'.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Petugas bandara menunjuk ke arah kanan dan berkata 'Right!'. Arah mana itu?",
         "opsi": [
+          "Atas",
           "Kiri",
-          "Kanan",
-          "Atas"
+          "Kanan"
         ],
         "kunci": "Kanan",
         "hint": "Tangan yang biasa dipakai kebanyakan orang saat makan atau bersalaman.",
@@ -245,8 +245,8 @@
         "tanya": "Mengapa roda mobil, bus, dan kereta dibuat berbentuk bulat, bukan kotak persegi?",
         "opsi": [
           "Karena bentuk bulat mudah menggelinding lancar",
-          "Karena bentuk bulat mudah berhenti",
-          "Karena roda terbuat dari kertas"
+          "Karena roda terbuat dari kertas",
+          "Karena bentuk bulat mudah berhenti"
         ],
         "kunci": "Karena bentuk bulat mudah menggelinding lancar",
         "hint": "Coba bayangkan bola menggelinding dibanding balok kotak.",
@@ -272,11 +272,11 @@
       {
         "tanya": "Saat menyeberang jalan raya bersama orang tua, di garis putih hitam apakah kita paling aman menyeberang?",
         "opsi": [
-          "Di belakang truk besar",
           "Tengah tikungan gelap",
-          "Zebra cross (tempat penyeberangan)"
+          "Zebra cross",
+          "Di belakang truk besar"
         ],
-        "kunci": "Zebra cross (tempat penyeberangan)",
+        "kunci": "Zebra cross",
         "hint": "Garis belang putih mirip pola kuda zebra di permukaan jalan.",
         "langkah": [
           "Zebra cross adalah jalur khusus pejalan kaki menyeberang jalan.",
@@ -305,9 +305,9 @@
       {
         "tanya": "Di Feri Jingga, banyak penumpang akan pindah kapal lewat jembatan kecil. Bagaimana cara berjalan yang aman bersama orang tua?",
         "opsi": [
-          "Berlari sendirian mendahului semua orang",
           "Berjalan pelan sambil menggandeng tangan orang tua",
-          "Melompat-lompat di jembatan"
+          "Melompat-lompat di jembatan",
+          "Berlari sendirian mendahului semua orang"
         ],
         "kunci": "Berjalan pelan sambil menggandeng tangan orang tua",
         "hint": "Menggandeng tangan orang tua mencegah anak terpisah atau terpeleset.",
@@ -333,9 +333,9 @@
       {
         "tanya": "Saat naik mobil keluarga, ayah mengingatkan untuk memakai sabuk pengaman. Apa sikap anak yang disiplin?",
         "opsi": [
-          "Memakai sabuk pengaman dengan rapi sampai tiba",
+          "Membuka pintu mobil saat berjalan",
           "Melepas sabuk lalu berdiri di kursi",
-          "Membuka pintu mobil saat berjalan"
+          "Memakai sabuk pengaman dengan rapi sampai tiba"
         ],
         "kunci": "Memakai sabuk pengaman dengan rapi sampai tiba",
         "hint": "Sabuk pengaman menjaga tubuh tetap aman saat mobil mengerem.",
@@ -347,9 +347,9 @@
       {
         "tanya": "Setelah makan camilan di dalam kereta, ke mana bungkus plastiknya dibuang?",
         "opsi": [
-          "Dilempar keluar jendela kereta",
           "Disimpan dulu atau dibuang ke tempat sampah kereta",
-          "Diselipkan di bawah kursi"
+          "Diselipkan di bawah kursi",
+          "Dilempar keluar jendela kereta"
         ],
         "kunci": "Disimpan dulu atau dibuang ke tempat sampah kereta",
         "hint": "Menjaga kebersihan kereta membuat semua penumpang nyaman.",

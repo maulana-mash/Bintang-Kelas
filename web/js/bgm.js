@@ -2123,3 +2123,36 @@ function speakKokoHelp201(hintText) {
     keepRun: true,
   });
 }
+const KOKO_MODUL_CLIPS_220 = ['suara-modul-1.m4a', 'suara-modul-2.m4a', 'suara-modul-3.m4a'];
+let kokoModulIdx220 = 0;
+function speakKokoEncourageModul220() {
+  if (isExamSilentRoute202()) return false;
+  const s = settings(),
+    volume = level19('voice', s) / 100;
+  if (s.focus || s.voice === false || !volume || document.hidden) return false;
+  stopVoice();
+  const run = voiceRun200;
+  const availableModul = KOKO_MODUL_CLIPS_220.filter((c) => voiceFiles200[c]);
+  const pool = availableModul.length ? availableModul : KOKO_HINT_CLIPS_201.filter((c) => voiceFiles200[c]);
+  const clip = pool.length ? pool[kokoModulIdx220++ % pool.length] : null;
+  const fallbackUsed = !availableModul.length;
+  window.__bkLastVoice220 = { role: 'koko-modul', clip, fallbackUsed, ttsUsed: false, ts: Date.now() };
+  if (clip && voiceFiles200[clip] && typeof embedded !== 'object') {
+    bgmDuck(true, 6500);
+    const v = new Audio(assetPath('voice/' + voiceFiles200[clip]));
+    mp3State.voiceEl = v;
+    v.volume = volume;
+    let done = false;
+    const finish = () => {
+      if (done || run !== voiceRun200) return;
+      done = true;
+      mp3State.voiceEl = null;
+      bgmDuck(false);
+    };
+    v.onended = finish;
+    v.onerror = finish;
+    v.play().catch(() => finish());
+    return true;
+  }
+  return false;
+}

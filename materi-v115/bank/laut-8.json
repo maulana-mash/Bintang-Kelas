@@ -5,9 +5,10 @@
       {
         "tanya": "Di Karang Angka, kapal selam bergerak 12 km ke timur lalu berbelok tegak lurus 5 km ke utara. Berapa km jarak terpendek kapal dari titik awal?",
         "opsi": [
-          "17 km",
           "13 km",
-          "14 km"
+          "14 km",
+          "17 km",
+          "18 km"
         ],
         "kunci": "13 km",
         "hint": "Gunakan teorema Pythagoras pada segitiga siku-siku: akar(12^2 + 5^2).",
@@ -19,8 +20,9 @@
       {
         "tanya": "Pada sebuah lingkaran peta karang, sudut pusat AOB berukuran 110 derajat. Berapa derajat besar sudut keliling ACB yang menghadap busur AB yang sama?",
         "opsi": [
+          "100 derajat",
+          "85 derajat",
           "70 derajat",
-          "220 derajat",
           "55 derajat"
         ],
         "kunci": "55 derajat",
@@ -33,8 +35,9 @@
       {
         "tanya": "Koko melempar satu dadu bersisi enam saat simulasi jalur arus laut. Berapa peluang munculnya mata dadu bilangan prima (2, 3, atau 5)?",
         "opsi": [
-          "1/2",
+          "1/4",
           "1/3",
+          "1/2",
           "2/3"
         ],
         "kunci": "1/2",
@@ -45,25 +48,27 @@
         ]
       },
       {
-        "tanya": "Sebuah juring lingkaran peta karang berjari-jari 14 cm memiliki sudut pusat 90 derajat (pi = 22/7). Berapa cm2 luas juring tersebut?",
+        "tanya": "Sebuah juring lingkaran peta karang berjari-jari 14 cm memiliki sudut pusat 90 derajat (pi = 22/7). Berapa cm² luas juring tersebut?",
         "opsi": [
-          "616 cm2",
-          "154 cm2",
-          "308 cm2"
+          "154 cm²",
+          "308 cm²",
+          "616 cm²",
+          "770 cm²"
         ],
-        "kunci": "154 cm2",
+        "kunci": "154 cm²",
         "hint": "90 derajat = 1/4 lingkaran; hitung 1/4 x (22/7) x 14 x 14.",
         "langkah": [
-          "Luas lingkaran penuh = (22/7) x 14 x 14 = 616 cm2.",
-          "Luas juring = (90/360) x 616 = 1/4 x 616 = 154 cm2."
+          "Luas lingkaran penuh = (22/7) x 14 x 14 = 616 cm².",
+          "Luas juring = (90/360) x 616 = 1/4 x 616 = 154 cm²."
         ]
       },
       {
         "tanya": "Pola jumlah mutiara pada barisan geometri adalah 3, 6, 12, 24, ... Berapa jumlah mutiara pada suku ke-6?",
         "opsi": [
-          "192",
           "48",
-          "96"
+          "96",
+          "192",
+          "240"
         ],
         "kunci": "96",
         "hint": "Rasio pengalinya selalu 2: suku ke-5 adalah 24 x 2, lalu kali 2 lagi untuk suku ke-6.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Di dalam botol pesan karang terdapat rancangan poster wisata bahari: gambar terumbu karang cerah disertai kalimat 'Nikmati Keindahannya, Jangan Ambil Karangnya!'. Unsur utama poster yang efektif adalah apa?",
         "opsi": [
-          "Perpaduan visual menarik dan teks persuasif singkat yang terbaca jelas dari jauh",
+          "Laporan keuangan pameran",
+          "Hanya berisi angka tanpa keterangan",
           "Teks kecil memenuhi seluruh kertas tanpa gambar",
-          "Hanya berisi angka tanpa keterangan"
+          "Perpaduan visual menarik"
         ],
-        "kunci": "Perpaduan visual menarik dan teks persuasif singkat yang terbaca jelas dari jauh",
+        "kunci": "Perpaduan visual menarik",
         "hint": "Poster ditempel di ruang publik agar pesan cepat tertangkap mata orang yang melintas.",
         "langkah": [
           "Desain poster memadukan warna kontras, ilustrasi kuat, dan kalimat ajakan ringkas.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Bacalah penggalan pidato persuasif Hari Laut Sedunia: 'Menurut penelitian kelautan, 80% sampah laut berasal dari daratan. Maka, memilah sampah di rumah adalah langkah nyata menyelamatkan samudra.' Cara persuasi ini mengandalkan pendekatan apa?",
         "opsi": [
-          "Pendekatan ancaman fisik",
-          "Pendekatan logika (data dan alasan rasional)",
-          "Pendekatan candaan semata"
+          "Pendekatan candaan semata",
+          "Identitas surat dinas",
+          "Pendekatan logika",
+          "Pendekatan ancaman fisik"
         ],
-        "kunci": "Pendekatan logika (data dan alasan rasional)",
+        "kunci": "Pendekatan logika",
         "hint": "Dalam pidato persuasif kelas 8 dikenal tiga pendekatan: etika, emosi, dan logika berbasis fakta.",
         "langkah": [
           "Menyajikan persentase 80% dan hubungan sebab-akibat logis meyakinkan nalar pendengar.",
@@ -108,9 +115,10 @@
       {
         "tanya": "Pada artikel ilmiah populer tentang bioluminesensi laut tertulis: 'Plankton bercahaya di malam hari bagaikan kunang-kunang di dasar samudra.' Perbandingan dua fenomena serupa ini memakai teknik apa?",
         "opsi": [
-          "Kutipan surat dinas",
+          "Analogi atau perbandingan populer",
           "Tanda kurung definisi hukum",
-          "Analogi atau perbandingan populer"
+          "Menambah jumlah halaman saja",
+          "Kutipan surat dinas"
         ],
         "kunci": "Analogi atau perbandingan populer",
         "hint": "Pembaca mudah membayangkan cahaya plankton lewat hewan kunang-kunang yang akrab dikenal.",
@@ -122,11 +130,12 @@
       {
         "tanya": "Dalam puisi modern tentang laut, puisi prismatis memakai banyak lambang dan kiasan mendalam, sedangkan puisi diafan menggunakan bahasa lugas langsung dipahami. Manakah larik puisi prismatis?",
         "opsi": [
-          "Ombak merangkai elegi biru di tepian kenangan yang tak pernah kering.",
+          "Harga helm sepeda bermacam-macam di toko.",
           "Pagi ini aku pergi ke pantai naik bus bersama teman sekelas.",
-          "Air laut rasanya asin dan warnanya biru."
+          "Air laut rasanya asin dan warnanya biru.",
+          "Ombak merangkai elegi biru."
         ],
-        "kunci": "Ombak merangkai elegi biru di tepian kenangan yang tak pernah kering.",
+        "kunci": "Ombak merangkai elegi biru.",
         "hint": "Cari larik yang kaya makna kias, simbolik, dan perlu perenungan lebih dalam.",
         "langkah": [
           "Larik pertama memakai metafora dan personifikasi kaya makna (prismatis).",
@@ -136,6 +145,7 @@
       {
         "tanya": "Ketika mengulas film dokumenter penyelamatan terumbu karang, seorang siswa menuliskan judul film, sutradara, tahun rilis, dan durasi di awal ulasan. Bagian teks ulasan itu disebut apa?",
         "opsi": [
+          "Biodata pengulas",
           "Sinopsis akhir",
           "Identitas karya",
           "Saran teknis penutup"
@@ -155,9 +165,10 @@
       {
         "tanya": "Read Koko's diving narrative: 'Long ago, a giant sea turtle guided lost sailors safely through a thick fog to a peaceful island.' Which part of a narrative text introduces the setting and characters?",
         "opsi": [
-          "Resolution",
+          "Reorientation",
           "Complication",
-          "Orientation"
+          "Orientation",
+          "Resolution"
         ],
         "kunci": "Orientation",
         "hint": "Struktur narrative text: bagian pengenalan awal, diikuti munculnya konflik, lalu penyelesaian.",
@@ -169,11 +180,12 @@
       {
         "tanya": "Buih asks Koko, 'Should we clean the reef sensors before diving deeper?' Choose the best English response giving a suggestion.",
         "opsi": [
-          "Yes, we should check and clean them first for accurate data.",
           "No, we went yesterday.",
+          "Yes, we should check.",
+          "The pier is made of wood.",
           "They are yellow."
         ],
-        "kunci": "Yes, we should check and clean them first for accurate data.",
+        "kunci": "Yes, we should check.",
         "hint": "Pertanyaan meminta saran memakai 'Should we...?', balas dengan 'Yes, we should...'.",
         "langkah": [
           "'Should' digunakan untuk memberi saran atau anjuran yang baik.",
@@ -183,9 +195,10 @@
       {
         "tanya": "Read the school announcement: 'Attention! The Marine Science Expo will be held on Saturday, May 16, in the Main Hall. Bring your student ID.' Who is the announcement mainly addressed to?",
         "opsi": [
+          "Hospital patients",
           "Airplane pilots",
           "Students of the school",
-          "Hospital patients"
+          "Swimming in the pool"
         ],
         "kunci": "Students of the school",
         "hint": "Perhatikan petunjuk 'Bring your student ID' di akhir pengumuman.",
@@ -197,9 +210,10 @@
       {
         "tanya": "Compare two marine creatures using the correct comparative degree: 'A blue whale is much ... than a reef shark.' (lebih besar)",
         "opsi": [
+          "larger",
           "more large",
-          "largest",
-          "larger"
+          "longest",
+          "largest"
         ],
         "kunci": "larger",
         "hint": "Kata sifat satu suku kata 'large' ditambah '-r' diikuti 'than'.",
@@ -211,9 +225,10 @@
       {
         "tanya": "Complete the recount sentence about Koko's submarine trip: 'First we photographed the coral, ... we collected water samples.'",
         "opsi": [
-          "then",
+          "although",
           "because",
-          "although"
+          "unless",
+          "then"
         ],
         "kunci": "then",
         "hint": "Time connective bahasa Inggris yang berarti 'kemudian' untuk mengurutkan kejadian.",
@@ -231,8 +246,9 @@
         "tanya": "Di laboratorium bawah laut, Koko mengamati gelombang air laut yang panjang gelombangnya 4 meter dan frekuensinya 2 Hz. Berapa m/s cepat rambat gelombang air tersebut?",
         "opsi": [
           "2 m/s",
+          "6 m/s",
           "8 m/s",
-          "6 m/s"
+          "10 m/s"
         ],
         "kunci": "8 m/s",
         "hint": "Gunakan rumus cepat rambat gelombang v = lambda x f (panjang gelombang dikali frekuensi).",
@@ -244,11 +260,12 @@
       {
         "tanya": "Gelombang permukaan air laut arah getarnya tegak lurus terhadap arah rambatnya (membentuk bukit dan lembah), sedangkan gelombang bunyi sonar di air arah getarnya sejajar arah rambatnya. Nama kedua gelombang itu berturut-turut adalah apa?",
         "opsi": [
+          "Gelombang transversal",
           "Gelombang mekanik saja tanpa beda",
-          "Gelombang radio dan gelombang cahaya",
-          "Gelombang transversal dan gelombang longitudinal"
+          "Semuanya termasuk unsur tunggal",
+          "Gelombang radio dan gelombang cahaya"
         ],
-        "kunci": "Gelombang transversal dan gelombang longitudinal",
+        "kunci": "Gelombang transversal",
         "hint": "Transversal memiliki puncak-lembah; longitudinal memiliki rapatan-regangan seperti bunyi.",
         "langkah": [
           "Gelombang tali dan permukaan air adalah transversal; gelombang bunyi adalah longitudinal.",
@@ -258,11 +275,12 @@
       {
         "tanya": "Untuk mendapatkan air tawar murni dari air laut asin di laboratorium, Koko menguapkan air laut lalu mendinginkan uapnya di tabung kondensor hingga menetes sebagai air murni. Metode pemisahan campuran ini disebut apa?",
         "opsi": [
-          "Distilasi (penyulingan)",
+          "Kromatografi",
+          "Sublimasi",
           "Filtrasi biasa",
-          "Kromatografi"
+          "Distilasi"
         ],
-        "kunci": "Distilasi (penyulingan)",
+        "kunci": "Distilasi",
         "hint": "Memisahkan campuran cair berdasarkan perbedaan titik didih melalui penguapan dan pengembunan kembali.",
         "langkah": [
           "Air mendidih pada 100°C menguap meninggalkan garam, lalu uap mengembun menjadi air tawar murni (destilat).",
@@ -274,6 +292,7 @@
         "opsi": [
           "Paru-paru",
           "Ginjal",
+          "Jantung",
           "Lambung"
         ],
         "kunci": "Ginjal",
@@ -288,6 +307,7 @@
         "opsi": [
           "Pasang surut biasa",
           "Angin darat",
+          "Teori Fotosintesis",
           "Tsunami"
         ],
         "kunci": "Tsunami",
@@ -305,11 +325,12 @@
       {
         "tanya": "Ketika pemerintah daerah pantai menyusun Peraturan Daerah (Perda) tentang perlindungan terumbu karang, Perda tersebut tidak boleh bertentangan dengan Undang-Undang (UU) Kelautan. Asas hukum apakah ini?",
         "opsi": [
-          "Asas hierarki peraturan perundang-undangan (aturan lebih rendah tunduk pada aturan lebih tinggi)",
-          "Asas kebebasan melanggar aturan",
-          "Asas kekuatan fisik"
+          "Asas hierarki peraturan perundang-undangan",
+          "Asas kekuatan fisik",
+          "Menghapus seluruh lahan pertanian",
+          "Asas kebebasan melanggar aturan"
         ],
-        "kunci": "Asas hierarki peraturan perundang-undangan (aturan lebih rendah tunduk pada aturan lebih tinggi)",
+        "kunci": "Asas hierarki peraturan perundang-undangan",
         "hint": "Dalam UU No. 12/2011, UU berada di atas Peraturan Daerah.",
         "langkah": [
           "Asas lex superior derogat legi inferiori menjaga kesatuan sistem hukum nasional dari pusat hingga daerah.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Sumpah Pemuda 28 Oktober 1928 diikuti organisasi pemuda kedaerahan seperti Jong Java, Jong Sumatranen Bond, Jong Celebes, dan Jong Ambon yang bersatu dalam satu tujuan. Nilai kebangsaan utamanya adalah apa?",
         "opsi": [
+          "Melarang kerja sama antarorganisasi pemuda",
+          "Menanggalkan sifat kedaerahan sempit",
           "Mempertahankan perpecahan antarpulau",
-          "Menanggalkan sifat kedaerahan sempit demi persatuan satu tanah air, satu bangsa, dan satu bahasa",
-          "Melarang kerja sama antarorganisasi pemuda"
+          "Mengubah lirik lagu untuk bahan candaan"
         ],
-        "kunci": "Menanggalkan sifat kedaerahan sempit demi persatuan satu tanah air, satu bangsa, dan satu bahasa",
+        "kunci": "Menanggalkan sifat kedaerahan sempit",
         "hint": "Para pemuda dari berbagai pulau menyatukan tekad membangun Indonesia merdeka.",
         "langkah": [
           "Kongres Pemuda II di Jakarta membuktikan persatuan pemuda menggerakkan sejarah bangsa.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Fungsi Pancasila sebagai 'sumber dari segala sumber hukum negara' mengandung makna apa bagi seluruh aturan perlindungan laut dan lingkungan di Indonesia?",
         "opsi": [
-          "Pancasila berada di bawah peraturan daerah",
           "Hukum boleh mengabaikan rasa keadilan rakyat",
-          "Semua undang-undang dan peraturan harus bersumber dan mencerminkan nilai-nilai luhur Pancasila"
+          "Negara tanpa konstitusi",
+          "Pancasila berada di bawah peraturan daerah",
+          "Semua undang-undang"
         ],
-        "kunci": "Semua undang-undang dan peraturan harus bersumber dan mencerminkan nilai-nilai luhur Pancasila",
+        "kunci": "Semua undang-undang",
         "hint": "Ditegaskan pula pada Pasal 2 UU No. 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan.",
         "langkah": [
           "Pancasila menjadi cita hukum (rechtsidee) yang menjiwai seluruh aturan hukum nasional.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Komitmen kebangsaan pelajar SMP dalam menjaga kelestarian laut dan budaya maritim di era digital dapat dilakukan dengan cara apa?",
         "opsi": [
-          "Membuat kampanye edukasi digital bebas plastik, ikut aksi bersih pantai, dan menolak hoaks",
+          "Mengejek gerakan relawan lingkungan",
           "Hanya menonton tanpa peduli sampah di sekitar",
-          "Mengejek gerakan relawan lingkungan"
+          "Membuat kampanye edukasi digital bebas plastik",
+          "Meninggalkan seluruh adat sopan santun lokal"
         ],
-        "kunci": "Membuat kampanye edukasi digital bebas plastik, ikut aksi bersih pantai, dan menolak hoaks",
+        "kunci": "Membuat kampanye edukasi digital bebas plastik",
         "hint": "Semangat Sumpah Pemuda diwujudkan melalui kontribusi nyata sesuai potensi generasi muda masa kini.",
         "langkah": [
           "Aksi nyata dan konten positif memperkuat kesadaran kolektif menjaga kekayaan Nusantara.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Dalam menyusun aturan pelestarian karang di tingkat desa, warga diundang menyampaikan aspirasi sebelum peraturan disahkan. Partisipasi masyarakat ini mencerminkan prinsip pembentukan hukum yang bagaimana?",
         "opsi": [
-          "Tertutup dan sepihak",
-          "Keterbukaan dan demokratis sehingga aturan sesuai kebutuhan nyata masyarakat",
-          "Tanpa dasar kepentingan umum"
+          "Keputusan Kepala Pelabuhan",
+          "Keterbukaan dan demokratis",
+          "Tanpa dasar kepentingan umum",
+          "Tertutup dan sepihak"
         ],
-        "kunci": "Keterbukaan dan demokratis sehingga aturan sesuai kebutuhan nyata masyarakat",
+        "kunci": "Keterbukaan dan demokratis",
         "hint": "Salah satu asas pembentukan peraturan yang baik adalah asas keterbukaan dan dapat dilaksanakan.",
         "langkah": [
           "Pelibatan warga membuat aturan lebih adil, tepat sasaran, dan ditaati dengan kesadaran tinggi.",

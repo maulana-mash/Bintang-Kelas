@@ -7,7 +7,8 @@
         "opsi": [
           "12",
           "18",
-          "24"
+          "24",
+          "30"
         ],
         "kunci": "18",
         "hint": "Coba jumlahkan (30 + 6) lalu bagi 2.",
@@ -19,11 +20,12 @@
       {
         "tanya": "Teka-Teki Alibi: Saksi mengaku berangkat dari rumah pukul 13.20 untuk naik kereta pukul 13.45, padahal perjalanan butuh 35 menit. Apakah saksi sempat naik kereta itu?",
         "opsi": [
-          "Sempat, karena tiba pukul 13.40",
+          "Tidak sempat",
+          "Sudut siku-siku",
           "Sempat, karena tiba pukul 13.30",
-          "Tidak sempat, karena ia baru tiba pukul 13.55"
+          "Sempat, karena tiba pukul 13.40"
         ],
-        "kunci": "Tidak sempat, karena ia baru tiba pukul 13.55",
+        "kunci": "Tidak sempat",
         "hint": "Tambahkan 35 menit pada pukul 13.20.",
         "langkah": [
           "13.20 + 35 menit = 13.55 (terlambat 10 menit dari 13.45).",
@@ -33,9 +35,10 @@
       {
         "tanya": "Denah kasus menunjukkan taman persegi berkeliling 36 meter. Berapa meter persegi luas taman tersebut?",
         "opsi": [
-          "81 m²",
           "36 m²",
-          "72 m²"
+          "72 m²",
+          "81 m²",
+          "90 m²"
         ],
         "kunci": "81 m²",
         "hint": "Cari sisi dulu (36 ÷ 4 = 9 m), lalu hitung luas = sisi × sisi.",
@@ -48,8 +51,9 @@
         "tanya": "Lupi melihat sandi di dinding brankas: 2, 3, 5, 8, 13, ___. Angka apakah yang melengkapi sandi itu?",
         "opsi": [
           "18",
+          "20",
           "21",
-          "20"
+          "22"
         ],
         "kunci": "21",
         "hint": "Jumlahkan dua bilangan terakhir (8 dan 13).",
@@ -61,9 +65,10 @@
       {
         "tanya": "Teka-teki kandang: Di halaman ada total 5 ekor hewan (gabungan ayam berkaki 2 dan kucing berkaki 4) dengan total 14 kaki. Berapa ekor kucing di sana?",
         "opsi": [
-          "3 ekor kucing",
           "1 ekor kucing",
-          "2 ekor kucing"
+          "2 ekor kucing",
+          "3 ekor kucing",
+          "4 ekor kucing"
         ],
         "kunci": "2 ekor kucing",
         "hint": "Coba uji: 2 kucing (8 kaki) + 3 ayam (6 kaki) = 14 kaki!",
@@ -80,9 +85,10 @@
       {
         "tanya": "Kasus Hobi: Rani, Bima, dan Dito masing-masing punya 1 hobi berbeda (musik, melukis, catur). Bima suka catur, Rani tidak suka melukis. Apa hobi Dito?",
         "opsi": [
-          "Melukis",
           "Musik",
-          "Catur"
+          "Catur",
+          "Mesapu",
+          "Melukis"
         ],
         "kunci": "Melukis",
         "hint": "Tentukan hobi Rani dulu (ia hanya bisa memilih musik), lalu lihat satu hobi yang tersisa untuk Dito.",
@@ -94,11 +100,12 @@
       {
         "tanya": "Baca catatan kasus: 'Rak buku basah kuyup dan jendela di atasnya terbuka lebar saat hujan.' Kesimpulan tersirat paling masuk akal adalah apa?",
         "opsi": [
+          "Jendela selalu tertutup rapat",
           "Buku-buku bisa menghasilkan hujan sendiri",
-          "Air hujan masuk melalui jendela yang lupa ditutup",
-          "Jendela selalu tertutup rapat"
+          "Air hujan masuk",
+          "Nilai perpecahan antardaerah"
         ],
-        "kunci": "Air hujan masuk melalui jendela yang lupa ditutup",
+        "kunci": "Air hujan masuk",
         "hint": "Hubungkan dua bukti: cuaca hujan dan jendela terbuka tepat di atas rak.",
         "langkah": [
           "Tersirat bahwa air hujan tampias lewat jendela terbuka.",
@@ -109,6 +116,7 @@
         "tanya": "Sandi tersembunyi Lupi: Di dalam deretan huruf pada kata 'beRUANG baca' tersembunyi nama seekor hewan. Hewan apakah itu?",
         "opsi": [
           "Elang",
+          "BUKU",
           "Rusa",
           "Beruang"
         ],
@@ -122,11 +130,12 @@
       {
         "tanya": "Dari dua pernyataan di papan kasus, mana yang merupakan FAKTA hasil pengamatan langsung?",
         "opsi": [
-          "Ada serpihan kapur putih di dekat papan tulis",
+          "Semua orang tahu itu salah Edo",
+          "Ada serpihan kapur putih",
           "Pasti Edo yang melakukannya",
-          "Semua orang tahu itu salah Edo"
+          "Ilmu memasak kue tradisional"
         ],
-        "kunci": "Ada serpihan kapur putih di dekat papan tulis",
+        "kunci": "Ada serpihan kapur putih",
         "hint": "Fakta adalah hal yang benar-benar terlihat atau terukur, bukan tebakan.",
         "langkah": [
           "Serpihan kapur dapat dilihat langsung, sedangkan menuduh Edo hanyalah dugaan tanpa bukti.",
@@ -136,9 +145,10 @@
       {
         "tanya": "Teka-teki profesi: Aku menggambar denah bangunan, menghitung skala ruang, dan merancang kota hemat energi. Profesi apakah aku?",
         "opsi": [
-          "Nelayan",
           "Arsitek",
-          "Penyanyi"
+          "Nelayan",
+          "Penyanyi",
+          "Simile"
         ],
         "kunci": "Arsitek",
         "hint": "Hubungkan petunjuk denah, skala, dan rancangan gedung.",
@@ -155,6 +165,7 @@
       {
         "tanya": "Detective Board: The golden key is in one of three boxes (red, blue, green). It is not in the red box, and the blue box is empty. Where is the key?",
         "opsi": [
+          "Where is cold snow?",
           "In the red box",
           "In the blue box",
           "In the green box"
@@ -169,9 +180,10 @@
       {
         "tanya": "Witness Statement: 'I locked the library door at a quarter past nine.' Pukul berapa pintu perpustakaan dikunci?",
         "opsi": [
+          "08:45",
           "09:15",
           "09:45",
-          "08:45"
+          "10:15"
         ],
         "kunci": "09:15",
         "hint": "'A quarter' = 15 menit, 'past' = lewat.",
@@ -183,8 +195,9 @@
       {
         "tanya": "Ruang Sidik Riddle: 'I have cities and rivers, but no houses or water. You use me to find directions.' What am I?",
         "opsi": [
-          "A spoon",
           "A map",
+          "A spoon",
+          "A shoe",
           "A blanket"
         ],
         "kunci": "A map",
@@ -197,11 +210,12 @@
       {
         "tanya": "Read both clues: Budi was clearly in Surabaya at 08:00, when the cookie vanished in Bandung at 08:00. Can Budi be the culprit?",
         "opsi": [
+          "No, because nobody can",
           "Yes, because Surabaya and Bandung are the same room",
           "Yes, because clocks never work",
-          "No, because nobody can be in two distant cities at the exact same time"
+          "The bus arrived at 13:00"
         ],
-        "kunci": "No, because nobody can be in two distant cities at the exact same time",
+        "kunci": "No, because nobody can",
         "hint": "Compare locations and timestamps.",
         "langkah": [
           "A solid alibi rules out a suspect.",
@@ -211,9 +225,10 @@
       {
         "tanya": "Evidence Note: 'This bar has N and S poles and pulls carbon-steel paper clips.' What object is it?",
         "opsi": [
-          "A bar magnet",
+          "A rubber eraser",
+          "Locker A",
           "A wooden ruler",
-          "A rubber eraser"
+          "A bar magnet"
         ],
         "kunci": "A bar magnet",
         "hint": "Think of N (North) and S (South) poles.",
@@ -232,6 +247,7 @@
         "opsi": [
           "Kutub Selatan (S)",
           "Kutub Utara (U)",
+          "Pelangi Malam",
           "Bukan magnet"
         ],
         "kunci": "Kutub Utara (U)",
@@ -244,9 +260,10 @@
       {
         "tanya": "Di Kota Misteri, lampu ruang A mati namun lampu ruang B di sebelah tetap menyala terang dari satu sumber listrik. Bagaimana susunan rangkaiannya?",
         "opsi": [
-          "Rangkaian seri tunggal",
+          "Kabel karet polos",
           "Tanpa kabel penghantar",
-          "Rangkaian paralel"
+          "Rangkaian paralel",
+          "Rangkaian seri tunggal"
         ],
         "kunci": "Rangkaian paralel",
         "hint": "Hanya rangkaian bercabang yang memungkinkan satu lampu tetap menyala saat lampu lain padam.",
@@ -258,11 +275,12 @@
       {
         "tanya": "Koko Detektif menemukan campuran pasir dan garam. Langkah paling tepat untuk memisahkan pasir dari garam adalah apa?",
         "opsi": [
-          "Melarutkan dengan air, menyaring pasirnya, lalu menguapkan air garam",
+          "Meniupnya dengan mulut",
           "Memakai magnet batang",
-          "Meniupnya dengan mulut"
+          "Metamorfosis sempurna",
+          "Melarutkan dengan air"
         ],
-        "kunci": "Melarutkan dengan air, menyaring pasirnya, lalu menguapkan air garam",
+        "kunci": "Melarutkan dengan air",
         "hint": "Garam larut dalam air sedangkan pasir tidak larut.",
         "langkah": [
           "Penyaringan menahan pasir, lalu penguapan mengembalikan kristal garam.",
@@ -272,9 +290,10 @@
       {
         "tanya": "Saat berkas cahaya putih melewati kaca prisma di ruang bukti, terurai warna mejikuhibiniu. Peristiwa penguraian cahaya putih ini disebut apa?",
         "opsi": [
-          "Pembekuan cahaya",
           "Dispersi cahaya",
-          "Konduksi listrik"
+          "Pemantulan baur",
+          "Konduksi listrik",
+          "Pembekuan cahaya"
         ],
         "kunci": "Dispersi cahaya",
         "hint": "Cahaya putih sebenarnya gabungan banyak spektrum warna.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Kasus Ekosistem: Di kebun sekolah, jumlah tikus mendadak melonjak setelah pemangsa alaminya (burung hantu dan ular) menghilang. Mengapa itu terjadi?",
         "opsi": [
+          "Hilangnya pemangsa memutus kendali alami populasi tikus",
           "Tikus berubah menjadi tumbuhan",
-          "Matahari berhenti bersinar",
-          "Hilangnya pemangsa memutus kendali alami populasi tikus dalam rantai makanan"
+          "Burung elang berubah memakan padi",
+          "Matahari berhenti bersinar"
         ],
-        "kunci": "Hilangnya pemangsa memutus kendali alami populasi tikus dalam rantai makanan",
+        "kunci": "Hilangnya pemangsa memutus kendali alami populasi tikus",
         "hint": "Setiap tingkat trofik menjaga keseimbangan populasi organisme lain.",
         "langkah": [
           "Tanpa predator alami, populasi mangsa meningkat tak terkendali.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Brankas Logika: Kamu menemukan kertas anonim berisi tuduhan buruk tanpa bukti terhadap teman sekelas. Apa tindakan berintegritas yang tepat?",
         "opsi": [
-          "Tidak menyebarkannya dan melaporkannya kepada guru agar ditangani bijak",
+          "Tidak menyebarkannya",
           "Memfotonya lalu mengirim ke semua grup chat",
-          "Menempelkannya di pintu kelas"
+          "Menempelkannya di pintu kelas",
+          "Meningkatkan rasa persaudaraan"
         ],
-        "kunci": "Tidak menyebarkannya dan melaporkannya kepada guru agar ditangani bijak",
+        "kunci": "Tidak menyebarkannya",
         "hint": "Menyebarkan tuduhan tanpa bukti merusak nama baik dan menyakiti perasaan orang lain.",
         "langkah": [
           "Melapor ke guru mencegah fitnah menyebar lebih luas.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Saat mempresentasikan hasil kerja kelompok di depan kelas, mengapa kita wajib menyebut kontribusi semua anggota tim secara jujur?",
         "opsi": [
+          "Agar satu orang terlihat paling hebat sendiri",
           "Supaya presentasi selesai tanpa nama",
-          "Menghargai jerih payah setiap anggota dan menjaga keadilan tim",
-          "Agar satu orang terlihat paling hebat sendiri"
+          "Mengeluarkannya dari daftar nama kelompok",
+          "Menghargai jerih payah setiap anggota"
         ],
-        "kunci": "Menghargai jerih payah setiap anggota dan menjaga keadilan tim",
+        "kunci": "Menghargai jerih payah setiap anggota",
         "hint": "Mengakui peran teman mencegah sikap mengambil kredit sepihak.",
         "langkah": [
           "Kejujuran memperkuat rasa percaya dan semangat gotong royong.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Saat rapat menentukan rute kegiatan sekolah, mengapa usulan yang disertai peta dan alasan keselamatan layak dipertimbangkan serius?",
         "opsi": [
-          "Karena suara yang paling keras selalu benar",
           "Agar rapat tidak mendengarkan siapa pun",
-          "Keputusan berbasis data dan keselamatan melindungi seluruh peserta"
+          "Keputusan berbasis data",
+          "Sikap membeda-bedakan daerah",
+          "Karena suara yang paling keras selalu benar"
         ],
-        "kunci": "Keputusan berbasis data dan keselamatan melindungi seluruh peserta",
+        "kunci": "Keputusan berbasis data",
         "hint": "Musyawarah bermutu mengutamakan alasan logis demi kebaikan bersama.",
         "langkah": [
           "Data nyata membantu semua pihak mencapai mufakat adil.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Kasus Keamanan Digital: Sebuah tautan undian asing meminta alamat rumah dan kata sandi akun orang tuamu. Apa tindakan paling aman?",
         "opsi": [
-          "Menutup tautan dan segera memberi tahu orang tua atau guru",
+          "Norma perdagangan internasional",
           "Mengisi semua data agar dapat hadiah",
+          "Menutup tautan",
           "Membagikan tautan ke semua teman"
         ],
-        "kunci": "Menutup tautan dan segera memberi tahu orang tua atau guru",
+        "kunci": "Menutup tautan",
         "hint": "Data pribadi dan kata sandi tidak boleh diberikan ke pihak tidak dikenal.",
         "langkah": [
           "Sikap waspada melindungi keluarga dari penipuan digital.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Saat menjadi juri lomba poster kelas, bagaimana cara menilai karya sahabat sendiri secara adil?",
         "opsi": [
+          "Membeli makanan paling mahal hanya untuk sebagian teman",
+          "Mengurangi nilai peserta lain tanpa pertimbangan bersama",
           "Otomatis memberi nilai tertinggi walau belum selesai",
-          "Menilai berdasarkan kriteria kerapian dan isi pesan, bukan karena kedekatan pertemanan",
-          "Mengurangi nilai peserta lain tanpa alasan"
+          "Menilai berdasarkan kriteria kerapian dan isi pesan"
         ],
-        "kunci": "Menilai berdasarkan kriteria kerapian dan isi pesan, bukan karena kedekatan pertemanan",
+        "kunci": "Menilai berdasarkan kriteria kerapian dan isi pesan",
         "hint": "Keadilan berarti menerapkan standar yang sama bagi semua peserta.",
         "langkah": [
           "Penilaian objektif menjaga kepercayaan seluruh kelas.",

@@ -5,9 +5,10 @@
       {
         "tanya": "Di Menara Dentang, lonceng kecil berdentang tiap 15 menit dan lonceng besar tiap 20 menit. Jika pukul 10.00 berdentang bersama, pukul berapakah keduanya berdentang bersama berikutnya?",
         "opsi": [
-          "10.35",
+          "11.10",
           "11.00",
-          "10.45"
+          "10.45",
+          "10.35"
         ],
         "kunci": "11.00",
         "hint": "Cari KPK dari 15 dan 20 (dalam menit), lalu ubah ke jam.",
@@ -17,11 +18,12 @@
         ]
       },
       {
-        "tanya": "Karpet beludru di aula kerajaan berbentuk persegi panjang dengan luas 96 m2 dan lebar 8 meter. Berapa meter keliling karpet tersebut?",
+        "tanya": "Karpet beludru di aula kerajaan berbentuk persegi panjang dengan luas 96 m² dan lebar 8 meter. Berapa meter keliling karpet tersebut?",
         "opsi": [
-          "48 meter",
           "20 meter",
-          "40 meter"
+          "40 meter",
+          "48 meter",
+          "56 meter"
         ],
         "kunci": "40 meter",
         "hint": "Cari panjangnya dulu (96 : 8), baru hitung keliling = 2 x (panjang + lebar).",
@@ -33,9 +35,10 @@
       {
         "tanya": "Koki istana menyiapkan 36 kue sus dan 54 kue lapis untuk dibungkus sama rata ke dalam bingkisan tamu. Berapa jumlah bingkisan paling banyak yang bisa dibuat?",
         "opsi": [
-          "18 bingkisan",
+          "6 bingkisan",
           "9 bingkisan",
-          "6 bingkisan"
+          "18 bingkisan",
+          "21 bingkisan"
         ],
         "kunci": "18 bingkisan",
         "hint": "Cari faktor persekutuan terbesar (FPB) dari 36 dan 54.",
@@ -48,8 +51,9 @@
         "tanya": "Dari 100 undangan pesta kerajaan, sebanyak 7/10 bagian telah dikonfirmasi hadir. Berapa banyak tamu yang sudah mengonfirmasi hadir?",
         "opsi": [
           "7 tamu",
+          "30 tamu",
           "70 tamu",
-          "30 tamu"
+          "93 tamu"
         ],
         "kunci": "70 tamu",
         "hint": "Hitung 7/10 x 100 dengan membagi 100 oleh 10 dulu lalu kali 7.",
@@ -61,9 +65,10 @@
       {
         "tanya": "Jam Menara Dentang menunjukkan pukul 04.00 tepat. Berapa derajat besar sudut tumpul yang dibentuk oleh kedua jarum jam?",
         "opsi": [
-          "150 derajat",
           "90 derajat",
-          "120 derajat"
+          "120 derajat",
+          "150 derajat",
+          "180 derajat"
         ],
         "kunci": "120 derajat",
         "hint": "Setiap selisih 1 jam = 30 derajat; dari angka 12 ke angka 4 ada 4 bagian.",
@@ -80,11 +85,12 @@
       {
         "tanya": "Di Teater Beludru, tokoh boneka Lumi digambarkan cermat dan sabar menghadapi masalah, sedangkan tokoh Gagak suka terburu-buru tanpa berpikir. Unsur cerita yang menggambarkan sifat tokoh itu disebut apa?",
         "opsi": [
-          "Penokohan (watak)",
+          "Daftar isi",
           "Judul cerita",
-          "Daftar isi"
+          "Penokohan",
+          "Pensabar"
         ],
-        "kunci": "Penokohan (watak)",
+        "kunci": "Penokohan",
         "hint": "Unsur intrinsik cerita yang menunjukkan karakter atau sifat para tokohnya.",
         "langkah": [
           "Penokohan menggambarkan sifat dan watak setiap tokoh dalam cerita.",
@@ -94,9 +100,10 @@
       {
         "tanya": "Bacalah naskah panggung boneka: 'Penjaga istana mengunci gerbang perak sebelum matahari tenggelam.' Kata 'mengunci' berasal dari kata dasar apa?",
         "opsi": [
-          "Gunci",
+          "Sebab-akibat",
           "Kunci",
-          "Unci"
+          "Unci",
+          "Gunci"
         ],
         "kunci": "Kunci",
         "hint": "Huruf 'k' diikuti vokal 'u' luluh ketika diberi awalan me-.",
@@ -108,6 +115,7 @@
       {
         "tanya": "Manakah kalimat naskah teater yang menggunakan tanda petik ganda untuk kalimat langsung secara tepat?",
         "opsi": [
+          "Dokter Koko berkata \"tidurlah delapan jam setiap malam\"",
           "\"Lumi berseru,\" Mari kita cari petunjuk di tepi Danau Cermin!",
           "Lumi berseru, Mari kita cari petunjuk di tepi Danau Cermin!",
           "Lumi berseru, \"Mari kita cari petunjuk di tepi Danau Cermin!\""
@@ -123,8 +131,9 @@
         "tanya": "Bacalah penggalan drama: 'Panggung teater itu sunyi senyap sebelum musik seruling menyapa telinga penonton.' Kata 'menyapa telinga' merupakan contoh majas apa?",
         "opsi": [
           "Personifikasi",
-          "Antitesis",
-          "Metafora"
+          "Metafora",
+          "Hiperbola",
+          "Antitesis"
         ],
         "kunci": "Personifikasi",
         "hint": "Musik seruling diperlakukan seolah manusia yang bisa menyapa.",
@@ -136,9 +145,10 @@
       {
         "tanya": "Pada cerita Teater Beludru, kesatria muda memilih mengembalikan mahkota emas yang ditemukannya di hutan daripada menyembunyikannya. Amanat tersirat cerita itu adalah apa?",
         "opsi": [
-          "Hutan kerajaan sangat gelap di malam hari",
+          "Mahkota emas terbuat dari logam berat",
           "Kejujuran lebih berharga daripada harta benda",
-          "Mahkota emas terbuat dari logam berat"
+          "Hutan kerajaan sangat gelap di malam hari",
+          "Pembaca daftar hadir penonton"
         ],
         "kunci": "Kejujuran lebih berharga daripada harta benda",
         "hint": "Amanat tersirat adalah pelajaran moral yang kita simpulkan dari tindakan tokoh.",
@@ -155,9 +165,10 @@
       {
         "tanya": "At Dragon Gate, the guard tests Koko: 'The silver tower is taller than the gate, and the dragon tower is the tallest of all.' Which tower is the highest?",
         "opsi": [
+          "The dragon tower",
           "The gate",
-          "The silver tower",
-          "The dragon tower"
+          "An airplane",
+          "The silver tower"
         ],
         "kunci": "The dragon tower",
         "hint": "Perhatikan bentuk superlatif '-est' ('the tallest of all' = paling tinggi dari semuanya).",
@@ -169,8 +180,9 @@
       {
         "tanya": "Read the palace invitation: 'The puppet show begins at a quarter past seven in the evening.' Pukul berapakah pertunjukan boneka dimulai?",
         "opsi": [
-          "19.15",
+          "20.15",
           "19.45",
+          "19.15",
           "07.30"
         ],
         "kunci": "19.15",
@@ -183,9 +195,10 @@
       {
         "tanya": "Complete the royal guard's description: 'The musicians ... playing soft flutes in the velvet theater now.'",
         "opsi": [
-          "is",
           "are",
-          "does"
+          "was",
+          "does",
+          "is"
         ],
         "kunci": "are",
         "hint": "Subjeknya jamak ('The musicians') dan kegiatan sedang berlangsung ('playing ... now').",
@@ -199,6 +212,7 @@
         "opsi": [
           "Warm",
           "Quick",
+          "Colder",
           "Quiet"
         ],
         "kunci": "Quiet",
@@ -211,11 +225,12 @@
       {
         "tanya": "Choose the polite English question to ask the guard for directions to the Round Table hall.",
         "opsi": [
-          "Excuse me, could you tell me the way to the Round Table hall?",
+          "Where is cold snow?",
+          "Why is the table round?",
           "Show me the hall right now!",
-          "Why is the table round?"
+          "Excuse me, could you tell me the way"
         ],
-        "kunci": "Excuse me, could you tell me the way to the Round Table hall?",
+        "kunci": "Excuse me, could you tell me the way",
         "hint": "Awali dengan 'Excuse me' dan gunakan 'could you...' agar sopan.",
         "langkah": [
           "'Excuse me, could you tell me the way to...?' adalah ungkapan baku menanyakan arah secara santun.",
@@ -230,11 +245,12 @@
       {
         "tanya": "Di Danau Cermin, pantulan bulan tampak utuh saat air diam dan menjadi kabur saat air bergelombang. Apa nama kedua jenis pemantulan cahaya tersebut berturut-turut?",
         "opsi": [
-          "Pembiasan dan penguapan",
-          "Pemantulan teratur dan pemantulan baur (difus)",
-          "Konduksi dan radiasi"
+          "Pemantulan teratur",
+          "Konduksi dan radiasi",
+          "Fotosintesis bulan",
+          "Pembiasan dan penguapan"
         ],
-        "kunci": "Pemantulan teratur dan pemantulan baur (difus)",
+        "kunci": "Pemantulan teratur",
         "hint": "Permukaan rata menghasilkan pantulan teratur, sedangkan permukaan bergelombang menyebarkan pantulan.",
         "langkah": [
           "Permukaan air tenang dan cermin datar menghasilkan pemantulan teratur (bayangan jelas).",
@@ -246,7 +262,8 @@
         "opsi": [
           "Kaca buram",
           "Cermin datar tipis",
-          "Cermin cembung"
+          "Cermin cembung",
+          "Menjadi nol"
         ],
         "kunci": "Cermin cembung",
         "hint": "Sifat bayangannya maya, tegak, dan diperkecil sehingga area tangkapan pandangnya luas.",
@@ -258,9 +275,10 @@
       {
         "tanya": "Koko melihat dasar kolam dangkal Danau Cermin tampak lebih dangkal daripada kedalaman aslinya. Sifat cahaya apakah yang menyebabkan kesan optik itu?",
         "opsi": [
+          "Karena air laut berubah jadi tinta hitam",
+          "Cahaya berhenti bergerak di air",
           "Pembiasan cahaya saat berpindah antara air dan udara",
-          "Penguraian warna pelangi",
-          "Cahaya berhenti bergerak di air"
+          "Penguraian warna pelangi"
         ],
         "kunci": "Pembiasan cahaya saat berpindah antara air dan udara",
         "hint": "Sifat cahaya yang sama yang membuat pensil di gelas air tampak bengkok.",
@@ -272,11 +290,12 @@
       {
         "tanya": "Pemusik istana memainkan gitar petik dan seruling tiup. Apa perbedaan sumber getaran bunyi pada kedua alat musik itu?",
         "opsi": [
+          "Gitar menghasilkan bunyi",
+          "Pendek terbuat dari plastik",
           "Keduanya menghasilkan bunyi dari getaran air",
-          "Gitar menghasilkan bunyi dari getaran senar, sedangkan seruling dari getaran kolom udara",
           "Gitar ditiup dan seruling dipukul"
         ],
-        "kunci": "Gitar menghasilkan bunyi dari getaran senar, sedangkan seruling dari getaran kolom udara",
+        "kunci": "Gitar menghasilkan bunyi",
         "hint": "Perhatikan bagian yang bergetar saat gitar dipetik dibandingkan saat seruling ditiup.",
         "langkah": [
           "Alat musik dawai (gitar) berbunyi karena senar bergetar.",
@@ -286,11 +305,12 @@
       {
         "tanya": "Pada pertunjukan wayang atau boneka bayangan di Teater Beludru, cahaya lampu membentuk bayangan tajam di layar. Sifat benda boneka apakah yang diperlukan agar bayangan tampak gelap tegas?",
         "opsi": [
-          "Gas tidak berwarna",
           "Benda bening transparan",
-          "Benda gelap (tidak tembus cahaya)"
+          "Benda gelap",
+          "Gas tidak berwarna",
+          "Garam berlebihan"
         ],
-        "kunci": "Benda gelap (tidak tembus cahaya)",
+        "kunci": "Benda gelap",
         "hint": "Kaca bening meneruskan cahaya sehingga tidak membentuk bayangan pekat.",
         "langkah": [
           "Benda gelap (opak) seperti kulit atau karton tebal menghalangi seluruh berkas cahaya.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Di Meja Bundar, para tamu sepakat memilih susunan acara dengan mufakat. Apa arti istilah 'mufakat' dalam sila keempat Pancasila?",
         "opsi": [
-          "Kesepakatan bersama yang dicapai melalui musyawarah secara sukarela",
+          "Memaksakan usul pribadi sampai semua setuju",
+          "Kesepakatan bersama yang dicapai",
           "Keputusan sepihak dari orang paling kuat",
           "Pertengkaran pendapat tanpa akhir"
         ],
-        "kunci": "Kesepakatan bersama yang dicapai melalui musyawarah secara sukarela",
+        "kunci": "Kesepakatan bersama yang dicapai",
         "hint": "Mufakat adalah tujuan utama bermusyawarah.",
         "langkah": [
           "Musyawarah untuk mufakat mengutamakan kesepahaman bersama dibanding sekadar menang-kalah.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Indonesia memiliki banyak kerajaan bersejarah seperti Kutai, Sriwijaya, Majapahit, Samudra Pasai, hingga Mataram yang mewariskan situs sejarah. Apa peran siswa kelas 4 dalam menghargai peninggalan sejarah tersebut?",
         "opsi": [
+          "Mempelajari kisah teladannya",
+          "Mencoret batu candi sebagai tanda kunjungan",
           "Menganggap sejarah masa lalu tidak ada gunanya",
-          "Mempelajari kisah teladannya dan ikut menjaga kelestarian situs sejarah saat berkunjung",
-          "Mencoret batu candi sebagai tanda kunjungan"
+          "Menjajah negara-negara tetangga"
         ],
-        "kunci": "Mempelajari kisah teladannya dan ikut menjaga kelestarian situs sejarah saat berkunjung",
+        "kunci": "Mempelajari kisah teladannya",
         "hint": "Peninggalan sejarah adalah bukti peradaban luhur bangsa kita.",
         "langkah": [
           "Menghargai sejarah menumbuhkan rasa bangga dan cinta tanah air.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Semboyan 'Bhinneka Tunggal Ika' diambil dari kitab Sutasoma karya Mpu Tantular pada masa Kerajaan Majapahit. Apa pesan utama semboyan tersebut bagi kehidupan berbangsa hari ini?",
         "opsi": [
-          "Hanya satu budaya yang boleh ditampilkan di sekolah",
           "Semua daerah harus menghapus bahasa daerahnya",
-          "Meski berbeda suku, agama, bahasa, dan budaya, seluruh rakyat Indonesia tetap satu kesatuan bangsa"
+          "Hanya satu budaya yang boleh ditampilkan di sekolah",
+          "Menyerah begitu menemui hambatan pertama",
+          "Meski berbeda suku, agama, bahasa"
         ],
-        "kunci": "Meski berbeda suku, agama, bahasa, dan budaya, seluruh rakyat Indonesia tetap satu kesatuan bangsa",
+        "kunci": "Meski berbeda suku, agama, bahasa",
         "hint": "Semboyan ini tertera pada pita yang dicengkeram Garuda Pancasila.",
         "langkah": [
           "Keberagaman adalah anugerah yang justru memperkaya kekuatan bangsa.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Dalam musyawarah pemilihan acara pentas seni sekolah, kelompok kecil mengajukan ide pentas musik daerah yang belum populer. Bagaimana sikap demokratis ketua rapat?",
         "opsi": [
-          "Tetap mencatat dan membahas ide kelompok kecil secara setara dengan ide kelompok besar",
+          "Tetap mencatat dan membahas ide kelompok kecil",
           "Langsung mencoret ide mereka karena anggotanya sedikit",
-          "Menertawakan ide musik daerah di depan rapat"
+          "Menertawakan ide musik daerah di depan rapat",
+          "Mengkritik keras tanpa mau ikut membantu apa pun"
         ],
-        "kunci": "Tetap mencatat dan membahas ide kelompok kecil secara setara dengan ide kelompok besar",
+        "kunci": "Tetap mencatat dan membahas ide kelompok kecil",
         "hint": "Demokrasi Pancasila menjamin suara minoritas tetap dihargai dan didengarkan.",
         "langkah": [
           "Setiap peserta musyawarah memiliki hak bicara dan penghargaan yang sama.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Ketika menghadiri acara adat atau perayaan hari besar agama teman yang berbeda keyakinan, sikap toleransi yang tepat adalah apa?",
         "opsi": [
+          "Mengejek tradisi yang berbeda dari kebiasaan kita",
           "Mengganggu jalannya acara dengan suara bising",
-          "Menghormati pelaksanaan acara mereka dengan tertib dan menjaga kerukunan bertetangga",
-          "Mengejek tradisi yang berbeda dari kebiasaan kita"
+          "Menghormati pelaksanaan acara mereka",
+          "Menganggap budaya daerah lain kurang menarik"
         ],
-        "kunci": "Menghormati pelaksanaan acara mereka dengan tertib dan menjaga kerukunan bertetangga",
+        "kunci": "Menghormati pelaksanaan acara mereka",
         "hint": "Toleransi adalah menghormati perbedaan tanpa merendahkan siapa pun.",
         "langkah": [
           "Saling menghormati antarumat beragama dan antarsuku mengamalkan sila pertama dan ketiga.",

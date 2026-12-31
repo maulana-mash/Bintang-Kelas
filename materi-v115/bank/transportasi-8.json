@@ -5,9 +5,10 @@
       {
         "tanya": "Kereta api berangkat dari Stasiun A ke arah timur sejauh 16 km lalu berbelok tegak lurus ke selatan sejauh 12 km menuju Stasiun B. Berapa km jarak lurus Stasiun A ke B?",
         "opsi": [
-          "18 km",
+          "30 km",
           "28 km",
-          "20 km"
+          "20 km",
+          "18 km"
         ],
         "kunci": "20 km",
         "hint": "Gunakan teorema Pythagoras: akar(16^2 + 12^2) = akar(256 + 144).",
@@ -19,9 +20,10 @@
       {
         "tanya": "Tarif taksi listrik Bandara Awan mengikuti fungsi linear T(x) = 4.000x + 8.000 (x = jarak dalam km). Jika Koko membayar Rp48.000, berapa kilometer jarak yang ditempuh?",
         "opsi": [
+          "8 km",
           "10 km",
           "12 km",
-          "8 km"
+          "14 km"
         ],
         "kunci": "10 km",
         "hint": "Selesaikan 4.000x + 8.000 = 48.000.",
@@ -34,8 +36,9 @@
         "tanya": "Gradien garis rel lurus dengan persamaan 3x - 2y + 12 = 0 adalah berapa?",
         "opsi": [
           "-3/2",
+          "2/3",
           "3/2",
-          "2/3"
+          "4/2"
         ],
         "kunci": "3/2",
         "hint": "Ubah menjadi bentuk y = mx + c: 2y = 3x + 12, lalu bagi 2 semua sukunya.",
@@ -47,8 +50,9 @@
       {
         "tanya": "Di parkiran stasiun terdapat 25 kendaraan terdiri atas sepeda motor (2 roda) dan mobil (4 roda). Jika jumlah seluruh roda 70 buah, berapa banyak mobil di parkiran itu?",
         "opsi": [
-          "12 mobil",
+          "17 mobil",
           "15 mobil",
+          "12 mobil",
           "10 mobil"
         ],
         "kunci": "10 mobil",
@@ -61,9 +65,10 @@
       {
         "tanya": "Dalam 100 perjalanan kereta komuter, tercatat 92 kali tiba tepat waktu. Berapa peluang empirik kereta tersebut tiba tepat waktu?",
         "opsi": [
-          "0,92",
           "0,08",
-          "0,82"
+          "0,45",
+          "0,82",
+          "0,92"
         ],
         "kunci": "0,92",
         "hint": "Peluang empirik = frekuensi kejadian dibagi banyak percobaan (92 : 100).",
@@ -80,11 +85,12 @@
       {
         "tanya": "Di Halte Pelangi terpasang iklan layanan masyarakat: 'Satu Bus Menggantikan 30 Mobil Pribadi. Naik Angkutan Umum, Hirup Udara Lebih Bersih!' Mengapa data angka '30 mobil' dicantumkan pada iklan itu?",
         "opsi": [
-          "Agar orang membeli 30 mobil",
-          "Memperkuat daya persuasi iklan dengan perbandingan faktual yang mudah dibayangkan pembaca",
-          "Mengurangi jumlah penumpang bus"
+          "Memperkuat daya persuasi iklan",
+          "Mengurangi jumlah penumpang bus",
+          "Mengganti nama merek dagang",
+          "Agar orang membeli 30 mobil"
         ],
-        "kunci": "Memperkuat daya persuasi iklan dengan perbandingan faktual yang mudah dibayangkan pembaca",
+        "kunci": "Memperkuat daya persuasi iklan",
         "hint": "Angka konkret memperlihatkan dampak nyata pengurangan kemacetan dan emisi asap.",
         "langkah": [
           "Iklan layanan masyarakat yang didukung data ringkas jauh lebih meyakinkan masyarakat.",
@@ -95,8 +101,9 @@
         "tanya": "Bacalah kalimat artikel ilmiah populer: 'Kereta maglev melayang di atas rel seperti keping hoki udara di atas meja permainan sehingga meluncur mulus tanpa gesekan roda.' Teknik penjelasan apakah yang dipakai?",
         "opsi": [
           "Daftar bibliografi",
-          "Teks surat izin",
-          "Analogi benda sehari-hari"
+          "Kalimat seru dongeng",
+          "Analogi benda sehari-hari",
+          "Teks surat izin"
         ],
         "kunci": "Analogi benda sehari-hari",
         "hint": "Membandingkan levitasi magnetik kereta dengan meja permainan air hockey agar mudah dibayangkan.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Pada pidato kampanye keselamatan bersepeda ke sekolah, Koko mengimbau teman-temannya memakai helm sepeda dan lampu reflektor saat sore. Agar pidato menyentuh emosi positif pendengar, kalimat mana yang paling tepat?",
         "opsi": [
-          "Orang tua kita selalu menanti kepulangan kita dengan selamat di rumah setiap sore.",
+          "Mengetahui kadar gula darah maka laboratorium memeriksa.",
+          "Sepeda memiliki dua roda dan satu rantai.",
           "Harga helm sepeda bermacam-macam di toko.",
-          "Sepeda memiliki dua roda dan satu rantai."
+          "Orang tua kita selalu menanti kepulangan kita."
         ],
-        "kunci": "Orang tua kita selalu menanti kepulangan kita dengan selamat di rumah setiap sore.",
+        "kunci": "Orang tua kita selalu menanti kepulangan kita.",
         "hint": "Pendekatan emosi menyentuh rasa kasih sayang kepada keluarga agar siswa lebih berhati-hati di jalan.",
         "langkah": [
           "Mengingat kasih sayang keluarga menumbuhkan kesadaran keselamatan dari dalam hati.",
@@ -123,10 +131,11 @@
         "tanya": "Dalam teks ulasan aplikasi jadwal kereta dan bus kota, penulis menulis: 'Aplikasi ini akurat menampilkan waktu tiba secara langsung, namun membutuhkan fitur mode peta luring saat sinyal lemah.' Makna saran itu adalah apa?",
         "opsi": [
           "Penolakan total terhadap aplikasi transportasi",
-          "Masukan konstruktif agar aplikasi tetap berguna meski pengguna sedang tidak punya sinyal internet",
-          "Ajakan menghapus seluruh jadwal bus"
+          "Masukan konstruktif",
+          "Ajakan menghapus seluruh jadwal bus",
+          "Menghapus bagian evaluasi"
         ],
-        "kunci": "Masukan konstruktif agar aplikasi tetap berguna meski pengguna sedang tidak punya sinyal internet",
+        "kunci": "Masukan konstruktif",
         "hint": "Ulasan kritis yang baik menawarkan solusi perbaikan nyata.",
         "langkah": [
           "Mode luring (offline) sangat membantu penumpang saat berada di stasiun bawah tanah atau daerah terpencil.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Manakah kalimat berikut pada laporan observasi Terminal Feri Jingga yang sepenuhnya objektif tanpa opini pribadi?",
         "opsi": [
+          "Denyut nadi berolahraga sangat cepat karena sepatunya mahal.",
           "Menurutku warna kursi di ruang tunggu terlalu mencolok.",
-          "Ruang tunggu Terminal Feri Jingga adalah tempat paling menawan di seluruh pulau.",
-          "Terminal Feri Jingga memiliki empat dermaga sandar dan ruang tunggu berkapasitas 300 penumpang."
+          "Terminal Feri Jingga memiliki empat dermaga sandar.",
+          "Ruang tunggu Terminal Feri Jingga adalah tempat paling menawan di seluruh pulau."
         ],
-        "kunci": "Terminal Feri Jingga memiliki empat dermaga sandar dan ruang tunggu berkapasitas 300 penumpang.",
+        "kunci": "Terminal Feri Jingga memiliki empat dermaga sandar.",
         "hint": "Cari kalimat yang hanya berisi data jumlah dan kapasitas nyata yang dapat diperiksa siapa saja.",
         "langkah": [
           "Jumlah 4 dermaga dan kapasitas 300 orang adalah fakta objektif.",
@@ -155,11 +165,12 @@
       {
         "tanya": "Read Koko's travel recount at Cloud Airport: 'Last holiday, our family flew to Yogyakarta. First, we checked in our bags, then we waited at Gate 4 until boarding began.' What happened right after checking in their bags?",
         "opsi": [
-          "They waited at Gate 4 until boarding began",
+          "The battery disappeared",
+          "They boarded a ferry boat",
           "They returned home immediately",
-          "They boarded a ferry boat"
+          "They waited"
         ],
-        "kunci": "They waited at Gate 4 until boarding began",
+        "kunci": "They waited",
         "hint": "Ikuti penanda urutan waktu 'then' (kemudian) pada kalimat kedua.",
         "langkah": [
           "Check in = mendaftar masuk bagasi/tiket, boarding = naik ke pesawat.",
@@ -169,11 +180,12 @@
       {
         "tanya": "A friend asks, 'Do you think electric trains are better than diesel trains?' Choose the strongest English opinion with a reason.",
         "opsi": [
+          "Yes, I think electric trains are better.",
           "Yes, I rode a bicycle yesterday.",
-          "Yes, I think electric trains are better because they are quieter and produce no exhaust smoke.",
-          "The train station opens at 05.00."
+          "The train station opens at 05.00.",
+          "No, I painted the wall blue yesterday."
         ],
-        "kunci": "Yes, I think electric trains are better because they are quieter and produce no exhaust smoke.",
+        "kunci": "Yes, I think electric trains are better.",
         "hint": "Gabungkan ungkapan opini ('I think...') dengan alasan comparative ('quieter' dan 'no exhaust smoke').",
         "langkah": [
           "Exhaust smoke = asap knalpot, quieter = lebih senyap.",
@@ -183,6 +195,7 @@
       {
         "tanya": "Read the train announcement: 'Attention passengers on Platform 2. The Express Train to Malang will depart in five minutes. Please stand behind the yellow line.' What must passengers on Platform 2 do?",
         "opsi": [
+          "Close the school gate early",
           "Move to Platform 9",
           "Jump onto the tracks",
           "Stand behind the yellow safety line"
@@ -197,9 +210,10 @@
       {
         "tanya": "Complete the road safety obligation: 'Cyclists ... use hand signals before turning left or right on busy streets.'",
         "opsi": [
+          "were",
+          "has to",
           "should",
-          "must not",
-          "were"
+          "must not"
         ],
         "kunci": "should",
         "hint": "Anjuran keselamatan penting agar pengendara lain tahu arah belokan pesepeda.",
@@ -211,9 +225,10 @@
       {
         "tanya": "Complete the past continuous sentence: 'While the orange ferry ... the strait, passengers watched the sunset from the upper deck.'",
         "opsi": [
-          "were crossing",
           "was crossing",
-          "crosses"
+          "was singing",
+          "crosses",
+          "were crossing"
         ],
         "kunci": "was crossing",
         "hint": "Subjek tunggal ('the orange ferry') pada Past Continuous Tense memakai 'was + V-ing'.",
@@ -230,11 +245,12 @@
       {
         "tanya": "Di Peron Uap, kereta bermassa 20.000 kg melaju konstan dengan kecepatan 10 m/s. Berapa Joule energi kinetik kereta tersebut?",
         "opsi": [
-          "2.000.000 J",
           "200.000 J",
-          "1.000.000 J (1 MJ)"
+          "1.000.000 J",
+          "2.000.000 J",
+          "2.800.000 J"
         ],
-        "kunci": "1.000.000 J (1 MJ)",
+        "kunci": "1.000.000 J",
         "hint": "Gunakan rumus Ek = 1/2 x m x v^2 = 1/2 x 20.000 x 10^2.",
         "langkah": [
           "1/2 x 20.000 = 10.000 dan 10^2 = 100.",
@@ -244,11 +260,12 @@
       {
         "tanya": "Jalan pegunungan menuju bandara dataran tinggi dibuat berkelok-kelok melandai daripada menanjak lurus curam. Prinsip pesawat sederhana apakah yang dimanfaatkan jalan berkelok itu?",
         "opsi": [
-          "Bidang miring (memperpanjang lintasan agar gaya dorong mesin lebih ringan)",
           "Katrol tetap",
-          "Tuas jenis ketiga"
+          "Tuas jenis ketiga",
+          "Roda berporos",
+          "Bidang miring"
         ],
-        "kunci": "Bidang miring (memperpanjang lintasan agar gaya dorong mesin lebih ringan)",
+        "kunci": "Bidang miring",
         "hint": "Semakin landai dan panjang jalan miring, semakin kecil gaya yang dibutuhkan kendaraan untuk naik.",
         "langkah": [
           "Bidang miring menukar jarak lebih panjang dengan gaya tanjakan lebih kecil (KM = s / h).",
@@ -258,8 +275,9 @@
       {
         "tanya": "Pada kaca spion bus dan tikungan tajam jalan raya dipasang cermin cembung. Sifat bayangan yang selalu dibentuk oleh cermin cembung adalah apa?",
         "opsi": [
-          "Nyata, terbalik, dan diperbesar",
           "Maya, tegak, dan diperkecil",
+          "Kaca berubah menjadi cairan es",
+          "Nyata, terbalik, dan diperbesar",
           "Nyata, tegak, dan sama besar"
         ],
         "kunci": "Maya, tegak, dan diperkecil",
@@ -274,7 +292,8 @@
         "opsi": [
           "Pembuluh arteri",
           "Koklea",
-          "Saluran Eustachius"
+          "Saluran Eustachius",
+          "Konduksi logam"
         ],
         "kunci": "Saluran Eustachius",
         "hint": "Menghubungkan rongga telinga tengah dengan rongga faring (tenggorokan bagian belakang).",
@@ -286,11 +305,12 @@
       {
         "tanya": "Saat terjadi gempa bumi ketika kita sedang berada di dalam mobil di jalan raya yang aman, tindakan mitigasi keselamatan yang paling tepat adalah apa?",
         "opsi": [
-          "Menepi dan berhenti pelan di tempat terbuka jauh dari jembatan, pohon besar, serta tiang listrik",
           "Memacu kendaraan sekencang-kencangnya melewati jembatan goyang",
-          "Berhenti tepat di bawah jembatan layang"
+          "Berhenti tepat di bawah jembatan layang",
+          "Membuka lebar semua jendela rumah",
+          "Menepi dan berhenti pelan di tempat terbuka jauh dari jembatan"
         ],
-        "kunci": "Menepi dan berhenti pelan di tempat terbuka jauh dari jembatan, pohon besar, serta tiang listrik",
+        "kunci": "Menepi dan berhenti pelan di tempat terbuka jauh dari jembatan",
         "hint": "Hindari struktur tinggi yang berisiko runtuh menimpa kendaraan saat tanah berguncang.",
         "langkah": [
           "Tetap di dalam mobil di area terbuka sambil menyalakan rem parkir hingga guncangan berhenti.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Peraturan tentang pembatasan kecepatan, marka jalan, dan kelayakan angkutan umum di Indonesia diatur dalam UU No. 22 Tahun 2009 tentang Lalu Lintas dan Angkutan Jalan. Mengapa setiap pengguna jalan wajib mematuhi UU tersebut?",
         "opsi": [
-          "Karena hanya berlaku untuk mobil berwarna merah",
-          "Mengikat secara hukum demi melindungi keselamatan nyawa dan kelancaran mobilitas warga",
-          "Karena tidak memiliki sanksi hukum"
+          "Mengikat secara hukum",
+          "Karena tidak memiliki sanksi hukum",
+          "Asas kekuatan fisik",
+          "Karena hanya berlaku untuk mobil berwarna merah"
         ],
-        "kunci": "Mengikat secara hukum demi melindungi keselamatan nyawa dan kelancaran mobilitas warga",
+        "kunci": "Mengikat secara hukum",
         "hint": "Kesadaran menaati peraturan perundang-undangan nasional menyelamatkan banyak jiwa di jalan raya.",
         "langkah": [
           "Kepatuhan hukum lalu lintas adalah indikator penting kedisiplinan suatu bangsa.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Dalam sejarah Sumpah Pemuda 1928, para pemuda dari Sumatra, Jawa, Sulawesi, hingga Maluku menempuh perjalanan kapal laut berhari-hari menuju Batavia demi bersatu di Kongres Pemuda II. Nilai apakah yang tercermin?",
         "opsi": [
+          "Mempertahankan perpecahan antarpulau",
           "Kepentingan golongan sendiri",
           "Kemudahan perjalanan wisata biasa",
-          "Pengorbanan, kegigihan, dan tekad kuat melampaui jarak geografis demi persatuan Indonesia"
+          "Pengorbanan, kegigihan"
         ],
-        "kunci": "Pengorbanan, kegigihan, dan tekad kuat melampaui jarak geografis demi persatuan Indonesia",
+        "kunci": "Pengorbanan, kegigihan",
         "hint": "Keterbatasan transportasi zaman dulu tidak menghalangi tekad persatuan para pemuda.",
         "langkah": [
           "Dengan transportasi dan komunikasi serba cepat hari ini, seharusnya persatuan kita jauh lebih kokoh.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Pemerintah kota menerbitkan Peraturan Daerah (Perda) tentang jalur khusus sepeda dan larangan parkir di trotoar. Jika Perda tersebut berjalan baik, hak warga negara apakah yang terlindungi?",
         "opsi": [
-          "Hak atas keamanan dan kenyamanan pejalan kaki serta pesepeda di ruang publik",
+          "Keuntungan parkir liar",
+          "Hak atas keamanan",
           "Hak memarkir mobil di atas trotoar",
           "Hak mengabaikan lampu lalu lintas"
         ],
-        "kunci": "Hak atas keamanan dan kenyamanan pejalan kaki serta pesepeda di ruang publik",
+        "kunci": "Hak atas keamanan",
         "hint": "Perda menjabarkan perlindungan hak warga secara nyata di tingkat kota/kabupaten.",
         "langkah": [
           "Pejalan kaki dan pesepeda adalah pengguna jalan rentan yang wajib dilindungi.",
@@ -348,10 +371,11 @@
         "tanya": "Di Feri Jingga, antrean kendaraan dan penumpang diatur berdasarkan urutan kedatangan serta prioritas darurat (ambulans). Prinsip Pancasila apa yang diwujudkan oleh tata kelola pelabuhan yang tertib dan bebas pungli?",
         "opsi": [
           "Pilih kasih kepada kenalan petugas",
-          "Keadilan sosial, supremasi hukum, dan integritas pelayanan publik",
+          "Alat memaksakan pendapat pribadi",
+          "Keadilan sosial, supremasi hukum",
           "Ketidaktertiban antrean"
         ],
-        "kunci": "Keadilan sosial, supremasi hukum, dan integritas pelayanan publik",
+        "kunci": "Keadilan sosial, supremasi hukum",
         "hint": "Layanan transportasi yang jujur tanpa pungutan liar mencerminkan pemerintahan bersih.",
         "langkah": [
           "Pelayanan transparan dan adil meningkatkan kepercayaan masyarakat terhadap negara.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Di era globalisasi, pelajar Indonesia dapat mengikuti program pertukaran pelajar antarkota hingga antarnegara dengan transportasi modern. Sikap menjaga komitmen kebangsaan saat berada di luar daerah atau luar negeri adalah apa?",
         "opsi": [
+          "Mengejek gerakan relawan lingkungan",
+          "Menjaga nama baik bangsa",
           "Melanggar aturan tempat yang dikunjungi",
-          "Melupakan identitas asal Indonesia",
-          "Menjaga nama baik bangsa, bersikap santun, taat aturan, dan bangga mengenalkan budaya Indonesia"
+          "Melupakan identitas asal Indonesia"
         ],
-        "kunci": "Menjaga nama baik bangsa, bersikap santun, taat aturan, dan bangga mengenalkan budaya Indonesia",
+        "kunci": "Menjaga nama baik bangsa",
         "hint": "Setiap warga Indonesia yang bepergian adalah duta citra baik bangsanya.",
         "langkah": [
           "Keramahan, kedisiplinan, dan kecintaan pada budaya Nusantara membuat Indonesia dihormati di mana saja.",

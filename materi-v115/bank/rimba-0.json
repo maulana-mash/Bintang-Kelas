@@ -6,8 +6,8 @@
         "tanya": "Koko memungut 3 biji coklat dan 2 biji hijau di bawah pohon. Berapa jumlah semua biji?",
         "opsi": [
           "4 biji",
-          "6 biji",
-          "5 biji"
+          "5 biji",
+          "6 biji"
         ],
         "kunci": "5 biji",
         "hint": "Tunjukkan 3 jari dan 2 jari lalu hitung bersama.",
@@ -19,9 +19,9 @@
       {
         "tanya": "Tuni menyusun daun berpola: daun hijau, daun kuning, daun hijau, daun kuning. Daun berikutnya warna apa?",
         "opsi": [
-          "Daun hijau",
+          "Daun hitam",
           "Daun biru",
-          "Daun hitam"
+          "Daun hijau"
         ],
         "kunci": "Daun hijau",
         "hint": "Perhatikan dua warna daun yang bergantian.",
@@ -47,9 +47,9 @@
       {
         "tanya": "Koko melihat pohon beringin tinggi dan rumput pendek. Mana yang lebih pendek?",
         "opsi": [
+          "Rumput",
           "Pohon beringin",
-          "Sama tinggi",
-          "Rumput"
+          "Sama tinggi"
         ],
         "kunci": "Rumput",
         "hint": "Bandingkan tumbuhan yang tumbuh rendah di tanah dengan pohon raksasa.",
@@ -61,9 +61,9 @@
       {
         "tanya": "Di keranjang ada 7 daun kering lalu 3 daun tertiup angin pergi. Berapa daun tersisa di keranjang?",
         "opsi": [
+          "3 daun",
           "4 daun",
-          "5 daun",
-          "3 daun"
+          "5 daun"
         ],
         "kunci": "4 daun",
         "hint": "Angkat 7 jari lalu turunkan 3 jari.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Kata 'daun' diawali dengan huruf apa?",
         "opsi": [
+          "D",
           "K",
-          "T",
-          "D"
+          "T"
         ],
         "kunci": "D",
         "hint": "Dengarkan bunyi pertama pada kata da-un.",
@@ -123,8 +123,8 @@
         "tanya": "Dengarkan kalimat cerita: 'Tupai memakan buah di atas dahan.' Apa yang dimakan tupai?",
         "opsi": [
           "Batu",
-          "Buah",
-          "Daun kering"
+          "Daun kering",
+          "Buah"
         ],
         "kunci": "Buah",
         "hint": "Ingat benda yang disebut setelah kata 'memakan'.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Ada berapa tepukan suku kata pada kata 'po-hon'?",
         "opsi": [
-          "4 tepukan",
+          "2 tepukan",
           "3 tepukan",
-          "2 tepukan"
+          "4 tepukan"
         ],
         "kunci": "2 tepukan",
         "hint": "Tepuk pelan sambil menyebut po lalu hon.",
@@ -156,8 +156,8 @@
         "tanya": "Daun muda di hutan berwarna hijau. Apa bahasa Inggris untuk warna hijau?",
         "opsi": [
           "Green",
-          "Pink",
-          "Red"
+          "Red",
+          "Pink"
         ],
         "kunci": "Green",
         "hint": "Warnanya sama dengan rumput dan daun segar.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Koko melihat burung terbang lalu berkata 'Bird!'. Hewan apakah 'Bird'?",
         "opsi": [
+          "Kucing",
           "Ikan",
-          "Burung",
-          "Kucing"
+          "Burung"
         ],
         "kunci": "Burung",
         "hint": "Hewan bersayap yang berkicau di atas pohon.",
@@ -183,9 +183,9 @@
       {
         "tanya": "Saat terbang naik melewati pohon tinggi, Koko berseru 'Up!'. Ke arah mana 'Up'?",
         "opsi": [
+          "Ke atas",
           "Ke bawah",
-          "Ke belakang",
-          "Ke atas"
+          "Ke belakang"
         ],
         "kunci": "Ke atas",
         "hint": "Tunjuk langit dengan jarimu.",
@@ -197,9 +197,9 @@
       {
         "tanya": "Koko menghitung tiga kupu-kupu cantik. Apa bahasa Inggris untuk angka tiga?",
         "opsi": [
-          "Three",
           "One",
-          "Five"
+          "Five",
+          "Three"
         ],
         "kunci": "Three",
         "hint": "Sebutkan berurutan: one, two, ...",
@@ -212,8 +212,8 @@
         "tanya": "Koko melihat bunga mekar dan berkata 'Flower'. Apa arti 'Flower'?",
         "opsi": [
           "Batu",
-          "Bunga",
-          "Awan"
+          "Awan",
+          "Bunga"
         ],
         "kunci": "Bunga",
         "hint": "Bagian tanaman yang berwarna-warni dan harum.",
@@ -230,9 +230,9 @@
       {
         "tanya": "Bagian tanaman yang biasanya berwarna hijau dan tumbuh banyak di ranting disebut apa?",
         "opsi": [
+          "Daun",
           "Pasir",
-          "Batu",
-          "Daun"
+          "Batu"
         ],
         "kunci": "Daun",
         "hint": "Bagian tipis tempat ulat kecil biasa makan.",
@@ -244,8 +244,8 @@
       {
         "tanya": "Agar bibit bunga di pot rimba tidak layu dan tetap tumbuh segar, apa yang harus kita berikan rutin?",
         "opsi": [
-          "Siram air secukupnya",
           "Tutup dengan selimut tebal",
+          "Siram air secukupnya",
           "Taruh di dalam lemari gelap"
         ],
         "kunci": "Siram air secukupnya",
@@ -258,9 +258,9 @@
       {
         "tanya": "Hewan rimba manakah yang bergerak dengan cara terbang memakai sayap warna-warni?",
         "opsi": [
+          "Kura-kura",
           "Siput",
-          "Kupu-kupu",
-          "Kura-kura"
+          "Kupu-kupu"
         ],
         "kunci": "Kupu-kupu",
         "hint": "Hewan ini suka hinggap di bunga yang harum.",
@@ -272,9 +272,9 @@
       {
         "tanya": "Saat matahari terik di siang hari, duduk di bawah pohon rindang terasa sejuk. Mengapa terasa sejuk?",
         "opsi": [
-          "Matahari sedang tidur",
           "Pohon mengeluarkan es batu",
-          "Daun pohon menghalangi panas matahari"
+          "Daun pohon menghalangi panas matahari",
+          "Matahari sedang tidur"
         ],
         "kunci": "Daun pohon menghalangi panas matahari",
         "hint": "Perhatikan bayangan teduh yang jatuh di bawah pohon.",
@@ -305,9 +305,9 @@
       {
         "tanya": "Koko dan Tuni melihat bunga mekar indah di taman rimba. Bagaimana cara merawat bunga tersebut?",
         "opsi": [
-          "Mencabut semua daunnya",
           "Menyiramnya dan tidak memetik sembarangan",
-          "Menginjak pot bunganya"
+          "Menginjak pot bunganya",
+          "Mencabut semua daunnya"
         ],
         "kunci": "Menyiramnya dan tidak memetik sembarangan",
         "hint": "Bunga tetap indah dilihat semua orang jika dibiarkan tumbuh.",
@@ -319,7 +319,7 @@
       {
         "tanya": "Di jalan setapak hutan ada kulit pisang bekas makanan. Apa yang sebaiknya dilakukan agar tidak ada teman terpeleset?",
         "opsi": [
-          "Melemparnya ke atap rumah",
+          "Menaruhnya di sudut halaman",
           "Membiarkannya di tengah jalan",
           "Membuangnya ke tempat sampah"
         ],
@@ -333,11 +333,11 @@
       {
         "tanya": "Teman Koko membawa dua roti untuk piknik di hutan dan mau berbagi satu roti. Apa yang sebaiknya Koko lakukan?",
         "opsi": [
-          "Menerima satu roti dan mengucapkan terima kasih",
+          "Membuang roti ke tanah",
           "Mengambil dua-duanya tanpa izin",
-          "Membuang roti ke tanah"
+          "Menerima satu roti"
         ],
-        "kunci": "Menerima satu roti dan mengucapkan terima kasih",
+        "kunci": "Menerima satu roti",
         "hint": "Terima pemberian teman dengan sopan dan tidak serakah.",
         "langkah": [
           "Mengambil secukupnya dan berterima kasih menunjukkan sikap santun.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Saat mendengar burung membuat sarang di pohon pendek, bagaimana sikap anak yang menyayangi hewan?",
         "opsi": [
+          "Mengamati pelan dari jauh",
           "Menggoyang-goyang dahan pohonnya",
-          "Mengamati pelan dari jauh agar burung tidak takut",
           "Berteriak keras di dekat sarang"
         ],
-        "kunci": "Mengamati pelan dari jauh agar burung tidak takut",
+        "kunci": "Mengamati pelan dari jauh",
         "hint": "Hewan kecil butuh rasa aman agar tidak meninggalkan sarangnya.",
         "langkah": [
           "Tidak mengganggu sarang menunjukkan kasih sayang pada makhluk hidup.",
@@ -362,8 +362,8 @@
         "tanya": "Koko dan teman-teman ingin menyiram 4 pot tanaman di teras rimba. Bagaimana cara agar cepat selesai?",
         "opsi": [
           "Menyiram dengan main lempar air",
-          "Hanya menonton satu teman bekerja",
-          "Menyiram bersama-sama saling membantu"
+          "Menyiram bersama-sama saling membantu",
+          "Hanya menonton satu teman bekerja"
         ],
         "kunci": "Menyiram bersama-sama saling membantu",
         "hint": "Pekerjaan terasa ringan dan seru kalau dilakukan bareng.",

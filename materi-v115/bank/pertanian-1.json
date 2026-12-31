@@ -19,9 +19,9 @@
       {
         "tanya": "Pipi memetik 15 apel merah lalu 6 apel diberikan kepada tetangga. Berapa sisa apel di keranjang Pipi?",
         "opsi": [
-          "10 apel",
           "8 apel",
-          "9 apel"
+          "9 apel",
+          "10 apel"
         ],
         "kunci": "9 apel",
         "hint": "Kurangkan 5 dulu jadi 10, lalu kurangi 1 lagi.",
@@ -34,8 +34,8 @@
         "tanya": "Koko menimbang buah di kebun: 1 pepaya sama berat dengan 5 jeruk. Mana yang lebih berat: 1 pepaya atau 2 jeruk?",
         "opsi": [
           "1 pepaya",
-          "2 jeruk",
-          "Sama berat"
+          "Sama berat",
+          "2 jeruk"
         ],
         "kunci": "1 pepaya",
         "hint": "Bandingkan nilai setara 5 jeruk dengan 2 jeruk untuk mengetahui mana yang lebih berat.",
@@ -61,9 +61,9 @@
       {
         "tanya": "Petani menanam bibit cabai berurutan: 11, 13, 15, 17. Jika polanya selalu bertambah 2, berapa jumlah bibit pada petak kelima?",
         "opsi": [
-          "20 bibit",
           "18 bibit",
-          "19 bibit"
+          "19 bibit",
+          "20 bibit"
         ],
         "kunci": "19 bibit",
         "hint": "Tambahkan 2 pada bilangan 17.",
@@ -80,9 +80,9 @@
       {
         "tanya": "Lengkapi kalimat cerita Pohon Pendongeng: 'Pohon apel berbuah ... pada musim panen.' Kata mana yang tepat?",
         "opsi": [
-          "lebat",
+          "marah",
           "lapar",
-          "marah"
+          "lebat"
         ],
         "kunci": "lebat",
         "hint": "Kata sifat yang menggambarkan buah sangat banyak di pohon.",
@@ -94,8 +94,8 @@
       {
         "tanya": "Susun kata berikut menjadi kalimat pendek yang benar: 'menyiram - Ibu - pagi - bunga'.",
         "opsi": [
-          "Bunga menyiram ibu pagi.",
           "Ibu menyiram bunga pagi.",
+          "Bunga menyiram ibu pagi.",
           "Pagi bunga ibu menyiram."
         ],
         "kunci": "Ibu menyiram bunga pagi.",
@@ -109,8 +109,8 @@
         "tanya": "Bacalah kalimat ini: 'Petani mencangkul tanah agar gembur.' Mengapa tanah dicangkul oleh petani?",
         "opsi": [
           "Agar kebun jadi gelap",
-          "Agar tanah menjadi batu",
-          "Agar tanah menjadi gembur"
+          "Agar tanah menjadi gembur",
+          "Agar tanah menjadi batu"
         ],
         "kunci": "Agar tanah menjadi gembur",
         "hint": "Lihat bagian setelah kata 'agar'.",
@@ -137,8 +137,8 @@
         "tanya": "Buah jeruk muda terasa masam, sedangkan jeruk matang terasa manis. Lawan kata dari 'masam' adalah apa?",
         "opsi": [
           "Pahit",
-          "Manis",
-          "Keras"
+          "Keras",
+          "Manis"
         ],
         "kunci": "Manis",
         "hint": "Rasa enak pada buah yang sudah matang sempurna.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Di Pasar Pelangi, pembeli pertama berkata: 'Three oranges, please.' Berapa buah jeruk yang diminta pembeli?",
         "opsi": [
-          "5 jeruk",
           "2 jeruk",
-          "3 jeruk"
+          "3 jeruk",
+          "5 jeruk"
         ],
         "kunci": "3 jeruk",
         "hint": "Ingat bahasa Inggris untuk angka 3.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Pembeli menunjuk wortel panjang warna oranye. Apa bahasa Inggris untuk wortel?",
         "opsi": [
-          "Carrot",
           "Apple",
-          "Bread"
+          "Bread",
+          "Carrot"
         ],
         "kunci": "Carrot",
         "hint": "Sayuran kesukaan kelinci yang berbunyi 'ke-rot'.",
@@ -183,8 +183,8 @@
       {
         "tanya": "Koko menyerahkan keranjang buah sambil berkata sopan: 'Here you are!' Apa artinya?",
         "opsi": [
-          "Jangan datang",
           "Ini silakan",
+          "Jangan datang",
           "Sampai besok"
         ],
         "kunci": "Ini silakan",
@@ -197,9 +197,9 @@
       {
         "tanya": "Lengkapi label kios kebun Koko: 'Sweet ...' untuk buah semangka atau pisang. Kata 'sweet' berarti apa?",
         "opsi": [
-          "Dingin",
+          "Manis",
           "Asin",
-          "Manis"
+          "Dingin"
         ],
         "kunci": "Manis",
         "hint": "Rasa gula dan buah matang.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Pembeli bertanya, 'Do you have corn?' Jika Koko punya jagung di kiosnya, jawaban singkatnya adalah apa?",
         "opsi": [
-          "Yes, I do.",
           "No, it is red.",
-          "Goodbye."
+          "Goodbye.",
+          "Yes, I do."
         ],
         "kunci": "Yes, I do.",
         "hint": "Gunakan jawaban singkat positif yang mengulang kata bantu 'do'.",
@@ -230,11 +230,11 @@
       {
         "tanya": "Di Rumah Embun, Koko melihat titik air di kaca rumah bibit pada pagi dingin. Perubahan uap udara menjadi titik air itu disebut apa?",
         "opsi": [
+          "Embun",
           "Api",
-          "Embun (pengembunan)",
           "Batu es besar"
         ],
-        "kunci": "Embun (pengembunan)",
+        "kunci": "Embun",
         "hint": "Sering juga kita temukan di ujung daun rumput pada pagi hari.",
         "langkah": [
           "Udara pagi yang dingin membuat uap air berubah menjadi titik embun di kaca.",
@@ -245,10 +245,10 @@
         "tanya": "Koko menyiram tanaman di bagian tanah dekat akar, bukan hanya di batu jalan. Mengapa air dituang ke tanah sekitar akar?",
         "opsi": [
           "Karena daun tidak suka cahaya",
-          "Karena batu bisa minum air",
-          "Karena akar tumbuhan menyerap air dari dalam tanah"
+          "Karena akar tumbuhan menyerap air",
+          "Karena batu bisa minum air"
         ],
-        "kunci": "Karena akar tumbuhan menyerap air dari dalam tanah",
+        "kunci": "Karena akar tumbuhan menyerap air",
         "hint": "Ingat bagian tumbuhan di dalam tanah yang tugasnya minum air.",
         "langkah": [
           "Akar menyerap air dari tanah lalu mengalirkannya ke batang dan daun.",
@@ -258,9 +258,9 @@
       {
         "tanya": "Di kebun ada pot A ditaruh di teras yang kena matahari pagi, dan pot B ditaruh di kardus tertutup gelap. Pot mana yang tanamannya tumbuh lebih sehat?",
         "opsi": [
-          "Pot A yang mendapat sinar matahari pagi",
           "Pot B di dalam kardus gelap",
-          "Keduanya jadi batu"
+          "Keduanya jadi batu",
+          "Pot A yang mendapat sinar matahari pagi"
         ],
         "kunci": "Pot A yang mendapat sinar matahari pagi",
         "hint": "Tumbuhan hijau membutuhkan cahaya matahari untuk membuat makanannya.",
@@ -272,8 +272,8 @@
       {
         "tanya": "Buah tomat yang baru tumbuh berwarna hijau, lalu saat matang berubah warna menjadi apa?",
         "opsi": [
-          "Biru tua",
           "Merah",
+          "Biru tua",
           "Hitam pekat"
         ],
         "kunci": "Merah",
@@ -286,11 +286,11 @@
       {
         "tanya": "Di sawah dan kebun, petani dibantu oleh cacing tanah yang membuat lubang kecil di tanah. Apa manfaat lubang kecil cacing bagi tanah kebun?",
         "opsi": [
-          "Memakan semua cangkul petani",
           "Membuat tanah keras seperti semen",
-          "Membuat tanah gembur sehingga udara dan air mudah masuk ke akar"
+          "Membuat tanah gembur",
+          "Memakan semua cangkul petani"
         ],
-        "kunci": "Membuat tanah gembur sehingga udara dan air mudah masuk ke akar",
+        "kunci": "Membuat tanah gembur",
         "hint": "Tanah yang berongga gembur disukai akar tanaman.",
         "langkah": [
           "Cacing tanah membantu menggemburkan tanah secara alami.",
@@ -305,11 +305,11 @@
       {
         "tanya": "Di Titian Bebek, induk bebek menuntun anak-anaknya menyeberangi papan kecil. Mengapa Koko memilih menunggu sampai rombongan lewat dulu?",
         "opsi": [
-          "Untuk menjaga keselamatan hewan dan melatih kesabaran",
-          "Karena Koko takut jembatan roboh",
-          "Karena Koko tidak mau pulang"
+          "Untuk menjaga keselamatan hewan",
+          "Karena Koko tidak mau pulang",
+          "Karena Koko takut jembatan roboh"
         ],
-        "kunci": "Untuk menjaga keselamatan hewan dan melatih kesabaran",
+        "kunci": "Untuk menjaga keselamatan hewan",
         "hint": "Sabar memberi jalan melindungi makhluk hidup yang lebih kecil.",
         "langkah": [
           "Menyayangi hewan adalah pengamalan nilai kemanusiaan.",
@@ -319,11 +319,11 @@
       {
         "tanya": "Saat melihat petani bekerja di bawah terik matahari agar kita bisa makan nasi, bagaimana cara anak menghargai hasil kerja petani?",
         "opsi": [
-          "Membuang nasi yang masih enak",
-          "Tidak menyia-nyiakan nasi dan menghabiskan porsi yang diambil",
-          "Bermain lempar makanan di meja"
+          "Bermain lempar makanan di meja",
+          "Tidak menyia-nyiakan nasi",
+          "Membuang nasi yang masih enak"
         ],
-        "kunci": "Tidak menyia-nyiakan nasi dan menghabiskan porsi yang diambil",
+        "kunci": "Tidak menyia-nyiakan nasi",
         "hint": "Menanam padi sampai panen membutuhkan waktu berbulan-bulan.",
         "langkah": [
           "Mengambil makanan secukupnya dan menghabiskannya menghargai jerih payah petani.",
@@ -333,9 +333,9 @@
       {
         "tanya": "Di Pasar Pelangi, pedagang memberi uang kembalian lebih banyak dari seharusnya. Sikap jujur yang wajib dilakukan Koko adalah apa?",
         "opsi": [
+          "Mengembalikan kelebihan uangnya kepada pedagang",
           "Diam saja lalu pergi",
-          "Cepat-cepat menyimpannya di saku",
-          "Mengembalikan kelebihan uangnya kepada pedagang"
+          "Cepat-cepat menyimpannya di saku"
         ],
         "kunci": "Mengembalikan kelebihan uangnya kepada pedagang",
         "hint": "Kejujuran berarti tidak mengambil hak orang lain.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Saat kerja bakti menyiram kebun kelas, hanya ada dua gembor air untuk empat siswa. Bagaimana cara bekerja sama yang baik?",
         "opsi": [
-          "Dua siswa menyiram, dua siswa mencabut rumput liar lalu bergantian",
           "Bertengkar memperebutkan gembor",
-          "Dua siswa tidur di teras"
+          "Dua siswa tidur di teras",
+          "Dua siswa menyiram"
         ],
-        "kunci": "Dua siswa menyiram, dua siswa mencabut rumput liar lalu bergantian",
+        "kunci": "Dua siswa menyiram",
         "hint": "Bagi tugas lain yang sama pentingnya lalu bertukar giliran.",
         "langkah": [
           "Pembagian tugas membuat semua anak ikut aktif merawat kebun.",
@@ -361,9 +361,9 @@
       {
         "tanya": "Ketika memetik buah di pohon milik tetangga yang rantingnya menjulur, apa aturan sopan yang harus ditaati?",
         "opsi": [
-          "Langsung memetik tanpa izin",
           "Meminta izin kepada pemilik pohon terlebih dahulu",
-          "Melempar buahnya dengan batu"
+          "Langsung memetik tanpa izin",
+          "Memetik buah sebelum waktunya matang"
         ],
         "kunci": "Meminta izin kepada pemilik pohon terlebih dahulu",
         "hint": "Menghormati milik orang lain dimulai dari membiasakan minta izin.",

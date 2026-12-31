@@ -5,9 +5,10 @@
       {
         "tanya": "Sebuah lapangan taman di Kota Menara berbentuk persegi panjang berukuran panjang 15 m dan lebar 10 m. Berapa keliling pagar yang mengelilinginya?",
         "opsi": [
-          "150 meter",
           "25 meter",
-          "50 meter"
+          "50 meter",
+          "150 meter",
+          "175 meter"
         ],
         "kunci": "50 meter",
         "hint": "Keliling persegi panjang = 2 × (panjang + lebar).",
@@ -19,8 +20,9 @@
       {
         "tanya": "Atap rumah berbentuk segitiga memiliki alas 8 m dan tinggi 5 m. Berapa luas permukaan segitiga atap tersebut?",
         "opsi": [
-          "20 m²",
+          "47 m²",
           "40 m²",
+          "20 m²",
           "13 m²"
         ],
         "kunci": "20 m²",
@@ -33,9 +35,10 @@
       {
         "tanya": "Pada peta denah Taman Simetri, 1 cm mewakili 2 meter ukuran sebenarnya. Jika panjang jalan di denah 7 cm, berapa meter panjang aslinya?",
         "opsi": [
+          "3,5 meter",
           "9 meter",
           "14 meter",
-          "3,5 meter"
+          "19 meter"
         ],
         "kunci": "14 meter",
         "hint": "Kalikan panjang pada denah dengan nilai 2 meter tiap cm.",
@@ -48,8 +51,9 @@
         "tanya": "Kubi memiliki sebatang kayu sepanjang 3,6 meter dan memotongnya menjadi 4 bagian sama panjang. Berapa meter setiap potongan?",
         "opsi": [
           "0,8 meter",
+          "0,9 meter",
           "1,2 meter",
-          "0,9 meter"
+          "1,3 meter"
         ],
         "kunci": "0,9 meter",
         "hint": "Bagi 36 dengan 4 lalu kembalikan satu angka di belakang koma.",
@@ -61,9 +65,10 @@
       {
         "tanya": "Berapa jumlah rusuk yang dimiliki sebuah bangun ruang balok di Menara Bangun Ruang?",
         "opsi": [
-          "12 rusuk",
           "6 rusuk",
-          "8 rusuk"
+          "8 rusuk",
+          "12 rusuk",
+          "14 rusuk"
         ],
         "kunci": "12 rusuk",
         "hint": "Hitung 4 rusuk bawah, 4 rusuk atas, dan 4 rusuk tegak.",
@@ -81,10 +86,11 @@
         "tanya": "Bacalah kutipan: 'Rumah panggung Nusantara dibangun bertiang agar terhindar dari banjir dan melancarkan aliran udara dari bawah lantai.' Mengapa rumah panggung cocok untuk iklim lembap?",
         "opsi": [
           "Karena tidak memiliki pintu masuk",
-          "Melancarkan aliran udara dari bawah lantai dan menghindari banjir",
-          "Supaya atap menyentuh tanah"
+          "Membawa koper besar saja",
+          "Supaya atap menyentuh tanah",
+          "Melancarkan aliran udara"
         ],
-        "kunci": "Melancarkan aliran udara dari bawah lantai dan menghindari banjir",
+        "kunci": "Melancarkan aliran udara",
         "hint": "Temukan dua alasan yang tertulis langsung pada kalimat.",
         "langkah": [
           "Tiang panggung melindungi dari genangan air sekaligus memberi sirkulasi udara.",
@@ -96,7 +102,8 @@
         "opsi": [
           "Ilmu memasak kue tradisional",
           "Seni merawat tanaman air",
-          "Seni dan ilmu merancang serta membangun bangunan"
+          "Seni dan ilmu merancang serta membangun bangunan",
+          "Dibangun lalu dibongkar esok hari"
         ],
         "kunci": "Seni dan ilmu merancang serta membangun bangunan",
         "hint": "Hubungkan dengan profesi arsitek yang merancang gedung dan jembatan.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Dalam sebuah poster kampanye kota hijau: 'Satu Pohon Hari Ini, Sejuk Kota Esok Hari!' Pesan utama poster tersebut adalah apa?",
         "opsi": [
-          "Mengajak menanam pohon demi kesejukan kota di masa depan",
-          "Melarang pembangunan jembatan baru",
-          "Menyuruh warga menebang taman"
+          "Mengumumkan daftar harga ikan",
+          "Menyuruh warga menebang taman",
+          "Mengajak menanam pohon",
+          "Melarang pembangunan jembatan baru"
         ],
-        "kunci": "Mengajak menanam pohon demi kesejukan kota di masa depan",
+        "kunci": "Mengajak menanam pohon",
         "hint": "Amati hubungan sebab-akibat yang ditawarkan kalimat poster.",
         "langkah": [
           "Menanam pohon sekarang berdampak sejuk bagi kota di kemudian hari.",
@@ -122,11 +130,12 @@
       {
         "tanya": "Kalimat mana yang menggunakan tanda hubung (-) dengan tepat?",
         "opsi": [
+          "Budi makan buah karena rasanya manis.",
+          "Kubi mengukur panjang tiang-tiang jembatan.",
           "Kubi mengukur panjang tiang - tiang jembatan.",
-          "Kubi mengukur panjang tiang-tiang jembatan secara teliti.",
           "Kubi mengukur panjang-tiang jembatan."
         ],
-        "kunci": "Kubi mengukur panjang tiang-tiang jembatan secara teliti.",
+        "kunci": "Kubi mengukur panjang tiang-tiang jembatan.",
         "hint": "Tanda hubung pada kata ulang ditulis rapat tanpa spasi.",
         "langkah": [
           "'Tiang-tiang' ditulis tanpa spasi di sekitar tanda hubung.",
@@ -136,9 +145,10 @@
       {
         "tanya": "Pada teks wawancara dengan seorang arsitek kota, orang yang memberikan jawaban dan penjelasan disebut apa?",
         "opsi": [
+          "Narasumber",
           "Pewawancara",
           "Pendengar pasif",
-          "Narasumber"
+          "Pentumpang"
         ],
         "kunci": "Narasumber",
         "hint": "Ingat dua peran utama dalam wawancara: penanya dan pemberi informasi.",
@@ -155,9 +165,10 @@
       {
         "tanya": "Read the description: 'This eco-house has large windows for natural light and a rainwater tank in the yard.' What does the tank collect?",
         "opsi": [
-          "Air hujan",
           "Batu bata",
-          "Pasir pantai"
+          "Pasir pantai",
+          "Every Friday",
+          "Air hujan"
         ],
         "kunci": "Air hujan",
         "hint": "Check the compound noun 'rainwater tank'.",
@@ -169,9 +180,10 @@
       {
         "tanya": "Choose the right comparative adjective: 'The steel bridge is ___ than the wooden bridge.' (lebih kuat)",
         "opsi": [
-          "strongest",
           "stronger",
-          "more strong"
+          "between",
+          "more strong",
+          "strongest"
         ],
         "kunci": "stronger",
         "hint": "One-syllable adjective 'strong' adds '-er' before 'than'.",
@@ -183,8 +195,9 @@
       {
         "tanya": "What is the English term for a drawing that shows a room from above?",
         "opsi": [
-          "Story book",
           "Shopping list",
+          "Sama tinggi dengan",
+          "Story book",
           "Floor plan"
         ],
         "kunci": "Floor plan",
@@ -198,6 +211,7 @@
         "tanya": "Complete the sentence: 'How many corners does a triangle have? It ___ three corners.'",
         "opsi": [
           "has",
+          "had",
           "have",
           "having"
         ],
@@ -211,9 +225,10 @@
       {
         "tanya": "Look at the sign: 'Keep off the grass to protect the new park.' What should visitors do?",
         "opsi": [
+          "Mencabut rumput taman",
           "Tidur di tengah rumput",
-          "Tidak menginjak rumput yang baru ditanam",
-          "Mencabut rumput taman"
+          "Untuk berlari secepat mungkin",
+          "Tidak menginjak rumput yang baru ditanam"
         ],
         "kunci": "Tidak menginjak rumput yang baru ditanam",
         "hint": "'Keep off' means stay away from stepping on something.",
@@ -230,9 +245,10 @@
       {
         "tanya": "Jika kita menaruh beban 2 kg di jarak 3 meter dari titik tumpu tuas, di jarak berapa beban 3 kg harus ditaruh di sisi seberang agar jembatan seimbang?",
         "opsi": [
+          "2 meter",
           "3 meter",
           "4 meter",
-          "2 meter"
+          "5 meter"
         ],
         "kunci": "2 meter",
         "hint": "Syarat tuas seimbang: beban × jarak kiri = beban × jarak kanan.",
@@ -244,9 +260,10 @@
       {
         "tanya": "Gaya gesek antara ban mobil dan permukaan jalan aspal bertekstur kasar sangat penting di jembatan karena apa?",
         "opsi": [
+          "mengurangi berat kendaraan",
           "Mencegah ban tergelincir saat melaju atau mengerem",
           "Membuat mobil terbang ke atas",
-          "Menghilangkan berat kendaraan"
+          "Karena air laut berubah jadi tinta hitam"
         ],
         "kunci": "Mencegah ban tergelincir saat melaju atau mengerem",
         "hint": "Permukaan terlalu licin membuat ban kehilangan cengkeraman.",
@@ -258,11 +275,12 @@
       {
         "tanya": "Lampu LED banyak dipilih di Rumah Hemat Energi dibanding lampu pijar lama karena alasan ilmiah apa?",
         "opsi": [
+          "Hanya menyala di siang hari",
           "Membutuhkan kabel dua kali lebih banyak",
-          "Menghasilkan cahaya terang dengan daya listrik lebih kecil dan sedikit panas terbuang",
-          "Hanya menyala di siang hari"
+          "Menghasilkan cahaya terang",
+          "Pemanasan global buatan"
         ],
-        "kunci": "Menghasilkan cahaya terang dengan daya listrik lebih kecil dan sedikit panas terbuang",
+        "kunci": "Menghasilkan cahaya terang",
         "hint": "Efisiensi energi berarti lebih banyak listrik berubah jadi cahaya, bukan panas.",
         "langkah": [
           "Lampu LED hemat daya dan berumur pakai lebih panjang.",
@@ -273,6 +291,7 @@
         "tanya": "Mengapa sambungan rel kereta dan jembatan besi selalu diberi sedikit celah renggang di antara ujung bajanya?",
         "opsi": [
           "Karena tukang kekurangan besi",
+          "Agar air hujan masuk ke bawah kereta",
           "Agar air hujan terperangkap",
           "Memberi ruang pemuaian logam saat terkena panas matahari"
         ],
@@ -286,11 +305,12 @@
       {
         "tanya": "Pembangkit listrik tenaga surya (PLTS) di atap gedung termasuk sumber energi terbarukan karena apa?",
         "opsi": [
-          "Cahaya matahari tersedia melimpah setiap hari dan tidak habis dipakai",
+          "Memerlukan bahan bakar minyak bumi",
+          "Angin membekukan air menjadi baterai",
           "Memakai batu bara yang digali terus",
-          "Memerlukan bahan bakar minyak bumi"
+          "Cahaya matahari tersedia melimpah setiap hari"
         ],
-        "kunci": "Cahaya matahari tersedia melimpah setiap hari dan tidak habis dipakai",
+        "kunci": "Cahaya matahari tersedia melimpah setiap hari",
         "hint": "Energi terbarukan berasal dari sumber alam yang terus diperbarui secara alami.",
         "langkah": [
           "Matahari menyediakan energi bersih yang berkelanjutan.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Di Kota Menara, trotoar dipasangi ubin kuning bertekstur garis dan titik (guiding block). Fasilitas itu dibuat untuk membantu siapa?",
         "opsi": [
+          "Norma keindahan",
           "Pengendara sepeda motor balap",
-          "Teman tunanetra agar dapat berjalan mandiri dengan aman",
-          "Hiasan warna kuning semata"
+          "Hiasan warna kuning semata",
+          "Teman tunanetra"
         ],
-        "kunci": "Teman tunanetra agar dapat berjalan mandiri dengan aman",
+        "kunci": "Teman tunanetra",
         "hint": "Pola garis berarti jalan lurus dan pola titik berarti hati-hati/berhenti.",
         "langkah": [
           "Ubin pemandu adalah bentuk pemenuhan hak aksesibilitas penyandang disabilitas netra.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Mengapa kita tidak boleh parkir sepeda atau menaruh barang di depan jalur kursi roda sekolah?",
         "opsi": [
-          "Membuat sepeda menjadi lebih bersih",
+          "Menghalangi hak gerak teman",
           "Karena tempat parkir selalu kosong",
-          "Menghalangi hak gerak teman yang membutuhkan jalur tersebut"
+          "Menjauhinya karena berbeda",
+          "Membuat sepeda menjadi lebih bersih"
         ],
-        "kunci": "Menghalangi hak gerak teman yang membutuhkan jalur tersebut",
+        "kunci": "Menghalangi hak gerak teman",
         "hint": "Akses bebas hambatan adalah hak setiap warga sekolah.",
         "langkah": [
           "Menjaga jalur landai tetap terbuka mencerminkan empati dan kepedulian.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Saat kampung ingin membangun balai warga baru, warga bermusyawarah memilih lokasi yang mudah dijangkau semua RT. Nilai apa yang tercermin?",
         "opsi": [
-          "Keadilan dan kebersamaan melalui musyawarah",
-          "Keputusan sepihak tanpa warga",
-          "Mengutamakan satu keluarga saja"
+          "Mengabaikannya sepanjang rapat",
+          "Keadilan dan kebersamaan",
+          "Mengutamakan satu keluarga saja",
+          "Keputusan sepihak tanpa warga"
         ],
-        "kunci": "Keadilan dan kebersamaan melalui musyawarah",
+        "kunci": "Keadilan dan kebersamaan",
         "hint": "Lokasi strategis memudahkan semua warga memanfaatkannya.",
         "langkah": [
           "Musyawarah mufakat menghasilkan keputusan adil bagi seluruh warga.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Menghemat listrik di sekolah dan rumah tidak hanya mengurangi biaya, tetapi juga wujud tanggung jawab terhadap apa?",
         "opsi": [
+          "Menyembunyikan kotak P3K",
           "Membuat ruangan selalu gelap total",
-          "Kelestarian bumi dan pengurangan emisi karbon",
+          "Kelestarian bumi",
           "Melarang penggunaan alat belajar"
         ],
-        "kunci": "Kelestarian bumi dan pengurangan emisi karbon",
+        "kunci": "Kelestarian bumi",
         "hint": "Sebagian besar pembangkit listrik masih memakai bahan bakar fosil.",
         "langkah": [
           "Penghematan energi membantu memperlambat pemanasan global.",
@@ -361,11 +385,12 @@
       {
         "tanya": "Jika dalam kelompok desain jembatan ada anggota yang pemalu dan belum menyampaikan idenya, sikap ketua kelompok yang baik adalah apa?",
         "opsi": [
-          "Mengabaikannya karena diam saja",
           "Menyuruhnya keluar dari kelompok",
-          "Mempersilakannya berbicara dengan ramah dan menghargai pendapatnya"
+          "Mengabaikannya karena diam saja",
+          "Menyuruhnya makan di luar kelas",
+          "Mempersilakannya berbicara"
         ],
-        "kunci": "Mempersilakannya berbicara dengan ramah dan menghargai pendapatnya",
+        "kunci": "Mempersilakannya berbicara",
         "hint": "Setiap anggota berhak didengar pendapatnya dalam tim.",
         "langkah": [
           "Memberi ruang aman membuat ide-ide kreatif muncul dari semua anggota.",

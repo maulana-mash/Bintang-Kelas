@@ -44,11 +44,11 @@ def build():
             "tanya": "Ide pokok paragraf yang dibahas pada Teks 1 adalah ....",
             "opsi": [
                 "Cara menangkap ikan dan udang di pesisir timur Surabaya",
-                "Manfaat penting hutan bakau beserta tantangan sampah plastik di pesisir Surabaya",
+                "Manfaat hutan bakau dan tantangan sampah pesisir",
                 "Jenis pohon pelindung di tengah kota besar Indonesia",
                 "Jumlah pelajar yang mengikuti lomba menulis bertema laut",
             ],
-            "kunci": "Manfaat penting hutan bakau beserta tantangan sampah plastik di pesisir Surabaya",
+            "kunci": "Manfaat hutan bakau dan tantangan sampah pesisir",
             "langkah": [
                 "Kalimat awal memperkenalkan peran penting hutan bakau, kalimat tengah menjelaskan fungsi akar dan habitat, dan kalimat akhir menyinggung tantangan sampah plastik.",
                 "Jadi ide pokoknya mencakup manfaat hutan bakau sekaligus tantangan sampah plastik.",
@@ -60,11 +60,11 @@ def build():
             "tanya": "Makna kata abrasi pada Teks 1 adalah ....",
             "opsi": [
                 "Penanaman kembali hutan yang gundul",
-                "Pengikisan daratan pantai akibat hempasan ombak laut",
+                "Pengikisan daratan pantai oleh ombak laut",
                 "Pertumbuhan udang di dalam tambak air tawar",
                 "Pencemaran udara akibat asap kendaraan bermotor",
             ],
-            "kunci": "Pengikisan daratan pantai akibat hempasan ombak laut",
+            "kunci": "Pengikisan daratan pantai oleh ombak laut",
             "langkah": [
                 "Teks langsung menjelaskan padanannya: 'abrasi atau pengikisan daratan'.",
             ],
@@ -76,10 +76,10 @@ def build():
             "opsi": [
                 "Karena akar pohon bakau sering rontok pada musim hujan",
                 "Karena ikan kecil sering berpindah ke sungai",
-                "Karena sampah plastik dari sungai masih sering tersangkut di akar bakau",
+                "Karena sampah plastik sungai tersangkut di akar",
                 "Karena jumlah pengunjung dilarang membawa tas kain",
             ],
-            "kunci": "Karena sampah plastik dari sungai masih sering tersangkut di akar bakau",
+            "kunci": "Karena sampah plastik sungai tersangkut di akar",
             "langkah": [
                 "Kalimat terakhir menegaskan hubungan sebab-akibat sampah plastik dengan perlunya kerja bakti pembersihan.",
             ],
@@ -106,10 +106,10 @@ def build():
             "opsi": [
                 "Supaya aromanya berubah menjadi wangi bunga",
                 "Supaya tidak menarik serangga sama sekali",
-                "Supaya bahan organik lebih cepat terurai menjadi kompos",
+                "Supaya bahan organik lebih cepat terurai",
                 "Supaya wadah tidak memerlukan lubang udara",
             ],
-            "kunci": "Supaya bahan organik lebih cepat terurai menjadi kompos",
+            "kunci": "Supaya bahan organik lebih cepat terurai",
             "langkah": [
                 "Langkah (2) menyatakan secara tersurat tujuan pencacahan: 'agar lebih cepat terurai'.",
             ],
@@ -120,11 +120,11 @@ def build():
             "tanya": "Amanat yang dapat dipetik dari tindakan Ardi pada Teks 3 adalah ....",
             "opsi": [
                 "Hindari keluar rumah ketika langit mulai mendung",
-                "Kerelaan berbagi kepada orang yang membutuhkan membawa kebaikan",
+                "Kerelaan berbagi kepada sesama membawa kebaikan",
                 "Sebaiknya koran tidak dijual ketika musim hujan tiba",
                 "Selalu berjalan cepat agar tidak terkena tetesan air hujan",
             ],
-            "kunci": "Kerelaan berbagi kepada orang yang membutuhkan membawa kebaikan",
+            "kunci": "Kerelaan berbagi kepada sesama membawa kebaikan",
             "langkah": [
                 "Meskipun harus menempuh jalan jauh dan bahunya basah, Ardi tetap memilih menolong kakek pedagang koran.",
             ],
@@ -170,10 +170,10 @@ def build():
             "opsi": [
                 "Para siswa-siswa sedang berkumpul di lapangan upacara.",
                 "Hadirin sekalian dipersilakan untuk segera duduk kembali.",
-                "Siswa kelas enam mengikuti kerja bakti membersihkan perpustakaan.",
+                "Siswa kelas enam mengikuti kerja bakti sekolah.",
                 "Rina sangat rajin sekali membaca buku ensiklopedia setiap sore.",
             ],
-            "kunci": "Siswa kelas enam mengikuti kerja bakti membersihkan perpustakaan.",
+            "kunci": "Siswa kelas enam mengikuti kerja bakti sekolah.",
             "langkah": [
                 "Opsi lain mengandung pemborosan kata (para siswa-siswa, hadirin sekalian, sangat rajin sekali).",
             ],

@@ -20,8 +20,8 @@
         "tanya": "Di menara mainan ada 7 kubus, lalu 3 kubus diambil Koko Arsitek. Berapa kubus yang masih menumpuk?",
         "opsi": [
           "3 kubus",
-          "5 kubus",
-          "4 kubus"
+          "4 kubus",
+          "5 kubus"
         ],
         "kunci": "4 kubus",
         "hint": "Hitung mundur 3 langkah dari angka 7.",
@@ -33,9 +33,9 @@
       {
         "tanya": "Atap rumah gambar Kubi berbentuk lancip dengan 3 sisi lurus. Nama bentuk bangun datar itu adalah apa?",
         "opsi": [
-          "Segitiga",
+          "Oval",
           "Lingkaran",
-          "Oval"
+          "Segitiga"
         ],
         "kunci": "Segitiga",
         "hint": "Hitung jumlah sisinya yang tepat tiga.",
@@ -47,8 +47,8 @@
       {
         "tanya": "Pola batu taman di Kota Menara adalah: bulat, kotak, bulat, kotak. Bentuk batu berikutnya adalah apa?",
         "opsi": [
-          "Segitiga",
           "Bulat",
+          "Segitiga",
           "Bintang"
         ],
         "kunci": "Bulat",
@@ -61,9 +61,9 @@
       {
         "tanya": "Menara A tersusun dari 8 balok dan Menara B tersusun dari 5 balok. Menara mana yang lebih tinggi?",
         "opsi": [
+          "Menara A",
           "Menara B",
-          "Sama tinggi",
-          "Menara A"
+          "Sama tinggi"
         ],
         "kunci": "Menara A",
         "hint": "Bandingkan jumlah 8 balok dengan 5 balok.",
@@ -80,9 +80,9 @@
       {
         "tanya": "Di Menara Bangun Ruang, huruf awal kata RUMAH adalah huruf apa?",
         "opsi": [
-          "R",
           "M",
-          "H"
+          "H",
+          "R"
         ],
         "kunci": "R",
         "hint": "Lihat huruf paling kiri saat membaca kata tersebut.",
@@ -109,8 +109,8 @@
         "tanya": "Saat diucapkan pelan, kata PINTU memiliki berapa suku kata?",
         "opsi": [
           "1 suku kata",
-          "4 suku kata",
-          "2 suku kata"
+          "2 suku kata",
+          "4 suku kata"
         ],
         "kunci": "2 suku kata",
         "hint": "Tepuk tangan mengikuti bagian bunyi pin-tu.",
@@ -137,8 +137,8 @@
         "tanya": "Kata mana yang berakhiran bunyi sama dengan kata ATAP?",
         "opsi": [
           "Bola",
-          "Sayap",
-          "Kaki"
+          "Kaki",
+          "Sayap"
         ],
         "kunci": "Sayap",
         "hint": "Dengarkan bunyi -ap di akhir kata.",
@@ -155,9 +155,9 @@
       {
         "tanya": "Di Taman Simetri, Kubi menunjuk rumah kecil. Dalam bahasa Inggris, rumah disebut apa?",
         "opsi": [
-          "Tree",
+          "House",
           "Shoe",
-          "House"
+          "Tree"
         ],
         "kunci": "House",
         "hint": "Ingat kata bahasa Inggris tempat tinggal keluarga.",
@@ -184,8 +184,8 @@
         "tanya": "Pintu kayu di depan kelas dalam bahasa Inggris disebut apa?",
         "opsi": [
           "Window",
-          "Door",
-          "Roof"
+          "Roof",
+          "Door"
         ],
         "kunci": "Door",
         "hint": "Kita membuka bagian ini saat masuk ruangan.",
@@ -197,8 +197,8 @@
       {
         "tanya": "Topi proyek Kubi berwarna kuning cerah. Kata bahasa Inggris untuk kuning adalah apa?",
         "opsi": [
-          "Black",
           "Purple",
+          "Black",
           "Yellow"
         ],
         "kunci": "Yellow",
@@ -212,8 +212,8 @@
         "tanya": "Koko Arsitek menunjuk ke atas menara. Kata bahasa Inggris untuk 'atas' adalah apa?",
         "opsi": [
           "Up",
-          "Down",
-          "Under"
+          "Under",
+          "Down"
         ],
         "kunci": "Up",
         "hint": "Lawan kata dari turun atau bawah.",
@@ -230,9 +230,9 @@
       {
         "tanya": "Jika kita ingin membuat jendela rumah yang tembus cahaya matahari, bahan apa yang paling cocok?",
         "opsi": [
-          "Batu bata",
+          "Papan tebal",
           "Kaca bening",
-          "Papan tebal"
+          "Batu bata"
         ],
         "kunci": "Kaca bening",
         "hint": "Pilih bahan yang dapat ditembus sinar matahari.",
@@ -244,8 +244,8 @@
       {
         "tanya": "Kubi menyusun jembatan mainan dari kertas tipis dan balok kayu. Mana yang lebih kuat menahan mobil mainan?",
         "opsi": [
-          "Kertas tipis",
           "Tisu basah",
+          "Kertas tipis",
           "Balok kayu"
         ],
         "kunci": "Balok kayu",
@@ -258,8 +258,8 @@
       {
         "tanya": "Agar ruangan di siang hari terang tanpa menyalakan lampu listrik, apa yang bisa kita buka?",
         "opsi": [
-          "Tirai jendela",
           "Pintu kulkas",
+          "Tirai jendela",
           "Keran air"
         ],
         "kunci": "Tirai jendela",
@@ -272,8 +272,8 @@
       {
         "tanya": "Saat hujan turun di Kota Menara, bagian rumah yang melindungi kita dari tetesan air adalah apa?",
         "opsi": [
-          "Lantai halaman",
           "Atap",
+          "Lantai halaman",
           "Keset"
         ],
         "kunci": "Atap",
@@ -286,8 +286,8 @@
       {
         "tanya": "Benda mana yang bentuknya tetap keras meski dipindahkan dari meja ke lantai?",
         "opsi": [
-          "Air di gelas",
           "Udara di balon",
+          "Air di gelas",
           "Batu bata"
         ],
         "kunci": "Batu bata",
@@ -306,8 +306,8 @@
         "tanya": "Sesudah selesai menyusun menara balok bersama teman di kelas, apa yang sebaiknya dilakukan?",
         "opsi": [
           "Merapikan balok ke kotaknya bersama",
-          "Menendang balok hingga berserakan",
-          "Menyuruh teman saja yang membereskan"
+          "Menyuruh teman saja yang membereskan",
+          "Menendang balok hingga berserakan"
         ],
         "kunci": "Merapikan balok ke kotaknya bersama",
         "hint": "Bermain bersama berarti merapikan bersama juga.",
@@ -320,8 +320,8 @@
         "tanya": "Saat meninggalkan kamar yang kosong, kebiasaan baik di Rumah Hemat Energi adalah apa?",
         "opsi": [
           "Menyalakan semua lampu",
-          "Mematikan lampu dan kipas",
-          "Membiarkan televisi menyala"
+          "Membiarkan televisi menyala",
+          "Mematikan lampu dan kipas"
         ],
         "kunci": "Mematikan lampu dan kipas",
         "hint": "Listrik digunakan seperlunya saat ruangan dipakai.",
@@ -333,9 +333,9 @@
       {
         "tanya": "Jika taman bermain di Kota Menara baru saja dicat rapi, sikap kita sebaiknya bagaimana?",
         "opsi": [
-          "Mencoret dinding dengan spidol",
-          "Merusak bangku taman",
-          "Menjaganya agar tidak dicoret-coret"
+          "Menjaganya agar tidak dicoret-coret",
+          "mengabaikan perawatan bangku taman",
+          "Mencoret dinding dengan spidol"
         ],
         "kunci": "Menjaganya agar tidak dicoret-coret",
         "hint": "Fasilitas umum dinikmati bersama oleh banyak anak.",
@@ -347,9 +347,9 @@
       {
         "tanya": "Kubi dan Koko sedang membangun jembatan mainan, tetapi teman lain ingin ikut bergabung. Sikap yang ramah adalah apa?",
         "opsi": [
-          "Mengajaknya ikut menyusun bersama",
+          "Menyembunyikan balok",
           "Mengusirnya menjauh",
-          "Menyembunyikan balok"
+          "Mengajaknya ikut menyusun bersama"
         ],
         "kunci": "Mengajaknya ikut menyusun bersama",
         "hint": "Bermain bersama jauh lebih seru dan rukun.",
@@ -361,9 +361,9 @@
       {
         "tanya": "Ketika menyeberangi jembatan penyeberangan bersama orang tua, sikap tertib kita adalah apa?",
         "opsi": [
-          "Memanjat pagar jembatan",
+          "Berlarian sambil mendorong",
           "Berjalan rapi di jalur aman",
-          "Berlarian sambil mendorong"
+          "Memanjat pagar jembatan"
         ],
         "kunci": "Berjalan rapi di jalur aman",
         "hint": "Keselamatan adalah hal utama di fasilitas umum.",

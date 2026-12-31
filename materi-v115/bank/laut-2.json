@@ -19,9 +19,9 @@
       {
         "tanya": "Kapal selam Koko membawa 47 keping tanda jalur lalu menambah 26 keping lagi di pelabuhan karang. Berapa keping tanda jalur seluruhnya?",
         "opsi": [
-          "75 keping",
           "63 keping",
-          "73 keping"
+          "73 keping",
+          "75 keping"
         ],
         "kunci": "73 keping",
         "hint": "Jumlahkan satuan 7 + 6 = 13 lalu simpan 1 ke puluhan.",
@@ -33,9 +33,9 @@
       {
         "tanya": "Buih memotong sebuah kue bolu laut menjadi 2 bagian sama besar lalu memakan 1 bagian. Pecahan yang menyatakan bagian yang dimakan Buih adalah berapa?",
         "opsi": [
-          "1/2",
           "1/4",
-          "1/3"
+          "1/3",
+          "1/2"
         ],
         "kunci": "1/2",
         "hint": "Satu dari dua bagian sama besar disebut setengah.",
@@ -47,9 +47,9 @@
       {
         "tanya": "Di akuarium karang terdapat 80 ekor ikan hias. Sebanyak 34 ekor dipindahkan ke kolam karantina. Berapa ekor ikan yang tersisa di akuarium?",
         "opsi": [
-          "54 ekor",
+          "44 ekor",
           "46 ekor",
-          "44 ekor"
+          "54 ekor"
         ],
         "kunci": "46 ekor",
         "hint": "Pinjam 1 puluhan dari 80 sehingga satuan menjadi 10 dikurangi 4.",
@@ -62,8 +62,8 @@
         "tanya": "Sebanyak 24 mutiara dibagi sama rata kepada 4 penyelam. Berapa butir mutiara yang diterima setiap penyelam?",
         "opsi": [
           "5 mutiara",
-          "8 mutiara",
-          "6 mutiara"
+          "6 mutiara",
+          "8 mutiara"
         ],
         "kunci": "6 mutiara",
         "hint": "Cari bilangan yang jika dikalikan 4 hasilnya 24.",
@@ -80,9 +80,9 @@
       {
         "tanya": "Bacalah pesan dalam botol ini: 'Di mana letak gua karang biru?' Kata tanya 'di mana' digunakan untuk menanyakan apa?",
         "opsi": [
-          "Tempat atau lokasi",
+          "Cara melakukan sesuatu",
           "Jumlah benda",
-          "Cara melakukan sesuatu"
+          "Tempat atau lokasi"
         ],
         "kunci": "Tempat atau lokasi",
         "hint": "Jawabannya biasa diawali kata depan 'di ...'.",
@@ -94,9 +94,9 @@
       {
         "tanya": "Pada gulungan pesan tertulis kalimat yang belum lengkap tanda bacanya: 'Buih melihat penyu hijau di dekat pantai' Tanda baca yang tepat di akhir kalimat berita itu adalah apa?",
         "opsi": [
-          "Tanda tanya (?)",
           "Tanda titik (.)",
-          "Tanda seru (!)"
+          "Tanda seru (!)",
+          "Tanda tanya (?)"
         ],
         "kunci": "Tanda titik (.)",
         "hint": "Kalimat tersebut hanya memberi informasi biasa, bukan bertanya atau memerintah.",
@@ -109,8 +109,8 @@
         "tanya": "Bacalah teks singkat botol karang: 'Ombak pagi membawa botol kaca ke tepi pasir. Koko membukanya perlahan agar kertas di dalamnya tidak robek.' Mengapa Koko membuka botol secara perlahan?",
         "opsi": [
           "Karena Koko ingin membuang kertasnya",
-          "Karena botolnya sangat panas",
-          "Agar kertas pesan di dalamnya tidak robek"
+          "Agar kertas pesan di dalamnya tidak robek",
+          "Karena botolnya sangat panas"
         ],
         "kunci": "Agar kertas pesan di dalamnya tidak robek",
         "hint": "Lihat alasan setelah kata 'agar' di kalimat kedua.",
@@ -123,8 +123,8 @@
         "tanya": "Air di dekat terumbu karang sangat tenang, sedangkan di tengah laut bergelombang besar. Sinonim atau persamaan arti kata 'tenang' pada air adalah apa?",
         "opsi": [
           "Teduh dan tidak berombak besar",
-          "Kotor dan berlumpur",
-          "Sangat deras berputar"
+          "Sangat deras berputar",
+          "Kotor dan berlumpur"
         ],
         "kunci": "Teduh dan tidak berombak besar",
         "hint": "Air yang tenang permukaannya rata dan aman untuk menyelam.",
@@ -155,8 +155,8 @@
       {
         "tanya": "Koko guides the yellow submarine and sees 15 sea stars. What is the English word for 15?",
         "opsi": [
-          "Five",
           "Fifty",
+          "Five",
           "Fifteen"
         ],
         "kunci": "Fifteen",
@@ -183,9 +183,9 @@
       {
         "tanya": "Complete the sentence about Koko's hobby near the sea: 'I ... swimming with my friends.'",
         "opsi": [
+          "fish",
           "blue",
-          "like",
-          "fish"
+          "like"
         ],
         "kunci": "like",
         "hint": "Pilih kata kerja bahasa Inggris yang berarti suka.",
@@ -197,9 +197,9 @@
       {
         "tanya": "The submarine sees a small clownfish and a huge whale. Which English word means 'sangat besar'?",
         "opsi": [
-          "Thin",
+          "Huge",
           "Tiny",
-          "Huge"
+          "Thin"
         ],
         "kunci": "Huge",
         "hint": "Tiny berarti mungil dan thin berarti tipis.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Read Koko's submarine note: 'Do not touch the coral! Keep the sea clean.' What should divers NOT do?",
         "opsi": [
-          "Menyentuh terumbu karang",
           "Menjaga laut tetap bersih",
-          "Melihat ikan dari jendela"
+          "Melihat ikan dari jendela",
+          "Menyentuh terumbu karang"
         ],
         "kunci": "Menyentuh terumbu karang",
         "hint": "Perhatikan kalimat larangan yang diawali 'Do not ...'.",
@@ -231,8 +231,8 @@
         "tanya": "Di laboratorium bawah laut, Koko mengamati ubur-ubur, ikan, dan kepiting. Hewan laut manakah yang memiliki cangkang keras di luar tubuhnya?",
         "opsi": [
           "Ubur-ubur",
-          "Kepiting dan kerang",
-          "Belut air"
+          "Belut air",
+          "Kepiting dan kerang"
         ],
         "kunci": "Kepiting dan kerang",
         "hint": "Cangkang keras melindungi tubuh lunak hewan di dalamnya.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Koko membandingkan air laut dengan minyak goreng dalam botol percobaan. Ketika dituang ke mangkuk, keduanya mengikuti bentuk mangkuk. Kesimpulannya keduanya berwujud apa?",
         "opsi": [
+          "Benda cair",
           "Benda gas",
-          "Benda padat",
-          "Benda cair"
+          "Benda padat"
         ],
         "kunci": "Benda cair",
         "hint": "Benda yang mengalir dan bentuknya selalu mengikuti wadahnya.",
@@ -258,11 +258,11 @@
       {
         "tanya": "Di pantai terdapat pohon bakau yang akarnya tumbuh kuat di lumpur tepi laut. Apa manfaat penting hutan bakau bagi pantai?",
         "opsi": [
-          "Menahan ombak agar tanah pantai tidak mudah tergerus",
           "Membuat air laut menjadi kering",
-          "Menghalangi perahu nelayan selamanya"
+          "Menghalangi perahu nelayan selamanya",
+          "Menahan ombak"
         ],
-        "kunci": "Menahan ombak agar tanah pantai tidak mudah tergerus",
+        "kunci": "Menahan ombak",
         "hint": "Akar bakau yang rapat memecah kekuatan gelombang laut.",
         "langkah": [
           "Hutan bakau melindungi garis pantai dari pengikisan ombak (abrasi).",
@@ -272,9 +272,9 @@
       {
         "tanya": "Saat Koko menimbang bola plastik kosong dan batu karang seukuran genggaman, mana yang lebih berat saat diangkat?",
         "opsi": [
-          "Bola plastik kosong",
+          "Keduanya tidak punya berat",
           "Batu karang",
-          "Keduanya tidak punya berat"
+          "Bola plastik kosong"
         ],
         "kunci": "Batu karang",
         "hint": "Bola plastik berisi udara yang sangat ringan, sedangkan batu padat.",
@@ -286,11 +286,11 @@
       {
         "tanya": "Mengapa air laut yang masuk ke tambak garam di tepi pantai bisa menghasilkan butiran garam saat dijemur di bawah matahari?",
         "opsi": [
+          "Karena airnya menguap terkena panas matahari",
           "Karena hujan menurunkan garam dari awan",
-          "Karena matahari mengubah pasir menjadi garam",
-          "Karena airnya menguap terkena panas matahari dan menyisakan kristal garam"
+          "Karena matahari mengubah pasir menjadi garam"
         ],
-        "kunci": "Karena airnya menguap terkena panas matahari dan menyisakan kristal garam",
+        "kunci": "Karena airnya menguap terkena panas matahari",
         "hint": "Panas matahari membuat air menguap ke udara, sedangkan garam tetap tertinggal.",
         "langkah": [
           "Air laut mengandung garam terlarut.",
@@ -306,8 +306,8 @@
         "tanya": "Para penyelam bersama warga pantai membersihkan sampah plastik setiap bulan. Simbol sila ketiga Pancasila yang mencerminkan persatuan dalam kegiatan itu adalah apa?",
         "opsi": [
           "Pohon beringin",
-          "Bintang emas",
-          "Kepala banteng"
+          "Kepala banteng",
+          "Bintang emas"
         ],
         "kunci": "Pohon beringin",
         "hint": "Pohon besar berdaun rimbun tempat semua orang berteduh bersama.",
@@ -320,10 +320,10 @@
         "tanya": "Ketika membersihkan pantai bersama, ada sampah botol plastik dan ada daun kering. Bagaimana cara membuangnya dengan bijak bila tersedia dua tempat sampah terpisah?",
         "opsi": [
           "Mencampur semua sampah lalu menaruhnya di luar tong",
-          "Memilah botol plastik di tempat anorganik dan daun kering di tempat organik",
-          "Membuang daun ke laut dan plastik ke rumput"
+          "Membuang daun ke laut dan plastik ke rumput",
+          "Memilah botol plastik"
         ],
-        "kunci": "Memilah botol plastik di tempat anorganik dan daun kering di tempat organik",
+        "kunci": "Memilah botol plastik",
         "hint": "Sampah organik mudah membusuk menjadi kompos, sedangkan plastik bisa didaur ulang.",
         "langkah": [
           "Memilah sampah memudahkan pengolahan ulang dan kompos.",
@@ -333,9 +333,9 @@
       {
         "tanya": "Seorang nelayan sedang merapikan jaringnya di pinggir dermaga. Agar tidak mengganggu pekerjaannya saat kita bermain di pantai, apa yang harus dilakukan?",
         "opsi": [
-          "Melempar pasir ke arah jaring",
-          "Berlari melompati jaringnya berkali-kali",
-          "Bermain di area yang aman dan tidak menginjak jaring nelayan"
+          "Menarik jaring seorang diri saja",
+          "Bermain di area yang aman dan tidak menginjak jaring nelayan",
+          "Berlari melompati jaringnya berkali-kali"
         ],
         "kunci": "Bermain di area yang aman dan tidak menginjak jaring nelayan",
         "hint": "Menghormati orang yang sedang bekerja adalah sikap santun di tempat umum.",
@@ -347,11 +347,11 @@
       {
         "tanya": "Tim penyelam cilik berbeda pendapat tentang siapa yang mencatat temuan dan siapa yang memotret karang. Cara adil menyelesaikannya adalah apa?",
         "opsi": [
-          "Berdiskusi singkat dan bertukar tugas pada penyelaman berikutnya",
-          "Menyuruh yang paling kecil tidak usah ikut",
+          "Berdiskusi singkat",
+          "Meminta anggota termuda menunggu di luar",
           "Bertengkar sampai waktu habis"
         ],
-        "kunci": "Berdiskusi singkat dan bertukar tugas pada penyelaman berikutnya",
+        "kunci": "Berdiskusi singkat",
         "hint": "Bertukar peran memberi pengalaman belajar yang sama bagi semua anggota.",
         "langkah": [
           "Musyawarah dan bergantian tugas membuat semua anak merasa adil.",
@@ -361,11 +361,11 @@
       {
         "tanya": "Mengapa menjaga kebersihan sungai di dekat rumah juga ikut menyelamatkan terumbu karang di laut?",
         "opsi": [
+          "Karena sungai dan laut tidak pernah bertemu",
           "Karena ikan laut tinggal di rumah warga",
-          "Karena air sungai mengalir ke laut sehingga sampah sungai dapat terbawa sampai ke laut",
-          "Karena sungai dan laut tidak pernah bertemu"
+          "Karena air sungai mengalir ke laut"
         ],
-        "kunci": "Karena air sungai mengalir ke laut sehingga sampah sungai dapat terbawa sampai ke laut",
+        "kunci": "Karena air sungai mengalir ke laut",
         "hint": "Ingat ke mana muara aliran sungai bermuara.",
         "langkah": [
           "Sungai bermuara ke laut; sampah yang dibuang ke sungai akhirnya mencemari pantai dan karang.",

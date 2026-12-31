@@ -2,7 +2,7 @@
 
 **4.250 soal · UJI INTERNAL (menunggu peninjauan pedagogis guru)**
 
-Tersedia 170 paket dari 17 dunia untuk 10 jenjang. Setiap paket memuat 5 tujuan dengan 5 soal per tujuan. Hasil validasi otomatis hanya mencakup struktur dan pemeriksaan teknis. Kolom kosong berarti belum ditinjau.
+Tersedia 170 paket dari 17 dunia untuk 10 jenjang. Setiap paket memuat 5 tujuan dengan 5 soal per tujuan. Pembagian jumlah opsi mengikuti jenjang sesuai kaidah Puspendik: **3 opsi (A–C)** untuk PAUD/TK & SD Kelas 1–3 (`1.700` soal) dan **4 opsi (A–D)** untuk SD Kelas 4–6 & SMP Kelas 7–9 (`2.550` soal). Hasil validasi otomatis hanya mencakup struktur dan pemeriksaan teknis. Kolom kosong berarti belum ditinjau.
 
 Buka tautan paket di bawah. Uji tiap soal, lalu periksa kunci, pilihan pengecoh, beban baca, kejelasan suara, tingkatan materi, petunjuk dan langkah pembahasan. Cocokkan juga [kartu Detektif](kasus-detektif-v117.json) dengan bukti dan lab terkait. Catat soal yang perlu revisi menggunakan kunci tujuan dan urutan 1–5. Tulis keputusan **Revisi** atau **Layak** per paket setelah seluruh soal diperiksa.
 

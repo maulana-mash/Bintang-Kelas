@@ -6,8 +6,8 @@
         "tanya": "Di desa wisata terdapat 3 Rumah Gadang. Masing-masing Rumah Gadang memiliki 4 gonjong pada atapnya. Berapa jumlah seluruh gonjong pada ketiga rumah itu?",
         "opsi": [
           "10 gonjong",
-          "14 gonjong",
-          "12 gonjong"
+          "12 gonjong",
+          "14 gonjong"
         ],
         "kunci": "12 gonjong",
         "hint": "Kalikan jumlah rumah dengan banyak gonjong di tiap rumah.",
@@ -34,8 +34,8 @@
         "tanya": "Halaman depan Rumah Gadang dihiasi 45 pot bunga merah dan 38 pot bunga kuning untuk menyambut tamu. Berapa jumlah seluruh pot bunga?",
         "opsi": [
           "73 pot",
-          "83 pot",
-          "81 pot"
+          "81 pot",
+          "83 pot"
         ],
         "kunci": "83 pot",
         "hint": "Jumlahkan 5 + 8 pada satuan terlebih dahulu, lalu tambahkan simpanannya ke puluhan.",
@@ -48,8 +48,8 @@
         "tanya": "Pengrajin menata 32 ukiran kayu khas Minangkabau ke dalam 4 baris dinding sama banyak. Berapa ukiran pada setiap baris?",
         "opsi": [
           "7 ukiran",
-          "9 ukiran",
-          "8 ukiran"
+          "8 ukiran",
+          "9 ukiran"
         ],
         "kunci": "8 ukiran",
         "hint": "Cari bilangan yang jika dikalikan 4 hasilnya tepat 32.",
@@ -61,8 +61,8 @@
       {
         "tanya": "Sebuah lantai ruang pertemuan Rumah Gadang berbentuk persegi panjang dengan panjang 9 meter dan lebar 5 meter. Berapa meter keliling ruang itu?",
         "opsi": [
-          "28 meter",
           "14 meter",
+          "28 meter",
           "45 meter"
         ],
         "kunci": "28 meter",
@@ -94,9 +94,9 @@
       {
         "tanya": "Pada kalimat 'Rumah adat Tongkonan berasal dari Toraja, Sulawesi Selatan.', kata mana yang ditulis kapital karena nama provinsi?",
         "opsi": [
+          "Sulawesi Selatan",
           "Rumah adat",
-          "Berasal dari",
-          "Sulawesi Selatan"
+          "Berasal dari"
         ],
         "kunci": "Sulawesi Selatan",
         "hint": "Cari nama wilayah provinsi tempat daerah Toraja berada.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Bacalah teks singkat ini: 'Di bawah lantai Tongkonan berdiri tiang-tiang kayu yang kuat. Tiang kayu itu menopang bangunan agar tetap kokoh.' Apa fungsi tiang kayu menurut bacaan?",
         "opsi": [
-          "Menopang bangunan agar kokoh",
           "Sebagai hiasan jendela",
-          "Menutup pintu masuk rumah"
+          "Menutup pintu masuk rumah",
+          "Menopang bangunan agar kokoh"
         ],
         "kunci": "Menopang bangunan agar kokoh",
         "hint": "Perhatikan kalimat kedua pada bacaan tersebut.",
@@ -122,9 +122,9 @@
       {
         "tanya": "Lengkapi kalimat rumpang tentang Tongkonan: 'Atap Tongkonan melengkung indah ... bentuk perahu.' Kata pembanding yang paling tepat adalah apa?",
         "opsi": [
-          "karena",
           "seperti",
-          "sehingga"
+          "sehingga",
+          "karena"
         ],
         "kunci": "seperti",
         "hint": "Pilih kata yang digunakan untuk membandingkan dua bentuk yang mirip.",
@@ -169,9 +169,9 @@
       {
         "tanya": "Read this sentence: 'Honai has a thick grass roof to keep the room warm.' What does the word 'warm' mean?",
         "opsi": [
-          "Basah",
           "Hangat",
-          "Gelap"
+          "Gelap",
+          "Basah"
         ],
         "kunci": "Hangat",
         "hint": "Udara di pegunungan sangat dingin, jadi rumah perlu membuat suhu di dalamnya nyaman.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Which English sentence correctly explains why Honai is comfortable in cold mountain air?",
         "opsi": [
+          "It has no wall and no roof at all.",
           "Its open roof brings cold rain inside.",
-          "Its thick roof helps keep people warm inside.",
-          "It has no wall and no roof at all."
+          "Its thick roof helps keep people warm inside."
         ],
         "kunci": "Its thick roof helps keep people warm inside.",
         "hint": "Hubungkan atap tebal Honai dengan fungsinya menahan udara dingin.",
@@ -230,9 +230,9 @@
       {
         "tanya": "Di bagian tengah rumah adat Joglo berdiri empat tiang kayu utama yang menyangga atap tinggi. Apa nama empat tiang utama tersebut?",
         "opsi": [
-          "Gonjong",
+          "Saka guru",
           "Bilik bambu",
-          "Saka guru"
+          "Gonjong"
         ],
         "kunci": "Saka guru",
         "hint": "Istilah khas arsitektur Jawa untuk empat tiang pokok di tengah Joglo.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Tiang penyangga rumah Joglo umumnya dibuat dari kayu jati yang keras dan padat. Mengapa kayu jati dipilih sebagai bahan tiang?",
         "opsi": [
+          "Karena mudah meleleh saat kena panas",
           "Karena kuat menahan beban berat dan tahan lama",
-          "Karena sangat ringan seperti kapas",
-          "Karena mudah meleleh saat kena panas"
+          "Karena sangat ringan seperti kapas"
         ],
         "kunci": "Karena kuat menahan beban berat dan tahan lama",
         "hint": "Pikirkan sifat bahan yang dibutuhkan untuk menopang atap besar.",
@@ -258,11 +258,11 @@
       {
         "tanya": "Bagian tengah atap Joglo dibuat lebih tinggi dan curam dibanding bagian tepinya. Manfaat bentuk atap miring saat hujan deras adalah apa?",
         "opsi": [
-          "Air hujan tertahan di atas atap sebagai kolam",
-          "Air hujan cepat mengalir turun sehingga tidak menggenang",
-          "Atap menjadi lebih berat ketika basah"
+          "Air hujan cepat mengalir turun",
+          "Atap menjadi lebih berat ketika basah",
+          "Air hujan tertahan di atas atap sebagai kolam"
         ],
-        "kunci": "Air hujan cepat mengalir turun sehingga tidak menggenang",
+        "kunci": "Air hujan cepat mengalir turun",
         "hint": "Ingat sifat air yang selalu mengalir dari tempat tinggi ke tempat rendah.",
         "langkah": [
           "Permukaan atap yang miring memanfaatkan gaya gravitasi agar air segera turun.",
@@ -274,9 +274,9 @@
         "opsi": [
           "Udara menjadi pengap dan panas sekali",
           "Tidak ada udara yang bisa masuk ke pendopo",
-          "Angin mudah mengalir sehingga ruangan terasa lebih sejuk"
+          "Angin mudah mengalir"
         ],
-        "kunci": "Angin mudah mengalir sehingga ruangan terasa lebih sejuk",
+        "kunci": "Angin mudah mengalir",
         "hint": "Pertukaran udara lancar membantu membuang hawa panas dari ruangan.",
         "langkah": [
           "Atap tinggi memberi ruang bagi udara panas naik ke atas.",
@@ -286,11 +286,11 @@
       {
         "tanya": "Mengapa empat tiang saka guru diletakkan secara simetris membentuk persegi di tengah rumah Joglo, bukan berkumpul di satu sudut saja?",
         "opsi": [
-          "Agar beban atap terbagi merata sehingga bangunan seimbang dan kokoh",
           "Agar ruang tengah tidak bisa dilewati orang sama sekali",
-          "Agar satu sisi atap menjadi miring ke tanah"
+          "Agar satu sisi atap menjadi miring ke tanah",
+          "Agar beban atap terbagi merata"
         ],
-        "kunci": "Agar beban atap terbagi merata sehingga bangunan seimbang dan kokoh",
+        "kunci": "Agar beban atap terbagi merata",
         "hint": "Bayangkan meja dengan empat kaki seimbang dibandingkan semua kaki di satu sisi.",
         "langkah": [
           "Penopang yang tersebar merata menjaga titik keseimbangan bangunan.",
@@ -319,9 +319,9 @@
       {
         "tanya": "Ketika bagian tangga kayu Rumah Betang mulai longgar, warga berkumpul memperbaikinya bersama tanpa menunggu satu keluarga saja. Perilaku ini sesuai dengan sila keberapa?",
         "opsi": [
-          "Kebiasaan menunda pekerjaan bersama",
-          "Sikap tidak peduli terhadap lingkungan",
-          "Sila ketiga tentang persatuan dan kerja sama"
+          "Sila ketiga tentang persatuan dan kerja sama",
+          "Sikap mengutamakan pekerjaan pribadi saja",
+          "Kebiasaan menunda pekerjaan bersama"
         ],
         "kunci": "Sila ketiga tentang persatuan dan kerja sama",
         "hint": "Persatuan Indonesia terwujud melalui kerukunan dan gotong royong warga.",
@@ -333,9 +333,9 @@
       {
         "tanya": "Anak-anak dari dua keluarga di Rumah Betang ingin bermain di serambi panjang pada waktu yang sama. Agar tidak mengganggu penghuni lain yang beristirahat, apa yang sebaiknya dilakukan?",
         "opsi": [
-          "Bermain dengan suara wajar dan menyepakati batas area bermain",
+          "Melarang keluarga lain melintas di serambi",
           "Berteriak sekeras mungkin saat bermain kejar-kejaran",
-          "Melarang keluarga lain melintas di serambi"
+          "Bermain dengan suara wajar dan menyepakati batas area bermain"
         ],
         "kunci": "Bermain dengan suara wajar dan menyepakati batas area bermain",
         "hint": "Hak bermain harus seimbang dengan menghormati hak istirahat orang lain.",
@@ -347,9 +347,9 @@
       {
         "tanya": "Warga Rumah Betang mengadakan pertemuan untuk menentukan jadwal bersih-bersih serambi. Jika seorang tetangga berbeda pendapat, sikap yang baik adalah apa?",
         "opsi": [
-          "Memintanya keluar dari pertemuan",
           "Mendengarkan alasannya lalu mencari kesepakatan bersama",
-          "Mengabaikan suaranya tanpa alasan"
+          "Langsung memutuskan tanpa berdiskusi dahulu",
+          "Memintanya keluar dari pertemuan"
         ],
         "kunci": "Mendengarkan alasannya lalu mencari kesepakatan bersama",
         "hint": "Perbedaan pendapat dalam musyawarah diselesaikan lewat dialog yang santun.",
@@ -361,9 +361,9 @@
       {
         "tanya": "Indonesia memiliki beragam rumah adat seperti Rumah Gadang, Tongkonan, Honai, Joglo, dan Rumah Betang. Bagaimana cara anak kelas 3 menunjukkan rasa bangga terhadap keberagaman tersebut?",
         "opsi": [
-          "Mengejek bentuk rumah adat yang berbeda dari rumah kita",
           "Menganggap hanya budaya daerah sendiri yang paling bagus",
-          "Mempelajari keunikannya dan menghormati budaya dari semua daerah"
+          "Mempelajari keunikannya dan menghormati budaya dari semua daerah",
+          "Mengejek bentuk rumah adat yang berbeda dari rumah kita"
         ],
         "kunci": "Mempelajari keunikannya dan menghormati budaya dari semua daerah",
         "hint": "Keberagaman budaya adalah kekayaan bangsa yang harus dijaga bersama.",

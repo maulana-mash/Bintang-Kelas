@@ -5,9 +5,10 @@
       {
         "tanya": "Di Pohon Angka, barisan Fibonacci jumlah cabang dahan dimulai 1, 1, 2, 3, 5, 8, 13, ... Berapa jumlah cabang pada suku ke-9?",
         "opsi": [
-          "26",
           "21",
-          "34"
+          "26",
+          "34",
+          "39"
         ],
         "kunci": "34",
         "hint": "Setiap suku Fibonacci adalah jumlah dua suku tepat di depannya: cari suku ke-8 (8 + 13 = 21) lalu jumlahkan 13 + 21.",
@@ -19,9 +20,10 @@
       {
         "tanya": "Sebuah jembatan tali miring menghubungkan pangkal pohon ke menara pandang setinggi 8 m dengan jarak mendatar 15 m. Berapa meter panjang tali lurus jembatan tersebut?",
         "opsi": [
-          "17 meter",
+          "25 meter",
           "23 meter",
-          "19 meter"
+          "19 meter",
+          "17 meter"
         ],
         "kunci": "17 meter",
         "hint": "Terapkan teorema Pythagoras: akar(8^2 + 15^2).",
@@ -33,9 +35,10 @@
       {
         "tanya": "Diketahui fungsi jumlah bibit g(x) = 4x + 5. Jika g(a) = 29, berapa nilai a?",
         "opsi": [
-          "8",
+          "5",
           "6",
-          "5"
+          "8",
+          "9"
         ],
         "kunci": "6",
         "hint": "Susun persamaan 4a + 5 = 29 lalu selesaikan untuk a.",
@@ -47,12 +50,13 @@
       {
         "tanya": "Dua jalur patroli rimba saling sejajar pada peta Kartesius. Jika garis jalur pertama memiliki persamaan y = 2x - 3, berapa gradien garis jalur kedua?",
         "opsi": [
+          "2",
+          "1/5 (atau 0,2)",
           "-3",
-          "-1/2",
-          "2"
+          "-1/2"
         ],
         "kunci": "2",
-        "hint": "Dua garis yang sejajar selalu memiliki gradien yang sama besar (m2 = m1).",
+        "hint": "Dua garis yang sejajar selalu memiliki gradien yang sama besar (m² = m1).",
         "langkah": [
           "Pada bentuk y = mx + c, gradien garis pertama adalah m1 = 2.",
           "Karena sejajar, gradien garis kedua juga 2."
@@ -61,8 +65,9 @@
       {
         "tanya": "Rata-rata tinggi 6 bibit pohon adalah 40 cm. Setelah ditambah 2 bibit baru setinggi 52 cm dan 60 cm, berapa cm rata-rata tinggi seluruh 8 bibit sekarang?",
         "opsi": [
-          "44 cm",
+          "48 cm",
           "46 cm",
+          "44 cm",
           "42 cm"
         ],
         "kunci": "44 cm",
@@ -81,10 +86,11 @@
         "tanya": "Di perpustakaan rimba terdapat iklan layanan masyarakat: 'Hemat Kertas, Selamatkan Hutan Kita! Cetak Seperlunya Saja.' Apa perbedaan iklan layanan masyarakat dengan iklan komersial?",
         "opsi": [
           "Iklan layanan masyarakat wajib menjual produk mahal",
-          "Iklan layanan masyarakat bertujuan mengedukasi kebaikan sosial tanpa mencari keuntungan jual beli",
-          "Iklan komersial tidak boleh memuat gambar"
+          "Memaksakan satu pendapat tanpa mendengarkan sisi lain",
+          "Iklan komersial tidak boleh memuat gambar",
+          "Iklan layanan masyarakat bertujuan mengedukasi kebaikan sosial"
         ],
-        "kunci": "Iklan layanan masyarakat bertujuan mengedukasi kebaikan sosial tanpa mencari keuntungan jual beli",
+        "kunci": "Iklan layanan masyarakat bertujuan mengedukasi kebaikan sosial",
         "hint": "Iklan komersial mempromosikan barang/jasa demi penjualan, sedangkan ini mengajak perubahan sikap positif.",
         "langkah": [
           "Iklan layanan masyarakat (ILM) berfokus pada pesan sosial seperti pelestarian hutan, kesehatan, dan keselamatan.",
@@ -95,10 +101,11 @@
         "tanya": "Bacalah kalimat artikel populer tentang hutan: 'Tanah gambut di Kalimantan memiliki ketebalan hingga lebih dari 10 meter dan menyimpan cadangan karbon sangat besar.' Ciri data ilmiah populer yang tampak adalah apa?",
         "opsi": [
           "Berisi cerita khayalan tokoh peri",
-          "Menggunakan istilah rumit tanpa penjelasan",
-          "Menyertakan fakta objektif dan angka terukur dengan bahasa mudah dipahami umum"
+          "Menyertakan fakta objektif",
+          "Menyatakan pertentangan mutlak",
+          "Menggunakan istilah rumit tanpa penjelasan"
         ],
-        "kunci": "Menyertakan fakta objektif dan angka terukur dengan bahasa mudah dipahami umum",
+        "kunci": "Menyertakan fakta objektif",
         "hint": "Artikel ilmiah populer memadukan keakuratan data ilmiah dengan keterbacaan bagi masyarakat luas.",
         "langkah": [
           "Angka 10 meter dan fakta simpanan karbon membuat argumen pelestarian gambut kuat.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Dalam mengulas buku cerita petualangan rimba, Koko menuliskan ringkasan alur cerita tanpa membocorkan akhir mengejutkannya agar pembaca tetap penasaran. Bagian ulasan ini disebut apa?",
         "opsi": [
-          "Sinopsis (tafsiran isi cerita)",
-          "Identitas buku",
-          "Biodata pengulas"
+          "Sinopsis",
+          "Komplikasi",
+          "Biodata pengulas",
+          "Identitas buku"
         ],
-        "kunci": "Sinopsis (tafsiran isi cerita)",
+        "kunci": "Sinopsis",
         "hint": "Ringkasan singkat jalannya cerita yang menjadi pengantar sebelum penilaian kelebihan-kekurangan.",
         "langkah": [
           "Sinopsis memberi gambaran umum tema dan konflik cerita.",
@@ -123,10 +131,11 @@
         "tanya": "Pada puisi bertema rimba tertulis: 'Akar-akar tua menggenggam bumi dengan setia / Menahan gemuruh hujan yang murka.' Diksi 'menggenggam' dan 'setia' membangun suasana apa?",
         "opsi": [
           "Kesedihan tanpa harapan",
-          "Keteguhan, perlindungan, dan kesetiaan alam menjaga keseimbangan bumi",
-          "Suasana humor jenaka"
+          "Suasana humor jenaka",
+          "Keteguhan, perlindungan",
+          "Petani malas memanen padi"
         ],
-        "kunci": "Keteguhan, perlindungan, dan kesetiaan alam menjaga keseimbangan bumi",
+        "kunci": "Keteguhan, perlindungan",
         "hint": "Perhatikan nuansa makna kuat dan penuh pengabdian dari pilihan kata tersebut.",
         "langkah": [
           "Diksi (pilihan kata) menentukan nada dan suasana batin dalam puisi modern.",
@@ -136,11 +145,12 @@
       {
         "tanya": "Pada teks pidato persuasif Hari Hutan Internasional, pembicara berkata: 'Bayangkan betapa pilunya satwa rimba kehilangan rumah jika hutan terus terbakar.' Pendekatan persuasi apakah yang digunakan?",
         "opsi": [
-          "Pendekatan hukum perdata",
           "Pendekatan rumus matematika",
-          "Pendekatan emosi (menggugah perasaan empati pendengar)"
+          "Pendekatan hukum perdata",
+          "Pendekatan emosi",
+          "Penanda penutup surat"
         ],
-        "kunci": "Pendekatan emosi (menggugah perasaan empati pendengar)",
+        "kunci": "Pendekatan emosi",
         "hint": "Kata 'Bayangkan betapa pilunya...' menyentuh rasa iba dan empati audiens.",
         "langkah": [
           "Pendekatan emosi (pathos) mengajak pendengar merasakan dampak nyata isu yang dibahas.",
@@ -155,11 +165,12 @@
       {
         "tanya": "Read the rainforest narrative: 'Suddenly, a heavy storm snapped the wooden bridge, trapping the little deer on the muddy bank.' Which part of a narrative text is this?",
         "opsi": [
-          "Complication (munculnya masalah/konflik)",
+          "Complication",
+          "Re-orientation",
           "Orientation",
-          "Re-orientation"
+          "Reorientation"
         ],
-        "kunci": "Complication (munculnya masalah/konflik)",
+        "kunci": "Complication",
         "hint": "Kata 'Suddenly' (tiba-tiba) dan terjadinya bahaya jembatan putus menandai konflik cerita.",
         "langkah": [
           "Complication menghadirkan tantangan yang harus dihadapi tokoh utama.",
@@ -169,11 +180,12 @@
       {
         "tanya": "Tuni says to the patrol team, 'I think planting bamboo along the riverbank is a great idea.' Choose a polite expression of agreement.",
         "opsi": [
+          "Where is your helmet?",
           "I ate noodles this morning.",
-          "I totally agree with you; bamboo roots hold the soil strongly.",
-          "Where is your helmet?"
+          "No, I bought a red coat.",
+          "I totally agree."
         ],
-        "kunci": "I totally agree with you; bamboo roots hold the soil strongly.",
+        "kunci": "I totally agree.",
         "hint": "Agreement berarti ungkapan setuju terhadap pendapat teman.",
         "langkah": [
           "'I totally agree with you' artinya saya sepenuhnya setuju denganmu.",
@@ -183,9 +195,10 @@
       {
         "tanya": "Complete the forest camp rule showing prohibition: 'Hikers ... leave any food waste outside their tents at night.'",
         "opsi": [
-          "have",
+          "have to",
+          "must not",
           "should to",
-          "must not"
+          "have"
         ],
         "kunci": "must not",
         "hint": "Modal larangan tegas agar sisa makanan tidak menarik hewan liar datang ke tenda.",
@@ -197,11 +210,12 @@
       {
         "tanya": "Read Koko's memo to Tuni: 'Tuni, please bring the binoculars to the Purple Tree tower at 07.00 tomorrow. We will observe hornbills. - Koko.' What should Tuni bring?",
         "opsi": [
-          "The binoculars (teropong binokular)",
           "A winter blanket",
-          "A submarine compass"
+          "A submarine compass",
+          "The binoculars",
+          "The sail tore apart"
         ],
-        "kunci": "The binoculars (teropong binokular)",
+        "kunci": "The binoculars",
         "hint": "Cari benda setelah frasa 'please bring' pada memo singkat tersebut.",
         "langkah": [
           "Memo adalah catatan pesan singkat yang langsung menyampaikan permintaan, waktu, dan tujuan.",
@@ -211,9 +225,10 @@
       {
         "tanya": "Complete the past continuous recount: 'The birds ... loudly when the first rays of sunlight touched the forest canopy.'",
         "opsi": [
-          "was singing",
+          "sings",
           "were singing",
-          "sings"
+          "was singing",
+          "were crossing"
         ],
         "kunci": "were singing",
         "hint": "Subjeknya jamak ('The birds'), jadi Past Continuous memakai 'were + V-ing'.",
@@ -231,8 +246,9 @@
         "tanya": "Di bawah pohon ungu, Koko mengamati sayatan melintang batang tumbuhan di mikroskop. Jaringan pembuluh manakah yang mengangkut air dan mineral dari akar menuju daun?",
         "opsi": [
           "Epidermis luar",
-          "Floem (pembuluh tapis)",
-          "Xilem (pembuluh kayu)"
+          "Xilem (pembuluh kayu)",
+          "Rambut akar saja",
+          "Floem (pembuluh tapis)"
         ],
         "kunci": "Xilem (pembuluh kayu)",
         "hint": "Floem mengedarkan hasil fotosintesis dari daun ke seluruh tubuh, sedangkan jaringan ini mengalirkan air ke atas.",
@@ -244,11 +260,12 @@
       {
         "tanya": "Pekerja rimba mengangkat batang kayu berat menggunakan linggis panjang dengan batu kecil sebagai titik tumpu dekat kayu. Pesawat sederhana jenis apakah yang digunakan?",
         "opsi": [
-          "Tuas (pengungkit) jenis pertama",
           "Katrol tetap",
-          "Sekrup ulir"
+          "Sekrup ulir",
+          "Tuas jenis pertama",
+          "Roda berporos"
         ],
-        "kunci": "Tuas (pengungkit) jenis pertama",
+        "kunci": "Tuas jenis pertama",
         "hint": "Titik tumpu berada di antara titik beban (kayu) dan titik kuasa (tangan), sama seperti gunting dan jungkat-jungkit.",
         "langkah": [
           "Tuas jenis I: tumpu di tengah; jenis II: beban di tengah (gerobak dorong); jenis III: kuasa di tengah (pinset).",
@@ -258,9 +275,10 @@
       {
         "tanya": "Seorang penjaga hutan mengungkit batu seberat 600 N memakai tuas dengan lengan beban 0,5 m dan lengan kuasa 2 m. Berapa Newton gaya kuasa minimal yang dibutuhkan?",
         "opsi": [
-          "300 N",
           "150 N",
-          "2.400 N"
+          "300 N",
+          "450 N",
+          "600 N"
         ],
         "kunci": "150 N",
         "hint": "Gunakan persamaan tuas W x lb = F x lk, jadi 600 x 0,5 = F x 2.",
@@ -272,9 +290,10 @@
       {
         "tanya": "Dalam sistem pencernaan manusia, enzim amilase di rongga mulut memulai penguraian zat tepung (karbohidrat) menjadi gula sederhana. Enzim pepsin di lambung berfungsi memecah zat gizi apa?",
         "opsi": [
-          "Vitamin menjadi tulang",
+          "Glukosa dan oksigen",
+          "Protein menjadi pepton",
           "Lemak menjadi air saja",
-          "Protein menjadi pepton"
+          "Vitamin menjadi tulang"
         ],
         "kunci": "Protein menjadi pepton",
         "hint": "Lambung menghasilkan HCl (membunuh kuman), pepsin (memecah protein), dan renin (mengendapkan protein susu).",
@@ -286,9 +305,10 @@
       {
         "tanya": "Di antara zat berikut yang terdapat di rimba: oksigen (O2), air (H2O), dan tanah kebun. Manakah yang tergolong senyawa kimia?",
         "opsi": [
-          "Air (H2O)",
+          "Bunga mawar",
           "Oksigen (O2)",
-          "Tanah kebun"
+          "Tanah kebun",
+          "Air (H2O)"
         ],
         "kunci": "Air (H2O)",
         "hint": "Senyawa terbentuk dari gabungan dua atau lebih unsur berbeda melalui reaksi kimia dengan perbandingan tetap.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Pancasila sebagai kepribadian bangsa Indonesia berarti sikap, budaya gotong royong, dan kearifan menjaga alam bersama menjadi ciri khas yang membedakan bangsa Indonesia dengan bangsa lain. Sikap nyata pelajar menjaga jati diri ini adalah apa?",
         "opsi": [
+          "Membuat siswa lupa pada pelajaran matematika",
           "Meninggalkan seluruh adat sopan santun lokal",
-          "Mengamalkan nilai gotong royong, santun, dan peduli lingkungan dalam kehidupan nyata",
-          "Meniru perilaku negatif dari luar tanpa filter"
+          "Meniru perilaku negatif dari luar tanpa filter",
+          "Mengamalkan nilai gotong royong, santun"
         ],
-        "kunci": "Mengamalkan nilai gotong royong, santun, dan peduli lingkungan dalam kehidupan nyata",
+        "kunci": "Mengamalkan nilai gotong royong, santun",
         "hint": "Kepribadian bangsa tampak dari perilaku sehari-hari warganya.",
         "langkah": [
           "Nilai luhur Pancasila terwujud nyata saat dipraktikkan di rumah, sekolah, dan masyarakat.",
@@ -319,11 +340,12 @@
       {
         "tanya": "Dalam tata urutan peraturan perundang-undangan nasional, Undang-Undang (UU) dibentuk bersama oleh lembaga legislatif dan presiden. Lembaga pembentuk UU tersebut adalah siapa?",
         "opsi": [
+          "DPR bersama Presiden",
           "Pengurus RT saja",
-          "Kepala Sekolah dan OSIS",
-          "DPR bersama Presiden (dan DPD untuk bidang tertentu)"
+          "Asas kekuatan fisik",
+          "Kepala Sekolah dan OSIS"
         ],
-        "kunci": "DPR bersama Presiden (dan DPD untuk bidang tertentu)",
+        "kunci": "DPR bersama Presiden",
         "hint": "Diatur dalam Pasal 20 UUD NRI 1945 tentang kekuasaan membentuk undang-undang.",
         "langkah": [
           "Setiap rancangan undang-undang dibahas DPR dan Presiden untuk mendapat persetujuan bersama.",
@@ -333,11 +355,12 @@
       {
         "tanya": "Semangat Sumpah Pemuda 1928 mengajarkan bahwa persatuan pemuda mampu mengatasi batas suku, agama, dan daerah. Bagaimana relevansinya saat pelajar SMP membentuk komunitas peduli lingkungan lintas sekolah?",
         "opsi": [
-          "Menyatukan tenaga dan kreativitas pemuda dari berbagai latar untuk aksi nyata merawat bumi Indonesia",
           "Hanya menerima anggota dari satu kecamatan",
-          "Bersaing menjatuhkan komunitas lain"
+          "Bersaing menjatuhkan komunitas lain",
+          "Menyatukan tenaga",
+          "Mempertahankan perpecahan antarpulau"
         ],
-        "kunci": "Menyatukan tenaga dan kreativitas pemuda dari berbagai latar untuk aksi nyata merawat bumi Indonesia",
+        "kunci": "Menyatukan tenaga",
         "hint": "Kolaborasi lintas sekolah memperluas dampak positif pelestarian lingkungan.",
         "langkah": [
           "Semangat persatuan Sumpah Pemuda terus hidup dalam gerakan sosial pemuda masa kini.",
@@ -348,10 +371,11 @@
         "tanya": "Pelestarian budaya lokal seperti tradisi menanam pohon adat dan nyanyian daerah di era media sosial membutuhkan peran aktif generasi muda. Langkah pelestarian yang kreatif sekaligus menghormati tradisi adalah apa?",
         "opsi": [
           "Mengubah makna adat sembarangan untuk bahan olokan",
-          "Mendokumentasikan dan mempromosikannya secara autentik lewat media digital sambil mempelajarinya",
-          "Membiarkannya punah tanpa dicatat"
+          "Membiarkannya punah tanpa dicatat",
+          "Mengabaikan pelajaran sekolah",
+          "Mendokumentasikan dan mempromosikannya"
         ],
-        "kunci": "Mendokumentasikan dan mempromosikannya secara autentik lewat media digital sambil mempelajarinya",
+        "kunci": "Mendokumentasikan dan mempromosikannya",
         "hint": "Media digital menjadi sarana kuat mengenalkan budaya Nusantara kepada generasi sebaya.",
         "langkah": [
           "Pelestarian aktif menjaga tradisi tetap hidup, dimengerti, dan dicintai generasi berikutnya.",
@@ -362,10 +386,11 @@
         "tanya": "Jika seorang siswa melihat pelanggaran aturan sekolah seperti merusak tanaman di taman sekolah, sikap taat peraturan yang dewasa adalah apa?",
         "opsi": [
           "Membiarkannya karena bukan tanaman milik pribadi",
-          "Ikut mematahkan dahan tanaman lainnya",
-          "Mengingatkan secara santun dan melapor kepada guru atau OSIS bila kerusakan berlanjut"
+          "Mengingatkan secara santun",
+          "Membiarkan pengendara terjatuh",
+          "Ikut mematahkan dahan tanaman lainnya"
         ],
-        "kunci": "Mengingatkan secara santun dan melapor kepada guru atau OSIS bila kerusakan berlanjut",
+        "kunci": "Mengingatkan secara santun",
         "hint": "Kesadaran hukum dimulai dari kepedulian menjaga fasilitas dan aturan sekolah.",
         "langkah": [
           "Taman sekolah adalah milik bersama yang wajib dijaga bersama.",

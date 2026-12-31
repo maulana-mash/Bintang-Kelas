@@ -5,9 +5,10 @@
       {
         "tanya": "Sebuah menu sarapan sehat berisi 60 g karbohidrat (4 kkal/g), 20 g protein (4 kkal/g), dan 10 g lemak (9 kkal/g). Berapa total energi menu tersebut?",
         "opsi": [
-          "360 kkal",
+          "490 kkal",
+          "450 kkal",
           "410 kkal",
-          "450 kkal"
+          "360 kkal"
         ],
         "kunci": "410 kkal",
         "hint": "Hitung masing-masing: (60×4) + (20×4) + (10×9).",
@@ -19,9 +20,10 @@
       {
         "tanya": "Di Dapur Nusantara, harga 3 kg tepung dan 2 kg gula adalah Rp74.000, sedangkan 1 kg tepung dan 2 kg gula Rp46.000. Berapa harga 1 kg tepung?",
         "opsi": [
-          "Rp16.000",
           "Rp12.000",
-          "Rp14.000"
+          "Rp14.000",
+          "Rp16.000",
+          "Rp18.000"
         ],
         "kunci": "Rp14.000",
         "hint": "Kurangkan kedua persamaan untuk menghilangkan 2 kg gula: 2T = 74.000 − 46.000.",
@@ -33,8 +35,9 @@
       {
         "tanya": "Sebuah loyang prisma alas persegi panjang berukuran 20 cm × 15 cm diisi adonan setinggi 6 cm. Berapa liter volume adonan tersebut?",
         "opsi": [
+          "5 liter",
+          "3,4 liter",
           "1,8 liter",
-          "18 liter",
           "0,18 liter"
         ],
         "kunci": "1,8 liter",
@@ -47,9 +50,10 @@
       {
         "tanya": "Peluang munculnya kue rasa pandan dari sebuah kotak tertutup berisi 5 kue pandan, 7 kue cokelat, dan 8 kue keju jika diambil 1 secara acak adalah berapa?",
         "opsi": [
-          "1/3",
+          "1/6",
+          "1/5",
           "1/4",
-          "1/5"
+          "1/3"
         ],
         "kunci": "1/4",
         "hint": "Total kue = 5 + 7 + 8 = 20; peluang pandan = 5/20.",
@@ -61,9 +65,10 @@
       {
         "tanya": "Grafik penyusutan berat buah saat dikeringkan menunjukkan 10 kg mangga segar menghasilkan 2,5 kg mangga kering. Berapa kg mangga segar diperlukan untuk 6 kg mangga kering?",
         "opsi": [
-          "15 kg",
+          "28 kg",
+          "24 kg",
           "20 kg",
-          "24 kg"
+          "15 kg"
         ],
         "kunci": "24 kg",
         "hint": "Rasio segar : kering = 10 : 2,5 = 4 : 1, jadi kalikan 6 kg dengan 4.",
@@ -80,9 +85,10 @@
       {
         "tanya": "Bacalah teks eksplanasi pangan: 'Saat kedelai difermentasi selama 36–48 jam, hifa jamur menyelimuti biji hingga terbentuk padatan putih beraroma khas.' Kata kerja material (tindakan fisik) dalam kalimat itu adalah apa?",
         "opsi": [
-          "Difermentasi dan menyelimuti",
+          "Imajinatif fiksi fantasi",
           "Berwarna dan khas",
-          "Selama dan hingga"
+          "Selama dan hingga",
+          "Difermentasi dan menyelimuti"
         ],
         "kunci": "Difermentasi dan menyelimuti",
         "hint": "Verba material menyatakan proses atau aktivitas fisik yang tampak.",
@@ -94,9 +100,10 @@
       {
         "tanya": "Dalam iklan layanan masyarakat tentang jajanan sehat: 'Cek KLIK sebelum beli: Kemasan, Label, Izin Edar, dan Kedaluwarsa!' Mengapa akronim KLIK digunakan?",
         "opsi": [
-          "Sekadar singkatan acak tanpa arti",
           "Memudahkan masyarakat mengingat empat langkah penting keamanan pangan",
-          "Mengganti nama merek dagang"
+          "Mengurangi jumlah penumpang bus",
+          "Mengganti nama merek dagang",
+          "Sekadar singkatan acak tanpa arti"
         ],
         "kunci": "Memudahkan masyarakat mengingat empat langkah penting keamanan pangan",
         "hint": "Akronim singkat berfungsi sebagai jembatan ingatan (mnemonik) yang efektif.",
@@ -108,11 +115,12 @@
       {
         "tanya": "Manakah kalimat tanggapan kritis yang santun terhadap ulasan makanan tradisional yang kurang tepat?",
         "opsi": [
+          "Resepnya menarik.",
+          "Harga helm sepeda bermacam-macam di toko.",
           "Tulisanmu salah total dan tidak pantas dibaca siapa pun!",
-          "Semua orang tahu kamu tidak bisa memasak.",
-          "Resepnya menarik, tetapi warna cokelat gudeg aslinya dari daun jati dan gula aren."
+          "Semua orang tahu kamu tidak bisa memasak."
         ],
-        "kunci": "Resepnya menarik, tetapi warna cokelat gudeg aslinya dari daun jati dan gula aren.",
+        "kunci": "Resepnya menarik.",
         "hint": "Kritik konstruktif dimulai dari apresiasi lalu menyampaikan koreksi berbasis fakta dengan bahasa santun.",
         "langkah": [
           "Pilihan pertama sopan, informatif, dan memberi perbaikan akurat.",
@@ -122,11 +130,12 @@
       {
         "tanya": "Perhatikan kalimat: 'Pengawet alami seperti garam, gula, dan cuka relatif lebih aman dibandingkan pengawet sintetis berlebih.' Frasa 'relatif lebih aman' menunjukkan sikap penulis yang bagaimana?",
         "opsi": [
-          "Objektif dan hati-hati (tidak mengklaim mutlak tanpa batas)",
+          "Berlebihan secara emosional",
+          "Hanya mencari kesalahan penulis",
           "Ragu-ragu tanpa dasar",
-          "Berlebihan secara emosional"
+          "Objektif dan hati-hati"
         ],
-        "kunci": "Objektif dan hati-hati (tidak mengklaim mutlak tanpa batas)",
+        "kunci": "Objektif dan hati-hati",
         "hint": "Penulisan ilmiah menggunakan penanda kehati-hatian karena garam/gula berlebih juga ada batasnya.",
         "langkah": [
           "Diksi 'relatif lebih aman' akurat secara ilmiah.",
@@ -137,6 +146,7 @@
         "tanya": "Pada struktur teks ulasan (resensi) buku resep Nusantara, bagian yang menimbang kelebihan serta kekurangan kelengkapan takaran dan ilustrasi buku disebut apa?",
         "opsi": [
           "Identitas buku",
+          "Biodata pengulas",
           "Analisis / evaluasi",
           "Sinopsis singkat"
         ],
@@ -155,9 +165,10 @@
       {
         "tanya": "Read the passage: 'When baking bread, yeast breaks down simple sugars into carbon dioxide and trace alcohol. The trapped gas makes the dough rise while heat bakes the structure firm.' What causes the dough to rise?",
         "opsi": [
-          "Air dingin yang membeku di dalam oven",
+          "Gas karbon dioksida yang terperangkap di dalam adonan",
           "Garam yang berubah menjadi gula",
-          "Gas karbon dioksida yang terperangkap di dalam adonan"
+          "Air dingin yang membeku di dalam oven",
+          "Rasa haus selalu muncul sebelum belajar dimulai"
         ],
         "kunci": "Gas karbon dioksida yang terperangkap di dalam adonan",
         "hint": "Find the sentence starting with 'The trapped gas...'.",
@@ -171,6 +182,7 @@
         "opsi": [
           "The natural food coloring is being tested by the students right now.",
           "The natural food coloring is test by the students right now.",
+          "The blood samples was analyze carefully in the laboratory.",
           "The natural food coloring are being tested right now."
         ],
         "kunci": "The natural food coloring is being tested by the students right now.",
@@ -183,9 +195,10 @@
       {
         "tanya": "What does 'shelf life' mean in food science?",
         "opsi": [
+          "Berat piring saji di restoran",
           "Tinggi rak dapur dalam sentimeter",
-          "Masa simpan aman suatu produk pangan sebelum kualitasnya menurun",
-          "Berat piring saji di restoran"
+          "Desain bangunan yang hanya dipakai di luar angkasa",
+          "Masa simpan aman suatu produk pangan sebelum kualitasnya menurun"
         ],
         "kunci": "Masa simpan aman suatu produk pangan sebelum kualitasnya menurun",
         "hint": "Packaging and storage temperature strongly affect shelf life.",
@@ -197,6 +210,7 @@
       {
         "tanya": "Complete the sentence: 'Neither artificial dye ___ borax is allowed in school canteen food.'",
         "opsi": [
+          "checks",
           "or",
           "and",
           "nor"
@@ -212,6 +226,7 @@
         "tanya": "In an English nutrition quiz: '1 gram of fat provides 9 kilocalories, whereas 1 gram of carbohydrate or protein provides 4 kilocalories.' Which nutrient is most calorie-dense per gram?",
         "opsi": [
           "Fat (lemak)",
+          "Iron (besi)",
           "Carbohydrate",
           "Protein"
         ],
@@ -230,11 +245,12 @@
       {
         "tanya": "Dalam sistem pencernaan, zat aditif berbahaya seperti boraks dan formalin dilarang keras ditambahkan pada bakso atau mi karena alasan ilmiah apa?",
         "opsi": [
+          "Vitamin menjadi tulang",
           "Membuat makanan langsung hambar tanpa rasa",
-          "Bersifat toksik (beracun) dan dapat merusak organ hati serta ginjal jika terakumulasi",
+          "Bersifat toksik",
           "Karena harganya lebih murah daripada air"
         ],
-        "kunci": "Bersifat toksik (beracun) dan dapat merusak organ hati serta ginjal jika terakumulasi",
+        "kunci": "Bersifat toksik",
         "hint": "Boraks adalah bahan pembersih/industri dan formalin pengawet non-pangan.",
         "langkah": [
           "Konsumsi berulang zat toksik memicu kerusakan organ serius jangka panjang.",
@@ -244,9 +260,10 @@
       {
         "tanya": "Uji kandungan zat gizi pada putih telur menggunakan reagen Biuret menghasilkan perubahan warna menjadi ungu. Hal ini membuktikan putih telur kaya akan apa?",
         "opsi": [
-          "Amilum (pati)",
+          "Protein",
           "Glukosa murni",
-          "Protein"
+          "Amilum (pati)",
+          "Lemak murni"
         ],
         "kunci": "Protein",
         "hint": "Ingat pasangan uji makanan: Lugol untuk pati (biru tua), Benedict untuk glukosa, dan Biuret untuk zat pembangun.",
@@ -258,11 +275,12 @@
       {
         "tanya": "Mengapa saat mencampurkan minyak dan cuka untuk saus salad, penambahan sedikit kuning telur (lesitin) membuat saus tidak cepat memisah lagi?",
         "opsi": [
-          "Lesitin berperan sebagai pengemulsi (emulsifier) yang menjembatani molekul air dan minyak",
-          "Kuning telur menghilangkan seluruh minyak",
-          "Cuka membekukan minyak menjadi es"
+          "Kenaikan titik beku air menjadi 50°C",
+          "Kuning telur mengurangi seluruh minyak",
+          "Cuka membekukan minyak menjadi es",
+          "Lesitin berperan sebagai pengemulsi"
         ],
-        "kunci": "Lesitin berperan sebagai pengemulsi (emulsifier) yang menjembatani molekul air dan minyak",
+        "kunci": "Lesitin berperan sebagai pengemulsi",
         "hint": "Molekul pengemulsi memiliki ujung suka air (hidrofilik) dan ujung suka minyak (hidrofobik).",
         "langkah": [
           "Lesitin menstabilkan tetesan minyak agar tersebar halus dalam air.",
@@ -272,9 +290,10 @@
       {
         "tanya": "Enzim lipase yang dihasilkan pankreas bekerja di usus halus untuk memecah lemak makanan (seperti minyak kelapa) menjadi molekul apa agar bisa diserap?",
         "opsi": [
-          "Glukosa dan oksigen",
+          "Karbon dioksida dan batu",
           "Asam lemak dan gliserol",
-          "Karbon dioksida dan batu"
+          "Glukosa dan oksigen",
+          "Vitamin menjadi tulang"
         ],
         "kunci": "Asam lemak dan gliserol",
         "hint": "Setiap makronutrien punya enzim pemecah khusus: amilase (karbohidrat), protease (protein), lipase (lemak).",
@@ -286,11 +305,12 @@
       {
         "tanya": "Pemanasan bahan pangan dengan metode pengukusan (100 °C) dibandingkan pembakaran langsung pada arang sangat panas (di atas 300 °C) lebih dianjurkan secara kesehatan karena apa?",
         "opsi": [
+          "Menghentikan penyerapan air seluruhnya",
           "Karena uap air tidak membawa panas sama sekali",
           "Agar makanan tetap mentah",
-          "Mengurangi terbentuknya senyawa arang gosong karsinogenik sekaligus menjaga kelembapan zat gizi"
+          "Mengurangi terbentuknya senyawa arang gosong karsinogenik"
         ],
-        "kunci": "Mengurangi terbentuknya senyawa arang gosong karsinogenik sekaligus menjaga kelembapan zat gizi",
+        "kunci": "Mengurangi terbentuknya senyawa arang gosong karsinogenik",
         "hint": "Bagian makanan yang hangus gosong mengandung senyawa tidak sehat jika sering dikonsumsi.",
         "langkah": [
           "Mengukus atau memanggang suhu terkendali jauh lebih aman dan sehat.",
@@ -305,11 +325,12 @@
       {
         "tanya": "Pengawasan keamanan pangan jajanan anak sekolah melibatkan BPOM, sekolah, pedagang, dan orang tua. Mengapa kolaborasi multipihak ini penting?",
         "opsi": [
-          "Menciptakan ekosistem kantin jujur, sehat, dan bebas bahan berbahaya bagi seluruh siswa",
+          "Hanya untuk menaikkan biaya cetak stiker",
+          "Supaya siswa tidak boleh jajan sama sekali",
           "Agar pedagang kesulitan berjualan",
-          "Supaya siswa tidak boleh jajan sama sekali"
+          "Menciptakan ekosistem kantin jujur, sehat"
         ],
-        "kunci": "Menciptakan ekosistem kantin jujur, sehat, dan bebas bahan berbahaya bagi seluruh siswa",
+        "kunci": "Menciptakan ekosistem kantin jujur, sehat",
         "hint": "Keamanan pangan anak memerlukan edukasi dan pengawasan bersama.",
         "langkah": [
           "Pedagang dibina memakai bahan aman sementara siswa dilatih memilih jajanan sehat.",
@@ -320,10 +341,11 @@
         "tanya": "Mengapa klaim palsu pada kemasan makanan seperti menulis '100% madu murni' padahal sebagian besar sirup gula melanggar etika sekaligus hukum?",
         "opsi": [
           "Hanya kesalahan desain warna label",
-          "Merugikan konsumen secara ekonomi dan kesehatan serta melanggar UU Perlindungan Konsumen",
-          "Karena sirup gula lebih mahal daripada madu"
+          "Merugikan konsumen",
+          "Karena sirup gula lebih mahal daripada madu",
+          "Menimbulkan ketakutan antarwarga"
         ],
-        "kunci": "Merugikan konsumen secara ekonomi dan kesehatan serta melanggar UU Perlindungan Konsumen",
+        "kunci": "Merugikan konsumen",
         "hint": "Informasi produk harus jujur dan dapat dipertanggungjawabkan.",
         "langkah": [
           "Kejujuran label membangun kepercayaan pasar yang sehat dan adil.",
@@ -333,9 +355,10 @@
       {
         "tanya": "Di daerah yang mengalami bencana banjir, dapur umum warga segera dibuka untuk memasak makanan hangat bagi pengungsi dari berbagai latar belakang. Nilai kebangsaan apa yang paling bersinar?",
         "opsi": [
+          "Kemanusiaan yang adil dan beradab serta semangat gotong royong",
+          "Perjanjian sementara yang berlaku 5 tahun saja",
           "Persaingan antarwilayah",
-          "Sikap memikirkan diri sendiri",
-          "Kemanusiaan yang adil dan beradab serta semangat gotong royong"
+          "Sikap memikirkan diri sendiri"
         ],
         "kunci": "Kemanusiaan yang adil dan beradab serta semangat gotong royong",
         "hint": "Dapur umum adalah simbol solidaritas nyata bangsa Indonesia saat bencana.",
@@ -347,11 +370,12 @@
       {
         "tanya": "Ketika menyusun menu bekal sekolah sehat, mengapa kita tidak boleh memaksakan standar makanan mahal kepada teman yang memiliki kondisi ekonomi berbeda?",
         "opsi": [
-          "Gizi seimbang bisa dipenuhi dari bahan lokal terjangkau seperti tempe, telur, dan sayur bayam",
           "Karena makanan murah pasti tidak bergizi",
-          "Supaya hanya sebagian anak yang makan sehat"
+          "Supaya hanya sebagian anak yang makan sehat",
+          "Gizi seimbang bisa dipenuhi",
+          "Menghapus asal daerah dari setiap resep"
         ],
-        "kunci": "Gizi seimbang bisa dipenuhi dari bahan lokal terjangkau seperti tempe, telur, dan sayur bayam",
+        "kunci": "Gizi seimbang bisa dipenuhi",
         "hint": "Tempe, tahu, ikan kembung, dan sayur lokal sangat bergizi dan ramah kantong.",
         "langkah": [
           "Menghargai kesederhanaan mencegah kesenjangan sosial di sekolah.",
@@ -362,10 +386,11 @@
         "tanya": "Peran pelajar dalam mendukung kedaulatan pangan Nusantara dapat dimulai dari hal sederhana, yaitu apa?",
         "opsi": [
           "Hanya membeli makanan impor kemasan",
-          "Mengenal pangan lokal, mengurangi sisa makanan, dan ikut merawat kebun sayur sekolah/rumah",
-          "Membuang sayur yang tidak disukai"
+          "Membuang sayur yang tidak disukai",
+          "Mengabaikan pelajaran sekolah",
+          "Mengenal pangan lokal"
         ],
-        "kunci": "Mengenal pangan lokal, mengurangi sisa makanan, dan ikut merawat kebun sayur sekolah/rumah",
+        "kunci": "Mengenal pangan lokal",
         "hint": "Kedaulatan pangan didukung kebiasaan konsumsi bijak generasi muda.",
         "langkah": [
           "Menanam dan menghargai pangan lokal menumbuhkan kemandirian bangsa.",

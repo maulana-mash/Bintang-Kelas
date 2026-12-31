@@ -5,8 +5,8 @@
       {
         "tanya": "Di Sarang Bintik ada 4 telur belum menetas. Lalu 1 telur menetas keluar bayi dino! Berapa telur yang belum menetas?",
         "opsi": [
-          "3 telur",
           "2 telur",
+          "3 telur",
           "5 telur"
         ],
         "kunci": "3 telur",
@@ -61,9 +61,9 @@
       {
         "tanya": "Dino menyusun batu kecil di depan sarang: 1, 2, 3, ..., 5. Angka berapa yang hilang di tengah?",
         "opsi": [
-          "6",
+          "1",
           "4",
-          "1"
+          "6"
         ],
         "kunci": "4",
         "hint": "Sebutkan angka di antara tiga dan lima.",
@@ -81,8 +81,8 @@
         "tanya": "Koko memanggil Dino di depan Gua Gema. Nama 'Dino' diawali huruf apa?",
         "opsi": [
           "R",
-          "P",
-          "D"
+          "D",
+          "P"
         ],
         "kunci": "D",
         "hint": "Dengarkan bunyi awal saat mengucapkan Di-no.",
@@ -95,8 +95,8 @@
         "tanya": "Di mulut gua, Koko berseru keras dan suaranya memantul lagi. Suara apa yang terdengar lebih keras: bisikan atau teriakan?",
         "opsi": [
           "Teriakan",
-          "Bisikan",
-          "Keduanya diam"
+          "Keduanya diam",
+          "Bisikan"
         ],
         "kunci": "Teriakan",
         "hint": "Bisikan bersuara sangat pelan di dekat telinga.",
@@ -108,9 +108,9 @@
       {
         "tanya": "Gua batu itu gelap di dalam dan terang di luar. Di mana Koko berdiri agar melihat langit?",
         "opsi": [
+          "Di bawah batu",
           "Di pojok gua gelap",
-          "Di luar mulut gua",
-          "Di bawah batu"
+          "Di luar mulut gua"
         ],
         "kunci": "Di luar mulut gua",
         "hint": "Langit terlihat dari tempat yang terbuka dan terang.",
@@ -136,9 +136,9 @@
       {
         "tanya": "Berapa tepukan suku kata pada kata 'te-lur'?",
         "opsi": [
+          "1 tepukan",
           "2 tepukan",
-          "3 tepukan",
-          "1 tepukan"
+          "3 tepukan"
         ],
         "kunci": "2 tepukan",
         "hint": "Tepuk tangan saat menyebut te lalu lur.",
@@ -155,8 +155,8 @@
       {
         "tanya": "Dari seberang Air Terjun Giok, Dino menunjuk sebutir telur dan berkata 'Egg!'. Apa arti 'Egg'?",
         "opsi": [
-          "Daun",
           "Telur",
+          "Daun",
           "Sepatu"
         ],
         "kunci": "Telur",
@@ -183,9 +183,9 @@
       {
         "tanya": "Dari seberang air terjun, Koko memanggil Dino agar mendekat: 'Come here!'. Apa artinya?",
         "opsi": [
-          "Ke sini",
+          "Lari jauh",
           "Tidur sana",
-          "Lari jauh"
+          "Ke sini"
         ],
         "kunci": "Ke sini",
         "hint": "Koko melambaikan tangan mengajak Dino datang mendekat.",
@@ -197,9 +197,9 @@
       {
         "tanya": "Air terjun jatuh dari batu tinggi. Kata bahasa Inggris untuk batu adalah apa?",
         "opsi": [
-          "Cake",
           "Rock",
-          "Hat"
+          "Hat",
+          "Cake"
         ],
         "kunci": "Rock",
         "hint": "Benda keras alami di pinggir sungai dan air terjun.",
@@ -211,9 +211,9 @@
       {
         "tanya": "Dino melompat gembira di dekat air terjun dan berkata 'Happy!'. Apa arti 'Happy'?",
         "opsi": [
+          "Senang",
           "Sedih",
-          "Lapar",
-          "Senang"
+          "Lapar"
         ],
         "kunci": "Senang",
         "hint": "Perasaan saat tersenyum dan tertawa ceria.",
@@ -244,9 +244,9 @@
       {
         "tanya": "Di tanah liat ada jejak kaki sangat besar dan jejak kaki sangat kecil. Jejak kaki besar pasti milik hewan bertubuh apa?",
         "opsi": [
+          "Nyamuk mungil",
           "Semut kecil",
-          "Hewan bertubuh besar",
-          "Nyamuk mungil"
+          "Hewan bertubuh besar"
         ],
         "kunci": "Hewan bertubuh besar",
         "hint": "Cocokkan ukuran telapak kaki dengan ukuran tubuh hewannya.",
@@ -258,9 +258,9 @@
       {
         "tanya": "Setelah bermain mencetak jejak di tanah liat, tangan Koko terkena lumpur. Apa yang harus Koko lakukan sebelum makan?",
         "opsi": [
-          "Langsung makan dengan tangan kotor",
           "Mengelap tangan ke baju teman",
-          "Mencuci tangan pakai air bersih dan sabun"
+          "Mencuci tangan pakai air bersih dan sabun",
+          "Langsung makan dengan tangan kotor"
         ],
         "kunci": "Mencuci tangan pakai air bersih dan sabun",
         "hint": "Tangan bersih menjaga perut tetap sehat.",
@@ -273,8 +273,8 @@
         "tanya": "Sebagian dinosaurus hanya makan daun dan tumbuhan hijau. Hewan masa kini manakah yang juga pemakan tumbuhan?",
         "opsi": [
           "Sapi dan kelinci",
-          "Singa",
-          "Harimau"
+          "Harimau",
+          "Singa"
         ],
         "kunci": "Sapi dan kelinci",
         "hint": "Ingat hewan lucu bertelinga panjang yang suka makan wortel dan rumput.",
@@ -286,9 +286,9 @@
       {
         "tanya": "Koko melihat air di air terjun jatuh dari tebing atas ke kolam bawah. Arah jatuh air selalu ke mana?",
         "opsi": [
-          "Ke atas awan",
+          "Diam di udara",
           "Ke bawah",
-          "Diam di udara"
+          "Ke atas awan"
         ],
         "kunci": "Ke bawah",
         "hint": "Perhatikan air keran atau air hujan saat jatuh.",
@@ -305,8 +305,8 @@
       {
         "tanya": "Di Telaga Tanduk ada dua kawanan hewan yang sama-sama haus. Bagaimana cara mereka minum dengan damai?",
         "opsi": [
-          "Mengusir kawanan lain",
           "Saling mendorong masuk ke air",
+          "Mengusir kawanan lain",
           "Minum bergantian dengan tertib"
         ],
         "kunci": "Minum bergantian dengan tertib",
@@ -319,11 +319,11 @@
       {
         "tanya": "Bayi dino kesulitan menjangkau air karena tubuhnya pendek. Apa yang dilakukan kakak dino yang baik?",
         "opsi": [
-          "Memberi ruang di tepi air yang dangkal",
-          "Menutupi jalannya",
-          "Menyuruhnya pulang sambil haus"
+          "Memberi ruang",
+          "Menyuruhnya pulang sambil haus",
+          "Menutupi jalannya"
         ],
-        "kunci": "Memberi ruang di tepi air yang dangkal",
+        "kunci": "Memberi ruang",
         "hint": "Kakak yang sayang adik selalu menjaga dan menolong yang lebih kecil.",
         "langkah": [
           "Menolong yang lebih kecil adalah sikap penuh kasih sayang.",
@@ -333,11 +333,11 @@
       {
         "tanya": "Jika kita melihat botol kosong di pinggir telaga air bersih, apa tindakan menjaga lingkungan?",
         "opsi": [
-          "Melemparnya ke tengah telaga",
-          "Membuangnya ke tempat sampah agar air tetap bersih",
-          "Menginjak-injaknya di air"
+          "Menaruhnya di pinggir jalan",
+          "Menginjak-injaknya di air",
+          "Membuangnya ke tempat sampah"
         ],
-        "kunci": "Membuangnya ke tempat sampah agar air tetap bersih",
+        "kunci": "Membuangnya ke tempat sampah",
         "hint": "Air minum harus selalu dijaga kebersihannya.",
         "langkah": [
           "Membuang sampah pada tempatnya menjaga air tetap jernih.",
@@ -348,10 +348,10 @@
         "tanya": "Dino dan Koko tidak sengaja berebut mainan bola batu. Apa cara terbaik menyelesaikannya?",
         "opsi": [
           "Membuang bola ke semak",
-          "Memukul teman",
-          "Memainkan bola bersama secara bergantian"
+          "Memainkan bola bersama",
+          "Memukul teman"
         ],
-        "kunci": "Memainkan bola bersama secara bergantian",
+        "kunci": "Memainkan bola bersama",
         "hint": "Main berdua jauh lebih seru daripada bertengkar.",
         "langkah": [
           "Bermain bersama membuat kedua sahabat sama-sama gembira.",

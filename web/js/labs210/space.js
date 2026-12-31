@@ -71,14 +71,19 @@
         c.restore();
       }
       if (i >= 0 && i < 8) cam.planets.push([x, y, names[i]]);
-      if (i === j) {
-        const u = max(52, min(448, x)),
-          v = max(22, min(238, y - 36));
-        line(x, y - size - 5, u, v + 11, gold, 1);
-        label(names[j], u, v, 16, snow);
-      }
     }
-    label('Orbit ilustratif · ukuran dan jarak tanpa skala', 250, 281, 15, snow);
+    // Label last, so a foreground planet cannot hide the selected name.
+    const focus = cam.planets.find((p) => p[2] === s.planet);
+    if (focus) {
+      const [x, y] = focus,
+        u = max(72, min(428, x)),
+        v = max(21, min(235, y - 38));
+      line(x, y - 14, u, v + 11, gold, 1);
+      P.box(u - 64, v - 14, 128, 28, 13, '#10193c');
+      label(names[j], u, v, 19, snow);
+    }
+    P.box(51, 265, 398, 30, 13, '#10193c');
+    label('Ukuran dan jarak tanpa skala', 250, 281, 18, snow);
   }
   const furniture = (s) =>
     s.furniture === 'Kursi' ? [0.58, 0.58] : s.furniture === 'Tempat tidur' ? [1.15, 1.9] : [1.4, 0.8];
@@ -178,7 +183,7 @@
         line(a, b + dz * k, a + 0.65 * k, b + (dz + 0.54) * k, ink, 3);
         line(a + wx * k, b, a + (wx + 1.3) * k, b, cyan, 6);
         label(w + ' m', 250, b - 18, 17);
-        label(d + ' m', a - 27, 145, 15);
+        label(d + ' m', a - 27, 145, 18);
         cam.room = [a, b, k];
         if (!hide)
           caption(
@@ -444,6 +449,7 @@
     }
     c.globalAlpha = 1;
     if (cam.dots) for (const v of vertices) dot(...xy(rot(v)), 4, gold, 4, ink, 1);
+    const placed = [];
     if (cam.size && !f && !hide)
       for (const { from, to, text } of guides) {
         const [x, y] = xy(rot(from)),
@@ -451,10 +457,23 @@
         c.setLineDash([5, 3]);
         line(x, y, u, v, ink, 2);
         c.setLineDash([]);
-        const a = max(34, min(466, (x + u) / 2)),
-          b = max(13, min(287, (y + v) / 2));
-        box(a - 32, b - 11, 64, 22, 8, snow);
-        label(text, a, b, 15);
+        c.font = '700 18px Fredoka, Nunito, sans-serif';
+        const w = c.measureText(text).width + 18;
+        const a = max(3 + w / 2, min(497 - w / 2, (x + u) / 2));
+        const centerY = max(16, min(284, (y + v) / 2));
+        const b =
+          [0, -30, 30, -60, 60, -90, 90]
+            .map((off) => centerY + off)
+            .find(
+              (yy) =>
+                yy >= 15 &&
+                yy <= 285 &&
+                !placed.some((p) => abs(p.y - yy) < 29 && abs(p.x - a) < (p.w + w) / 2 + 2),
+            ) ?? centerY;
+        placed.push({ x: a, y: b, w });
+        if (b !== centerY) line(a, centerY, a, b, ink, 1);
+        box(a - w / 2, b - 13, w, 26, 8, snow, ink, 1);
+        label(text, a, b, 18);
       }
     if (f && sphere) caption('Irisan lintang', 250, 279);
     if (f && hole) caption('Permukaan luar dan dalam', 250, 279);
