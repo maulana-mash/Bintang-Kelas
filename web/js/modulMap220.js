@@ -1,4 +1,5 @@
 // Pemetaan otomatis soal (#/kelas & Peta Galaksi) ke modulId#sectionId pada MODUL_DATA_220
+// Mendukung modul yang dipecah per fokus topik (multi-modul per babRef) & bobot keyword presisi.
 // Tidak mengubah web/js/bank19.js maupun struktur soal lama.
 
 const STOP_MAPEL_220 = {
@@ -30,37 +31,60 @@ function normText220(raw) {
     .replace(/<[^>]+>/g, ' ')
     .toLowerCase()
     .replace(/[’'`]/g, "'")
-    .replace(/[^a-z0-9\s-]/g, ' ')
+    .replace(/[^a-z0-9\s:-]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
+function escapeRe220(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function hasPhrase220(haystack, needle) {
+  if (!haystack || !needle) return false;
+  const re = new RegExp(`(?:^|[^a-z0-9])${escapeRe220(needle)}(?=$|[^a-z0-9])`);
+  return re.test(haystack);
+}
+
 function tokenize220(raw) {
   return normText220(raw)
-    .split(' ')
-    .filter((w) => w.length >= 3);
+    .split(/[\s:-]+/)
+    .filter((w) => w.length >= 2);
 }
 
 function allModules220() {
-  return Array.isArray(globalThis.MODUL_DATA_220)
-    ? globalThis.MODUL_DATA_220
-    : typeof MODUL_DATA_220 !== 'undefined' && Array.isArray(MODUL_DATA_220)
-      ? MODUL_DATA_220
-      : [];
+  const raw =
+    globalThis.KokoModulData220 ??
+    globalThis.MODUL_DATA_220 ??
+    (typeof MODUL_DATA_220 !== 'undefined' ? MODUL_DATA_220 : null);
+  if (!raw) return [];
+  if (Array.isArray(raw)) return raw;
+  if (typeof raw === 'object') {
+    return Object.entries(raw)
+      .filter(([, v]) => v && typeof v === 'object')
+      .map(([k, v]) => (v.id ? v : { id: k, ...v }));
+  }
+  return [];
 }
 
 export function getModulById220(id) {
   if (!id) return null;
+  if (globalThis.KokoModulById220 && globalThis.KokoModulById220[id]) {
+    return globalThis.KokoModulById220[id];
+  }
   return allModules220().find((m) => m.id === id) || null;
 }
 
-export function getModulByBab220(mapel, index) {
+export function getModulsByBab220(mapel, index) {
   const idx = Number(index);
-  if (!mapel || Number.isNaN(idx)) return null;
-  return (
-    allModules220().find((m) => m.babRef && m.babRef.mapel === mapel && Number(m.babRef.index) === idx) ||
-    null
+  if (!mapel || Number.isNaN(idx)) return [];
+  return allModules220().filter(
+    (m) => m.babRef && m.babRef.mapel === mapel && Number(m.babRef.index) === idx,
   );
+}
+
+export function getModulByBab220(mapel, index) {
+  return getModulsByBab220(mapel, index)[0] || null;
 }
 
 export function getModulsForClass220(grade) {
@@ -117,10 +141,10 @@ export function pickSectionForQuestion220(modul, s) {
   if (!modul || !Array.isArray(modul.sections) || !modul.sections.length) return 'konsep';
   const qText = normText220(`${s?.tanya || ''} ${s?.hint || ''}`);
   const fullText = normText220(`${s?.tanya || ''} ${s?.hint || ''} ${(s?.langkah || []).join(' ')}`);
-  const qTokens = new Set(tokenize220(fullText));
+  const qTokens = new Set(tokenize220(fullText).filter((t) => t.length >= 3));
 
-  const hasCautionCue = /\b(kecuali|bukan|salah|tidak tepat|perbaiki|keliru|jangan|jebakan|hindari|bedakan)\b/.test(qText);
-  const hasFormulaCue = /\b(berapa|hitung|rumus|hasil|nilai|skala|volume|luas|keliling|kecepatan|jarak|waktu|persen|desimal|pecahan|gradien|fpb|kpk|median|rata|peluang|kalor|suhu|ohm|hambatan|arus|percepatan|frekuensi|gelombang|proton|neutron|ubah|konversi)\b/.test(qText);
+  const hasCautionCue = /\b(kecuali|bukan|salah|tidak tepat|perbaiki|keliru|jangan|jebakan|hindari|bedakan|tidak baku)\b/.test(qText);
+  const hasFormulaCue = /\b(berapa|hitung|rumus|hasil|nilai|skala|volume|luas|keliling|kecepatan|jarak|waktu|persen|desimal|pecahan|gradien|fpb|kpk|median|rata|peluang|kalor|suhu|ohm|hambatan|arus|percepatan|frekuensi|gelombang|proton|neutron|ubah|konversi|passive|verb|tense)\b/.test(qText);
   const hasExampleCue = /\b(susun|urutkan|lengkapi|contoh|langkah|situasi|jika|bagaimana|pilih)\b/.test(qText);
 
   let bestId = modul.sections[0].id;
@@ -134,11 +158,13 @@ export function pickSectionForQuestion220(modul, s) {
         ...(sec.isi || []),
         ...(sec.poin || []),
         ...(sec.rumus || []).map((r) => `${r.label} ${r.teks}`),
+        ...(sec.tabel?.headers || []),
+        ...(sec.tabel?.rows || []).flat(),
         sec.contohAnalog ? `${sec.contohAnalog.tanya} ${sec.contohAnalog.hasil}` : '',
       ].join(' '),
     );
     for (const tok of qTokens) {
-      if (secBlob.includes(tok)) score += 2;
+      if (hasPhrase220(secBlob, tok)) score += 2;
     }
     if (sec.id === 'hati-hati' && hasCautionCue) score += 9;
     if (sec.id === 'rumus' && hasFormulaCue) score += 7;
@@ -152,15 +178,83 @@ export function pickSectionForQuestion220(modul, s) {
   return bestId;
 }
 
+function scoreModulAgainstQuery220(m, { mapel, grade, qMain, qNorm, qFull, qTokens, ignoreMapelGrade = false }) {
+  let score = 0;
+  if (!ignoreMapelGrade) {
+    if (mapel) {
+      if (m.mapel === mapel) score += 48;
+      else score -= 40;
+    }
+    if (grade >= 1 && grade <= 9 && Array.isArray(m.kelas)) {
+      if (m.kelas.includes(grade)) score += 22;
+      else {
+        const minDist = Math.min(...m.kelas.map((k) => Math.abs(k - grade)));
+        if (minDist === 1) score += 9;
+        else if (minDist === 2) score += 3;
+        else score -= 10;
+      }
+    }
+  }
+
+  // Bobot keyword spesifik: utamakan exact boundary match pada pertanyaan utama > hint > langkah
+  let kwHits = 0;
+  for (const kw of m.keywords || []) {
+    const nk = normText220(kw);
+    if (!nk) continue;
+    const isMulti = nk.includes(' ');
+    if (hasPhrase220(qMain, nk)) {
+      score += isMulti ? 36 : 24;
+      kwHits++;
+    } else if (hasPhrase220(qNorm, nk)) {
+      score += isMulti ? 26 : 17;
+      kwHits++;
+    } else if (hasPhrase220(qFull, nk)) {
+      score += isMulti ? 15 : 9;
+      kwHits++;
+    } else if (isMulti) {
+      const parts = nk.split(' ').filter((p) => p.length >= 4);
+      let partMatch = 0;
+      for (const p of parts) {
+        if (qTokens.has(p)) partMatch++;
+      }
+      if (partMatch === parts.length && parts.length > 0) score += 16;
+      else if (partMatch > 0) score += partMatch * 4;
+    }
+  }
+
+  // Bonus kecocokan judul modul (membedakan pecahan topik seperti Skala vs Peluang, Fakta vs Infografis)
+  const titleNorm = normText220(m.judul);
+  const titleTokens = tokenize220(titleNorm).filter((t) => t.length >= 4);
+  for (const t of titleTokens) {
+    if (hasPhrase220(qMain, t)) score += 14;
+    else if (qTokens.has(t)) score += 7;
+  }
+
+  // Sedikit bonus kepadatan bila beberapa keyword cocok bersamaan
+  if (kwHits >= 2) score += kwHits * 5;
+  return score;
+}
+
 export function resolveModulForQuestion220(ctx = {}) {
   const list = allModules220();
   if (!list.length) return null;
 
+  const qMain = normText220(ctx.s?.tanya || '');
+  const qNorm = normText220(`${ctx.s?.tanya || ''} ${ctx.s?.hint || ''}`);
+  const qFull = normText220(
+    `${ctx.s?.tanya || ''} ${ctx.s?.hint || ''} ${(ctx.s?.langkah || []).join(' ')} ${ctx.title || ''}`,
+  );
+  const qTokens = new Set(tokenize220(qFull));
+  const mapel = inferMapelFromContext220(ctx);
+  const grade = inferGradeFromContext220(ctx);
+
   // 1. Jalur prioritas #/kelas via babRef persis (bab-{mapel}-{i}#{j})
+  // Bila bab dipecah jadi ≥ 2 modul fokus, pilih pecahan dengan skor keyword/judul tertinggi.
   const babRef = parseBabRefFromContext220(ctx);
   if (babRef) {
-    const exact = getModulByBab220(babRef.mapel, babRef.index);
-    if (exact) {
+    const candidates = getModulsByBab220(babRef.mapel, babRef.index);
+    if (candidates.length === 1) {
+      const exact = candidates[0];
       const sectionId = pickSectionForQuestion220(exact, ctx.s);
       return {
         modul: exact,
@@ -170,57 +264,42 @@ export function resolveModulForQuestion220(ctx = {}) {
         source: 'babRef',
       };
     }
+    if (candidates.length > 1) {
+      let bestCand = candidates[0];
+      let bestScore = -Infinity;
+      for (const c of candidates) {
+        const sc = scoreModulAgainstQuery220(c, {
+          mapel,
+          grade,
+          qMain,
+          qNorm,
+          qFull,
+          qTokens,
+          ignoreMapelGrade: true,
+        });
+        if (sc > bestScore) {
+          bestScore = sc;
+          bestCand = c;
+        }
+      }
+      const sectionId = pickSectionForQuestion220(bestCand, ctx.s);
+      return {
+        modul: bestCand,
+        modulId: bestCand.id,
+        sectionId,
+        target: `${bestCand.id}#${sectionId}`,
+        source: 'babRef',
+        score: bestScore,
+      };
+    }
   }
 
-  // 2. Jalur Peta Galaksi (G-v19-...#{n}) & latihan lain: mapel + kelas + bobot keywords
-  const mapel = inferMapelFromContext220(ctx);
-  const grade = inferGradeFromContext220(ctx);
-  const qNorm = normText220(`${ctx.s?.tanya || ''} ${ctx.s?.hint || ''}`);
-  const qFull = normText220(
-    `${ctx.s?.tanya || ''} ${ctx.s?.hint || ''} ${(ctx.s?.langkah || []).join(' ')} ${ctx.title || ''}`,
-  );
-  const qTokens = new Set(tokenize220(qFull));
-
+  // 2. Jalur Peta Galaksi (G-v19-...#{n}) & latihan lain: mapel + kelas + bobot keywords presisi
   let best = null;
   let bestScore = -Infinity;
 
   for (const m of list) {
-    let score = 0;
-    if (mapel) {
-      if (m.mapel === mapel) score += 45;
-      else score -= 35;
-    }
-    if (grade >= 1 && grade <= 9 && Array.isArray(m.kelas)) {
-      if (m.kelas.includes(grade)) score += 24;
-      else {
-        const minDist = Math.min(...m.kelas.map((k) => Math.abs(k - grade)));
-        if (minDist === 1) score += 10;
-        else if (minDist === 2) score += 4;
-        else score -= 8;
-      }
-    }
-
-    // Bobot kata kunci modul terhadap pertanyaan & hint
-    for (const kw of m.keywords || []) {
-      const nk = normText220(kw);
-      if (!nk) continue;
-      if (qNorm.includes(nk)) {
-        score += nk.includes(' ') ? 22 : 15;
-      } else if (qFull.includes(nk)) {
-        score += nk.includes(' ') ? 14 : 9;
-      } else {
-        const kwParts = nk.split(' ').filter((p) => p.length >= 4);
-        for (const p of kwParts) {
-          if (qTokens.has(p)) score += 4;
-        }
-      }
-    }
-
-    // Bonus kecocokan judul modul
-    for (const t of tokenize220(m.judul)) {
-      if (t.length >= 4 && qTokens.has(t)) score += 5;
-    }
-
+    const score = scoreModulAgainstQuery220(m, { mapel, grade, qMain, qNorm, qFull, qTokens });
     if (score > bestScore) {
       bestScore = score;
       best = m;
@@ -244,6 +323,7 @@ if (typeof window !== 'undefined') {
     MAPEL_ORDER_220,
     MAPEL_LABEL_220,
     getModulById220,
+    getModulsByBab220,
     getModulByBab220,
     getModulsForClass220,
     getModulsForClassMapel220,

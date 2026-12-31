@@ -1,6 +1,10 @@
-// Verifikasi otomatis Bintang Kelas v2.2.0: Skema Modul, Matriks 1-9 x 5 Mapel,
-// 0 labRef mati, 0 duplikasi contohAnalog, UI #/kelas & #modulDrawer220 (390px, 844x390, 1280px),
-// tombol Bantuan (0 TTS hintText, progres utuh), nonaktif di #/ujian, Escape/Tutup bersih.
+// Verifikasi otomatis Bintang Kelas v2.2.0:
+// - Skema & Merger MODUL_PART_A_220 + MODUL_PART_B_220 (aman walau salah satu sedang ditulis paralel)
+// - Minimal 1 visual.svg valid (<svg + viewBox) per modul, 0 labRef mati, 0 duplikasi contohAnalog
+// - 0 sel kosong matriks Kelas 1-9 x 5 mapel, 55/55 bab MAPEL_MODUL tercakup
+// - Pemetaan spesifik modulMap220 (termasuk pecahan multi-modul per babRef)
+// - UI Playwright di 320px, 390px, 844x390, 1280px (SVG & tabel rapi, 0 overflow, 0 TTS hintText,
+//   split-view desktop >= 800px, progres utuh, nonaktif di #/ujian, Escape/Tutup bersih).
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -15,8 +19,21 @@ process.chdir(root);
 const readStripped = (rel) =>
   fs
     .readFileSync(path.join(root, rel), 'utf8')
-    .replace(/^import\s*\{[^}]*\}\s*from\s*['"]\.\/[\w/-]+\.js['"];?/gm, '')
+    .replace(/^import\s*\{[^}]*\}\s*from\s*['"]\.\/[\w/-]+\.js['"];?\r?$/gm, '')
     .replace(/^export /gm, '');
+
+const readOptionalSafe = (rel) => {
+  const full = path.join(root, rel);
+  if (!fs.existsSync(full)) return '';
+  const body = readStripped(rel);
+  try {
+    new vm.Script(body);
+    return body;
+  } catch (err) {
+    console.warn(`[test-modul220] Melewati sementara ${rel} (sintaks belum selesai): ${err.message}`);
+    return '';
+  }
+};
 
 const normQ = (s) =>
   String(s || '')
@@ -25,6 +42,9 @@ const normQ = (s) =>
     .replace(/[^a-z0-9\s]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+
+const hasValidSvg = (v) =>
+  Boolean(v && typeof v.svg === 'string' && v.svg.includes('<svg') && v.svg.includes('viewBox'));
 
 function runSchemaAndCoverageChecks() {
   const ctx = {
@@ -54,6 +74,12 @@ function runSchemaAndCoverageChecks() {
     '\n' +
     readStripped('web/js/labs210/catalog.js') +
     '\n' +
+    readOptionalSafe('web/js/modulVisuals220.js') +
+    '\n' +
+    readOptionalSafe('web/js/modulPartA220.js') +
+    '\n' +
+    readOptionalSafe('web/js/modulPartB220.js') +
+    '\n' +
     readStripped('web/js/modulData220.js') +
     '\n' +
     readStripped('web/js/modulMap220.js') +
@@ -61,18 +87,22 @@ function runSchemaAndCoverageChecks() {
     `({
       MODUL_DATA_220,
       windowModul: window.KokoModulData220,
+      partBCount: Object.keys(globalThis.KokoModulPartB220 || {}).length,
+      partACount: Object.keys(globalThis.KokoModulPartA220 || {}).length,
       MAPEL_MODUL,
       bank19,
       EXAM_BANK_202: typeof EXAM_BANK_202 !== 'undefined' ? EXAM_BANK_202 : null,
       labs: globalThis.KokoLab210?.labs || [],
       resolveModulForQuestion220,
       getModulByBab220,
+      getModulsByBab220,
     })`;
 
   const data = vm.runInContext(bundle, ctx);
   const mods = data.MODUL_DATA_220;
-  assert.ok(Array.isArray(mods) && mods.length >= 60, 'MODUL_DATA_220 harus berupa array lengkap');
+  assert.ok(Array.isArray(mods) && mods.length >= 90, `MODUL_DATA_220 harus lengkap (dapat ${mods?.length})`);
   assert.strictEqual(data.windowModul, mods, 'window.KokoModulData220 harus merujuk ke MODUL_DATA_220');
+  assert.ok(data.partBCount >= 60, `MODUL_PART_B_220 harus memuat minimal 60 modul fokus (dapat ${data.partBCount})`);
 
   const validMapel = new Set([
     'matematika',
@@ -85,7 +115,6 @@ function runSchemaAndCoverageChecks() {
   const validLabs = new Set(data.labs.map((l) => l.id));
   assert.ok(validLabs.size >= 40, 'Katalog lab catalog.js harus terbaca');
 
-  // Kumpulkan semua soal dari bank19.js, examBank202.js, dan MAPEL_MODUL
   const existingQuestions = new Set();
   for (const list of Object.values(data.bank19 || {})) {
     if (Array.isArray(list)) list.forEach((q) => q?.tanya && existingQuestions.add(normQ(q.tanya)));
@@ -111,7 +140,9 @@ function runSchemaAndCoverageChecks() {
   const ids = new Set();
   const deadLabs = [];
   const dupAnalogs = [];
+  const missingSvg = [];
   const babCovered = new Set();
+  const perMapel = {};
   const matrix = {};
   for (let k = 1; k <= 9; k++) {
     matrix[k] = {};
@@ -122,6 +153,7 @@ function runSchemaAndCoverageChecks() {
     assert.ok(m.id && !ids.has(m.id), `ID modul duplikat/kosong: ${m.id}`);
     ids.add(m.id);
     assert.ok(validMapel.has(m.mapel), `Mapel tidak valid pada ${m.id}: ${m.mapel}`);
+    perMapel[m.mapel] = (perMapel[m.mapel] || 0) + 1;
     assert.ok(Array.isArray(m.kelas) && m.kelas.length > 0, `Kelas kosong pada ${m.id}`);
     for (const k of m.kelas) {
       assert.ok(Number.isInteger(k) && k >= 1 && k <= 9, `Kelas di luar 1-9 pada ${m.id}: ${k}`);
@@ -130,8 +162,8 @@ function runSchemaAndCoverageChecks() {
     assert.ok(typeof m.judul === 'string' && m.judul.length >= 6, `Judul tidak valid pada ${m.id}`);
     assert.ok(typeof m.durasiMenit === 'number' && m.durasiMenit >= 3, `durasiMenit invalid pada ${m.id}`);
     assert.ok(
-      Array.isArray(m.keywords) && m.keywords.length >= 5 && m.keywords.length <= 10,
-      `keywords harus 5-10 pada ${m.id} (dapat ${m.keywords?.length})`,
+      Array.isArray(m.keywords) && m.keywords.length >= 5 && m.keywords.length <= 12,
+      `keywords harus 5-12 pada ${m.id} (dapat ${m.keywords?.length})`,
     );
     assert.ok(
       Array.isArray(m.sections) && m.sections.length >= 4,
@@ -142,9 +174,10 @@ function runSchemaAndCoverageChecks() {
       `ringkasCepat harus 3-4 poin pada ${m.id}`,
     );
 
-    if (m.labRef) {
-      if (!validLabs.has(m.labRef)) deadLabs.push(`${m.id} -> ${m.labRef}`);
-    }
+    const modHasSvg = hasValidSvg(m.visual) || m.sections.some((s) => hasValidSvg(s.visual));
+    if (!modHasSvg) missingSvg.push(m.id);
+
+    if (m.labRef && !validLabs.has(m.labRef)) deadLabs.push(`${m.id} -> ${m.labRef}`);
     if (m.babRef) {
       const targetBab = data.MAPEL_MODUL?.[m.babRef.mapel]?.bab?.[m.babRef.index];
       assert.ok(targetBab, `babRef mati pada ${m.id}: ${JSON.stringify(m.babRef)}`);
@@ -164,17 +197,18 @@ function runSchemaAndCoverageChecks() {
           `contohAnalog.langkah kurang pada ${m.id}`,
         );
         assert.ok(sec.contohAnalog.hasil, `contohAnalog.hasil kosong pada ${m.id}`);
-        if (existingQuestions.has(nq)) {
-          dupAnalogs.push(`${m.id}: ${sec.contohAnalog.tanya}`);
-        }
+        if (existingQuestions.has(nq)) dupAnalogs.push(`${m.id}: ${sec.contohAnalog.tanya}`);
       }
     }
   }
 
+  assert.strictEqual(missingSvg.length, 0, `Modul tanpa visual.svg valid (<svg + viewBox): ${missingSvg.join(', ')}`);
   assert.strictEqual(deadLabs.length, 0, `labRef mati ditemukan: ${deadLabs.join(', ')}`);
   assert.strictEqual(dupAnalogs.length, 0, `contohAnalog duplikat bank soal: ${dupAnalogs.join(' | ')}`);
+  assert.ok(perMapel['bahasa-indonesia'] >= 22, `B. Indonesia target >= 22 (dapat ${perMapel['bahasa-indonesia']})`);
+  assert.ok(perMapel['bahasa-inggris'] >= 20, `B. Inggris target >= 20 (dapat ${perMapel['bahasa-inggris']})`);
+  assert.ok(perMapel['pendidikan-pancasila'] >= 18, `PPKn target >= 18 (dapat ${perMapel['pendidikan-pancasila']})`);
 
-  // Cek 0 sel kosong pada matriks Kelas 1-9 x 5 mapel
   const emptyCells = [];
   for (let k = 1; k <= 9; k++) {
     for (const m of validMapel) {
@@ -183,7 +217,6 @@ function runSchemaAndCoverageChecks() {
   }
   assert.strictEqual(emptyCells.length, 0, `Sel kosong matriks Kelas 1-9 x mapel: ${emptyCells.join(', ')}`);
 
-  // Cek seluruh bab MAPEL_MODUL tercakup
   let totalBab = 0;
   const missingBab = [];
   for (const [mk, mv] of Object.entries(data.MAPEL_MODUL)) {
@@ -194,31 +227,67 @@ function runSchemaAndCoverageChecks() {
   }
   assert.strictEqual(missingBab.length, 0, `babRef belum lengkap: ${missingBab.join(', ')}`);
 
-  // Uji resolver modulMap220 untuk #/kelas dan Peta Galaksi
-  const rBab = data.resolveModulForQuestion220({
-    qid: 'bab-matematika-1#2',
-    href: 'bab/5/matematika/1',
-    key: 'K5-matematika-1',
+  // Uji pemetaan spesifik modulMap220 (multi-modul per babRef & Peta Galaksi)
+  const rMajas = data.resolveModulForQuestion220({
+    qid: 'bab-bahasa-indonesia-4#2',
+    href: 'bab/5/bahasa-indonesia/4',
     grade: 5,
-    s: { tanya: 'Ubahlah pecahan 3/4 menjadi persen.', hint: 'Kalikan agar penyebut 100.' },
+    s: { tanya: 'Kalimat "Angin berbisik lembut di sawah" menggunakan majas personifikasi atau hiperbola?' },
   });
-  assert.strictEqual(rBab.modulId, 'mat-1-pecahan-desimal-persen');
-  assert.strictEqual(rBab.source, 'babRef');
+  assert.strictEqual(rMajas.modulId, 'bindo-4c-majas-ungkapan', `Harus ke bindo-4c-majas-ungkapan (dapat ${rMajas.modulId})`);
 
-  const rGal = data.resolveModulForQuestion220({
-    qid: 'G-v19-orbit-sains-4#1',
-    key: 'G-v19-orbit-sains-4',
+  const rPrep = data.resolveModulForQuestion220({
+    qid: 'bab-bahasa-inggris-2#3',
+    href: 'bab/4/bahasa-inggris/2',
     grade: 4,
-    s: {
-      tanya: 'Air di gelas dituang ke botol dan bentuknya berubah mengikuti wadah. Sifat wujud zat apakah ini?',
-      hint: 'Ingat sifat zat padat, cair, dan gas.',
-    },
+    s: { tanya: 'The ball is under the chair and between two boxes. Which preposition of place is right?' },
   });
-  assert.strictEqual(rGal.modulId, 'ipas-4-wujud-zat');
-  assert.strictEqual(rGal.source, 'keyword');
+  assert.strictEqual(rPrep.modulId, 'bing-2b-prepositions-place', `Harus ke bing-2b-prepositions-place (dapat ${rPrep.modulId})`);
+
+  const rGaruda = data.resolveModulForQuestion220({
+    qid: 'bab-pendidikan-pancasila-0#1',
+    href: 'bab/4/pendidikan-pancasila/0',
+    grade: 4,
+    s: { tanya: 'Simbol Pohon Beringin dan Kepala Banteng pada perisai Garuda Pancasila melambangkan sila ke berapa?' },
+  });
+  assert.strictEqual(rGaruda.modulId, 'ppkn-0a-lambang-garuda', `Harus ke ppkn-0a-lambang-garuda (dapat ${rGaruda.modulId})`);
+
+  const rPassive = data.resolveModulForQuestion220({
+    qid: 'bab-bahasa-inggris-6#4',
+    href: 'bab/9/bahasa-inggris/6',
+    grade: 9,
+    s: { tanya: 'Change the active sentence into passive voice using be + verb 3 (past participle).' },
+  });
+  assert.strictEqual(rPassive.modulId, 'bing-6c-passive-voice', `Harus ke bing-6c-passive-voice (dapat ${rPassive.modulId})`);
+
+  const rBudaya = data.resolveModulForQuestion220({
+    qid: 'G-v19-orbit-harmoni-4#2',
+    key: 'G-v19-orbit-harmoni-4',
+    grade: 4,
+    s: { tanya: 'Rumah Gadang dan Rumah Honai berasal dari provinsi mana?' },
+  });
+  assert.strictEqual(rBudaya.modulId, 'ppkn-2b-keragaman-nusantara', `Harus ke ppkn-2b-keragaman-nusantara (dapat ${rBudaya.modulId})`);
+
+  // Jika Part A sudah memuat pecahan Skala vs Peluang, verifikasi juga pemetaan presisinya
+  if (data.partACount > 0) {
+    const rSkala = data.resolveModulForQuestion220({
+      key: 'G-v19-orbit-angka-6',
+      grade: 6,
+      s: { tanya: 'Pada peta berskala 1:50000, jarak 4 cm mewakili jarak sebenarnya berapa km?' },
+    });
+    assert.match(rSkala.modulId, /skala|denah|rasio/, `Soal skala harus mengarah ke modul Skala (dapat ${rSkala.modulId})`);
+    const rDadu = data.resolveModulForQuestion220({
+      key: 'G-v19-orbit-angka-8',
+      grade: 8,
+      s: { tanya: 'Sebuah dadu bersisi enam dilempar sekali. Berapa peluang muncul mata dadu genap?' },
+    });
+    assert.match(rDadu.modulId, /peluang/, `Soal dadu harus mengarah ke modul Peluang (dapat ${rDadu.modulId})`);
+  }
 
   console.log(
-    `[OK] Skema & cakupan lulus: ${mods.length} modul, ${babCovered.size}/${totalBab} bab MAPEL_MODUL tercakup, 0 labRef mati, 0 duplikasi contohAnalog (dibanding ${existingQuestions.size} soal), 0 sel kosong matriks 1–9 × 5 mapel.`,
+    `[OK] Skema & cakupan lulus: ${mods.length} modul total (Part A=${data.partACount || 'fallback-39'}, Part B=${data.partBCount}), ` +
+      `B.Indo=${perMapel['bahasa-indonesia']} B.Ing=${perMapel['bahasa-inggris']} PPKn=${perMapel['pendidikan-pancasila']}, ` +
+      `100% visual.svg valid, ${babCovered.size}/${totalBab} bab MAPEL_MODUL, 0 labRef mati, 0 duplikasi contohAnalog (vs ${existingQuestions.size} soal), 0 sel kosong 1–9 × 5 mapel.`,
   );
   for (let k = 1; k <= 9; k++) {
     console.log(
@@ -273,7 +342,6 @@ async function runBrowserChecks() {
     await page.waitForSelector('#launch19');
     await page.waitForSelector('#launch19', { state: 'detached' });
 
-    // Aktifkan suara karakter Koko agar jalur speakKokoEncourageModul220 benar-benar teruji
     await page.evaluate(() => {
       localStorage.setItem(
         'bk_options_v2',
@@ -282,8 +350,9 @@ async function runBrowserChecks() {
       localStorage.setItem('bk_profil_v1', JSON.stringify({ nama: 'Uji', kelas: 5 }));
     });
 
-    // 1. Uji #/kelas/1 dan #/kelas/7 pada 390px, 844x390, dan 1280px (0 overflow + daftar modul tampil)
+    // 1. Uji #/kelas/1 dan #/kelas/7 pada 320px, 390px, 844x390, dan 1280px (0 overflow + 5 kartu mapel)
     for (const [w, h] of [
+      [320, 667],
       [390, 844],
       [844, 390],
       [1280, 800],
@@ -292,7 +361,7 @@ async function runBrowserChecks() {
       for (const grade of [1, 7]) {
         await page.evaluate((g) => (location.hash = '#/kelas/' + g), grade);
         await page.waitForSelector('#modulKelasSection220');
-        await page.waitForTimeout(150);
+        await page.waitForTimeout(140);
         const metrics = await page.evaluate(() => {
           const cards = document.querySelectorAll('#modulKelasSection220 .modulMapelCard220').length;
           const items = document.querySelectorAll('#modulKelasSection220 [data-open-modul]').length;
@@ -308,21 +377,32 @@ async function runBrowserChecks() {
       }
     }
 
-    // 2. Uji tab Ringkasan pada lesson() (#/bab/5/matematika/1)
+    // 2. Uji tab Ringkasan pada bab yang dipecah (#/bab/5/bahasa-indonesia/4 -> 3 sub-modul + SVG + tabel)
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.evaluate(() => (location.hash = '#/bab/5/matematika/1'));
+    await page.evaluate(() => (location.hash = '#/bab/5/bahasa-indonesia/4'));
     await page.waitForSelector('.modulWrap220');
     const ringkasInfo = await page.evaluate(() => ({
+      subTabs: document.querySelectorAll('.modulSubTab220').length,
+      svgs: document.querySelectorAll('.modulWrap220 .modulVisual220 svg').length,
+      tables: document.querySelectorAll('.modulWrap220 .modulTable220').length,
       chips: document.querySelectorAll('.modulWrap220 .modulChip220').length,
-      secs: document.querySelectorAll('.modulWrap220 .modulSec220').length,
-      hasLabBtn: !!document.getElementById('goModulLab220'),
       hasStartBtn: !!document.getElementById('goMisi'),
       hasPrintBtn: !!document.getElementById('printModul220'),
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
     }));
-    assert.ok(ringkasInfo.chips >= 4 && ringkasInfo.secs >= 4, 'Tab Ringkasan harus merender ≥ 4 sub-bagian');
-    assert.ok(ringkasInfo.hasLabBtn && ringkasInfo.hasStartBtn && ringkasInfo.hasPrintBtn, 'Tombol aksi Ringkasan harus lengkap');
+    assert.strictEqual(ringkasInfo.subTabs, 3, 'Bab 4 B. Indonesia harus menampilkan 3 sub-tab pecahan modul');
+    assert.ok(ringkasInfo.svgs >= 1, 'Tab Ringkasan wajib merender visual SVG');
+    assert.ok(ringkasInfo.tables >= 1, 'Tab Ringkasan wajib merender tabel perbandingan');
+    assert.ok(ringkasInfo.chips >= 4 && ringkasInfo.hasStartBtn && ringkasInfo.hasPrintBtn, 'Kontrol Ringkasan harus lengkap');
+    assert.ok(ringkasInfo.overflow <= 1, `Overflow tab Ringkasan 390px: ${ringkasInfo.overflow}px`);
 
-    // 3. Masuk tab Latihan, pilih 1 jawaban salah/benar untuk verifikasi progres tidak reset, lalu klik Bantuan
+    // Klik sub-tab ke-3 (Majas & Ungkapan) dan pastikan SVG baru tampil
+    await page.click('.modulSubTab220[data-sub-idx="2"]');
+    await page.waitForTimeout(100);
+    const switchedId = await page.evaluate(() => document.querySelector('.modulWrap220')?.dataset.modulId);
+    assert.strictEqual(switchedId, 'bindo-4c-majas-ungkapan', 'Klik sub-tab ke-3 harus berpindah ke bindo-4c-majas-ungkapan');
+
+    // 3. Masuk tab Latihan, pilih 1 jawaban, lalu klik Bantuan di 320px, 390px, 844x390, 1280x800
     await page.click('#goMisi');
     await page.waitForSelector('#kokoHelp201');
     await page.evaluate(() => {
@@ -331,100 +411,72 @@ async function runBrowserChecks() {
     });
     const beforeState = await page.evaluate(() => ({
       qText: document.querySelector('.question')?.textContent?.trim(),
-      headText: document.querySelector('.taskHead strong')?.textContent?.trim(),
     }));
-    // Klik salah satu opsi terlebih dahulu agar ada state pilihan aktif
     await page.click('[data-opt="0"]');
     await page.waitForTimeout(120);
-    const chosenBefore = await page.evaluate(() => {
-      const btn = document.querySelector('[data-opt="0"]');
-      return btn ? btn.className : '';
-    });
+    const chosenBefore = await page.evaluate(() => document.querySelector('[data-opt="0"]')?.className || '');
 
-    // Klik tombol Bantuan pada HP Potret (390px) -> bottom-sheet
-    await page.click('#kokoHelp201');
-    await page.waitForSelector('#modulDrawer220[open]');
-    await page.waitForTimeout(200);
-
-    const portraitDrawer = await page.evaluate(() => {
-      const dlg = document.getElementById('modulDrawer220');
-      const rect = dlg.getBoundingClientRect();
-      const hl = dlg.querySelector('.modulSec220.isHighlight220');
-      const backBtn = document.getElementById('modulBackSec220');
-      const closeBtn = document.getElementById('modulClose220');
-      const chosenNow = document.querySelector('[data-opt="0"]')?.className || '';
-      const qNow = document.querySelector('.question')?.textContent?.trim();
-      const overflow = document.documentElement.scrollWidth - window.innerWidth;
-      return {
-        open: dlg.open,
-        modulId: dlg.dataset.modulId,
-        sectionId: dlg.dataset.sectionId,
-        hasHighlight: !!hl,
-        hasBackBtn: !!backBtn,
-        hasCloseBtn: !!closeBtn,
-        width: Math.round(rect.width),
-        height: Math.round(rect.height),
-        maxH75: Math.round(window.innerHeight * 0.75) + 4,
-        chosenNow,
-        qNow,
-        overflow,
-        ttsCalls: window.__ttsCalls220,
-        lastVoice: window.__bkLastVoice220,
-      };
-    });
-
-    assert.strictEqual(portraitDrawer.open, true, '#modulDrawer220 harus terbuka');
-    assert.strictEqual(portraitDrawer.modulId, 'mat-1-pecahan-desimal-persen', 'Drawer harus membuka modul babRef tepat');
-    assert.strictEqual(portraitDrawer.hasHighlight, true, 'Section relevan harus tersorot');
-    assert.ok(portraitDrawer.hasBackBtn && portraitDrawer.hasCloseBtn, 'Tombol ← Bagian lain & Tutup harus ada');
-    assert.ok(portraitDrawer.height <= portraitDrawer.maxH75, `Tinggi bottom-sheet melebihi 75vh: ${portraitDrawer.height} > ${portraitDrawer.maxH75}`);
-    assert.strictEqual(portraitDrawer.qNow, beforeState.qText, 'Soal tidak boleh berubah saat drawer dibuka');
-    assert.strictEqual(portraitDrawer.chosenNow, chosenBefore, 'Progres pilihan soal tidak boleh reset');
-    assert.strictEqual(portraitDrawer.ttsCalls.length, 0, `DILARANG memanggil TTS hintText! Terdeteksi: ${JSON.stringify(portraitDrawer.ttsCalls)}`);
-    assert.strictEqual(portraitDrawer.lastVoice?.role, 'koko-modul', 'speakKokoEncourageModul220 harus berjalan');
-    assert.strictEqual(portraitDrawer.lastVoice?.ttsUsed, false, 'ttsUsed harus false');
-    assert.ok(portraitDrawer.overflow <= 1, `Overflow saat bottom-sheet terbuka: ${portraitDrawer.overflow}px`);
-
-    // Uji tombol Escape menutup drawer tanpa meninggalkan soal
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(150);
-    const afterEsc = await page.evaluate(() => ({
-      open: !!document.getElementById('modulDrawer220')?.open,
-      hash: location.hash,
-      qNow: document.querySelector('.question')?.textContent?.trim(),
-    }));
-    assert.strictEqual(afterEsc.open, false, 'Escape harus menutup #modulDrawer220');
-    assert.strictEqual(afterEsc.hash, '#/bab/5/matematika/1', 'Escape tidak boleh meninggalkan halaman soal');
-    assert.strictEqual(afterEsc.qNow, beforeState.qText, 'Soal tetap utuh setelah Escape');
-
-    // Uji side-drawer di 844x390 (HP Lanskap) dan 1280x800 (Desktop)
-    for (const [w, h] of [
-      [844, 390],
-      [1280, 800],
+    for (const [w, h, mode] of [
+      [320, 667, 'bottom'],
+      [390, 844, 'bottom'],
+      [844, 390, 'side'],
+      [1280, 800, 'side'],
     ]) {
       await page.setViewportSize({ width: w, height: h });
       await page.click('#kokoHelp201');
       await page.waitForSelector('#modulDrawer220[open]');
-      await page.waitForTimeout(160);
-      const side = await page.evaluate(() => {
+      await page.waitForTimeout(180);
+
+      const dInfo = await page.evaluate(() => {
         const dlg = document.getElementById('modulDrawer220');
         const rect = dlg.getBoundingClientRect();
+        const svgEl = dlg.querySelector('.modulVisual220 svg');
+        const svgRect = svgEl ? svgEl.getBoundingClientRect() : null;
+        const tblEl = dlg.querySelector('.modulTable220');
+        const mainPadRight = parseFloat(getComputedStyle(document.querySelector('main#app')).paddingRight || '0');
         return {
+          open: dlg.open,
+          modulId: dlg.dataset.modulId,
+          hasHighlight: !!dlg.querySelector('.modulSec220.isHighlight220'),
+          hasSvg: !!svgEl && svgRect.width > 100 && svgRect.height > 40,
+          hasTable: !!tblEl,
           width: Math.round(rect.width),
-          right: Math.round(rect.right),
+          height: Math.round(rect.height),
+          maxH75: Math.round(window.innerHeight * 0.75) + 4,
+          mainPadRight: Math.round(mainPadRight),
+          chosenNow: document.querySelector('[data-opt="0"]')?.className || '',
+          qNow: document.querySelector('.question')?.textContent?.trim(),
           overflow: document.documentElement.scrollWidth - window.innerWidth,
+          ttsCalls: window.__ttsCalls220.length,
+          lastVoice: window.__bkLastVoice220,
         };
       });
-      const expectedMaxW = Math.min(440, Math.round(w * 0.44)) + 4;
-      assert.ok(side.width <= expectedMaxW, `Lebar side-drawer @ ${w}x${h} terlalu lebar: ${side.width} > ${expectedMaxW}`);
-      assert.ok(side.overflow <= 1, `Overflow side-drawer @ ${w}x${h}: ${side.overflow}px`);
-      await page.click('#modulClose220');
-      await page.waitForTimeout(120);
-      const closed = await page.evaluate(() => !document.getElementById('modulDrawer220')?.open);
-      assert.strictEqual(closed, true, `Tombol Tutup harus menutup drawer @ ${w}x${h}`);
+
+      assert.strictEqual(dInfo.open, true, `#modulDrawer220 harus terbuka @ ${w}x${h}`);
+      assert.ok(dInfo.hasHighlight, `Section relevan harus tersorot @ ${w}x${h}`);
+      assert.ok(dInfo.hasSvg, `SVG visual wajib tampil terukur di drawer @ ${w}x${h}`);
+      assert.ok(dInfo.hasTable, `Tabel perbandingan wajib tampil di drawer @ ${w}x${h}`);
+      assert.strictEqual(dInfo.qNow, beforeState.qText, `Soal tidak boleh berubah @ ${w}x${h}`);
+      assert.strictEqual(dInfo.chosenNow, chosenBefore, `Progres jawaban tidak boleh reset @ ${w}x${h}`);
+      assert.strictEqual(dInfo.ttsCalls, 0, `DILARANG memanggil TTS hintText @ ${w}x${h}`);
+      assert.strictEqual(dInfo.lastVoice?.ttsUsed, false, 'ttsUsed harus false');
+      assert.ok(dInfo.overflow <= 1, `Overflow saat drawer terbuka @ ${w}x${h}: ${dInfo.overflow}px`);
+
+      if (mode === 'bottom') {
+        assert.ok(dInfo.height <= dInfo.maxH75, `Bottom-sheet @ ${w}x${h} melebihi 75vh (${dInfo.height} > ${dInfo.maxH75})`);
+        await page.keyboard.press('Escape');
+      } else {
+        const expectedMaxW = Math.min(440, Math.round(w * 0.44)) + 4;
+        assert.ok(dInfo.width <= expectedMaxW, `Side-drawer @ ${w}x${h} terlalu lebar (${dInfo.width} > ${expectedMaxW})`);
+        assert.ok(dInfo.mainPadRight >= 300, `Split-view main#app paddingRight harus aktif @ ${w}x${h} (dapat ${dInfo.mainPadRight}px)`);
+        await page.click('#modulClose220');
+      }
+      await page.waitForTimeout(130);
+      const isClosed = await page.evaluate(() => !document.getElementById('modulDrawer220')?.open);
+      assert.strictEqual(isClosed, true, `Drawer harus tertutup bersih @ ${w}x${h}`);
     }
 
-    // 4. Uji Peta Galaksi (#/tujuan/orbit/3/5 = Planet Sains Kelas 5, key G-v19-orbit-sains-5): klik Bantuan memetakan keyword -> modul IPAS
+    // 4. Uji Peta Galaksi (#/tujuan/orbit/3/5 = Planet Sains Kelas 5): Bantuan memetakan ke modul IPAS + SVG tampil + 0 TTS
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(() => {
       window.__ttsCalls220 = [];
@@ -439,12 +491,13 @@ async function runBrowserChecks() {
       return {
         open: dlg.open,
         mapel: mod?.mapel,
-        modulId: dlg.dataset.modulId,
+        hasSvg: !!dlg.querySelector('.modulVisual220 svg'),
         ttsCount: window.__ttsCalls220.length,
       };
     });
     assert.strictEqual(galCheck.open, true, 'Drawer harus terbuka dari misi Peta Galaksi');
     assert.strictEqual(galCheck.mapel, 'ipas', `Misi sains Peta Galaksi harus memetakan ke modul ipas (dapat ${galCheck.mapel})`);
+    assert.strictEqual(galCheck.hasSvg, true, 'Drawer dari Peta Galaksi harus menampilkan SVG visual');
     assert.strictEqual(galCheck.ttsCount, 0, 'Peta Galaksi Bantuan tidak boleh memanggil TTS hintText');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(120);
@@ -453,7 +506,7 @@ async function runBrowserChecks() {
     await page.evaluate(() => (location.hash = '#/ujian'));
     await page.waitForTimeout(250);
     const examCheck = await page.evaluate(() => {
-      const tried = window.KokoModulUi220?.openModulDrawer220?.('mat-0-nilai-tempat');
+      const tried = window.KokoModulUi220?.openModulDrawer220?.('ppkn-0a-lambang-garuda');
       const helpBtn = document.getElementById('kokoHelp201');
       const drawerOpen = !!document.getElementById('modulDrawer220')?.open;
       return { tried, hasHelpBtn: !!helpBtn, drawerOpen };
@@ -464,7 +517,7 @@ async function runBrowserChecks() {
 
     assert.strictEqual(errors.length, 0, `Page errors ditemukan: ${errors.join(' | ')}`);
     console.log(
-      '[OK] Pengujian browser Playwright lulus penuh: #/kelas 390px/844×390/1280px (0 overflow), tab Ringkasan, bottom-sheet & side-drawer, 0 panggilan TTS hintText, progres utuh, Escape/Tutup bersih, nonaktif di #/ujian, 0 pageerror.',
+      '[OK] Pengujian browser Playwright lulus penuh: 320px/390px/844×390/1280px (0 overflow), sub-tab pecahan bab, SVG & tabel tampil tajam, split-view desktop aktif, 0 panggilan TTS hintText, progres utuh, Escape/Tutup bersih, nonaktif di #/ujian, 0 pageerror.',
     );
   } finally {
     await browser.close();

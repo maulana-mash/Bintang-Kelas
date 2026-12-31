@@ -333,6 +333,116 @@
   font: 700 14px/1.45 var(--f-ui, Nunito, sans-serif);
   color: var(--ink, #241e54);
 }
+/* Sub-tab pemilih pecahan modul pada Tab Ringkasan lesson() */
+.modulSubTabs220 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.modulSubTab220 {
+  appearance: none;
+  border: 1.5px solid #d4cff4;
+  background: #f6f4ff;
+  color: var(--ink, #241e54);
+  border-radius: 14px;
+  padding: 7px 12px;
+  font: 800 13px/1.25 var(--f-ui, Nunito, sans-serif);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.modulSubTab220:hover {
+  background: #ebe6ff;
+  border-color: #b7adf2;
+}
+.modulSubTab220[aria-pressed="true"] {
+  background: var(--violet, #5840d6);
+  border-color: var(--violet, #5840d6);
+  color: #ffffff;
+}
+.modulSubTab220:focus-visible {
+  outline: 3px solid #4bcfff;
+  outline-offset: 2px;
+}
+
+/* Visual SVG informatif di dalam modul & section */
+.modulVisual220 {
+  margin: 4px 0;
+  padding: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+  border: 1.5px solid #dfd9fa;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  max-width: 100%;
+}
+.modulVisualSvg220 {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+.modulVisual220 svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.modulVisual220 figcaption {
+  font: 700 12.8px/1.4 var(--f-ui, Nunito, sans-serif);
+  color: #423c73;
+  text-align: center;
+  max-width: 60ch;
+}
+
+/* Tabel perbandingan responsif (horizontal scroll rapi + gradasi) */
+.modulTableWrap220 {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1.5px solid #dcd6f7;
+  border-radius: 14px;
+  background: #ffffff;
+  margin-top: 4px;
+}
+.modulTable220 {
+  width: 100%;
+  min-width: 260px;
+  border-collapse: collapse;
+  font: 600 13.5px/1.42 var(--f-ui, Nunito, sans-serif);
+  color: var(--ink, #241e54);
+}
+.modulTable220 thead th {
+  background: #ece8ff;
+  color: #241e54;
+  font-weight: 800;
+  text-align: left;
+  padding: 9px 11px;
+  border-bottom: 1.5px solid #d5cdf6;
+  white-space: nowrap;
+}
+.modulTable220 tbody td {
+  padding: 8px 11px;
+  border-bottom: 1px solid #ece9fa;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.modulTable220 tbody tr:nth-child(even) td {
+  background: #faf9ff;
+}
+.modulTable220 tbody tr:last-child td {
+  border-bottom: 0;
+}
 .modulActions220 {
   display: flex;
   flex-wrap: wrap;
@@ -540,11 +650,27 @@ html.still dialog#modulDrawer220 {
     margin: 0 0 6pt;
   }
   body.modulPrintActive220 #modulPrintSheet220 .modulSec220,
-  body.modulPrintActive220 #modulPrintSheet220 .modulQuick220 {
+  body.modulPrintActive220 #modulPrintSheet220 .modulQuick220,
+  body.modulPrintActive220 #modulPrintSheet220 .modulVisual220 {
     break-inside: avoid;
     border: 1px solid #bbb;
     background: #fff;
     margin-bottom: 10pt;
     padding: 9pt 11pt;
+  }
+  body.modulPrintActive220 #modulPrintSheet220 .modulVisual220 svg {
+    max-height: 220px;
+    width: auto;
+    max-width: 100%;
+  }
+  body.modulPrintActive220 #modulPrintSheet220 .modulTableWrap220 {
+    overflow: visible;
+    border: 1px solid #bbb;
+    break-inside: avoid;
+  }
+  body.modulPrintActive220 #modulPrintSheet220 .modulTable220 th {
+    background: #ece8ff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

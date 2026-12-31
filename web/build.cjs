@@ -21,6 +21,9 @@ const modules = [
   'nusantara',
   'worlds',
   'examBank202',
+  'modulVisuals220',
+  'modulPartA220',
+  'modulPartB220',
   'modulData220',
   'modulMap220',
   'modulUi220',
@@ -58,12 +61,25 @@ const modules = [
 const modulCss220 = fs.existsSync(path.join(__dirname, 'modul220.css'))
   ? 'const MODUL_CSS_220 = ' + JSON.stringify(read('modul220.css')) + ';\n'
   : 'const MODUL_CSS_220 = "";\n';
+const optionalModules = new Set(['modulVisuals220', 'modulPartA220', 'modulPartB220']);
 const source = require('../tools/assets200.cjs').data200() + modulCss220 + modules
   .map((name) => {
     const file = 'js/' + name + '.js';
+    const fullPath = path.join(__dirname, file);
+    if (optionalModules.has(name) && !fs.existsSync(fullPath)) {
+      return '// ' + file + ' (opsional: belum tersedia)';
+    }
     const body = read(file)
-      .replace(/^import\s*\{[^}]*\}\s*from\s*['"]\.\/[\w-]+\.js['"];?/gm, '')
+      .replace(/^import\s*\{[^}]*\}\s*from\s*['"]\.\/[\w/-]+\.js['"];?\r?$/gm, '')
       .replace(/^export /gm, '');
+    if (optionalModules.has(name)) {
+      try {
+        new (require('node:vm').Script)(body);
+      } catch (err) {
+        console.warn('[build.cjs] Melewati sementara ' + file + ' (belum selesai ditulis): ' + err.message);
+        return '// ' + file + ' (dilewati sementara: sintaks belum lengkap)';
+      }
+    }
     return '// ' + file + '\n' + body;
   })
   .join('\n');

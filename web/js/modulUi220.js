@@ -65,13 +65,41 @@ function openLabFromModul220(labId, questionText = '', onOpenLab = null) {
   location.hash = '#/lab/' + labId;
 }
 
+function renderVisualHtml220(visual) {
+  if (!visual || typeof visual.svg !== 'string' || !visual.svg.includes('<svg')) return '';
+  const alt = visual.alt || visual.caption || 'Ilustrasi konsep modul belajar';
+  const captionHtml = visual.caption ? `<figcaption>${esc(visual.caption)}</figcaption>` : '';
+  return `<figure class="modulVisual220">
+    <div class="modulVisualSvg220" role="img" aria-label="${esc(alt)}">${visual.svg}</div>
+    ${captionHtml}
+  </figure>`;
+}
+
+function renderTableHtml220(tabel) {
+  if (!tabel || !Array.isArray(tabel.headers) || !Array.isArray(tabel.rows) || !tabel.rows.length) {
+    return '';
+  }
+  const headHtml = tabel.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join('');
+  const bodyHtml = tabel.rows
+    .map((row) => `<tr>${(Array.isArray(row) ? row : []).map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`)
+    .join('');
+  return `<div class="modulTableWrap220 scrollFade" tabindex="0" role="region" aria-label="Tabel perbandingan materi">
+    <table class="modulTable220">
+      <thead><tr>${headHtml}</tr></thead>
+      <tbody>${bodyHtml}</tbody>
+    </table>
+  </div>`;
+}
+
 function renderSectionHtml220(sec) {
   const meta = SEC_LABELS_220[sec.id] || { tag: sec.id, icon: 'book-open' };
   const isiHtml = (sec.isi || []).map((p) => `<p>${esc(p)}</p>`).join('');
+  const visualHtml = renderVisualHtml220(sec.visual);
   const poinHtml =
     Array.isArray(sec.poin) && sec.poin.length
       ? `<ul>${sec.poin.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>`
       : '';
+  const tabelHtml = renderTableHtml220(sec.tabel);
   const rumusHtml =
     Array.isArray(sec.rumus) && sec.rumus.length
       ? `<div class="modulFormulas220">${sec.rumus
@@ -95,7 +123,9 @@ function renderSectionHtml220(sec) {
       <span class="modulSecTag220">${esc(meta.tag)}</span>
     </div>
     ${isiHtml}
+    ${visualHtml}
     ${poinHtml}
+    ${tabelHtml}
     ${rumusHtml}
     ${analogHtml}
   </section>`;
@@ -116,6 +146,8 @@ function renderModulCoreHtml220(modul, opts = {}) {
       return `<button type="button" class="modulChip220" data-jump-sec="${esc(sec.id)}" aria-current="${active ? 'true' : 'false'}">${esc(lbl)}</button>`;
     })
     .join('')}</nav>`;
+  const heroVisualHtml = renderVisualHtml220(modul.visual);
+  const topTableHtml = renderTableHtml220(modul.tabel);
   const sectionsHtml = (modul.sections || []).map(renderSectionHtml220).join('');
   const quickHtml =
     Array.isArray(modul.ringkasCepat) && modul.ringkasCepat.length
@@ -131,6 +163,8 @@ function renderModulCoreHtml220(modul, opts = {}) {
       <span class="modulPill220 dur">${ico('clock', 14)} ±${Number(modul.durasiMenit) || 6} menit</span>
     </div>
     ${chipsHtml}
+    ${heroVisualHtml}
+    ${topTableHtml}
     ${sectionsHtml}
     ${quickHtml}
   </div>`;
@@ -172,6 +206,8 @@ async function printModulSummary220(modul) {
   const mapelName = MAPEL_LABEL_220[modul.mapel] || modul.mapel;
   sheet.innerHTML = `<h1>${esc(modul.judul)}</h1>
     <p><strong>${esc(mapelName)}</strong> · Kelas ${(modul.kelas || []).join(', ')} · Bintang Kelas</p>
+    ${renderVisualHtml220(modul.visual)}
+    ${renderTableHtml220(modul.tabel)}
     ${(modul.sections || []).map(renderSectionHtml220).join('')}
     ${
       modul.ringkasCepat?.length
@@ -204,51 +240,78 @@ async function printModulSummary220(modul) {
 export function renderLessonRingkas220(el, ctx) {
   ensureStyles220();
   const { n, key, i, bab, lab, onStartMisi, onOpenLab } = ctx;
-  const modul = getModulByBab220(key, i);
-  if (!modul) return false;
+  const moduls = typeof getModulsByBab220 === 'function' ? getModulsByBab220(key, i) : [];
+  const list = moduls.length ? moduls : (() => { const m = getModulByBab220(key, i); return m ? [m] : []; })();
+  if (!list.length) return false;
 
-  const labId = modul.labRef || (typeof lab === 'string' ? lab : '');
-  const labMeta = labId ? labMetaById220(labId) : null;
+  let activeIdx = 0;
 
-  el.innerHTML = `<h2>Ringkasan Modul Belajar</h2>
-    ${renderModulCoreHtml220(modul)}
-    ${bab?.tips ? `<aside>${koko()}<span><strong>Tips Koko</strong><br>${bab.tips}</span></aside>` : ''}
-    <div class="actions modulActions220">
-      <button type="button" class="btn primary" id="goMisi">Mulai latihan ${ico('arrow-right', 19)}</button>
-      ${
-        labMeta
-          ? `<button type="button" class="btn soft" id="goModulLab220">${ico('flask-conical', 18)} Buka di Lab</button>`
-          : `<button type="button" class="btn soft" id="goLab">${lab ? 'Buka lab' : 'Coba contoh'}</button>`
-      }
-      <button type="button" class="textBtn" id="printModul220">${ico('printer', 19)} Cetak Ringkasan</button>
-      <button type="button" class="textBtn" id="print">${ico('file-text', 18)} Cetak soal</button>
-    </div>`;
+  const paint = () => {
+    const modul = list[activeIdx] || list[0];
+    const labId = modul.labRef || (typeof lab === 'string' ? lab : '');
+    const labMeta = labId ? labMetaById220(labId) : null;
+    const subTabsHtml =
+      list.length > 1
+        ? `<div class="modulSubTabs220" role="group" aria-label="Pilih topik fokus dalam bab ini">${list
+            .map(
+              (m, idx) =>
+                `<button type="button" class="modulSubTab220" data-sub-idx="${idx}" aria-pressed="${idx === activeIdx ? 'true' : 'false'}">${ico('book-open', 15)} ${esc(m.judul)}</button>`,
+            )
+            .join('')}</div>`
+        : '';
 
-  wireSectionJump220(el, null);
+    el.innerHTML = `<h2>Ringkasan Modul Belajar</h2>
+      ${subTabsHtml}
+      ${renderModulCoreHtml220(modul)}
+      ${bab?.tips ? `<aside>${koko()}<span><strong>Tips Koko</strong><br>${bab.tips}</span></aside>` : ''}
+      <div class="actions modulActions220">
+        <button type="button" class="btn primary" id="goMisi">Mulai latihan ${ico('arrow-right', 19)}</button>
+        ${
+          labMeta
+            ? `<button type="button" class="btn soft" id="goModulLab220">${ico('flask-conical', 18)} Buka di Lab</button>`
+            : `<button type="button" class="btn soft" id="goLab">${lab ? 'Buka lab' : 'Coba contoh'}</button>`
+        }
+        <button type="button" class="textBtn" id="printModul220">${ico('printer', 19)} Cetak Ringkasan</button>
+        <button type="button" class="textBtn" id="print">${ico('file-text', 18)} Cetak soal</button>
+      </div>`;
 
-  $('#goMisi', el).onclick = () => onStartMisi?.();
-  const labBtn = $('#goModulLab220', el);
-  if (labBtn) {
-    labBtn.onclick = () => {
-      if (lab && typeof onOpenLab === 'function') onOpenLab();
-      else openLabFromModul220(labMeta.id, modul.judul);
-    };
-  }
-  const oldLabBtn = $('#goLab', el);
-  if (oldLabBtn) oldLabBtn.onclick = () => onOpenLab?.();
-
-  $('#printModul220', el).onclick = () => printModulSummary220(modul);
-  $('#print', el).onclick = async () => {
-    if (window.KokoDevice?.print) {
-      try {
-        await window.KokoDevice.print('Lembar-Soal-Bintang-Kelas');
-      } catch {
-        toast('Layanan cetak belum tersedia di perangkat ini.');
-      }
-    } else {
-      window.print();
+    wireSectionJump220(el, null);
+    if (typeof window.bindScrollFade202 === 'function') {
+      $$('.modulTableWrap220', el).forEach((tw) => window.bindScrollFade202(tw));
     }
+    $$('[data-sub-idx]', el).forEach((btn) => {
+      btn.onclick = () => {
+        activeIdx = Number(btn.dataset.subIdx) || 0;
+        paint();
+      };
+    });
+
+    $('#goMisi', el).onclick = () => onStartMisi?.();
+    const labBtn = $('#goModulLab220', el);
+    if (labBtn) {
+      labBtn.onclick = () => {
+        if (lab && typeof onOpenLab === 'function') onOpenLab();
+        else openLabFromModul220(labMeta.id, modul.judul);
+      };
+    }
+    const oldLabBtn = $('#goLab', el);
+    if (oldLabBtn) oldLabBtn.onclick = () => onOpenLab?.();
+
+    $('#printModul220', el).onclick = () => printModulSummary220(modul);
+    $('#print', el).onclick = async () => {
+      if (window.KokoDevice?.print) {
+        try {
+          await window.KokoDevice.print('Lembar-Soal-Bintang-Kelas');
+        } catch {
+          toast('Layanan cetak belum tersedia di perangkat ini.');
+        }
+      } else {
+        window.print();
+      }
+    };
   };
+
+  paint();
   return true;
 }
 
@@ -382,7 +445,10 @@ export function openModulDrawer220(modulOrId, opts = {}) {
   document.body.classList.add('modulDrawerOpen220');
 
   const body = $('#modulDrawerBody220', dlg);
-  if (typeof window.bindScrollFade202 === 'function') window.bindScrollFade202(body);
+  if (typeof window.bindScrollFade202 === 'function') {
+    window.bindScrollFade202(body);
+    $$('.modulTableWrap220', body).forEach((tw) => window.bindScrollFade202(tw));
+  }
 
   const activate = wireSectionJump220(body, body);
 
