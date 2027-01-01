@@ -5,8 +5,8 @@ const upgradeWorlds=[{"id":"dokter","name":"Dokter","costume":"Koko Dokter","tit
 const detectiveCases={"G-v19-detektif-angka-0#1":{"judulKasus":"Loker Bintang Hilang","petunjuk":["Nomor loker ada sesudah 4.","Nomor loker ada sebelum 6."]},"G-v19-detektif-angka-0#2":{"judulKasus":"Jejak Kaki di Taman","petunjuk":["Ada 2 jejak sepatu di dekat pintu.","Ada 3 jejak lagi di dekat bangku."]},"G-v19-detektif-angka-0#3":{"judulKasus":"Kue Misteri Lupi","petunjuk":["Awalnya ada 6 kue di piring.","Sekarang tersisa 4 kue saja."]},"G-v19-detektif-angka-0#4":{"judulKasus":"Kode Balok Warna","petunjuk":["Pola kartu: merah, kuning, merah, kuning.","Satu kartu terakhir hilang."],"labTerkait":"paud-bentuk"},"G-v19-detektif-angka-0#5":{"judulKasus":"Topi yang Paling Banyak","petunjuk":["Rak A berisi 3 topi.","Rak B berisi 7 topi."]},"G-v19-detektif-kata-0#1":{"judulKasus":"Hewan Berbelalai Panjang","petunjuk":["Aku bertubuh sangat besar.","Aku punya belalai panjang dan telinga lebar."]},"G-v19-detektif-kata-0#2":{"judulKasus":"Benda Penunjuk Waktu","petunjuk":["Aku menempel di dinding kelas.","Aku punya dua jarum yang berputar."],"labTerkait":"paud-jam"},"G-v19-detektif-kata-0#3":{"judulKasus":"Huruf Awal Misteri","petunjuk":["Bendanya dipakai saat hujan.","Namanya adalah PAYUNG."]},"G-v19-detektif-kata-0#4":{"judulKasus":"Siapa yang Menolong?","petunjuk":["Rara meminjamkan pensil pada Budi.","Budi tersenyum lalu berterima kasih."]},"G-v19-detektif-kata-0#5":{"judulKasus":"Buah Berkupas Kuning","petunjuk":["Kulitku kuning cerah.","Rasaku manis dan bentukku melengkung."]},"G-v19-detektif-explorer-0#1":{"judulKasus":"Mystery Pet","petunjuk":["I say 'Meow!'.","I have soft fur and whiskers."]},"G-v19-detektif-explorer-0#2":{"judulKasus":"Sky Clue","petunjuk":["I shine bright in the daytime.","I am hot and yellow."]},"G-v19-detektif-explorer-0#3":{"judulKasus":"Color Mystery","petunjuk":["I am the color of grass.","Leaves on trees also have my color."],"labTerkait":"paud-warna"},"G-v19-detektif-explorer-0#4":{"judulKasus":"Round Toy","petunjuk":["You can bounce or kick me.","My shape is round like a circle."],"labTerkait":"paud-bentuk"},"G-v19-detektif-explorer-0#5":{"judulKasus":"Sweet Red Fruit","petunjuk":["I am red and crunchy.","My name starts with letter A."]},"G-v19-detektif-sains-0#1":{"judulKasus":"Benda yang Menempel","petunjuk":["Lupi mendekatkan magnet ke 3 benda.","Hanya benda dari besi yang langsung menempel."],"labTerkait":"paud-magnet"},"G-v19-detektif-sains-0#2":{"judulKasus":"Jejak Basah Misterius","petunjuk":["Di atas meja ada genangan air dingin.","Tadi pagi di situ ditaruh segelas es batu."]},"G-v19-detektif-sains-0#3":{"judulKasus":"Bayangan di Lapangan","petunjuk":["Saat senter menyala di belakang mainan, muncul bentuk gelap di dinding.","Saat senter mati, bentuk gelap ikut hilang."]},"G-v19-detektif-sains-0#4":{"judulKasus":"Benda Mengapung di Baskom","petunjuk":["Kelereng kaca tenggelam ke dasar.","Bebek plastik tetap di atas permukaan air."]},"G-v19-detektif-sains-0#5":{"judulKasus":"Suara Ketukan Pintu","petunjuk":["Mata Koko tertutup kain.","Koko tahu ada teman datang dari bunyi 'tok-tok'."]},"G-v19-detektif-harmoni-0#1":{"judulKasus":"Penghapus yang Ditemukan","petunjuk":["Koko menemukan penghapus biru di kolong meja.","Bukan milik Koko."]},"G-v19-detektif-harmoni-0#2":{"judulKasus":"Siapa yang Menjatuhkan Buku?","petunjuk":["Ada buku jatuh di lantai.","Jangan langsung menuduh teman tanpa bukti."]},"G-v19-detektif-harmoni-0#3":{"judulKasus":"Giliran Memakai Kaca Pembesar","petunjuk":["Hanya ada satu kaca pembesar mainan.","Koko dan Lupi sama-sama ingin mencobanya."]},"G-v19-detektif-harmoni-0#4":{"judulKasus":"Mengaku Saat Keliru","petunjuk":["Saat bermain bola, gelas plastik terjatuh karena tersenggol.","Ibu bertanya apa yang terjadi."]},"G-v19-detektif-harmoni-0#5":{"judulKasus":"Menjaga Rahasia Baik","petunjuk":["Kelas sedang menyiapkan kartu kejutan ulang tahun guru.","Semua anak sepakat bekerja sama rapi."]},"G-v19-detektif-angka-1#1":{"judulKasus":"Kode Pintu Rahasia","petunjuk":["Angkanya lebih besar dari 12.","Angkanya lebih kecil dari 15 dan merupakan bilangan genap."]},"G-v19-detektif-angka-1#2":{"judulKasus":"Sandi Kelereng Hilang","petunjuk":["Di kotak ada 15 kelereng.","Setelah dipinjam Dito, tersisa 8 kelereng."]},"G-v19-detektif-angka-1#3":{"judulKasus":"Jejak Lompatan Kelinci","petunjuk":["Pola angka jejak: 2, 4, 6, 8, ...","Setiap lompatan bertambah 2."]},"G-v19-detektif-angka-1#4":{"judulKasus":"Tebak Usia Kucing","petunjuk":["Usia Kiki 3 tahun lebih tua dari 5 tahun.","Hitung penjumlahannya."]},"G-v19-detektif-angka-1#5":{"judulKasus":"Dua Kantong Koin","petunjuk":["Jumlah koin di dua kantong adalah 12.","Kantong kiri berisi 5 koin."]},"G-v19-detektif-kata-1#1":{"judulKasus":"Teka-Teki Benda Kelas","petunjuk":["Aku dipakai menghapus tulisan pensil.","Tubuhku terbuat dari karet lentur."]},"G-v19-detektif-kata-1#2":{"judulKasus":"Siapa Pemilik Topi Merah?","petunjuk":["Ani memakai topi biru.","Budi tidak memakai topi merah.","Tersisa Caca."]},"G-v19-detektif-kata-1#3":{"judulKasus":"Pesan Terbalik Singkat","petunjuk":["Bacalah huruf dari belakang ke depan: U - K - U - B.","Bendanya penuh halaman bacaan."]},"G-v19-detektif-kata-1#4":{"judulKasus":"Teka-Teki Hewan Malam","petunjuk":["Aku burung bermata besar.","Aku sering terjaga di malam hari dan berbunyi 'huu'."]},"G-v19-detektif-kata-1#5":{"judulKasus":"Kata Tersembunyi di Kalimat","petunjuk":["Lihat huruf pertama tiap kata: 'Pagi - Ini - Nenek - Tulis - Ulang'.","Rangkai 5 huruf awalnya."]},"G-v19-detektif-explorer-1#1":{"judulKasus":"Who Am I? — School Tool","petunjuk":["I have sharp graphite inside wood.","You write and draw with me."]},"G-v19-detektif-explorer-1#2":{"judulKasus":"Who Am I? — Big Animal","petunjuk":["I am very tall with a very long neck.","I eat leaves from tall trees."]},"G-v19-detektif-explorer-1#3":{"judulKasus":"Missing Item in the Bag","petunjuk":["It is not a book.","You use it to drink water when thirsty."]},"G-v19-detektif-explorer-1#4":{"judulKasus":"Time of Day Riddle","petunjuk":["The moon and stars are in the dark sky.","Children go to sleep."],"labTerkait":"paud-jam"},"G-v19-detektif-explorer-1#5":{"judulKasus":"Find the Odd One Out","petunjuk":["Look at three words: Apple, Banana, Chair.","Two are fruits, one is furniture."]},"G-v19-detektif-sains-1#1":{"judulKasus":"Misteri Daun Basah Pagi","petunjuk":["Semalam tidak turun hujan deras.","Pagi hari rumput penuh titik air bening dingin."]},"G-v19-detektif-sains-1#2":{"judulKasus":"Kunci di Dalam Kotak Tertutup","petunjuk":["Koko menempelkan magnet di luar kotak kertas.","Benda di dalam ikut bergeser mengikuti magnet."],"labTerkait":"sd-magnet"},"G-v19-detektif-sains-1#3":{"judulKasus":"Jejak Waktu dari Matahari","petunjuk":["Matahari tepat berada di atas kepala.","Bayangan tiang bendera sangat pendek."]},"G-v19-detektif-sains-1#4":{"judulKasus":"Cairan Bening Rahasia","petunjuk":["Cairan itu bening seperti air.","Saat dicicipi setetes oleh koki, rasanya sangat asin."]},"G-v19-detektif-sains-1#5":{"judulKasus":"Kenapa Tanaman Layu?","petunjuk":["Pot bunga ditaruh di lemari gelap tertutup seminggu.","Tanahnya juga kering tanpa air."]},"G-v19-detektif-harmoni-1#1":{"judulKasus":"Cek Fakta Sebelum Menuduh","petunjuk":["Pensil Roni hilang.","Tiba-tiba Roni menuduh Edo tanpa memeriksa tasnya sendiri dulu."]},"G-v19-detektif-harmoni-1#2":{"judulKasus":"Saksi yang Jujur","petunjuk":["Kaca kelas retak karena bola mengenai jendela.","Lina melihat kejadian sebenarnya."]},"G-v19-detektif-harmoni-1#3":{"judulKasus":"Menjaga Rahasia Pribadi","petunjuk":["Orang asing di jalan menanyakan alamat rumah dan nomor HP orang tua.","Anak sedang menunggu jemputan sekolah."]},"G-v19-detektif-harmoni-1#4":{"judulKasus":"Pembagian Hadiah Adil","petunjuk":["Tim detektif berisi 3 anak berhasil memecahkan kasus.","Mereka mendapat 6 stiker bintang."]},"G-v19-detektif-harmoni-1#5":{"judulKasus":"Mendengar Dua Sisi","petunjuk":["Dito dan Sari bertengkar soal aturan permainan.","Koko diminta membantu menengahi."]},"G-v19-detektif-angka-2#1":{"judulKasus":"Kode Gembok 2 Digit","petunjuk":["Jumlah kedua angkanya adalah 9.","Angka puluhannya adalah 4."]},"G-v19-detektif-angka-2#2":{"judulKasus":"Misteri Jam Hilang","petunjuk":["Piala masih ada pukul 08.00.","Piala hilang 2 jam 30 menit kemudian."],"labTerkait":"sd-jam"},"G-v19-detektif-angka-2#3":{"judulKasus":"Pola Loker Rahasia","petunjuk":["Nomor loker berpetunjuk: 5, 10, 15, 20, ...","Setiap langkah naik 5."]},"G-v19-detektif-angka-2#4":{"judulKasus":"Tiga Kotak Sama Berat","petunjuk":["Tiga kotak identik berat totalnya 18 kg.","Hitung berat satu kotak."]},"G-v19-detektif-angka-2#5":{"judulKasus":"Bilangan Misteri Genap","petunjuk":["Bilanganku lebih dari 25 dan kurang dari 30.","Aku habis dibagi 4."]},"G-v19-detektif-kata-2#1":{"judulKasus":"Teka-Teki Benda Hujan","petunjuk":["Aku mekar seperti bunga saat hujan turun.","Saat cerah, aku dilipat ramping."]},"G-v19-detektif-kata-2#2":{"judulKasus":"Siapa yang Datang Paling Awal?","petunjuk":["Bima tiba sebelum Rara.","Tono tiba sesudah Rara."]},"G-v19-detektif-kata-2#3":{"judulKasus":"Sandi Huruf Depan","petunjuk":["Kalimat saksi: 'Taman - Ada - Mawar - Asri - Nyaman'.","Gabungkan huruf pertama tiap kata."]},"G-v19-detektif-kata-2#4":{"judulKasus":"Temukan Kalimat yang Aneh","petunjuk":["Saksi berkata: 'Aku melihat pelangi cerah di tengah malam yang gelap gulita.'","Pelangi butuh sinar matahari."]},"G-v19-detektif-kata-2#5":{"judulKasus":"Teka-Teki Tempat Belajar","petunjuk":["Di dalamku berjajar ribuan buku.","Pengunjung membaca dengan tenang tanpa ribut."]},"G-v19-detektif-explorer-2#1":{"judulKasus":"Mystery Location","petunjuk":["You can borrow books here.","People must be quiet inside."]},"G-v19-detektif-explorer-2#2":{"judulKasus":"Who Is the Witness?","petunjuk":["Dina is taller than Edo.","Sari is shorter than Edo."]},"G-v19-detektif-explorer-2#3":{"judulKasus":"Object Riddle","petunjuk":["I have hands, but I cannot clap.","I tell you the time every day."],"labTerkait":"sd-jam"},"G-v19-detektif-explorer-2#4":{"judulKasus":"Secret Code Word","petunjuk":["Look at the first letters: 'Big - Owl - Xylophone'.","It holds the missing trophy."]},"G-v19-detektif-explorer-2#5":{"judulKasus":"Weather Witness","petunjuk":["Rani carried an umbrella and wore a raincoat.","The ground was wet with puddles."]},"G-v19-detektif-sains-2#1":{"judulKasus":"Jejak Logam Non-Magnetis","petunjuk":["Lupi menguji 2 benda logam dengan magnet.","Klip baja menempel, kawat tembaga tidak menempel."],"labTerkait":"sd-magnet"},"G-v19-detektif-sains-2#2":{"judulKasus":"Teka-Teki Lampu Mati","petunjuk":["Di rangkaian seri 2 lampu, Lampu 1 dilepas.","Lampu 2 ikut padam seketika."],"labTerkait":"sd-listrik"},"G-v19-detektif-sains-2#3":{"judulKasus":"Misteri Jejak Basah di Luar Gelas","petunjuk":["Gelas berisi air es dingin dan tertutup rapat.","Permukaan luar gelas menjadi basah berembun."]},"G-v19-detektif-sains-2#4":{"judulKasus":"Teka-Teki Cermin","petunjuk":["Koko melihat tulisan pada kaus saksi di cermin tampak terbalik kiri-kanan.","Sifat cahaya apa yang terjadi?"]},"G-v19-detektif-sains-2#5":{"judulKasus":"Tebak Bahan dari Sifatnya","petunjuk":["Benda itu bening tembus pandang.","Jika jatuh keras ke lantai keramik, mudah pecah berkeping."]},"G-v19-detektif-harmoni-2#1":{"judulKasus":"Verifikasi Rumor Kelas","petunjuk":["Beredar kabar burung bahwa acara pentas dibatalkan.","Guru belum mengumumkan apa pun."]},"G-v19-detektif-harmoni-2#2":{"judulKasus":"Tanggung Jawab Kelompok","petunjuk":["Kunci lemari alat hilang setelah jadwal piket.","Semua anggota piket bersama-sama mencarinya."]},"G-v19-detektif-harmoni-2#3":{"judulKasus":"Menjaga Amanah","petunjuk":["Teman menitipkan buku catatannya padamu sebentar.","Buku harus kembali utuh dan rapi."]},"G-v19-detektif-harmoni-2#4":{"judulKasus":"Keadilan di Permainan","petunjuk":["Dalam lomba tebak teka-teki, ada tim yang mengintip jawaban tim lain.","Apakah itu dibenarkan?"]},"G-v19-detektif-harmoni-2#5":{"judulKasus":"Peduli Barang Teman","petunjuk":["Kamu melihat kotak pensil teman tertinggal di bangku taman sekolah.","Bel pulang baru berbunyi."]},"G-v19-detektif-angka-3#1":{"judulKasus":"Sandi Jam Menara","petunjuk":["Piala terlihat pukul 09.15.","Jarum menit maju 45 menit saat lampu padam."],"labTerkait":"sd-jam"},"G-v19-detektif-angka-3#2":{"judulKasus":"Pola Kode Brankas","petunjuk":["Deret angka brankas: 3, 6, 12, 24, ...","Tiap angka dikali dua."]},"G-v19-detektif-angka-3#3":{"judulKasus":"Tiga Kunci Berbeda","petunjuk":["Jumlah nilai 3 angka kode adalah 20.","Dua angka pertama adalah 7 dan 5."]},"G-v19-detektif-angka-3#4":{"judulKasus":"Pecahan Peta Robek","petunjuk":["Peta harta terbagi 4 bagian sama besar.","Koko sudah menemukan 3 bagian."],"labTerkait":"sd-pecahan-dapur"},"G-v19-detektif-angka-3#5":{"judulKasus":"Jumlah Roda Kendaraan","petunjuk":["Di tempat parkir ada 4 sepeda (masing-masing 2 roda) dan 1 mobil (4 roda).","Hitung total rodanya."]},"G-v19-detektif-kata-3#1":{"judulKasus":"Deduksi 3 Ruangan","petunjuk":["Piala tidak ada di dapur.","Piala tidak ada di taman.","Ruangan tersisa: aula."]},"G-v19-detektif-kata-3#2":{"judulKasus":"Teka-Teki Benda Sekolah","petunjuk":["Aku punya banyak lembar namun bukan pohon.","Aku menyimpan cerita dan ilmu di dalamku."]},"G-v19-detektif-kata-3#3":{"judulKasus":"Sandi Geser 1 Huruf","petunjuk":["Setiap huruf digeser mundur 1 langkah: B → A, C → B.","Pecahkan kode: K - P - L - P."]},"G-v19-detektif-kata-3#4":{"judulKasus":"Menemukan Keterangan Tempat","petunjuk":["Catatan saksi: 'Topi biru ditemukan di bawah bangku perpustakaan pagi tadi.'","Cari bagian penunjuk lokasi."]},"G-v19-detektif-kata-3#5":{"judulKasus":"Pernyataan Bertentangan","petunjuk":["Saksi A: 'Saat itu hujan deras sekali.'","Saksi B: 'Jalanan kering berdebu dan matahari terik.'"]},"G-v19-detektif-explorer-3#1":{"judulKasus":"Case of the Missing Hat","petunjuk":["Lina's hat is green.","Edo's hat is blue.","A yellow hat was found."]},"G-v19-detektif-explorer-3#2":{"judulKasus":"Animal Footprint Riddle","petunjuk":["I have four legs and a long tail.","I bark 'Woof!' and guard the house."]},"G-v19-detektif-explorer-3#3":{"judulKasus":"Hidden Room Clue","petunjuk":["Look at the clue: 'It is NOT upstairs. It has a big stove and pans.'","Which room is it?"]},"G-v19-detektif-explorer-3#4":{"judulKasus":"Clock Alibi","petunjuk":["The bell rang at half past eight.","Write that time in digital numbers."],"labTerkait":"sd-jam"},"G-v19-detektif-explorer-3#5":{"judulKasus":"Opposite Code","petunjuk":["To unlock the box, give the opposite of 'OPEN'.","Choose the correct English word."]},"G-v19-detektif-sains-3#1":{"judulKasus":"Uji Magnet 3 Kunci","petunjuk":["Kunci A (besi), Kunci B (tembaga), Kunci C (plastik).","Hanya Kunci A yang menempel magnet."],"labTerkait":"sd-magnet"},"G-v19-detektif-sains-3#2":{"judulKasus":"Arah Matahari & Bayangan","petunjuk":["Pagi hari matahari terbit di timur.","Bayangan benda jatuh ke arah berlawanan."]},"G-v19-detektif-sains-3#3":{"judulKasus":"Misteri Es di Dua Gelas","petunjuk":["Gelas logam terasa dingin sekali di luar.","Gelas kayu tebal terasa kurang dingin."]},"G-v19-detektif-sains-3#4":{"judulKasus":"Jejak Bunyi di Lorong","petunjuk":["Teriakan Koko di ruang kosong memantul jelas setelah selesai bicara.","Bunyi pantul itu disebut apa?"]},"G-v19-detektif-sains-3#5":{"judulKasus":"Identifikasi Benda dari Wujud","petunjuk":["Zat ini mengisi penuh seluruh botol dan bentuknya berubah mengikuti wadah.","Volumenya tetap saat dipindahkan."]},"G-v19-detektif-harmoni-3#1":{"judulKasus":"Asas Praduga Tak Bersalah","petunjuk":["Sebuah buku perpustakaan sobek.","Ada anak lewat di dekat rak, tetapi belum tentu ia pelakunya."]},"G-v19-detektif-harmoni-3#2":{"judulKasus":"Jujur Meski Tidak Dilihat","petunjuk":["Lupi melihat uang Rp5.000 terjatuh di koridor sepi.","Tidak ada orang lain di sana."]},"G-v19-detektif-harmoni-3#3":{"judulKasus":"Menghargai Perbedaan Cara Berpikir","petunjuk":["Koko memecahkan teka-teki dengan menggambar tabel, sedangkan Lupi memakai garis bilangan.","Keduanya menemukan jawaban benar."]},"G-v19-detektif-harmoni-3#4":{"judulKasus":"Berani Melapor Perundungan","petunjuk":["Di sudut lapangan, seorang adik kelas dikerjai dan bukunya disembunyikan.","Kamu menyaksikannya."]},"G-v19-detektif-harmoni-3#5":{"judulKasus":"Bekerja Sama Mengurai Masalah","petunjuk":["Teka-teki besar terdiri dari 5 petunjuk berbeda.","Setiap anggota regu memegang 1 petunjuk."]},"G-v19-detektif-angka-4#1":{"judulKasus":"Sandi Dua Bilangan","petunjuk":["Jumlah dua bilangan adalah 30.","Selisih kedua bilangan adalah 6."]},"G-v19-detektif-angka-4#2":{"judulKasus":"Deduksi Alibi Jam","petunjuk":["Kereta berangkat pukul 13.45.","Perjalanan ke stasiun butuh 35 menit."],"labTerkait":"sd-jam"},"G-v19-detektif-angka-4#3":{"judulKasus":"Keliling Taman Rahasia","petunjuk":["Taman berbentuk persegi punya keliling 36 meter.","Hitung luas taman tersebut."],"labTerkait":"sd-bangun-ruang"},"G-v19-detektif-angka-4#4":{"judulKasus":"Pola Angka Fibonacci Mini","petunjuk":["Kode berurutan: 2, 3, 5, 8, 13, ...","Tiap angka adalah jumlah dua angka sebelumnya."]},"G-v19-detektif-angka-4#5":{"judulKasus":"Tebak Jumlah Kaki Hewan","petunjuk":["Di kandang ada 5 ekor ayam dan kucing.","Jumlah seluruh kaki hewan adalah 14."]},"G-v19-detektif-kata-4#1":{"judulKasus":"Deduksi 3 Anak & 3 Hobi","petunjuk":["Rani tidak suka melukis dan tidak suka catur.","Bima suka catur.","Hobi tersisa: musik, melukis, catur."]},"G-v19-detektif-kata-4#2":{"judulKasus":"Menemukan Makna Tersirat","petunjuk":["Catatan: 'Jejak sepatu berlumpur berhenti tepat di depan rak buku basah, sementara jendela di atasnya terbuka lebar.'","Apa dugaan paling masuk akal?"]},"G-v19-detektif-kata-4#3":{"judulKasus":"Sandi Kata Tersembunyi","petunjuk":["Temukan nama hewan di dalam kalimat: 'Sore ini rUSAk benar pagar taman.'","Perhatikan huruf berurutan di tengah kata."]},"G-v19-detektif-kata-4#4":{"judulKasus":"Membedakan Fakta dan Dugaan","petunjuk":["Kalimat 1: 'Ada serpihan kapur putih di dekat papan tulis.'","Kalimat 2: 'Pasti Edo yang melakukannya.'"]},"G-v19-detektif-kata-4#5":{"judulKasus":"Teka-Teki Profesi","petunjuk":["Aku merancang jembatan dan gedung di atas kertas denah.","Aku memakai penggaris skala dan helm proyek."]},"G-v19-detektif-explorer-4#1":{"judulKasus":"Case of the Three Boxes","petunjuk":["The key is NOT in the red box.","The blue box is completely empty.","Boxes: red, blue, green."]},"G-v19-detektif-explorer-4#2":{"judulKasus":"Quarter Past Alibi","petunjuk":["The witness said: 'I arrived at a quarter past nine.'","Match to digital time."],"labTerkait":"sd-jam"},"G-v19-detektif-explorer-4#3":{"judulKasus":"Riddle of the Map","petunjuk":["I have cities, rivers, and roads, but no real cars or water.","Travelers fold me and read me."]},"G-v19-detektif-explorer-4#4":{"judulKasus":"Spot the Contradiction","petunjuk":["Clue 1: 'Budi was in Surabaya at 08:00.'","Clue 2: 'The cookie disappeared in Bandung at 08:00.'"]},"G-v19-detektif-explorer-4#5":{"judulKasus":"Science Object Clue","petunjuk":["It attracts iron nails.","It has North (N) and South (S) poles."],"labTerkait":"sd-magnet"},"G-v19-detektif-sains-4#1":{"judulKasus":"Uji Kutub Magnet Rahasia","petunjuk":["Ujung X magnet misteri menolak kutub Utara (U) magnet Koko.","Kutub sejenis selalu tolak-menolak."],"labTerkait":"sd-magnet"},"G-v19-detektif-sains-4#2":{"judulKasus":"Teka-Teki Lampu Paralel","petunjuk":["Pada rangkaian paralel, L1 dilepas tetapi L2 tetap menyala.","Sakelar utama tertutup."],"labTerkait":"sd-listrik"},"G-v19-detektif-sains-4#3":{"judulKasus":"Jejak Garam dan Pasir","petunjuk":["Bukti berupa campuran garam dan pasir halus.","Lupi ingin memisahkan garam dari pasir."]},"G-v19-detektif-sains-4#4":{"judulKasus":"Bukti Pelangi Buatan","petunjuk":["Cahaya putih senter dilewatkan kaca prisma segitiga.","Muncul pita warna merah sampai ungu di dinding."],"labTerkait":"paud-warna"},"G-v19-detektif-sains-4#5":{"judulKasus":"Teka-Teki Rantai Makanan","petunjuk":["Di taman kota, populasi ular berkurang drastis.","Akibatnya jumlah tikus melonjak cepat."],"labTerkait":"sd-alam-ekosistem"},"G-v19-detektif-harmoni-4#1":{"judulKasus":"Menolak Menyebar Fitnah","petunjuk":["Ada catatan anonim menjelekkan seorang siswa di mading.","Tidak ada bukti sama sekali."]},"G-v19-detektif-harmoni-4#2":{"judulKasus":"Kejujuran dalam Mengakui Ide","petunjuk":["Lupi memberi ide penting untuk memecahkan kasus.","Saat presentasi, Koko menyebut kontribusi Lupi."]},"G-v19-detektif-harmoni-4#3":{"judulKasus":"Menghargai Bukti dalam Musyawarah","petunjuk":["Dua regu punya usul berbeda soal rute lomba kebersihan.","Regu A membawa peta jarak aman."]},"G-v19-detektif-harmoni-4#4":{"judulKasus":"Menjaga Keamanan Data Diri","petunjuk":["Sebuah kuis daring tidak dikenal meminta nama lengkap, alamat rumah, dan foto kartu keluarga.","Apakah aman diisi?"]},"G-v19-detektif-harmoni-4#5":{"judulKasus":"Keadilan Saat Menilai","petunjuk":["Kamu ditunjuk menjadi juri lomba poster kebersihan.","Salah satu peserta adalah sahabat dekatmu."]},"G-v19-detektif-angka-5#1":{"judulKasus":"Kode 3 Digit Brankas","petunjuk":["Digit pertama adalah 2 kali digit ketiga.","Digit kedua adalah 0, dan jumlah ketiga digit = 9."]},"G-v19-detektif-angka-5#2":{"judulKasus":"Jejak Kecepatan Pelari","petunjuk":["Jarak gerbang ke menara jam adalah 600 meter.","Saksi menempuhnya dalam 4 menit."]},"G-v19-detektif-angka-5#3":{"judulKasus":"Misteri Pecahan Kue","petunjuk":["Awalnya ada 1 loyang kue utuh.","A mengambil 1/3 dan B mengambil 1/6."],"labTerkait":"sd-pecahan-dapur"},"G-v19-detektif-angka-5#4":{"judulKasus":"Volume Kotak Bukti","petunjuk":["Kotak bukti kubus punya luas alas 36 cm².","Cari panjang rusuk lalu volumenya."],"labTerkait":"sd-bangun-ruang"},"G-v19-detektif-angka-5#5":{"judulKasus":"Teka-Teki Tanggal Pertemuan","petunjuk":["Lupi patroli setiap 4 hari sekali.","Koko patroli setiap 6 hari sekali; hari ini mereka bertemu."]},"G-v19-detektif-kata-5#1":{"judulKasus":"Deduksi Urutan Duduk","petunjuk":["4 kursi berderet dari kiri (1) ke kanan (4): Koko di ujung kiri (1).","Lupi tepat di sebelah kanan Koko, Cici di ujung kanan (4)."]},"G-v19-detektif-kata-5#2":{"judulKasus":"Menyingkap Makna Ungkapan","petunjuk":["Laporan detektif: 'Saksi itu akhirnya angkat bicara setelah melihat bukti foto.'","Apa arti ungkapan 'angkat bicara'?"]},"G-v19-detektif-kata-5#3":{"judulKasus":"Menilai Keandalan Informasi","petunjuk":["Pesan A: 'Katanya ada monster di gudang.'","Pesan B: 'Petugas memeriksa gudang pukul 09.00 dan menemukan kucing liar.'"]},"G-v19-detektif-kata-5#4":{"judulKasus":"Teka-Teki Antonim Berpasangan","petunjuk":["Jika kode 'TERANG' membuka pintu dengan lawannya 'GELAP'.","Maka kode 'SEMPIT' dibuka dengan kata apa?"]},"G-v19-detektif-kata-5#5":{"judulKasus":"Mencari Kalimat Utama Laporan","petunjuk":["Paragraf: 'Sidik jari setiap manusia memiliki pola lengkung dan pusaran yang unik. Tidak ada dua orang yang memiliki sidik jari identik persis, bahkan anak kembar sekalipun.'","Apa gagasan utamanya?"]},"G-v19-detektif-explorer-5#1":{"judulKasus":"Three Suspects Riddle","petunjuk":["Only one child touched the trophy: Alex, Beni, or Cara.","Alex has clean hands; Cara was in the library the whole time."]},"G-v19-detektif-explorer-5#2":{"judulKasus":"Time Difference Mystery","petunjuk":["The alarm rang at 10:15.","Lupi arrived 25 minutes later."],"labTerkait":"sd-jam"},"G-v19-detektif-explorer-5#3":{"judulKasus":"Riddle of the Shadow","petunjuk":["I follow you everywhere in the sunlight.","I disappear completely in a pitch-dark room."]},"G-v19-detektif-explorer-5#4":{"judulKasus":"Decoding a Clue Sentence","petunjuk":["Read: 'Look beneath the tallest bookshelf near the east window.'","What does 'beneath' mean?"]},"G-v19-detektif-explorer-5#5":{"judulKasus":"Find the Logical Fact","petunjuk":["Statement: 'If it rained heavily all night, the playground soil would be muddy this morning.'","The soil is dry and dusty."]},"G-v19-detektif-sains-5#1":{"judulKasus":"Uji Lakmus Noda Cairan","petunjuk":["Noda cairan bening di meja bukti diuji kertas lakmus.","Lakmus merah tetap merah, lakmus biru berubah menjadi merah."],"labTerkait":"smp-asam-basa"},"G-v19-detektif-sains-5#2":{"judulKasus":"Misteri Kertas Pesan Rahasia","petunjuk":["Pesan ditulis memakai sari lemon di kertas putih lalu kering tak terlihat.","Saat dipanaskan lembut dekat lampu hangat, tulisan cokelat muncul."]},"G-v19-detektif-sains-5#3":{"judulKasus":"Kasus Perahu Tenggelam","petunjuk":["Plastisin berbentuk bola padat tenggelam di air.","Saat dibentuk cekung seperti mangkuk/perahu, plastisin yang sama mengapung."]},"G-v19-detektif-sains-5#4":{"judulKasus":"Teka-Teki Suara Gelas Air","petunjuk":["Tiga gelas kaca identik diisi air berbeda: Gelas A hampir penuh, Gelas C hampir kosong.","Ketiganya dipukul pelan dengan sendok."]},"G-v19-detektif-sains-5#5":{"judulKasus":"Bukti Pelapukan Besi","petunjuk":["Gembok besi di gudang lembap penuh lapisan cokelat kemerahan rapuh.","Gembok di lemari kering tetap mengilap."]},"G-v19-detektif-harmoni-5#1":{"judulKasus":"Menjaga Privasi Saksi","petunjuk":["Seorang siswa melaporkan perundungan secara jujur kepada guru BK.","Ia takut dibalas jika namanya disebar."]},"G-v19-detektif-harmoni-5#2":{"judulKasus":"Menghindari Prasangka (Stereotip)","petunjuk":["Barang kelas hilang dan seseorang langsung menuduh siswa baru hanya karena ia pendiam.","Apakah sikap itu adil?"]},"G-v19-detektif-harmoni-5#3":{"judulKasus":"Mengklarifikasi Kesalahpahaman","petunjuk":["Dua teman salah paham karena membaca potongan pesan singkat yang terpotong.","Mereka mulai saling marah."]},"G-v19-detektif-harmoni-5#4":{"judulKasus":"Tanggung Jawab Atas Keputusan","petunjuk":["Dalam permainan investigasi, timmu salah menebak pintu pertama.","Masih ada kesempatan memeriksa ulang petunjuk."]},"G-v19-detektif-harmoni-5#5":{"judulKasus":"Keadilan Akses Informasi","petunjuk":["Pengumuman perubahan jadwal ujian hanya ditempel di satu sudut tersembunyi.","Sebagian siswa jadi tidak tahu."]},"G-v19-detektif-angka-6#1":{"judulKasus":"Brankas Bilangan Prima","petunjuk":["Kode terdiri dari hasil kali dua bilangan prima berbeda.","Hasil kalinya adalah 35."]},"G-v19-detektif-angka-6#2":{"judulKasus":"Jejak Skala Peta Kota","petunjuk":["Jarak 2 pos di peta berskala 1 : 50.000 adalah 4 cm.","Berapa km jarak sebenarnya?"],"labTerkait":"smp-geometri-skala"},"G-v19-detektif-angka-6#3":{"judulKasus":"Teka-Teki Sudut Jarum Jam","petunjuk":["Piala hilang tepat pukul 03.00.","Berapa derajat sudut terkecil antara jarum jam dan jarum menit?"],"labTerkait":"sd-jam"},"G-v19-detektif-angka-6#4":{"judulKasus":"Misteri Rata-Rata Nilai","petunjuk":["Rata-rata 4 kode angka adalah 15.","Tiga angkanya adalah 12, 18, dan 14."]},"G-v19-detektif-angka-6#5":{"judulKasus":"Peluang Kartu Petunjuk","petunjuk":["Ada 10 kartu bernomor 1 sampai 10 di amplop.","Diambil 1 kartu secara acak; cari peluang terambil bilangan kelipatan 3."]},"G-v19-detektif-kata-6#1":{"judulKasus":"Teka-Teki Pernyataan Jujur & Bohong","petunjuk":["Kotak Emas bertulis: 'Piala ada di Kotak Perak.'","Diketahui semua tulisan di kedua kotak SALAH."]},"G-v19-detektif-kata-6#2":{"judulKasus":"Menemukan Kalimat Ambigu","petunjuk":["Saksi menulis: 'Saya melihat anak memakai kacamata dari jendela.'","Maknanya bisa ganda."]},"G-v19-detektif-kata-6#3":{"judulKasus":"Sandi Akrostik Puisi","petunjuk":["Baris 1–2: 'Bintang bersinar...' / 'Angin berembus...'","Baris 3–4: 'Taman senyap' / 'Untuk kita jaga'"]},"G-v19-detektif-kata-6#4":{"judulKasus":"Mengevaluasi Kelogisan Alasan","petunjuk":["Klaim: 'Lampu taman mati karena cat bangku baru diganti biru.'","Apakah alasan ini relevan?"]},"G-v19-detektif-kata-6#5":{"judulKasus":"Sinonim Kosakata Investigasi","petunjuk":["Kata 'investigasi' dalam laporan Kota Misteri.","Cari padanan kata bahasa Indonesianya."]},"G-v19-detektif-explorer-6#1":{"judulKasus":"Alibi Timeline","petunjuk":["The trophy was moved between 14:00 and 14:30.","Dito's bus ticket proves he was on a bus from 13:45 to 14:40."]},"G-v19-detektif-explorer-6#2":{"judulKasus":"Who Am I? — Invisible Force","petunjuk":["You cannot see me, but I pull apples down to the ground.","I am weaker on the Moon than on Earth."],"labTerkait":"sd-alam-ekosistem"},"G-v19-detektif-explorer-6#3":{"judulKasus":"Clue Vocabulary","petunjuk":["Evidence showed muddy footprints leading toward the north gate.","What does 'evidence' mean?"]},"G-v19-detektif-explorer-6#4":{"judulKasus":"Elimination Puzzle","petunjuk":["Three lockers: A, B, C. The diary is NOT in A.","Locker C holds only sports balls."]},"G-v19-detektif-explorer-6#5":{"judulKasus":"Passive Clue Sentence","petunjuk":["A hidden letter was found yesterday under a wooden bench.","Choose the accurate singular past passive sentence."]},"G-v19-detektif-sains-6#1":{"judulKasus":"Jejak Gerhana di Foto","petunjuk":["Foto langit siang hari memperlihatkan piringan Matahari tertutup penuh oleh Bulan sehingga tampak korona.","Peristiwa apakah itu?"],"labTerkait":"sd-alam-ekosistem"},"G-v19-detektif-sains-6#2":{"judulKasus":"Teka-Teki Kabel Putus","petunjuk":["Di rangkaian paralel dua lampu (L1 dan L2) dan 1 sakelar utama, kedua lampu mati padahal kedua bohlam utuh.","Komponen mana yang terbuka/bermasalah?"],"labTerkait":"sd-listrik"},"G-v19-detektif-sains-6#3":{"judulKasus":"Misteri Berat di Bulan","petunjuk":["Sebuah batu bukti bermassa 6 kg di Bumi (g ≈ 9,8 m/s²).","Jika dibawa ke Bulan (g ≈ 1,6 m/s²), bagaimana massa dan beratnya?"],"labTerkait":"sd-alam-ekosistem"},"G-v19-detektif-sains-6#4":{"judulKasus":"Uji Massa Jenis Logam","petunjuk":["Koin bukti bermassa 54 g dan volumenya 20 cm³.","Massa jenis aluminium = 2,7 g/cm³; emas = 19,3 g/cm³."],"labTerkait":"smp-forensik-detektif"},"G-v19-detektif-sains-6#5":{"judulKasus":"Bukti Konduktor Listrik","petunjuk":["Untuk menyambungkan bel brankas yang putus, Lupi punya 3 bahan: kawat tembaga, pita karet, dan batang kaca.","Bahan mana yang menghantarkan arus?"],"labTerkait":"sd-listrik"},"G-v19-detektif-harmoni-6#1":{"judulKasus":"Etika Berinternet (Anti-Hoaks)","petunjuk":["Beredar video singkat yang dipotong sepotong sehingga kesannya seseorang bersalah.","Bagaimana sikap warga digital cerdas?"]},"G-v19-detektif-harmoni-6#2":{"judulKasus":"Keadilan Prosedural di Sekolah","petunjuk":["Seorang siswa dituduh melanggar tata tertib.","Ia diberi kesempatan menjelaskan versinya di depan guru."]},"G-v19-detektif-harmoni-6#3":{"judulKasus":"Kejujuran Akademik","petunjuk":["Saat lomba esai, seorang peserta tergoda menyalin tulisan orang lain dari internet lalu mengakuinya sebagai karya sendiri.","Apa nama pelanggaran etika itu?"]},"G-v19-detektif-harmoni-6#4":{"judulKasus":"Menjaga Fasilitas Umum","petunjuk":["Di Kota Misteri ditemukan tembok museum dicoret vandal.","Warga muda berinisiatif mengecat ulang bersama pengurus."]},"G-v19-detektif-harmoni-6#5":{"judulKasus":"Keberanian Berkata Benar","petunjuk":["Teman akrabmu keliru mencatat skor pertandingan sehingga timmu tampak menang padahal seri.","Kamu mengetahui skor aslinya."]},"G-v19-detektif-angka-7#1":{"judulKasus":"Aljabar Umur Saksi","petunjuk":["Umur Kakak 3 kali umur Adik.","Selisih umur mereka adalah 12 tahun."]},"G-v19-detektif-angka-7#2":{"judulKasus":"Sandi Himpunan Klub","petunjuk":["Dari 32 siswa, 20 ikut klub Sains, 18 ikut klub Detektif, dan 8 ikut keduanya.","Cari yang tidak ikut keduanya."]},"G-v19-detektif-angka-7#3":{"judulKasus":"Perbandingan Waktu Alibi","petunjuk":["Jarak rumah ke museum 15 km.","Dengan kecepatan sepeda 20 km/jam, berapa menit perjalanan itu?"],"labTerkait":"smp-forensik-detektif"},"G-v19-detektif-angka-7#4":{"judulKasus":"Persamaan Kode Brankas","petunjuk":["Nilai x memenuhi persamaan 4x − 7 = 2x + 11.","Masukkan nilai x untuk membuka brankas."]},"G-v19-detektif-angka-7#5":{"judulKasus":"Teka-Teki Suhu Ruang","petunjuk":["Suhu ruangan bukti turun seragam 2 °C tiap 15 menit dari 24 °C.","Kini termometer menunjukkan 16 °C; berapa menit AC menyala?"]},"G-v19-detektif-kata-7#1":{"judulKasus":"Silogisme Kasus","petunjuk":["Premis 1: Semua kunci brankas terbuat dari baja.","Premis 2: Benda Z terbuat dari kayu."]},"G-v19-detektif-kata-7#2":{"judulKasus":"Analisis Kesaksian Kontradiktif","petunjuk":["Saksi X: 'Saya melihat bayangan pelaku di sisi timur pukul 07.00 pagi.'","Matahari pukul 07.00 berada di timur."]},"G-v19-detektif-kata-7#3":{"judulKasus":"Sandi Kata Berpola","petunjuk":["Pasangan contoh: KOTA → ATOK dan BUKU → UKUB.","Terapkan pola pembalikan yang sama untuk kata PETA."]},"G-v19-detektif-kata-7#4":{"judulKasus":"Membedakan Fakta, Opini, dan Inferensi","petunjuk":["Kalimat: 'Karena lantai dekat dispenser basah dan ada gelas terguling, kemungkinan seseorang baru saja menumpahkan air.'","Termasuk jenis apakah kalimat itu?"]},"G-v19-detektif-kata-7#5":{"judulKasus":"Menyunting Laporan Investigasi","petunjuk":["Kalimat: 'Setelah di periksa dengan teliti, ternyata kunci itu tertinggal di dalam laci.'","Temukan kesalahan ejaannya."]},"G-v19-detektif-explorer-7#1":{"judulKasus":"Deduction of Four Lockers","petunjuk":["Lockers 1–4 hold a map, key, lens, and badge.","The key is in Locker 2; the map is in an odd-numbered locker greater than 1."]},"G-v19-detektif-explorer-7#2":{"judulKasus":"Identifying Suspect by Clue","petunjuk":["Witness: 'The person who borrowed the lens was wearing glasses and carrying a blue notebook.'","Only Nanda fits both traits."]},"G-v19-detektif-explorer-7#3":{"judulKasus":"Meaning in Context","petunjuk":["'Detective Koko scrutinized the fingerprint under a bright magnifier.'","Guess the meaning of 'scrutinized'."]},"G-v19-detektif-explorer-7#4":{"judulKasus":"Conditional Case Check","petunjuk":["Soil near the gate was wet and muddy.","Test the Type 2 conditional hypothesis about muddy shoes."]},"G-v19-detektif-explorer-7#5":{"judulKasus":"Short Scientific Mystery","petunjuk":["'The unknown liquid turned blue litmus paper red and tasted like lemon.'","What kind of substance is it?"],"labTerkait":"smp-asam-basa"},"G-v19-detektif-sains-7#1":{"judulKasus":"Forensik Massa Jenis Logam","petunjuk":["Batang bukti bermassa 158 g dicelup ke gelas ukur: air naik dari 40 ml menjadi 60 ml.","Tentukan jenis logamnya (Al 2,7; Fe 7,9; Cu 8,9 g/cm³)."],"labTerkait":"smp-forensik-detektif"},"G-v19-detektif-sains-7#2":{"judulKasus":"Identifikasi Larutan pH","petunjuk":["Tiga botol tak berlabel: cuka (pH 3), air murni (pH 7), air sabun (pH 10).","Sampel X tidak mengubah warna lakmus merah maupun biru."],"labTerkait":"smp-asam-basa"},"G-v19-detektif-sains-7#3":{"judulKasus":"Kromatografi Tinta Surat","petunjuk":["Tinta spidol hitam dari surat rahasia diuji pada kertas saring dicelup sedikit air.","Muncul pita warna biru, kuning, dan merah terpisah."]},"G-v19-detektif-sains-7#4":{"judulKasus":"Teka-Teki Kalor & Es","petunjuk":["Dua balok es identik ditaruh di piring logam dan piring kayu pada suhu ruang sama.","Es di piring logam mencair jauh lebih cepat."]},"G-v19-detektif-sains-7#5":{"judulKasus":"Jejak Fotosintesis Daun","petunjuk":["Sebagian permukaan daun ditutup kertas aluminium seharian lalu diuji iodin.","Bagian tertutup tidak berubah biru kehitaman."]},"G-v19-detektif-harmoni-7#1":{"judulKasus":"Etika Verifikasi Sumber","petunjuk":["Sebelum menerbitkan artikel investigasi di majalah dinding sekolah, tim redaksi mengecek kebenaran 2 narasumber berbeda.","Mengapa penting?"]},"G-v19-detektif-harmoni-7#2":{"judulKasus":"Kejujuran Data Percobaan","petunjuk":["Hasil eksperimen lab ternyata berbeda dari dugaan awal kelompok.","Apakah angka hasil boleh diubah agar sesuai dugaan?"]},"G-v19-detektif-harmoni-7#3":{"judulKasus":"Menjaga Ruang Digital Aman","petunjuk":["Seorang teman mengajak meretas akun media sosial siswa lain sebagai 'candaan'.","Bagaimana sikap tegas warga negara patuh hukum?"]},"G-v19-detektif-harmoni-7#4":{"judulKasus":"Keadilan Hukum untuk Semua","petunjuk":["Aturan tata tertib berlaku sama bagi pengurus OSIS maupun siswa biasa.","Prinsip negara hukum apa yang tercermin?"]},"G-v19-detektif-harmoni-7#5":{"judulKasus":"Menyelesaikan Konflik Tanpa Kekerasan","petunjuk":["Dua kelompok suporter lomba sekolah mulai bersitegang akibat keputusan wasit.","Bagaimana peran detektif pendamai?"]},"G-v19-detektif-angka-8#1":{"judulKasus":"Jejak Pythagoras di Denah","petunjuk":["Pelaku berjalan 9 meter ke utara lalu 12 meter ke timur dari tiang bendera.","Hitung jarak garis lurus terpendeknya."],"labTerkait":"smp-geometri-skala"},"G-v19-detektif-angka-8#2":{"judulKasus":"Sandi Sistem Persamaan","petunjuk":["Harga 2 kaca pembesar + 1 senter = Rp85.000.","Harga 1 kaca pembesar + 1 senter = Rp55.000."]},"G-v19-detektif-angka-8#3":{"judulKasus":"Pola Sandi Aritmetika","petunjuk":["Nomor seri kartu petunjuk: 7, 11, 15, 19, ...","Cari nomor kartu ke-10."]},"G-v19-detektif-angka-8#4":{"judulKasus":"Peluang Kunci Ganda","petunjuk":["Sebuah koin dan sebuah dadu 6 sisi dilempar sekali dalam uji peluang.","Cari peluang muncul Angka (A) dan mata dadu genap."]},"G-v19-detektif-angka-8#5":{"judulKasus":"Statistika Tinggi Saksi","petunjuk":["Tinggi 5 orang saksi (cm): 155, 160, 158, 162, 165.","Tentukan jangkauan (range) dan mediannya."]},"G-v19-detektif-kata-8#1":{"judulKasus":"Mendeteksi Sesat Pikir (Fallacy)","petunjuk":["Klaim: 'Setiap kali saya memakai kaus hijau, tim sekolah menang. Jadi kaus hijau pasti membuat tim menang.'","Kesalahan logika apakah ini?"]},"G-v19-detektif-kata-8#2":{"judulKasus":"Analisis Alibi Tertulis","petunjuk":["Catatan: 'Pukul 19.30 listrik seluruh gedung padam, namun saksi mengaku membaca buku cetak di ruang gelap tanpa lampu maupun senter.'","Di mana kejanggalannya?"]},"G-v19-detektif-kata-8#3":{"judulKasus":"Membedakan Sumber Primer & Sekunder","petunjuk":["Sumber 1: Rekaman catatan asli petugas jaga saat kejadian.","Sumber 2: Cerita ulang dari teman yang mendengar dari orang lain."]},"G-v19-detektif-kata-8#4":{"judulKasus":"Sandi Kata Bertingkat","petunjuk":["Setiap huruf vokal (A,I,U,E,O) diganti angka 1,2,3,4,5.","Pecahkan pesan: 'K3NC2 B5L1'."]},"G-v19-detektif-kata-8#5":{"judulKasus":"Kalimat Simpulan Deduktif","petunjuk":["Semua cairan pH di bawah 7 bersifat asam. Sampel K memiliki pH 3,5.","Tarik simpulan deduktifnya."],"labTerkait":"smp-asam-basa"},"G-v19-detektif-explorer-8#1":{"judulKasus":"Forensic Density Case","petunjuk":["Evidence: mass = 44.5 g, volume = 5 cm³.","Copper density = 8.9 g/cm³; Iron = 7.9 g/cm³."],"labTerkait":"smp-forensik-detektif"},"G-v19-detektif-explorer-8#2":{"judulKasus":"Spotting the Lie","petunjuk":["Only ONE of three statements is true: A says 'B did it'; B says 'C did it'; C says 'B is lying.'","Test each assumption carefully!"]},"G-v19-detektif-explorer-8#3":{"judulKasus":"Inference from Reading","petunjuk":["'Despite the locked windows, fine garden soil was found near the back door, whose latch was slightly bent.'","Where did entry likely happen?"]},"G-v19-detektif-explorer-8#4":{"judulKasus":"Grammar in Case Reports","petunjuk":["Event 1: Someone turned off the lights.","Event 2: Detective Koko reached the room afterward."]},"G-v19-detektif-explorer-8#5":{"judulKasus":"Understanding 'Alibi'","petunjuk":["Suspect shows a timestamped ticket from another city.","Identify what this investigative term means."]},"G-v19-detektif-sains-8#1":{"judulKasus":"Uji pH Noda Forensik","petunjuk":["Noda cair pada kain bukti menaikkan warna indikator universal menjadi biru tua (pH 10).","Tiga tersangka memegang: jus jeruk (pH 3), air mineral (pH 7), detergen cair (pH 10)."],"labTerkait":"smp-asam-basa"},"G-v19-detektif-sains-8#2":{"judulKasus":"Analisis Tuas Pintu Brankas","petunjuk":["Tuas pembuka brankas punya panjang lengan kuasa 80 cm dan lengan beban 20 cm.","Hitung keuntungan mekanisnya."],"labTerkait":"smp-fisika-kuantitatif"},"G-v19-detektif-sains-8#3":{"judulKasus":"Forensik Tekanan Jejak Kaki","petunjuk":["Dua orang bermassa sama (50 kg) berjalan di tanah lunak: Orang A bersepatu hak runcing kecil, Orang B bersepatu kets alas lebar.","Jejak siapa lebih dalam?"]},"G-v19-detektif-sains-8#4":{"judulKasus":"Misteri Cermin Cembung Lorong","petunjuk":["Di tikungan koridor museum dipasang cermin cembung agar penjaga melihat area luas.","Bagaimana sifat bayangan pada cermin cembung?"]},"G-v19-detektif-sains-8#5":{"judulKasus":"Kasus Gema Sonar","petunjuk":["Alat pengukur jarak ultrasonik di terowongan mengirim sinyal bunyi (v = 340 m/s) dan menerima pantulan setelah 0,5 detik.","Berapa jarak dinding terowongan?"]},"G-v19-detektif-harmoni-8#1":{"judulKasus":"Etika Pengumpulan Bukti","petunjuk":["Seorang siswa ingin membuktikan temannya mencontek dengan diam-diam membuka tas dan ponsel pribadi temannya tanpa izin.","Apakah cara itu dibenarkan?"]},"G-v19-detektif-harmoni-8#2":{"judulKasus":"Menolak Main Hakim Sendiri","petunjuk":["Sekelompok anak memarahi dan menyudutkan seorang terduga sebelum guru memeriksa fakta.","Mengapa main hakim sendiri berbahaya?"]},"G-v19-detektif-harmoni-8#3":{"judulKasus":"Kritis Terhadap Disinformasi","petunjuk":["Sebuah berita daring memakai judul provokatif, tidak mencantumkan nama penulis, dan meminta segera disebarkan.","Ciri apakah itu?"]},"G-v19-detektif-harmoni-8#4":{"judulKasus":"Transparansi Hasil Musyawarah","petunjuk":["Panitia lomba menuliskan rincian kriteria penilaian di papan pengumuman sebelum lomba dimulai.","Apa manfaat transparansi ini?"]},"G-v19-detektif-harmoni-8#5":{"judulKasus":"Integritas Saat Diberi Wewenang","petunjuk":["Sebagai petugas pengawas ketertiban kelas, kamu mencatat keterlambatan secara objektif termasuk jika teman akrabmu terlambat.","Nilai apa yang kamu pegang?"]},"G-v19-detektif-angka-9#1":{"judulKasus":"Kode Fungsi Kuadrat","petunjuk":["Brankas terbuka oleh dua akar persamaan kuadrat x² − 9x + 20 = 0.","Cari kedua nilai x."]},"G-v19-detektif-angka-9#2":{"judulKasus":"Deduksi Bayangan Kesebangunan","petunjuk":["Foto bukti: Tiang 2 m berbayangan 1,5 m; di sampingnya sosok pelaku berbayangan 1,2 m.","Hitung tinggi pelaku."],"labTerkait":"smp-forensik-detektif"},"G-v19-detektif-angka-9#3":{"judulKasus":"Kombinasi Pin Rahasia","petunjuk":["Pin 2 huruf diambil dari 4 huruf berbeda {K, O, L, P} tanpa pengulangan.","Berapa banyak susunan pin berbeda yang mungkin?"]},"G-v19-detektif-angka-9#4":{"judulKasus":"Peluang Ganda di Kasus","petunjuk":["Di kotak ada 3 kunci emas dan 2 kunci perak.","Diambil 1 kunci lalu dikembalikan, kemudian diambil lagi; berapa peluang keduanya emas?"]},"G-v19-detektif-angka-9#5":{"judulKasus":"Rata-Rata Kecepatan Pulang-Pergi","petunjuk":["Mobil bukti melaju 60 km ke kota tetangga dengan kecepatan 60 km/jam (1 jam), lalu pulang 60 km dengan kecepatan 30 km/jam (2 jam).","Hitung kecepatan rata-rata total!"]},"G-v19-detektif-kata-9#1":{"judulKasus":"Evaluasi Argumen Toulmin","petunjuk":["Klaim: 'Tersangka B tidak mungkin memanjat pagar.' Data: 'Ketinggian pagar 3 meter dan kaki B sedang digips.'","Apa unsur penjelasnya?"]},"G-v19-detektif-kata-9#2":{"judulKasus":"Mendeteksi Generalisasi Tergesa-gesa","petunjuk":["Klaim: 'Dua siswa kelas 9 lupa mengembalikan buku, jadi seluruh siswa kelas 9 tidak disiplin.'","Kesalahan penalaran apakah itu?"]},"G-v19-detektif-kata-9#3":{"judulKasus":"Analisis Koherensi Bukti Teks","petunjuk":["Dokumen A ditulis tanggal 30 Februari 2026.","Mengapa dokumen ini langsung dicurigai palsu?"]},"G-v19-detektif-kata-9#4":{"judulKasus":"Membedakan Korelasi dan Kausalitas","petunjuk":["Data kota: 'Penjualan es krim dan jumlah pengunjung kolam renang sama-sama naik tajam di bulan kemarau.'","Apakah makan es krim menyebabkan orang berenang?"]},"G-v19-detektif-kata-9#5":{"judulKasus":"Struktur Laporan Investigasi Objektif","petunjuk":["Laporan harus dimulai dari konteks kasus dan bukti terukur.","Simpulan hanya ditarik setelah analisis fakta."]},"G-v19-detektif-explorer-9#1":{"judulKasus":"Classic 3-Box Label Puzzle","petunjuk":["Three sealed boxes are ALL mislabeled: 'Apples', 'Oranges', 'Mixed'.","You draw 1 fruit from the box labeled 'Mixed' and get an Apple."]},"G-v19-detektif-explorer-9#2":{"judulKasus":"Critical Reading: Correlation","petunjuk":["'Although ice cream sales and sunburns rise together in summer, ice cream does not cause sunburn.'","What is the writer warning against?"]},"G-v19-detektif-explorer-9#3":{"judulKasus":"Forensic pH & Circuit Clue","petunjuk":["'The alarm failed because the main fuse melted when current exceeded 5 A.'","What caused the fuse to melt?"],"labTerkait":"smp-fisika-kuantitatif"},"G-v19-detektif-explorer-9#4":{"judulKasus":"Grammar: Inversion & Deduction","petunjuk":["The safe lock shows zero scratch marks.","Express strong past certainty using 'must have + V3'."]},"G-v19-detektif-explorer-9#5":{"judulKasus":"Evaluating Source Credibility","petunjuk":["A viral claim has no author or references.","Compare it with official peer-reviewed science sources."]},"G-v19-detektif-sains-9#1":{"judulKasus":"Forensik Rangkaian & Hukum Ohm","petunjuk":["Sebuah bel alarm berhambatan 6 Ω dipasang pada baterai 12 V.","Sekering putus jika arus melebihi 3 A; apakah sekering putus?"],"labTerkait":"smp-fisika-kuantitatif"},"G-v19-detektif-sains-9#2":{"judulKasus":"Forensik DNA Sederhana","petunjuk":["Dalam biologi modern, analisis profil DNA digunakan untuk mencocokkan sampel biologis secara sangat akurat.","Di bagian sel mana DNA utama tersimpan?"]},"G-v19-detektif-sains-9#3":{"judulKasus":"Identifikasi Gas Tak Berwarna","petunjuk":["Gas hasil reaksi di tabung bukti dialirkan ke air kapur jernih (Ca(OH)₂).","Air kapur langsung berubah keruh putih."],"labTerkait":"smp-asam-basa"},"G-v19-detektif-sains-9#4":{"judulKasus":"Uji Elektromagnetik","petunjuk":["Lilitan kawat berarus listrik yang dililitkan pada paku besi mampu menarik klip baja.","Jika arus baterai diputus, sifat kemagnetannya hilang."],"labTerkait":"sd-magnet"},"G-v19-detektif-sains-9#5":{"judulKasus":"Reaksi Netralisasi Tumpahan","petunjuk":["Tumpahan cuka asam (pH 3) di lantai laboratorium dinetralkan dengan larutan basa lemah baking soda.","Hasil utama reaksi asam + basa adalah apa?"],"labTerkait":"smp-asam-basa"},"G-v19-detektif-harmoni-9#1":{"judulKasus":"Etika Kecerdasan Buatan & Deepfake","petunjuk":["Saat ini foto dan suara seseorang bisa direkayasa AI (deepfake) seolah berkata hal yang tidak pernah diucapkan.","Apa sikap warga digital kritis?"]},"G-v19-detektif-harmoni-9#2":{"judulKasus":"Integritas & Antikorupsi Sejak Dini","petunjuk":["Bendahara panitia menemukan kelebihan uang kembalian Rp50.000 dari nota belanja kegiatan sekolah.","Apa tindakan berintegritas yang benar?"]},"G-v19-detektif-harmoni-9#3":{"judulKasus":"Hak Privasi & Perlindungan Data Pribadi","petunjuk":["Undang-Undang Perlindungan Data Pribadi melindungi data warga negara.","Mengapa menyebarkan alamat rumah dan nomor HP orang lain (doxing) adalah pelanggaran serius?"]},"G-v19-detektif-harmoni-9#4":{"judulKasus":"Menjunjung Kebenaran Ilmiah","petunjuk":["Dalam debat publik sekolah, satu pihak memakai data resmi BPS dan jurnal, pihak lain hanya menyerang pribadi lawan bicara (ad hominem).","Mengapa argumen berbasis data lebih bermartabat?"]},"G-v19-detektif-harmoni-9#5":{"judulKasus":"Tanggung Jawab Kolektif Penegakan Keadilan","petunjuk":["Koko dan Lupi menutup kasus Kota Misteri bukan untuk mempermalukan siapa pun, melainkan memulihkan keamanan piala dan edukasi bersama.","Apa makna keadilan restoratif di sekolah?"]}};
 const voices200={"versi":"1.17.0-audio","strategiAudio":{"bgm":"MP3 (96-128 kbps) untuk 17 dunia (termasuk 6/6 MP3 Nusantara wajib)","voicelineDanPaud":"M4A/AAC (32-48 kbps mono, 24kHz) dihasilkan via Gemini TTS menggunakan process.env.GEMINI_API_KEY lokal (konversi dari WAV sementara, nol file WAV di APK)","soalSdSmp":"Neural TTS On-Device Offline (Sherpa-ONNX / Piper model Bahasa Indonesia) di Android Capacitor agar 3.825 soal SD-SMP bebas Google Voice lama dan ukuran 1 APK tetap ~85-95 MB"},"kokoVoiceProfile":{"id":"koko","geminiVoice":"Puck","arahanGaya":"Suara maskot anak ceria, hangat, artikulasi Bahasa Indonesia jelas, penuh semangat petualangan, ramah untuk anak usia 4-15 tahun."},"kokoLoadingLines":[{"id":"load-umum-1","file":"suara-load-1.m4a","teks":"Halo, Penjelajah! Koko sudah siap bertualang hari ini!"},{"id":"load-umum-2","file":"suara-load-2.m4a","teks":"Hai, teman hebat! Ayo buka peta dan kumpulkan bintang!"},{"id":"load-umum-3","file":"suara-load-3.m4a","teks":"Selamat datang kembali! Koko melambai menyambutmu!"}],"kokoMapVariations":[{"id":"peta-1","file":"suara-peta-1.m4a","teks":"Hai! Tos dulu sama Koko sebelum mulai misi!","mood":"wave"},{"id":"peta-2","file":"suara-peta-2.m4a","teks":"Wah, peta hari ini berkilau! Tujuan mana yang mau kamu buka?","mood":"curious"},{"id":"peta-3","file":"suara-peta-3.m4a","teks":"Setiap jawaban tepat bikin bintang kita makin bersinar!","mood":"happy"},{"id":"peta-4","file":"suara-peta-4.m4a","teks":"Kalau penasaran, coba mampir ke Lab Interaktif bersama Koko!","mood":"curious"},{"id":"peta-5","file":"suara-peta-5.m4a","teks":"Bintangmu bisa ditukar dengan kostum baru di Stasiun Koko, lho!","mood":"proud"},{"id":"peta-6","file":"suara-peta-6.m4a","teks":"Pelan-pelan saja, Koko selalu menemanimu belajar sampai paham!","mood":"happy"},{"id":"peta-7","file":"suara-peta-7.m4a","teks":"Ayo cek buku cerita di peta, sahabat kita sedang menunggu!","mood":"wave"},{"id":"peta-8","file":"suara-peta-8.m4a","teks":"Hore! Kamu makin hebat setiap hari, lanjutkan petualangannya!","mood":"proud"}],"kokoReactions":[{"id":"reaksi-tepat-1","file":"suara-tepat-1.m4a","teks":"Hebat! Jawabanmu tepat sekali!"},{"id":"reaksi-tepat-2","file":"suara-tepat-2.m4a","teks":"Keren! Otakmu encer banget hari ini!"},{"id":"reaksi-coba-1","file":"suara-coba-1.m4a","teks":"Hampir pas! Yuk baca petunjuk Koko lalu coba sekali lagi."},{"id":"reaksi-coba-2","file":"suara-coba-2.m4a","teks":"Tidak apa-apa keliru, dari sini kita jadi makin paham!"},{"id":"reaksi-bintang","file":"suara-bintang-v2.m4a","teks":"Yeay! Bintang baru berhasil kamu raih!"},{"id":"reaksi-kostum","file":"suara-kostum-v2.m4a","teks":"Wah, kostum baruku keren banget! Ayo keliling dunia baru!"},{"id":"reaksi-uji","file":"suara-uji.m4a","teks":"Ayo buktikan langsung di meja eksperimen!"}],"companions17":[{"id":"orbit","nama":"Piko","geminiVoice":"Fenrir","arahanGaya":"Enerjik, ritmis seperti roket cilik siap meluncur, nada cerah.","sfxPrefix":"Wuuush!","lines":[{"file":"pal-orbit-1.m4a","teks":"Hitung mundur bersamaku! Tiga, dua, satu, meluncur!"},{"file":"pal-orbit-2.m4a","teks":"Mesinku sudah hangat, ayo terbang melewati bintang!"}]},{"id":"laut","nama":"Buih","geminiVoice":"Leda","arahanGaya":"Lembut, mengalir riang seperti ikan kecil di karang.","sfxPrefix":"Blub-blub!","lines":[{"file":"pal-laut-1.m4a","teks":"Aku membuat cincin gelembung berkilau khusus untukmu!"},{"file":"pal-laut-2.m4a","teks":"Lihat, di sela terumbu karang ada petunjuk baru!"}]},{"id":"rimba","nama":"Tuni","geminiVoice":"Aoede","arahanGaya":"Tenang, alami, ramah seperti penjaga hutan yang hangat.","sfxPrefix":"Ssshh-klip!","lines":[{"file":"pal-rimba-1.m4a","teks":"Aku menyimpan setetes embun pagi untuk tunas belajarmu."},{"file":"pal-rimba-2.m4a","teks":"Ikuti kelip cahaya kunang-kunang di antara dedaunan!"}]},{"id":"es","nama":"Pinu","geminiVoice":"Zephyr","arahanGaya":"Mungil, berani, ceria di udara dingin bersalju.","sfxPrefix":"Ciap-tap!","lines":[{"file":"pal-es-1.m4a","teks":"Langkah kecilku bisa melintasi hamparan es yang luas!"},{"file":"pal-es-2.m4a","teks":"Kakiku kecil, bantu aku menyeberang jembatan es, ya!"}]},{"id":"nusantara","nama":"Rangga","geminiVoice":"Charon","arahanGaya":"Berwibawa hangat, ramah khas pendongeng Nusantara.","sfxPrefix":"Krak-kepak!","lines":[{"file":"pal-nusantara-1.m4a","teks":"Dari atas awan, aku melihat atap-atap rumah adat yang indah."},{"file":"pal-nusantara-2.m4a","teks":"Aku siap terbang mengantar undangan festival Nusantara!"}]},{"id":"surya","nama":"Suri","geminiVoice":"Kore","arahanGaya":"Anggun, berkilau optimis seperti penari cahaya senja.","sfxPrefix":"Tring!","lines":[{"file":"pal-surya-1.m4a","teks":"Ikuti ekorku, kita lukis langit senja dengan warna emas!"},{"file":"pal-surya-2.m4a","teks":"Sayapku memantulkan cahaya menuju menara istana!"}]},{"id":"prasejarah","nama":"Dino","geminiVoice":"Orus","arahanGaya":"Rendah bersahabat, pelan, menggemaskan seperti anak dinosaurus.","sfxPrefix":"Grr-bum!","lines":[{"file":"pal-prasejarah-1.m4a","teks":"Tapak kakiku besar, tapi aku suka melangkah pelan dan hati-hati."},{"file":"pal-prasejarah-2.m4a","teks":"Aku kenal jejak di lumpur ini, ayo ikut aku ke telaga!"}]},{"id":"pertanian","nama":"Pipi","geminiVoice":"Leda","arahanGaya":"Sangat ceria, lincah, penuh semangat pagi di kebun.","sfxPrefix":"Cit-cit!","lines":[{"file":"pal-pertanian-1.m4a","teks":"Pagi-pagi aku memeriksa setiap biji jagung dan tunas kebun!"},{"file":"pal-pertanian-2.m4a","teks":"Aku bawa keranjangnya, ayo panen hasil kebun bersama!"}]},{"id":"bajak","nama":"Ara","geminiVoice":"Puck","arahanGaya":"Bersemangat, petualang laut jenaka khas burung kakaktua.","sfxPrefix":"Ahoy!","lines":[{"file":"pal-bajak-1.m4a","teks":"Ahoy, Kapten! Ada kilau peta rahasia di balik ombak!"},{"file":"pal-bajak-2.m4a","teks":"Dari atas tiang layar aku bisa melihat jalur pulau berikutnya!"}]},{"id":"robotika","nama":"Bip","geminiVoice":"Umbriel","arahanGaya":"Stakato ceria sedikit robotik namun tetap ramah anak.","sfxPrefix":"Bip-bop!","lines":[{"file":"pal-robotika-1.m4a","teks":"Bip! Antenaku menangkap sinyal persahabatan dan ide pintar!"},{"file":"pal-robotika-2.m4a","teks":"Bip-bip! Satu sakelar yang tepat bisa menyalakan seluruh kota!"}]},{"id":"kerajaan","nama":"Lumi","geminiVoice":"Aoede","arahanGaya":"Lembut, sopan, hangat seperti sahabat istana bulan perak.","sfxPrefix":"Kling!","lines":[{"file":"pal-kerajaan-1.m4a","teks":"Aku punya satu kursi istimewa di meja jamuan khusus untukmu!"},{"file":"pal-kerajaan-2.m4a","teks":"Kulihat pantulan permata berkilau di permukaan danau tenang!"}]},{"id":"transportasi","nama":"Tutu","geminiVoice":"Fenrir","arahanGaya":"Mantap, ritmis, ceria khas masinis kereta kecil.","sfxPrefix":"Tuut-tuut!","lines":[{"file":"pal-transportasi-1.m4a","teks":"Tuut, tuut! Semua penumpang sudah mendapat tempat duduk yang aman!"},{"file":"pal-transportasi-2.m4a","teks":"Tiket siap, tinggal menyambung rel menuju stasiun senja!"}]},{"id":"laboratorium","nama":"Titik","geminiVoice":"Zephyr","arahanGaya":"Penasaran, cerdas, antusias saat menemukan hal baru di lab.","sfxPrefix":"Pop-ting!","lines":[{"file":"pal-laboratorium-1.m4a","teks":"Lihat, gelembung kecilku memantulkan warna pelangi!"},{"file":"pal-laboratorium-2.m4a","teks":"Ayo campurkan tiga cahaya dan catat hasil pengamatanmu!"}]},{"id":"dokter","nama":"Dugi","geminiVoice":"Kore","arahanGaya":"Hangat, menenangkan, penuh empati seperti perawat kelinci penyayang.","sfxPrefix":"Dug-dug!","lines":[{"file":"pal-dokter-1.m4a","teks":"Tarik napas pelan, ya! Detak jantung sehat terdengar sangat teratur."},{"file":"pal-dokter-2.m4a","teks":"Minum air putih dan makan sayur bikin tubuh kuat melawan kuman!"}]},{"id":"arsitek","nama":"Kubi","geminiVoice":"Orus","arahanGaya":"Antusias, terukur, rapi seperti burung pelatuk perancang menara.","sfxPrefix":"Tok-tok!","lines":[{"file":"pal-arsitek-1.m4a","teks":"Tok-tok! Ukuran tepat dan simetri bikin jembatan berdiri super kokoh!"},{"file":"pal-arsitek-2.m4a","teks":"Ayo gambar denah kota yang terang, hijau, dan ramah semua anak!"}]},{"id":"koki","nama":"Cici","geminiVoice":"Leda","arahanGaya":"Ceria, ramah, mengundang selera seperti kucing chef Nusantara.","sfxPrefix":"Ting-sreng!","lines":[{"file":"pal-koki-1.m4a","teks":"Meong-ting! Aroma rempah Nusantara sudah harum di dapur kita!"},{"file":"pal-koki-2.m4a","teks":"Takaran pas bikin kue lembut dan semua makanan habis tanpa sisa!"}]},{"id":"detektif","nama":"Lupi","geminiVoice":"Charon","arahanGaya":"Penasaran, tajam, misterius ramah seperti burung hantu detektif.","sfxPrefix":"Huu-aha!","lines":[{"file":"pal-detektif-1.m4a","teks":"Huu... perhatikan setiap kartu petunjuk sebelum menyimpulkan, ya!"},{"file":"pal-detektif-2.m4a","teks":"Aha! Satu petunjuk kecil bisa membuka rahasia seluruh kasus ini!"}]}]};
 const labPlan={"versi":"2.0.1-labs","prinsipNavigasi":{"tabJenjang":["paud","sd","smp"],"autoTabDariProfil":"kelas === 0 -> paud; kelas 1..6 -> sd; kelas 7..9 -> smp","aksesBebas":"Anak dapat membuka tab jenjang lain secara bebas untuk rasa ingin tahu, namun default langsung sesuai jenjang profil aktif."},"labs":{"paud":[{"id":"paud-warna","judul":"Campur Warna","ringkas":"Gabungkan 3 cahaya warna jadi warna baru","basisMesin":"studio-cahaya-adaptasi","mapel":"Sains & Seni","targetUsia":"PAUD & TK","interaksi":"3 tombol cat/lampu besar Merah, Hijau, Biru dengan ikon ceria; gabungkan 2 warna untuk melihat warna baru dan suara Koko.","tantangan":[{"id":"w1","instruksi":"Buat warna kuning cerah dari dua lampu.","preset":{"merah":100,"hijau":100,"biru":0}},{"id":"w2","instruksi":"Buat cahaya putih dari tiga warna bersama.","preset":{"merah":100,"hijau":100,"biru":100}}]},{"id":"paud-bentuk","judul":"Bentuk & Pola","ringkas":"Sortir bentuk lalu lanjutkan pola warna","basisMesin":"baru","mapel":"Matematika & Logika","targetUsia":"PAUD & TK","interaksi":"Seret atau ketuk 6 keping warna-warni ke keranjang yang cocok, lalu lanjutkan pola ABAB dan AABB.","tantangan":[{"id":"b1","instruksi":"Masukkan semua keping lingkaran ke keranjang bundar."},{"id":"b2","instruksi":"Lengkapi pola: Merah, Biru, Merah, ..."}]},{"id":"paud-timbang","judul":"Timbang Benda","ringkas":"Bandingkan benda berat dan ringan","basisMesin":"studio-tuas-adaptasi","mapel":"Matematika & Sains","targetUsia":"PAUD & TK","interaksi":"Letakkan benda akrab di kiri dan kanan jungkat-jungkit untuk melihat sisi mana yang lebih berat atau seimbang.","tantangan":[{"id":"t1","instruksi":"Bandingkan semangka dan apel: mana yang membuat jungkat-jungkit turun?"},{"id":"t2","instruksi":"Seimbangkan 2 apel di kiri dengan buah yang pas di kanan."}]},{"id":"paud-jam","judul":"Jam Harian","ringkas":"Kenali waktu pagi, siang, sore, dan malam","basisMesin":"lab-jam-adaptasi","mapel":"Matematika & Rutinitas","targetUsia":"PAUD & TK","interaksi":"Jam tepat per jam dengan latar langit berubah dari pagi pukul 06:00, siang 12:00, sore 16:00, hingga malam 20:00.","tantangan":[{"id":"j1","instruksi":"Putar jarum ke pukul 07:00 saat sarapan pagi.","target":"07:00"},{"id":"j2","instruksi":"Putar jarum ke pukul 12:00 saat makan siang.","target":"12:00"}]},{"id":"paud-magnet","judul":"Coba Magnet","ringkas":"Tebak benda yang menempel di magnet","basisMesin":"lab-magnet-adaptasi","mapel":"Sains","targetUsia":"PAUD & TK","interaksi":"4 benda besar berkontras tinggi tanpa istilah teknis rumit; anak tebak lalu geser magnet besar.","tantangan":[{"id":"m1","instruksi":"Coba dekatkan magnet ke 4 benda dan temukan 2 benda yang menempel."}]}],"sd":[{"id":"sd-magnet","judul":"Lab Magnet","ringkas":"Uji 9 benda nyata dan 2 kutub U/S","basisMesin":"eksisting-dipertahankan","mapel":"IPAS","targetUsia":"SD Kelas 1–6","interaksi":"9 benda nyata termasuk gulungan kawat tembaga non-magnetis, touch drag tanpa scroll, prediksi, catatan percobaan, dan mode 2 magnet U/S."},{"id":"sd-jam","judul":"Lab Jam","ringkas":"Putar jarum jam dan baca waktu 2 bahasa","basisMesin":"eksisting-dipertahankan","mapel":"Matematika & Bahasa Inggris","targetUsia":"SD Kelas 1–6","interaksi":"Putar kedua jarum dengan rollover 12 maju dan mundur, susunan vertikal terkunci, bacaan Bahasa Indonesia dan Inggris."},{"id":"sd-listrik","judul":"Lab Listrik","ringkas":"Bandingkan rangkaian seri dan paralel","basisMesin":"eksisting-dipertahankan","mapel":"IPAS","targetUsia":"SD Kelas 4–6","interaksi":"Rangkaian seri dan paralel, lepas-pasang L1 dan L2, buka-tutup sakelar, animasi aliran arus."},{"id":"sd-pecahan-dapur","judul":"Lab Pecahan","ringkas":"Batang pecahan, gelas ukur, dan potong kue","basisMesin":"upgrade-lab-pecahan","mapel":"Matematika · Koki","targetUsia":"SD Kelas 2–6","interaksi":"Mode batang pecahan ditambah mode Gelas Ukur dan Potong Kue untuk pecahan senilai dan takaran liter atau mililiter."},{"id":"sd-bangun-ruang","judul":"Lab Bangun","ringkas":"Nilai tempat dan jaring kubus balok","basisMesin":"upgrade-lab-blok","mapel":"Matematika · Arsitek","targetUsia":"SD Kelas 1–6","interaksi":"Tab Nilai Tempat ditambah Tab Jaring-Jaring 2.5D: geser lipat 0%–100% untuk membuka dan melipat kubus serta balok."},{"id":"sd-alam-ekosistem","judul":"Lab Alam","ringkas":"Gerhana, gravitasi, dan rantai makanan","basisMesin":"upgrade-gerhana-gravitasi-plus-baru","mapel":"IPAS","targetUsia":"SD Kelas 3–6","interaksi":"Simulasi Gerhana, Jatuh Bebas, dan Rantai Makanan 4 musim antara Rumput, Kelinci, Ular, dan Elang."},{"id":"sd-gizi-indera","judul":"Lab Gizi","ringkas":"Susun Isi Piringku dan panca indera","basisMesin":"baru","mapel":"IPAS · Dokter","targetUsia":"SD Kelas 1–6","interaksi":"Susun piring Isi Piringku hingga skor gizi seimbang 100%, ditambah kuis pencocokan rangsang ke 5 panca indera."}],"smp":[{"id":"smp-asam-basa","judul":"Asam & Basa","ringkas":"Uji kertas lakmus dan skala pH cairan","basisMesin":"baru","mapel":"IPA · Kimia SMP","targetUsia":"SMP Kelas 7–9","interaksi":"Celup kertas lakmus merah, biru, dan indikator universal ke 7 larutan lalu pecahkan larutan misterius."},{"id":"smp-geometri-skala","judul":"Skala Denah","ringkas":"Jaring tabung, kerucut, prisma, dan denah","basisMesin":"baru","mapel":"Matematika · Arsitek","targetUsia":"SMP Kelas 7–9","interaksi":"Ubah dimensi tabung, kerucut, dan prisma segitiga, serta hitung luas dan ukuran asli denah berskala 1:100, 1:250, dan 1:500."},{"id":"smp-jantung-kalori","judul":"Detak Jantung","ringkas":"Grafik denyut nadi dan neraca energi","basisMesin":"baru","mapel":"IPA · Biologi SMP","targetUsia":"SMP Kelas 7–9","interaksi":"Simulasi grafik denyut nadi saat tidur, duduk belajar, jalan cepat, dan lari ditambah neraca energi harian."},{"id":"smp-fisika-kuantitatif","judul":"Gaya & Tuas","ringkas":"Momen tuas dan Hukum Ohm V = I × R","basisMesin":"upgrade-tuas-listrik","mapel":"IPA · Fisika SMP","targetUsia":"SMP Kelas 7–9","interaksi":"Mode Tuas kuantitatif menghitung Keuntungan Mekanis dan momen gaya, serta Mode Hukum Ohm pada rangkaian seri dan paralel."},{"id":"smp-forensik-detektif","judul":"Lab Detektif","ringkas":"Massa jenis, pH noda, dan waktu alibi","basisMesin":"baru","mapel":"IPA & Logika · Detektif","targetUsia":"SMP Kelas 7–9","interaksi":"Papan Investigasi 3 alat uji: massa jenis logam bukti, uji pH noda cairan, serta analisis waktu alibi dan bayangan matahari."}]},"eksperimenKontekstualMisi":{"aturanTombolUji":"Pada halaman soal & pembahasan misi, bila topik soal cocok dengan salah satu pola berikut atau terdaftar eksplisit pada peta misi, tampilkan tombol Uji / Coba Eksperimen untuk membuka Lab Mini tanpa kehilangan progres kuis.","pemetaanOtomatis":[{"labId":"sd-magnet","paudFallback":"paud-magnet","kataKunci":["magnet","kutub","menempel","besi","baja","tembaga"]},{"labId":"sd-jam","paudFallback":"paud-jam","kataKunci":["pukul","jam ","menit","o’clock","quarter","half past","jarum"]},{"labId":"sd-listrik","smpUpgrade":"smp-fisika-kuantitatif","kataKunci":["seri","paralel","sakelar","lampu","arus","ohm","volt","ampere"]},{"labId":"sd-pecahan-dapur","kataKunci":["pecahan","takaran","1/2","1/4","3/4","2/3","resep","gram","liter"]},{"labId":"sd-bangun-ruang","smpUpgrade":"smp-geometri-skala","kataKunci":["kubus","balok","jaring","tabung","kerucut","prisma","skala","denah","volume"]},{"labId":"sd-gizi-indera","smpUpgrade":"smp-jantung-kalori","kataKunci":["gizi","kalori","detak","jantung","nadi","panca indera","protein","vitamin"]},{"labId":"smp-asam-basa","kataKunci":["lakmus","asam","basa","ph ","netral","cuka","sabun"]},{"labId":"sd-alam-ekosistem","kataKunci":["rantai makanan","ekosistem","gerhana","gravitasi","konsumen","produsen"]},{"labId":"paud-bentuk","kataKunci":["pola","lingkaran","segitiga","persegi","bentuk"]},{"labId":"smp-forensik-detektif","kataKunci":["massa jenis","alibi","petunjuk","tersangka","sidik","brankas"]}]}};
-const voiceFiles200={"cerita-arsitek-0.m4a":"cerita-arsitek-0.m4a","cerita-arsitek-6.m4a":"cerita-arsitek-6.m4a","cerita-bajak-0.m4a":"cerita-bajak-0.m4a","cerita-bajak-6.m4a":"cerita-bajak-6.m4a","cerita-detektif-0.m4a":"cerita-detektif-0.m4a","cerita-detektif-6.m4a":"cerita-detektif-6.m4a","cerita-dokter-0.m4a":"cerita-dokter-0.m4a","cerita-dokter-6.m4a":"cerita-dokter-6.m4a","cerita-es-0.m4a":"cerita-es-0.m4a","cerita-es-6.m4a":"cerita-es-6.m4a","cerita-kerajaan-0.m4a":"cerita-kerajaan-0.m4a","cerita-kerajaan-6.m4a":"cerita-kerajaan-6.m4a","cerita-koki-0.m4a":"cerita-koki-0.m4a","cerita-koki-6.m4a":"cerita-koki-6.m4a","cerita-laboratorium-0.m4a":"cerita-laboratorium-0.m4a","cerita-laboratorium-6.m4a":"cerita-laboratorium-6.m4a","cerita-laut-0.m4a":"cerita-laut-0.m4a","cerita-laut-6.m4a":"cerita-laut-6.m4a","cerita-nusantara-0.m4a":"cerita-nusantara-0.m4a","cerita-nusantara-6.m4a":"cerita-nusantara-6.m4a","cerita-orbit-0.m4a":"cerita-orbit-0.m4a","cerita-orbit-6.m4a":"cerita-orbit-6.m4a","cerita-pertanian-0.m4a":"cerita-pertanian-0.m4a","cerita-pertanian-6.m4a":"cerita-pertanian-6.m4a","cerita-prasejarah-0.m4a":"cerita-prasejarah-0.m4a","cerita-prasejarah-6.m4a":"cerita-prasejarah-6.m4a","cerita-rimba-0.m4a":"cerita-rimba-0.m4a","cerita-rimba-6.m4a":"cerita-rimba-6.m4a","cerita-robotika-0.m4a":"cerita-robotika-0.m4a","cerita-robotika-6.m4a":"cerita-robotika-6.m4a","cerita-surya-0.m4a":"cerita-surya-0.m4a","cerita-surya-6.m4a":"cerita-surya-6.m4a","cerita-transportasi-0.m4a":"cerita-transportasi-0.m4a","cerita-transportasi-6.m4a":"cerita-transportasi-6.m4a","pal-arsitek-1.m4a":"pal-arsitek-1.m4a","pal-arsitek-2.m4a":"pal-arsitek-2.m4a","pal-bajak-1.m4a":"pal-bajak-1.m4a","pal-bajak-2.m4a":"pal-bajak-2.m4a","pal-detektif-1.m4a":"pal-detektif-1.m4a","pal-detektif-2.m4a":"pal-detektif-2.m4a","pal-dokter-1.m4a":"pal-dokter-1.m4a","pal-dokter-2.m4a":"pal-dokter-2.m4a","pal-es-1.m4a":"pal-es-1.m4a","pal-es-2.m4a":"pal-es-2.m4a","pal-kerajaan-1.m4a":"pal-kerajaan-1.m4a","pal-kerajaan-2.m4a":"pal-kerajaan-2.m4a","pal-koki-1.m4a":"pal-koki-1.m4a","pal-koki-2.m4a":"pal-koki-2.m4a","pal-laboratorium-1.m4a":"pal-laboratorium-1.m4a","pal-laboratorium-2.m4a":"pal-laboratorium-2.m4a","pal-laut-1.m4a":"pal-laut-1.m4a","pal-laut-2.m4a":"pal-laut-2.m4a","pal-nusantara-1.m4a":"pal-nusantara-1.m4a","pal-nusantara-2.m4a":"pal-nusantara-2.m4a","pal-orbit-1.m4a":"pal-orbit-1.m4a","pal-orbit-2.m4a":"pal-orbit-2.m4a","pal-pertanian-1.m4a":"pal-pertanian-1.m4a","pal-pertanian-2.m4a":"pal-pertanian-2.m4a","pal-prasejarah-1.m4a":"pal-prasejarah-1.m4a","pal-prasejarah-2.m4a":"pal-prasejarah-2.m4a","pal-rimba-1.m4a":"pal-rimba-1.m4a","pal-rimba-2.m4a":"pal-rimba-2.m4a","pal-robotika-1.m4a":"pal-robotika-1.m4a","pal-robotika-2.m4a":"pal-robotika-2.m4a","pal-surya-1.m4a":"pal-surya-1.m4a","pal-surya-2.m4a":"pal-surya-2.m4a","pal-transportasi-1.m4a":"pal-transportasi-1.m4a","pal-transportasi-2.m4a":"pal-transportasi-2.m4a","paud-G-v19-arsitek-angka-0-1.m4a":"piper-paud-G-v19-arsitek-angka-0-1.m4a","paud-G-v19-arsitek-angka-0-2.m4a":"piper-paud-G-v19-arsitek-angka-0-2.m4a","paud-G-v19-arsitek-angka-0-3.m4a":"piper-paud-G-v19-arsitek-angka-0-3.m4a","paud-G-v19-arsitek-angka-0-4.m4a":"piper-paud-G-v19-arsitek-angka-0-4.m4a","paud-G-v19-arsitek-angka-0-5.m4a":"piper-paud-G-v19-arsitek-angka-0-5.m4a","paud-G-v19-arsitek-explorer-0-1.m4a":"piper-paud-G-v19-arsitek-explorer-0-1.m4a","paud-G-v19-arsitek-explorer-0-2.m4a":"piper-paud-G-v19-arsitek-explorer-0-2.m4a","paud-G-v19-arsitek-explorer-0-3.m4a":"piper-paud-G-v19-arsitek-explorer-0-3.m4a","paud-G-v19-arsitek-explorer-0-4.m4a":"piper-paud-G-v19-arsitek-explorer-0-4.m4a","paud-G-v19-arsitek-explorer-0-5.m4a":"piper-paud-G-v19-arsitek-explorer-0-5.m4a","paud-G-v19-arsitek-harmoni-0-1.m4a":"piper-paud-G-v19-arsitek-harmoni-0-1.m4a","paud-G-v19-arsitek-harmoni-0-2.m4a":"piper-paud-G-v19-arsitek-harmoni-0-2.m4a","paud-G-v19-arsitek-harmoni-0-3.m4a":"piper-paud-G-v19-arsitek-harmoni-0-3.m4a","paud-G-v19-arsitek-harmoni-0-4.m4a":"piper-paud-G-v19-arsitek-harmoni-0-4.m4a","paud-G-v19-arsitek-harmoni-0-5.m4a":"piper-paud-G-v19-arsitek-harmoni-0-5.m4a","paud-G-v19-arsitek-kata-0-1.m4a":"piper-paud-G-v19-arsitek-kata-0-1.m4a","paud-G-v19-arsitek-kata-0-2.m4a":"piper-paud-G-v19-arsitek-kata-0-2.m4a","paud-G-v19-arsitek-kata-0-3.m4a":"piper-paud-G-v19-arsitek-kata-0-3.m4a","paud-G-v19-arsitek-kata-0-4.m4a":"piper-paud-G-v19-arsitek-kata-0-4.m4a","paud-G-v19-arsitek-kata-0-5.m4a":"piper-paud-G-v19-arsitek-kata-0-5.m4a","paud-G-v19-arsitek-sains-0-1.m4a":"piper-paud-G-v19-arsitek-sains-0-1.m4a","paud-G-v19-arsitek-sains-0-2.m4a":"piper-paud-G-v19-arsitek-sains-0-2.m4a","paud-G-v19-arsitek-sains-0-3.m4a":"piper-paud-G-v19-arsitek-sains-0-3.m4a","paud-G-v19-arsitek-sains-0-4.m4a":"piper-paud-G-v19-arsitek-sains-0-4.m4a","paud-G-v19-arsitek-sains-0-5.m4a":"piper-paud-G-v19-arsitek-sains-0-5.m4a","paud-G-v19-bajak-angka-0-1.m4a":"piper-paud-G-v19-bajak-angka-0-1.m4a","paud-G-v19-bajak-angka-0-2.m4a":"piper-paud-G-v19-bajak-angka-0-2.m4a","paud-G-v19-bajak-angka-0-3.m4a":"piper-paud-G-v19-bajak-angka-0-3.m4a","paud-G-v19-bajak-angka-0-4.m4a":"piper-paud-G-v19-bajak-angka-0-4.m4a","paud-G-v19-bajak-angka-0-5.m4a":"piper-paud-G-v19-bajak-angka-0-5.m4a","paud-G-v19-bajak-explorer-0-1.m4a":"piper-paud-G-v19-bajak-explorer-0-1.m4a","paud-G-v19-bajak-explorer-0-2.m4a":"piper-paud-G-v19-bajak-explorer-0-2.m4a","paud-G-v19-bajak-explorer-0-3.m4a":"piper-paud-G-v19-bajak-explorer-0-3.m4a","paud-G-v19-bajak-explorer-0-4.m4a":"piper-paud-G-v19-bajak-explorer-0-4.m4a","paud-G-v19-bajak-explorer-0-5.m4a":"piper-paud-G-v19-bajak-explorer-0-5.m4a","paud-G-v19-bajak-harmoni-0-1.m4a":"piper-paud-G-v19-bajak-harmoni-0-1.m4a","paud-G-v19-bajak-harmoni-0-2.m4a":"piper-paud-G-v19-bajak-harmoni-0-2.m4a","paud-G-v19-bajak-harmoni-0-3.m4a":"piper-paud-G-v19-bajak-harmoni-0-3.m4a","paud-G-v19-bajak-harmoni-0-4.m4a":"piper-paud-G-v19-bajak-harmoni-0-4.m4a","paud-G-v19-bajak-harmoni-0-5.m4a":"piper-paud-G-v19-bajak-harmoni-0-5.m4a","paud-G-v19-bajak-kata-0-1.m4a":"piper-paud-G-v19-bajak-kata-0-1.m4a","paud-G-v19-bajak-kata-0-2.m4a":"piper-paud-G-v19-bajak-kata-0-2.m4a","paud-G-v19-bajak-kata-0-3.m4a":"piper-paud-G-v19-bajak-kata-0-3.m4a","paud-G-v19-bajak-kata-0-4.m4a":"piper-paud-G-v19-bajak-kata-0-4.m4a","paud-G-v19-bajak-kata-0-5.m4a":"piper-paud-G-v19-bajak-kata-0-5.m4a","paud-G-v19-bajak-sains-0-1.m4a":"piper-paud-G-v19-bajak-sains-0-1.m4a","paud-G-v19-bajak-sains-0-2.m4a":"piper-paud-G-v19-bajak-sains-0-2.m4a","paud-G-v19-bajak-sains-0-3.m4a":"piper-paud-G-v19-bajak-sains-0-3.m4a","paud-G-v19-bajak-sains-0-4.m4a":"piper-paud-G-v19-bajak-sains-0-4.m4a","paud-G-v19-bajak-sains-0-5.m4a":"piper-paud-G-v19-bajak-sains-0-5.m4a","paud-G-v19-detektif-angka-0-1.m4a":"piper-paud-G-v19-detektif-angka-0-1.m4a","paud-G-v19-detektif-angka-0-2.m4a":"piper-paud-G-v19-detektif-angka-0-2.m4a","paud-G-v19-detektif-angka-0-3.m4a":"piper-paud-G-v19-detektif-angka-0-3.m4a","paud-G-v19-detektif-angka-0-4.m4a":"piper-paud-G-v19-detektif-angka-0-4.m4a","paud-G-v19-detektif-angka-0-5.m4a":"piper-paud-G-v19-detektif-angka-0-5.m4a","paud-G-v19-detektif-explorer-0-1.m4a":"piper-paud-G-v19-detektif-explorer-0-1.m4a","paud-G-v19-detektif-explorer-0-2.m4a":"piper-paud-G-v19-detektif-explorer-0-2.m4a","paud-G-v19-detektif-explorer-0-3.m4a":"piper-paud-G-v19-detektif-explorer-0-3.m4a","paud-G-v19-detektif-explorer-0-4.m4a":"piper-paud-G-v19-detektif-explorer-0-4.m4a","paud-G-v19-detektif-explorer-0-5.m4a":"piper-paud-G-v19-detektif-explorer-0-5.m4a","paud-G-v19-detektif-harmoni-0-1.m4a":"piper-paud-G-v19-detektif-harmoni-0-1.m4a","paud-G-v19-detektif-harmoni-0-2.m4a":"piper-paud-G-v19-detektif-harmoni-0-2.m4a","paud-G-v19-detektif-harmoni-0-3.m4a":"piper-paud-G-v19-detektif-harmoni-0-3.m4a","paud-G-v19-detektif-harmoni-0-4.m4a":"piper-paud-G-v19-detektif-harmoni-0-4.m4a","paud-G-v19-detektif-harmoni-0-5.m4a":"piper-paud-G-v19-detektif-harmoni-0-5.m4a","paud-G-v19-detektif-kata-0-1.m4a":"piper-paud-G-v19-detektif-kata-0-1.m4a","paud-G-v19-detektif-kata-0-2.m4a":"piper-paud-G-v19-detektif-kata-0-2.m4a","paud-G-v19-detektif-kata-0-3.m4a":"piper-paud-G-v19-detektif-kata-0-3.m4a","paud-G-v19-detektif-kata-0-4.m4a":"piper-paud-G-v19-detektif-kata-0-4.m4a","paud-G-v19-detektif-kata-0-5.m4a":"piper-paud-G-v19-detektif-kata-0-5.m4a","paud-G-v19-detektif-sains-0-1.m4a":"piper-paud-G-v19-detektif-sains-0-1.m4a","paud-G-v19-detektif-sains-0-2.m4a":"piper-paud-G-v19-detektif-sains-0-2.m4a","paud-G-v19-detektif-sains-0-3.m4a":"piper-paud-G-v19-detektif-sains-0-3.m4a","paud-G-v19-detektif-sains-0-4.m4a":"piper-paud-G-v19-detektif-sains-0-4.m4a","paud-G-v19-detektif-sains-0-5.m4a":"piper-paud-G-v19-detektif-sains-0-5.m4a","paud-G-v19-dokter-angka-0-1.m4a":"piper-paud-G-v19-dokter-angka-0-1.m4a","paud-G-v19-dokter-angka-0-2.m4a":"piper-paud-G-v19-dokter-angka-0-2.m4a","paud-G-v19-dokter-angka-0-3.m4a":"piper-paud-G-v19-dokter-angka-0-3.m4a","paud-G-v19-dokter-angka-0-4.m4a":"piper-paud-G-v19-dokter-angka-0-4.m4a","paud-G-v19-dokter-angka-0-5.m4a":"piper-paud-G-v19-dokter-angka-0-5.m4a","paud-G-v19-dokter-explorer-0-1.m4a":"piper-paud-G-v19-dokter-explorer-0-1.m4a","paud-G-v19-dokter-explorer-0-2.m4a":"piper-paud-G-v19-dokter-explorer-0-2.m4a","paud-G-v19-dokter-explorer-0-3.m4a":"piper-paud-G-v19-dokter-explorer-0-3.m4a","paud-G-v19-dokter-explorer-0-4.m4a":"piper-paud-G-v19-dokter-explorer-0-4.m4a","paud-G-v19-dokter-explorer-0-5.m4a":"piper-paud-G-v19-dokter-explorer-0-5.m4a","paud-G-v19-dokter-harmoni-0-1.m4a":"piper-paud-G-v19-dokter-harmoni-0-1.m4a","paud-G-v19-dokter-harmoni-0-2.m4a":"piper-paud-G-v19-dokter-harmoni-0-2.m4a","paud-G-v19-dokter-harmoni-0-3.m4a":"piper-paud-G-v19-dokter-harmoni-0-3.m4a","paud-G-v19-dokter-harmoni-0-4.m4a":"piper-paud-G-v19-dokter-harmoni-0-4.m4a","paud-G-v19-dokter-harmoni-0-5.m4a":"piper-paud-G-v19-dokter-harmoni-0-5.m4a","paud-G-v19-dokter-kata-0-1.m4a":"piper-paud-G-v19-dokter-kata-0-1.m4a","paud-G-v19-dokter-kata-0-2.m4a":"piper-paud-G-v19-dokter-kata-0-2.m4a","paud-G-v19-dokter-kata-0-3.m4a":"piper-paud-G-v19-dokter-kata-0-3.m4a","paud-G-v19-dokter-kata-0-4.m4a":"piper-paud-G-v19-dokter-kata-0-4.m4a","paud-G-v19-dokter-kata-0-5.m4a":"piper-paud-G-v19-dokter-kata-0-5.m4a","paud-G-v19-dokter-sains-0-1.m4a":"piper-paud-G-v19-dokter-sains-0-1.m4a","paud-G-v19-dokter-sains-0-2.m4a":"piper-paud-G-v19-dokter-sains-0-2.m4a","paud-G-v19-dokter-sains-0-3.m4a":"piper-paud-G-v19-dokter-sains-0-3.m4a","paud-G-v19-dokter-sains-0-4.m4a":"piper-paud-G-v19-dokter-sains-0-4.m4a","paud-G-v19-dokter-sains-0-5.m4a":"piper-paud-G-v19-dokter-sains-0-5.m4a","paud-G-v19-es-angka-0-1.m4a":"piper-paud-G-v19-es-angka-0-1.m4a","paud-G-v19-es-angka-0-2.m4a":"piper-paud-G-v19-es-angka-0-2.m4a","paud-G-v19-es-angka-0-3.m4a":"piper-paud-G-v19-es-angka-0-3.m4a","paud-G-v19-es-angka-0-4.m4a":"piper-paud-G-v19-es-angka-0-4.m4a","paud-G-v19-es-angka-0-5.m4a":"piper-paud-G-v19-es-angka-0-5.m4a","paud-G-v19-es-explorer-0-1.m4a":"piper-paud-G-v19-es-explorer-0-1.m4a","paud-G-v19-es-explorer-0-2.m4a":"piper-paud-G-v19-es-explorer-0-2.m4a","paud-G-v19-es-explorer-0-3.m4a":"piper-paud-G-v19-es-explorer-0-3.m4a","paud-G-v19-es-explorer-0-4.m4a":"piper-paud-G-v19-es-explorer-0-4.m4a","paud-G-v19-es-explorer-0-5.m4a":"piper-paud-G-v19-es-explorer-0-5.m4a","paud-G-v19-es-harmoni-0-1.m4a":"piper-paud-G-v19-es-harmoni-0-1.m4a","paud-G-v19-es-harmoni-0-2.m4a":"piper-paud-G-v19-es-harmoni-0-2.m4a","paud-G-v19-es-harmoni-0-3.m4a":"piper-paud-G-v19-es-harmoni-0-3.m4a","paud-G-v19-es-harmoni-0-4.m4a":"piper-paud-G-v19-es-harmoni-0-4.m4a","paud-G-v19-es-harmoni-0-5.m4a":"piper-paud-G-v19-es-harmoni-0-5.m4a","paud-G-v19-es-kata-0-1.m4a":"piper-paud-G-v19-es-kata-0-1.m4a","paud-G-v19-es-kata-0-2.m4a":"piper-paud-G-v19-es-kata-0-2.m4a","paud-G-v19-es-kata-0-3.m4a":"piper-paud-G-v19-es-kata-0-3.m4a","paud-G-v19-es-kata-0-4.m4a":"piper-paud-G-v19-es-kata-0-4.m4a","paud-G-v19-es-kata-0-5.m4a":"piper-paud-G-v19-es-kata-0-5.m4a","paud-G-v19-es-sains-0-1.m4a":"piper-paud-G-v19-es-sains-0-1.m4a","paud-G-v19-es-sains-0-2.m4a":"piper-paud-G-v19-es-sains-0-2.m4a","paud-G-v19-es-sains-0-3.m4a":"piper-paud-G-v19-es-sains-0-3.m4a","paud-G-v19-es-sains-0-4.m4a":"piper-paud-G-v19-es-sains-0-4.m4a","paud-G-v19-es-sains-0-5.m4a":"piper-paud-G-v19-es-sains-0-5.m4a","paud-G-v19-kerajaan-angka-0-1.m4a":"piper-paud-G-v19-kerajaan-angka-0-1.m4a","paud-G-v19-kerajaan-angka-0-2.m4a":"piper-paud-G-v19-kerajaan-angka-0-2.m4a","paud-G-v19-kerajaan-angka-0-3.m4a":"piper-paud-G-v19-kerajaan-angka-0-3.m4a","paud-G-v19-kerajaan-angka-0-4.m4a":"piper-paud-G-v19-kerajaan-angka-0-4.m4a","paud-G-v19-kerajaan-angka-0-5.m4a":"piper-paud-G-v19-kerajaan-angka-0-5.m4a","paud-G-v19-kerajaan-explorer-0-1.m4a":"piper-paud-G-v19-kerajaan-explorer-0-1.m4a","paud-G-v19-kerajaan-explorer-0-2.m4a":"piper-paud-G-v19-kerajaan-explorer-0-2.m4a","paud-G-v19-kerajaan-explorer-0-3.m4a":"piper-paud-G-v19-kerajaan-explorer-0-3.m4a","paud-G-v19-kerajaan-explorer-0-4.m4a":"piper-paud-G-v19-kerajaan-explorer-0-4.m4a","paud-G-v19-kerajaan-explorer-0-5.m4a":"piper-paud-G-v19-kerajaan-explorer-0-5.m4a","paud-G-v19-kerajaan-harmoni-0-1.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-1.m4a","paud-G-v19-kerajaan-harmoni-0-2.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-2.m4a","paud-G-v19-kerajaan-harmoni-0-3.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-3.m4a","paud-G-v19-kerajaan-harmoni-0-4.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-4.m4a","paud-G-v19-kerajaan-harmoni-0-5.m4a":"piper-paud-G-v19-kerajaan-harmoni-0-5.m4a","paud-G-v19-kerajaan-kata-0-1.m4a":"piper-paud-G-v19-kerajaan-kata-0-1.m4a","paud-G-v19-kerajaan-kata-0-2.m4a":"piper-paud-G-v19-kerajaan-kata-0-2.m4a","paud-G-v19-kerajaan-kata-0-3.m4a":"piper-paud-G-v19-kerajaan-kata-0-3.m4a","paud-G-v19-kerajaan-kata-0-4.m4a":"piper-paud-G-v19-kerajaan-kata-0-4.m4a","paud-G-v19-kerajaan-kata-0-5.m4a":"piper-paud-G-v19-kerajaan-kata-0-5.m4a","paud-G-v19-kerajaan-sains-0-1.m4a":"piper-paud-G-v19-kerajaan-sains-0-1.m4a","paud-G-v19-kerajaan-sains-0-2.m4a":"piper-paud-G-v19-kerajaan-sains-0-2.m4a","paud-G-v19-kerajaan-sains-0-3.m4a":"piper-paud-G-v19-kerajaan-sains-0-3.m4a","paud-G-v19-kerajaan-sains-0-4.m4a":"piper-paud-G-v19-kerajaan-sains-0-4.m4a","paud-G-v19-kerajaan-sains-0-5.m4a":"piper-paud-G-v19-kerajaan-sains-0-5.m4a","paud-G-v19-koki-angka-0-1.m4a":"piper-paud-G-v19-koki-angka-0-1.m4a","paud-G-v19-koki-angka-0-2.m4a":"piper-paud-G-v19-koki-angka-0-2.m4a","paud-G-v19-koki-angka-0-3.m4a":"piper-paud-G-v19-koki-angka-0-3.m4a","paud-G-v19-koki-angka-0-4.m4a":"piper-paud-G-v19-koki-angka-0-4.m4a","paud-G-v19-koki-angka-0-5.m4a":"piper-paud-G-v19-koki-angka-0-5.m4a","paud-G-v19-koki-explorer-0-1.m4a":"piper-paud-G-v19-koki-explorer-0-1.m4a","paud-G-v19-koki-explorer-0-2.m4a":"piper-paud-G-v19-koki-explorer-0-2.m4a","paud-G-v19-koki-explorer-0-3.m4a":"piper-paud-G-v19-koki-explorer-0-3.m4a","paud-G-v19-koki-explorer-0-4.m4a":"piper-paud-G-v19-koki-explorer-0-4.m4a","paud-G-v19-koki-explorer-0-5.m4a":"piper-paud-G-v19-koki-explorer-0-5.m4a","paud-G-v19-koki-harmoni-0-1.m4a":"piper-paud-G-v19-koki-harmoni-0-1.m4a","paud-G-v19-koki-harmoni-0-2.m4a":"piper-paud-G-v19-koki-harmoni-0-2.m4a","paud-G-v19-koki-harmoni-0-3.m4a":"piper-paud-G-v19-koki-harmoni-0-3.m4a","paud-G-v19-koki-harmoni-0-4.m4a":"piper-paud-G-v19-koki-harmoni-0-4.m4a","paud-G-v19-koki-harmoni-0-5.m4a":"piper-paud-G-v19-koki-harmoni-0-5.m4a","paud-G-v19-koki-kata-0-1.m4a":"piper-paud-G-v19-koki-kata-0-1.m4a","paud-G-v19-koki-kata-0-2.m4a":"piper-paud-G-v19-koki-kata-0-2.m4a","paud-G-v19-koki-kata-0-3.m4a":"piper-paud-G-v19-koki-kata-0-3.m4a","paud-G-v19-koki-kata-0-4.m4a":"piper-paud-G-v19-koki-kata-0-4.m4a","paud-G-v19-koki-kata-0-5.m4a":"piper-paud-G-v19-koki-kata-0-5.m4a","paud-G-v19-koki-sains-0-1.m4a":"piper-paud-G-v19-koki-sains-0-1.m4a","paud-G-v19-koki-sains-0-2.m4a":"piper-paud-G-v19-koki-sains-0-2.m4a","paud-G-v19-koki-sains-0-3.m4a":"piper-paud-G-v19-koki-sains-0-3.m4a","paud-G-v19-koki-sains-0-4.m4a":"piper-paud-G-v19-koki-sains-0-4.m4a","paud-G-v19-koki-sains-0-5.m4a":"piper-paud-G-v19-koki-sains-0-5.m4a","paud-G-v19-laboratorium-angka-0-1.m4a":"piper-paud-G-v19-laboratorium-angka-0-1.m4a","paud-G-v19-laboratorium-angka-0-2.m4a":"piper-paud-G-v19-laboratorium-angka-0-2.m4a","paud-G-v19-laboratorium-angka-0-3.m4a":"piper-paud-G-v19-laboratorium-angka-0-3.m4a","paud-G-v19-laboratorium-angka-0-4.m4a":"piper-paud-G-v19-laboratorium-angka-0-4.m4a","paud-G-v19-laboratorium-angka-0-5.m4a":"piper-paud-G-v19-laboratorium-angka-0-5.m4a","paud-G-v19-laboratorium-explorer-0-1.m4a":"piper-paud-G-v19-laboratorium-explorer-0-1.m4a","paud-G-v19-laboratorium-explorer-0-2.m4a":"piper-paud-G-v19-laboratorium-explorer-0-2.m4a","paud-G-v19-laboratorium-explorer-0-3.m4a":"piper-paud-G-v19-laboratorium-explorer-0-3.m4a","paud-G-v19-laboratorium-explorer-0-4.m4a":"piper-paud-G-v19-laboratorium-explorer-0-4.m4a","paud-G-v19-laboratorium-explorer-0-5.m4a":"piper-paud-G-v19-laboratorium-explorer-0-5.m4a","paud-G-v19-laboratorium-harmoni-0-1.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-1.m4a","paud-G-v19-laboratorium-harmoni-0-2.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-2.m4a","paud-G-v19-laboratorium-harmoni-0-3.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-3.m4a","paud-G-v19-laboratorium-harmoni-0-4.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-4.m4a","paud-G-v19-laboratorium-harmoni-0-5.m4a":"piper-paud-G-v19-laboratorium-harmoni-0-5.m4a","paud-G-v19-laboratorium-kata-0-1.m4a":"piper-paud-G-v19-laboratorium-kata-0-1.m4a","paud-G-v19-laboratorium-kata-0-2.m4a":"piper-paud-G-v19-laboratorium-kata-0-2.m4a","paud-G-v19-laboratorium-kata-0-3.m4a":"piper-paud-G-v19-laboratorium-kata-0-3.m4a","paud-G-v19-laboratorium-kata-0-4.m4a":"piper-paud-G-v19-laboratorium-kata-0-4.m4a","paud-G-v19-laboratorium-kata-0-5.m4a":"piper-paud-G-v19-laboratorium-kata-0-5.m4a","paud-G-v19-laboratorium-sains-0-1.m4a":"piper-paud-G-v19-laboratorium-sains-0-1.m4a","paud-G-v19-laboratorium-sains-0-2.m4a":"piper-paud-G-v19-laboratorium-sains-0-2.m4a","paud-G-v19-laboratorium-sains-0-3.m4a":"piper-paud-G-v19-laboratorium-sains-0-3.m4a","paud-G-v19-laboratorium-sains-0-4.m4a":"piper-paud-G-v19-laboratorium-sains-0-4.m4a","paud-G-v19-laboratorium-sains-0-5.m4a":"piper-paud-G-v19-laboratorium-sains-0-5.m4a","paud-G-v19-laut-angka-0-1.m4a":"piper-paud-G-v19-laut-angka-0-1.m4a","paud-G-v19-laut-angka-0-2.m4a":"piper-paud-G-v19-laut-angka-0-2.m4a","paud-G-v19-laut-angka-0-3.m4a":"piper-paud-G-v19-laut-angka-0-3.m4a","paud-G-v19-laut-angka-0-4.m4a":"piper-paud-G-v19-laut-angka-0-4.m4a","paud-G-v19-laut-angka-0-5.m4a":"piper-paud-G-v19-laut-angka-0-5.m4a","paud-G-v19-laut-explorer-0-1.m4a":"piper-paud-G-v19-laut-explorer-0-1.m4a","paud-G-v19-laut-explorer-0-2.m4a":"piper-paud-G-v19-laut-explorer-0-2.m4a","paud-G-v19-laut-explorer-0-3.m4a":"piper-paud-G-v19-laut-explorer-0-3.m4a","paud-G-v19-laut-explorer-0-4.m4a":"piper-paud-G-v19-laut-explorer-0-4.m4a","paud-G-v19-laut-explorer-0-5.m4a":"piper-paud-G-v19-laut-explorer-0-5.m4a","paud-G-v19-laut-harmoni-0-1.m4a":"piper-paud-G-v19-laut-harmoni-0-1.m4a","paud-G-v19-laut-harmoni-0-2.m4a":"piper-paud-G-v19-laut-harmoni-0-2.m4a","paud-G-v19-laut-harmoni-0-3.m4a":"piper-paud-G-v19-laut-harmoni-0-3.m4a","paud-G-v19-laut-harmoni-0-4.m4a":"piper-paud-G-v19-laut-harmoni-0-4.m4a","paud-G-v19-laut-harmoni-0-5.m4a":"piper-paud-G-v19-laut-harmoni-0-5.m4a","paud-G-v19-laut-kata-0-1.m4a":"piper-paud-G-v19-laut-kata-0-1.m4a","paud-G-v19-laut-kata-0-2.m4a":"piper-paud-G-v19-laut-kata-0-2.m4a","paud-G-v19-laut-kata-0-3.m4a":"piper-paud-G-v19-laut-kata-0-3.m4a","paud-G-v19-laut-kata-0-4.m4a":"piper-paud-G-v19-laut-kata-0-4.m4a","paud-G-v19-laut-kata-0-5.m4a":"piper-paud-G-v19-laut-kata-0-5.m4a","paud-G-v19-laut-sains-0-1.m4a":"piper-paud-G-v19-laut-sains-0-1.m4a","paud-G-v19-laut-sains-0-2.m4a":"piper-paud-G-v19-laut-sains-0-2.m4a","paud-G-v19-laut-sains-0-3.m4a":"piper-paud-G-v19-laut-sains-0-3.m4a","paud-G-v19-laut-sains-0-4.m4a":"piper-paud-G-v19-laut-sains-0-4.m4a","paud-G-v19-laut-sains-0-5.m4a":"piper-paud-G-v19-laut-sains-0-5.m4a","paud-G-v19-nusantara-angka-0-1.m4a":"piper-paud-G-v19-nusantara-angka-0-1.m4a","paud-G-v19-nusantara-angka-0-2.m4a":"piper-paud-G-v19-nusantara-angka-0-2.m4a","paud-G-v19-nusantara-angka-0-3.m4a":"piper-paud-G-v19-nusantara-angka-0-3.m4a","paud-G-v19-nusantara-angka-0-4.m4a":"piper-paud-G-v19-nusantara-angka-0-4.m4a","paud-G-v19-nusantara-angka-0-5.m4a":"piper-paud-G-v19-nusantara-angka-0-5.m4a","paud-G-v19-nusantara-explorer-0-1.m4a":"piper-paud-G-v19-nusantara-explorer-0-1.m4a","paud-G-v19-nusantara-explorer-0-2.m4a":"piper-paud-G-v19-nusantara-explorer-0-2.m4a","paud-G-v19-nusantara-explorer-0-3.m4a":"piper-paud-G-v19-nusantara-explorer-0-3.m4a","paud-G-v19-nusantara-explorer-0-4.m4a":"piper-paud-G-v19-nusantara-explorer-0-4.m4a","paud-G-v19-nusantara-explorer-0-5.m4a":"piper-paud-G-v19-nusantara-explorer-0-5.m4a","paud-G-v19-nusantara-harmoni-0-1.m4a":"piper-paud-G-v19-nusantara-harmoni-0-1.m4a","paud-G-v19-nusantara-harmoni-0-2.m4a":"piper-paud-G-v19-nusantara-harmoni-0-2.m4a","paud-G-v19-nusantara-harmoni-0-3.m4a":"piper-paud-G-v19-nusantara-harmoni-0-3.m4a","paud-G-v19-nusantara-harmoni-0-4.m4a":"piper-paud-G-v19-nusantara-harmoni-0-4.m4a","paud-G-v19-nusantara-harmoni-0-5.m4a":"piper-paud-G-v19-nusantara-harmoni-0-5.m4a","paud-G-v19-nusantara-kata-0-1.m4a":"piper-paud-G-v19-nusantara-kata-0-1.m4a","paud-G-v19-nusantara-kata-0-2.m4a":"piper-paud-G-v19-nusantara-kata-0-2.m4a","paud-G-v19-nusantara-kata-0-3.m4a":"piper-paud-G-v19-nusantara-kata-0-3.m4a","paud-G-v19-nusantara-kata-0-4.m4a":"piper-paud-G-v19-nusantara-kata-0-4.m4a","paud-G-v19-nusantara-kata-0-5.m4a":"piper-paud-G-v19-nusantara-kata-0-5.m4a","paud-G-v19-nusantara-sains-0-1.m4a":"piper-paud-G-v19-nusantara-sains-0-1.m4a","paud-G-v19-nusantara-sains-0-2.m4a":"piper-paud-G-v19-nusantara-sains-0-2.m4a","paud-G-v19-nusantara-sains-0-3.m4a":"piper-paud-G-v19-nusantara-sains-0-3.m4a","paud-G-v19-nusantara-sains-0-4.m4a":"piper-paud-G-v19-nusantara-sains-0-4.m4a","paud-G-v19-nusantara-sains-0-5.m4a":"piper-paud-G-v19-nusantara-sains-0-5.m4a","paud-G-v19-orbit-angka-0-1.m4a":"piper-paud-G-v19-orbit-angka-0-1.m4a","paud-G-v19-orbit-angka-0-2.m4a":"piper-paud-G-v19-orbit-angka-0-2.m4a","paud-G-v19-orbit-angka-0-3.m4a":"piper-paud-G-v19-orbit-angka-0-3.m4a","paud-G-v19-orbit-angka-0-4.m4a":"piper-paud-G-v19-orbit-angka-0-4.m4a","paud-G-v19-orbit-angka-0-5.m4a":"piper-paud-G-v19-orbit-angka-0-5.m4a","paud-G-v19-orbit-explorer-0-1.m4a":"piper-paud-G-v19-orbit-explorer-0-1.m4a","paud-G-v19-orbit-explorer-0-2.m4a":"piper-paud-G-v19-orbit-explorer-0-2.m4a","paud-G-v19-orbit-explorer-0-3.m4a":"piper-paud-G-v19-orbit-explorer-0-3.m4a","paud-G-v19-orbit-explorer-0-4.m4a":"piper-paud-G-v19-orbit-explorer-0-4.m4a","paud-G-v19-orbit-explorer-0-5.m4a":"piper-paud-G-v19-orbit-explorer-0-5.m4a","paud-G-v19-orbit-harmoni-0-1.m4a":"piper-paud-G-v19-orbit-harmoni-0-1.m4a","paud-G-v19-orbit-harmoni-0-2.m4a":"piper-paud-G-v19-orbit-harmoni-0-2.m4a","paud-G-v19-orbit-harmoni-0-3.m4a":"piper-paud-G-v19-orbit-harmoni-0-3.m4a","paud-G-v19-orbit-harmoni-0-4.m4a":"piper-paud-G-v19-orbit-harmoni-0-4.m4a","paud-G-v19-orbit-harmoni-0-5.m4a":"piper-paud-G-v19-orbit-harmoni-0-5.m4a","paud-G-v19-orbit-kata-0-1.m4a":"piper-paud-G-v19-orbit-kata-0-1.m4a","paud-G-v19-orbit-kata-0-2.m4a":"piper-paud-G-v19-orbit-kata-0-2.m4a","paud-G-v19-orbit-kata-0-3.m4a":"piper-paud-G-v19-orbit-kata-0-3.m4a","paud-G-v19-orbit-kata-0-4.m4a":"piper-paud-G-v19-orbit-kata-0-4.m4a","paud-G-v19-orbit-kata-0-5.m4a":"piper-paud-G-v19-orbit-kata-0-5.m4a","paud-G-v19-orbit-sains-0-1.m4a":"piper-paud-G-v19-orbit-sains-0-1.m4a","paud-G-v19-orbit-sains-0-2.m4a":"piper-paud-G-v19-orbit-sains-0-2.m4a","paud-G-v19-orbit-sains-0-3.m4a":"piper-paud-G-v19-orbit-sains-0-3.m4a","paud-G-v19-orbit-sains-0-4.m4a":"piper-paud-G-v19-orbit-sains-0-4.m4a","paud-G-v19-orbit-sains-0-5.m4a":"piper-paud-G-v19-orbit-sains-0-5.m4a","paud-G-v19-pertanian-angka-0-1.m4a":"piper-paud-G-v19-pertanian-angka-0-1.m4a","paud-G-v19-pertanian-angka-0-2.m4a":"piper-paud-G-v19-pertanian-angka-0-2.m4a","paud-G-v19-pertanian-angka-0-3.m4a":"piper-paud-G-v19-pertanian-angka-0-3.m4a","paud-G-v19-pertanian-angka-0-4.m4a":"piper-paud-G-v19-pertanian-angka-0-4.m4a","paud-G-v19-pertanian-angka-0-5.m4a":"piper-paud-G-v19-pertanian-angka-0-5.m4a","paud-G-v19-pertanian-explorer-0-1.m4a":"piper-paud-G-v19-pertanian-explorer-0-1.m4a","paud-G-v19-pertanian-explorer-0-2.m4a":"piper-paud-G-v19-pertanian-explorer-0-2.m4a","paud-G-v19-pertanian-explorer-0-3.m4a":"piper-paud-G-v19-pertanian-explorer-0-3.m4a","paud-G-v19-pertanian-explorer-0-4.m4a":"piper-paud-G-v19-pertanian-explorer-0-4.m4a","paud-G-v19-pertanian-explorer-0-5.m4a":"piper-paud-G-v19-pertanian-explorer-0-5.m4a","paud-G-v19-pertanian-harmoni-0-1.m4a":"piper-paud-G-v19-pertanian-harmoni-0-1.m4a","paud-G-v19-pertanian-harmoni-0-2.m4a":"piper-paud-G-v19-pertanian-harmoni-0-2.m4a","paud-G-v19-pertanian-harmoni-0-3.m4a":"piper-paud-G-v19-pertanian-harmoni-0-3.m4a","paud-G-v19-pertanian-harmoni-0-4.m4a":"piper-paud-G-v19-pertanian-harmoni-0-4.m4a","paud-G-v19-pertanian-harmoni-0-5.m4a":"piper-paud-G-v19-pertanian-harmoni-0-5.m4a","paud-G-v19-pertanian-kata-0-1.m4a":"piper-paud-G-v19-pertanian-kata-0-1.m4a","paud-G-v19-pertanian-kata-0-2.m4a":"piper-paud-G-v19-pertanian-kata-0-2.m4a","paud-G-v19-pertanian-kata-0-3.m4a":"piper-paud-G-v19-pertanian-kata-0-3.m4a","paud-G-v19-pertanian-kata-0-4.m4a":"piper-paud-G-v19-pertanian-kata-0-4.m4a","paud-G-v19-pertanian-kata-0-5.m4a":"piper-paud-G-v19-pertanian-kata-0-5.m4a","paud-G-v19-pertanian-sains-0-1.m4a":"piper-paud-G-v19-pertanian-sains-0-1.m4a","paud-G-v19-pertanian-sains-0-2.m4a":"piper-paud-G-v19-pertanian-sains-0-2.m4a","paud-G-v19-pertanian-sains-0-3.m4a":"piper-paud-G-v19-pertanian-sains-0-3.m4a","paud-G-v19-pertanian-sains-0-4.m4a":"piper-paud-G-v19-pertanian-sains-0-4.m4a","paud-G-v19-pertanian-sains-0-5.m4a":"piper-paud-G-v19-pertanian-sains-0-5.m4a","paud-G-v19-prasejarah-angka-0-1.m4a":"piper-paud-G-v19-prasejarah-angka-0-1.m4a","paud-G-v19-prasejarah-angka-0-2.m4a":"piper-paud-G-v19-prasejarah-angka-0-2.m4a","paud-G-v19-prasejarah-angka-0-3.m4a":"piper-paud-G-v19-prasejarah-angka-0-3.m4a","paud-G-v19-prasejarah-angka-0-4.m4a":"piper-paud-G-v19-prasejarah-angka-0-4.m4a","paud-G-v19-prasejarah-angka-0-5.m4a":"piper-paud-G-v19-prasejarah-angka-0-5.m4a","paud-G-v19-prasejarah-explorer-0-1.m4a":"piper-paud-G-v19-prasejarah-explorer-0-1.m4a","paud-G-v19-prasejarah-explorer-0-2.m4a":"piper-paud-G-v19-prasejarah-explorer-0-2.m4a","paud-G-v19-prasejarah-explorer-0-3.m4a":"piper-paud-G-v19-prasejarah-explorer-0-3.m4a","paud-G-v19-prasejarah-explorer-0-4.m4a":"piper-paud-G-v19-prasejarah-explorer-0-4.m4a","paud-G-v19-prasejarah-explorer-0-5.m4a":"piper-paud-G-v19-prasejarah-explorer-0-5.m4a","paud-G-v19-prasejarah-harmoni-0-1.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-1.m4a","paud-G-v19-prasejarah-harmoni-0-2.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-2.m4a","paud-G-v19-prasejarah-harmoni-0-3.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-3.m4a","paud-G-v19-prasejarah-harmoni-0-4.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-4.m4a","paud-G-v19-prasejarah-harmoni-0-5.m4a":"piper-paud-G-v19-prasejarah-harmoni-0-5.m4a","paud-G-v19-prasejarah-kata-0-1.m4a":"piper-paud-G-v19-prasejarah-kata-0-1.m4a","paud-G-v19-prasejarah-kata-0-2.m4a":"piper-paud-G-v19-prasejarah-kata-0-2.m4a","paud-G-v19-prasejarah-kata-0-3.m4a":"piper-paud-G-v19-prasejarah-kata-0-3.m4a","paud-G-v19-prasejarah-kata-0-4.m4a":"piper-paud-G-v19-prasejarah-kata-0-4.m4a","paud-G-v19-prasejarah-kata-0-5.m4a":"piper-paud-G-v19-prasejarah-kata-0-5.m4a","paud-G-v19-prasejarah-sains-0-1.m4a":"piper-paud-G-v19-prasejarah-sains-0-1.m4a","paud-G-v19-prasejarah-sains-0-2.m4a":"piper-paud-G-v19-prasejarah-sains-0-2.m4a","paud-G-v19-prasejarah-sains-0-3.m4a":"piper-paud-G-v19-prasejarah-sains-0-3.m4a","paud-G-v19-prasejarah-sains-0-4.m4a":"piper-paud-G-v19-prasejarah-sains-0-4.m4a","paud-G-v19-prasejarah-sains-0-5.m4a":"piper-paud-G-v19-prasejarah-sains-0-5.m4a","paud-G-v19-rimba-angka-0-1.m4a":"piper-paud-G-v19-rimba-angka-0-1.m4a","paud-G-v19-rimba-angka-0-2.m4a":"piper-paud-G-v19-rimba-angka-0-2.m4a","paud-G-v19-rimba-angka-0-3.m4a":"piper-paud-G-v19-rimba-angka-0-3.m4a","paud-G-v19-rimba-angka-0-4.m4a":"piper-paud-G-v19-rimba-angka-0-4.m4a","paud-G-v19-rimba-angka-0-5.m4a":"piper-paud-G-v19-rimba-angka-0-5.m4a","paud-G-v19-rimba-explorer-0-1.m4a":"piper-paud-G-v19-rimba-explorer-0-1.m4a","paud-G-v19-rimba-explorer-0-2.m4a":"piper-paud-G-v19-rimba-explorer-0-2.m4a","paud-G-v19-rimba-explorer-0-3.m4a":"piper-paud-G-v19-rimba-explorer-0-3.m4a","paud-G-v19-rimba-explorer-0-4.m4a":"piper-paud-G-v19-rimba-explorer-0-4.m4a","paud-G-v19-rimba-explorer-0-5.m4a":"piper-paud-G-v19-rimba-explorer-0-5.m4a","paud-G-v19-rimba-harmoni-0-1.m4a":"piper-paud-G-v19-rimba-harmoni-0-1.m4a","paud-G-v19-rimba-harmoni-0-2.m4a":"piper-paud-G-v19-rimba-harmoni-0-2.m4a","paud-G-v19-rimba-harmoni-0-3.m4a":"piper-paud-G-v19-rimba-harmoni-0-3.m4a","paud-G-v19-rimba-harmoni-0-4.m4a":"piper-paud-G-v19-rimba-harmoni-0-4.m4a","paud-G-v19-rimba-harmoni-0-5.m4a":"piper-paud-G-v19-rimba-harmoni-0-5.m4a","paud-G-v19-rimba-kata-0-1.m4a":"piper-paud-G-v19-rimba-kata-0-1.m4a","paud-G-v19-rimba-kata-0-2.m4a":"piper-paud-G-v19-rimba-kata-0-2.m4a","paud-G-v19-rimba-kata-0-3.m4a":"piper-paud-G-v19-rimba-kata-0-3.m4a","paud-G-v19-rimba-kata-0-4.m4a":"piper-paud-G-v19-rimba-kata-0-4.m4a","paud-G-v19-rimba-kata-0-5.m4a":"piper-paud-G-v19-rimba-kata-0-5.m4a","paud-G-v19-rimba-sains-0-1.m4a":"piper-paud-G-v19-rimba-sains-0-1.m4a","paud-G-v19-rimba-sains-0-2.m4a":"piper-paud-G-v19-rimba-sains-0-2.m4a","paud-G-v19-rimba-sains-0-3.m4a":"piper-paud-G-v19-rimba-sains-0-3.m4a","paud-G-v19-rimba-sains-0-4.m4a":"piper-paud-G-v19-rimba-sains-0-4.m4a","paud-G-v19-rimba-sains-0-5.m4a":"piper-paud-G-v19-rimba-sains-0-5.m4a","paud-G-v19-robotika-angka-0-1.m4a":"piper-paud-G-v19-robotika-angka-0-1.m4a","paud-G-v19-robotika-angka-0-2.m4a":"piper-paud-G-v19-robotika-angka-0-2.m4a","paud-G-v19-robotika-angka-0-3.m4a":"piper-paud-G-v19-robotika-angka-0-3.m4a","paud-G-v19-robotika-angka-0-4.m4a":"piper-paud-G-v19-robotika-angka-0-4.m4a","paud-G-v19-robotika-angka-0-5.m4a":"piper-paud-G-v19-robotika-angka-0-5.m4a","paud-G-v19-robotika-explorer-0-1.m4a":"piper-paud-G-v19-robotika-explorer-0-1.m4a","paud-G-v19-robotika-explorer-0-2.m4a":"piper-paud-G-v19-robotika-explorer-0-2.m4a","paud-G-v19-robotika-explorer-0-3.m4a":"piper-paud-G-v19-robotika-explorer-0-3.m4a","paud-G-v19-robotika-explorer-0-4.m4a":"piper-paud-G-v19-robotika-explorer-0-4.m4a","paud-G-v19-robotika-explorer-0-5.m4a":"piper-paud-G-v19-robotika-explorer-0-5.m4a","paud-G-v19-robotika-harmoni-0-1.m4a":"piper-paud-G-v19-robotika-harmoni-0-1.m4a","paud-G-v19-robotika-harmoni-0-2.m4a":"piper-paud-G-v19-robotika-harmoni-0-2.m4a","paud-G-v19-robotika-harmoni-0-3.m4a":"piper-paud-G-v19-robotika-harmoni-0-3.m4a","paud-G-v19-robotika-harmoni-0-4.m4a":"piper-paud-G-v19-robotika-harmoni-0-4.m4a","paud-G-v19-robotika-harmoni-0-5.m4a":"piper-paud-G-v19-robotika-harmoni-0-5.m4a","paud-G-v19-robotika-kata-0-1.m4a":"piper-paud-G-v19-robotika-kata-0-1.m4a","paud-G-v19-robotika-kata-0-2.m4a":"piper-paud-G-v19-robotika-kata-0-2.m4a","paud-G-v19-robotika-kata-0-3.m4a":"piper-paud-G-v19-robotika-kata-0-3.m4a","paud-G-v19-robotika-kata-0-4.m4a":"piper-paud-G-v19-robotika-kata-0-4.m4a","paud-G-v19-robotika-kata-0-5.m4a":"piper-paud-G-v19-robotika-kata-0-5.m4a","paud-G-v19-robotika-sains-0-1.m4a":"piper-paud-G-v19-robotika-sains-0-1.m4a","paud-G-v19-robotika-sains-0-2.m4a":"piper-paud-G-v19-robotika-sains-0-2.m4a","paud-G-v19-robotika-sains-0-3.m4a":"piper-paud-G-v19-robotika-sains-0-3.m4a","paud-G-v19-robotika-sains-0-4.m4a":"piper-paud-G-v19-robotika-sains-0-4.m4a","paud-G-v19-robotika-sains-0-5.m4a":"piper-paud-G-v19-robotika-sains-0-5.m4a","paud-G-v19-surya-angka-0-1.m4a":"piper-paud-G-v19-surya-angka-0-1.m4a","paud-G-v19-surya-angka-0-2.m4a":"piper-paud-G-v19-surya-angka-0-2.m4a","paud-G-v19-surya-angka-0-3.m4a":"piper-paud-G-v19-surya-angka-0-3.m4a","paud-G-v19-surya-angka-0-4.m4a":"piper-paud-G-v19-surya-angka-0-4.m4a","paud-G-v19-surya-angka-0-5.m4a":"piper-paud-G-v19-surya-angka-0-5.m4a","paud-G-v19-surya-explorer-0-1.m4a":"piper-paud-G-v19-surya-explorer-0-1.m4a","paud-G-v19-surya-explorer-0-2.m4a":"piper-paud-G-v19-surya-explorer-0-2.m4a","paud-G-v19-surya-explorer-0-3.m4a":"piper-paud-G-v19-surya-explorer-0-3.m4a","paud-G-v19-surya-explorer-0-4.m4a":"piper-paud-G-v19-surya-explorer-0-4.m4a","paud-G-v19-surya-explorer-0-5.m4a":"piper-paud-G-v19-surya-explorer-0-5.m4a","paud-G-v19-surya-harmoni-0-1.m4a":"piper-paud-G-v19-surya-harmoni-0-1.m4a","paud-G-v19-surya-harmoni-0-2.m4a":"piper-paud-G-v19-surya-harmoni-0-2.m4a","paud-G-v19-surya-harmoni-0-3.m4a":"piper-paud-G-v19-surya-harmoni-0-3.m4a","paud-G-v19-surya-harmoni-0-4.m4a":"piper-paud-G-v19-surya-harmoni-0-4.m4a","paud-G-v19-surya-harmoni-0-5.m4a":"piper-paud-G-v19-surya-harmoni-0-5.m4a","paud-G-v19-surya-kata-0-1.m4a":"piper-paud-G-v19-surya-kata-0-1.m4a","paud-G-v19-surya-kata-0-2.m4a":"piper-paud-G-v19-surya-kata-0-2.m4a","paud-G-v19-surya-kata-0-3.m4a":"piper-paud-G-v19-surya-kata-0-3.m4a","paud-G-v19-surya-kata-0-4.m4a":"piper-paud-G-v19-surya-kata-0-4.m4a","paud-G-v19-surya-kata-0-5.m4a":"piper-paud-G-v19-surya-kata-0-5.m4a","paud-G-v19-surya-sains-0-1.m4a":"piper-paud-G-v19-surya-sains-0-1.m4a","paud-G-v19-surya-sains-0-2.m4a":"piper-paud-G-v19-surya-sains-0-2.m4a","paud-G-v19-surya-sains-0-3.m4a":"piper-paud-G-v19-surya-sains-0-3.m4a","paud-G-v19-surya-sains-0-4.m4a":"piper-paud-G-v19-surya-sains-0-4.m4a","paud-G-v19-surya-sains-0-5.m4a":"piper-paud-G-v19-surya-sains-0-5.m4a","paud-G-v19-transportasi-angka-0-1.m4a":"piper-paud-G-v19-transportasi-angka-0-1.m4a","paud-G-v19-transportasi-angka-0-2.m4a":"piper-paud-G-v19-transportasi-angka-0-2.m4a","paud-G-v19-transportasi-angka-0-3.m4a":"piper-paud-G-v19-transportasi-angka-0-3.m4a","paud-G-v19-transportasi-angka-0-4.m4a":"piper-paud-G-v19-transportasi-angka-0-4.m4a","paud-G-v19-transportasi-angka-0-5.m4a":"piper-paud-G-v19-transportasi-angka-0-5.m4a","paud-G-v19-transportasi-explorer-0-1.m4a":"piper-paud-G-v19-transportasi-explorer-0-1.m4a","paud-G-v19-transportasi-explorer-0-2.m4a":"piper-paud-G-v19-transportasi-explorer-0-2.m4a","paud-G-v19-transportasi-explorer-0-3.m4a":"piper-paud-G-v19-transportasi-explorer-0-3.m4a","paud-G-v19-transportasi-explorer-0-4.m4a":"piper-paud-G-v19-transportasi-explorer-0-4.m4a","paud-G-v19-transportasi-explorer-0-5.m4a":"piper-paud-G-v19-transportasi-explorer-0-5.m4a","paud-G-v19-transportasi-harmoni-0-1.m4a":"piper-paud-G-v19-transportasi-harmoni-0-1.m4a","paud-G-v19-transportasi-harmoni-0-2.m4a":"piper-paud-G-v19-transportasi-harmoni-0-2.m4a","paud-G-v19-transportasi-harmoni-0-3.m4a":"piper-paud-G-v19-transportasi-harmoni-0-3.m4a","paud-G-v19-transportasi-harmoni-0-4.m4a":"piper-paud-G-v19-transportasi-harmoni-0-4.m4a","paud-G-v19-transportasi-harmoni-0-5.m4a":"piper-paud-G-v19-transportasi-harmoni-0-5.m4a","paud-G-v19-transportasi-kata-0-1.m4a":"piper-paud-G-v19-transportasi-kata-0-1.m4a","paud-G-v19-transportasi-kata-0-2.m4a":"piper-paud-G-v19-transportasi-kata-0-2.m4a","paud-G-v19-transportasi-kata-0-3.m4a":"piper-paud-G-v19-transportasi-kata-0-3.m4a","paud-G-v19-transportasi-kata-0-4.m4a":"piper-paud-G-v19-transportasi-kata-0-4.m4a","paud-G-v19-transportasi-kata-0-5.m4a":"piper-paud-G-v19-transportasi-kata-0-5.m4a","paud-G-v19-transportasi-sains-0-1.m4a":"piper-paud-G-v19-transportasi-sains-0-1.m4a","paud-G-v19-transportasi-sains-0-2.m4a":"piper-paud-G-v19-transportasi-sains-0-2.m4a","paud-G-v19-transportasi-sains-0-3.m4a":"piper-paud-G-v19-transportasi-sains-0-3.m4a","paud-G-v19-transportasi-sains-0-4.m4a":"piper-paud-G-v19-transportasi-sains-0-4.m4a","paud-G-v19-transportasi-sains-0-5.m4a":"piper-paud-G-v19-transportasi-sains-0-5.m4a","suara-bintang-v2.m4a":"suara-bintang-v2.m4a","suara-coba-1.m4a":"suara-coba-1.m4a","suara-coba-2.m4a":"suara-coba-2.m4a","suara-kostum-v2.m4a":"suara-kostum-v2.m4a","suara-load-1.m4a":"suara-load-1.m4a","suara-load-2.m4a":"suara-load-2.m4a","suara-load-3.m4a":"suara-load-3.m4a","suara-modul-1.m4a":"suara-modul-1.m4a","suara-modul-2.m4a":"suara-modul-2.m4a","suara-modul-3.m4a":"suara-modul-3.m4a","suara-peta-1.m4a":"suara-peta-1.m4a","suara-peta-2.m4a":"suara-peta-2.m4a","suara-peta-3.m4a":"suara-peta-3.m4a","suara-peta-4.m4a":"suara-peta-4.m4a","suara-peta-5.m4a":"suara-peta-5.m4a","suara-peta-6.m4a":"suara-peta-6.m4a","suara-peta-7.m4a":"suara-peta-7.m4a","suara-peta-8.m4a":"suara-peta-8.m4a","suara-tepat-1.m4a":"suara-tepat-1.m4a","suara-tepat-2.m4a":"suara-tepat-2.m4a","suara-uji.m4a":"suara-uji.m4a"};
-const MODUL_CSS_220 = "/* Bintang Kelas v2.2.0 — Modul Belajar Mandiri & Floating Drawer (#modulDrawer220) */\n/* Diinjeksi melalui <style id=\"modulStyles220\"> dari web/js/modulUi220.js tanpa menyentuh web/styles.css */\n\n/* === 1. Daftar Modul Belajar pada #/kelas/:n === */\n.modulKelasSec220 {\n  margin-top: 22px;\n}\n.modulKelasHead220 {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 8px 14px;\n  margin-bottom: 12px;\n}\n.modulKelasHead220 h2 {\n  margin: 0;\n  font: 700 clamp(20px, 3vw, 24px)/1.2 var(--f-d, Fredoka, sans-serif);\n  color: var(--ink, #241e54);\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.modulKelasHead220 p {\n  margin: 0;\n  font-size: 14px;\n  color: var(--ink-muted, #565780);\n}\n.modulGrid220 {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));\n  gap: 14px;\n}\n.modulMapelCard220 {\n  background: #fff;\n  border: 1px solid var(--edge, #dedff4);\n  border-radius: 22px;\n  padding: 16px;\n  box-shadow: 0 8px 22px rgba(36, 30, 84, 0.06);\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  min-width: 0;\n}\n.modulMapelTitle220 {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  margin: 0;\n  font: 700 17px/1.25 var(--f-d, Fredoka, sans-serif);\n  color: var(--ink, #241e54);\n}\n.modulMapelTitle220 .mLeft220 {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n.modulMapelCount220 {\n  flex: none;\n  font: 800 12px/1 var(--f-ui, Nunito, sans-serif);\n  color: var(--violet, #5840d6);\n  background: var(--soft, #eceaff);\n  padding: 5px 10px;\n  border-radius: 999px;\n}\n.modulList220 {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: 290px;\n  overflow-y: auto;\n  padding-right: 2px;\n}\n.modulItemBtn220 {\n  appearance: none;\n  width: 100%;\n  text-align: left;\n  background: #f8f7ff;\n  border: 1px solid #e4e2f7;\n  border-radius: 14px;\n  padding: 10px 12px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  cursor: pointer;\n  color: var(--ink, #241e54);\n  font: 700 14px/1.35 var(--f-ui, Nunito, sans-serif);\n  transition: background 0.16s var(--ease, ease), border-color 0.16s var(--ease, ease), transform 0.16s var(--ease, ease);\n}\n.modulItemBtn220:hover {\n  background: #efecff;\n  border-color: #c5bcf7;\n  transform: translateY(-1px);\n}\n.modulItemBtn220:focus-visible {\n  outline: 3px solid #4bcfff;\n  outline-offset: 2px;\n}\n.modulItemMeta220 {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n.modulItemMeta220 b {\n  font-weight: 800;\n  color: var(--ink, #241e54);\n  overflow-wrap: anywhere;\n}\n.modulItemMeta220 small {\n  font: 700 12px/1.25 var(--f-ui, Nunito, sans-serif);\n  color: var(--ink-muted, #565780);\n  display: inline-flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n.modulLabTag220 {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  background: #e6f7f1;\n  color: #12654b;\n  padding: 2px 7px;\n  border-radius: 999px;\n  font-size: 11px;\n  font-weight: 800;\n}\n\n/* === 2. Konten Modul & Tab Ringkasan lesson() === */\n.modulWrap220 {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  min-width: 0;\n}\n.modulTopMeta220 {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n}\n.modulPill220 {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 4px 10px;\n  border-radius: 999px;\n  font: 800 12px/1.2 var(--f-ui, Nunito, sans-serif);\n  background: var(--soft, #eceaff);\n  color: var(--violet, #5840d6);\n}\n.modulPill220.dur {\n  background: #fff5d6;\n  color: #7c5200;\n}\n.modulChips220 {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 7px;\n}\n.modulChip220 {\n  appearance: none;\n  border: 1px solid #d8d4f4;\n  background: #fff;\n  color: var(--ink, #241e54);\n  border-radius: 999px;\n  padding: 6px 12px;\n  font: 800 13px/1.2 var(--f-ui, Nunito, sans-serif);\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;\n}\n.modulChip220:hover,\n.modulChip220[aria-current=\"true\"] {\n  background: var(--violet, #5840d6);\n  border-color: var(--violet, #5840d6);\n  color: #fff;\n}\n.modulChip220:focus-visible {\n  outline: 3px solid #4bcfff;\n  outline-offset: 2px;\n}\n.modulSec220 {\n  background: #faf9ff;\n  border: 1.5px solid #e4e2f7;\n  border-radius: 18px;\n  padding: 14px 16px;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  scroll-margin-top: 16px;\n  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;\n}\n.modulSec220[data-sec-id=\"hati-hati\"] {\n  background: #fffaf2;\n  border-color: #f4ddb5;\n}\n.modulSec220.isHighlight220 {\n  border-color: var(--violet, #5840d6);\n  background: #f2efff;\n  box-shadow: 0 0 0 3px rgba(88, 64, 214, 0.18);\n}\n.modulSecHead220 {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.modulSec220 h3 {\n  margin: 0;\n  font: 700 16px/1.3 var(--f-d, Fredoka, sans-serif);\n  color: var(--ink, #241e54);\n  display: flex;\n  align-items: center;\n  gap: 7px;\n}\n.modulSecTag220 {\n  font: 800 11px/1 var(--f-ui, Nunito, sans-serif);\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--violet, #5840d6);\n  background: #e9e4ff;\n  padding: 4px 8px;\n  border-radius: 999px;\n}\n.modulSec220[data-sec-id=\"hati-hati\"] .modulSecTag220 {\n  background: #fde9c6;\n  color: #824d00;\n}\n.modulSec220 p {\n  margin: 0;\n  font: 600 14.5px/1.55 var(--f-ui, Nunito, sans-serif);\n  color: #2f2a59;\n}\n.modulSec220 ul {\n  margin: 2px 0 0;\n  padding-left: 19px;\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  font: 600 14px/1.48 var(--f-ui, Nunito, sans-serif);\n  color: #302b5c;\n}\n.modulFormulas220 {\n  display: grid;\n  gap: 8px;\n  margin-top: 4px;\n}\n.modulFormula220 {\n  background: #fff;\n  border: 1px solid #d9d3fa;\n  border-left: 4px solid var(--violet, #5840d6);\n  border-radius: 12px;\n  padding: 9px 12px;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.modulFormula220 small {\n  font: 800 11.5px/1.2 var(--f-ui, Nunito, sans-serif);\n  color: var(--violet, #5840d6);\n  text-transform: uppercase;\n  letter-spacing: 0.03em;\n}\n.modulFormula220 code {\n  font: 800 14px/1.4 var(--f-ui, Nunito, sans-serif);\n  color: var(--ink, #241e54);\n  background: none;\n  padding: 0;\n  overflow-wrap: anywhere;\n}\n.modulAnalog220 {\n  background: #fff;\n  border: 1.5px dashed #b9aef2;\n  border-radius: 14px;\n  padding: 12px 14px;\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n  margin-top: 4px;\n}\n.modulAnalog220 .aLabel220 {\n  font: 800 12px/1.2 var(--f-ui, Nunito, sans-serif);\n  color: var(--violet, #5840d6);\n}\n.modulAnalog220 .aQ220 {\n  font: 800 14.5px/1.45 var(--f-ui, Nunito, sans-serif);\n  color: var(--ink, #241e54);\n}\n.modulAnalog220 ol {\n  margin: 0;\n  padding-left: 19px;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  font: 600 13.8px/1.45 var(--f-ui, Nunito, sans-serif);\n  color: #343060;\n}\n.modulAnalog220 .aRes220 {\n  background: #e9f8f2;\n  color: #0f5c43;\n  border-radius: 10px;\n  padding: 8px 10px;\n  font: 800 13.8px/1.4 var(--f-ui, Nunito, sans-serif);\n}\n.modulQuick220 {\n  background: linear-gradient(135deg, #f3f0ff, #fff9e6);\n  border: 1px solid #dfd8fb;\n  border-radius: 18px;\n  padding: 14px 16px;\n}\n.modulQuick220 h3 {\n  margin: 0 0 8px;\n  font: 700 15.5px/1.25 var(--f-d, Fredoka, sans-serif);\n  color: var(--ink, #241e54);\n  display: flex;\n  align-items: center;\n  gap: 7px;\n}\n.modulQuick220 ul {\n  margin: 0;\n  padding-left: 18px;\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  font: 700 14px/1.45 var(--f-ui, Nunito, sans-serif);\n  color: var(--ink, #241e54);\n}\n/* Sub-tab pemilih pecahan modul pada Tab Ringkasan lesson() */\n.modulSubTabs220 {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 7px;\n  margin-bottom: 12px;\n}\n.modulSubTab220 {\n  appearance: none;\n  border: 1.5px solid #d4cff4;\n  background: #f6f4ff;\n  color: var(--ink, #241e54);\n  border-radius: 14px;\n  padding: 7px 12px;\n  font: 800 13px/1.25 var(--f-ui, Nunito, sans-serif);\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;\n}\n.modulSubTab220:hover {\n  background: #ebe6ff;\n  border-color: #b7adf2;\n}\n.modulSubTab220[aria-pressed=\"true\"] {\n  background: var(--violet, #5840d6);\n  border-color: var(--violet, #5840d6);\n  color: #ffffff;\n}\n.modulSubTab220:focus-visible {\n  outline: 3px solid #4bcfff;\n  outline-offset: 2px;\n}\n\n/* Visual Hero Illustration, Garuda Terpadu, Poster Komik & Diagram SVG */\n.modulVisualStack220 {\n  flex: none;\n  width: 100%;\n  max-width: 100%;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n.modulHero220 {\n  flex: none;\n  width: 100%;\n  max-width: 100%;\n  box-sizing: border-box;\n  container-type: inline-size;\n  border-radius: 18px;\n  border: 1.5px solid #dcd5fa;\n  background: linear-gradient(160deg, #ffffff 0%, #f5f2ff 100%);\n  padding: 13px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  overflow: hidden;\n  box-shadow: 0 6px 20px rgba(36, 30, 84, 0.06);\n}\n.modulHeroHead220 {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px 9px;\n  min-width: 0;\n}\n.modulHeroBadge220 {\n  display: inline-flex;\n  align-items: center;\n  padding: 3px 9px;\n  border-radius: 999px;\n  background: #4b35c4;\n  color: #ffffff;\n  font: 800 11.5px/1.2 var(--f-ui, Nunito, sans-serif);\n  letter-spacing: 0.01em;\n  white-space: nowrap;\n}\n.modulHeroTitle220 {\n  font: 700 15.5px/1.25 var(--f-d, Fredoka, sans-serif);\n  color: var(--ink, #241e54);\n  overflow-wrap: anywhere;\n}\n.modulHeroMedia220 {\n  width: 100%;\n  max-width: 100%;\n  border-radius: 14px;\n  overflow: hidden;\n  background: #ffffff;\n  border: 1px solid #e6e1fa;\n}\n.modulHeroPoster220 {\n  display: block;\n  width: 100%;\n  max-width: 100%;\n  height: auto;\n  border-radius: 14px;\n}\n.modulHeroCaption220 {\n  margin: 0;\n  font: 700 12.8px/1.42 var(--f-ui, Nunito, sans-serif);\n  color: #423c73;\n  text-align: center;\n}\n\n/* Grid label bernomor untuk poster komik 0-teks */\n.modulHeroPanels220 {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 8px;\n  width: 100%;\n}\n.modulHeroPanels220[data-cols=\"3\"] {\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n}\n@container (min-width: 440px) {\n  .modulHeroPanels220[data-cols=\"3\"] {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n  }\n}\n@container (max-width: 280px) {\n  .modulHeroPanels220,\n  .modulHeroPanels220[data-cols=\"3\"] {\n    grid-template-columns: 1fr;\n  }\n}\n.modulPanelItem220 {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding: 8px 9px;\n  border-radius: 12px;\n  background: #ffffff;\n  border: 1px solid #e2dcf9;\n  min-width: 0;\n  box-sizing: border-box;\n}\n.modulPanelNum220 {\n  flex: none;\n  width: 22px;\n  height: 22px;\n  border-radius: 999px;\n  background: #5840d6;\n  color: #ffffff;\n  font: 900 12px/22px var(--f-ui, Nunito, sans-serif);\n  text-align: center;\n  margin-top: 1px;\n}\n.modulPanelTxt220 {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n}\n.modulPanelTxt220 b {\n  font: 800 12.8px/1.25 var(--f-ui, Nunito, sans-serif);\n  color: #1f194d;\n  overflow-wrap: anywhere;\n}\n.modulPanelTxt220 small {\n  font: 600 11.8px/1.35 var(--f-ui, Nunito, sans-serif);\n  color: #4a4475;\n  overflow-wrap: anywhere;\n}\n\n/* Infografis Terpadu Garuda Pancasila (UU No. 24 Tahun 2009) */\n.modulGarudaCard220 {\n  background: linear-gradient(160deg, #fffdf4 0%, #fff7dc 48%, #f5f2ff 100%);\n  border-color: #e9c96b;\n}\n.modulGarudaCard220 .modulHeroBadge220 {\n  background: #9a5b00;\n}\n.modulGarudaStage220 {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 10px;\n  align-items: center;\n}\n.modulGarudaCenter220 {\n  order: -1;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 6px;\n  padding: 10px 12px;\n  border-radius: 16px;\n  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #fff9e6 78%);\n  border: 1.5px solid #edd387;\n}\n.modulGarudaImg220 {\n  display: block;\n  width: min(176px, 58%);\n  max-width: 100%;\n  height: auto;\n  object-fit: contain;\n}\n.modulGarudaDate220 {\n  display: inline-block;\n  padding: 3px 10px;\n  border-radius: 999px;\n  background: #241e54;\n  color: #ffdf62;\n  font: 800 11.8px/1.2 var(--f-ui, Nunito, sans-serif);\n}\n.modulGarudaCol220 {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 8px;\n}\n.modulGarudaCallout220 {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 10px;\n  border-radius: 12px;\n  background: #ffffff;\n  border: 1.5px solid #e1daf8;\n  min-width: 0;\n}\n.modulGarudaCallout220[data-tone=\"amber\"] { border-color: #ebc662; background: #fffcf0; }\n.modulGarudaCallout220[data-tone=\"emerald\"] { border-color: #9ed9c2; background: #f2fbf7; }\n.modulGarudaCallout220[data-tone=\"violet\"] { border-color: #c9bef6; background: #f8f6ff; }\n.modulGarudaCallout220[data-tone=\"rose\"] { border-color: #f1b3b3; background: #fff6f6; }\n.modulGarudaCallout220 .gNum220 {\n  flex: none;\n  min-width: 34px;\n  height: 34px;\n  border-radius: 10px;\n  display: grid;\n  place-items: center;\n  font: 900 15px/1 var(--f-d, Fredoka, sans-serif);\n  color: #ffffff;\n  background: #4b35c4;\n}\n.modulGarudaCallout220[data-tone=\"amber\"] .gNum220 { background: #a86400; }\n.modulGarudaCallout220[data-tone=\"emerald\"] .gNum220 { background: #146c51; }\n.modulGarudaCallout220[data-tone=\"rose\"] .gNum220 { background: #b82b2b; }\n.modulGarudaCallout220 .gCopy220 {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n}\n.modulGarudaCallout220 .gCopy220 b {\n  font: 800 12.5px/1.2 var(--f-ui, Nunito, sans-serif);\n  color: #1f194d;\n  overflow-wrap: anywhere;\n}\n.modulGarudaCallout220 .gCopy220 small {\n  font: 700 11.4px/1.25 var(--f-ui, Nunito, sans-serif);\n  color: #4d4774;\n  overflow-wrap: anywhere;\n}\n@container (min-width: 500px) {\n  .modulGarudaStage220 {\n    grid-template-columns: minmax(0, 1fr) minmax(150px, 188px) minmax(0, 1fr);\n    gap: 10px;\n  }\n  .modulGarudaCenter220 {\n    order: 0;\n  }\n  .modulGarudaImg220 {\n    width: 100%;\n    max-width: 152px;\n  }\n  .modulGarudaCol220 {\n    grid-template-columns: 1fr;\n  }\n}\n@container (max-width: 280px) {\n  .modulGarudaCol220 {\n    grid-template-columns: 1fr;\n  }\n}\n.modulGarudaPerisai220 {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 9px 10px;\n  border-radius: 12px;\n  background: rgba(255, 255, 255, 0.9);\n  border: 1px solid #e7dfba;\n}\n.modulGarudaPerisaiHead220 {\n  font: 800 12px/1.2 var(--f-ui, Nunito, sans-serif);\n  color: #6b4400;\n}\n.modulGarudaPerisaiList220 {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.modulGarudaChip220 {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 4px;\n  padding: 4px 8px;\n  border-radius: 999px;\n  background: #f4f1ff;\n  border: 1px solid #dad2f8;\n  font: 700 11.8px/1.25 var(--f-ui, Nunito, sans-serif);\n  color: #241e54;\n}\n.modulGarudaChip220 small {\n  color: #4b35c4;\n  font-weight: 700;\n}\n.modulGarudaMotto220 {\n  padding: 8px 11px;\n  border-radius: 11px;\n  background: #241e54;\n  color: #ffffff;\n  font: 700 12.2px/1.38 var(--f-ui, Nunito, sans-serif);\n  text-align: center;\n}\n.modulGarudaMotto220 strong {\n  color: #ffdf62;\n}\n\n/* Banner Kompak Tier 1 Reuse (0 KB aset tambahan — maskot Koko & Lab) */\n.modulBannerCard220 {\n  flex-direction: row;\n  align-items: center;\n  gap: 12px;\n  padding: 11px 13px;\n}\n.modulBannerCard220[data-tone=\"violet\"] {\n  background: linear-gradient(135deg, #f4f1ff 0%, #e9e4ff 100%);\n  border-color: #cfc5f8;\n}\n.modulBannerCard220[data-tone=\"emerald\"] {\n  background: linear-gradient(135deg, #eefbf5 0%, #ddf4ea 100%);\n  border-color: #a8dec7;\n}\n.modulBannerCard220[data-tone=\"emerald\"] .modulHeroBadge220 { background: #146c51; }\n.modulBannerCard220[data-tone=\"amber\"] {\n  background: linear-gradient(135deg, #fffbee 0%, #fff0c7 100%);\n  border-color: #ebd07f;\n}\n.modulBannerCard220[data-tone=\"amber\"] .modulHeroBadge220 { background: #9a5b00; }\n.modulBannerCard220[data-tone=\"sky\"] {\n  background: linear-gradient(135deg, #eff8ff 0%, #dceeff 100%);\n  border-color: #a9d2f7;\n}\n.modulBannerCard220[data-tone=\"sky\"] .modulHeroBadge220 { background: #0f5f9c; }\n.modulBannerCard220[data-tone=\"rose\"] {\n  background: linear-gradient(135deg, #fff3f5 0%, #fde4e9 100%);\n  border-color: #f1bcc6;\n}\n.modulBannerCard220[data-tone=\"rose\"] .modulHeroBadge220 { background: #b42346; }\n.modulBannerArt220 {\n  flex: none;\n  width: 82px;\n  height: 82px;\n  border-radius: 14px;\n  background: rgba(255, 255, 255, 0.88);\n  border: 1px solid rgba(75, 53, 196, 0.14);\n  display: grid;\n  place-items: center;\n  padding: 5px;\n  box-sizing: border-box;\n  overflow: hidden;\n}\n.modulBannerImg220 {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n}\n.modulBannerCopy220 {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 4px;\n  min-width: 0;\n  flex: 1 1 auto;\n}\n.modulBannerDesc220 {\n  margin: 0;\n  font: 700 12.6px/1.38 var(--f-ui, Nunito, sans-serif);\n  color: #3a3466;\n  overflow-wrap: anywhere;\n}\n@container (max-width: 310px) {\n  .modulBannerCard220 {\n    gap: 9px;\n    padding: 9px 10px;\n  }\n  .modulBannerArt220 {\n    width: 64px;\n    height: 64px;\n  }\n}\n\n/* Visual SVG informatif di dalam modul & section */\n.modulVisual220 {\n  flex: none;\n  width: 100%;\n  margin: 4px 0;\n  padding: 12px;\n  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);\n  border: 1.5px solid #dfd9fa;\n  border-radius: 16px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 8px;\n  overflow: hidden;\n  max-width: 100%;\n  box-sizing: border-box;\n}\n.modulVisualSvg220 {\n  width: 100%;\n  max-width: 100%;\n  height: auto;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-width: 0;\n}\n.modulVisual220 svg {\n  display: block;\n  width: 100%;\n  max-width: 100%;\n  height: auto;\n  border-radius: 12px;\n}\n.modulVisualImgBox220 {\n  margin: 0;\n  padding: 10px 12px 6px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  background: #ffffff;\n  border: 1px solid #e5e0fa;\n  border-radius: 12px;\n}\n.modulVisualImg220 {\n  display: block;\n  max-width: min(220px, 60%);\n  height: auto;\n  object-fit: contain;\n}\n.modulVisual220 figcaption {\n  font: 700 12.8px/1.4 var(--f-ui, Nunito, sans-serif);\n  color: #423c73;\n  text-align: center;\n  max-width: 60ch;\n}\n\n/* Tabel perbandingan responsif (horizontal scroll rapi + gradasi) */\n.modulTableWrap220 {\n  position: relative;\n  width: 100%;\n  max-width: 100%;\n  overflow-x: auto;\n  -webkit-overflow-scrolling: touch;\n  border: 1.5px solid #dcd6f7;\n  border-radius: 14px;\n  background: #ffffff;\n  margin-top: 4px;\n}\n.modulTable220 {\n  width: 100%;\n  min-width: 260px;\n  border-collapse: collapse;\n  font: 600 13.5px/1.42 var(--f-ui, Nunito, sans-serif);\n  color: var(--ink, #241e54);\n}\n.modulTable220 thead th {\n  background: #ece8ff;\n  color: #241e54;\n  font-weight: 800;\n  text-align: left;\n  padding: 9px 11px;\n  border-bottom: 1.5px solid #d5cdf6;\n  white-space: nowrap;\n}\n.modulTable220 tbody td {\n  padding: 8px 11px;\n  border-bottom: 1px solid #ece9fa;\n  vertical-align: top;\n  overflow-wrap: break-word;\n}\n.modulTable220 tbody tr:nth-child(even) td {\n  background: #faf9ff;\n}\n.modulTable220 tbody tr:last-child td {\n  border-bottom: 0;\n}\n.modulActions220 {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  align-items: center;\n  margin-top: 4px;\n}\n\n/* === 3. Floating Window #modulDrawer220 (Center Floating Modal default/HP · Split-View Samping Desktop ≥ 800px saat Bantuan soal) === */\n#modulBackdrop220 {\n  position: fixed;\n  inset: 0;\n  background: rgba(11, 9, 56, 0.6);\n  -webkit-backdrop-filter: blur(5px);\n  backdrop-filter: blur(5px);\n  z-index: 68;\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 0.2s ease;\n}\n#modulBackdrop220.isOpen220 {\n  opacity: 1;\n  pointer-events: auto;\n}\ndialog#modulDrawer220 {\n  position: fixed;\n  inset: 0;\n  margin: auto;\n  padding: 0;\n  border: 1.5px solid #d9d4f7;\n  background: #ffffff;\n  color: var(--ink, #241e54);\n  z-index: 70;\n  display: none;\n  flex-direction: column;\n  overflow: hidden;\n  box-shadow: 0 18px 72px rgba(7, 6, 53, 0.36);\n  width: min(94vw, 720px);\n  max-width: calc(100vw - 20px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));\n  height: auto;\n  max-height: min(86vh, 86dvh, calc(100dvh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));\n  border-radius: 26px;\n  transform: translateY(12px) scale(0.98);\n  opacity: 0;\n  transition: transform 0.22s var(--ease, ease), opacity 0.22s ease;\n  box-sizing: border-box;\n}\ndialog#modulDrawer220[open] {\n  display: flex;\n  transform: translateY(0) scale(1);\n  opacity: 1;\n}\n.modulDrawerHead220 {\n  position: sticky;\n  top: 0;\n  z-index: 4;\n  flex: none;\n  background: linear-gradient(180deg, #ffffff 88%, rgba(255, 255, 255, 0.96));\n  border-bottom: 1px solid var(--edge, #dedff4);\n  padding: max(12px, env(safe-area-inset-top, 0px)) 16px 11px;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.modulDrawerBar220 {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  flex-wrap: nowrap;\n}\n.modulDrawerLeft220 {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n.modulDrawerRight220 {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  flex: none;\n}\n.modulBackSecBtn220 {\n  appearance: none;\n  border: 1px solid #d8d3f6;\n  background: #f4f1ff;\n  color: var(--violet, #5840d6);\n  border-radius: 999px;\n  padding: 6px 11px;\n  font: 800 12.5px/1.1 var(--f-ui, Nunito, sans-serif);\n  cursor: pointer;\n  white-space: nowrap;\n}\n.modulBackSecBtn220:hover {\n  background: #e6e0ff;\n}\n.modulLayoutBtn220 {\n  display: none;\n  appearance: none;\n  border: 1px solid #d8d3f6;\n  background: #f6f4ff;\n  color: #3a2b96;\n  border-radius: 999px;\n  min-height: 36px;\n  padding: 6px 11px;\n  font: 800 12.5px/1 var(--f-ui, Nunito, sans-serif);\n  cursor: pointer;\n  align-items: center;\n  gap: 5px;\n  white-space: nowrap;\n  flex: none;\n  transition: background 0.16s ease, border-color 0.16s ease;\n}\n.modulLayoutBtn220:hover {\n  background: #e8e2ff;\n  border-color: #bfb3f4;\n}\n.modulCloseBtn220 {\n  appearance: none;\n  border: 1px solid #dedaf5;\n  background: #f7f6ff;\n  color: var(--ink, #241e54);\n  border-radius: 999px;\n  min-height: 36px;\n  padding: 6px 13px;\n  font: 800 13px/1 var(--f-ui, Nunito, sans-serif);\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  flex: none;\n}\n.modulCloseBtn220:hover {\n  background: #ebe7ff;\n}\n.modulCloseBtn220:focus-visible,\n.modulBackSecBtn220:focus-visible,\n.modulLayoutBtn220:focus-visible {\n  outline: 3px solid #4bcfff;\n  outline-offset: 2px;\n}\n.modulDrawerTitle220 {\n  margin: 0;\n  font: 700 17.5px/1.25 var(--f-d, Fredoka, sans-serif);\n  color: var(--ink, #241e54);\n  overflow-wrap: anywhere;\n}\n.modulDrawerBody220 {\n  position: relative;\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow-y: auto;\n  overflow-x: hidden;\n  padding: 12px 16px calc(18px + env(safe-area-inset-bottom, 0px));\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  overscroll-behavior: contain;\n}\n.modulContextNote220 {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  background: #f2f0ff;\n  border: 1px solid #ddd6fb;\n  border-radius: 14px;\n  padding: 9px 11px;\n  font: 700 13px/1.38 var(--f-ui, Nunito, sans-serif);\n  color: #3a307a;\n}\n\n/* Layar lanskap pendek (HP lanskap < 520px tinggi): tetap utuh tanpa clipping header/footer */\n@media (max-height: 520px) {\n  dialog#modulDrawer220 {\n    max-height: min(92dvh, calc(100dvh - 14px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));\n    border-radius: 20px;\n  }\n  .modulDrawerHead220 {\n    padding: 8px 14px 8px;\n    gap: 5px;\n  }\n  .modulDrawerTitle220 {\n    font-size: 15.5px;\n  }\n  .modulDrawerBody220 {\n    padding: 10px 14px calc(14px + env(safe-area-inset-bottom, 0px));\n  }\n}\n\n/* Desktop & Layar Lebar (≥ 800px): tombol pilih Tengah/Samping aktif; mode Samping jadi split-view berdampingan dengan soal */\n@media (min-width: 800px) {\n  .modulLayoutBtn220 {\n    display: inline-flex;\n  }\n  #modulBackdrop220.isSide220 {\n    display: none;\n  }\n  dialog#modulDrawer220[data-layout=\"side\"] {\n    inset: 12px 12px 12px auto;\n    margin: 0;\n    width: min(440px, 44vw);\n    max-width: calc(100vw - 24px);\n    height: calc(100vh - 24px);\n    height: calc(100dvh - 24px);\n    max-height: calc(100dvh - 24px);\n    border-radius: 22px;\n    box-shadow: -8px 12px 36px rgba(24, 17, 72, 0.22);\n    transform: translateX(18px);\n  }\n  dialog#modulDrawer220[data-layout=\"side\"][open] {\n    transform: translateX(0);\n  }\n  body.modulDrawerOpen220.modulDrawerSide220 main#app {\n    padding-right: min(452px, calc(44vw + 12px));\n    transition: padding-right 0.22s ease;\n  }\n}\n\n/* Kurangi gerakan */\n@media (prefers-reduced-motion: reduce) {\n  .modulItemBtn220,\n  .modulChip220,\n  .modulSec220,\n  .modulLayoutBtn220,\n  #modulBackdrop220,\n  dialog#modulDrawer220 {\n    transition: none !important;\n    animation: none !important;\n  }\n}\nhtml.still .modulItemBtn220,\nhtml.still .modulChip220,\nhtml.still .modulSec220,\nhtml.still .modulLayoutBtn220,\nhtml.still #modulBackdrop220,\nhtml.still dialog#modulDrawer220 {\n  transition: none !important;\n  animation: none !important;\n}\n\n/* Cetak Ringkasan Modul A4 bersih */\n#modulPrintSheet220 {\n  display: none;\n}\n@media print {\n  #modulBackdrop220,\n  dialog#modulDrawer220,\n  .modulKelasSec220 {\n    display: none !important;\n  }\n  body.modulPrintActive220 > *:not(#modulPrintSheet220) {\n    display: none !important;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 {\n    display: block !important;\n    padding: 0;\n    color: #111;\n    font: 500 12pt/1.5 Nunito, system-ui, sans-serif;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 h1 {\n    font-size: 16pt;\n    margin: 0 0 6pt;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 .modulSec220,\n  body.modulPrintActive220 #modulPrintSheet220 .modulQuick220,\n  body.modulPrintActive220 #modulPrintSheet220 .modulVisual220,\n  body.modulPrintActive220 #modulPrintSheet220 .modulHero220 {\n    break-inside: avoid;\n    border: 1px solid #bbb;\n    background: #fff;\n    margin-bottom: 10pt;\n    padding: 9pt 11pt;\n    box-shadow: none;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 .modulHeroPoster220 {\n    max-height: 260px;\n    width: auto;\n    max-width: 100%;\n    margin: 0 auto;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 .modulGarudaMotto220,\n  body.modulPrintActive220 #modulPrintSheet220 .modulGarudaDate220,\n  body.modulPrintActive220 #modulPrintSheet220 .modulHeroBadge220,\n  body.modulPrintActive220 #modulPrintSheet220 .modulPanelNum220 {\n    -webkit-print-color-adjust: exact;\n    print-color-adjust: exact;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 .modulVisual220 svg {\n    max-height: 220px;\n    width: auto;\n    max-width: 100%;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 .modulTableWrap220 {\n    overflow: visible;\n    border: 1px solid #bbb;\n    break-inside: avoid;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 .modulTable220 th {\n    background: #ece8ff !important;\n    -webkit-print-color-adjust: exact;\n    print-color-adjust: exact;\n  }\n}\n";
+const voiceFiles200={"cerita-arsitek-0.m4a":"cerita-arsitek-0.m4a","cerita-arsitek-6.m4a":"cerita-arsitek-6.m4a","cerita-bajak-0.m4a":"cerita-bajak-0.m4a","cerita-bajak-6.m4a":"cerita-bajak-6.m4a","cerita-detektif-0.m4a":"cerita-detektif-0.m4a","cerita-detektif-6.m4a":"cerita-detektif-6.m4a","cerita-dokter-0.m4a":"cerita-dokter-0.m4a","cerita-dokter-6.m4a":"cerita-dokter-6.m4a","cerita-es-0.m4a":"cerita-es-0.m4a","cerita-es-6.m4a":"cerita-es-6.m4a","cerita-kerajaan-0.m4a":"cerita-kerajaan-0.m4a","cerita-kerajaan-6.m4a":"cerita-kerajaan-6.m4a","cerita-koki-0.m4a":"cerita-koki-0.m4a","cerita-koki-6.m4a":"cerita-koki-6.m4a","cerita-laboratorium-0.m4a":"cerita-laboratorium-0.m4a","cerita-laboratorium-6.m4a":"cerita-laboratorium-6.m4a","cerita-laut-0.m4a":"cerita-laut-0.m4a","cerita-laut-6.m4a":"cerita-laut-6.m4a","cerita-nusantara-0.m4a":"cerita-nusantara-0.m4a","cerita-nusantara-6.m4a":"cerita-nusantara-6.m4a","cerita-orbit-0.m4a":"cerita-orbit-0.m4a","cerita-orbit-6.m4a":"cerita-orbit-6.m4a","cerita-pertanian-0.m4a":"cerita-pertanian-0.m4a","cerita-pertanian-6.m4a":"cerita-pertanian-6.m4a","cerita-prasejarah-0.m4a":"cerita-prasejarah-0.m4a","cerita-prasejarah-6.m4a":"cerita-prasejarah-6.m4a","cerita-rimba-0.m4a":"cerita-rimba-0.m4a","cerita-rimba-6.m4a":"cerita-rimba-6.m4a","cerita-robotika-0.m4a":"cerita-robotika-0.m4a","cerita-robotika-6.m4a":"cerita-robotika-6.m4a","cerita-surya-0.m4a":"cerita-surya-0.m4a","cerita-surya-6.m4a":"cerita-surya-6.m4a","cerita-transportasi-0.m4a":"cerita-transportasi-0.m4a","cerita-transportasi-6.m4a":"cerita-transportasi-6.m4a","pal-arsitek-1.m4a":"pal-arsitek-1.m4a","pal-arsitek-2.m4a":"pal-arsitek-2.m4a","pal-bajak-1.m4a":"pal-bajak-1.m4a","pal-bajak-2.m4a":"pal-bajak-2.m4a","pal-detektif-1.m4a":"pal-detektif-1.m4a","pal-detektif-2.m4a":"pal-detektif-2.m4a","pal-dokter-1.m4a":"pal-dokter-1.m4a","pal-dokter-2.m4a":"pal-dokter-2.m4a","pal-es-1.m4a":"pal-es-1.m4a","pal-es-2.m4a":"pal-es-2.m4a","pal-kerajaan-1.m4a":"pal-kerajaan-1.m4a","pal-kerajaan-2.m4a":"pal-kerajaan-2.m4a","pal-koki-1.m4a":"pal-koki-1.m4a","pal-koki-2.m4a":"pal-koki-2.m4a","pal-laboratorium-1.m4a":"pal-laboratorium-1.m4a","pal-laboratorium-2.m4a":"pal-laboratorium-2.m4a","pal-laut-1.m4a":"pal-laut-1.m4a","pal-laut-2.m4a":"pal-laut-2.m4a","pal-nusantara-1.m4a":"pal-nusantara-1.m4a","pal-nusantara-2.m4a":"pal-nusantara-2.m4a","pal-orbit-1.m4a":"pal-orbit-1.m4a","pal-orbit-2.m4a":"pal-orbit-2.m4a","pal-pertanian-1.m4a":"pal-pertanian-1.m4a","pal-pertanian-2.m4a":"pal-pertanian-2.m4a","pal-prasejarah-1.m4a":"pal-prasejarah-1.m4a","pal-prasejarah-2.m4a":"pal-prasejarah-2.m4a","pal-rimba-1.m4a":"pal-rimba-1.m4a","pal-rimba-2.m4a":"pal-rimba-2.m4a","pal-robotika-1.m4a":"pal-robotika-1.m4a","pal-robotika-2.m4a":"pal-robotika-2.m4a","pal-surya-1.m4a":"pal-surya-1.m4a","pal-surya-2.m4a":"pal-surya-2.m4a","pal-transportasi-1.m4a":"pal-transportasi-1.m4a","pal-transportasi-2.m4a":"pal-transportasi-2.m4a","suara-bintang-v2.m4a":"suara-bintang-v2.m4a","suara-coba-1.m4a":"suara-coba-1.m4a","suara-coba-2.m4a":"suara-coba-2.m4a","suara-kostum-v2.m4a":"suara-kostum-v2.m4a","suara-load-1.m4a":"suara-load-1.m4a","suara-load-2.m4a":"suara-load-2.m4a","suara-load-3.m4a":"suara-load-3.m4a","suara-modul-1.m4a":"suara-modul-1.m4a","suara-modul-2.m4a":"suara-modul-2.m4a","suara-modul-3.m4a":"suara-modul-3.m4a","suara-peta-1.m4a":"suara-peta-1.m4a","suara-peta-2.m4a":"suara-peta-2.m4a","suara-peta-3.m4a":"suara-peta-3.m4a","suara-peta-4.m4a":"suara-peta-4.m4a","suara-peta-5.m4a":"suara-peta-5.m4a","suara-peta-6.m4a":"suara-peta-6.m4a","suara-peta-7.m4a":"suara-peta-7.m4a","suara-peta-8.m4a":"suara-peta-8.m4a","suara-tepat-1.m4a":"suara-tepat-1.m4a","suara-tepat-2.m4a":"suara-tepat-2.m4a","suara-uji.m4a":"suara-uji.m4a"};
+const MODUL_CSS_220 = "/* Bintang Kelas v2.2.0 — Modul Belajar Mandiri & Floating Drawer (#modulDrawer220) */\n/* Diinjeksi melalui <style id=\"modulStyles220\"> dari web/js/modulUi220.js tanpa menyentuh web/styles.css */\n\n/* === 1. Daftar Modul Belajar pada #/kelas/:n === */\n.modulKelasSec220 {\n  margin-top: 22px;\n}\n.modulKelasHead220 {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 8px 14px;\n  margin-bottom: 12px;\n}\n.modulKelasHead220 h2 {\n  margin: 0;\n  font: 700 clamp(20px, 3vw, 24px)/1.2 var(--f-d, Fredoka, sans-serif);\n  color: var(--ink, #241e54);\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.modulKelasHead220 p {\n  margin: 0;\n  font-size: 14px;\n  color: var(--ink-muted, #565780);\n}\n.modulGrid220 {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));\n  gap: 14px;\n}\n.modulMapelCard220 {\n  background: #fff;\n  border: 1px solid var(--edge, #dedff4);\n  border-radius: 22px;\n  padding: 16px;\n  box-shadow: 0 8px 22px rgba(36, 30, 84, 0.06);\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  min-width: 0;\n}\n.modulMapelTitle220 {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  margin: 0;\n  font: 700 17px/1.25 var(--f-d, Fredoka, sans-serif);\n  color: var(--ink, #241e54);\n}\n.modulMapelTitle220 .mLeft220 {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n.modulMapelCount220 {\n  flex: none;\n  font: 800 12px/1 var(--f-ui, Nunito, sans-serif);\n  color: var(--violet, #5840d6);\n  background: var(--soft, #eceaff);\n  padding: 5px 10px;\n  border-radius: 999px;\n}\n.modulList220 {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: 290px;\n  overflow-y: auto;\n  padding-right: 2px;\n}\n.modulItemBtn220 {\n  appearance: none;\n  width: 100%;\n  text-align: left;\n  background: #f8f7ff;\n  border: 1px solid #e4e2f7;\n  border-radius: 14px;\n  padding: 10px 12px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  cursor: pointer;\n  color: var(--ink, #241e54);\n  font: 700 14px/1.35 var(--f-ui, Nunito, sans-serif);\n  transition: background 0.16s var(--ease, ease), border-color 0.16s var(--ease, ease), transform 0.16s var(--ease, ease);\n}\n.modulItemBtn220:hover {\n  background: #efecff;\n  border-color: #c5bcf7;\n  transform: translateY(-1px);\n}\n.modulItemBtn220:focus-visible {\n  outline: 3px solid #4bcfff;\n  outline-offset: 2px;\n}\n.modulItemMeta220 {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n.modulItemMeta220 b {\n  font-weight: 800;\n  color: var(--ink, #241e54);\n  overflow-wrap: anywhere;\n}\n.modulItemMeta220 small {\n  font: 700 12px/1.25 var(--f-ui, Nunito, sans-serif);\n  color: var(--ink-muted, #565780);\n  display: inline-flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n.modulLabTag220 {\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  background: #e6f7f1;\n  color: #12654b;\n  padding: 2px 7px;\n  border-radius: 999px;\n  font-size: 11px;\n  font-weight: 800;\n}\n\n/* === 2. Konten Modul & Tab Ringkasan lesson() === */\n.modulWrap220 {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  min-width: 0;\n}\n.modulTopMeta220 {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n}\n.modulPill220 {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  padding: 4px 10px;\n  border-radius: 999px;\n  font: 800 12px/1.2 var(--f-ui, Nunito, sans-serif);\n  background: var(--soft, #eceaff);\n  color: var(--violet, #5840d6);\n}\n.modulPill220.dur {\n  background: #fff5d6;\n  color: #7c5200;\n}\n.modulChips220 {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 7px;\n}\n.modulChip220 {\n  appearance: none;\n  border: 1px solid #d8d4f4;\n  background: #fff;\n  color: var(--ink, #241e54);\n  border-radius: 999px;\n  padding: 6px 12px;\n  font: 800 13px/1.2 var(--f-ui, Nunito, sans-serif);\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;\n}\n.modulChip220:hover,\n.modulChip220[aria-current=\"true\"] {\n  background: var(--violet, #5840d6);\n  border-color: var(--violet, #5840d6);\n  color: #fff;\n}\n.modulChip220:focus-visible {\n  outline: 3px solid #4bcfff;\n  outline-offset: 2px;\n}\n.modulSec220 {\n  background: #faf9ff;\n  border: 1.5px solid #e4e2f7;\n  border-radius: 18px;\n  padding: 14px 16px;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  scroll-margin-top: 16px;\n  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;\n}\n.modulSec220[data-sec-id=\"hati-hati\"] {\n  background: #fffaf2;\n  border-color: #f4ddb5;\n}\n.modulSec220.isHighlight220 {\n  border-color: var(--violet, #5840d6);\n  background: #f2efff;\n  box-shadow: 0 0 0 3px rgba(88, 64, 214, 0.18);\n}\n.modulSecHead220 {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  flex-wrap: wrap;\n}\n.modulSec220 h3 {\n  margin: 0;\n  font: 700 16px/1.3 var(--f-d, Fredoka, sans-serif);\n  color: var(--ink, #241e54);\n  display: flex;\n  align-items: center;\n  gap: 7px;\n}\n.modulSecTag220 {\n  font: 800 11px/1 var(--f-ui, Nunito, sans-serif);\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n  color: var(--violet, #5840d6);\n  background: #e9e4ff;\n  padding: 4px 8px;\n  border-radius: 999px;\n}\n.modulSec220[data-sec-id=\"hati-hati\"] .modulSecTag220 {\n  background: #fde9c6;\n  color: #824d00;\n}\n.modulSec220 p {\n  margin: 0;\n  font: 600 14.5px/1.55 var(--f-ui, Nunito, sans-serif);\n  color: #2f2a59;\n}\n.modulSec220 ul {\n  margin: 2px 0 0;\n  padding-left: 19px;\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  font: 600 14px/1.48 var(--f-ui, Nunito, sans-serif);\n  color: #302b5c;\n}\n.modulFormulas220 {\n  display: grid;\n  gap: 8px;\n  margin-top: 4px;\n}\n.modulFormula220 {\n  background: #fff;\n  border: 1px solid #d9d3fa;\n  border-left: 4px solid var(--violet, #5840d6);\n  border-radius: 12px;\n  padding: 9px 12px;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.modulFormula220 small {\n  font: 800 11.5px/1.2 var(--f-ui, Nunito, sans-serif);\n  color: var(--violet, #5840d6);\n  text-transform: uppercase;\n  letter-spacing: 0.03em;\n}\n.modulFormula220 code {\n  font: 800 14px/1.4 var(--f-ui, Nunito, sans-serif);\n  color: var(--ink, #241e54);\n  background: none;\n  padding: 0;\n  overflow-wrap: anywhere;\n}\n.modulAnalog220 {\n  background: #fff;\n  border: 1.5px dashed #b9aef2;\n  border-radius: 14px;\n  padding: 12px 14px;\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n  margin-top: 4px;\n}\n.modulAnalog220 .aLabel220 {\n  font: 800 12px/1.2 var(--f-ui, Nunito, sans-serif);\n  color: var(--violet, #5840d6);\n}\n.modulAnalog220 .aQ220 {\n  font: 800 14.5px/1.45 var(--f-ui, Nunito, sans-serif);\n  color: var(--ink, #241e54);\n}\n.modulAnalog220 ol {\n  margin: 0;\n  padding-left: 19px;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  font: 600 13.8px/1.45 var(--f-ui, Nunito, sans-serif);\n  color: #343060;\n}\n.modulAnalog220 .aRes220 {\n  background: #e9f8f2;\n  color: #0f5c43;\n  border-radius: 10px;\n  padding: 8px 10px;\n  font: 800 13.8px/1.4 var(--f-ui, Nunito, sans-serif);\n}\n.modulQuick220 {\n  background: linear-gradient(135deg, #f3f0ff, #fff9e6);\n  border: 1px solid #dfd8fb;\n  border-radius: 18px;\n  padding: 14px 16px;\n}\n.modulQuick220 h3 {\n  margin: 0 0 8px;\n  font: 700 15.5px/1.25 var(--f-d, Fredoka, sans-serif);\n  color: var(--ink, #241e54);\n  display: flex;\n  align-items: center;\n  gap: 7px;\n}\n.modulQuick220 ul {\n  margin: 0;\n  padding-left: 18px;\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  font: 700 14px/1.45 var(--f-ui, Nunito, sans-serif);\n  color: var(--ink, #241e54);\n}\n/* Sub-tab pemilih pecahan modul pada Tab Ringkasan lesson() */\n.modulSubTabs220 {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 7px;\n  margin-bottom: 12px;\n}\n.modulSubTab220 {\n  appearance: none;\n  border: 1.5px solid #d4cff4;\n  background: #f6f4ff;\n  color: var(--ink, #241e54);\n  border-radius: 14px;\n  padding: 7px 12px;\n  font: 800 13px/1.25 var(--f-ui, Nunito, sans-serif);\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;\n}\n.modulSubTab220:hover {\n  background: #ebe6ff;\n  border-color: #b7adf2;\n}\n.modulSubTab220[aria-pressed=\"true\"] {\n  background: var(--violet, #5840d6);\n  border-color: var(--violet, #5840d6);\n  color: #ffffff;\n}\n.modulSubTab220:focus-visible {\n  outline: 3px solid #4bcfff;\n  outline-offset: 2px;\n}\n\n/* Visual Hero Illustration, Garuda Terpadu, Poster Komik & Diagram SVG */\n.modulVisualStack220 {\n  flex: none;\n  width: 100%;\n  max-width: 100%;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n.modulHero220 {\n  flex: none;\n  width: 100%;\n  max-width: 100%;\n  box-sizing: border-box;\n  container-type: inline-size;\n  border-radius: 18px;\n  border: 1.5px solid #dcd5fa;\n  background: linear-gradient(160deg, #ffffff 0%, #f5f2ff 100%);\n  padding: 13px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  overflow: hidden;\n  box-shadow: 0 6px 20px rgba(36, 30, 84, 0.06);\n}\n.modulHeroHead220 {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px 9px;\n  min-width: 0;\n}\n.modulHeroBadge220 {\n  display: inline-flex;\n  align-items: center;\n  padding: 3px 9px;\n  border-radius: 999px;\n  background: #4b35c4;\n  color: #ffffff;\n  font: 800 11.5px/1.2 var(--f-ui, Nunito, sans-serif);\n  letter-spacing: 0.01em;\n  white-space: nowrap;\n}\n.modulHeroTitle220 {\n  font: 700 15.5px/1.25 var(--f-d, Fredoka, sans-serif);\n  color: var(--ink, #241e54);\n  overflow-wrap: anywhere;\n}\n.modulHeroMedia220 {\n  width: 100%;\n  max-width: 100%;\n  border-radius: 14px;\n  overflow: hidden;\n  background: #ffffff;\n  border: 1px solid #e6e1fa;\n}\n.modulHeroPoster220 {\n  display: block;\n  width: 100%;\n  max-width: 100%;\n  height: auto;\n  border-radius: 14px;\n}\n.modulHeroCaption220 {\n  margin: 0;\n  font: 700 12.8px/1.42 var(--f-ui, Nunito, sans-serif);\n  color: #423c73;\n  text-align: center;\n}\n\n/* Grid label bernomor untuk poster komik 0-teks */\n.modulHeroPanels220 {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 8px;\n  width: 100%;\n}\n.modulHeroPanels220[data-cols=\"3\"] {\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n}\n@container (min-width: 440px) {\n  .modulHeroPanels220[data-cols=\"3\"] {\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n  }\n}\n@container (max-width: 280px) {\n  .modulHeroPanels220,\n  .modulHeroPanels220[data-cols=\"3\"] {\n    grid-template-columns: 1fr;\n  }\n}\n.modulPanelItem220 {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding: 8px 9px;\n  border-radius: 12px;\n  background: #ffffff;\n  border: 1px solid #e2dcf9;\n  min-width: 0;\n  box-sizing: border-box;\n}\n.modulPanelNum220 {\n  flex: none;\n  width: 22px;\n  height: 22px;\n  border-radius: 999px;\n  background: #5840d6;\n  color: #ffffff;\n  font: 900 12px/22px var(--f-ui, Nunito, sans-serif);\n  text-align: center;\n  margin-top: 1px;\n}\n.modulPanelTxt220 {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n}\n.modulPanelTxt220 b {\n  font: 800 12.8px/1.25 var(--f-ui, Nunito, sans-serif);\n  color: #1f194d;\n  overflow-wrap: anywhere;\n}\n.modulPanelTxt220 small {\n  font: 600 11.8px/1.35 var(--f-ui, Nunito, sans-serif);\n  color: #4a4475;\n  overflow-wrap: anywhere;\n}\n\n/* Infografis Terpadu Garuda Pancasila (UU No. 24 Tahun 2009) */\n.modulGarudaCard220 {\n  background: linear-gradient(160deg, #fffdf4 0%, #fff7dc 48%, #f5f2ff 100%);\n  border-color: #e9c96b;\n}\n.modulGarudaCard220 .modulHeroBadge220 {\n  background: #9a5b00;\n}\n.modulGarudaStage220 {\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 10px;\n  align-items: center;\n}\n.modulGarudaCenter220 {\n  order: -1;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 6px;\n  padding: 10px 12px;\n  border-radius: 16px;\n  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #fff9e6 78%);\n  border: 1.5px solid #edd387;\n}\n.modulGarudaImg220 {\n  display: block;\n  width: min(176px, 58%);\n  max-width: 100%;\n  height: auto;\n  object-fit: contain;\n}\n.modulGarudaDate220 {\n  display: inline-block;\n  padding: 3px 10px;\n  border-radius: 999px;\n  background: #241e54;\n  color: #ffdf62;\n  font: 800 11.8px/1.2 var(--f-ui, Nunito, sans-serif);\n}\n.modulGarudaCol220 {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 8px;\n}\n.modulGarudaCallout220 {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 10px;\n  border-radius: 12px;\n  background: #ffffff;\n  border: 1.5px solid #e1daf8;\n  min-width: 0;\n}\n.modulGarudaCallout220[data-tone=\"amber\"] { border-color: #ebc662; background: #fffcf0; }\n.modulGarudaCallout220[data-tone=\"emerald\"] { border-color: #9ed9c2; background: #f2fbf7; }\n.modulGarudaCallout220[data-tone=\"violet\"] { border-color: #c9bef6; background: #f8f6ff; }\n.modulGarudaCallout220[data-tone=\"rose\"] { border-color: #f1b3b3; background: #fff6f6; }\n.modulGarudaCallout220 .gNum220 {\n  flex: none;\n  min-width: 34px;\n  height: 34px;\n  border-radius: 10px;\n  display: grid;\n  place-items: center;\n  font: 900 15px/1 var(--f-d, Fredoka, sans-serif);\n  color: #ffffff;\n  background: #4b35c4;\n}\n.modulGarudaCallout220[data-tone=\"amber\"] .gNum220 { background: #a86400; }\n.modulGarudaCallout220[data-tone=\"emerald\"] .gNum220 { background: #146c51; }\n.modulGarudaCallout220[data-tone=\"rose\"] .gNum220 { background: #b82b2b; }\n.modulGarudaCallout220 .gCopy220 {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n}\n.modulGarudaCallout220 .gCopy220 b {\n  font: 800 12.5px/1.2 var(--f-ui, Nunito, sans-serif);\n  color: #1f194d;\n  overflow-wrap: anywhere;\n}\n.modulGarudaCallout220 .gCopy220 small {\n  font: 700 11.4px/1.25 var(--f-ui, Nunito, sans-serif);\n  color: #4d4774;\n  overflow-wrap: anywhere;\n}\n@container (min-width: 500px) {\n  .modulGarudaStage220 {\n    grid-template-columns: minmax(0, 1fr) minmax(150px, 188px) minmax(0, 1fr);\n    gap: 10px;\n  }\n  .modulGarudaCenter220 {\n    order: 0;\n  }\n  .modulGarudaImg220 {\n    width: 100%;\n    max-width: 152px;\n  }\n  .modulGarudaCol220 {\n    grid-template-columns: 1fr;\n  }\n}\n@container (max-width: 280px) {\n  .modulGarudaCol220 {\n    grid-template-columns: 1fr;\n  }\n}\n.modulGarudaPerisai220 {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 9px 10px;\n  border-radius: 12px;\n  background: rgba(255, 255, 255, 0.9);\n  border: 1px solid #e7dfba;\n}\n.modulGarudaPerisaiHead220 {\n  font: 800 12px/1.2 var(--f-ui, Nunito, sans-serif);\n  color: #6b4400;\n}\n.modulGarudaPerisaiList220 {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.modulGarudaChip220 {\n  display: inline-flex;\n  align-items: baseline;\n  gap: 4px;\n  padding: 4px 8px;\n  border-radius: 999px;\n  background: #f4f1ff;\n  border: 1px solid #dad2f8;\n  font: 700 11.8px/1.25 var(--f-ui, Nunito, sans-serif);\n  color: #241e54;\n}\n.modulGarudaChip220 small {\n  color: #4b35c4;\n  font-weight: 700;\n}\n.modulGarudaMotto220 {\n  padding: 8px 11px;\n  border-radius: 11px;\n  background: #241e54;\n  color: #ffffff;\n  font: 700 12.2px/1.38 var(--f-ui, Nunito, sans-serif);\n  text-align: center;\n}\n.modulGarudaMotto220 strong {\n  color: #ffdf62;\n}\n\n/* Banner Kompak Tier 1 Reuse (0 KB aset tambahan — maskot Koko & Lab) */\n.modulBannerCard220 {\n  flex-direction: row;\n  align-items: center;\n  gap: 12px;\n  padding: 11px 13px;\n}\n.modulBannerCard220[data-tone=\"violet\"] {\n  background: linear-gradient(135deg, #f4f1ff 0%, #e9e4ff 100%);\n  border-color: #cfc5f8;\n}\n.modulBannerCard220[data-tone=\"emerald\"] {\n  background: linear-gradient(135deg, #eefbf5 0%, #ddf4ea 100%);\n  border-color: #a8dec7;\n}\n.modulBannerCard220[data-tone=\"emerald\"] .modulHeroBadge220 { background: #146c51; }\n.modulBannerCard220[data-tone=\"amber\"] {\n  background: linear-gradient(135deg, #fffbee 0%, #fff0c7 100%);\n  border-color: #ebd07f;\n}\n.modulBannerCard220[data-tone=\"amber\"] .modulHeroBadge220 { background: #9a5b00; }\n.modulBannerCard220[data-tone=\"sky\"] {\n  background: linear-gradient(135deg, #eff8ff 0%, #dceeff 100%);\n  border-color: #a9d2f7;\n}\n.modulBannerCard220[data-tone=\"sky\"] .modulHeroBadge220 { background: #0f5f9c; }\n.modulBannerCard220[data-tone=\"rose\"] {\n  background: linear-gradient(135deg, #fff3f5 0%, #fde4e9 100%);\n  border-color: #f1bcc6;\n}\n.modulBannerCard220[data-tone=\"rose\"] .modulHeroBadge220 { background: #b42346; }\n.modulBannerArt220 {\n  flex: none;\n  width: 82px;\n  height: 82px;\n  border-radius: 14px;\n  background: rgba(255, 255, 255, 0.88);\n  border: 1px solid rgba(75, 53, 196, 0.14);\n  display: grid;\n  place-items: center;\n  padding: 5px;\n  box-sizing: border-box;\n  overflow: hidden;\n}\n.modulBannerImg220 {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n}\n.modulBannerCopy220 {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 4px;\n  min-width: 0;\n  flex: 1 1 auto;\n}\n.modulBannerDesc220 {\n  margin: 0;\n  font: 700 12.6px/1.38 var(--f-ui, Nunito, sans-serif);\n  color: #3a3466;\n  overflow-wrap: anywhere;\n}\n@container (max-width: 310px) {\n  .modulBannerCard220 {\n    gap: 9px;\n    padding: 9px 10px;\n  }\n  .modulBannerArt220 {\n    width: 64px;\n    height: 64px;\n  }\n}\n\n/* Visual SVG informatif di dalam modul & section */\n.modulVisual220 {\n  flex: none;\n  width: 100%;\n  margin: 4px 0;\n  padding: 12px;\n  background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);\n  border: 1.5px solid #dfd9fa;\n  border-radius: 16px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 8px;\n  overflow: hidden;\n  max-width: 100%;\n  box-sizing: border-box;\n}\n.modulVisualSvg220 {\n  width: 100%;\n  max-width: 100%;\n  height: auto;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-width: 0;\n}\n.modulVisual220 svg {\n  display: block;\n  width: 100%;\n  max-width: 100%;\n  height: auto;\n  border-radius: 12px;\n}\n.modulVisualImgBox220 {\n  margin: 0;\n  padding: 10px 12px 6px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 6px;\n  width: 100%;\n  background: #ffffff;\n  border: 1px solid #e5e0fa;\n  border-radius: 12px;\n}\n.modulVisualImg220 {\n  display: block;\n  max-width: min(220px, 60%);\n  height: auto;\n  object-fit: contain;\n}\n.modulVisual220 figcaption {\n  font: 700 12.8px/1.4 var(--f-ui, Nunito, sans-serif);\n  color: #423c73;\n  text-align: center;\n  max-width: 60ch;\n}\n\n/* Tabel perbandingan responsif (horizontal scroll rapi + gradasi) */\n.modulTableWrap220 {\n  position: relative;\n  width: 100%;\n  max-width: 100%;\n  overflow-x: auto;\n  -webkit-overflow-scrolling: touch;\n  border: 1.5px solid #dcd6f7;\n  border-radius: 14px;\n  background: #ffffff;\n  margin-top: 4px;\n}\n.modulTable220 {\n  width: 100%;\n  min-width: 260px;\n  border-collapse: collapse;\n  font: 600 13.5px/1.42 var(--f-ui, Nunito, sans-serif);\n  color: var(--ink, #241e54);\n}\n.modulTable220 thead th {\n  background: #ece8ff;\n  color: #241e54;\n  font-weight: 800;\n  text-align: left;\n  padding: 9px 11px;\n  border-bottom: 1.5px solid #d5cdf6;\n  white-space: nowrap;\n}\n.modulTable220 tbody td {\n  padding: 8px 11px;\n  border-bottom: 1px solid #ece9fa;\n  vertical-align: top;\n  overflow-wrap: break-word;\n}\n.modulTable220 tbody tr:nth-child(even) td {\n  background: #faf9ff;\n}\n.modulTable220 tbody tr:last-child td {\n  border-bottom: 0;\n}\n.modulActions220 {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n  align-items: center;\n  margin-top: 4px;\n}\n\n/* === 3. Floating Window #modulDrawer220 (Center Floating Modal default/HP · Split-View Samping Desktop ≥ 800px saat Bantuan soal) === */\n#modulBackdrop220 {\n  position: fixed;\n  inset: 0;\n  background: rgba(11, 9, 56, 0.6);\n  -webkit-backdrop-filter: blur(5px);\n  backdrop-filter: blur(5px);\n  z-index: 68;\n  opacity: 0;\n  pointer-events: none;\n  transition: opacity 0.2s ease;\n}\n#modulBackdrop220.isOpen220 {\n  opacity: 1;\n  pointer-events: auto;\n}\ndialog#modulDrawer220 {\n  position: fixed;\n  inset: 0;\n  margin: auto;\n  padding: 0;\n  border: 1.5px solid #d9d4f7;\n  background: #ffffff;\n  color: var(--ink, #241e54);\n  z-index: 70;\n  display: none;\n  flex-direction: column;\n  overflow: hidden;\n  box-shadow: 0 18px 72px rgba(7, 6, 53, 0.36);\n  width: min(94vw, 720px);\n  max-width: calc(100vw - 20px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));\n  height: auto;\n  max-height: min(86vh, 86dvh, calc(100dvh - 20px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));\n  border-radius: 26px;\n  transform: translateY(12px) scale(0.98);\n  opacity: 0;\n  transition: transform 0.22s var(--ease, ease), opacity 0.22s ease;\n  box-sizing: border-box;\n}\ndialog#modulDrawer220[open] {\n  display: flex;\n  transform: translateY(0) scale(1);\n  opacity: 1;\n}\n.modulDrawerHead220 {\n  position: sticky;\n  top: 0;\n  z-index: 4;\n  flex: none;\n  background: linear-gradient(180deg, #ffffff 88%, rgba(255, 255, 255, 0.96));\n  border-bottom: 1px solid var(--edge, #dedff4);\n  padding: max(12px, env(safe-area-inset-top, 0px)) 16px 11px;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.modulDrawerBar220 {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  flex-wrap: nowrap;\n}\n.modulDrawerLeft220 {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n.modulDrawerRight220 {\n  display: flex;\n  align-items: center;\n  gap: 7px;\n  flex: none;\n}\n.modulBackSecBtn220 {\n  appearance: none;\n  border: 1px solid #d8d3f6;\n  background: #f4f1ff;\n  color: var(--violet, #5840d6);\n  border-radius: 999px;\n  padding: 6px 11px;\n  font: 800 12.5px/1.1 var(--f-ui, Nunito, sans-serif);\n  cursor: pointer;\n  white-space: nowrap;\n}\n.modulBackSecBtn220:hover {\n  background: #e6e0ff;\n}\n.modulLayoutBtn220 {\n  display: none;\n  appearance: none;\n  border: 1px solid #d8d3f6;\n  background: #f6f4ff;\n  color: #3a2b96;\n  border-radius: 999px;\n  min-height: 36px;\n  padding: 6px 11px;\n  font: 800 12.5px/1 var(--f-ui, Nunito, sans-serif);\n  cursor: pointer;\n  align-items: center;\n  gap: 5px;\n  white-space: nowrap;\n  flex: none;\n  transition: background 0.16s ease, border-color 0.16s ease;\n}\n.modulLayoutBtn220:hover {\n  background: #e8e2ff;\n  border-color: #bfb3f4;\n}\n.modulCloseBtn220 {\n  appearance: none;\n  border: 1px solid #dedaf5;\n  background: #f7f6ff;\n  color: var(--ink, #241e54);\n  border-radius: 999px;\n  min-height: 36px;\n  padding: 6px 13px;\n  font: 800 13px/1 var(--f-ui, Nunito, sans-serif);\n  cursor: pointer;\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  flex: none;\n}\n.modulCloseBtn220:hover {\n  background: #ebe7ff;\n}\n.modulCloseBtn220:focus-visible,\n.modulBackSecBtn220:focus-visible,\n.modulLayoutBtn220:focus-visible {\n  outline: 3px solid #4bcfff;\n  outline-offset: 2px;\n}\n.modulDrawerTitle220 {\n  margin: 0;\n  font: 700 17.5px/1.25 var(--f-d, Fredoka, sans-serif);\n  color: var(--ink, #241e54);\n  overflow-wrap: anywhere;\n}\n.modulDrawerBody220 {\n  position: relative;\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow-y: auto;\n  overflow-x: hidden;\n  padding: 12px 16px calc(18px + env(safe-area-inset-bottom, 0px));\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  overscroll-behavior: contain;\n}\n.modulContextNote220 {\n  flex: none;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  background: #f2f0ff;\n  border: 1px solid #ddd6fb;\n  border-radius: 14px;\n  padding: 9px 11px;\n  font: 700 13px/1.38 var(--f-ui, Nunito, sans-serif);\n  color: #3a307a;\n}\n\n/* Layar lanskap pendek (HP lanskap < 520px tinggi): header dipadatkan agar poster & materi langsung terlihat */\n@media (max-height: 520px) {\n  dialog#modulDrawer220 {\n    max-height: min(94dvh, calc(100dvh - 10px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));\n    border-radius: 18px;\n  }\n  .modulDrawerHead220 {\n    padding: 6px 12px 6px;\n    gap: 4px;\n  }\n  .modulDrawerBar220 {\n    gap: 6px;\n  }\n  .modulBackSecBtn220,\n  .modulLayoutBtn220,\n  .modulCloseBtn220 {\n    min-height: 30px;\n    padding: 4px 10px;\n    font-size: 12px;\n  }\n  .modulDrawerTitle220 {\n    font-size: 14.5px;\n    line-height: 1.2;\n  }\n  .modulDrawerBody220 {\n    padding: 8px 12px calc(12px + env(safe-area-inset-bottom, 0px));\n    gap: 8px;\n  }\n  .modulTopMeta220 {\n    gap: 5px;\n  }\n  .modulPill220 {\n    padding: 2px 8px;\n    font-size: 11px;\n  }\n  .modulChips220 {\n    flex-wrap: nowrap;\n    overflow-x: auto;\n    padding-bottom: 2px;\n    gap: 5px;\n    -webkit-overflow-scrolling: touch;\n  }\n  .modulChip220 {\n    flex: none;\n    padding: 4px 10px;\n    font-size: 12px;\n  }\n  .modulHero220 {\n    padding: 9px 11px;\n    gap: 7px;\n  }\n  .modulHeroHead220 {\n    gap: 6px;\n  }\n  .modulHeroPoster220 {\n    max-height: 210px;\n    width: auto;\n    max-width: 100%;\n    margin: 0 auto;\n    object-fit: contain;\n  }\n}\n\n/* Desktop & Layar Lebar (≥ 800px): tombol pilih Tengah/Samping aktif; mode Samping jadi split-view berdampingan dengan soal */\n@media (min-width: 800px) {\n  .modulLayoutBtn220 {\n    display: inline-flex;\n  }\n  #modulBackdrop220.isSide220 {\n    display: none;\n  }\n  dialog#modulDrawer220[data-layout=\"side\"] {\n    inset: 12px 12px 12px auto;\n    margin: 0;\n    width: min(440px, 44vw);\n    max-width: calc(100vw - 24px);\n    height: calc(100vh - 24px);\n    height: calc(100dvh - 24px);\n    max-height: calc(100dvh - 24px);\n    border-radius: 22px;\n    box-shadow: -8px 12px 36px rgba(24, 17, 72, 0.22);\n    transform: translateX(18px);\n  }\n  dialog#modulDrawer220[data-layout=\"side\"][open] {\n    transform: translateX(0);\n  }\n  body.modulDrawerOpen220.modulDrawerSide220 main#app {\n    padding-right: min(452px, calc(44vw + 12px));\n    transition: padding-right 0.22s ease;\n  }\n}\n\n/* Kurangi gerakan */\n@media (prefers-reduced-motion: reduce) {\n  .modulItemBtn220,\n  .modulChip220,\n  .modulSec220,\n  .modulLayoutBtn220,\n  #modulBackdrop220,\n  dialog#modulDrawer220 {\n    transition: none !important;\n    animation: none !important;\n  }\n}\nhtml.still .modulItemBtn220,\nhtml.still .modulChip220,\nhtml.still .modulSec220,\nhtml.still .modulLayoutBtn220,\nhtml.still #modulBackdrop220,\nhtml.still dialog#modulDrawer220 {\n  transition: none !important;\n  animation: none !important;\n}\n\n/* Cetak Ringkasan Modul A4 bersih */\n#modulPrintSheet220 {\n  display: none;\n}\n@media print {\n  #modulBackdrop220,\n  dialog#modulDrawer220,\n  .modulKelasSec220 {\n    display: none !important;\n  }\n  body.modulPrintActive220 > *:not(#modulPrintSheet220) {\n    display: none !important;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 {\n    display: block !important;\n    padding: 0;\n    color: #111;\n    font: 500 12pt/1.5 Nunito, system-ui, sans-serif;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 h1 {\n    font-size: 16pt;\n    margin: 0 0 6pt;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 .modulSec220,\n  body.modulPrintActive220 #modulPrintSheet220 .modulQuick220,\n  body.modulPrintActive220 #modulPrintSheet220 .modulVisual220,\n  body.modulPrintActive220 #modulPrintSheet220 .modulHero220 {\n    break-inside: avoid;\n    border: 1px solid #bbb;\n    background: #fff;\n    margin-bottom: 10pt;\n    padding: 9pt 11pt;\n    box-shadow: none;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 .modulHeroPoster220 {\n    max-height: 260px;\n    width: auto;\n    max-width: 100%;\n    margin: 0 auto;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 .modulGarudaMotto220,\n  body.modulPrintActive220 #modulPrintSheet220 .modulGarudaDate220,\n  body.modulPrintActive220 #modulPrintSheet220 .modulHeroBadge220,\n  body.modulPrintActive220 #modulPrintSheet220 .modulPanelNum220 {\n    -webkit-print-color-adjust: exact;\n    print-color-adjust: exact;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 .modulVisual220 svg {\n    max-height: 220px;\n    width: auto;\n    max-width: 100%;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 .modulTableWrap220 {\n    overflow: visible;\n    border: 1px solid #bbb;\n    break-inside: avoid;\n  }\n  body.modulPrintActive220 #modulPrintSheet220 .modulTable220 th {\n    background: #ece8ff !important;\n    -webkit-print-color-adjust: exact;\n    print-color-adjust: exact;\n  }\n}\n";
 // js/icons.js
 // Lucide. Lisensi ada di assets/lucide-LICENSE.txt
 const paths = {
@@ -171,7 +171,13 @@ const esc = (v) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 const app = $('#app');
-const assetPath = (file) => (typeof embedded === 'object' ? embedded[file] || '' : './assets/' + file);
+const assetPath = (file) => {
+  if (typeof embedded === 'object') return embedded[file] || '';
+  if (typeof window !== 'undefined' && window.__bkDataPackBase && window.__bkDataPackFiles?.has?.(file)) {
+    return window.__bkDataPackBase + '/' + file;
+  }
+  return './assets/' + file;
+};
 const img = (src, cls = '') => `<img class="${cls}" src="./assets/${src}.webp" alt="">`;
 const koko = (mood='idle',size=54)=>liveKoko(wallet().active.id,mood,size);
 const stars = (n) =>
@@ -19362,97 +19368,6 @@ const MODUL_PART_A_220 = {
       'Buang dan pilah sampah organik serta anorganik agar lingkungan bebas penyakit dan banjir.'
     ],
   },
-  'ipas-0a-tata-surya': {
-    id: 'ipas-0a-tata-surya',
-    mapel: 'ipas',
-    kelas: [3, 4, 5, 6],
-    judul: 'Tata Surya, Susunan Planet & Gerak Bumi',
-    durasiMenit: 8,
-    babRef: { mapel: 'ipas', index: 0 },
-    labRef: 'sd-surya',
-    keywords: ['tata surya', 'susunan planet', 'rotasi bumi', 'revolusi bumi', 'planet dalam', 'planet luar', 'sabuk asteroid', 'siang dan malam'],
-    visual: {
-      svg: vis220SolarSystem('Susunan 8 Planet Mengelilingi Matahari & Sabuk Asteroid'),
-      caption: 'Kedelapan planet mengorbit Matahari pada lintasan elipsnya; Sabuk Asteroid memisahkan 4 planet berbatu (dalam) dan 4 raksasa gas/es (luar).',
-      alt: 'Diagram tata surya menampilkan Matahari, empat planet dalam berbatu, garis sabuk asteroid, dan empat planet luar',
-    },
-    sections: [
-      {
-        id: 'konsep',
-        judul: 'Keluarga Besar Tata Surya & Dua Gerakan Penting Bumi',
-        isi: [
-          'Tata surya adalah keluarga besar benda langit dengan Matahari (bintang yang memancarkan cahaya sendiri) sebagai pusatnya, dikelilingi 8 planet yang tidak memancarkan cahaya sendiri. Urutannya dari yang paling dekat Matahari: Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus.',
-          'Bumi kita melakukan DUA gerakan sekaligus tanpa pernah berhenti! Pertama, ROTASI (berputar pada porosnya seperti gasing selama ±24 jam) yang menyebabkan pergantian siang–malam dan perbedaan zona waktu. Kedua, REVOLUSI (mengelilingi Matahari selama 365¼ hari = 1 tahun) yang bersama kemiringan poros Bumi 23,5° menyebabkan pergantian musim dan rasi bintang!',
-          "Bayangkan gasing yang berputar cepat di tempat sambil meluncur mengelilingi lingkaran besar di lantai: putaran pada porosnya sendiri adalah ROTASI (menghasilkan siang-malam), sedangkan perjalanan mengelilingi Matahari adalah REVOLUSI (menghasilkan pergantian musim dan 1 tahun kalender)."
-        ],
-        poin: [
-          'Planet Dalam (berbatu, kecil, padat): Merkurius, Venus, Bumi, Mars.',
-          'Planet Luar (raksasa gas/es, bercincin tipis/tebal, banyak satelit): Jupiter, Saturnus, Uranus, Neptunus.',
-          'Fakta unik: Venus adalah planet TERPANAS (efek rumah kaca tebal CO₂), Jupiter planet TERBESAR, Saturnus terkenal dengan cincin es/batu paling jelas, Mars dijuluki Planet Merah.'
-        ],
-        tabel: {
-          headers: ['Gerak Bumi', 'Lama 1 Putaran', 'Akibat yang Dapat Kita Amati'],
-          rows: [
-            ['Rotasi (berputar pada poros)', '±24 jam (1 hari)', 'Siang & malam, gerak semu harian Matahari (Timur→Barat), perbedaan waktu WIB/WITA/WIT'],
-            ['Revolusi (mengelilingi Matahari)', '365¼ hari (1 tahun)', 'Pergantian musim, perbedaan lama siang–malam, penanggalan Masehi (tahun kabisat 366 hari)'],
-          ],
-        },
-      },
-      {
-        id: 'rumus',
-        judul: 'Jembatan Keledai 8 Planet & Beda Meteoroid–Meteor–Meteorit',
-        isi: [
-          'Ingat urutan 8 planet dengan kalimat lucu: "Me-Ve-Bu-Ma Ju-Sa-U-Nep" (Merkurius, Venus, Bumi, Mars — Jupiter, Saturnus, Uranus, Neptunus).'
-        ],
-        poin: [
-          'Komet ("bintang berekor"): terbuat dari es dan debu; ekornya selalu menjauhi Matahari karena tiupan angin surya.',
-          'Meteoroid (batu di luar angkasa) → Meteor (terbakar berpijar di atmosfer Bumi, "bintang jatuh") → Meteorit (sisa batuan yang jatuh sampai tanah).'
-        ],
-        rumus: [
-          { label: 'Urutan Planet', teks: 'Merkurius · Venus · Bumi · Mars | (Asteroid) | Jupiter · Saturnus · Uranus · Neptunus' },
-          { label: 'Rotasi vs Revolusi', teks: 'Rotasi = 24 jam (siang–malam)   ·   Revolusi = 365¼ hari (musim & kalender Masehi)' },
-        ],
-      },
-      {
-        id: 'contoh',
-        judul: 'Contoh Analog Membedakan Akibat Rotasi dan Revolusi Bumi',
-        isi: [
-          'Uji pemahamanmu dengan mengelompokkan peristiwa langit yang kita alami sehari-hari.'
-        ],
-        poin: [
-          'Latihan pikir tahun kabisat: Karena revolusi Bumi butuh 365¼ hari, sisa ¼ hari dikumpulkan setiap 4 tahun menjadi 1 hari penuh (4 × ¼ = 1 hari) yang ditambahkan pada 29 Februari!'
-        ],
-        contohAnalog: {
-          tanya: 'Ketika di Surabaya (WIB) menunjukkan pukul 07.00 pagi, di Jayapura (WIT) sudah pukul 09.00 pagi. Gerakan Bumi manakah yang menyebabkan perbedaan waktu tersebut, dan mengapa Matahari seolah terbit di Timur?',
-          langkah: [
-            "Kenali ciri peristiwanya: perbedaan jam antara Surabaya (07.00 WIB) dan Jayapura (09.00 WIT) terjadi setiap hari dalam siklus 24 jam.",
-            "Siklus harian disebabkan oleh ROTASI Bumi pada porosnya selama 24 jam (360° ÷ 24 jam = 15° bujur per selisih 1 jam).",
-            "Bumi berotasi dari arah Barat ke Timur sehingga wilayah Timur (Papua) menghadap Matahari 2 jam lebih awal dibanding Jawa.",
-            "Akibat rotasi Barat → Timur pula, Matahari tampak seolah terbit di Timur dan tenggelam di Barat (gerak semu harian)."
-          ],
-          hasil: 'Disebabkan oleh Rotasi Bumi dari Barat ke Timur.',
-        },
-      },
-      {
-        id: 'hati-hati',
-        judul: 'Jebakan Umum: Planet Terpanas Bukan Merkurius!',
-        isi: [
-          'Dua fakta ini sering menjebak saat ujian IPA SD.'
-        ],
-        poin: [
-          'Meski Merkurius paling dekat Matahari, planet TERPANAS adalah VENUS karena atmosfer karbon dioksidanya sangat tebal memerangkap panas!',
-          'Matahari TIDAK berputar mengelilingi Bumi! Pergerakan Matahari dari Timur ke Barat setiap hari hanyalah gerak semu harian akibat rotasi Bumi dari Barat ke Timur.',
-          "Pergantian 4 musim di negara subtropis BUKAN karena Bumi mendekat atau menjauh dari Matahari, melainkan karena kemiringan poros Bumi 23,5° selama berevolusi!"
-        ],
-      },
-    ],
-    ringkasCepat: [
-      'Matahari adalah bintang pusat tata surya; 8 planet terbagi oleh Sabuk Asteroid menjadi 4 planet dalam dan 4 planet luar.',
-      'Rotasi Bumi (±24 jam) menyebabkan siang–malam, gerak semu harian Matahari, dan perbedaan zona waktu.',
-      'Revolusi Bumi (365¼ hari) beserta kemiringan poros 23,5° menyebabkan pergantian musim dan kalender Masehi.',
-      'Venus adalah planet terpanas, Jupiter terbesar, dan Saturnus memiliki cincin paling mencolok.'
-    ],
-  },
   'ipas-0b-fase-bulan-gerhana': {
     id: 'ipas-0b-fase-bulan-gerhana',
     mapel: 'ipas',
@@ -19544,100 +19459,6 @@ const MODUL_PART_A_220 = {
       'Gerhana Matahari (M–Bulan–Bumi) terjadi siang hari saat Bulan Baru; Gerhana Bulan (M–Bumi–Bulan) malam hari saat Purnama.',
       'Umbra adalah bayangan inti gelap (gerhana total), sedangkan penumbra adalah bayangan tepi samar (sebagian).',
       'Mengamati Gerhana Matahari wajib memakai kacamata filter khusus atau proyeksi lubang jarum demi keselamatan mata.'
-    ],
-  },
-  'ipas-1a-gizi-seimbang': {
-    id: 'ipas-1a-gizi-seimbang',
-    mapel: 'ipas',
-    kelas: [3, 4, 5, 6],
-    judul: 'Makanan Bergizi Seimbang (Isi Piringku)',
-    durasiMenit: 6,
-    babRef: { mapel: 'ipas', index: 1 },
-    labRef: 'sd-gizi',
-    keywords: ['gizi seimbang', 'isi piringku', 'karbohidrat', 'protein', 'lemak', 'vitamin dan mineral', 'serat pangan', 'air putih'],
-    visual: {
-      svg: vis220PlateGizi('Panduan Isi Piringku — Komposisi Gizi Seimbang'),
-      caption: 'Separuh piring diisi sayur dan buah (kaya vitamin & serat), separuh lainnya diisi makanan pokok dan lauk berprotein.',
-      alt: 'Diagram piring gizi seimbang terbagi menjadi makanan pokok, sayuran, lauk-pauk, dan buah-buahan',
-    },
-    sections: [
-      {
-        id: 'konsep',
-        judul: 'Tiga Tugas Besar Zat Gizi: Tenaga, Pembangun & Pengatur',
-        isi: [
-          'Tubuh kita seperti mobil sekaligus rumah yang terus tumbuh: ia butuh bahan bakar untuk bergerak (Zat Tenaga), batu bata untuk tumbuh tinggi dan memperbaiki luka (Zat Pembangun), serta pengawas agar semua mesin bekerja lancar dan kebal penyakit (Zat Pengatur).',
-          'Tidak ada satu jenis makanan pun yang memuat seluruh zat gizi lengkap seorang diri! Karena itulah pedoman "Isi Piringku" mengajak kita makan beraneka ragam: ⅓ piring makanan pokok (nasi/jagung/kentang), ⅓ piring sayuran, ⅙ piring lauk berprotein (ikan/telur/tempe/tahu), ⅙ piring buah-buahan, ditambah cukup air putih.',
-          "Bayangkan tubuhmu seperti sebuah rumah yang sedang dibangun sekaligus dipakai beraktivitas setiap hari: kamu memerlukan bahan bakar (karbohidrat & lemak), batu bata pembangun dinding (protein), serta penjaga kesehatan (vitamin, mineral, serat, dan air putih)."
-        ],
-        poin: [
-          'Karbohidrat & Lemak = Zat Tenaga (sumber energi utama untuk belajar dan bermain).',
-          'Protein (hewani & nabati) = Zat Pembangun (membangun otot, sel baru, dan membantu pertumbuhan).',
-          'Vitamin, Mineral & Air = Zat Pengatur (menjaga daya tahan tubuh, tulang kuat, dan melancarkan metabolisme).'
-        ],
-        tabel: {
-          headers: ['Zat Gizi', 'Fungsi Utama', 'Contoh Makanan'],
-          rows: [
-            ['Karbohidrat', 'Sumber tenaga cepat', 'Nasi, roti gandum, ubi, jagung, kentang'],
-            ['Protein', 'Pertumbuhan & perbaikan sel rusak', 'Ikan, telur, ayam, tahu, tempe, kacang'],
-            ['Lemak Sehat', 'Cadangan energi & pelarut vitamin A,D,E,K', 'Alpukat, kacang-kacangan, minyak ikan'],
-            ['Vitamin & Mineral', 'Daya tahan tubuh, kesehatan mata & tulang', 'Wortel (Vit A), jeruk (Vit C), susu/teri (Kalsium)'],
-            ['Serat & Air', 'Melancarkan pencernaan & menjaga suhu tubuh', 'Bayam, pepaya, apel, 6–8 gelas air putih'],
-          ],
-        },
-      },
-      {
-        id: 'rumus',
-        judul: 'Mengingat Fungsi Vitamin Penting & Empat Pilar Gizi Seimbang',
-        isi: [
-          'Selain komposisi piring, gizi seimbang berdiri di atas 4 pilar: makan beraneka ragam, perilaku hidup bersih, aktif berolahraga, dan memantau berat badan secara teratur.'
-        ],
-        poin: [
-          'Vitamin A → menjaga kesehatan mata (wortel, pepaya); Vitamin C → menjaga gusi & daya tahan (jeruk, jambu biji).',
-          'Vitamin D + Kalsium → menguatkan tulang dan gigi (sinar matahari pagi, ikan, susu).',
-          'Zat besi (bayam, hati, daging) → mencegah anemia (kurang darah) agar tidak mudah pusing dan lemas.'
-        ],
-        rumus: [
-          { label: 'Porsi Isi Piringku', teks: '½ Piring (Sayur ⅓ + Buah ⅙)  +  ½ Piring (Makanan Pokok ⅓ + Lauk ⅙)' },
-        ],
-      },
-      {
-        id: 'contoh',
-        judul: 'Contoh Analog Menyusun Bekal Sekolah Bergizi Seimbang',
-        isi: [
-          'Ayo evaluasi menu bekal makan siang agar seluruh kelompok gizi terpenuhi.'
-        ],
-        poin: [
-          'Latihan pikir: Jika seseorang hanya makan mi instan + nasi putih saja, zat gizi yang berlebih adalah karbohidrat, sedangkan protein, serat, dan vitaminnya sangat kurang!'
-        ],
-        contohAnalog: {
-          tanya: 'Menu makan siang Bima terdiri atas nasi merah, ikan kembung goreng, tumis bayam wortel, dan potongan buah pepaya serta air putih. Identifikasi fungsi tiap makanan dalam menu tersebut!',
-          langkah: [
-            'Nasi merah = sumber karbohidrat (zat tenaga) dan serat.',
-            'Ikan kembung = sumber protein hewani dan lemak sehat (zat pembangun sel).',
-            'Tumis bayam wortel & buah pepaya = sumber vitamin A, C, zat besi, dan serat (zat pengatur & pelancar pencernaan).',
-            'Air putih = membantu melarutkan zat gizi dan mencegah dehidrasi.'
-          ],
-          hasil: 'Menu Bima sudah memenuhi keempat kelompok Isi Piringku secara seimbang.',
-        },
-      },
-      {
-        id: 'hati-hati',
-        judul: 'Waspadai Gula, Garam & Lemak Berlebih pada Jajanan Kemasan',
-        isi: [
-          'Makanan yang rasanya sangat gurih atau terlalu manis sering kali rendah serat dan vitamin.'
-        ],
-        poin: [
-          'Terlalu banyak minuman manis kemasan dapat memicu kerusakan gigi dan kelebihan berat badan.',
-          'Membiasakan sarapan bergizi sebelum sekolah membantu otak lebih fokus dan tidak mudah mengantuk di kelas.',
-          "Minum air putih matang 6–8 gelas per hari tidak dapat digantikan oleh teh kemasan manis atau minuman bersoda, karena gula berlebih justru membuat tubuh cepat haus kembali."
-        ],
-      },
-    ],
-    ringkasCepat: [
-      'Zat gizi dibagi menjadi zat tenaga (karbohidrat, lemak), pembangun (protein), dan pengatur (vitamin, mineral, air).',
-      'Pedoman Isi Piringku: separuh piring sayur & buah, separuh lagi makanan pokok & lauk pauk.',
-      'Protein nabati (tahu, tempe, kacang) sama pentingnya dengan protein hewani (ikan, telur, daging).',
-      'Lengkapi pola makan sehat dengan air putih cukup, cuci tangan, dan gerak aktif setiap hari.'
     ],
   },
   'ipas-1b-sistem-pencernaan': {
@@ -20515,15 +20336,112 @@ const MODUL_PART_A_220 = {
       'Perubahan wujud termasuk perubahan fisika yang dapat dibalik tanpa membentuk zat baru.'
     ],
   },
-  'ipas-5a-ekosistem-rantai': {
-    id: 'ipas-5a-ekosistem-rantai',
+  'ipas-5a-ekosistem': {
+    id: 'ipas-5a-ekosistem',
     mapel: 'ipas',
     kelas: [4, 5, 6],
-    judul: 'Ekosistem, Rantai Makanan & Hubungan Simbiosis',
-    durasiMenit: 9,
+    judul: 'Ekosistem: Komponen Biotik, Abiotik & Jenis Ekosistem',
+    durasiMenit: 6,
     babRef: { mapel: 'ipas', index: 5 },
     labRef: 'sd-ekosistem',
-    keywords: ['ekosistem', 'rantai makanan', 'jaring-jaring makanan', 'produsen konsumen pengurai', 'simbiosis mutualisme', 'parasitisme', 'komensalisme', 'biotik abiotik'],
+    keywords: ['ekosistem', 'biotik', 'abiotik', 'ekosistem alami', 'ekosistem buatan', 'individu populasi komunitas', 'habitat'],
+    visual: {
+      svg: V220A.svgCompareCards('Komponen Penyusun & Jenis Ekosistem di Bumi', [
+        { badge: 'Komponen Biotik', head: 'Makhluk Hidup', line1: 'Tumbuhan, hewan, jamur, dan bakteri', line2: 'Tumbuh, bernapas, berkembang biak' },
+        { badge: 'Komponen Abiotik', head: 'Benda Tak Hidup', line1: 'Air, tanah, udara, cahaya, dan suhu', line2: 'Menopang kelangsungan hidup biotik' },
+        { badge: 'Ekosistem Alami', head: 'Terbentuk Sendiri', line1: 'Hutan hujan, laut, padang rumput, sungai', line2: 'Berjalan seimbang tanpa buatan manusia' },
+        { badge: 'Ekosistem Buatan', head: 'Dibuat Manusia', line1: 'Sawah, kolam ikan, kebun, akuarium', line2: 'Perlu dirawat agar tetap seimbang' },
+      ], 'Ekosistem terjaga saat komponen biotik dan abiotik saling mendukung dalam satu lingkungan'),
+      caption: 'Ekosistem memadukan komponen hidup (biotik) dan tak hidup (abiotik), baik alami maupun buatan manusia.',
+      alt: 'Empat kartu konsep ekosistem: komponen biotik, komponen abiotik, ekosistem alami, dan ekosistem buatan.',
+    },
+    sections: [
+      {
+        id: 'konsep',
+        judul: 'Apa Itu Ekosistem, Habitat, dan Tingkatannya?',
+        isi: [
+          'Ekosistem adalah hubungan timbal balik antara makhluk hidup (komponen BIOTIK) dan lingkungan tak hidup (komponen ABIOTIK) pada suatu tempat tertentu. Setiap organisme tidak pernah hidup sendirian—ikan di kolam butuh air jernih dan oksigen, sedangkan padi di sawah butuh tanah subur serta cahaya matahari.',
+          'Di dalam sebuah ekosistem terdapat tingkatan rapi dari terkecil sampai terbesar: satu makhluk hidup disebut INDIVIDU (seekor katak), kumpulan individu sejenis disebut POPULASI (sekumpulan katak), lalu berbagai populasi yang hidup berdampingan membentuk KOMUNITAS (katak, padi, belalang, dan ikan di sawah).'
+        ],
+        poin: [
+          'Habitat adalah tempat tinggal alami suatu makhluk hidup (misalnya teratai berhabitat di kolam air tawar).',
+          'Komponen biotik meliputi tumbuhan hijau, hewan pemakan tumbuhan/daging, serta mikroorganisme pengurai.',
+          'Komponen abiotik meliputi air, cahaya matahari, tanah, batuan, udara (O₂ dan CO₂), serta suhu lingkungan.',
+          'Gabungan seluruh ekosistem di permukaan Bumi disebut BIOSFER.'
+        ],
+      },
+      {
+        id: 'rumus',
+        judul: 'Perbandingan Ekosistem Alami vs Buatan & Urutan Tingkatan',
+        isi: [
+          'Gunakan tabel ringkas ini agar mudah membedakan contoh ekosistem alami dan buatan di soal IPAS.'
+        ],
+        tabel: {
+          headers: ['Jenis Ekosistem', 'Asal Terbentuknya', 'Contoh Nyata di Indonesia'],
+          rows: [
+            ['Alami — Darat', 'Terbentuk oleh alam tanpa campur tangan manusia', 'Hutan hujan Kalimantan, padang sabana Sumba, pegunungan'],
+            ['Alami — Perairan', 'Terbentuk oleh proses alam di air tawar/laut', 'Laut Banda, terumbu karang Raja Ampat, sungai Kapuas, rawa'],
+            ['Buatan', 'Dirancang & dikelola manusia untuk kebutuhan tertentu', 'Sawah, tambak udang, kolam lele, waduk, akuarium kelas'],
+          ],
+        },
+        poin: [
+          'Tingkatan ekosistem selalu naik dari jumlah paling kecil (1 individu) hingga paling luas (biosfer).'
+        ],
+        rumus: [
+          { label: 'Tingkatan Ekosistem', teks: 'Individu → Populasi → Komunitas → Ekosistem → Biosfer' },
+          { label: 'Rumus Cepat', teks: 'Ekosistem = Interaksi Biotik (hidup) + Abiotik (tak hidup)' },
+        ],
+      },
+      {
+        id: 'contoh',
+        judul: 'Mengamati Komponen Biotik & Abiotik di Taman Sekolah',
+        isi: [
+          'Coba bayangkan satu kolam ikan kecil di halaman sekolahmu: seluruh isinya dapat dikelompokkan menjadi biotik dan abiotik dalam hitungan detik.'
+        ],
+        poin: [
+          'Tumbuhan hijau dalam ekosistem kolam tetap membutuhkan cahaya matahari (abiotik) untuk menghasilkan oksigen terlarut bagi ikan (biotik).',
+          'Saat musim kemarau air menyusut drastis (perubahan abiotik), ikan dan katak (biotik) langsung ikut terdampak.'
+        ],
+        contohAnalog: {
+          tanya: 'Di dalam sebuah akuarium kelas terdapat 4 ikan mas koki, tanaman Hydrilla, batu kerikil warna, lampu LED, air jernih, dan gelembung oksigen. Kelompokkan mana komponen biotik, mana abiotik, dan termasuk ekosistem jenis apa?',
+          langkah: [
+            'Cari yang hidup (bernapas & tumbuh): 4 ikan mas koki dan tanaman Hydrilla → komponen BIOTIK.',
+            'Cari yang tak hidup: batu kerikil, lampu LED, air jernih, dan gelembung oksigen → komponen ABIOTIK.',
+            'Periksa siapa yang membuat & merawatnya: akuarium dirakit manusia → EKOSISTEM BUATAN.',
+            'Empat ikan mas koki sejenis di satu akuarium membentuk satu POPULASI ikan mas koki.'
+          ],
+          hasil: 'Biotik: ikan mas koki & Hydrilla · Abiotik: air, kerikil, lampu LED, oksigen · Jenis: ekosistem buatan.',
+        },
+      },
+      {
+        id: 'hati-hati',
+        judul: 'Jangan Tertukar Populasi vs Komunitas & Alami vs Buatan!',
+        isi: [
+          'Ketiga kekeliruan ini paling sering membuat jawaban bergeser saat ulangan.'
+        ],
+        poin: [
+          'Satu kelompok makhluk SEJENIS disebut populasi (5 ekor lebah); kalau sudah campuran (lebah + bunga + rumput) disebut KOMUNITAS.',
+          'Air, tanah, dan cahaya matahari adalah ABIOTIK (bukan biotik), walau sangat penting bagi kehidupan.',
+          'Sawah, kebun teh, dan waduk terlihat hijau seperti alam, tetapi tetap termasuk ekosistem BUATAN karena dibentuk dan dirawat manusia.'
+        ],
+      },
+    ],
+    ringkasCepat: [
+      'Ekosistem = hubungan timbal balik antara komponen biotik (hidup) dan abiotik (tak hidup).',
+      'Urutan tingkatan: Individu → Populasi → Komunitas → Ekosistem → Biosfer.',
+      'Ekosistem alami terbentuk sendiri (hutan, laut, sungai), sedangkan buatan dibuat manusia (sawah, kolam, akuarium).',
+      'Perubahan faktor abiotik (air, suhu, cahaya) langsung memengaruhi kehidupan biotik di dalamnya.'
+    ],
+  },
+  'ipas-5a-rantai-makanan': {
+    id: 'ipas-5a-rantai-makanan',
+    mapel: 'ipas',
+    kelas: [4, 5, 6],
+    judul: 'Rantai Makanan, Jaring-Jaring & Piramida Energi',
+    durasiMenit: 7,
+    babRef: { mapel: 'ipas', index: 5 },
+    labRef: 'sd-ekosistem',
+    keywords: ['rantai makanan', 'jaring-jaring makanan', 'produsen konsumen pengurai', 'piramida makanan', 'aliran energi', 'herbivor karnivor omnivor'],
     visual: {
       svg: V220A.svgFoodChain('Aliran Energi pada Rantai Makanan Ekosistem Sawah', [
         { role: 'Produsen', name: 'Padi', sub: 'Fotosintesis' },
@@ -20538,35 +20456,37 @@ const MODUL_PART_A_220 = {
     sections: [
       {
         id: 'konsep',
-        judul: 'Komponen Ekosistem, Aliran Energi & Tiga Jenis Simbiosis',
+        judul: 'Aliran Energi dari Produsen, Konsumen, hingga Pengurai',
         isi: [
-          'Ekosistem adalah hubungan timbal balik antara komponen hidup (BIOTIK: tumbuhan, hewan, bakteri) dan komponen tak hidup (ABIOTIK: air, tanah, cahaya matahari, udara, suhu) di suatu wilayah seperti sawah, hutan, atau kolam.',
-          'Dalam RANTAI MAKANAN, energi matahari masuk pertama kali lewat tumbuhan hijau sebagai PRODUSEN, lalu mengalir ke Konsumen I (pemakan tumbuhan/herbivor), Konsumen II (karnivor/omnivor), Konsumen puncak, dan akhirnya makhluk yang mati diuraikan oleh PENGURAI (jamur & bakteri) menjadi zat hara penyubur tanah bagi produsen lagi! Gabungan beberapa rantai makanan yang saling terkait membentuk JARING-JARING MAKANAN.',
-          'Selain makan-memakan, dua makhluk hidup berbeda jenis sering hidup berdampingan erat dalam hubungan SIMBIOSIS: Mutualisme (keduanya untung), Komensalisme (satu untung, satu tidak dirugikan), dan Parasitisme (satu untung, satu dirugikan).'
+          'RANTAI MAKANAN adalah urutan peristiwa makan dan dimakan antarmakhluk hidup yang mengalirkan energi dari satu tingkat ke tingkat berikutnya. Sumber energi utamanya berasal dari cahaya matahari yang ditangkap tumbuhan hijau (PRODUSEN) saat fotosintesis.',
+          'Energi kemudian berpindah ke KONSUMEN I (pemakan tumbuhan/herbivor atau omnivor), lalu ke KONSUMEN II dan KONSUMEN PUNCAK (karnivor/omnivor). Ketika semua makhluk hidup itu mati, tubuhnya diuraikan oleh PENGURAI (jamur dan bakteri) menjadi zat hara penyubur tanah yang dipakai kembali oleh produsen.',
+          'Di alam nyata, satu makhluk hidup biasanya memakan lebih dari satu jenis makanan. Gabungan banyak rantai makanan yang saling bercabang dan terhubung disebut JARING-JARING MAKANAN.'
         ],
         poin: [
-          'Produsen = pembuat makanan sendiri (tumbuhan hijau, alga, fitoplankton).',
-          'Konsumen I selalu pemakan produsen (herbivor/omnivor); konsumen di atasnya karnivor/omnivor.',
-          'Pengurai (dekomposer: jamur, bakteri) mengembalikan unsur hara ke tanah—tanpa pengurai, bangkai dan daun gugur menumpuk tak terurai.',
-          'Dalam piramida makanan, jumlah energi & populasi terbesar berada di dasar (produsen) dan makin menyempit ke puncak.'
+          'Produsen = pembuat makanan sendiri (tumbuhan hijau, rumput, alga, fitoplankton laut).',
+          'Konsumen I selalu pemakan produsen; konsumen II memakan konsumen I; konsumen puncak tidak punya pemangsa alami lain di rantai itu.',
+          'Pengurai (dekomposer: jamur, bakteri) mengembalikan unsur hara ke tanah agar siklus tidak terputus.',
+          'Dalam PIRAMIDA MAKANAN, jumlah individu dan energi terbesar berada di dasar (produsen) lalu makin menyempit ke puncak.'
         ],
       },
       {
         id: 'rumus',
-        judul: 'Tabel Tiga Jenis Simbiosis & Contoh Wajib Hafal',
+        judul: 'Peran Makhluk Hidup & Aturan Prediksi Perubahan Populasi',
         isi: [
-          'Gunakan kode tanda (+ / 0 / −) untuk membedakan ketiga simbiosis dengan cepat.'
+          'Gunakan aturan arah panah ini untuk membaca rantai makanan di sawah, kebun, maupun laut tanpa pernah terbalik.'
         ],
         tabel: {
-          headers: ['Simbiosis', 'Efek ke 2 Pihak', 'Contoh Klasik Wajib Hafal'],
+          headers: ['Peran', 'Contoh di Sawah', 'Contoh di Laut Terbuka'],
           rows: [
-            ['Mutualisme', '(+ / +) Saling untung', 'Lebah & bunga (nektar + bantu serbuk) · Burung jalak & kerbau · Ikan badut & anemon'],
-            ['Komensalisme', '(+ / 0) Satu untung, satu netral', 'Anggrek menempel di pohon mangga · Ikan remora & hiu · Sirih merambat di pohon'],
-            ['Parasitisme', '(+ / −) Satu untung, satu rugi', 'Benalu & pohon inang · Tali putri & tanaman pagar · Nyamuk/cacing pita & manusia'],
+            ['Produsen', 'Tanaman padi, rumput', 'Fitoplankton mikroskopis, alga laut'],
+            ['Konsumen I', 'Belalang, tikus, ulat', 'Zooplankton, ikan kecil'],
+            ['Konsumen II', 'Katak, burung pipit', 'Ikan sedang, cumi-cumi'],
+            ['Konsumen Puncak', 'Ular, elang, burung hantu', 'Hiu, paus pembunuh (orca)'],
+            ['Pengurai', 'Jamur, bakteri tanah', 'Bakteri laut pengurai'],
           ],
         },
         poin: [
-          'Aturan prediksi perubahan populasi: jika satu konsumen menurun drastis, mangsanya (di KIRI panah) akan MELONJAK, sedangkan pemangsanya (di KANAN panah) akan MENURUN karena kekurangan makanan!'
+          'Aturan cepat populasi: bila satu konsumen berkurang drastis, mangsanya (di KIRI panah) akan MELONJAK, sedangkan pemangsanya (di KANAN panah) akan MENURUN karena kekurangan makanan.'
         ],
         rumus: [
           { label: 'Arti Panah Rantai', teks: 'A → B  dibaca  "A dimakan oleh B"  (energi mengalir dari A ke B)' },
@@ -20575,43 +20495,140 @@ const MODUL_PART_A_220 = {
       },
       {
         id: 'contoh',
-        judul: 'Memprediksi Dampak Populasi Sawah & Latihan Pikir',
+        judul: 'Memprediksi Dampak Populasi Sawah & Kebun',
         isi: [
-          'Memahami rantai makanan membantu petani menjaga keseimbangan sawah secara alami (misalnya memelihara burung hantu untuk mengendalikan hama tikus tanpa pestisida berlebihan).'
+          'Memahami rantai makanan membantu petani menjaga sawah secara alami—misalnya melindungi burung hantu untuk mengendalikan hama tikus tanpa pestisida berlebihan.'
         ],
         poin: [
-          'Latihan pikir simbiosis: anggrek hanya MENUMPANG cahaya di batang pohon mangga tanpa mencuri makanan (komensalisme), sedangkan benalu menusukkan akarnya ke pembuluh kayu untuk MENCURI sari makanan inang (parasitisme)!',
-          'Latihan pikir ekosistem laut: produsen di laut terbuka bukanlah rumput darat, melainkan FITOPLANKTON mikroskopis.'
+          'Produsen di laut terbuka bukanlah rumput darat, melainkan FITOPLANKTON yang melayang di dekat permukaan air.',
+          'Jika pengurai (bakteri dan jamur) hilang, daun gugur dan sisa makhluk hidup akan menumpuk serta tanah kehilangan unsur hara.'
         ],
         contohAnalog: {
-          tanya: 'Pada rantai makanan kebun: Sawi → Ulat → Burung Kutilang → Elang. Jika populasi burung kutilang tiba-tiba berkurang drastis akibat perburuan liar, apa dampak langsung terhadap populasi ulat dan tanaman sawi?',
+          tanya: 'Pada rantai makanan kebun: Sawi → Ulat → Burung Kutilang → Elang. Jika populasi burung kutilang berkurang drastis akibat perburuan liar, apa dampak langsung terhadap ulat, sawi, dan elang?',
           langkah: [
             'Posisi burung kutilang adalah pemangsa ulat (Konsumen II).',
-            'Ketika burung kutilang berkurang drastis, pemangsa ulat menghilang sehingga populasi ULAT MENINGKAT tajam.',
-            'Karena jumlah ulat membludak, semakin banyak daun sawi yang dimakan ulat sehingga populasi TANAMAN SAWI MENURUN.',
-            'Di sisi kanan panah, elang juga kehilangan sumber makanan sehingga populasi elang ikut menurun.'
+            'Saat burung kutilang berkurang drastis, ulat kehilangan pemangsa sehingga populasi ULAT MENINGKAT tajam.',
+            'Jumlah ulat yang membludak membuat daun sawi makin habis dimakan sehingga populasi SAWI MENURUN.',
+            'Di sisi kanan panah, elang kehilangan sumber makanan sehingga populasi ELANG ikut menurun.'
           ],
-          hasil: 'Populasi ulat meningkat pesat, akibatnya tanaman sawi menurun (dan populasi elang ikut menurun).',
+          hasil: 'Populasi ulat meningkat pesat, sedangkan populasi sawi dan elang ikut menurun.',
         },
       },
       {
         id: 'hati-hati',
-        judul: 'Bedakan Anggrek vs Benalu & Jangan Balik Arah Panah!',
+        judul: 'Jangan Balik Arah Panah & Bedakan Detritivor vs Pengurai!',
         isi: [
-          'Dua kekeliruan ini paling sering muncul pada soal ekosistem SD dan SMP.'
+          'Dua kesalahan ini sering muncul dalam soal bergambar rantai makanan.'
         ],
         poin: [
-          'Anggrek & paku tanduk rusa = KOMENSALISME (punya daun hijau, fotosintesis sendiri, hanya menumpang tempat); Benalu & tali putri = PARASITISME (mengisap sari makanan inang!).',
-          'Arah panah rantai makanan menunjuk ke PEMAKAN-nya (Padi → Tikus, artinya padi dimakan tikus), BUKAN sebaliknya!',
-          'Cacing tanah yang memakan serpihan daun gugur disebut detritivor, sedangkan jamur & bakteri yang memecah zat organik jadi mineral disebut pengurai (dekomposer).'
+          'Arah panah menunjuk ke PEMAKAN-nya (Padi → Tikus = padi dimakan tikus), BUKAN menunjuk ke makanan!',
+          'Cacing tanah dan keluwing yang memakan serpihan daun disebut DETRITIVOR; jamur dan bakteri yang menguraikan zat organik jadi mineral tanah disebut PENGURAI (dekomposer).',
+          'Makin ke atas piramida makanan, energi yang diteruskan makin sedikit karena sebagian dipakai makhluk hidup untuk bergerak dan tumbuh.'
         ],
       },
     ],
     ringkasCepat: [
-      'Ekosistem menyatukan komponen biotik (makhluk hidup) dan abiotik (air, tanah, cahaya, udara).',
-      'Rantai makanan mengalirkan energi dari Produsen → Konsumen I → II → III → Pengurai (panah berarti "dimakan oleh").',
-      'Simbiosis: Mutualisme (+/+), Komensalisme (+/0, misal anggrek), dan Parasitisme (+/−, misal benalu).',
-      'Hilangnya satu populasi akan meningkatkan mangsanya dan menurunkan pemangsanya secara berantai.'
+      'Rantai makanan mengalirkan energi: Produsen → Konsumen I → II → Puncak → Pengurai.',
+      'Panah (A → B) selalu dibaca "A dimakan oleh B".',
+      'Gabungan banyak rantai makanan yang saling terkait membentuk jaring-jaring makanan.',
+      'Jika satu populasi berkurang, mangsa di kirinya melonjak dan pemangsa di kanannya menurun.'
+    ],
+  },
+  'ipas-5a-simbiosis': {
+    id: 'ipas-5a-simbiosis',
+    mapel: 'ipas',
+    kelas: [4, 5, 6],
+    judul: 'Hubungan Simbiosis: Mutualisme, Komensalisme & Parasitisme',
+    durasiMenit: 6,
+    babRef: { mapel: 'ipas', index: 5 },
+    labRef: 'sd-ekosistem',
+    keywords: ['simbiosis', 'mutualisme', 'komensalisme', 'parasitisme', 'simbiosis mutualisme', 'anggrek', 'benalu', 'interaksi makhluk hidup'],
+    visual: {
+      svg: V220A.svgCompareCards('Tiga Jenis Simbiosis & Simbol Keuntungan (+ / 0 / −)', [
+        { badge: 'Mutualisme (+ / +)', head: 'Saling Menguntungkan', line1: 'Lebah & bunga (nektar + serbuk sari)', line2: 'Burung jalak & kerbau · Ikan badut & anemon' },
+        { badge: 'Komensalisme (+ / 0)', head: '1 Untung · 1 Netral', line1: 'Anggrek menempel di pohon mangga', line2: 'Ikan remora & hiu · Sirih merambat' },
+        { badge: 'Parasitisme (+ / −)', head: '1 Untung · 1 Rugi', line1: 'Benalu & pohon inang (curi sari makanan)', line2: 'Tali putri, nyamuk & cacing pita' },
+        { badge: 'Cek Cepat', head: 'Tanya: Siapa Rugi?', line1: 'Tidak ada rugi → Mutual / Komensal', line2: 'Ada yang dirugikan → Parasitisme' },
+      ], 'Amati efek nyata pada kedua makhluk hidup sebelum menentukan jenis simbiosisnya'),
+      caption: 'Kode (+ / +), (+ / 0), dan (+ / −) memudahkan kita membedakan tiga jenis simbiosis secara akurat.',
+      alt: 'Empat kartu simbiosis: mutualisme saling untung, komensalisme satu untung satu netral, parasitisme satu untung satu rugi, dan cara cek cepat.',
+    },
+    sections: [
+      {
+        id: 'konsep',
+        judul: 'Apa Itu Simbiosis dan Mengapa Terjadi di Alam?',
+        isi: [
+          'SIMBIOSIS adalah hubungan erat dan khas antara dua makhluk hidup berbeda jenis yang hidup berdampingan di suatu habitat. Hubungan ini terbentuk karena makhluk hidup saling membutuhkan makanan, tempat berlindung, atau bantuan berkembang biak.',
+          'Berdasarkan untung, netral, atau ruginya kedua pihak, simbiosis dibagi menjadi tiga jenis utama: MUTUALISME (keduanya untung), KOMENSALISME (satu untung, satu tidak untung maupun rugi), dan PARASITISME (satu untung, satu dirugikan).'
+        ],
+        poin: [
+          'Mutualisme (+ / +): kedua makhluk saling memberi manfaat nyata sehingga sama-sama lebih bertahan hidup.',
+          'Komensalisme (+ / 0): pihak yang ditumpangi tidak terganggu makanannya maupun kesehatannya.',
+          'Parasitisme (+ / −): pihak parasit mengambil zat makanan/darah sehingga merugikan inangnya.',
+          'Pihak yang ditumpangi atau dirugikan dalam simbiosis disebut INANG.'
+        ],
+      },
+      {
+        id: 'rumus',
+        judul: 'Tabel Tiga Jenis Simbiosis & Contoh Wajib Hafal',
+        isi: [
+          'Gunakan kode tanda (+ / 0 / −) untuk memeriksa masing-masing pihak satu per satu.'
+        ],
+        tabel: {
+          headers: ['Jenis Simbiosis', 'Kode Efek', 'Contoh Klasik & Alasannya'],
+          rows: [
+            ['Mutualisme', '(+ / +) Saling untung', 'Lebah & bunga (lebah dapat nektar, bunga terbantu penyerbukan) · Jalak & kerbau (kutu dimakan, jalak kenyang) · Ikan badut & anemon'],
+            ['Komensalisme', '(+ / 0) Untung–Netral', 'Anggrek & pohon mangga (menumpang cahaya, masak makanan sendiri) · Ikan remora & hiu · Paku tanduk rusa & pohon'],
+            ['Parasitisme', '(+ / −) Untung–Rugi', 'Benalu & pohon inang (mengisap sari makanan) · Tali putri & tanaman pagar · Nyamuk/kutu/cacing pita & manusia'],
+          ],
+        },
+        poin: [
+          'Tanyakan selalu dua kalimat pendek: "Apa untung/rugi pihak A?" lalu "Apa untung/rugi pihak B?" sebelum memilih jawaban.'
+        ],
+        rumus: [
+          { label: 'Kode Cepat', teks: 'Mutualisme (+/+) · Komensalisme (+/0) · Parasitisme (+/−)' },
+          { label: 'Ciri Parasit', teks: 'Mencuri nutrisi/darah dari inang → inang menjadi kurus atau layu' },
+        ],
+      },
+      {
+        id: 'contoh',
+        judul: 'Membedakan Dua Tanaman Menempel: Anggrek vs Benalu',
+        isi: [
+          'Meski sama-sama menempel di dahan pohon besar, cara makan kedua tanaman ini sangat berbeda.'
+        ],
+        poin: [
+          'Tanaman anggrek punya akar udara dan daun hijau sendiri sehingga membuat makanannya sendiri lewat fotosintesis.',
+          'Benalu menancapkan akar isap (haustoria) ke batang inang untuk mengambil air serta sari makanan pohon.'
+        ],
+        contohAnalog: {
+          tanya: 'Di halaman rumah, pohon mangga ditumbuhi satu rumpun anggrek di satu dahan dan seikat benalu di dahan lainnya. Tentukan jenis simbiosis untuk masing-masing pasangan!',
+          langkah: [
+            'Pasangan 1 (anggrek & mangga): anggrek mendapat tempat tinggi agar mudah terkena cahaya matahari (+), sedangkan mangga tidak kehilangan makanan maupun terganggu pertumbuhannya (0).',
+            'Jadi anggrek & pohon mangga adalah simbiosis KOMENSALISME.',
+            'Pasangan 2 (benalu & mangga): benalu mengambil air dan zat makanan dari batang mangga (+), sehingga dahan mangga bisa layu dan kering (−).',
+            'Jadi benalu & pohon mangga adalah simbiosis PARASITISME.'
+          ],
+          hasil: 'Anggrek–mangga = komensalisme (+/0) · Benalu–mangga = parasitisme (+/−).',
+        },
+      },
+      {
+        id: 'hati-hati',
+        judul: 'Jebakan Klasik: Singa vs Rusa Bukan Simbiosis!',
+        isi: [
+          'Perhatikan beda simbiosis dengan hubungan makan-memakan biasa (predasi).'
+        ],
+        poin: [
+          'Harimau memangsa rusa adalah PREDASI (pemangsa & mangsa), bukan simbiosis—karena tidak hidup berdampingan erat dalam jangka panjang.',
+          'Jangan tertukar anggrek/paku tanduk rusa (KOMENSALISME) dengan benalu/tali putri/bunga Rafflesia (PARASITISME).',
+          'Dua pohon atau dua kucing yang berebut cahaya atau makanan yang sama disebut KOMPETISI (persaingan), bukan simbiosis.'
+        ],
+      },
+    ],
+    ringkasCepat: [
+      'Simbiosis adalah hidup berdampingan erat antara dua makhluk berbeda jenis.',
+      'Mutualisme (+/+): lebah & bunga, jalak & kerbau, ikan badut & anemon.',
+      'Komensalisme (+/0): anggrek & pohon mangga, ikan remora & hiu.',
+      'Parasitisme (+/−): benalu & pohon inang, tali putri, nyamuk, dan cacing pita.'
     ],
   },
   'ipas-5b-pelestarian-alam': {
@@ -20710,107 +20727,6 @@ const MODUL_PART_A_220 = {
       'Konservasi in situ berada di habitat asli (Taman Nasional, Cagar Alam, Suaka Margasatwa); ex situ di luar habitat asli (Kebun Raya, Kebun Binatang).',
       'Terapkan prinsip 3R setiap hari: Reduce (kurangi), Reuse (pakai ulang), dan Recycle (daur ulang).',
       'Hentikan penggunaan bom ikan, perburuan satwa langka, dan pembuangan sampah ke sungai demi keseimbangan ekosistem.'
-    ],
-  },
-  'ipas-6a-cahaya-sifatnya': {
-    id: 'ipas-6a-cahaya-sifatnya',
-    mapel: 'ipas',
-    kelas: [4, 5, 6],
-    judul: 'Cahaya & Lima Sifat Utamanya',
-    durasiMenit: 7,
-    babRef: { mapel: 'ipas', index: 6 },
-    labRef: 'smp-optik',
-    keywords: ['sifat cahaya', 'merambat lurus', 'menembus benda bening', 'pemantulan cahaya', 'pembiasan cahaya', 'penguraian cahaya', 'pelangi', 'cermin datar cekung cembung'],
-    visual: {
-      svg: vis220ConceptCards(
-        'Lima Sifat Utama Cahaya di Sekitar Kita',
-        [
-          { tag: 'Sifat 1 & 2', head: 'Merambat Lurus & Tembus Bening', sub: 'Sinar senter lurus · Kaca jendela tembus cahaya', bg: '#fef3c7', accent: '#d97706' },
-          { tag: 'Sifat 3', head: 'Dapat Dipantulkan (Refleksi)', sub: 'Bercermin & periskop kapal selam', bg: '#e0f2fe', accent: '#0284c7' },
-          { tag: 'Sifat 4', head: 'Dapat Dibiaskan (Refraksi)', sub: 'Pensil di gelas air tampak patah; kolam tampak dangkal', bg: '#dcfce7', accent: '#15803d' },
-          { tag: 'Sifat 5', head: 'Dapat Diuraikan (Dispersi)', sub: 'Cahaya putih terurai jadi pelangi (Me-Ji-Ku-Hi-Bi-Ni-U)', bg: '#f3e8ff', accent: '#7c3aed' },
-        ],
-        'Cahaya tidak butuh medium (bisa merambat di ruang hampa luar angkasa dengan kecepatan 300.000 km/detik!)',
-      ),
-      caption: 'Dari bayangan lurus di tanah sampai warna pelangi seusai hujan, semua dijelaskan oleh lima sifat cahaya.',
-      alt: 'Empat kartu menampilkan lima sifat cahaya: merambat lurus, menembus benda bening, dipantulkan, dibiaskan, dan diuraikan',
-    },
-    sections: [
-      {
-        id: 'konsep',
-        judul: 'Mengapa Pensil di Gelas Air Tampak Patah & Pelangi Berwarna-Warni?',
-        isi: [
-          'Kita dapat melihat benda karena cahaya dari sumber cahaya (Matahari/lampu) memantul dari benda lalu masuk ke mata kita. Cahaya merambat dalam garis lurus (itulah sebabnya terbentuk bayangan tajam saat benda gelap menghalangi cahaya) dan dapat menembus benda bening seperti kaca dan air jernih.',
-          'Saat cahaya berpindah dari dua medium berbeda kerapatan (misalnya dari udara ke air), kecepatannya berubah sehingga arahnya berbelok—peristiwa ini disebut PEMBIASAN (refraksi), yang membuat sendok dalam gelas bening tampak patah dan dasar kolam jernih tampak lebih dangkal! Sementara ketika cahaya putih melewati prisma atau tetes air hujan, ia terurai menjadi 7 spektrum warna pelangi (DISPERSI): Merah, Jingga, Kuning, Hijau, Biru, Nila, Ungu.',
-          "Bayangkan mobil yang melaju kencang di jalan aspal lalu satu rodanya masuk ke lumpur sehingga arahnya berbelok: persis seperti itulah cahaya saat berpindah dari udara ke air—kecepatannya berubah sehingga lintasannya dibelokkan (dibiaskan), membuat sedotan di gelas tampak patah!"
-        ],
-        poin: [
-          'Pemantulan Teratur terjadi pada permukaan halus mengilap (cermin, air tenang) → menghasilkan bayangan jelas.',
-          'Pemantulan Baur (difus) terjadi pada permukaan kasar (tembok, kertas) → menerangi ruangan secara merata tanpa menyilaukan.',
-          'Cermin Datar (bayangan sama besar, tegak, tertukar kiri–kanan); Cermin Cembung (spion: bidang pandang luas, bayangan diperkecil); Cermin Cekung (reflektor senter/lampu mobil).'
-        ],
-        tabel: {
-          headers: ['Jenis Cermin', 'Sifat Bayangan Utama', 'Contoh Pemanfaatan'],
-          rows: [
-            ['Cermin Datar', 'Maya, tegak, sama besar, jarak sama', 'Cermin rias, periskop kapal selam'],
-            ['Cermin Cembung', 'Selalu maya, tegak, DIPERKECIL', 'Kaca spion motor/mobil, cermin tikungan jalan'],
-            ['Cermin Cekung', 'Bisa memperbesar (dekat) / mengumpulkan sinar', 'Reflektor senter, lampu sorot mobil, cermin dokter gigi'],
-          ],
-        },
-      },
-      {
-        id: 'rumus',
-        judul: 'Hukum Pemantulan Cahaya & Spektrum Pelangi',
-        isi: [
-          'Pada pemantulan teratur di cermin datar, sudut datang sinar selalu sama persis dengan sudut pantulnya terhadap garis normal (tegak lurus permukaan cermin).'
-        ],
-        poin: [
-          'Jembatan keledai 7 warna pelangi: Me-Ji-Ku-Hi-Bi-Ni-U (Merah, Jingga, Kuning, Hijau, Biru, Nila, Ungu).',
-          'Benda gelap (tidak tembus cahaya) membentuk bayangan gelap; benda buram (kaca es, kertas minyak) meneruskan sebagian cahaya saja.'
-        ],
-        rumus: [
-          { label: 'Hukum Pemantulan', teks: 'Sudut Datang (i) = Sudut Pantul (r)' },
-          { label: 'Spektrum Dispersi', teks: 'Cahaya Putih → Merah · Jingga · Kuning · Hijau · Biru · Nila · Ungu' },
-        ],
-      },
-      {
-        id: 'contoh',
-        judul: 'Contoh Analog Menjelaskan Cara Kerja Periskop & Dasar Kolam Dangkal',
-        isi: [
-          'Cocokkan peristiwa nyata dengan sifat cahaya yang mendasarinya.'
-        ],
-        poin: [
-          'Latihan pikir cakram Newton: Jika lingkaran kertas diwarnai 7 warna pelangi lalu diputar sangat cepat, mata kita melihatnya menjadi warna PUTIH—membuktikan cahaya putih adalah gabungan semua warna spektrum!'
-        ],
-        contohAnalog: {
-          tanya: 'Seorang anak melihat ikan koi di kolam jernih tampak berada lebih dekat ke permukaan air dibanding posisi aslinya, sementara temannya melihat bayangan wajahnya di kaca spion motor tampak lebih kecil. Sebutkan sifat cahaya dan jenis cermin pada kedua peristiwa tersebut!',
-          langkah: [
-            "Analisis peristiwa pertama (ikan di kolam tampak lebih dekat): cahaya dari ikan melintasi dua medium berbeda kerapatan, yaitu dari AIR (lebih rapat) ke UDARA (lebih renggang).",
-            "Saat keluar ke udara, cahaya dibelokkan menjauhi garis normal → peristiwa ini adalah PEMBIASAN cahaya (refraksi).",
-            "Analisis peristiwa kedua (kaca spion motor): permukaan spion memantulkan cahaya kendaraan dari belakang dengan bayangan maya, tegak, dan diperkecil agar sudut pandang luas.",
-            "Sifat bayangan selalu maya, tegak, dan diperkecil merupakan ciri khas PEMANTULAN pada CERMIN CEMBUNG."
-          ],
-          hasil: 'Ikan tampak dangkal akibat pembiasan cahaya; kaca spion memanfaatkan pemantulan pada cermin cembung.',
-        },
-      },
-      {
-        id: 'hati-hati',
-        judul: 'Bedakan Pemantulan vs Pembiasan & Spion Itu Cermin Cembung!',
-        isi: [
-          'Dua hal ini sering terbalik di soal pilihan ganda kelas 4–6 SD.'
-        ],
-        poin: [
-          'PEMANTULAN = cahaya memantul balik (cermin, spion, periskop); PEMBIASAN = cahaya menembus dan berbelok pindah medium (pensil tampak patah, kolam tampak dangkal, lensa kacamata).',
-          'Kaca spion kendaraan adalah cermin CEMBUNG (permukaan melengkung keluar), bukan cekung!',
-          "Pelangi muncul bukan karena satu sifat saja, melainkan gabungan PEMBIASAN, pemantulan di dalam tetesan hujan, dan PENGURAIAN (dispersi) cahaya putih menjadi 7 warna MeJiKuHiBiNiU!"
-        ],
-      },
-    ],
-    ringkasCepat: [
-      'Lima sifat cahaya: merambat lurus, menembus benda bening, dipantulkan, dibiaskan, dan diuraikan.',
-      'Pembiasan membuat pensil dalam gelas air tampak patah dan dasar kolam tampak lebih dangkal.',
-      'Dispersi menguraikan cahaya putih menjadi 7 warna pelangi (Me-Ji-Ku-Hi-Bi-Ni-U).',
-      'Cermin datar untuk rias/periskop, cermin cembung untuk spion, cermin cekung untuk reflektor senter.'
     ],
   },
   'ipas-6b-bunyi-pendengaran': {
@@ -22649,97 +22565,6 @@ const MODUL_PART_A_220 = {
       'Peredaran kecil: Bilik Kanan → Paru-paru → Serambi Kiri; Peredaran besar: Bilik Kiri → Tubuh → Serambi Kanan.',
       'Arteri selalu keluar dari jantung; Vena selalu menuju jantung (pengecualian kandungan O₂ pada pembuluh pulmonalis).',
       'Eritrosit angkut O₂, Leukosit lawan kuman, Trombosit bekukan luka, Plasma angkut sari makanan.'
-    ],
-  },
-  'g1-ipas-smp-keseimbangan-energi': {
-    id: 'g1-ipas-smp-keseimbangan-energi',
-    mapel: 'ipas',
-    kelas: [8, 9],
-    judul: 'Keseimbangan Energi Tubuh, Kalori & Metabolisme',
-    durasiMenit: 7,
-    labRef: 'smp-energi',
-    keywords: ['keseimbangan energi', 'kalori dan kilojoule', 'metabolisme tubuh', 'energi masuk', 'energi keluar', 'respirasi seluler', 'atp', 'neraca energi'],
-    visual: {
-      svg: vis220BalanceScale('Neraca Energi Tubuh: Energi Masuk (Makanan) vs Energi Terpakai', 'Energi Masuk (kkal)', 'Energi Terpakai (kkal)', 'Seimbang = Masuk ≈ Terpakai · Defisit = Masuk < Terpakai (tubuh cepat lelah) · 1 kkal ≈ 4,184 kJ'),
-      caption: 'Tubuh mengubah energi kimia dari makanan (kkal) menjadi energi gerak, panas tubuh, dan kerja organ dalam melalui metabolisme.',
-      alt: 'Timbangan neraca keseimbangan energi masuk dari makanan dan energi terpakai oleh aktivitas tubuh',
-    },
-    sections: [
-      {
-        id: 'konsep',
-        judul: 'Apa Itu Kalori Makanan & Bagaimana Tubuh Membakarnya Menjadi Energi?',
-        isi: [
-          'Di belakang kemasan susu atau biskuit, kamu sering melihat tulisan "Energi Total: 150 kkal". Kilokalori (kkal) adalah satuan energi kimia yang tersimpan dalam zat makanan (karbohidrat ~4 kkal/g, protein ~4 kkal/g, lemak ~9 kkal/g). Di dalam mitokondria sel tubuh kita, glukosa bereaksi dengan oksigen lewat RESPIRASI SELULER menghasilkan energi siap pakai (ATP), air, dan CO₂!',
-          'Energi tubuh kita mengikuti prinsip NERACA ENERGI sederhana: ada Energi Masuk (dari makanan dan minuman) dan ada Energi Terpakai (untuk kerja organ dasar saat diam/BMR seperti jantung & otak + aktivitas fisik seperti berjalan, belajar, dan berolahraga). Bila energi terpakai jauh melebihi asupan, cadangan energi terkuras sehingga tubuh terasa lemas dan lelah.',
-          "Bayangkan tubuh kita seperti ponsel pintar: makanan bergizi adalah pengisi daya (energi masuk), sedangkan berjalan, berpikir di kelas, dan detak jantung adalah pemakaian baterai (energi terpakai). Jika baterai terus dipakai tanpa diisi ulang cukup, tubuh otomatis masuk \"mode hemat daya\" sehingga terasa lemas dan lelah."
-        ],
-        poin: [
-          'BMR (Basal Metabolic Rate) adalah energi minimal yang tetap dipakai tubuh bahkan saat tidur (untuk detak jantung, bernapas, dan menjaga suhu tubuh ~37 °C).',
-          'Konversi ilmiah energi: 1 kkal = 4.184 Joule ≈ 4,184 kJ (dibulatkan dalam model sederhana: kJ ≈ kkal × 4.184 ÷ 1.000).',
-          'Air putih, vitamin, dan mineral bernilai 0 kkal, namun sangat penting membantu reaksi metabolisme berjalan lancar!'
-        ],
-        tabel: {
-          headers: ['Kondisi Neraca (Simulasi)', 'Hubungan Masuk vs Terpakai', 'Dampak pada Model Energi'],
-          rows: [
-            ['Seimbang', 'Energi Masuk ≈ Energi Terpakai', 'Cadangan energi stabil, tubuh bugar beraktivitas'],
-            ['Surplus (Masuk Lebih Besar)', 'Energi Masuk > Energi Terpakai', 'Kelebihan energi disimpan sebagai glikogen/lemak cadangan'],
-            ['Defisit (Terpakai Lebih Besar)', 'Energi Masuk < Energi Terpakai', 'Cadangan energi terpakai; bila terlalu besar tubuh cepat lelah'],
-          ],
-        },
-      },
-      {
-        id: 'rumus',
-        judul: 'Menghitung Selisih Neraca Energi & Konversi kkal ke kJ',
-        isi: [
-          'Untuk membandingkan asupan dan pengeluaran energi pada sebuah skenario aktivitas, hitung selisih mutlaknya terlebih dahulu, lalu konversikan ke kilojoule (kJ) bila diperlukan.'
-        ],
-        poin: [
-          'Selisih energi = |Energi Masuk − Energi Terpakai| (kkal).',
-          'Nilai kJ ≈ Math.round(selisih_kkal × 4.184 ÷ 1.000).'
-        ],
-        rumus: [
-          { label: 'Respirasi Seluler', teks: 'C₆H₁₂O₆ (Glukosa) + 6O₂  →  6CO₂ + 6H₂O + Energi (ATP)' },
-          { label: 'Konversi Satuan', teks: '1 kkal = 4.184 Joule ≈ 4,184 kJ' },
-        ],
-      },
-      {
-        id: 'contoh',
-        judul: 'Contoh Analog Menghitung Selisih Energi & Konversi ke Kilojoule',
-        isi: [
-          'Perhatikan bagaimana besar selisih energi dihitung dari asupan sarapan dan aktivitas bersepeda tokoh rekaan.'
-        ],
-        poin: [
-          'Latihan pikir zat gizi: Mengapa 10 gram lemak (~90 kkal) mengandung energi lebih dari dua kali lipat 10 gram karbohidrat (~40 kkal)? Karena ikatan kimia molekul lemak menyimpan energi padat per gramnya!'
-        ],
-        contohAnalog: {
-          tanya: 'Dalam simulasi tokoh rekaan, Koko memperoleh energi masuk sebesar 250 kkal dari bekal makan lalu memakai 350 kkal saat latihan lari. Berapa kkal selisih energinya, bagaimana status neracanya, dan kira-kira berapa kilojoule (kJ) besar selisih tersebut?',
-          langkah: [
-            "Catat kedua nilai: energi masuk = 250 kkal dan energi terpakai = 350 kkal.",
-            "Bandingkan keduanya: karena 350 kkal > 250 kkal, status neraca adalah energi terpakai lebih besar (defisit sementara).",
-            "Hitung besar selisihnya: 350 − 250 = 100 kkal.",
-            "Konversikan ke kilojoule memakai 4.184 J/kkal: 100 × 4.184 ÷ 1.000 = 418,4 → dibulatkan ke bilangan bulat terdekat menjadi 418 kJ."
-          ],
-          hasil: 'Selisih energi 100 kkal (≈ 418 kJ) dengan status energi terpakai lebih besar.',
-        },
-      },
-      {
-        id: 'hati-hati',
-        judul: 'Catatan Penting: Simulasi Edukatif & Jangan Diet Ekstrem saat Masa Tumbuh!',
-        isi: [
-          'Memahami kalori bertujuan membangun pola makan bergizi dan aktif bergerak, bukan membuat anak takut makan.'
-        ],
-        poin: [
-          'Anak usia SD dan SMP sedang berada dalam masa pertumbuhan aktif sehingga tetap membutuhkan kecukupan energi, protein, vitamin, dan mineral setiap hari.',
-          'Angka neraca energi di aplikasi adalah model edukatif untuk belajar konsep fisika-biologi, bukan rekomendasi diet medis.',
-          "Jangan tertukar 1 kalori kecil di fisika (4,184 Joule) dengan 1 kilokalori / kkal pada label makanan (1.000 kalori = 4.184 Joule ≈ 4,184 kJ)!"
-        ],
-      },
-    ],
-    ringkasCepat: [
-      'Energi kimia makanan diukur dalam kilokalori (1 kkal = 4.184 Joule ≈ 4,184 kJ).',
-      'Respirasi seluler di mitokondria mengubah glukosa + O₂ menjadi CO₂ + H₂O + energi (ATP).',
-      'Neraca energi membandingkan energi masuk (makanan) dengan energi terpakai (metabolisme dasar + aktivitas).',
-      'Karbohidrat & protein menyumbang ~4 kkal/g, lemak ~9 kkal/g, sedangkan air dan vitamin menyumbang 0 kkal.'
     ],
   },
   'g1-ipas-smp-pewarisan-mendel': {
@@ -30208,9 +30033,30 @@ const POSTER_HERO_PRESETS_220 = {
     img: 'modul-sains-ekosistem.webp',
     layout: 'poster',
     badge: 'Diorama Sains Koko',
-    title: 'Ekosistem Sawah, Tumbuhan Hijau & Tata Surya',
+    title: 'Menjelajahi Ekosistem, Tumbuhan & Tata Surya',
     alt: 'Diorama sains menampilkan ekosistem sawah, bunga matahari berakar, dan susunan tata surya',
-    caption: 'Energi matahari menggerakkan fotosintesis tumbuhan, rantai makanan ekosistem, hingga keseimbangan alam.',
+    caption: 'Cahaya matahari menggerakkan fotosintesis tumbuhan dan menjaga keseimbangan ekosistem.',
+  },
+  rantaiMakanan: {
+    img: 'modul-rantai-makanan.webp',
+    layout: 'poster',
+    badge: 'Rantai Makanan Sawah · Koko Rimba',
+    title: 'Aliran Energi: Padi → Belalang → Katak → Ular → Pengurai',
+    alt: 'Ilustrasi rantai makanan sawah bersama Koko Rimba: padi, belalang, katak, ular sawah, dan jamur pengurai',
+    caption: 'Setiap panah menunjukkan perpindahan energi saat satu makhluk hidup dimakan oleh tingkat berikutnya.',
+  },
+  simbiosis: {
+    img: 'modul-simbiosis.webp',
+    badge: 'Tiga Contoh Simbiosis di Alam',
+    title: 'Mutualisme, Komensalisme & Parasitisme',
+    cols: 3,
+    alt: 'Tiga panel simbiosis: lebah dan bunga kembang sepatu, anggrek di pohon mangga sehat, dan benalu pada ranting layu',
+    caption: 'Amati kedua pihak dalam setiap pasangan untuk membedakan siapa yang untung, netral, atau dirugikan.',
+    panels: [
+      { title: 'Mutualisme (+ / +)', desc: 'Lebah mendapat nektar, bunga terbantu penyerbukan.' },
+      { title: 'Komensalisme (+ / 0)', desc: 'Anggrek menumpang cahaya; pohon mangga tetap sehat.' },
+      { title: 'Parasitisme (+ / −)', desc: 'Benalu mengisap sari makanan hingga ranting inang layu.' },
+    ],
   },
 };
 
@@ -30260,9 +30106,122 @@ const DIRECT_HERO_BY_MODUL_ID_220 = {
   'g1-ppkn-smp-harmoni-global': POSTER_HERO_PRESETS_220.antiBullying,
   'ppkn-2b-keragaman-nusantara': POSTER_HERO_PRESETS_220.budayaNusantara,
   'ipas-7b-geografis-indonesia': POSTER_HERO_PRESETS_220.budayaNusantara,
-  'ipas-5a-ekosistem-rantai': POSTER_HERO_PRESETS_220.sainsEkosistem,
+  'ipas-5a-ekosistem': POSTER_HERO_PRESETS_220.sainsEkosistem,
+  'ipas-5a-rantai-makanan': POSTER_HERO_PRESETS_220.rantaiMakanan,
+  'ipas-5a-simbiosis': POSTER_HERO_PRESETS_220.simbiosis,
   'ipas-3a-bagian-tumbuhan': POSTER_HERO_PRESETS_220.sainsEkosistem,
   'ipas-3b-fotosintesis': POSTER_HERO_PRESETS_220.sainsEkosistem,
+  // 110 Poster Dunia Nyata (Data Tambahan Offline di APK / langsung tampil di Web)
+  'mat-12-berhitung-10': { img: 'modul-mat-berhitung-10.webp', layout: 'poster', badge: 'Berhitung Sehari-hari', title: 'Menghitung Buah di Pasar', caption: 'Berhitung membantu kita menghitung jumlah buah, mainan, dan benda di sekitar dengan tepat.', alt: 'Menghitung Buah di Pasar' },
+  'mat-21-konkret-1-20': { img: 'modul-mat-konkret-1-20.webp', layout: 'poster', badge: 'Tambah & Kurang', title: 'Berbagi Kue di Dapur', caption: 'Penjumlahan dan pengurangan memudahkan kita menambah stok jajanan atau membaginya ke teman.', alt: 'Berbagi Kue di Dapur' },
+  'mat-11a-bangun-datar-dasar': { img: 'modul-mat-bangun-datar-dasar.webp', layout: 'poster', badge: 'Geometri Sekitar Kita', title: 'Ubin Taman Warna-Warni', caption: 'Mengenal lingkaran, segitiga, dan segiempat membantu kita merancang ubin, rambu, dan bangunan di sekitar.', alt: 'Ubin Taman Warna-Warni' },
+  'mat-11b-pola-gambar-bilangan': { img: 'modul-mat-pola-gambar-bilangan.webp', layout: 'poster', badge: 'Pola & Irama Visual', title: 'Merangkai Pola Batik & Manik', caption: 'Mengenali pola membuat kita mudah memprediksi urutan motif kain, hiasan, dan langkah kegiatan.', alt: 'Merangkai Pola Batik & Manik' },
+  'mat-11c-membaca-jam-dasar': { img: 'modul-mat-membaca-jam-dasar.webp', layout: 'poster', badge: 'Mengatur Waktu Harian', title: 'Jadwal Kegiatan Harian', caption: 'Membaca jam analog membantu kita disiplin bangun pagi, berangkat sekolah, belajar, dan bermain tepat waktu.', alt: 'Jadwal Kegiatan Harian' },
+  'mat-13-puluhan-satuan': { img: 'modul-mat-puluhan-satuan.webp', layout: 'poster', badge: 'Kelompok Puluhan', title: 'Mengikat Pensil & Bambu', caption: 'Mengelompokkan benda per sepuluh membuat kita jauh lebih cepat menghitung jumlah barang yang banyak.', alt: 'Mengikat Pensil & Bambu' },
+  'mat-0-nilai-tempat': { img: 'modul-mat-nilai-tempat.webp', layout: 'poster', badge: 'Nilai Tempat Uang', title: 'Menata Tabungan Sekolah', caption: 'Memahami nilai tempat membantu kita menghitung uang tabungan, harga belanja, dan jumlah penduduk dengan akurat.', alt: 'Menata Tabungan Sekolah' },
+  'mat-14-perkalian-penjumlahan': { img: 'modul-mat-perkalian-penjumlahan.webp', layout: 'poster', badge: 'Kelompok Sama Banyak', title: 'Menata Kue & Rak Telur', caption: 'Perkalian membantu kita menghitung total kue, telur, atau kursi yang tersusun dalam baris sama banyak dengan cepat.', alt: 'Menata Kue & Rak Telur' },
+  'mat-2-hitung-bersusun': { img: 'modul-mat-hitung-bersusun.webp', layout: 'poster', badge: 'Logistik & Kemasan', title: 'Mengemas Panen Jeruk', caption: 'Hitung bersusun dan pembagian porogapit berguna untuk menghitung stok besar dan membaginya rata ke banyak peti.', alt: 'Mengemas Panen Jeruk' },
+  'mat-1a-pecahan-biasa': { img: 'modul-mat-pecahan-biasa.webp', layout: 'poster', badge: 'Berbagi Sama Rata', title: 'Memotong Martabak & Pizza', caption: 'Pecahan membantu kita membagi makanan, waktu, dan bahan masakan secara adil sesuai bagian masing-masing.', alt: 'Memotong Martabak & Pizza' },
+  'mat-1b-desimal-nilai-tempat': { img: 'modul-mat-desimal-nilai-tempat.webp', layout: 'poster', badge: 'Takaran Super Teliti', title: 'Menakar Sirup & Cairan', caption: 'Bilangan desimal dipakai saat kita butuh ketelitian tinggi seperti menakar obat, mengukur suhu, dan mencatat waktu lari.', alt: 'Menakar Sirup & Cairan' },
+  'mat-1c-persen-konversi': { img: 'modul-mat-persen-konversi.webp', layout: 'poster', badge: 'Bagian dari Keseluruhan', title: 'Membandingkan Isi & Diskon', caption: 'Persen memudahkan kita membaca potongan harga belanja, kapasitas baterai, dan progres target belajar.', alt: 'Membandingkan Isi & Diskon' },
+  'mat-16-pecahan-senilai': { img: 'modul-mat-pecahan-senilai.webp', layout: 'poster', badge: 'Bagian Sama Besar', title: 'Dua Potongan Cokelat Sama', caption: 'Pecahan senilai membantu kita melihat bahwa potongan berbeda ukuran bisa menghasilkan porsi total yang sama besar.', alt: 'Dua Potongan Cokelat Sama' },
+  'mat-4a-fpb-kpk': { img: 'modul-mat-fpb-kpk.webp', layout: 'poster', badge: 'Paket Adil & Jadwal', title: 'Bingkisan Sama & Kereta Bertemu', caption: 'FPB membantu membagi bingkisan sama rata tanpa sisa, sedangkan KPK memprediksi kapan dua jadwal bertemu bersamaan.', alt: 'Bingkisan Sama & Kereta Bertemu' },
+  'mat-4b-pola-barisan': { img: 'modul-mat-pola-barisan.webp', layout: 'poster', badge: 'Susunan Bertingkat', title: 'Kursi Stadion & Tangga Taman', caption: 'Barisan bilangan dipakai arsitek untuk menghitung jumlah kursi stadion bertingkat dan pertumbuhan tanaman tiap minggu.', alt: 'Kursi Stadion & Tangga Taman' },
+  'mat-5a-satuan-panjang-berat-waktu': { img: 'modul-mat-satuan-panjang-berat-waktu.webp', layout: 'poster', badge: 'Alat Ukur Harian', title: 'Menimbang, Mengukur & Durasi', caption: 'Menguasai satuan panjang, berat, volume, dan waktu membuat kita tepat saat memasak, menjahit, dan mengirim paket.', alt: 'Menimbang, Mengukur & Durasi' },
+  'mat-5b-kecepatan-jarak-waktu': { img: 'modul-mat-kecepatan-jarak-waktu.webp', layout: 'poster', badge: 'Gerak & Aliran Air', title: 'Laju Perahu & Debit Selang', caption: 'Rumus kecepatan membantu memperkirakan lama perjalanan, sedangkan debit menentukan berapa cepat tangki air penuh.', alt: 'Laju Perahu & Debit Selang' },
+  'mat-6a-jenis-besar-sudut': { img: 'modul-mat-jenis-besar-sudut.webp', layout: 'poster', badge: 'Sudut di Bangunan', title: 'Kemiringan Atap & Pintu', caption: 'Mengukur sudut penting agar atap rumah tahan hujan, pintu terbuka leluasa, dan rangka jembatan berdiri kokoh.', alt: 'Kemiringan Atap & Pintu' },
+  'mat-6b-keliling-luas-bangun': { img: 'modul-mat-keliling-luas-bangun.webp', layout: 'poster', badge: 'Pagar & Taman Indah', title: 'Memagari Kolam & Kebun Bunga', caption: 'Keliling dipakai menghitung panjang pagar taman, sedangkan luas menentukan jumlah rumput atau keramik yang dibutuhkan.', alt: 'Memagari Kolam & Kebun Bunga' },
+  'mat-15-keliling-luas': { img: 'modul-mat-keliling-luas.webp', layout: 'poster', badge: 'Lapangan & Karpet Rumput', title: 'Memasang Rumput Lapangan Mini', caption: 'Menghitung keliling dan luas persegi panjang membantu menentukan kebutuhan cat garis dan rumput lapangan olahraga.', alt: 'Memasang Rumput Lapangan Mini' },
+  'mat-7-bangun-ruang-volume': { img: 'modul-mat-bangun-ruang-volume.webp', layout: 'poster', badge: 'Kemasan & Daya Tampung', title: 'Buka Kardus & Isi Akuarium', caption: 'Jaring-jaring dan volume berguna saat merancang dus kemasan barang serta menghitung daya tampung bak air atau akuarium.', alt: 'Buka Kardus & Isi Akuarium' },
+  'mat-7b-tabung-kerucut-bola': { img: 'modul-mat-tabung-kerucut-bola.webp', layout: 'poster', badge: 'Bangun Sisi Lengkung', title: 'Botol Minum, Tumpeng & Bola', caption: 'Volume tabung, kerucut, dan bola dipakai untuk merancang botol minuman, cetakan tumpeng, hingga tangki penyimpanan.', alt: 'Botol Minum, Tumpeng & Bola' },
+  'mat-3a-rasio-perbandingan': { img: 'modul-mat-rasio-perbandingan.webp', layout: 'poster', badge: 'Takaran & Kerja Tim', title: 'Resep Jus & Proyek Bersama', caption: 'Perbandingan senilai menjaga rasa resep tetap pas saat porsi ditambah, sedangkan berbalik nilai menghitung waktu kerja tim.', alt: 'Resep Jus & Proyek Bersama' },
+  'mat-3b-skala-denah': { img: 'modul-mat-skala-denah.webp', layout: 'poster', badge: 'Peta & Maket Mini', title: 'Maket Sekolah & Peta Wilayah', caption: 'Skala memungkinkan peta kecil dan maket miniatur menggambarkan ukuran gedung serta jarak jalan raya sebenarnya secara tepat.', alt: 'Maket Sekolah & Peta Wilayah' },
+  'mat-3c-statistika-data': { img: 'modul-mat-statistika-data.webp', layout: 'poster', badge: 'Membaca Data Survei', title: 'Survei Buah Favorit Kelas', caption: 'Statistika dan diagram membantu sekolah dan peneliti merangkum hasil survei agar keputusan mudah diambil.', alt: 'Survei Buah Favorit Kelas' },
+  'mat-3d-peluang-ruang-sampel': { img: 'modul-mat-peluang-ruang-sampel.webp', layout: 'poster', badge: 'Memprediksi Kemungkinan', title: 'Roda Warna & Kombinasi Baju', caption: 'Peluang digunakan dalam prakiraan cuaca, permainan papan yang adil, hingga memperkirakan risiko kejadian.', alt: 'Roda Warna & Kombinasi Baju' },
+  'mat-17-ratarata-median': { img: 'modul-mat-ratarata-median.webp', layout: 'poster', badge: 'Nilai Tengah & Rata', title: 'Meratakan Tumpukan Buku', caption: 'Rata-rata menunjukkan gambaran umum nilai kelas, sedangkan median menemukan posisi tepat di tengah tanpa terpengaruh nilai ekstrem.', alt: 'Meratakan Tumpukan Buku' },
+  'mat-14b-pembagian-dasar': { img: 'modul-mat-pembagian-dasar.webp', layout: 'poster', badge: 'Bagi Rata Tanpa Ribut', title: 'Membagi Pisang Goreng Merata', caption: 'Pembagian memastikan setiap teman mendapat jumlah makanan, kartu, atau giliran bermain yang adil dan sama rata.', alt: 'Membagi Pisang Goreng Merata' },
+  'mat-18-plsv': { img: 'modul-mat-plsv.webp', layout: 'poster', badge: 'Mencari Nilai Misteri', title: 'Timbangan Kotak Rahasia', caption: 'Persamaan linear membantu kita menemukan harga satuan atau berat benda misterius dari keseimbangan informasi yang diketahui.', alt: 'Timbangan Kotak Rahasia' },
+  'mat-19-pythagoras': { img: 'modul-mat-pythagoras.webp', layout: 'poster', badge: 'Segitiga Siku Kokoh', title: 'Tangga Kayu & Siku Bangunan', caption: 'Teorema Pythagoras membantu tukang bangunan memastikan sudut dinding siku-siku dan menghitung panjang tangga yang aman.', alt: 'Tangga Kayu & Siku Bangunan' },
+  'mat-20-persamaan-kuadrat': { img: 'modul-mat-persamaan-kuadrat.webp', layout: 'poster', badge: 'Lintasan Melengkung', title: 'Lemparan Bola ke Ring', caption: 'Persamaan kuadrat membantu memprediksi titik jatuh bola, lintasan air mancur, hingga ukuran luas taman paling efisien.', alt: 'Lemparan Bola ke Ring' },
+  'mat-8a-bilangan-bulat': { img: 'modul-mat-bilangan-bulat.webp', layout: 'poster', badge: 'Atas & Bawah Nol', title: 'Puncak Gunung & Dasar Laut', caption: 'Bilangan negatif dan positif dipakai untuk mengukur suhu ruang pendingin, ketinggian gunung, serta kedalaman laut.', alt: 'Puncak Gunung & Dasar Laut' },
+  'mat-8b-bentuk-aljabar': { img: 'modul-mat-bentuk-aljabar.webp', layout: 'poster', badge: 'Mengelompokkan Paket', title: 'Menyortir Kotak & Paket', caption: 'Aljabar menyederhanakan perhitungan belanja grosir dan bahan proyek dengan mengelompokkan jenis barang yang sejenis.', alt: 'Menyortir Kotak & Paket' },
+  'mat-9a-fungsi-linear-gradien': { img: 'modul-mat-fungsi-linear-gradien.webp', layout: 'poster', badge: 'Kemiringan & Laju Tetap', title: 'Jalur Ramah Kursi Roda', caption: 'Gradien garis lurus dipakai merancang kemiringan jalan tanjakan yang aman serta menghitung tarif tetap jarak tempuh.', alt: 'Jalur Ramah Kursi Roda' },
+  'mat-9b-spldv': { img: 'modul-mat-spldv.webp', layout: 'poster', badge: 'Memecahkan Harga Paket', title: 'Tebak Harga Paket Kantin', caption: 'SPLDV membantu kita memecahkan harga dua menu berbeda sekaligus dari dua struk paket makanan yang dibeli.', alt: 'Tebak Harga Paket Kantin' },
+  'mat-9c-pythagoras-jarak': { img: 'modul-mat-pythagoras-jarak.webp', layout: 'poster', badge: 'Jalur Terpendek Peta', title: 'Rute Pintas Kompas & Taman', caption: 'Aplikasi Pythagoras dipakai navigasi GPS, pelayaran, dan penjelajah alam untuk menghitung jarak lurus terpendek antartitik.', alt: 'Rute Pintas Kompas & Taman' },
+  'mat-10a-persamaan-kuadrat-diskriminan': { img: 'modul-mat-persamaan-kuadrat-diskriminan.webp', layout: 'poster', badge: 'Lengkungan Jembatan', title: 'Kabel Jembatan & Air Mancur', caption: 'Grafik parabola dan diskriminan membantu insinyur merancang lengkungan jembatan kokoh serta mengatur tinggi semburan air mancur.', alt: 'Kabel Jembatan & Air Mancur' },
+  'mat-10b-kesebangunan-kongruen': { img: 'modul-mat-kesebangunan-kongruen.webp', layout: 'poster', badge: 'Ukur Tinggi Tanpa Panjat', title: 'Bayangan Pohon & Layangan Kembar', caption: 'Kesebangunan memungkinkan kita mengukur tinggi pohon atau menara hanya lewat bayangan matahari tanpa harus memanjatnya.', alt: 'Bayangan Pohon & Layangan Kembar' },
+  'mat-10c-statistika-lanjutan': { img: 'modul-mat-statistika-lanjutan.webp', layout: 'poster', badge: 'Sebaran & Kuartil Data', title: 'Mengelompokkan Tinggi Tanaman', caption: 'Kuartil dan jangkauan membantu peneliti melihat sebaran data paling rendah, tengah, dan tertinggi agar evaluasi lebih adil.', alt: 'Mengelompokkan Tinggi Tanaman' },
+  'mat-22-transformasi-koordinat': { img: 'modul-mat-transformasi-koordinat.webp', layout: 'poster', badge: 'Simetri & Desain Grafis', title: 'Menggeser & Mencerminkan Motif', caption: 'Transformasi geometri dipakai desainer game, animasi, dan pengrajin batik untuk menggeser, mencerminkan, memutar, serta memperbesar motif.', alt: 'Menggeser & Mencerminkan Motif' },
+  'ipas-0b-fase-bulan-gerhana': { img: 'modul-ipas-0b-fase-bulan-gerhana.webp', layout: 'poster', badge: 'IPAS • K4,5,6', title: 'Fase Bulan, Pasang Surut & Gerhana Matahari–Bulan', caption: 'Koko mengamati diorama orrery fase bulan, gerhana, dan pengaruh gravitasi bulan terhadap pasang surut air laut di observatorium pantai.', alt: 'Fase Bulan, Pasang Surut & Gerhana Matahari–Bulan' },
+  'ipas-1b-sistem-pencernaan': { img: 'modul-ipas-1b-sistem-pencernaan.webp', layout: 'poster', badge: 'IPAS • K4,5,6', title: 'Sistem Pencernaan Manusia: Organ, Mekanis & Kimiawi', caption: 'Koko menjelaskan perjalanan makanan secara mekanis dan kimiawi melalui model anatomi transparan saluran pencernaan manusia.', alt: 'Sistem Pencernaan Manusia: Organ, Mekanis & Kimiawi' },
+  'ipas-1c-sistem-pernapasan': { img: 'modul-ipas-1c-sistem-pernapasan.webp', layout: 'poster', badge: 'IPAS • K4,5,6', title: 'Sistem Pernapasan Manusia, Alveolus & Diafragma', caption: 'Koko memperagakan kerja paru-paru, percabangan bronkus, gelembung alveolus, dan gerak diafragma menggunakan model bell-jar dan anatomi 3D.', alt: 'Sistem Pernapasan Manusia, Alveolus & Diafragma' },
+  'ipas-2a-gaya-gerak': { img: 'modul-ipas-2a-gaya-gerak.webp', layout: 'poster', badge: 'IPAS • K3,4,5,6', title: 'Gaya & Pengaruhnya terhadap Gerak Benda', caption: 'Koko mempraktikkan pengaruh gaya dorong, tarik, gesek, dan ubah bentuk pada benda di halaman sekolah yang cerah.', alt: 'Gaya & Pengaruhnya terhadap Gerak Benda' },
+  'ipas-2b-energi-perubahan': { img: 'modul-ipas-2b-energi-perubahan.webp', layout: 'poster', badge: 'IPAS • K3,4,5,6', title: 'Bentuk Energi, Perubahan Energi & Energi Alternatif', caption: 'Koko mengeksplorasi energi surya, angin, dan air yang berubah menjadi energi listrik dan gerak di taman ekologi mini.', alt: 'Bentuk Energi, Perubahan Energi & Energi Alternatif' },
+  'ipas-2c-sifat-magnet': { img: 'modul-ipas-2c-sifat-magnet.webp', layout: 'poster', badge: 'IPAS • K4,5,6', title: 'Sifat, Kutub, Medan & Cara Membuat Magnet', caption: 'Koko bereksperimen dengan magnet ladam, magnet batang, pola serbuk besi medan magnet, dan elektromagnet paku lilitan kawat.', alt: 'Sifat, Kutub, Medan & Cara Membuat Magnet' },
+  'ipas-4-wujud-zat': { img: 'modul-ipas-4-wujud-zat.webp', layout: 'poster', badge: 'IPAS • K3,4,5,6', title: 'Wujud Zat (Padat, Cair, Gas) & Enam Perubahan Wujud', caption: 'Koko mengamati perubahan wujud padat, cair, dan gas melalui es batu, air mendidih, uap kondensasi, dan sublimasi kapur barus.', alt: 'Wujud Zat (Padat, Cair, Gas) & Enam Perubahan Wujud' },
+  'ipas-0a-tata-surya-planet': { img: 'modul-ipas-0a-tata-surya-planet.webp', layout: 'poster', badge: 'IPAS • K3,4,5,6', title: 'Tata Surya, Susunan 8 Planet & Gerak Bumi', caption: 'Koko mengagumi susunan delapan planet mengelilingi Matahari beserta gerak rotasi dan revolusi Bumi di galeri planetarium.', alt: 'Tata Surya, Susunan 8 Planet & Gerak Bumi' },
+  'ipas-1a-makanan-bergizi': { img: 'modul-ipas-1a-makanan-bergizi.webp', layout: 'poster', badge: 'IPAS • K3,4,5,6', title: 'Makanan Bergizi Seimbang & Panduan Isi Piringku', caption: 'Koko menyajikan piring makan bergizi seimbang khas Indonesia berisi nasi, lauk protein, sayur warna-warni, buah segar, dan air putih.', alt: 'Makanan Bergizi Seimbang & Panduan Isi Piringku' },
+  'ipas-6a-cahaya-sifat': { img: 'modul-ipas-6a-cahaya-sifat.webp', layout: 'poster', badge: 'IPAS • K4,5,6', title: 'Cahaya & Lima Sifat Cahaya dalam Kehidupan', caption: 'Koko menguji perambatan lurus, pemantulan cermin, pembiasan pensil dalam air, serta penguraian pelangi melalui prisma kaca.', alt: 'Cahaya & Lima Sifat Cahaya dalam Kehidupan' },
+  'ipas-6c-listrik-sederhana': { img: 'modul-ipas-6c-listrik-sederhana.webp', layout: 'poster', badge: 'IPAS • K5,6', title: 'Listrik Sederhana: Rangkaian Seri, Paralel & Konduktor–Isolator', caption: 'Koko merakit papan rangkaian seri dan paralel dengan baterai, sakelar, lampu pijar mini, serta menguji benda konduktor dan isolator.', alt: 'Listrik Sederhana: Rangkaian Seri, Paralel & Konduktor–Isolator' },
+  'ipas-7a-siklus-air-cuaca': { img: 'modul-ipas-7a-siklus-air-cuaca.webp', layout: 'poster', badge: 'IPAS • K3,4,5,6', title: 'Siklus Air (7 Tahap Ilmiah), Cuaca & Resapan Tanah', caption: 'Koko mengamati diorama penampang alam siklus air lengkap dari penguapan laut, transpirasi hutan, hujan pegunungan, hingga resapan air tanah.', alt: 'Siklus Air (7 Tahap Ilmiah), Cuaca & Resapan Tanah' },
+  'ipas-8a-asam-basa-ph': { img: 'modul-ipas-8a-asam-basa-ph.webp', layout: 'poster', badge: 'IPA • K7,8,9', title: 'Asam, Basa, Garam, Kertas Lakmus & Skala pH', caption: 'Koko menguji larutan alami dengan kertas lakmus dan indikator warna kubis ungu yang membentuk gradasi spektrum asam hingga basa.', alt: 'Asam, Basa, Garam, Kertas Lakmus & Skala pH' },
+  'ipas-8b-massa-jenis': { img: 'modul-ipas-8b-massa-jenis.webp', layout: 'poster', badge: 'IPA • K7,8', title: 'Massa Jenis & Peristiwa Terapung, Melayang, Tenggelam', caption: 'Koko mengamati fenomena terapung, melayang, dan tenggelam pada tabung air berlapis serta perbandingan blok kayu dan logam di neraca.', alt: 'Massa Jenis & Peristiwa Terapung, Melayang, Tenggelam' },
+  'ipas-8c-suhu-kalor': { img: 'modul-ipas-8c-suhu-kalor.webp', layout: 'poster', badge: 'IPA • K7,8', title: 'Suhu, Konversi Termometer, Pemuaian & Perpindahan Kalor', caption: 'Koko mendemonstrasikan perpindahan kalor secara konduksi, konveksi, dan radiasi serta eksperimen pemuaian logam di laboratorium IPA.', alt: 'Suhu, Konversi Termometer, Pemuaian & Perpindahan Kalor' },
+  'ipas-9a-usaha-pesawat-tuas': { img: 'modul-ipas-9a-usaha-pesawat-tuas.webp', layout: 'poster', badge: 'IPA • K8,9', title: 'Usaha, Daya & Pesawat Sederhana (Tuas, Katrol, Bidang Miring)', caption: 'Koko mengoperasikan miniatur tuas pengungkit, sistem katrol ganda, dan bidang miring untuk mengangkat beban di bengkel mekanika.', alt: 'Usaha, Daya & Pesawat Sederhana (Tuas, Katrol, Bidang Miring)' },
+  'ipas-9b-listrik-hukum-ohm': { img: 'modul-ipas-9b-listrik-hukum-ohm.webp', layout: 'poster', badge: 'IPA • K8,9', title: 'Listrik Dinamis, Hukum Ohm, Hambatan & Energi Listrik', caption: 'Koko mengatur penggeser reostat hambatan pada papan rangkaian listrik dinamis dengan jarum pengukur analog dan bola lampu terang.', alt: 'Listrik Dinamis, Hukum Ohm, Hambatan & Energi Listrik' },
+  'ipas-10a-sel-jaringan': { img: 'modul-ipas-10a-sel-jaringan.webp', layout: 'poster', badge: 'IPA • K7,8', title: 'Struktur Sel Hewan, Sel Tumbuhan, Organel & Hierarki Jaringan', caption: 'Koko membandingkan model 3D sel tumbuhan berkloroplas hijau dan sel hewan beserta organelnya di samping mikroskop cahaya.', alt: 'Struktur Sel Hewan, Sel Tumbuhan, Organel & Hierarki Jaringan' },
+  'ipas-10b-sistem-organ-manusia': { img: 'modul-ipas-10b-sistem-organ-manusia.webp', layout: 'poster', badge: 'IPA • K8,9', title: 'Sistem Organ Tubuh Manusia: Ekskresi, Gerak & Koordinasi', caption: 'Koko mengamati keterpaduan sistem rangka-otot, sistem saraf otak, dan organ ginjal ekskresi pada model anatomi transparan.', alt: 'Sistem Organ Tubuh Manusia: Ekskresi, Gerak & Koordinasi' },
+  'ipas-10c-bioteknologi': { img: 'modul-ipas-10c-bioteknologi.webp', layout: 'poster', badge: 'IPA • K9', title: 'Bioteknologi Konvensional (Fermentasi) & Bioteknologi Modern', caption: 'Koko membandingkan produk fermentasi tradisional seperti tempe, yogurt, dan roti dengan kultur jaringan tanaman modern di laboratorium.', alt: 'Bioteknologi Konvensional (Fermentasi) & Bioteknologi Modern' },
+  'g1-ipas-smp-gerak-newton': { img: 'modul-g1-ipas-smp-gerak-newton.webp', layout: 'poster', badge: 'IPA • K7,8,9', title: 'Gerak Lurus (GLB, GLBB), Percepatan & Tiga Hukum Newton', caption: 'Koko mengamati lintasan mobil mini berkecepatan tetap, lereng percepatan, dan roket balon aksi-reaksi pada arena eksperimen Hukum Newton.', alt: 'Gerak Lurus (GLB, GLBB), Percepatan & Tiga Hukum Newton' },
+  'g1-ipas-smp-getaran-gelombang': { img: 'modul-g1-ipas-smp-getaran-gelombang.webp', layout: 'poster', badge: 'IPA • K8,9', title: 'Getaran, Gelombang Transversal–Longitudinal & Cepat Rambat', caption: 'Koko menggetarkan pegas slinky, tali gelombang transversal, garpu tala, dan tangki riak air di ruang eksperimen fisika.', alt: 'Getaran, Gelombang Transversal–Longitudinal & Cepat Rambat' },
+  'g1-ipas-smp-peredaran-darah': { img: 'modul-g1-ipas-smp-peredaran-darah.webp', layout: 'poster', badge: 'IPA • K8,9', title: 'Sistem Peredaran Darah Ganda & Jantung Manusia', caption: 'Koko memperlihatkan alur peredaran darah kecil dan besar melalui model jantung empat ruang dengan pembuluh darah merah dan biru.', alt: 'Sistem Peredaran Darah Ganda & Jantung Manusia' },
+  'g1-ipas-smp-pewarisan-mendel': { img: 'modul-g1-ipas-smp-pewarisan-mendel.webp', layout: 'poster', badge: 'IPA • K9', title: 'Pewarisan Sifat Mendel, DNA & Persilangan Punnett', caption: 'Koko mengamati persilangan kacang ercis berbunga ungu dan putih, polong biji bulat-keriput, serta untai DNA di kebun kaca.', alt: 'Pewarisan Sifat Mendel, DNA & Persilangan Punnett' },
+  'g1-ipas-smp-atom-ion-molekul': { img: 'modul-g1-ipas-smp-atom-ion-molekul.webp', layout: 'poster', badge: 'IPA • K9', title: 'Atom, Partikel Subatom (p⁺, n⁰, e⁻), Ion & Molekul', caption: 'Koko merakit model atom berinti proton-neutron dengan elektron mengorbit serta struktur molekul air dan kristal garam dapur.', alt: 'Atom, Partikel Subatom (p⁺, n⁰, e⁻), Ion & Molekul' },
+  'g1-ipas-smp-energi-tubuh': { img: 'modul-g1-ipas-smp-energi-tubuh.webp', layout: 'poster', badge: 'IPA • K7,8,9', title: 'Keseimbangan Energi Tubuh, Kalori & Metabolisme Dasar', caption: 'Koko memvisualisasikan keseimbangan antara asupan energi makanan sehat dan energi gerak olahraga pada timbangan raksasa di taman.', alt: 'Keseimbangan Energi Tubuh, Kalori & Metabolisme Dasar' },
+  'ppkn-4b-uud-konstitusi': { img: 'modul-ppkn-4b-uud-konstitusi.webp', layout: 'poster', badge: 'PPKn • K7,8,9', title: 'UUD NRI Tahun 1945, Makna Pembukaan & Konstitusi', caption: 'Koko berdiri penuh hormat di depan pilar bangunan klasik bergaya Nusantara bersama buku konstitusi berhias lambang negara dan bendera Merah Putih.', alt: 'UUD NRI Tahun 1945, Makna Pembukaan & Konstitusi' },
+  'ppkn-5a-demokrasi-pemilu': { img: 'modul-ppkn-5a-demokrasi-pemilu.webp', layout: 'poster', badge: 'PPKn • K7,8,9', title: 'Demokrasi Pancasila dan Asas Pemilu LUBER JURDIL', caption: 'Koko bersama warga beragam suku Indonesia menyalurkan suara secara langsung, bebas, dan rahasia di bilik serta kotak suara pemilu.', alt: 'Demokrasi Pancasila dan Asas Pemilu LUBER JURDIL' },
+  'g1-ppkn-smp-tata-urutan': { img: 'modul-g1-ppkn-smp-tata-urutan.webp', layout: 'poster', badge: 'PPKn • K7,8,9', title: 'Tata Urutan Peraturan Perundang-undangan (UU No. 12 Tahun 2011)', caption: 'Koko menyusun piramida tujuh tingkat berjenjang dari emas hingga kayu di perpustakaan hukum untuk menggambarkan hierarki peraturan perundang-undangan.', alt: 'Tata Urutan Peraturan Perundang-undangan (UU No. 12 Tahun 2011)' },
+  'g1-ppkn-smp-kedaulatan-nkri': { img: 'modul-g1-ppkn-smp-kedaulatan-nkri.webp', layout: 'poster', badge: 'PPKn • K8,9', title: 'Kedaulatan Rakyat, Lembaga Negara dan Otonomi Daerah', caption: 'Koko mengamati peta relief kepulauan Nusantara yang menghubungkan gedung lembaga negara di pusat dengan bangunan daerah di seluruh Indonesia.', alt: 'Kedaulatan Rakyat, Lembaga Negara dan Otonomi Daerah' },
+  'g1-bindo-1-huruf-suku': { img: 'modul-bindo-huruf-suku.webp', layout: 'poster', badge: 'Dasar Membaca', title: 'Menyusun Balok Bunyi', caption: 'Mengenal huruf vokal, konsonan, dan suku kata membantu anak cepat lancar membaca buku cerita.', alt: 'Menyusun Balok Bunyi' },
+  'g1-bindo-1-baca-kata': { img: 'modul-bindo-baca-kata.webp', layout: 'poster', badge: 'Baca Sehari-hari', title: 'Membaca Buku di Taman', caption: 'Lancar membaca kalimat pendek memudahkan kita memahami petunjuk, rambu taman, dan buku cerita sehari-hari.', alt: 'Membaca Buku di Taman' },
+  'g1-bindo-1-cerita-gambar': { img: 'modul-bindo-cerita-gambar.webp', layout: 'poster', badge: 'Alur Cerita Visual', title: 'Mengurutkan Kartu Cerita', caption: 'Memahami cerita bergambar melatih anak mengikuti urutan kejadian dari awal sampai akhir dengan runtut.', alt: 'Mengurutkan Kartu Cerita' },
+  'g1-bindo-2-tanda-baca': { img: 'modul-bindo-tanda-baca.webp', layout: 'poster', badge: 'Ekspresi & Intonasi', title: 'Nada Bicara & Ekspresi', caption: 'Tanda baca dan kapital membantu pembaca menangkap jeda, rasa penasaran, dan seruan gembira secara tepat.', alt: 'Nada Bicara & Ekspresi' },
+  'g1-bindo-2-kalimat-spo': { img: 'modul-bindo-kalimat-spo.webp', layout: 'poster', badge: 'Susunan Kalimat Jelas', title: 'Merakit Gerbong Cerita', caption: 'Pola S–P–O–K membuat cerita atau pesan kita mudah dipahami siapa pelakunya, aksinya, objeknya, dan tempatnya.', alt: 'Merakit Gerbong Cerita' },
+  'g1-bindo-2-puisi-cerita': { img: 'modul-bindo-puisi-cerita.webp', layout: 'poster', badge: 'Mendongeng Ekspresif', title: 'Pentas Fabel di Taman', caption: 'Intonasi yang tepat saat membaca fabel dan puisi membuat pendengar terhibur serta menangkap pesan moralnya.', alt: 'Pentas Fabel di Taman' },
+  'bindo-0a-ide-pokok': { img: 'modul-bindo-ide-pokok.webp', layout: 'poster', badge: 'Inti Bacaan', title: 'Menemukan Batang Utama', caption: 'Menemukan ide pokok mempercepat kita menangkap inti berita, buku pelajaran, dan pengumuman panjang.', alt: 'Menemukan Batang Utama' },
+  'bindo-0b-simpulan-paragraf': { img: 'modul-bindo-simpulan-paragraf.webp', layout: 'poster', badge: 'Merangkum Informasi', title: 'Menyaring Intisari Bacaan', caption: 'Kemampuan menyimpulkan membantu kita merangkum hasil diskusi, bacaan panjang, dan laporan secara ringkas.', alt: 'Menyaring Intisari Bacaan' },
+  'bindo-1a-kalimat-efektif': { img: 'modul-bindo-kalimat-efektif.webp', layout: 'poster', badge: 'Ringkas & Jelas', title: 'Merapikan Susunan Pesan', caption: 'Kalimat efektif membuat pesan presentasi, tugas sekolah, dan komunikasi harian langsung dipahami tanpa bertele-tele.', alt: 'Merapikan Susunan Pesan' },
+  'bindo-1b-kata-baku': { img: 'modul-bindo-kata-baku.webp', layout: 'poster', badge: 'Bahasa Resmi Tepat', title: 'Memilih Bahasa Resmi', caption: 'Memakai kata baku membuat laporan sekolah, pidato, dan surat resmi terlihat rapi serta profesional.', alt: 'Memilih Bahasa Resmi' },
+  'bindo-1c-eyd-v': { img: 'modul-bindo-eyd-v.webp', layout: 'poster', badge: 'Tata Tulis Rapi', title: 'Menyunting Naskah Rapi', caption: 'Mematuhi kaidah EYD Edisi V mencegah salah tafsir saat menulis pengumuman, artikel, dan laporan resmi.', alt: 'Menyunting Naskah Rapi' },
+  'bindo-2a-sinonim-antonim': { img: 'modul-bindo-sinonim-antonim.webp', layout: 'poster', badge: 'Kaya Kosakata', title: 'Pasangan Serupa & Lawan', caption: 'Menguasai sinonim dan antonim memperkaya kosakata sehingga tulisan lebih hidup dan tidak monoton.', alt: 'Pasangan Serupa & Lawan' },
+  'bindo-2b-imbuhan': { img: 'modul-bindo-imbuhan.webp', layout: 'poster', badge: 'Merakit Makna Kata', title: 'Merakit Modul Kata Dasar', caption: 'Memahami imbuhan membantu kita membentuk kata kerja dan kata benda baru secara akurat saat menulis.', alt: 'Merakit Modul Kata Dasar' },
+  'bindo-3a-teks-prosedur': { img: 'modul-bindo-teks-prosedur.webp', layout: 'poster', badge: 'Langkah Terurut', title: 'Memasak Ikuti Langkah', caption: 'Teks prosedur memandu kita memasak resep, merakit mainan, dan menjalankan eksperimen secara aman dan berhasil.', alt: 'Memasak Ikuti Langkah' },
+  'bindo-3b-formulir-surat': { img: 'modul-bindo-formulir-surat.webp', layout: 'poster', badge: 'Surat & Administrasi', title: 'Mengirim Surat & Pesan', caption: 'Terampil mengisi formulir dan menulis surat berguna saat mendaftar lomba, mengirim kabar, dan menulis pesan resmi.', alt: 'Mengirim Surat & Pesan' },
+  'bindo-4a-unsur-cerita': { img: 'modul-bindo-unsur-cerita.webp', layout: 'poster', badge: 'Panggung Cerita', title: 'Diorama Tokoh & Latar', caption: 'Mengenali unsur intrinsik membuat kita menikmati novel, film, dan cerita rakyat sambil memetik nilai hidupnya.', alt: 'Diorama Tokoh & Latar' },
+  'bindo-4b-puisi-rima': { img: 'modul-bindo-puisi-rima.webp', layout: 'poster', badge: 'Irama & Diksi', title: 'Merangkai Irama Alam', caption: 'Memahami rima dan diksi melatih kepekaan rasa bahasa untuk menulis puisi, lirik lagu, dan ucapan berkesan.', alt: 'Merangkai Irama Alam' },
+  'bindo-4c-majas-ungkapan': { img: 'modul-bindo-majas-ungkapan.webp', layout: 'poster', badge: 'Bahasa Imajinatif', title: 'Nyiur Menari di Mentari', caption: 'Majas dan ungkapan memperindah cerita, iklan, dan pidato sehingga bayangan pembaca menjadi jauh lebih hidup.', alt: 'Nyiur Menari di Mentari' },
+  'bindo-5a-fakta-opini': { img: 'modul-bindo-fakta-opini.webp', layout: 'poster', badge: 'Cek Fakta Kritis', title: 'Mengukur Bukti vs Pendapat', caption: 'Membedakan fakta dan opini melindungi kita dari hoaks serta membantu mengambil keputusan berdasarkan bukti nyata.', alt: 'Mengukur Bukti vs Pendapat' },
+  'bindo-5b-infografis-literasi': { img: 'modul-bindo-infografis-literasi.webp', layout: 'poster', badge: 'Literasi Visual', title: 'Membaca Papan Informasi', caption: 'Literasi infografis memudahkan kita membaca poster kesehatan, jadwal transportasi, dan data lingkungan secara kritis.', alt: 'Membaca Papan Informasi' },
+  'g1-bing-1-colors-numbers': { img: 'modul-bing-colors-numbers.webp', layout: 'poster', badge: 'Warna & Angka', title: 'Menghitung Balon Warna-Warni', caption: 'Mengenal warna dan angka dalam bahasa Inggris membantu kita menyebut mainan, buah, dan benda sekitar.', alt: 'Menghitung Balon Warna-Warni' },
+  'g1-bing-1-family-things': { img: 'modul-bing-family-things.webp', layout: 'poster', badge: 'Keluarga & Rumah', title: 'Mengenal Benda di Rumah', caption: 'Kosakata keluarga dan benda rumah membantu kita memperkenalkan anggota keluarga serta barang sehari-hari.', alt: 'Mengenal Benda di Rumah' },
+  'bing-0b-present-simple': { img: 'modul-bing-present-simple.webp', layout: 'poster', badge: 'Rutinitas Harian', title: 'Kebiasaan Pagi Koko', caption: 'Simple Present Tense dipakai untuk menceritakan jadwal harian, hobi, dan kebiasaan rutin setiap hari.', alt: 'Kebiasaan Pagi Koko' },
+  'bing-1a-numbers-days-time': { img: 'modul-bing-numbers-days-time.webp', layout: 'poster', badge: 'Hari & Waktu', title: 'Mengatur Jadwal Mingguan', caption: 'Menyebut angka, hari, dan jam dalam bahasa Inggris membantu kita membuat janji dan membaca jadwal internasional.', alt: 'Mengatur Jadwal Mingguan' },
+  'bing-1b-food-drinks-likes': { img: 'modul-bing-food-drinks-likes.webp', layout: 'poster', badge: 'Makanan & Selera', title: 'Memesan Menu Favorit', caption: 'Menguasai kosakata makanan dan ungkapan suka memudahkan kita memesan hidangan dan berbagi selera makan.', alt: 'Memesan Menu Favorit' },
+  'bing-2a-classroom-animals': { img: 'modul-bing-classroom-animals.webp', layout: 'poster', badge: 'Kelas & Hewan', title: 'Mengamati Kelas & Satwa', caption: 'Pola There is dan There are membantu kita menjelaskan keberadaan benda di kelas maupun hewan di taman.', alt: 'Mengamati Kelas & Satwa' },
+  'bing-2b-prepositions-place': { img: 'modul-bing-prepositions-place.webp', layout: 'poster', badge: 'Posisi Benda', title: 'Mencari Benda di Kamar', caption: 'Preposisi tempat memudahkan kita memberi petunjuk letak barang di atas, di dalam, atau di samping benda lain.', alt: 'Mencari Benda di Kamar' },
+  'bing-3a-past-simple': { img: 'modul-bing-past-simple.webp', layout: 'poster', badge: 'Cerita Kemarin', title: 'Mengenang Liburan Pantai', caption: 'Simple Past Tense digunakan untuk menceritakan pengalaman liburan dan peristiwa seru yang sudah terjadi kemarin.', alt: 'Mengenang Liburan Pantai' },
+  'bing-3b-future-plans': { img: 'modul-bing-future-plans.webp', layout: 'poster', badge: 'Rencana Esok', title: 'Menyiapkan Perjalanan Kemah', caption: 'Ungkapan will dan be going to membantu kita menyampaikan rencana liburan, cita-cita, dan agenda besok.', alt: 'Menyiapkan Perjalanan Kemah' },
+  'bing-4c-polite-dialogues': { img: 'modul-bing-polite-dialogues.webp', layout: 'poster', badge: 'Sopan Santun', title: 'Berbicara Ramah & Santun', caption: 'Dialog sopan membantu kita meminta bantuan, menawarkan pertolongan, dan meminta izin dengan ramah di mana saja.', alt: 'Berbicara Ramah & Santun' },
+  'bing-5a-descriptive-text': { img: 'modul-bing-descriptive-text.webp', layout: 'poster', badge: 'Menggambarkan Objek', title: 'Mendeskripsikan Candi & Satwa', caption: 'Teks deskriptif melatih kita menggambarkan tempat wisata, hewan, atau benda secara detail dan memikat pembaca.', alt: 'Mendeskripsikan Candi & Satwa' },
+  'bing-5b-recount-text': { img: 'modul-bing-recount-text.webp', layout: 'poster', badge: 'Kisah Pengalaman', title: 'Jurnal Kunjungan Museum', caption: 'Teks recount membantu kita menuliskan kembali kronologi wisata sekolah atau pengalaman pribadi secara runtut.', alt: 'Jurnal Kunjungan Museum' },
+  'bing-5c-procedure-text': { img: 'modul-bing-procedure-text.webp', layout: 'poster', badge: 'Panduan Langkah', title: 'Membuat Jus Buah Segar', caption: 'Procedure text memudahkan kita memahami resep masakan, petunjuk alat elektronik, dan langkah eksperimen berbahasa Inggris.', alt: 'Membuat Jus Buah Segar' },
+  'bing-6a-narrative-text': { img: 'modul-bing-narrative-text.webp', layout: 'poster', badge: 'Dongeng & Fabel', title: 'Panggung Cerita Nusantara', caption: 'Memahami narrative text membuat kita menikmati dongeng dunia sekaligus menangkap konflik, solusi, dan amanatnya.', alt: 'Panggung Cerita Nusantara' },
+  'bing-6b-report-text': { img: 'modul-bing-report-text.webp', layout: 'poster', badge: 'Fakta Ilmiah', title: 'Mengamati Kehidupan Terumbu', caption: 'Report text berguna untuk menyajikan informasi faktual tentang hewan, tumbuhan, dan fenomena alam seperti ensiklopedia.', alt: 'Mengamati Kehidupan Terumbu' },
+  'bing-6c-passive-voice': { img: 'modul-bing-passive-voice.webp', layout: 'poster', badge: 'Fokus pada Proses', title: 'Proses Pembuatan Cokelat', caption: 'Passive voice dipakai dalam laporan sains, berita, dan proses produksi pabrik saat hasil lebih utama daripada pelaku.', alt: 'Proses Pembuatan Cokelat' },
+  'g1-bing-smp-tenses': { img: 'modul-bing-smp-tenses.webp', layout: 'poster', badge: 'Lintas Waktu', title: 'Garis Waktu Tumbuh Pohon', caption: 'Menguasai tiga tenses utama membantu kita menceritakan masa lalu, keadaan sekarang, dan rencana masa depan tanpa keliru.', alt: 'Garis Waktu Tumbuh Pohon' },
+  'g1-bing-smp-comparison': { img: 'modul-bing-smp-comparison.webp', layout: 'poster', badge: 'Perbandingan Ukuran', title: 'Membandingkan Tinggi Menara', caption: 'Degrees of comparison membantu kita membandingkan ukuran, harga, kecepatan, dan kualitas barang secara tepat.', alt: 'Membandingkan Tinggi Menara' },
+  'g1-bing-smp-functional': { img: 'modul-bing-smp-functional.webp', layout: 'poster', badge: 'Pesan & Kartu', title: 'Kartu Ucapan & Undangan', caption: 'Teks fungsional pendek berguna untuk membuat kartu ucapan ulang tahun, undangan acara, dan pengumuman sekolah.', alt: 'Kartu Ucapan & Undangan' },
+  'g1-bing-smp-conjunction': { img: 'modul-bing-smp-conjunction.webp', layout: 'poster', badge: 'Sebab & Akibat', title: 'Awan Hujan & Payung Siaga', caption: 'Kata hubung dan kalimat pengandaian membantu kita menjelaskan alasan, akibat, serta antisipasi kondisi cuaca sehari-hari.', alt: 'Awan Hujan & Payung Siaga' },
 };
 
 function makeBannerHero220(img, badge, title, caption, tone = 'violet') {
@@ -34818,9 +34777,9 @@ function renderGarudaAnnotated220(hero, fallbackAlt) {
           <span class="gNum220">17</span>
           <span class="gCopy220"><b>Bulu Sayap</b><small>Kanan &amp; kiri · Tanggal 17</small></span>
         </div>
-        <div class="modulGarudaCallout220" data-tone="violet">
-          <span class="gNum220">19</span>
-          <span class="gCopy220"><b>Bulu Pangkal Ekor</b><small>Di bawah perisai · 19..</small></span>
+        <div class="modulGarudaCallout220" data-tone="emerald">
+          <span class="gNum220">8</span>
+          <span class="gCopy220"><b>Bulu Ekor</b><small>Bulan ke-8 · Agustus</small></span>
         </div>
       </div>
       <div class="modulGarudaCenter220">
@@ -34828,9 +34787,9 @@ function renderGarudaAnnotated220(hero, fallbackAlt) {
         <span class="modulGarudaDate220">17 Agustus 1945</span>
       </div>
       <div class="modulGarudaCol220">
-        <div class="modulGarudaCallout220" data-tone="emerald">
-          <span class="gNum220">8</span>
-          <span class="gCopy220"><b>Bulu Ekor</b><small>Bulan ke-8 · Agustus</small></span>
+        <div class="modulGarudaCallout220" data-tone="violet">
+          <span class="gNum220">19</span>
+          <span class="gCopy220"><b>Bulu Pangkal Ekor</b><small>Di bawah perisai · 19..</small></span>
         </div>
         <div class="modulGarudaCallout220" data-tone="rose">
           <span class="gNum220">45</span>
@@ -34882,7 +34841,7 @@ function renderHeroCard220(hero, fallbackAlt) {
     return `<section class="modulHero220 modulPosterCard220">
       ${headHtml}
       <div class="modulHeroMedia220">
-        <img src="${esc(src)}" alt="${esc(alt)}" class="modulHeroPoster220" decoding="async" />
+        <img src="${esc(src)}" alt="${esc(alt)}" class="modulHeroPoster220" decoding="async" onerror="this.closest('.modulHero220').hidden=true" />
       </div>
       ${panelsHtml}
       ${hero.caption ? `<p class="modulHeroCaption220">${esc(hero.caption)}</p>` : ''}
@@ -34913,7 +34872,7 @@ function renderHeroCard220(hero, fallbackAlt) {
         : ''
     }
     <div class="modulHeroMedia220">
-      <img src="${esc(src)}" alt="${esc(alt)}" class="modulHeroPoster220" decoding="async" />
+      <img src="${esc(src)}" alt="${esc(alt)}" class="modulHeroPoster220" decoding="async" onerror="this.closest('.modulHero220').hidden=true" />
     </div>
     ${hero.caption ? `<p class="modulHeroCaption220">${esc(hero.caption)}</p>` : ''}
   </section>`;
@@ -35506,7 +35465,261 @@ if (typeof window !== 'undefined') {
   };
 }
 
+// js/paudVisuals220.js
+// Visual-First Interactive Stimulus & Fase Fondasi (PAUD/TK) Engine — Bintang Kelas v2.2.0
+// Pure SVG + interactive tap-to-count (0 KB gambar eksternal, 100% offline).
+
+const PAUD_ELEMEN_220 = [
+  { key: 'semua', label: 'Semua Tema Bermain', warna: 'violet' },
+  { key: 'budi', label: 'Nilai Agama & Budi Pekerti', warna: 'emerald' },
+  { key: 'jati', label: 'Jati Diri & Kebiasaan Baik', warna: 'amber' },
+  { key: 'steam', label: 'Literasi, Berhitung & Sains Awal', warna: 'sky' },
+];
+
+// Pemetaan stop peta G-v19-*-0 ke 3 Elemen CP Fase Fondasi (Kurikulum Merdeka PAUD)
+function paudElemenForStop220(stop) {
+  if (stop === 'harmoni') return 'budi';
+  if (stop === 'explorer') return 'jati';
+  return 'steam';
+}
+
+// Pemetaan aktivitas preschool (PAUD/TK A/TK B) ke Elemen Fase Fondasi + SVG badge mini
+function paudActivityMeta220(stageId, idx, title) {
+  const t = String(title || '').toLowerCase();
+  if (/kebiasaan baik|sopan|berbagi|doa|tolong|rapi/.test(t)) return { elemen: 'jati', badge: 'Jati Diri', icon: 'sun', color: '#f59f00', bg: '#fff4d6' };
+  if (/bagian tubuh/.test(t)) return { elemen: 'jati', badge: 'Jati Diri', icon: 'body', color: '#ec4899', bg: '#ffe3f1' };
+  if (/warna/.test(t)) return { elemen: 'steam', badge: 'Warna & Pola', icon: 'colors', color: '#7950f2', bg: '#efe9ff' };
+  if (/lingkaran|persegi|segitiga|bentuk/.test(t)) return { elemen: 'steam', badge: 'Bentuk', icon: 'shapes', color: '#1098ad', bg: '#e3fafc' };
+  if (/besar|panjang/.test(t)) return { elemen: 'steam', badge: 'Ukuran', icon: 'size', color: '#2f9e44', bg: '#e6f9ed' };
+  if (/hewan|suara/.test(t)) return { elemen: 'steam', badge: 'Alam & Hewan', icon: 'leaf', color: '#37b24d', bg: '#e8faec' };
+  if (/huruf|suku kata|membaca|kata/.test(t)) return { elemen: 'steam', badge: 'Literasi', icon: 'abc', color: '#4263eb', bg: '#e7edff' };
+  if (/jam|waktu/.test(t)) return { elemen: 'steam', badge: 'Waktu', icon: 'clock', color: '#e8590c', bg: '#fff0e6' };
+  return { elemen: 'steam', badge: 'Berhitung', icon: 'count', color: '#e03131', bg: '#ffe8e8' };
+}
+
+function paudMiniIcon220(icon) {
+  const map = {
+    count: `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="27" r="14" fill="#ff5a5f"/><path d="M24 13c0-5 4-8 8-8-1 5-4 8-8 8z" fill="#40c057"/><path d="M18 22a4 6 0 0 0-2 8" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".65"/></svg>`,
+    colors: `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="17" cy="18" r="9" fill="#ff6b6b"/><circle cx="31" cy="18" r="9" fill="#ffd43b"/><circle cx="24" cy="31" r="9" fill="#339af0"/></svg>`,
+    shapes: `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="14" cy="16" r="8" fill="#fcc419"/><rect x="26" y="8" width="15" height="15" rx="3" fill="#4dabf7"/><polygon points="24,25 36,42 12,42" fill="#51cf66"/></svg>`,
+    size: `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="14" cy="30" r="7" fill="#74c0fc"/><circle cx="32" cy="24" r="13" fill="#339af0"/></svg>`,
+    body: `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="#ffd8a8"/><circle cx="18" cy="21" r="2.6" fill="#2b2b2b"/><circle cx="30" cy="21" r="2.6" fill="#2b2b2b"/><circle cx="14" cy="27" r="3" fill="#ff8787" opacity=".45"/><circle cx="34" cy="27" r="3" fill="#ff8787" opacity=".45"/><path d="M18 29q6 6 12 0" stroke="#c92a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`,
+    leaf: `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M10 36C10 18 24 8 40 8c0 16-10 30-28 30z" fill="#51cf66"/><path d="M12 36C20 26 28 19 36 12" stroke="#2b8a3e" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>`,
+    abc: `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="6" y="10" width="22" height="22" rx="6" fill="#4c6ef5"/><rect x="20" y="18" width="22" height="22" rx="6" fill="#ff922b"/><text x="17" y="26" text-anchor="middle" fill="#fff" font-weight="900" font-size="14" font-family="Fredoka,sans-serif">A</text><text x="31" y="34" text-anchor="middle" fill="#fff" font-weight="900" font-size="14" font-family="Fredoka,sans-serif">B</text></svg>`,
+    clock: `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#fff" stroke="#f76707" stroke-width="4"/><path d="M24 24V13M24 24l8 5" stroke="#241e54" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="24" r="2.6" fill="#f76707"/></svg>`,
+    sun: `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="24" r="10" fill="#fcc419"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l3.5 3.5M33.5 33.5L37 37M37 11l-3.5 3.5M14.5 33.5L11 37" stroke="#f59f00" stroke-width="3.2" stroke-linecap="round"/></svg>`,
+  };
+  return map[icon] || map.count;
+}
+
+const COLOR_HEX_220 = {
+  merah: '#fa5252',
+  biru: '#339af0',
+  kuning: '#fcc419',
+  hijau: '#40c057',
+  jingga: '#ff922b',
+  oranye: '#ff922b',
+  ungu: '#9775fa',
+  putih: '#ffffff',
+  hitam: '#343a40',
+  'merah muda': '#f06595',
+  pink: '#f06595',
+  cokelat: '#a66d3c',
+  coklat: '#a66d3c',
+  emas: '#fab005',
+  perak: '#adb5bd',
+};
+
+function itemSvg220(kind, fill) {
+  const k = String(kind || 'star');
+  if (k === 'apple') {
+    const f = fill || '#fa5252';
+    return `<svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><circle cx="22" cy="25" r="13" fill="${f}"/><path d="M22 12c0-4 3-7 7-7-1 4-3 7-7 7z" fill="#40c057"/><path d="M16 21a4 6 0 0 0-2 7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".6"/></svg>`;
+  }
+  if (k === 'fish') {
+    const f = fill || '#339af0';
+    return `<svg viewBox="0 0 48 40" width="44" height="36" aria-hidden="true"><polygon points="34,20 46,10 46,30" fill="${f}" opacity=".85"/><ellipse cx="21" cy="20" rx="16" ry="11" fill="${f}"/><circle cx="13" cy="17" r="2.6" fill="#fff"/><circle cx="12.5" cy="17" r="1.3" fill="#241e54"/></svg>`;
+  }
+  if (k === 'leaf') {
+    return `<svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true"><path d="M8 34C8 17 20 8 36 8c0 16-9 28-26 28z" fill="${fill || '#40c057'}"/><path d="M10 34c8-9 15-15 23-22" stroke="#2b8a3e" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>`;
+  }
+  if (k === 'cake') {
+    return `<svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true"><polygon points="11,22 33,22 30,37 14,37" fill="#e8b87d"/><path d="M9 22c0-8 6-12 13-12s13 4 13 12z" fill="${fill || '#f783ac'}"/><circle cx="22" cy="9" r="3.4" fill="#fa5252"/></svg>`;
+  }
+  if (k === 'ball') {
+    const f = fill || '#4dabf7';
+    return `<svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true"><circle cx="22" cy="22" r="15" fill="${f}"/><path d="M10 15q12 10 24-1M10 29q12-10 24 1" stroke="#fff" stroke-width="2" fill="none" opacity=".55"/></svg>`;
+  }
+  if (k === 'flower') {
+    return `<svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true"><circle cx="22" cy="11" r="6.5" fill="${fill || '#f06595'}"/><circle cx="33" cy="20" r="6.5" fill="${fill || '#f06595'}"/><circle cx="28" cy="32" r="6.5" fill="${fill || '#f06595'}"/><circle cx="16" cy="32" r="6.5" fill="${fill || '#f06595'}"/><circle cx="11" cy="20" r="6.5" fill="${fill || '#f06595'}"/><circle cx="22" cy="22" r="6" fill="#fcc419"/></svg>`;
+  }
+  return `<svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><polygon points="22,4 27.6,15.4 40,17.2 31,26 33.1,38.4 22,32.5 10.9,38.4 13,26 4,17.2 16.4,15.4" fill="${fill || '#fcc419'}" stroke="#f08c00" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+}
+
+function detectObject220(txt) {
+  if (/apel|buah|jeruk|mangga/.test(txt)) return 'apple';
+  if (/ikan|gelembung|paus|kerang/.test(txt)) return 'fish';
+  if (/daun|pohon|tunas|biji/.test(txt)) return 'leaf';
+  if (/kue|roti|donat|permen/.test(txt)) return 'cake';
+  if (/bunga|mawar|melati/.test(txt)) return 'flower';
+  if (/bola|balon|roda/.test(txt)) return 'ball';
+  return 'star';
+}
+
+function detectColorFill220(seg) {
+  for (const [name, hex] of Object.entries(COLOR_HEX_220)) {
+    if (new RegExp(`\\b${name}\\b`, 'i').test(seg)) return hex;
+  }
+  return null;
+}
+
+function shapeBadgeSvg220(name) {
+  if (/bulat|lingkaran|bola|roda/.test(name)) return `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="#fcc419" stroke="#e67700" stroke-width="4"/></svg>`;
+  if (/segitiga/.test(name)) return `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><polygon points="40,10 72,68 8,68" fill="#51cf66" stroke="#2b8a3e" stroke-width="4" stroke-linejoin="round"/></svg>`;
+  if (/persegi|kotak|kubus/.test(name)) return `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><rect x="12" y="12" width="56" height="56" rx="10" fill="#4dabf7" stroke="#1971c2" stroke-width="4"/></svg>`;
+  if (/bintang/.test(name)) return `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><polygon points="40,6 49.5,27 72,29.5 55,44.5 59.5,67 40,55.5 20.5,67 25,44.5 8,29.5 30.5,27" fill="#ffd43b" stroke="#f08c00" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
+  return '';
+}
+
+function tapGroup220(count, kind, fill, crossed = 0, label = '') {
+  const n = Math.min(12, Math.max(0, Number(count) || 0));
+  const chips = Array.from({ length: n }, (_, i) => {
+    const isOut = i >= n - crossed;
+    return `<button type="button" class="paudTap220 ${isOut ? 'isOut220' : ''}" aria-label="Hitung benda ${i + 1}">${itemSvg220(kind, fill)}</button>`;
+  }).join('');
+  return `<div class="paudGroup220">${label ? `<span class="paudGLabel220">${label}</span>` : ''}<div class="paudItems220">${chips}</div></div>`;
+}
+
+// Otomatis ubah soal teks PAUD/TK (G-v19-*-0 & preschool) menjadi stimulus visual interaktif!
+function paudAutoArt220(s) {
+  if (!s || !s.tanya) return '';
+  const q = String(s.tanya);
+  const low = q.toLowerCase();
+  const obj = detectObject220(low);
+
+  // 1. Pola warna berurutan: "kuning, biru, kuning, biru"
+  const colorList = low.match(/(merah muda|merah|biru|kuning|hijau|jingga|oranye|ungu|putih|hitam|pink|cokelat|coklat)/g);
+  if (/bergantian|pola|lanjut|berikutnya/.test(low) && colorList && colorList.length >= 3) {
+    const tiles = colorList.slice(0, 6).map((c) => {
+      const hex = COLOR_HEX_220[c] || '#ced4da';
+      const border = c === 'putih' ? 'border:2px solid #cbd5e1;' : '';
+      return `<span class="paudPatTile220" style="background:${hex};${border}" title="${c}" aria-label="${c}"></span>`;
+    }).join('');
+    return `<div class="paudVis220 paudPattern220" aria-label="Pola warna bergambar">${tiles}<span class="paudPatAsk220">?</span></div>`;
+  }
+
+  // 1b. Pola urutan angka: "1, 2, 3, 4"
+  const numSeq = low.match(/\b(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*(\d+))?(?:\s*,\s*(\d+))?/);
+  if (numSeq) {
+    const nums = numSeq.slice(1).filter(Boolean);
+    const blocks = nums.map((n, idx) => `<span class="paudNumTile220" data-tone="${idx % 4}">${n}</span>`).join('');
+    return `<div class="paudVis220 paudPattern220" aria-label="Urutan angka">${blocks}<span class="paudPatAsk220">?</span></div>`;
+  }
+
+  // 2. Pengurangan: "membawa 5 kue ... memakan/ambil/hilang/memberi 2"
+  const subM = low.match(/(\d+)\s+([a-z]+).*?(?:makan|memakan|ambil|diambil|memberi|diberikan|hilang|jatuh|pecah|terbang|pulang|pergi)\s+(\d+)/);
+  if (subM) {
+    const a = Number(subM[1]), b = Number(subM[3]);
+    if (a >= 2 && a <= 10 && b >= 1 && b < a) {
+      return `<div class="paudVis220" data-paud-count="true">
+        ${tapGroup220(a, detectObject220(subM[2]), detectColorFill220(q), b, 'Awal')}
+        <span class="paudOp220 minus">−${b}</span>
+        <span class="paudCounter220" aria-live="polite">Ketuk untuk hitung</span>
+      </div>`;
+    }
+  }
+
+  // 3. Perbandingan/Penjumlahan "X <obj A> [di kiri/kanan/meja] dan/lalu Y <obj B>"
+  const twoM = low.match(/(\d+)\s+([a-z]+(?:\s+[a-z]+){0,3}?)(?:\s+(?:di|pada|dalam)\s+[a-z]+)?\s*(?:,|dan|serta|lalu|kemudian|ditambah)\s*(?:[a-z]+\s+){0,2}?(\d+)\s+([a-z]+(?:\s+[a-z]+){0,2})/);
+  if (twoM) {
+    const n1 = Number(twoM[1]), p1 = twoM[2], n2 = Number(twoM[3]), p2 = twoM[4];
+    if (n1 >= 1 && n1 <= 10 && n2 >= 1 && n2 <= 10) {
+      const k1 = detectObject220(p1), k2 = detectObject220(p2);
+      const c1 = detectColorFill220(p1), c2 = detectColorFill220(p2);
+      const isCompare = /lebih banyak|lebih sedikit|mana yang/.test(low);
+      return `<div class="paudVis220" data-paud-count="true">
+        ${tapGroup220(n1, k1, c1, 0, isCompare ? p1 : '')}
+        <span class="paudOp220">${isCompare ? 'vs' : '+'}</span>
+        ${tapGroup220(n2, k2, c2, 0, isCompare ? p2 : '')}
+        <span class="paudCounter220" aria-live="polite">Ketuk untuk hitung</span>
+      </div>`;
+    }
+  }
+
+  // 4. Hitung 1 angka sederhana (1..10)
+  const oneM = low.match(/\b([1-9]|10)\s+(bintang|apel|ikan|daun|kue|bunga|bola|balon|jeruk|mangga|benih|kerang|batu)\b/);
+  if (oneM) {
+    return `<div class="paudVis220" data-paud-count="true">
+      ${tapGroup220(Number(oneM[1]), detectObject220(oneM[2]), detectColorFill220(low))}
+      <span class="paudCounter220" aria-live="polite">Ketuk untuk hitung</span>
+    </div>`;
+  }
+
+  // 5. Bentuk geometri (bulat/segitiga/persegi/bintang)
+  const sh = shapeBadgeSvg220(low);
+  if (sh && /bentuk|berbentuk|sudut|sisi/.test(low)) {
+    return `<div class="paudVis220 paudCenter220">${sh}</div>`;
+  }
+
+  // 6. Huruf awal / vokal
+  const litM = q.match(/huruf\s+['"]?([A-Za-z])['"]?|diawali\s+huruf\s+['"]?([A-Za-z])['"]?/i);
+  if (litM) {
+    const ch = (litM[1] || litM[2]).toUpperCase();
+    return `<div class="paudVis220 paudCenter220"><span class="paudLetterBlock220">${ch}</span><span class="paudLetterBlock220 soft">${ch.toLowerCase()}</span></div>`;
+  }
+
+  // 6b. Suku kata bertanda hubung: "'pi-nguin'", "'ba-lon'"
+  const sylM = q.match(/['"]([a-zA-Z]+(?:-[a-zA-Z]+)+)['"]/);
+  if (sylM && /suku|tepuk|kata|baca/.test(low)) {
+    const parts = sylM[1].split('-').filter(Boolean);
+    const chips = parts.map((pt, idx) => `<button type="button" class="paudTap220 paudSylChip220" data-tone="${idx % 4}" aria-label="Suku kata ${pt}">${pt}</button>`).join('<span class="paudSylDot220">·</span>');
+    return `<div class="paudVis220" data-paud-count="true">${chips}<span class="paudCounter220" aria-live="polite">Ketuk &amp; tepuk tiap suku kata</span></div>`;
+  }
+
+  // 7. Jam analog sederhana ("pukul 7", "jam 8")
+  const clkM = low.match(/(?:pukul|jam)\s+(\d{1,2})/);
+  if (clkM) {
+    const h = Number(clkM[1]) % 12;
+    const ang = h * 30 - 90;
+    const hx = 40 + Math.cos((ang * Math.PI) / 180) * 18;
+    const hy = 40 + Math.sin((ang * Math.PI) / 180) * 18;
+    return `<div class="paudVis220 paudCenter220"><svg viewBox="0 0 80 80" width="84" height="84" aria-label="Jam pukul ${clkM[1]}"><circle cx="40" cy="40" r="34" fill="#fff" stroke="#f76707" stroke-width="5"/><circle cx="40" cy="40" r="3.5" fill="#241e54"/><line x1="40" y1="40" x2="40" y2="14" stroke="#339af0" stroke-width="3.5" stroke-linecap="round"/><line x1="40" y1="40" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#e03131" stroke-width="5" stroke-linecap="round"/></svg></div>`;
+  }
+
+  // 8. Default lembut & penuh warna (tidak pernah kering tulisan saja!)
+  return `<div class="paudVis220 paudCenter220 paudSoft220">${itemSvg220(obj, detectColorFill220(low))}<span class="paudHintTag220">Dengarkan &amp; amati bersama Koko</span></div>`;
+}
+
+// Hias teks opsi PAUD (swatch warna bila opsi berupa nama warna)
+function paudOptionDecor220(label) {
+  const low = String(label || '').trim().toLowerCase();
+  for (const [name, hex] of Object.entries(COLOR_HEX_220)) {
+    if (low === name) {
+      const border = name === 'putih' ? 'border:1.5px solid #cbd5e1;' : '';
+      return `<span class="paudSwatch220" style="background:${hex};${border}" aria-hidden="true"></span>`;
+    }
+  }
+  return '';
+}
+
+function bindPaudCount220(root) {
+  const boxes = [...(root?.querySelectorAll?.('[data-paud-count="true"]') || [])];
+  for (const box of boxes) {
+    let n = 0;
+    const out = box.querySelector('.paudCounter220');
+    box.querySelectorAll('.paudTap220').forEach((btn) => {
+      btn.onclick = () => {
+        if (btn.classList.contains('isCounted220')) return;
+        btn.classList.add('isCounted220');
+        n++;
+        if (out) out.textContent = `${n}`;
+      };
+    });
+  }
+}
+
 // js/learn.js
+
 
 
 
@@ -35574,17 +35787,40 @@ function subjectPool201(grade, subjectKey) {
   }
   return pool;
 }
+function paudElemenPool220(elemenKey) {
+  const seen = new Set();
+  const pool = [];
+  const pushUnique = (q) => {
+    if (!q || !q.tanya || !Array.isArray(q.opsi) || !q.kunci) return;
+    const norm = String(q.tanya).toLowerCase().replace(/\s+/g, ' ').trim();
+    if (seen.has(norm)) return;
+    seen.add(norm);
+    pool.push(q);
+  };
+  if (typeof bank19 === 'object' && bank19) {
+    for (const look of looks) {
+      for (const sInfo of SUBJECT_FILTER_201) {
+        if (elemenKey !== 'semua' && paudElemenForStop220(sInfo.stop) !== elemenKey) continue;
+        const list = bank19[`G-v19-${look.id}-${sInfo.stop}-0`];
+        if (Array.isArray(list)) list.forEach(pushUnique);
+      }
+    }
+  }
+  return pool;
+}
 function renderClassFilter201(defaultGrade) {
   const g = Number.isInteger(defaultGrade) && defaultGrade >= 0 && defaultGrade <= 9 ? defaultGrade : profile().kelas ?? 3;
-  return `<section class="sheet filterPractice201" aria-label="Latihan per jenjang dan mata pelajaran">
-    <div class="filterHead201">${ico('list-checks', 22)}<div><h2>Latihan sesuai jenjang &amp; mapel</h2><p>Pilih kelas dan mata pelajaran, lalu langsung mulai berlatih.</p></div></div>
+  const isPaud = g === 0;
+  const opts = isPaud ? PAUD_ELEMEN_220 : SUBJECT_FILTER_201;
+  return `<section class="sheet filterPractice201" aria-label="Latihan per jenjang dan tema belajar">
+    <div class="filterHead201">${ico('list-checks', 22)}<div><h2 id="filterHeading201">${isPaud ? 'Bermain sesuai tema Fase Fondasi' : 'Latihan sesuai jenjang &amp; mapel'}</h2><p id="filterSub201">${isPaud ? 'PAUD &amp; TK belajar lewat bermain tanpa pembagian mata pelajaran.' : 'Pilih kelas dan mata pelajaran, lalu langsung mulai berlatih.'}</p></div></div>
     <div class="filterGrid201">
       <label>Jenjang / Kelas<select id="filterGrade201">${Array.from({ length: 10 }, (_, k) => `<option value="${k}" ${k === g ? 'selected' : ''}>${label(k)}</option>`).join('')}</select></label>
-      <label>Mata pelajaran<select id="filterMapel201">${SUBJECT_FILTER_201.map((s) => `<option value="${s.key}">${esc(s.label)}</option>`).join('')}</select></label>
+      <label><span id="filterMapelLabel201">${isPaud ? 'Tema Bermain (Fase Fondasi)' : 'Mata pelajaran'}</span><select id="filterMapel201">${opts.map((s) => `<option value="${s.key}">${esc(s.label)}</option>`).join('')}</select></label>
     </div>
     <div class="filterFoot201">
       <small id="filterCount201"></small>
-      <button type="button" class="btn primary" id="startFiltered201">${ico('play', 18)} Mulai Latihan</button>
+      <button type="button" class="btn primary" id="startFiltered201">${ico('play', 18)} <span id="filterBtnLabel201">${isPaud ? 'Mulai Bermain' : 'Mulai Latihan'}</span></button>
     </div>
   </section>`;
 }
@@ -35594,10 +35830,25 @@ function bindClassFilter201() {
   const cnt = $('#filterCount201');
   const btn = $('#startFiltered201');
   if (!gSel || !mSel || !btn) return;
+  let lastPaud = Number(gSel.value) === 0;
   const sync = () => {
     const g = Number(gSel.value);
-    const total = subjectPool201(g, mSel.value).length;
-    if (cnt) cnt.textContent = total + ' soal tersedia · paket 10 soal acak';
+    const isPaud = g === 0;
+    if (isPaud !== lastPaud) {
+      lastPaud = isPaud;
+      const list = isPaud ? PAUD_ELEMEN_220 : SUBJECT_FILTER_201;
+      mSel.innerHTML = list.map((s) => `<option value="${s.key}">${esc(s.label)}</option>`).join('');
+      const h = $('#filterHeading201');
+      const sub = $('#filterSub201');
+      const lbl = $('#filterMapelLabel201');
+      const bl = $('#filterBtnLabel201');
+      if (h) h.textContent = isPaud ? 'Bermain sesuai tema Fase Fondasi' : 'Latihan sesuai jenjang & mapel';
+      if (sub) sub.textContent = isPaud ? 'PAUD & TK belajar lewat bermain tanpa pembagian mata pelajaran.' : 'Pilih kelas dan mata pelajaran, lalu langsung mulai berlatih.';
+      if (lbl) lbl.textContent = isPaud ? 'Tema Bermain (Fase Fondasi)' : 'Mata pelajaran';
+      if (bl) bl.textContent = isPaud ? 'Mulai Bermain' : 'Mulai Latihan';
+    }
+    const total = isPaud ? paudElemenPool220(mSel.value).length : subjectPool201(g, mSel.value).length;
+    if (cnt) cnt.textContent = isPaud ? total + ' kartu bergambar · paket 8 permainan acak' : total + ' soal tersedia · paket 10 soal acak';
   };
   gSel.onchange = sync;
   mSel.onchange = sync;
@@ -35608,9 +35859,11 @@ function bindClassFilter201() {
 }
 function filteredPractice201(gradeArg, subjectKey) {
   const g = Number(gradeArg);
-  const info = SUBJECT_FILTER_201.find((s) => s.key === subjectKey);
+  const isPaud = g === 0;
+  const paudInfo = isPaud ? PAUD_ELEMEN_220.find((s) => s.key === subjectKey) : null;
+  const info = paudInfo || SUBJECT_FILTER_201.find((s) => s.key === subjectKey);
   if (!Number.isInteger(g) || g < 0 || g > 9 || !info) return missing();
-  const pool = subjectPool201(g, subjectKey);
+  const pool = isPaud && paudInfo ? paudElemenPool220(paudInfo.key) : subjectPool201(g, subjectKey);
   if (!pool.length) return missing();
   const pickPack = () => {
     const arr = pool.slice();
@@ -35618,7 +35871,7 @@ function filteredPractice201(gradeArg, subjectKey) {
       const k = Math.floor(Math.random() * (j + 1));
       [arr[j], arr[k]] = [arr[k], arr[j]];
     }
-    return arr.slice(0, Math.min(10, arr.length));
+    return arr.slice(0, Math.min(isPaud ? 8 : 10, arr.length));
   };
   const meta = {
     key: `latihan-${g}-${subjectKey}`,
@@ -35671,13 +35924,31 @@ function classes(arg) {
   if (n === 0) {
     const id = location.hash.split('/')[3];
     const stage = KELAS_TK.find((t) => t.id === id);
+    const elemenBar = `<div class="paudElemenRow220" aria-label="Tiga elemen Fase Fondasi">
+      <a href="#/latihan/0/budi" class="paudElemPill220 tone-emerald">${ico('leaf', 18)} Budi Pekerti</a>
+      <a href="#/latihan/0/jati" class="paudElemPill220 tone-amber">${ico('sun', 18)} Jati Diri</a>
+      <a href="#/latihan/0/steam" class="paudElemPill220 tone-sky">${ico('sparkles', 18)} Literasi, Hitung &amp; Sains</a>
+    </div>`;
     page(
-      stage?.jenjang || 'PAUD & TK',
-      'Pilih satu permainan. Ajak pendamping untuk membaca bersama.',
-      `${renderClassFilter201(0)}<div class="columns ${stage ? 'single' : ''}">${KELAS_TK.filter((t) => !stage || t === stage)
+      stage?.jenjang || 'PAUD & TK · Fase Fondasi',
+      'Ketuk gambar untuk bermain & belajar bersama Koko tanpa pembagian mapel.',
+      `${elemenBar}${renderClassFilter201(0)}<div class="paudStages220 ${stage ? 'single' : ''}">${KELAS_TK.filter((t) => !stage || t === stage)
         .map(
           (t, i) =>
-            `<section class="sheet subject"><h2>${img(['abc', 'planet', 'bintang'][i])} ${t.jenjang} · ${t.usia}</h2>${t.aktivitas.map((a, j) => listLink('main/' + t.id + '/' + j, a, history['PAUD-' + t.id + j])).join('')}</section>`,
+            `<section class="sheet paudStageCard220">
+              <div class="paudStageHead220">${img(['abc', 'planet', 'bintang'][i])}<div><h2>${t.jenjang} · ${t.usia}</h2><p>${esc(t.desc)}</p></div></div>
+              <div class="paudGrid220">${t.aktivitas
+                .map((a, j) => {
+                  const m = paudActivityMeta220(t.id, j, a);
+                  const st = history['PAUD-' + t.id + j];
+                  return `<a class="paudCard220" href="#/main/${t.id}/${j}" style="--pbg:${m.bg};--pcol:${m.color}">
+                    <span class="paudCardArt220">${paudMiniIcon220(m.icon)}</span>
+                    <span class="paudCardBody220"><small>${esc(m.badge)}</small><b>${esc(a)}</b></span>
+                    ${st ? `<span class="paudCardStar220">${st.benar}/${st.total} ${ico('star', 14, 'solid')}</span>` : `<span class="paudCardGo220">${ico('play', 16)}</span>`}
+                  </a>`;
+                })
+                .join('')}</div>
+            </section>`,
         )
         .join('')}</div>`,
       stage ? back('kelas/0', 'Semua aktivitas') : back('kelas', 'Semua kelas'),
@@ -35720,8 +35991,8 @@ function classes(arg) {
 
 const meter = (pos, len) =>
   `<div class="meter" aria-hidden="true">${Array.from({ length: len }, (_, i) => `<i class="${i < pos ? 'filled' : i === pos ? 'now' : ''}"></i>`).join('')}</div>`;
-const answerButtons = (s, pick, examMode = false) =>
-  `<div role="group" aria-label="Pilih jawaban" class="answers ${s.opsi.length === 3 ? 'three' : ''}">${s.opsi.map((o, i) => `<button data-opt="${i}" data-size="${o.length > 10 ? 'long' : 'short'}" ${pick === o ? 'class="selected"' : ''} aria-pressed="${pick === o}" aria-label="${esc(o)}">${s.choiceArt ? s.choiceArt(o) : esc(o)}${pick === o && examMode ? ico('check', 18) : ''}</button>`).join('')}</div>`;
+const answerButtons = (s, pick, examMode = false, isPaud = false) =>
+  `<div role="group" aria-label="Pilih jawaban" class="answers ${s.opsi.length === 3 ? 'three' : ''} ${isPaud ? 'paudAnswers220' : ''}">${s.opsi.map((o, i) => `<button data-opt="${i}" data-size="${o.length > 10 ? 'long' : 'short'}" ${pick === o ? 'class="selected"' : ''} aria-pressed="${pick === o}" aria-label="${esc(o)}">${s.choiceArt ? s.choiceArt(o) : (isPaud ? paudOptionDecor220(o) : '') + esc(o)}${pick === o && examMode ? ico('check', 18) : ''}</button>`).join('')}</div>`;
 // Alat bantu pengurangan untuk kuis pembuka kelas 3.
 function placeTool() {
   return (
@@ -35765,6 +36036,8 @@ function training(el, items, meta, state, done) {
   const case200=detectiveCases[key+'#'+(index200+1)];
   const lab200=labMatch200(s,grade200,case200,qid210);
   const isExamRoute220 = /^#\/ujian\b/.test(location.hash || '');
+  const isPaudQ220 = !isExamRoute220 && (grade200 === 0 || /^PAUD-/.test(String(key || '')) || /^latihan-0-/.test(String(key || '')));
+  const autoArt220 = isPaudQ220 && !s.art && s !== MAPEL_MODUL.matematika.bab[2].soal[0] ? paudAutoArt220(s) : '';
   const feedback =
     prev === undefined
       ? ''
@@ -35774,14 +36047,14 @@ function training(el, items, meta, state, done) {
           (revealed
             ? `<p class="solution">Jawaban yang tepat adalah <b>${esc(s.kunci)}</b>.</p>${steps(s)}`
             : '');
-  el.innerHTML = `<div class="task ${s.art || s.choiceArt ? 'visual' : ''}">
+  el.innerHTML = `<div class="task ${s.art || s.choiceArt || autoArt220 ? 'visual' : ''} ${isPaudQ220 ? 'isPaud220' : ''}">
   <div class="row taskHead"><strong>${prev===undefined ? liveKoko(wallet().active.id,'think',46) : ''}Soal ${i + 1} dari ${items.length}</strong><button id="speak" class="textBtn">${ico('volume-2', 19)} Dengarkan</button></div>
   ${meter(i, items.length)}
   ${meta.tier === 0 && prev === undefined ? `<div class="coachHint">${kokoFace('think', 42)}<span>${esc(s.hint || s.langkah[0].replace(/<[^>]+>/g, ''))}</span></div>` : ''}
   <h2 tabindex="-1" class="question">${esc(s.tanya)}</h2>
   ${case200?caseBoard200(case200,state,i):''}
   ${lab200?`<div class="try200"><button type="button" id="tryLab200">${ico('flask-conical',19)} Uji di Lab</button><span>${esc(lab200.judul.replace(/^Lab /,''))}</span></div>`:''}
-  ${s === MAPEL_MODUL.matematika.bab[2].soal[0] ? placeTool() : s.art || ''}${answerButtons(s, prev)}
+  ${s === MAPEL_MODUL.matematika.bab[2].soal[0] ? placeTool() : s.art || autoArt220}${answerButtons(s, prev, false, isPaudQ220)}
   <div role="status" class="feedbackBox">${feedback}</div>
   <div class="taskFoot">
    ${prev === undefined ? `<span>${ico('lightbulb', 18)} Pilih satu jawaban.</span>` : ''}
@@ -35789,6 +36062,7 @@ function training(el, items, meta, state, done) {
    ${!isExamRoute220 ? `<button type="button" class="textBtn" id="kokoHelp201">${ico('book-open', 18)} Bantuan</button>` : ''}
    ${correct || revealed ? `<button class="btn primary" id="next">${i === items.length - 1 ? 'Lihat hasil' : 'Soal berikutnya'} ${ico('arrow-right')}</button>` : ''}
   </div></div>`;
+  if (autoArt220) bindPaudCount220(el);
   if (s.art?.includes('apple')) {
     const msg = $('.taskFoot>span', el);
     if (msg) msg.textContent = 'Ketuk apel satu per satu, lalu pilih jawaban.';
@@ -35796,7 +36070,7 @@ function training(el, items, meta, state, done) {
   bindTrade(el);
   const speakBtn = $('#speak', el);
   if (!(window.KokoDevice || 'speechSynthesis' in window)) speakBtn.hidden = true;
-  const file200=index200>=0&&grade200===0?'paud-'+key+'-'+(index200+1)+'.m4a':null;
+  const file200 = null; // PAUD/TK disamakan dengan SD menggunakan suara bawaan/Google TTS perangkat agar APK jauh lebih ringan.
   speakBtn.onclick=()=>narrate200(s.tanya+(file200||s.choiceArt?'':' Pilih antara '+s.opsi.join(', ')),file200,0.95,{role:'question',pitch:1.0});
   const openModulHelp220 = () => {
     if (isExamRoute220) return;
@@ -103124,6 +103398,95 @@ function syncAudio19(){
     }
   }
 }
+const DATA_PACK_MANIFEST_URL_220 = 'https://github.com/maulana-mash/Bintang-Kelas/releases/download/assets-v220/manifest.json';
+
+function renderDataPackCard220(view) {
+  view.querySelector('#dataPackCard220')?.remove();
+  if (!window.KokoDevice?.dataPackStatus) return;
+  const st = window.__bkDataPackStatus || { installed: false, bytes: 0, fileCount: 0 };
+  const mb = st.bytes > 0 ? Math.max(1, Math.round(st.bytes / 1048576)) : 0;
+  const html = `<section class="sheet dataPackCard220" id="dataPackCard220" aria-label="Data tambahan offline">
+    <div class="dpHead220">
+      <span class="dpIcon220">${ico('download', 22)}</span>
+      <div>
+        <strong>Data Tambahan Offline</strong>
+        <small id="dpDesc220">${st.installed ? `Terpasang · ${st.fileCount} berkas ilustrasi (${mb} MB)` : 'Unduh sekali via Wi-Fi untuk menampilkan seluruh ilustrasi dunia nyata di semua modul.'}</small>
+      </div>
+    </div>
+    <div class="dpProgWrap220" id="dpProgWrap220" hidden>
+      <div class="dpProgBar220"><i id="dpProgFill220" style="width:0%"></i></div>
+      <small id="dpProgTxt220">Menyiapkan unduhan…</small>
+    </div>
+    <div class="dpActions220">
+      <button type="button" class="btn ${st.installed ? 'soft' : 'sun'}" id="dpDownloadBtn220">${ico('download', 18)} ${st.installed ? 'Perbarui Data Tambahan' : 'Unduh Data Tambahan'}</button>
+      ${st.installed ? `<button type="button" class="textBtn" id="dpRemoveBtn220">Hapus</button>` : ''}
+    </div>
+    <p id="dpStatus220" role="status"></p>
+  </section>`;
+  const anchor = view.querySelector('#webImportCard201') || view.querySelector('#activeKid');
+  if (anchor) anchor.insertAdjacentHTML('afterend', html);
+  const btn = view.querySelector('#dpDownloadBtn220');
+  const rmBtn = view.querySelector('#dpRemoveBtn220');
+  const wrap = view.querySelector('#dpProgWrap220');
+  const fill = view.querySelector('#dpProgFill220');
+  const pTxt = view.querySelector('#dpProgTxt220');
+  const statusEl = view.querySelector('#dpStatus220');
+  if (btn) {
+    btn.onclick = async () => {
+      btn.disabled = true;
+      if (rmBtn) rmBtn.disabled = true;
+      if (wrap) wrap.hidden = false;
+      if (statusEl) statusEl.textContent = '';
+      if (pTxt) pTxt.textContent = 'Memeriksa manifest rilis…';
+      let sub = null;
+      try {
+        sub = window.KokoDevice.onDataPackProgress?.((evt) => {
+          const pct = Number(evt?.percent || 0);
+          if (fill) fill.style.width = `${pct}%`;
+          if (pTxt) {
+            pTxt.textContent =
+              evt?.phase === 'extract'
+                ? 'Menyimpan ilustrasi ke perangkat…'
+                : evt?.phase === 'verify'
+                  ? 'Memverifikasi integritas SHA-256…'
+                  : evt?.phase === 'done'
+                    ? 'Selesai!'
+                    : `Mengunduh… ${pct}%`;
+          }
+        });
+        const resp = await fetch(DATA_PACK_MANIFEST_URL_220, { cache: 'no-store' });
+        if (!resp.ok) throw new Error(`Manifest belum tersedia (HTTP ${resp.status}).`);
+        const man = await resp.json();
+        const url = String(man?.url || '');
+        const sha256 = String(man?.sha256 || '');
+        const version = String(man?.version || '2.2.0');
+        if (!url.startsWith('https://')) throw new Error('Alamat paket pada manifest tidak valid.');
+        const res = await window.KokoDevice.downloadDataPack({ url, sha256, version });
+        window.KokoDevice.applyDataPackState(res);
+        renderDataPackCard220(view);
+        toast('Data tambahan selesai diunduh & siap dipakai offline!');
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Gagal: ' + (err?.message || 'Periksa koneksi internet Anda.');
+        if (wrap) wrap.hidden = true;
+        btn.disabled = false;
+        if (rmBtn) rmBtn.disabled = false;
+      } finally {
+        try { sub?.remove?.(); } catch {}
+      }
+    };
+  }
+  if (rmBtn) {
+    rmBtn.onclick = async () => {
+      try {
+        const res = await window.KokoDevice.removeDataPack();
+        window.KokoDevice.applyDataPackState(res);
+        renderDataPackCard220(view);
+        toast('Data tambahan dihapus. Aplikasi tetap berjalan dengan SVG.');
+      } catch {}
+    };
+  }
+}
+
 function renderProfile19(){
   const view=$('#profil'), s=settings(), p=profile(), look=wallet().active;
   app.replaceChildren(view);view.hidden=false;
@@ -103184,6 +103547,7 @@ function renderProfile19(){
   $('#tryVoice').onclick=()=>{
     if(!level19('voice')||!window.kokoSpeakClip('salam',true))toast('Aktifkan suara Koko, naikkan volumenya, dan matikan mode fokus.');
   };
+  renderDataPackCard220(view);
 }
 
 
@@ -115425,6 +115789,7 @@ $('#mobileNav').innerHTML =
     ['privasi', 'lock', 'Privasi'],
   ]) +
   `<button id="mobileDaily">${ico('badge-check')} Misi harian <span data-daily-count>${dailyCount()}/3</span></button>` +
+  (window.KokoDevice?.dataPackStatus ? `<button id="mobileDataPack220">${ico('download')} Unduh Data Tambahan</button>` : '') +
   `<button id="mobileProfile">${ico('user-round')} Profil dan mode fokus</button>`;
 $('#grade').innerHTML = Array.from(
   { length: 10 },
@@ -115449,6 +115814,12 @@ if ($('#mobileDaily'))
   $('#mobileDaily').onclick = () => {
     $('#menu').close();
     dailyDialog();
+  };
+if ($('#mobileDataPack220'))
+  $('#mobileDataPack220').onclick = () => {
+    $('#menu').close();
+    location.hash = '#/profil';
+    setTimeout(() => document.getElementById('dataPackCard220')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 220);
   };
 $('#mobileProfile').onclick = () => {
   $('#menu').close();

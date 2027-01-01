@@ -95,9 +95,9 @@ function renderGarudaAnnotated220(hero, fallbackAlt) {
           <span class="gNum220">17</span>
           <span class="gCopy220"><b>Bulu Sayap</b><small>Kanan &amp; kiri · Tanggal 17</small></span>
         </div>
-        <div class="modulGarudaCallout220" data-tone="violet">
-          <span class="gNum220">19</span>
-          <span class="gCopy220"><b>Bulu Pangkal Ekor</b><small>Di bawah perisai · 19..</small></span>
+        <div class="modulGarudaCallout220" data-tone="emerald">
+          <span class="gNum220">8</span>
+          <span class="gCopy220"><b>Bulu Ekor</b><small>Bulan ke-8 · Agustus</small></span>
         </div>
       </div>
       <div class="modulGarudaCenter220">
@@ -105,9 +105,9 @@ function renderGarudaAnnotated220(hero, fallbackAlt) {
         <span class="modulGarudaDate220">17 Agustus 1945</span>
       </div>
       <div class="modulGarudaCol220">
-        <div class="modulGarudaCallout220" data-tone="emerald">
-          <span class="gNum220">8</span>
-          <span class="gCopy220"><b>Bulu Ekor</b><small>Bulan ke-8 · Agustus</small></span>
+        <div class="modulGarudaCallout220" data-tone="violet">
+          <span class="gNum220">19</span>
+          <span class="gCopy220"><b>Bulu Pangkal Ekor</b><small>Di bawah perisai · 19..</small></span>
         </div>
         <div class="modulGarudaCallout220" data-tone="rose">
           <span class="gNum220">45</span>
@@ -159,7 +159,7 @@ function renderHeroCard220(hero, fallbackAlt) {
     return `<section class="modulHero220 modulPosterCard220">
       ${headHtml}
       <div class="modulHeroMedia220">
-        <img src="${esc(src)}" alt="${esc(alt)}" class="modulHeroPoster220" decoding="async" />
+        <img src="${esc(src)}" alt="${esc(alt)}" class="modulHeroPoster220" decoding="async" onerror="this.closest('.modulHero220').hidden=true" />
       </div>
       ${panelsHtml}
       ${hero.caption ? `<p class="modulHeroCaption220">${esc(hero.caption)}</p>` : ''}
@@ -190,7 +190,7 @@ function renderHeroCard220(hero, fallbackAlt) {
         : ''
     }
     <div class="modulHeroMedia220">
-      <img src="${esc(src)}" alt="${esc(alt)}" class="modulHeroPoster220" decoding="async" />
+      <img src="${esc(src)}" alt="${esc(alt)}" class="modulHeroPoster220" decoding="async" onerror="this.closest('.modulHero220').hidden=true" />
     </div>
     ${hero.caption ? `<p class="modulHeroCaption220">${esc(hero.caption)}</p>` : ''}
   </section>`;

@@ -15,6 +15,95 @@ function syncAudio19(){
     }
   }
 }
+const DATA_PACK_MANIFEST_URL_220 = 'https://github.com/maulana-mash/Bintang-Kelas/releases/download/assets-v220/manifest.json';
+
+function renderDataPackCard220(view) {
+  view.querySelector('#dataPackCard220')?.remove();
+  if (!window.KokoDevice?.dataPackStatus) return;
+  const st = window.__bkDataPackStatus || { installed: false, bytes: 0, fileCount: 0 };
+  const mb = st.bytes > 0 ? Math.max(1, Math.round(st.bytes / 1048576)) : 0;
+  const html = `<section class="sheet dataPackCard220" id="dataPackCard220" aria-label="Data tambahan offline">
+    <div class="dpHead220">
+      <span class="dpIcon220">${ico('download', 22)}</span>
+      <div>
+        <strong>Data Tambahan Offline</strong>
+        <small id="dpDesc220">${st.installed ? `Terpasang · ${st.fileCount} berkas ilustrasi (${mb} MB)` : 'Unduh sekali via Wi-Fi untuk menampilkan seluruh ilustrasi dunia nyata di semua modul.'}</small>
+      </div>
+    </div>
+    <div class="dpProgWrap220" id="dpProgWrap220" hidden>
+      <div class="dpProgBar220"><i id="dpProgFill220" style="width:0%"></i></div>
+      <small id="dpProgTxt220">Menyiapkan unduhan…</small>
+    </div>
+    <div class="dpActions220">
+      <button type="button" class="btn ${st.installed ? 'soft' : 'sun'}" id="dpDownloadBtn220">${ico('download', 18)} ${st.installed ? 'Perbarui Data Tambahan' : 'Unduh Data Tambahan'}</button>
+      ${st.installed ? `<button type="button" class="textBtn" id="dpRemoveBtn220">Hapus</button>` : ''}
+    </div>
+    <p id="dpStatus220" role="status"></p>
+  </section>`;
+  const anchor = view.querySelector('#webImportCard201') || view.querySelector('#activeKid');
+  if (anchor) anchor.insertAdjacentHTML('afterend', html);
+  const btn = view.querySelector('#dpDownloadBtn220');
+  const rmBtn = view.querySelector('#dpRemoveBtn220');
+  const wrap = view.querySelector('#dpProgWrap220');
+  const fill = view.querySelector('#dpProgFill220');
+  const pTxt = view.querySelector('#dpProgTxt220');
+  const statusEl = view.querySelector('#dpStatus220');
+  if (btn) {
+    btn.onclick = async () => {
+      btn.disabled = true;
+      if (rmBtn) rmBtn.disabled = true;
+      if (wrap) wrap.hidden = false;
+      if (statusEl) statusEl.textContent = '';
+      if (pTxt) pTxt.textContent = 'Memeriksa manifest rilis…';
+      let sub = null;
+      try {
+        sub = window.KokoDevice.onDataPackProgress?.((evt) => {
+          const pct = Number(evt?.percent || 0);
+          if (fill) fill.style.width = `${pct}%`;
+          if (pTxt) {
+            pTxt.textContent =
+              evt?.phase === 'extract'
+                ? 'Menyimpan ilustrasi ke perangkat…'
+                : evt?.phase === 'verify'
+                  ? 'Memverifikasi integritas SHA-256…'
+                  : evt?.phase === 'done'
+                    ? 'Selesai!'
+                    : `Mengunduh… ${pct}%`;
+          }
+        });
+        const resp = await fetch(DATA_PACK_MANIFEST_URL_220, { cache: 'no-store' });
+        if (!resp.ok) throw new Error(`Manifest belum tersedia (HTTP ${resp.status}).`);
+        const man = await resp.json();
+        const url = String(man?.url || '');
+        const sha256 = String(man?.sha256 || '');
+        const version = String(man?.version || '2.2.0');
+        if (!url.startsWith('https://')) throw new Error('Alamat paket pada manifest tidak valid.');
+        const res = await window.KokoDevice.downloadDataPack({ url, sha256, version });
+        window.KokoDevice.applyDataPackState(res);
+        renderDataPackCard220(view);
+        toast('Data tambahan selesai diunduh & siap dipakai offline!');
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Gagal: ' + (err?.message || 'Periksa koneksi internet Anda.');
+        if (wrap) wrap.hidden = true;
+        btn.disabled = false;
+        if (rmBtn) rmBtn.disabled = false;
+      } finally {
+        try { sub?.remove?.(); } catch {}
+      }
+    };
+  }
+  if (rmBtn) {
+    rmBtn.onclick = async () => {
+      try {
+        const res = await window.KokoDevice.removeDataPack();
+        window.KokoDevice.applyDataPackState(res);
+        renderDataPackCard220(view);
+        toast('Data tambahan dihapus. Aplikasi tetap berjalan dengan SVG.');
+      } catch {}
+    };
+  }
+}
+
 function renderProfile19(){
   const view=$('#profil'), s=settings(), p=profile(), look=wallet().active;
   app.replaceChildren(view);view.hidden=false;
@@ -75,6 +164,7 @@ function renderProfile19(){
   $('#tryVoice').onclick=()=>{
     if(!level19('voice')||!window.kokoSpeakClip('salam',true))toast('Aktifkan suara Koko, naikkan volumenya, dan matikan mode fokus.');
   };
+  renderDataPackCard220(view);
 }
 
 

@@ -4250,97 +4250,6 @@ export const MODUL_PART_A_220 = {
       'Buang dan pilah sampah organik serta anorganik agar lingkungan bebas penyakit dan banjir.'
     ],
   },
-  'ipas-0a-tata-surya': {
-    id: 'ipas-0a-tata-surya',
-    mapel: 'ipas',
-    kelas: [3, 4, 5, 6],
-    judul: 'Tata Surya, Susunan Planet & Gerak Bumi',
-    durasiMenit: 8,
-    babRef: { mapel: 'ipas', index: 0 },
-    labRef: 'sd-surya',
-    keywords: ['tata surya', 'susunan planet', 'rotasi bumi', 'revolusi bumi', 'planet dalam', 'planet luar', 'sabuk asteroid', 'siang dan malam'],
-    visual: {
-      svg: vis220SolarSystem('Susunan 8 Planet Mengelilingi Matahari & Sabuk Asteroid'),
-      caption: 'Kedelapan planet mengorbit Matahari pada lintasan elipsnya; Sabuk Asteroid memisahkan 4 planet berbatu (dalam) dan 4 raksasa gas/es (luar).',
-      alt: 'Diagram tata surya menampilkan Matahari, empat planet dalam berbatu, garis sabuk asteroid, dan empat planet luar',
-    },
-    sections: [
-      {
-        id: 'konsep',
-        judul: 'Keluarga Besar Tata Surya & Dua Gerakan Penting Bumi',
-        isi: [
-          'Tata surya adalah keluarga besar benda langit dengan Matahari (bintang yang memancarkan cahaya sendiri) sebagai pusatnya, dikelilingi 8 planet yang tidak memancarkan cahaya sendiri. Urutannya dari yang paling dekat Matahari: Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus.',
-          'Bumi kita melakukan DUA gerakan sekaligus tanpa pernah berhenti! Pertama, ROTASI (berputar pada porosnya seperti gasing selama ±24 jam) yang menyebabkan pergantian siang–malam dan perbedaan zona waktu. Kedua, REVOLUSI (mengelilingi Matahari selama 365¼ hari = 1 tahun) yang bersama kemiringan poros Bumi 23,5° menyebabkan pergantian musim dan rasi bintang!',
-          "Bayangkan gasing yang berputar cepat di tempat sambil meluncur mengelilingi lingkaran besar di lantai: putaran pada porosnya sendiri adalah ROTASI (menghasilkan siang-malam), sedangkan perjalanan mengelilingi Matahari adalah REVOLUSI (menghasilkan pergantian musim dan 1 tahun kalender)."
-        ],
-        poin: [
-          'Planet Dalam (berbatu, kecil, padat): Merkurius, Venus, Bumi, Mars.',
-          'Planet Luar (raksasa gas/es, bercincin tipis/tebal, banyak satelit): Jupiter, Saturnus, Uranus, Neptunus.',
-          'Fakta unik: Venus adalah planet TERPANAS (efek rumah kaca tebal CO₂), Jupiter planet TERBESAR, Saturnus terkenal dengan cincin es/batu paling jelas, Mars dijuluki Planet Merah.'
-        ],
-        tabel: {
-          headers: ['Gerak Bumi', 'Lama 1 Putaran', 'Akibat yang Dapat Kita Amati'],
-          rows: [
-            ['Rotasi (berputar pada poros)', '±24 jam (1 hari)', 'Siang & malam, gerak semu harian Matahari (Timur→Barat), perbedaan waktu WIB/WITA/WIT'],
-            ['Revolusi (mengelilingi Matahari)', '365¼ hari (1 tahun)', 'Pergantian musim, perbedaan lama siang–malam, penanggalan Masehi (tahun kabisat 366 hari)'],
-          ],
-        },
-      },
-      {
-        id: 'rumus',
-        judul: 'Jembatan Keledai 8 Planet & Beda Meteoroid–Meteor–Meteorit',
-        isi: [
-          'Ingat urutan 8 planet dengan kalimat lucu: "Me-Ve-Bu-Ma Ju-Sa-U-Nep" (Merkurius, Venus, Bumi, Mars — Jupiter, Saturnus, Uranus, Neptunus).'
-        ],
-        poin: [
-          'Komet ("bintang berekor"): terbuat dari es dan debu; ekornya selalu menjauhi Matahari karena tiupan angin surya.',
-          'Meteoroid (batu di luar angkasa) → Meteor (terbakar berpijar di atmosfer Bumi, "bintang jatuh") → Meteorit (sisa batuan yang jatuh sampai tanah).'
-        ],
-        rumus: [
-          { label: 'Urutan Planet', teks: 'Merkurius · Venus · Bumi · Mars | (Asteroid) | Jupiter · Saturnus · Uranus · Neptunus' },
-          { label: 'Rotasi vs Revolusi', teks: 'Rotasi = 24 jam (siang–malam)   ·   Revolusi = 365¼ hari (musim & kalender Masehi)' },
-        ],
-      },
-      {
-        id: 'contoh',
-        judul: 'Contoh Analog Membedakan Akibat Rotasi dan Revolusi Bumi',
-        isi: [
-          'Uji pemahamanmu dengan mengelompokkan peristiwa langit yang kita alami sehari-hari.'
-        ],
-        poin: [
-          'Latihan pikir tahun kabisat: Karena revolusi Bumi butuh 365¼ hari, sisa ¼ hari dikumpulkan setiap 4 tahun menjadi 1 hari penuh (4 × ¼ = 1 hari) yang ditambahkan pada 29 Februari!'
-        ],
-        contohAnalog: {
-          tanya: 'Ketika di Surabaya (WIB) menunjukkan pukul 07.00 pagi, di Jayapura (WIT) sudah pukul 09.00 pagi. Gerakan Bumi manakah yang menyebabkan perbedaan waktu tersebut, dan mengapa Matahari seolah terbit di Timur?',
-          langkah: [
-            "Kenali ciri peristiwanya: perbedaan jam antara Surabaya (07.00 WIB) dan Jayapura (09.00 WIT) terjadi setiap hari dalam siklus 24 jam.",
-            "Siklus harian disebabkan oleh ROTASI Bumi pada porosnya selama 24 jam (360° ÷ 24 jam = 15° bujur per selisih 1 jam).",
-            "Bumi berotasi dari arah Barat ke Timur sehingga wilayah Timur (Papua) menghadap Matahari 2 jam lebih awal dibanding Jawa.",
-            "Akibat rotasi Barat → Timur pula, Matahari tampak seolah terbit di Timur dan tenggelam di Barat (gerak semu harian)."
-          ],
-          hasil: 'Disebabkan oleh Rotasi Bumi dari Barat ke Timur.',
-        },
-      },
-      {
-        id: 'hati-hati',
-        judul: 'Jebakan Umum: Planet Terpanas Bukan Merkurius!',
-        isi: [
-          'Dua fakta ini sering menjebak saat ujian IPA SD.'
-        ],
-        poin: [
-          'Meski Merkurius paling dekat Matahari, planet TERPANAS adalah VENUS karena atmosfer karbon dioksidanya sangat tebal memerangkap panas!',
-          'Matahari TIDAK berputar mengelilingi Bumi! Pergerakan Matahari dari Timur ke Barat setiap hari hanyalah gerak semu harian akibat rotasi Bumi dari Barat ke Timur.',
-          "Pergantian 4 musim di negara subtropis BUKAN karena Bumi mendekat atau menjauh dari Matahari, melainkan karena kemiringan poros Bumi 23,5° selama berevolusi!"
-        ],
-      },
-    ],
-    ringkasCepat: [
-      'Matahari adalah bintang pusat tata surya; 8 planet terbagi oleh Sabuk Asteroid menjadi 4 planet dalam dan 4 planet luar.',
-      'Rotasi Bumi (±24 jam) menyebabkan siang–malam, gerak semu harian Matahari, dan perbedaan zona waktu.',
-      'Revolusi Bumi (365¼ hari) beserta kemiringan poros 23,5° menyebabkan pergantian musim dan kalender Masehi.',
-      'Venus adalah planet terpanas, Jupiter terbesar, dan Saturnus memiliki cincin paling mencolok.'
-    ],
-  },
   'ipas-0b-fase-bulan-gerhana': {
     id: 'ipas-0b-fase-bulan-gerhana',
     mapel: 'ipas',
@@ -4432,100 +4341,6 @@ export const MODUL_PART_A_220 = {
       'Gerhana Matahari (M–Bulan–Bumi) terjadi siang hari saat Bulan Baru; Gerhana Bulan (M–Bumi–Bulan) malam hari saat Purnama.',
       'Umbra adalah bayangan inti gelap (gerhana total), sedangkan penumbra adalah bayangan tepi samar (sebagian).',
       'Mengamati Gerhana Matahari wajib memakai kacamata filter khusus atau proyeksi lubang jarum demi keselamatan mata.'
-    ],
-  },
-  'ipas-1a-gizi-seimbang': {
-    id: 'ipas-1a-gizi-seimbang',
-    mapel: 'ipas',
-    kelas: [3, 4, 5, 6],
-    judul: 'Makanan Bergizi Seimbang (Isi Piringku)',
-    durasiMenit: 6,
-    babRef: { mapel: 'ipas', index: 1 },
-    labRef: 'sd-gizi',
-    keywords: ['gizi seimbang', 'isi piringku', 'karbohidrat', 'protein', 'lemak', 'vitamin dan mineral', 'serat pangan', 'air putih'],
-    visual: {
-      svg: vis220PlateGizi('Panduan Isi Piringku — Komposisi Gizi Seimbang'),
-      caption: 'Separuh piring diisi sayur dan buah (kaya vitamin & serat), separuh lainnya diisi makanan pokok dan lauk berprotein.',
-      alt: 'Diagram piring gizi seimbang terbagi menjadi makanan pokok, sayuran, lauk-pauk, dan buah-buahan',
-    },
-    sections: [
-      {
-        id: 'konsep',
-        judul: 'Tiga Tugas Besar Zat Gizi: Tenaga, Pembangun & Pengatur',
-        isi: [
-          'Tubuh kita seperti mobil sekaligus rumah yang terus tumbuh: ia butuh bahan bakar untuk bergerak (Zat Tenaga), batu bata untuk tumbuh tinggi dan memperbaiki luka (Zat Pembangun), serta pengawas agar semua mesin bekerja lancar dan kebal penyakit (Zat Pengatur).',
-          'Tidak ada satu jenis makanan pun yang memuat seluruh zat gizi lengkap seorang diri! Karena itulah pedoman "Isi Piringku" mengajak kita makan beraneka ragam: ⅓ piring makanan pokok (nasi/jagung/kentang), ⅓ piring sayuran, ⅙ piring lauk berprotein (ikan/telur/tempe/tahu), ⅙ piring buah-buahan, ditambah cukup air putih.',
-          "Bayangkan tubuhmu seperti sebuah rumah yang sedang dibangun sekaligus dipakai beraktivitas setiap hari: kamu memerlukan bahan bakar (karbohidrat & lemak), batu bata pembangun dinding (protein), serta penjaga kesehatan (vitamin, mineral, serat, dan air putih)."
-        ],
-        poin: [
-          'Karbohidrat & Lemak = Zat Tenaga (sumber energi utama untuk belajar dan bermain).',
-          'Protein (hewani & nabati) = Zat Pembangun (membangun otot, sel baru, dan membantu pertumbuhan).',
-          'Vitamin, Mineral & Air = Zat Pengatur (menjaga daya tahan tubuh, tulang kuat, dan melancarkan metabolisme).'
-        ],
-        tabel: {
-          headers: ['Zat Gizi', 'Fungsi Utama', 'Contoh Makanan'],
-          rows: [
-            ['Karbohidrat', 'Sumber tenaga cepat', 'Nasi, roti gandum, ubi, jagung, kentang'],
-            ['Protein', 'Pertumbuhan & perbaikan sel rusak', 'Ikan, telur, ayam, tahu, tempe, kacang'],
-            ['Lemak Sehat', 'Cadangan energi & pelarut vitamin A,D,E,K', 'Alpukat, kacang-kacangan, minyak ikan'],
-            ['Vitamin & Mineral', 'Daya tahan tubuh, kesehatan mata & tulang', 'Wortel (Vit A), jeruk (Vit C), susu/teri (Kalsium)'],
-            ['Serat & Air', 'Melancarkan pencernaan & menjaga suhu tubuh', 'Bayam, pepaya, apel, 6–8 gelas air putih'],
-          ],
-        },
-      },
-      {
-        id: 'rumus',
-        judul: 'Mengingat Fungsi Vitamin Penting & Empat Pilar Gizi Seimbang',
-        isi: [
-          'Selain komposisi piring, gizi seimbang berdiri di atas 4 pilar: makan beraneka ragam, perilaku hidup bersih, aktif berolahraga, dan memantau berat badan secara teratur.'
-        ],
-        poin: [
-          'Vitamin A → menjaga kesehatan mata (wortel, pepaya); Vitamin C → menjaga gusi & daya tahan (jeruk, jambu biji).',
-          'Vitamin D + Kalsium → menguatkan tulang dan gigi (sinar matahari pagi, ikan, susu).',
-          'Zat besi (bayam, hati, daging) → mencegah anemia (kurang darah) agar tidak mudah pusing dan lemas.'
-        ],
-        rumus: [
-          { label: 'Porsi Isi Piringku', teks: '½ Piring (Sayur ⅓ + Buah ⅙)  +  ½ Piring (Makanan Pokok ⅓ + Lauk ⅙)' },
-        ],
-      },
-      {
-        id: 'contoh',
-        judul: 'Contoh Analog Menyusun Bekal Sekolah Bergizi Seimbang',
-        isi: [
-          'Ayo evaluasi menu bekal makan siang agar seluruh kelompok gizi terpenuhi.'
-        ],
-        poin: [
-          'Latihan pikir: Jika seseorang hanya makan mi instan + nasi putih saja, zat gizi yang berlebih adalah karbohidrat, sedangkan protein, serat, dan vitaminnya sangat kurang!'
-        ],
-        contohAnalog: {
-          tanya: 'Menu makan siang Bima terdiri atas nasi merah, ikan kembung goreng, tumis bayam wortel, dan potongan buah pepaya serta air putih. Identifikasi fungsi tiap makanan dalam menu tersebut!',
-          langkah: [
-            'Nasi merah = sumber karbohidrat (zat tenaga) dan serat.',
-            'Ikan kembung = sumber protein hewani dan lemak sehat (zat pembangun sel).',
-            'Tumis bayam wortel & buah pepaya = sumber vitamin A, C, zat besi, dan serat (zat pengatur & pelancar pencernaan).',
-            'Air putih = membantu melarutkan zat gizi dan mencegah dehidrasi.'
-          ],
-          hasil: 'Menu Bima sudah memenuhi keempat kelompok Isi Piringku secara seimbang.',
-        },
-      },
-      {
-        id: 'hati-hati',
-        judul: 'Waspadai Gula, Garam & Lemak Berlebih pada Jajanan Kemasan',
-        isi: [
-          'Makanan yang rasanya sangat gurih atau terlalu manis sering kali rendah serat dan vitamin.'
-        ],
-        poin: [
-          'Terlalu banyak minuman manis kemasan dapat memicu kerusakan gigi dan kelebihan berat badan.',
-          'Membiasakan sarapan bergizi sebelum sekolah membantu otak lebih fokus dan tidak mudah mengantuk di kelas.',
-          "Minum air putih matang 6–8 gelas per hari tidak dapat digantikan oleh teh kemasan manis atau minuman bersoda, karena gula berlebih justru membuat tubuh cepat haus kembali."
-        ],
-      },
-    ],
-    ringkasCepat: [
-      'Zat gizi dibagi menjadi zat tenaga (karbohidrat, lemak), pembangun (protein), dan pengatur (vitamin, mineral, air).',
-      'Pedoman Isi Piringku: separuh piring sayur & buah, separuh lagi makanan pokok & lauk pauk.',
-      'Protein nabati (tahu, tempe, kacang) sama pentingnya dengan protein hewani (ikan, telur, daging).',
-      'Lengkapi pola makan sehat dengan air putih cukup, cuci tangan, dan gerak aktif setiap hari.'
     ],
   },
   'ipas-1b-sistem-pencernaan': {
@@ -5403,15 +5218,112 @@ export const MODUL_PART_A_220 = {
       'Perubahan wujud termasuk perubahan fisika yang dapat dibalik tanpa membentuk zat baru.'
     ],
   },
-  'ipas-5a-ekosistem-rantai': {
-    id: 'ipas-5a-ekosistem-rantai',
+  'ipas-5a-ekosistem': {
+    id: 'ipas-5a-ekosistem',
     mapel: 'ipas',
     kelas: [4, 5, 6],
-    judul: 'Ekosistem, Rantai Makanan & Hubungan Simbiosis',
-    durasiMenit: 9,
+    judul: 'Ekosistem: Komponen Biotik, Abiotik & Jenis Ekosistem',
+    durasiMenit: 6,
     babRef: { mapel: 'ipas', index: 5 },
     labRef: 'sd-ekosistem',
-    keywords: ['ekosistem', 'rantai makanan', 'jaring-jaring makanan', 'produsen konsumen pengurai', 'simbiosis mutualisme', 'parasitisme', 'komensalisme', 'biotik abiotik'],
+    keywords: ['ekosistem', 'biotik', 'abiotik', 'ekosistem alami', 'ekosistem buatan', 'individu populasi komunitas', 'habitat'],
+    visual: {
+      svg: V220A.svgCompareCards('Komponen Penyusun & Jenis Ekosistem di Bumi', [
+        { badge: 'Komponen Biotik', head: 'Makhluk Hidup', line1: 'Tumbuhan, hewan, jamur, dan bakteri', line2: 'Tumbuh, bernapas, berkembang biak' },
+        { badge: 'Komponen Abiotik', head: 'Benda Tak Hidup', line1: 'Air, tanah, udara, cahaya, dan suhu', line2: 'Menopang kelangsungan hidup biotik' },
+        { badge: 'Ekosistem Alami', head: 'Terbentuk Sendiri', line1: 'Hutan hujan, laut, padang rumput, sungai', line2: 'Berjalan seimbang tanpa buatan manusia' },
+        { badge: 'Ekosistem Buatan', head: 'Dibuat Manusia', line1: 'Sawah, kolam ikan, kebun, akuarium', line2: 'Perlu dirawat agar tetap seimbang' },
+      ], 'Ekosistem terjaga saat komponen biotik dan abiotik saling mendukung dalam satu lingkungan'),
+      caption: 'Ekosistem memadukan komponen hidup (biotik) dan tak hidup (abiotik), baik alami maupun buatan manusia.',
+      alt: 'Empat kartu konsep ekosistem: komponen biotik, komponen abiotik, ekosistem alami, dan ekosistem buatan.',
+    },
+    sections: [
+      {
+        id: 'konsep',
+        judul: 'Apa Itu Ekosistem, Habitat, dan Tingkatannya?',
+        isi: [
+          'Ekosistem adalah hubungan timbal balik antara makhluk hidup (komponen BIOTIK) dan lingkungan tak hidup (komponen ABIOTIK) pada suatu tempat tertentu. Setiap organisme tidak pernah hidup sendirian—ikan di kolam butuh air jernih dan oksigen, sedangkan padi di sawah butuh tanah subur serta cahaya matahari.',
+          'Di dalam sebuah ekosistem terdapat tingkatan rapi dari terkecil sampai terbesar: satu makhluk hidup disebut INDIVIDU (seekor katak), kumpulan individu sejenis disebut POPULASI (sekumpulan katak), lalu berbagai populasi yang hidup berdampingan membentuk KOMUNITAS (katak, padi, belalang, dan ikan di sawah).'
+        ],
+        poin: [
+          'Habitat adalah tempat tinggal alami suatu makhluk hidup (misalnya teratai berhabitat di kolam air tawar).',
+          'Komponen biotik meliputi tumbuhan hijau, hewan pemakan tumbuhan/daging, serta mikroorganisme pengurai.',
+          'Komponen abiotik meliputi air, cahaya matahari, tanah, batuan, udara (O₂ dan CO₂), serta suhu lingkungan.',
+          'Gabungan seluruh ekosistem di permukaan Bumi disebut BIOSFER.'
+        ],
+      },
+      {
+        id: 'rumus',
+        judul: 'Perbandingan Ekosistem Alami vs Buatan & Urutan Tingkatan',
+        isi: [
+          'Gunakan tabel ringkas ini agar mudah membedakan contoh ekosistem alami dan buatan di soal IPAS.'
+        ],
+        tabel: {
+          headers: ['Jenis Ekosistem', 'Asal Terbentuknya', 'Contoh Nyata di Indonesia'],
+          rows: [
+            ['Alami — Darat', 'Terbentuk oleh alam tanpa campur tangan manusia', 'Hutan hujan Kalimantan, padang sabana Sumba, pegunungan'],
+            ['Alami — Perairan', 'Terbentuk oleh proses alam di air tawar/laut', 'Laut Banda, terumbu karang Raja Ampat, sungai Kapuas, rawa'],
+            ['Buatan', 'Dirancang & dikelola manusia untuk kebutuhan tertentu', 'Sawah, tambak udang, kolam lele, waduk, akuarium kelas'],
+          ],
+        },
+        poin: [
+          'Tingkatan ekosistem selalu naik dari jumlah paling kecil (1 individu) hingga paling luas (biosfer).'
+        ],
+        rumus: [
+          { label: 'Tingkatan Ekosistem', teks: 'Individu → Populasi → Komunitas → Ekosistem → Biosfer' },
+          { label: 'Rumus Cepat', teks: 'Ekosistem = Interaksi Biotik (hidup) + Abiotik (tak hidup)' },
+        ],
+      },
+      {
+        id: 'contoh',
+        judul: 'Mengamati Komponen Biotik & Abiotik di Taman Sekolah',
+        isi: [
+          'Coba bayangkan satu kolam ikan kecil di halaman sekolahmu: seluruh isinya dapat dikelompokkan menjadi biotik dan abiotik dalam hitungan detik.'
+        ],
+        poin: [
+          'Tumbuhan hijau dalam ekosistem kolam tetap membutuhkan cahaya matahari (abiotik) untuk menghasilkan oksigen terlarut bagi ikan (biotik).',
+          'Saat musim kemarau air menyusut drastis (perubahan abiotik), ikan dan katak (biotik) langsung ikut terdampak.'
+        ],
+        contohAnalog: {
+          tanya: 'Di dalam sebuah akuarium kelas terdapat 4 ikan mas koki, tanaman Hydrilla, batu kerikil warna, lampu LED, air jernih, dan gelembung oksigen. Kelompokkan mana komponen biotik, mana abiotik, dan termasuk ekosistem jenis apa?',
+          langkah: [
+            'Cari yang hidup (bernapas & tumbuh): 4 ikan mas koki dan tanaman Hydrilla → komponen BIOTIK.',
+            'Cari yang tak hidup: batu kerikil, lampu LED, air jernih, dan gelembung oksigen → komponen ABIOTIK.',
+            'Periksa siapa yang membuat & merawatnya: akuarium dirakit manusia → EKOSISTEM BUATAN.',
+            'Empat ikan mas koki sejenis di satu akuarium membentuk satu POPULASI ikan mas koki.'
+          ],
+          hasil: 'Biotik: ikan mas koki & Hydrilla · Abiotik: air, kerikil, lampu LED, oksigen · Jenis: ekosistem buatan.',
+        },
+      },
+      {
+        id: 'hati-hati',
+        judul: 'Jangan Tertukar Populasi vs Komunitas & Alami vs Buatan!',
+        isi: [
+          'Ketiga kekeliruan ini paling sering membuat jawaban bergeser saat ulangan.'
+        ],
+        poin: [
+          'Satu kelompok makhluk SEJENIS disebut populasi (5 ekor lebah); kalau sudah campuran (lebah + bunga + rumput) disebut KOMUNITAS.',
+          'Air, tanah, dan cahaya matahari adalah ABIOTIK (bukan biotik), walau sangat penting bagi kehidupan.',
+          'Sawah, kebun teh, dan waduk terlihat hijau seperti alam, tetapi tetap termasuk ekosistem BUATAN karena dibentuk dan dirawat manusia.'
+        ],
+      },
+    ],
+    ringkasCepat: [
+      'Ekosistem = hubungan timbal balik antara komponen biotik (hidup) dan abiotik (tak hidup).',
+      'Urutan tingkatan: Individu → Populasi → Komunitas → Ekosistem → Biosfer.',
+      'Ekosistem alami terbentuk sendiri (hutan, laut, sungai), sedangkan buatan dibuat manusia (sawah, kolam, akuarium).',
+      'Perubahan faktor abiotik (air, suhu, cahaya) langsung memengaruhi kehidupan biotik di dalamnya.'
+    ],
+  },
+  'ipas-5a-rantai-makanan': {
+    id: 'ipas-5a-rantai-makanan',
+    mapel: 'ipas',
+    kelas: [4, 5, 6],
+    judul: 'Rantai Makanan, Jaring-Jaring & Piramida Energi',
+    durasiMenit: 7,
+    babRef: { mapel: 'ipas', index: 5 },
+    labRef: 'sd-ekosistem',
+    keywords: ['rantai makanan', 'jaring-jaring makanan', 'produsen konsumen pengurai', 'piramida makanan', 'aliran energi', 'herbivor karnivor omnivor'],
     visual: {
       svg: V220A.svgFoodChain('Aliran Energi pada Rantai Makanan Ekosistem Sawah', [
         { role: 'Produsen', name: 'Padi', sub: 'Fotosintesis' },
@@ -5426,35 +5338,37 @@ export const MODUL_PART_A_220 = {
     sections: [
       {
         id: 'konsep',
-        judul: 'Komponen Ekosistem, Aliran Energi & Tiga Jenis Simbiosis',
+        judul: 'Aliran Energi dari Produsen, Konsumen, hingga Pengurai',
         isi: [
-          'Ekosistem adalah hubungan timbal balik antara komponen hidup (BIOTIK: tumbuhan, hewan, bakteri) dan komponen tak hidup (ABIOTIK: air, tanah, cahaya matahari, udara, suhu) di suatu wilayah seperti sawah, hutan, atau kolam.',
-          'Dalam RANTAI MAKANAN, energi matahari masuk pertama kali lewat tumbuhan hijau sebagai PRODUSEN, lalu mengalir ke Konsumen I (pemakan tumbuhan/herbivor), Konsumen II (karnivor/omnivor), Konsumen puncak, dan akhirnya makhluk yang mati diuraikan oleh PENGURAI (jamur & bakteri) menjadi zat hara penyubur tanah bagi produsen lagi! Gabungan beberapa rantai makanan yang saling terkait membentuk JARING-JARING MAKANAN.',
-          'Selain makan-memakan, dua makhluk hidup berbeda jenis sering hidup berdampingan erat dalam hubungan SIMBIOSIS: Mutualisme (keduanya untung), Komensalisme (satu untung, satu tidak dirugikan), dan Parasitisme (satu untung, satu dirugikan).'
+          'RANTAI MAKANAN adalah urutan peristiwa makan dan dimakan antarmakhluk hidup yang mengalirkan energi dari satu tingkat ke tingkat berikutnya. Sumber energi utamanya berasal dari cahaya matahari yang ditangkap tumbuhan hijau (PRODUSEN) saat fotosintesis.',
+          'Energi kemudian berpindah ke KONSUMEN I (pemakan tumbuhan/herbivor atau omnivor), lalu ke KONSUMEN II dan KONSUMEN PUNCAK (karnivor/omnivor). Ketika semua makhluk hidup itu mati, tubuhnya diuraikan oleh PENGURAI (jamur dan bakteri) menjadi zat hara penyubur tanah yang dipakai kembali oleh produsen.',
+          'Di alam nyata, satu makhluk hidup biasanya memakan lebih dari satu jenis makanan. Gabungan banyak rantai makanan yang saling bercabang dan terhubung disebut JARING-JARING MAKANAN.'
         ],
         poin: [
-          'Produsen = pembuat makanan sendiri (tumbuhan hijau, alga, fitoplankton).',
-          'Konsumen I selalu pemakan produsen (herbivor/omnivor); konsumen di atasnya karnivor/omnivor.',
-          'Pengurai (dekomposer: jamur, bakteri) mengembalikan unsur hara ke tanah—tanpa pengurai, bangkai dan daun gugur menumpuk tak terurai.',
-          'Dalam piramida makanan, jumlah energi & populasi terbesar berada di dasar (produsen) dan makin menyempit ke puncak.'
+          'Produsen = pembuat makanan sendiri (tumbuhan hijau, rumput, alga, fitoplankton laut).',
+          'Konsumen I selalu pemakan produsen; konsumen II memakan konsumen I; konsumen puncak tidak punya pemangsa alami lain di rantai itu.',
+          'Pengurai (dekomposer: jamur, bakteri) mengembalikan unsur hara ke tanah agar siklus tidak terputus.',
+          'Dalam PIRAMIDA MAKANAN, jumlah individu dan energi terbesar berada di dasar (produsen) lalu makin menyempit ke puncak.'
         ],
       },
       {
         id: 'rumus',
-        judul: 'Tabel Tiga Jenis Simbiosis & Contoh Wajib Hafal',
+        judul: 'Peran Makhluk Hidup & Aturan Prediksi Perubahan Populasi',
         isi: [
-          'Gunakan kode tanda (+ / 0 / −) untuk membedakan ketiga simbiosis dengan cepat.'
+          'Gunakan aturan arah panah ini untuk membaca rantai makanan di sawah, kebun, maupun laut tanpa pernah terbalik.'
         ],
         tabel: {
-          headers: ['Simbiosis', 'Efek ke 2 Pihak', 'Contoh Klasik Wajib Hafal'],
+          headers: ['Peran', 'Contoh di Sawah', 'Contoh di Laut Terbuka'],
           rows: [
-            ['Mutualisme', '(+ / +) Saling untung', 'Lebah & bunga (nektar + bantu serbuk) · Burung jalak & kerbau · Ikan badut & anemon'],
-            ['Komensalisme', '(+ / 0) Satu untung, satu netral', 'Anggrek menempel di pohon mangga · Ikan remora & hiu · Sirih merambat di pohon'],
-            ['Parasitisme', '(+ / −) Satu untung, satu rugi', 'Benalu & pohon inang · Tali putri & tanaman pagar · Nyamuk/cacing pita & manusia'],
+            ['Produsen', 'Tanaman padi, rumput', 'Fitoplankton mikroskopis, alga laut'],
+            ['Konsumen I', 'Belalang, tikus, ulat', 'Zooplankton, ikan kecil'],
+            ['Konsumen II', 'Katak, burung pipit', 'Ikan sedang, cumi-cumi'],
+            ['Konsumen Puncak', 'Ular, elang, burung hantu', 'Hiu, paus pembunuh (orca)'],
+            ['Pengurai', 'Jamur, bakteri tanah', 'Bakteri laut pengurai'],
           ],
         },
         poin: [
-          'Aturan prediksi perubahan populasi: jika satu konsumen menurun drastis, mangsanya (di KIRI panah) akan MELONJAK, sedangkan pemangsanya (di KANAN panah) akan MENURUN karena kekurangan makanan!'
+          'Aturan cepat populasi: bila satu konsumen berkurang drastis, mangsanya (di KIRI panah) akan MELONJAK, sedangkan pemangsanya (di KANAN panah) akan MENURUN karena kekurangan makanan.'
         ],
         rumus: [
           { label: 'Arti Panah Rantai', teks: 'A → B  dibaca  "A dimakan oleh B"  (energi mengalir dari A ke B)' },
@@ -5463,43 +5377,140 @@ export const MODUL_PART_A_220 = {
       },
       {
         id: 'contoh',
-        judul: 'Memprediksi Dampak Populasi Sawah & Latihan Pikir',
+        judul: 'Memprediksi Dampak Populasi Sawah & Kebun',
         isi: [
-          'Memahami rantai makanan membantu petani menjaga keseimbangan sawah secara alami (misalnya memelihara burung hantu untuk mengendalikan hama tikus tanpa pestisida berlebihan).'
+          'Memahami rantai makanan membantu petani menjaga sawah secara alami—misalnya melindungi burung hantu untuk mengendalikan hama tikus tanpa pestisida berlebihan.'
         ],
         poin: [
-          'Latihan pikir simbiosis: anggrek hanya MENUMPANG cahaya di batang pohon mangga tanpa mencuri makanan (komensalisme), sedangkan benalu menusukkan akarnya ke pembuluh kayu untuk MENCURI sari makanan inang (parasitisme)!',
-          'Latihan pikir ekosistem laut: produsen di laut terbuka bukanlah rumput darat, melainkan FITOPLANKTON mikroskopis.'
+          'Produsen di laut terbuka bukanlah rumput darat, melainkan FITOPLANKTON yang melayang di dekat permukaan air.',
+          'Jika pengurai (bakteri dan jamur) hilang, daun gugur dan sisa makhluk hidup akan menumpuk serta tanah kehilangan unsur hara.'
         ],
         contohAnalog: {
-          tanya: 'Pada rantai makanan kebun: Sawi → Ulat → Burung Kutilang → Elang. Jika populasi burung kutilang tiba-tiba berkurang drastis akibat perburuan liar, apa dampak langsung terhadap populasi ulat dan tanaman sawi?',
+          tanya: 'Pada rantai makanan kebun: Sawi → Ulat → Burung Kutilang → Elang. Jika populasi burung kutilang berkurang drastis akibat perburuan liar, apa dampak langsung terhadap ulat, sawi, dan elang?',
           langkah: [
             'Posisi burung kutilang adalah pemangsa ulat (Konsumen II).',
-            'Ketika burung kutilang berkurang drastis, pemangsa ulat menghilang sehingga populasi ULAT MENINGKAT tajam.',
-            'Karena jumlah ulat membludak, semakin banyak daun sawi yang dimakan ulat sehingga populasi TANAMAN SAWI MENURUN.',
-            'Di sisi kanan panah, elang juga kehilangan sumber makanan sehingga populasi elang ikut menurun.'
+            'Saat burung kutilang berkurang drastis, ulat kehilangan pemangsa sehingga populasi ULAT MENINGKAT tajam.',
+            'Jumlah ulat yang membludak membuat daun sawi makin habis dimakan sehingga populasi SAWI MENURUN.',
+            'Di sisi kanan panah, elang kehilangan sumber makanan sehingga populasi ELANG ikut menurun.'
           ],
-          hasil: 'Populasi ulat meningkat pesat, akibatnya tanaman sawi menurun (dan populasi elang ikut menurun).',
+          hasil: 'Populasi ulat meningkat pesat, sedangkan populasi sawi dan elang ikut menurun.',
         },
       },
       {
         id: 'hati-hati',
-        judul: 'Bedakan Anggrek vs Benalu & Jangan Balik Arah Panah!',
+        judul: 'Jangan Balik Arah Panah & Bedakan Detritivor vs Pengurai!',
         isi: [
-          'Dua kekeliruan ini paling sering muncul pada soal ekosistem SD dan SMP.'
+          'Dua kesalahan ini sering muncul dalam soal bergambar rantai makanan.'
         ],
         poin: [
-          'Anggrek & paku tanduk rusa = KOMENSALISME (punya daun hijau, fotosintesis sendiri, hanya menumpang tempat); Benalu & tali putri = PARASITISME (mengisap sari makanan inang!).',
-          'Arah panah rantai makanan menunjuk ke PEMAKAN-nya (Padi → Tikus, artinya padi dimakan tikus), BUKAN sebaliknya!',
-          'Cacing tanah yang memakan serpihan daun gugur disebut detritivor, sedangkan jamur & bakteri yang memecah zat organik jadi mineral disebut pengurai (dekomposer).'
+          'Arah panah menunjuk ke PEMAKAN-nya (Padi → Tikus = padi dimakan tikus), BUKAN menunjuk ke makanan!',
+          'Cacing tanah dan keluwing yang memakan serpihan daun disebut DETRITIVOR; jamur dan bakteri yang menguraikan zat organik jadi mineral tanah disebut PENGURAI (dekomposer).',
+          'Makin ke atas piramida makanan, energi yang diteruskan makin sedikit karena sebagian dipakai makhluk hidup untuk bergerak dan tumbuh.'
         ],
       },
     ],
     ringkasCepat: [
-      'Ekosistem menyatukan komponen biotik (makhluk hidup) dan abiotik (air, tanah, cahaya, udara).',
-      'Rantai makanan mengalirkan energi dari Produsen → Konsumen I → II → III → Pengurai (panah berarti "dimakan oleh").',
-      'Simbiosis: Mutualisme (+/+), Komensalisme (+/0, misal anggrek), dan Parasitisme (+/−, misal benalu).',
-      'Hilangnya satu populasi akan meningkatkan mangsanya dan menurunkan pemangsanya secara berantai.'
+      'Rantai makanan mengalirkan energi: Produsen → Konsumen I → II → Puncak → Pengurai.',
+      'Panah (A → B) selalu dibaca "A dimakan oleh B".',
+      'Gabungan banyak rantai makanan yang saling terkait membentuk jaring-jaring makanan.',
+      'Jika satu populasi berkurang, mangsa di kirinya melonjak dan pemangsa di kanannya menurun.'
+    ],
+  },
+  'ipas-5a-simbiosis': {
+    id: 'ipas-5a-simbiosis',
+    mapel: 'ipas',
+    kelas: [4, 5, 6],
+    judul: 'Hubungan Simbiosis: Mutualisme, Komensalisme & Parasitisme',
+    durasiMenit: 6,
+    babRef: { mapel: 'ipas', index: 5 },
+    labRef: 'sd-ekosistem',
+    keywords: ['simbiosis', 'mutualisme', 'komensalisme', 'parasitisme', 'simbiosis mutualisme', 'anggrek', 'benalu', 'interaksi makhluk hidup'],
+    visual: {
+      svg: V220A.svgCompareCards('Tiga Jenis Simbiosis & Simbol Keuntungan (+ / 0 / −)', [
+        { badge: 'Mutualisme (+ / +)', head: 'Saling Menguntungkan', line1: 'Lebah & bunga (nektar + serbuk sari)', line2: 'Burung jalak & kerbau · Ikan badut & anemon' },
+        { badge: 'Komensalisme (+ / 0)', head: '1 Untung · 1 Netral', line1: 'Anggrek menempel di pohon mangga', line2: 'Ikan remora & hiu · Sirih merambat' },
+        { badge: 'Parasitisme (+ / −)', head: '1 Untung · 1 Rugi', line1: 'Benalu & pohon inang (curi sari makanan)', line2: 'Tali putri, nyamuk & cacing pita' },
+        { badge: 'Cek Cepat', head: 'Tanya: Siapa Rugi?', line1: 'Tidak ada rugi → Mutual / Komensal', line2: 'Ada yang dirugikan → Parasitisme' },
+      ], 'Amati efek nyata pada kedua makhluk hidup sebelum menentukan jenis simbiosisnya'),
+      caption: 'Kode (+ / +), (+ / 0), dan (+ / −) memudahkan kita membedakan tiga jenis simbiosis secara akurat.',
+      alt: 'Empat kartu simbiosis: mutualisme saling untung, komensalisme satu untung satu netral, parasitisme satu untung satu rugi, dan cara cek cepat.',
+    },
+    sections: [
+      {
+        id: 'konsep',
+        judul: 'Apa Itu Simbiosis dan Mengapa Terjadi di Alam?',
+        isi: [
+          'SIMBIOSIS adalah hubungan erat dan khas antara dua makhluk hidup berbeda jenis yang hidup berdampingan di suatu habitat. Hubungan ini terbentuk karena makhluk hidup saling membutuhkan makanan, tempat berlindung, atau bantuan berkembang biak.',
+          'Berdasarkan untung, netral, atau ruginya kedua pihak, simbiosis dibagi menjadi tiga jenis utama: MUTUALISME (keduanya untung), KOMENSALISME (satu untung, satu tidak untung maupun rugi), dan PARASITISME (satu untung, satu dirugikan).'
+        ],
+        poin: [
+          'Mutualisme (+ / +): kedua makhluk saling memberi manfaat nyata sehingga sama-sama lebih bertahan hidup.',
+          'Komensalisme (+ / 0): pihak yang ditumpangi tidak terganggu makanannya maupun kesehatannya.',
+          'Parasitisme (+ / −): pihak parasit mengambil zat makanan/darah sehingga merugikan inangnya.',
+          'Pihak yang ditumpangi atau dirugikan dalam simbiosis disebut INANG.'
+        ],
+      },
+      {
+        id: 'rumus',
+        judul: 'Tabel Tiga Jenis Simbiosis & Contoh Wajib Hafal',
+        isi: [
+          'Gunakan kode tanda (+ / 0 / −) untuk memeriksa masing-masing pihak satu per satu.'
+        ],
+        tabel: {
+          headers: ['Jenis Simbiosis', 'Kode Efek', 'Contoh Klasik & Alasannya'],
+          rows: [
+            ['Mutualisme', '(+ / +) Saling untung', 'Lebah & bunga (lebah dapat nektar, bunga terbantu penyerbukan) · Jalak & kerbau (kutu dimakan, jalak kenyang) · Ikan badut & anemon'],
+            ['Komensalisme', '(+ / 0) Untung–Netral', 'Anggrek & pohon mangga (menumpang cahaya, masak makanan sendiri) · Ikan remora & hiu · Paku tanduk rusa & pohon'],
+            ['Parasitisme', '(+ / −) Untung–Rugi', 'Benalu & pohon inang (mengisap sari makanan) · Tali putri & tanaman pagar · Nyamuk/kutu/cacing pita & manusia'],
+          ],
+        },
+        poin: [
+          'Tanyakan selalu dua kalimat pendek: "Apa untung/rugi pihak A?" lalu "Apa untung/rugi pihak B?" sebelum memilih jawaban.'
+        ],
+        rumus: [
+          { label: 'Kode Cepat', teks: 'Mutualisme (+/+) · Komensalisme (+/0) · Parasitisme (+/−)' },
+          { label: 'Ciri Parasit', teks: 'Mencuri nutrisi/darah dari inang → inang menjadi kurus atau layu' },
+        ],
+      },
+      {
+        id: 'contoh',
+        judul: 'Membedakan Dua Tanaman Menempel: Anggrek vs Benalu',
+        isi: [
+          'Meski sama-sama menempel di dahan pohon besar, cara makan kedua tanaman ini sangat berbeda.'
+        ],
+        poin: [
+          'Tanaman anggrek punya akar udara dan daun hijau sendiri sehingga membuat makanannya sendiri lewat fotosintesis.',
+          'Benalu menancapkan akar isap (haustoria) ke batang inang untuk mengambil air serta sari makanan pohon.'
+        ],
+        contohAnalog: {
+          tanya: 'Di halaman rumah, pohon mangga ditumbuhi satu rumpun anggrek di satu dahan dan seikat benalu di dahan lainnya. Tentukan jenis simbiosis untuk masing-masing pasangan!',
+          langkah: [
+            'Pasangan 1 (anggrek & mangga): anggrek mendapat tempat tinggi agar mudah terkena cahaya matahari (+), sedangkan mangga tidak kehilangan makanan maupun terganggu pertumbuhannya (0).',
+            'Jadi anggrek & pohon mangga adalah simbiosis KOMENSALISME.',
+            'Pasangan 2 (benalu & mangga): benalu mengambil air dan zat makanan dari batang mangga (+), sehingga dahan mangga bisa layu dan kering (−).',
+            'Jadi benalu & pohon mangga adalah simbiosis PARASITISME.'
+          ],
+          hasil: 'Anggrek–mangga = komensalisme (+/0) · Benalu–mangga = parasitisme (+/−).',
+        },
+      },
+      {
+        id: 'hati-hati',
+        judul: 'Jebakan Klasik: Singa vs Rusa Bukan Simbiosis!',
+        isi: [
+          'Perhatikan beda simbiosis dengan hubungan makan-memakan biasa (predasi).'
+        ],
+        poin: [
+          'Harimau memangsa rusa adalah PREDASI (pemangsa & mangsa), bukan simbiosis—karena tidak hidup berdampingan erat dalam jangka panjang.',
+          'Jangan tertukar anggrek/paku tanduk rusa (KOMENSALISME) dengan benalu/tali putri/bunga Rafflesia (PARASITISME).',
+          'Dua pohon atau dua kucing yang berebut cahaya atau makanan yang sama disebut KOMPETISI (persaingan), bukan simbiosis.'
+        ],
+      },
+    ],
+    ringkasCepat: [
+      'Simbiosis adalah hidup berdampingan erat antara dua makhluk berbeda jenis.',
+      'Mutualisme (+/+): lebah & bunga, jalak & kerbau, ikan badut & anemon.',
+      'Komensalisme (+/0): anggrek & pohon mangga, ikan remora & hiu.',
+      'Parasitisme (+/−): benalu & pohon inang, tali putri, nyamuk, dan cacing pita.'
     ],
   },
   'ipas-5b-pelestarian-alam': {
@@ -5598,107 +5609,6 @@ export const MODUL_PART_A_220 = {
       'Konservasi in situ berada di habitat asli (Taman Nasional, Cagar Alam, Suaka Margasatwa); ex situ di luar habitat asli (Kebun Raya, Kebun Binatang).',
       'Terapkan prinsip 3R setiap hari: Reduce (kurangi), Reuse (pakai ulang), dan Recycle (daur ulang).',
       'Hentikan penggunaan bom ikan, perburuan satwa langka, dan pembuangan sampah ke sungai demi keseimbangan ekosistem.'
-    ],
-  },
-  'ipas-6a-cahaya-sifatnya': {
-    id: 'ipas-6a-cahaya-sifatnya',
-    mapel: 'ipas',
-    kelas: [4, 5, 6],
-    judul: 'Cahaya & Lima Sifat Utamanya',
-    durasiMenit: 7,
-    babRef: { mapel: 'ipas', index: 6 },
-    labRef: 'smp-optik',
-    keywords: ['sifat cahaya', 'merambat lurus', 'menembus benda bening', 'pemantulan cahaya', 'pembiasan cahaya', 'penguraian cahaya', 'pelangi', 'cermin datar cekung cembung'],
-    visual: {
-      svg: vis220ConceptCards(
-        'Lima Sifat Utama Cahaya di Sekitar Kita',
-        [
-          { tag: 'Sifat 1 & 2', head: 'Merambat Lurus & Tembus Bening', sub: 'Sinar senter lurus · Kaca jendela tembus cahaya', bg: '#fef3c7', accent: '#d97706' },
-          { tag: 'Sifat 3', head: 'Dapat Dipantulkan (Refleksi)', sub: 'Bercermin & periskop kapal selam', bg: '#e0f2fe', accent: '#0284c7' },
-          { tag: 'Sifat 4', head: 'Dapat Dibiaskan (Refraksi)', sub: 'Pensil di gelas air tampak patah; kolam tampak dangkal', bg: '#dcfce7', accent: '#15803d' },
-          { tag: 'Sifat 5', head: 'Dapat Diuraikan (Dispersi)', sub: 'Cahaya putih terurai jadi pelangi (Me-Ji-Ku-Hi-Bi-Ni-U)', bg: '#f3e8ff', accent: '#7c3aed' },
-        ],
-        'Cahaya tidak butuh medium (bisa merambat di ruang hampa luar angkasa dengan kecepatan 300.000 km/detik!)',
-      ),
-      caption: 'Dari bayangan lurus di tanah sampai warna pelangi seusai hujan, semua dijelaskan oleh lima sifat cahaya.',
-      alt: 'Empat kartu menampilkan lima sifat cahaya: merambat lurus, menembus benda bening, dipantulkan, dibiaskan, dan diuraikan',
-    },
-    sections: [
-      {
-        id: 'konsep',
-        judul: 'Mengapa Pensil di Gelas Air Tampak Patah & Pelangi Berwarna-Warni?',
-        isi: [
-          'Kita dapat melihat benda karena cahaya dari sumber cahaya (Matahari/lampu) memantul dari benda lalu masuk ke mata kita. Cahaya merambat dalam garis lurus (itulah sebabnya terbentuk bayangan tajam saat benda gelap menghalangi cahaya) dan dapat menembus benda bening seperti kaca dan air jernih.',
-          'Saat cahaya berpindah dari dua medium berbeda kerapatan (misalnya dari udara ke air), kecepatannya berubah sehingga arahnya berbelok—peristiwa ini disebut PEMBIASAN (refraksi), yang membuat sendok dalam gelas bening tampak patah dan dasar kolam jernih tampak lebih dangkal! Sementara ketika cahaya putih melewati prisma atau tetes air hujan, ia terurai menjadi 7 spektrum warna pelangi (DISPERSI): Merah, Jingga, Kuning, Hijau, Biru, Nila, Ungu.',
-          "Bayangkan mobil yang melaju kencang di jalan aspal lalu satu rodanya masuk ke lumpur sehingga arahnya berbelok: persis seperti itulah cahaya saat berpindah dari udara ke air—kecepatannya berubah sehingga lintasannya dibelokkan (dibiaskan), membuat sedotan di gelas tampak patah!"
-        ],
-        poin: [
-          'Pemantulan Teratur terjadi pada permukaan halus mengilap (cermin, air tenang) → menghasilkan bayangan jelas.',
-          'Pemantulan Baur (difus) terjadi pada permukaan kasar (tembok, kertas) → menerangi ruangan secara merata tanpa menyilaukan.',
-          'Cermin Datar (bayangan sama besar, tegak, tertukar kiri–kanan); Cermin Cembung (spion: bidang pandang luas, bayangan diperkecil); Cermin Cekung (reflektor senter/lampu mobil).'
-        ],
-        tabel: {
-          headers: ['Jenis Cermin', 'Sifat Bayangan Utama', 'Contoh Pemanfaatan'],
-          rows: [
-            ['Cermin Datar', 'Maya, tegak, sama besar, jarak sama', 'Cermin rias, periskop kapal selam'],
-            ['Cermin Cembung', 'Selalu maya, tegak, DIPERKECIL', 'Kaca spion motor/mobil, cermin tikungan jalan'],
-            ['Cermin Cekung', 'Bisa memperbesar (dekat) / mengumpulkan sinar', 'Reflektor senter, lampu sorot mobil, cermin dokter gigi'],
-          ],
-        },
-      },
-      {
-        id: 'rumus',
-        judul: 'Hukum Pemantulan Cahaya & Spektrum Pelangi',
-        isi: [
-          'Pada pemantulan teratur di cermin datar, sudut datang sinar selalu sama persis dengan sudut pantulnya terhadap garis normal (tegak lurus permukaan cermin).'
-        ],
-        poin: [
-          'Jembatan keledai 7 warna pelangi: Me-Ji-Ku-Hi-Bi-Ni-U (Merah, Jingga, Kuning, Hijau, Biru, Nila, Ungu).',
-          'Benda gelap (tidak tembus cahaya) membentuk bayangan gelap; benda buram (kaca es, kertas minyak) meneruskan sebagian cahaya saja.'
-        ],
-        rumus: [
-          { label: 'Hukum Pemantulan', teks: 'Sudut Datang (i) = Sudut Pantul (r)' },
-          { label: 'Spektrum Dispersi', teks: 'Cahaya Putih → Merah · Jingga · Kuning · Hijau · Biru · Nila · Ungu' },
-        ],
-      },
-      {
-        id: 'contoh',
-        judul: 'Contoh Analog Menjelaskan Cara Kerja Periskop & Dasar Kolam Dangkal',
-        isi: [
-          'Cocokkan peristiwa nyata dengan sifat cahaya yang mendasarinya.'
-        ],
-        poin: [
-          'Latihan pikir cakram Newton: Jika lingkaran kertas diwarnai 7 warna pelangi lalu diputar sangat cepat, mata kita melihatnya menjadi warna PUTIH—membuktikan cahaya putih adalah gabungan semua warna spektrum!'
-        ],
-        contohAnalog: {
-          tanya: 'Seorang anak melihat ikan koi di kolam jernih tampak berada lebih dekat ke permukaan air dibanding posisi aslinya, sementara temannya melihat bayangan wajahnya di kaca spion motor tampak lebih kecil. Sebutkan sifat cahaya dan jenis cermin pada kedua peristiwa tersebut!',
-          langkah: [
-            "Analisis peristiwa pertama (ikan di kolam tampak lebih dekat): cahaya dari ikan melintasi dua medium berbeda kerapatan, yaitu dari AIR (lebih rapat) ke UDARA (lebih renggang).",
-            "Saat keluar ke udara, cahaya dibelokkan menjauhi garis normal → peristiwa ini adalah PEMBIASAN cahaya (refraksi).",
-            "Analisis peristiwa kedua (kaca spion motor): permukaan spion memantulkan cahaya kendaraan dari belakang dengan bayangan maya, tegak, dan diperkecil agar sudut pandang luas.",
-            "Sifat bayangan selalu maya, tegak, dan diperkecil merupakan ciri khas PEMANTULAN pada CERMIN CEMBUNG."
-          ],
-          hasil: 'Ikan tampak dangkal akibat pembiasan cahaya; kaca spion memanfaatkan pemantulan pada cermin cembung.',
-        },
-      },
-      {
-        id: 'hati-hati',
-        judul: 'Bedakan Pemantulan vs Pembiasan & Spion Itu Cermin Cembung!',
-        isi: [
-          'Dua hal ini sering terbalik di soal pilihan ganda kelas 4–6 SD.'
-        ],
-        poin: [
-          'PEMANTULAN = cahaya memantul balik (cermin, spion, periskop); PEMBIASAN = cahaya menembus dan berbelok pindah medium (pensil tampak patah, kolam tampak dangkal, lensa kacamata).',
-          'Kaca spion kendaraan adalah cermin CEMBUNG (permukaan melengkung keluar), bukan cekung!',
-          "Pelangi muncul bukan karena satu sifat saja, melainkan gabungan PEMBIASAN, pemantulan di dalam tetesan hujan, dan PENGURAIAN (dispersi) cahaya putih menjadi 7 warna MeJiKuHiBiNiU!"
-        ],
-      },
-    ],
-    ringkasCepat: [
-      'Lima sifat cahaya: merambat lurus, menembus benda bening, dipantulkan, dibiaskan, dan diuraikan.',
-      'Pembiasan membuat pensil dalam gelas air tampak patah dan dasar kolam tampak lebih dangkal.',
-      'Dispersi menguraikan cahaya putih menjadi 7 warna pelangi (Me-Ji-Ku-Hi-Bi-Ni-U).',
-      'Cermin datar untuk rias/periskop, cermin cembung untuk spion, cermin cekung untuk reflektor senter.'
     ],
   },
   'ipas-6b-bunyi-pendengaran': {
@@ -7537,97 +7447,6 @@ export const MODUL_PART_A_220 = {
       'Peredaran kecil: Bilik Kanan → Paru-paru → Serambi Kiri; Peredaran besar: Bilik Kiri → Tubuh → Serambi Kanan.',
       'Arteri selalu keluar dari jantung; Vena selalu menuju jantung (pengecualian kandungan O₂ pada pembuluh pulmonalis).',
       'Eritrosit angkut O₂, Leukosit lawan kuman, Trombosit bekukan luka, Plasma angkut sari makanan.'
-    ],
-  },
-  'g1-ipas-smp-keseimbangan-energi': {
-    id: 'g1-ipas-smp-keseimbangan-energi',
-    mapel: 'ipas',
-    kelas: [8, 9],
-    judul: 'Keseimbangan Energi Tubuh, Kalori & Metabolisme',
-    durasiMenit: 7,
-    labRef: 'smp-energi',
-    keywords: ['keseimbangan energi', 'kalori dan kilojoule', 'metabolisme tubuh', 'energi masuk', 'energi keluar', 'respirasi seluler', 'atp', 'neraca energi'],
-    visual: {
-      svg: vis220BalanceScale('Neraca Energi Tubuh: Energi Masuk (Makanan) vs Energi Terpakai', 'Energi Masuk (kkal)', 'Energi Terpakai (kkal)', 'Seimbang = Masuk ≈ Terpakai · Defisit = Masuk < Terpakai (tubuh cepat lelah) · 1 kkal ≈ 4,184 kJ'),
-      caption: 'Tubuh mengubah energi kimia dari makanan (kkal) menjadi energi gerak, panas tubuh, dan kerja organ dalam melalui metabolisme.',
-      alt: 'Timbangan neraca keseimbangan energi masuk dari makanan dan energi terpakai oleh aktivitas tubuh',
-    },
-    sections: [
-      {
-        id: 'konsep',
-        judul: 'Apa Itu Kalori Makanan & Bagaimana Tubuh Membakarnya Menjadi Energi?',
-        isi: [
-          'Di belakang kemasan susu atau biskuit, kamu sering melihat tulisan "Energi Total: 150 kkal". Kilokalori (kkal) adalah satuan energi kimia yang tersimpan dalam zat makanan (karbohidrat ~4 kkal/g, protein ~4 kkal/g, lemak ~9 kkal/g). Di dalam mitokondria sel tubuh kita, glukosa bereaksi dengan oksigen lewat RESPIRASI SELULER menghasilkan energi siap pakai (ATP), air, dan CO₂!',
-          'Energi tubuh kita mengikuti prinsip NERACA ENERGI sederhana: ada Energi Masuk (dari makanan dan minuman) dan ada Energi Terpakai (untuk kerja organ dasar saat diam/BMR seperti jantung & otak + aktivitas fisik seperti berjalan, belajar, dan berolahraga). Bila energi terpakai jauh melebihi asupan, cadangan energi terkuras sehingga tubuh terasa lemas dan lelah.',
-          "Bayangkan tubuh kita seperti ponsel pintar: makanan bergizi adalah pengisi daya (energi masuk), sedangkan berjalan, berpikir di kelas, dan detak jantung adalah pemakaian baterai (energi terpakai). Jika baterai terus dipakai tanpa diisi ulang cukup, tubuh otomatis masuk \"mode hemat daya\" sehingga terasa lemas dan lelah."
-        ],
-        poin: [
-          'BMR (Basal Metabolic Rate) adalah energi minimal yang tetap dipakai tubuh bahkan saat tidur (untuk detak jantung, bernapas, dan menjaga suhu tubuh ~37 °C).',
-          'Konversi ilmiah energi: 1 kkal = 4.184 Joule ≈ 4,184 kJ (dibulatkan dalam model sederhana: kJ ≈ kkal × 4.184 ÷ 1.000).',
-          'Air putih, vitamin, dan mineral bernilai 0 kkal, namun sangat penting membantu reaksi metabolisme berjalan lancar!'
-        ],
-        tabel: {
-          headers: ['Kondisi Neraca (Simulasi)', 'Hubungan Masuk vs Terpakai', 'Dampak pada Model Energi'],
-          rows: [
-            ['Seimbang', 'Energi Masuk ≈ Energi Terpakai', 'Cadangan energi stabil, tubuh bugar beraktivitas'],
-            ['Surplus (Masuk Lebih Besar)', 'Energi Masuk > Energi Terpakai', 'Kelebihan energi disimpan sebagai glikogen/lemak cadangan'],
-            ['Defisit (Terpakai Lebih Besar)', 'Energi Masuk < Energi Terpakai', 'Cadangan energi terpakai; bila terlalu besar tubuh cepat lelah'],
-          ],
-        },
-      },
-      {
-        id: 'rumus',
-        judul: 'Menghitung Selisih Neraca Energi & Konversi kkal ke kJ',
-        isi: [
-          'Untuk membandingkan asupan dan pengeluaran energi pada sebuah skenario aktivitas, hitung selisih mutlaknya terlebih dahulu, lalu konversikan ke kilojoule (kJ) bila diperlukan.'
-        ],
-        poin: [
-          'Selisih energi = |Energi Masuk − Energi Terpakai| (kkal).',
-          'Nilai kJ ≈ Math.round(selisih_kkal × 4.184 ÷ 1.000).'
-        ],
-        rumus: [
-          { label: 'Respirasi Seluler', teks: 'C₆H₁₂O₆ (Glukosa) + 6O₂  →  6CO₂ + 6H₂O + Energi (ATP)' },
-          { label: 'Konversi Satuan', teks: '1 kkal = 4.184 Joule ≈ 4,184 kJ' },
-        ],
-      },
-      {
-        id: 'contoh',
-        judul: 'Contoh Analog Menghitung Selisih Energi & Konversi ke Kilojoule',
-        isi: [
-          'Perhatikan bagaimana besar selisih energi dihitung dari asupan sarapan dan aktivitas bersepeda tokoh rekaan.'
-        ],
-        poin: [
-          'Latihan pikir zat gizi: Mengapa 10 gram lemak (~90 kkal) mengandung energi lebih dari dua kali lipat 10 gram karbohidrat (~40 kkal)? Karena ikatan kimia molekul lemak menyimpan energi padat per gramnya!'
-        ],
-        contohAnalog: {
-          tanya: 'Dalam simulasi tokoh rekaan, Koko memperoleh energi masuk sebesar 250 kkal dari bekal makan lalu memakai 350 kkal saat latihan lari. Berapa kkal selisih energinya, bagaimana status neracanya, dan kira-kira berapa kilojoule (kJ) besar selisih tersebut?',
-          langkah: [
-            "Catat kedua nilai: energi masuk = 250 kkal dan energi terpakai = 350 kkal.",
-            "Bandingkan keduanya: karena 350 kkal > 250 kkal, status neraca adalah energi terpakai lebih besar (defisit sementara).",
-            "Hitung besar selisihnya: 350 − 250 = 100 kkal.",
-            "Konversikan ke kilojoule memakai 4.184 J/kkal: 100 × 4.184 ÷ 1.000 = 418,4 → dibulatkan ke bilangan bulat terdekat menjadi 418 kJ."
-          ],
-          hasil: 'Selisih energi 100 kkal (≈ 418 kJ) dengan status energi terpakai lebih besar.',
-        },
-      },
-      {
-        id: 'hati-hati',
-        judul: 'Catatan Penting: Simulasi Edukatif & Jangan Diet Ekstrem saat Masa Tumbuh!',
-        isi: [
-          'Memahami kalori bertujuan membangun pola makan bergizi dan aktif bergerak, bukan membuat anak takut makan.'
-        ],
-        poin: [
-          'Anak usia SD dan SMP sedang berada dalam masa pertumbuhan aktif sehingga tetap membutuhkan kecukupan energi, protein, vitamin, dan mineral setiap hari.',
-          'Angka neraca energi di aplikasi adalah model edukatif untuk belajar konsep fisika-biologi, bukan rekomendasi diet medis.',
-          "Jangan tertukar 1 kalori kecil di fisika (4,184 Joule) dengan 1 kilokalori / kkal pada label makanan (1.000 kalori = 4.184 Joule ≈ 4,184 kJ)!"
-        ],
-      },
-    ],
-    ringkasCepat: [
-      'Energi kimia makanan diukur dalam kilokalori (1 kkal = 4.184 Joule ≈ 4,184 kJ).',
-      'Respirasi seluler di mitokondria mengubah glukosa + O₂ menjadi CO₂ + H₂O + energi (ATP).',
-      'Neraca energi membandingkan energi masuk (makanan) dengan energi terpakai (metabolisme dasar + aktivitas).',
-      'Karbohidrat & protein menyumbang ~4 kkal/g, lemak ~9 kkal/g, sedangkan air dan vitamin menyumbang 0 kkal.'
     ],
   },
   'g1-ipas-smp-pewarisan-mendel': {

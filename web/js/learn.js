@@ -24,6 +24,15 @@ import {
   speak,
 } from './ui.js';
 import { KELAS_SD, KELAS_SMP, KELAS_TK, MAPEL_MODUL, slugMapel, UJIAN } from './data.js';
+import {
+  PAUD_ELEMEN_220,
+  paudElemenForStop220,
+  paudActivityMeta220,
+  paudMiniIcon220,
+  paudAutoArt220,
+  paudOptionDecor220,
+  bindPaudCount220,
+} from './paudVisuals220.js';
 import { EXAM_BANK_202, getExamPack202, getExamSubjects202, getExamGrades202 } from './examBank202.js';
 import { preschool, mainIndex, specific, labFor, practiceExamples } from './materi.js';
 import {
@@ -93,17 +102,40 @@ function subjectPool201(grade, subjectKey) {
   }
   return pool;
 }
+function paudElemenPool220(elemenKey) {
+  const seen = new Set();
+  const pool = [];
+  const pushUnique = (q) => {
+    if (!q || !q.tanya || !Array.isArray(q.opsi) || !q.kunci) return;
+    const norm = String(q.tanya).toLowerCase().replace(/\s+/g, ' ').trim();
+    if (seen.has(norm)) return;
+    seen.add(norm);
+    pool.push(q);
+  };
+  if (typeof bank19 === 'object' && bank19) {
+    for (const look of looks) {
+      for (const sInfo of SUBJECT_FILTER_201) {
+        if (elemenKey !== 'semua' && paudElemenForStop220(sInfo.stop) !== elemenKey) continue;
+        const list = bank19[`G-v19-${look.id}-${sInfo.stop}-0`];
+        if (Array.isArray(list)) list.forEach(pushUnique);
+      }
+    }
+  }
+  return pool;
+}
 function renderClassFilter201(defaultGrade) {
   const g = Number.isInteger(defaultGrade) && defaultGrade >= 0 && defaultGrade <= 9 ? defaultGrade : profile().kelas ?? 3;
-  return `<section class="sheet filterPractice201" aria-label="Latihan per jenjang dan mata pelajaran">
-    <div class="filterHead201">${ico('list-checks', 22)}<div><h2>Latihan sesuai jenjang &amp; mapel</h2><p>Pilih kelas dan mata pelajaran, lalu langsung mulai berlatih.</p></div></div>
+  const isPaud = g === 0;
+  const opts = isPaud ? PAUD_ELEMEN_220 : SUBJECT_FILTER_201;
+  return `<section class="sheet filterPractice201" aria-label="Latihan per jenjang dan tema belajar">
+    <div class="filterHead201">${ico('list-checks', 22)}<div><h2 id="filterHeading201">${isPaud ? 'Bermain sesuai tema Fase Fondasi' : 'Latihan sesuai jenjang &amp; mapel'}</h2><p id="filterSub201">${isPaud ? 'PAUD &amp; TK belajar lewat bermain tanpa pembagian mata pelajaran.' : 'Pilih kelas dan mata pelajaran, lalu langsung mulai berlatih.'}</p></div></div>
     <div class="filterGrid201">
       <label>Jenjang / Kelas<select id="filterGrade201">${Array.from({ length: 10 }, (_, k) => `<option value="${k}" ${k === g ? 'selected' : ''}>${label(k)}</option>`).join('')}</select></label>
-      <label>Mata pelajaran<select id="filterMapel201">${SUBJECT_FILTER_201.map((s) => `<option value="${s.key}">${esc(s.label)}</option>`).join('')}</select></label>
+      <label><span id="filterMapelLabel201">${isPaud ? 'Tema Bermain (Fase Fondasi)' : 'Mata pelajaran'}</span><select id="filterMapel201">${opts.map((s) => `<option value="${s.key}">${esc(s.label)}</option>`).join('')}</select></label>
     </div>
     <div class="filterFoot201">
       <small id="filterCount201"></small>
-      <button type="button" class="btn primary" id="startFiltered201">${ico('play', 18)} Mulai Latihan</button>
+      <button type="button" class="btn primary" id="startFiltered201">${ico('play', 18)} <span id="filterBtnLabel201">${isPaud ? 'Mulai Bermain' : 'Mulai Latihan'}</span></button>
     </div>
   </section>`;
 }
@@ -113,10 +145,25 @@ function bindClassFilter201() {
   const cnt = $('#filterCount201');
   const btn = $('#startFiltered201');
   if (!gSel || !mSel || !btn) return;
+  let lastPaud = Number(gSel.value) === 0;
   const sync = () => {
     const g = Number(gSel.value);
-    const total = subjectPool201(g, mSel.value).length;
-    if (cnt) cnt.textContent = total + ' soal tersedia · paket 10 soal acak';
+    const isPaud = g === 0;
+    if (isPaud !== lastPaud) {
+      lastPaud = isPaud;
+      const list = isPaud ? PAUD_ELEMEN_220 : SUBJECT_FILTER_201;
+      mSel.innerHTML = list.map((s) => `<option value="${s.key}">${esc(s.label)}</option>`).join('');
+      const h = $('#filterHeading201');
+      const sub = $('#filterSub201');
+      const lbl = $('#filterMapelLabel201');
+      const bl = $('#filterBtnLabel201');
+      if (h) h.textContent = isPaud ? 'Bermain sesuai tema Fase Fondasi' : 'Latihan sesuai jenjang & mapel';
+      if (sub) sub.textContent = isPaud ? 'PAUD & TK belajar lewat bermain tanpa pembagian mata pelajaran.' : 'Pilih kelas dan mata pelajaran, lalu langsung mulai berlatih.';
+      if (lbl) lbl.textContent = isPaud ? 'Tema Bermain (Fase Fondasi)' : 'Mata pelajaran';
+      if (bl) bl.textContent = isPaud ? 'Mulai Bermain' : 'Mulai Latihan';
+    }
+    const total = isPaud ? paudElemenPool220(mSel.value).length : subjectPool201(g, mSel.value).length;
+    if (cnt) cnt.textContent = isPaud ? total + ' kartu bergambar · paket 8 permainan acak' : total + ' soal tersedia · paket 10 soal acak';
   };
   gSel.onchange = sync;
   mSel.onchange = sync;
@@ -127,9 +174,11 @@ function bindClassFilter201() {
 }
 export function filteredPractice201(gradeArg, subjectKey) {
   const g = Number(gradeArg);
-  const info = SUBJECT_FILTER_201.find((s) => s.key === subjectKey);
+  const isPaud = g === 0;
+  const paudInfo = isPaud ? PAUD_ELEMEN_220.find((s) => s.key === subjectKey) : null;
+  const info = paudInfo || SUBJECT_FILTER_201.find((s) => s.key === subjectKey);
   if (!Number.isInteger(g) || g < 0 || g > 9 || !info) return missing();
-  const pool = subjectPool201(g, subjectKey);
+  const pool = isPaud && paudInfo ? paudElemenPool220(paudInfo.key) : subjectPool201(g, subjectKey);
   if (!pool.length) return missing();
   const pickPack = () => {
     const arr = pool.slice();
@@ -137,7 +186,7 @@ export function filteredPractice201(gradeArg, subjectKey) {
       const k = Math.floor(Math.random() * (j + 1));
       [arr[j], arr[k]] = [arr[k], arr[j]];
     }
-    return arr.slice(0, Math.min(10, arr.length));
+    return arr.slice(0, Math.min(isPaud ? 8 : 10, arr.length));
   };
   const meta = {
     key: `latihan-${g}-${subjectKey}`,
@@ -190,13 +239,31 @@ export function classes(arg) {
   if (n === 0) {
     const id = location.hash.split('/')[3];
     const stage = KELAS_TK.find((t) => t.id === id);
+    const elemenBar = `<div class="paudElemenRow220" aria-label="Tiga elemen Fase Fondasi">
+      <a href="#/latihan/0/budi" class="paudElemPill220 tone-emerald">${ico('leaf', 18)} Budi Pekerti</a>
+      <a href="#/latihan/0/jati" class="paudElemPill220 tone-amber">${ico('sun', 18)} Jati Diri</a>
+      <a href="#/latihan/0/steam" class="paudElemPill220 tone-sky">${ico('sparkles', 18)} Literasi, Hitung &amp; Sains</a>
+    </div>`;
     page(
-      stage?.jenjang || 'PAUD & TK',
-      'Pilih satu permainan. Ajak pendamping untuk membaca bersama.',
-      `${renderClassFilter201(0)}<div class="columns ${stage ? 'single' : ''}">${KELAS_TK.filter((t) => !stage || t === stage)
+      stage?.jenjang || 'PAUD & TK · Fase Fondasi',
+      'Ketuk gambar untuk bermain & belajar bersama Koko tanpa pembagian mapel.',
+      `${elemenBar}${renderClassFilter201(0)}<div class="paudStages220 ${stage ? 'single' : ''}">${KELAS_TK.filter((t) => !stage || t === stage)
         .map(
           (t, i) =>
-            `<section class="sheet subject"><h2>${img(['abc', 'planet', 'bintang'][i])} ${t.jenjang} · ${t.usia}</h2>${t.aktivitas.map((a, j) => listLink('main/' + t.id + '/' + j, a, history['PAUD-' + t.id + j])).join('')}</section>`,
+            `<section class="sheet paudStageCard220">
+              <div class="paudStageHead220">${img(['abc', 'planet', 'bintang'][i])}<div><h2>${t.jenjang} · ${t.usia}</h2><p>${esc(t.desc)}</p></div></div>
+              <div class="paudGrid220">${t.aktivitas
+                .map((a, j) => {
+                  const m = paudActivityMeta220(t.id, j, a);
+                  const st = history['PAUD-' + t.id + j];
+                  return `<a class="paudCard220" href="#/main/${t.id}/${j}" style="--pbg:${m.bg};--pcol:${m.color}">
+                    <span class="paudCardArt220">${paudMiniIcon220(m.icon)}</span>
+                    <span class="paudCardBody220"><small>${esc(m.badge)}</small><b>${esc(a)}</b></span>
+                    ${st ? `<span class="paudCardStar220">${st.benar}/${st.total} ${ico('star', 14, 'solid')}</span>` : `<span class="paudCardGo220">${ico('play', 16)}</span>`}
+                  </a>`;
+                })
+                .join('')}</div>
+            </section>`,
         )
         .join('')}</div>`,
       stage ? back('kelas/0', 'Semua aktivitas') : back('kelas', 'Semua kelas'),
@@ -239,8 +306,8 @@ export function classes(arg) {
 
 const meter = (pos, len) =>
   `<div class="meter" aria-hidden="true">${Array.from({ length: len }, (_, i) => `<i class="${i < pos ? 'filled' : i === pos ? 'now' : ''}"></i>`).join('')}</div>`;
-const answerButtons = (s, pick, examMode = false) =>
-  `<div role="group" aria-label="Pilih jawaban" class="answers ${s.opsi.length === 3 ? 'three' : ''}">${s.opsi.map((o, i) => `<button data-opt="${i}" data-size="${o.length > 10 ? 'long' : 'short'}" ${pick === o ? 'class="selected"' : ''} aria-pressed="${pick === o}" aria-label="${esc(o)}">${s.choiceArt ? s.choiceArt(o) : esc(o)}${pick === o && examMode ? ico('check', 18) : ''}</button>`).join('')}</div>`;
+const answerButtons = (s, pick, examMode = false, isPaud = false) =>
+  `<div role="group" aria-label="Pilih jawaban" class="answers ${s.opsi.length === 3 ? 'three' : ''} ${isPaud ? 'paudAnswers220' : ''}">${s.opsi.map((o, i) => `<button data-opt="${i}" data-size="${o.length > 10 ? 'long' : 'short'}" ${pick === o ? 'class="selected"' : ''} aria-pressed="${pick === o}" aria-label="${esc(o)}">${s.choiceArt ? s.choiceArt(o) : (isPaud ? paudOptionDecor220(o) : '') + esc(o)}${pick === o && examMode ? ico('check', 18) : ''}</button>`).join('')}</div>`;
 // Alat bantu pengurangan untuk kuis pembuka kelas 3.
 function placeTool() {
   return (
@@ -284,6 +351,8 @@ export function training(el, items, meta, state, done) {
   const case200=detectiveCases[key+'#'+(index200+1)];
   const lab200=labMatch200(s,grade200,case200,qid210);
   const isExamRoute220 = /^#\/ujian\b/.test(location.hash || '');
+  const isPaudQ220 = !isExamRoute220 && (grade200 === 0 || /^PAUD-/.test(String(key || '')) || /^latihan-0-/.test(String(key || '')));
+  const autoArt220 = isPaudQ220 && !s.art && s !== MAPEL_MODUL.matematika.bab[2].soal[0] ? paudAutoArt220(s) : '';
   const feedback =
     prev === undefined
       ? ''
@@ -293,14 +362,14 @@ export function training(el, items, meta, state, done) {
           (revealed
             ? `<p class="solution">Jawaban yang tepat adalah <b>${esc(s.kunci)}</b>.</p>${steps(s)}`
             : '');
-  el.innerHTML = `<div class="task ${s.art || s.choiceArt ? 'visual' : ''}">
+  el.innerHTML = `<div class="task ${s.art || s.choiceArt || autoArt220 ? 'visual' : ''} ${isPaudQ220 ? 'isPaud220' : ''}">
   <div class="row taskHead"><strong>${prev===undefined ? liveKoko(wallet().active.id,'think',46) : ''}Soal ${i + 1} dari ${items.length}</strong><button id="speak" class="textBtn">${ico('volume-2', 19)} Dengarkan</button></div>
   ${meter(i, items.length)}
   ${meta.tier === 0 && prev === undefined ? `<div class="coachHint">${kokoFace('think', 42)}<span>${esc(s.hint || s.langkah[0].replace(/<[^>]+>/g, ''))}</span></div>` : ''}
   <h2 tabindex="-1" class="question">${esc(s.tanya)}</h2>
   ${case200?caseBoard200(case200,state,i):''}
   ${lab200?`<div class="try200"><button type="button" id="tryLab200">${ico('flask-conical',19)} Uji di Lab</button><span>${esc(lab200.judul.replace(/^Lab /,''))}</span></div>`:''}
-  ${s === MAPEL_MODUL.matematika.bab[2].soal[0] ? placeTool() : s.art || ''}${answerButtons(s, prev)}
+  ${s === MAPEL_MODUL.matematika.bab[2].soal[0] ? placeTool() : s.art || autoArt220}${answerButtons(s, prev, false, isPaudQ220)}
   <div role="status" class="feedbackBox">${feedback}</div>
   <div class="taskFoot">
    ${prev === undefined ? `<span>${ico('lightbulb', 18)} Pilih satu jawaban.</span>` : ''}
@@ -308,6 +377,7 @@ export function training(el, items, meta, state, done) {
    ${!isExamRoute220 ? `<button type="button" class="textBtn" id="kokoHelp201">${ico('book-open', 18)} Bantuan</button>` : ''}
    ${correct || revealed ? `<button class="btn primary" id="next">${i === items.length - 1 ? 'Lihat hasil' : 'Soal berikutnya'} ${ico('arrow-right')}</button>` : ''}
   </div></div>`;
+  if (autoArt220) bindPaudCount220(el);
   if (s.art?.includes('apple')) {
     const msg = $('.taskFoot>span', el);
     if (msg) msg.textContent = 'Ketuk apel satu per satu, lalu pilih jawaban.';
@@ -315,7 +385,7 @@ export function training(el, items, meta, state, done) {
   bindTrade(el);
   const speakBtn = $('#speak', el);
   if (!(window.KokoDevice || 'speechSynthesis' in window)) speakBtn.hidden = true;
-  const file200=index200>=0&&grade200===0?'paud-'+key+'-'+(index200+1)+'.m4a':null;
+  const file200 = null; // PAUD/TK disamakan dengan SD menggunakan suara bawaan/Google TTS perangkat agar APK jauh lebih ringan.
   speakBtn.onclick=()=>narrate200(s.tanya+(file200||s.choiceArt?'':' Pilih antara '+s.opsi.join(', ')),file200,0.95,{role:'question',pitch:1.0});
   const openModulHelp220 = () => {
     if (isExamRoute220) return;

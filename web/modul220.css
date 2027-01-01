@@ -1001,21 +1001,66 @@ dialog#modulDrawer220[open] {
   color: #3a307a;
 }
 
-/* Layar lanskap pendek (HP lanskap < 520px tinggi): tetap utuh tanpa clipping header/footer */
+/* Layar lanskap pendek (HP lanskap < 520px tinggi): header dipadatkan agar poster & materi langsung terlihat */
 @media (max-height: 520px) {
   dialog#modulDrawer220 {
-    max-height: min(92dvh, calc(100dvh - 14px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
-    border-radius: 20px;
+    max-height: min(94dvh, calc(100dvh - 10px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+    border-radius: 18px;
   }
   .modulDrawerHead220 {
-    padding: 8px 14px 8px;
-    gap: 5px;
+    padding: 6px 12px 6px;
+    gap: 4px;
+  }
+  .modulDrawerBar220 {
+    gap: 6px;
+  }
+  .modulBackSecBtn220,
+  .modulLayoutBtn220,
+  .modulCloseBtn220 {
+    min-height: 30px;
+    padding: 4px 10px;
+    font-size: 12px;
   }
   .modulDrawerTitle220 {
-    font-size: 15.5px;
+    font-size: 14.5px;
+    line-height: 1.2;
   }
   .modulDrawerBody220 {
-    padding: 10px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+  }
+  .modulTopMeta220 {
+    gap: 5px;
+  }
+  .modulPill220 {
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+  .modulChips220 {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    gap: 5px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modulChip220 {
+    flex: none;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+  .modulHero220 {
+    padding: 9px 11px;
+    gap: 7px;
+  }
+  .modulHeroHead220 {
+    gap: 6px;
+  }
+  .modulHeroPoster220 {
+    max-height: 210px;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    object-fit: contain;
   }
 }
 

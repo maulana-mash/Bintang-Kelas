@@ -121,7 +121,27 @@ async function start() {
       }).catch(() => warn('Suara Indonesia belum tersedia di perangkat ini.')),
     stop: () => platform === 'android' ? tools.stopNeural().catch(() => {}) : TextToSpeech.stop().catch(() => {}),
     print: (title) => tools.printPage(title ? { title } : {}),
+    dataPackStatus: platform === 'android' ? () => tools.dataPackStatus() : undefined,
+    downloadDataPack: platform === 'android' ? (opts) => tools.downloadDataPack(opts) : undefined,
+    removeDataPack: platform === 'android' ? () => tools.removeDataPack() : undefined,
+    onDataPackProgress: platform === 'android' ? (cb) => tools.addListener('dataPackProgress', cb) : undefined,
+    applyDataPackState: (st) => {
+      if (st && st.installed && st.basePath && Array.isArray(st.files)) {
+        window.__bkDataPackBase = Capacitor.convertFileSrc(st.basePath);
+        window.__bkDataPackFiles = new Set(st.files);
+      } else {
+        window.__bkDataPackBase = '';
+        window.__bkDataPackFiles = new Set();
+      }
+      window.__bkDataPackStatus = st || { installed: false, bytes: 0, fileCount: 0 };
+    },
   };
+  if (platform === 'android') {
+    try {
+      const st = await tools.dataPackStatus();
+      window.KokoDevice.applyDataPackState(st);
+    } catch {}
+  }
   App.addListener('pause', () => {
     window.KokoFlushIcon?.();
     window.KokoDevice.stop();

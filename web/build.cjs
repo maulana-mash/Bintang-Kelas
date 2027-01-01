@@ -27,6 +27,7 @@ const modules = [
   'modulData220',
   'modulMap220',
   'modulUi220',
+  'paudVisuals220',
   'learn',
   'galaxy',
   'play',

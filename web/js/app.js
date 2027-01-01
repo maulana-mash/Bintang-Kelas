@@ -73,6 +73,7 @@ $('#mobileNav').innerHTML =
     ['privasi', 'lock', 'Privasi'],
   ]) +
   `<button id="mobileDaily">${ico('badge-check')} Misi harian <span data-daily-count>${dailyCount()}/3</span></button>` +
+  (window.KokoDevice?.dataPackStatus ? `<button id="mobileDataPack220">${ico('download')} Unduh Data Tambahan</button>` : '') +
   `<button id="mobileProfile">${ico('user-round')} Profil dan mode fokus</button>`;
 $('#grade').innerHTML = Array.from(
   { length: 10 },
@@ -97,6 +98,12 @@ if ($('#mobileDaily'))
   $('#mobileDaily').onclick = () => {
     $('#menu').close();
     dailyDialog();
+  };
+if ($('#mobileDataPack220'))
+  $('#mobileDataPack220').onclick = () => {
+    $('#menu').close();
+    location.hash = '#/profil';
+    setTimeout(() => document.getElementById('dataPackCard220')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 220);
   };
 $('#mobileProfile').onclick = () => {
   $('#menu').close();

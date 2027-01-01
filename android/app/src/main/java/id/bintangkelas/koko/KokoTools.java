@@ -27,13 +27,23 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -754,5 +764,230 @@ public class KokoTools extends Plugin {
             sb.append(arr.optString(i, ""));
         }
         return sb.length() == 0 ? fallback : sb.toString();
+    }
+
+    // === Paket Data Tambahan Offline (Single Button Download, SHA-256 Verified, Zip-Slip Safe) ===
+    private static final String PACK_DIR_NAME = "bk_data_pack";
+    private static final String PACK_META_NAME = "bk_data_pack.json";
+
+    private File getPackDir() {
+        return new File(getContext().getFilesDir(), PACK_DIR_NAME);
+    }
+
+    private File getPackMetaFile() {
+        return new File(getContext().getFilesDir(), PACK_META_NAME);
+    }
+
+    private JSObject buildPackStatus() {
+        JSObject res = new JSObject();
+        File dir = getPackDir();
+        File metaFile = getPackMetaFile();
+        if (!dir.isDirectory() || !metaFile.isFile()) {
+            res.put("installed", false);
+            res.put("bytes", 0L);
+            res.put("fileCount", 0);
+            res.put("files", new JSONArray());
+            return res;
+        }
+        try {
+            byte[] raw = readAllBytes(metaFile);
+            JSONObject meta = new JSONObject(new String(raw, StandardCharsets.UTF_8));
+            JSONArray filesArr = new JSONArray();
+            long bytes = collectPackFiles(dir, "", filesArr);
+            res.put("installed", filesArr.length() > 0);
+            res.put("version", meta.optString("version", ""));
+            res.put("sha256", meta.optString("sha256", ""));
+            res.put("bytes", bytes);
+            res.put("fileCount", filesArr.length());
+            res.put("basePath", dir.getAbsolutePath());
+            res.put("files", filesArr);
+        } catch (Exception e) {
+            res.put("installed", false);
+            res.put("bytes", 0L);
+            res.put("fileCount", 0);
+            res.put("files", new JSONArray());
+        }
+        return res;
+    }
+
+    private static long collectPackFiles(File dir, String relPrefix, JSONArray out) {
+        long total = 0;
+        File[] list = dir.listFiles();
+        if (list == null) return 0;
+        for (File f : list) {
+            String rel = relPrefix.isEmpty() ? f.getName() : relPrefix + "/" + f.getName();
+            if (f.isDirectory()) {
+                total += collectPackFiles(f, rel, out);
+            } else if (f.isFile()) {
+                total += f.length();
+                out.put(rel);
+            }
+        }
+        return total;
+    }
+
+    private static byte[] readAllBytes(File file) throws IOException {
+        try (InputStream in = new FileInputStream(file); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) >= 0) out.write(buf, 0, n);
+            return out.toByteArray();
+        }
+    }
+
+    private static void deleteRecursive(File target) {
+        if (target == null || !target.exists()) return;
+        if (target.isDirectory()) {
+            File[] children = target.listFiles();
+            if (children != null) {
+                for (File c : children) deleteRecursive(c);
+            }
+        }
+        target.delete();
+    }
+
+    private static String bytesToHex(byte[] b) {
+        StringBuilder sb = new StringBuilder(b.length * 2);
+        for (byte x : b) sb.append(String.format("%02x", x & 0xff));
+        return sb.toString();
+    }
+
+    private void emitPackProgress(String phase, int percent, long received, long total) {
+        JSObject evt = new JSObject();
+        evt.put("phase", phase);
+        evt.put("percent", percent);
+        evt.put("received", received);
+        evt.put("total", total);
+        notifyListeners("dataPackProgress", evt);
+    }
+
+    @PluginMethod
+    public void dataPackStatus(PluginCall call) {
+        call.resolve(buildPackStatus());
+    }
+
+    @PluginMethod
+    public void removeDataPack(PluginCall call) {
+        deleteRecursive(getPackDir());
+        getPackMetaFile().delete();
+        call.resolve(buildPackStatus());
+    }
+
+    @PluginMethod
+    public void downloadDataPack(PluginCall call) {
+        final String urlStr = call.getString("url", "");
+        final String expectedSha = call.getString("sha256", "").trim().toLowerCase();
+        final String version = call.getString("version", "2.2.0").trim();
+        if (urlStr == null || !urlStr.startsWith("https://")) {
+            call.reject("Tautan unduhan tidak valid (wajib HTTPS).");
+            return;
+        }
+        new Thread(() -> {
+            File tmpZip = new File(getContext().getCacheDir(), "bk_data_pack_tmp.zip");
+            File tmpDir = new File(getContext().getFilesDir(), PACK_DIR_NAME + "_tmp");
+            File finalDir = getPackDir();
+            HttpURLConnection conn = null;
+            try {
+                emitPackProgress("download", 2, 0, 0);
+                String currentUrl = urlStr;
+                for (int hop = 0; hop < 6; hop++) {
+                    URL u = new URL(currentUrl);
+                    if (!"https".equalsIgnoreCase(u.getProtocol())) {
+                        throw new IOException("Redirect non-HTTPS ditolak.");
+                    }
+                    conn = (HttpURLConnection) u.openConnection();
+                    conn.setInstanceFollowRedirects(false);
+                    conn.setConnectTimeout(15000);
+                    conn.setReadTimeout(30000);
+                    conn.setRequestProperty("User-Agent", "BintangKelas-Android");
+                    int code = conn.getResponseCode();
+                    if (code >= 300 && code < 400) {
+                        String loc = conn.getHeaderField("Location");
+                        conn.disconnect();
+                        if (loc == null || loc.isEmpty()) throw new IOException("Redirect kosong.");
+                        currentUrl = new URL(u, loc).toString();
+                        continue;
+                    }
+                    if (code != 200) throw new IOException("Server merespons HTTP " + code);
+                    break;
+                }
+                if (conn == null) throw new IOException("Koneksi gagal.");
+                long total = conn.getContentLengthLong();
+                MessageDigest md = MessageDigest.getInstance("SHA-256");
+                long received = 0;
+                int lastPct = -1;
+                try (InputStream in = new BufferedInputStream(conn.getInputStream());
+                     FileOutputStream out = new FileOutputStream(tmpZip)) {
+                    byte[] buf = new byte[16384];
+                    int n;
+                    while ((n = in.read(buf)) >= 0) {
+                        out.write(buf, 0, n);
+                        md.update(buf, 0, n);
+                        received += n;
+                        if (total > 0) {
+                            int pct = (int) Math.min(82, (received * 82L) / total);
+                            if (pct != lastPct) {
+                                lastPct = pct;
+                                emitPackProgress("download", pct, received, total);
+                            }
+                        }
+                    }
+                }
+                String actualSha = bytesToHex(md.digest());
+                if (!expectedSha.isEmpty() && !expectedSha.equals(actualSha)) {
+                    throw new IOException("Checksum SHA-256 tidak cocok. Berkas dibatalkan.");
+                }
+                emitPackProgress("extract", 86, received, total);
+                deleteRecursive(tmpDir);
+                if (!tmpDir.mkdirs()) throw new IOException("Gagal menyiapkan folder data.");
+                String rootCanonical = tmpDir.getCanonicalPath() + File.separator;
+                try (ZipInputStream zis = new ZipInputStream(new BufferedInputStream(new FileInputStream(tmpZip)))) {
+                    ZipEntry ze;
+                    byte[] buf = new byte[16384];
+                    while ((ze = zis.getNextEntry()) != null) {
+                        if (ze.isDirectory()) {
+                            zis.closeEntry();
+                            continue;
+                        }
+                        String name = ze.getName().replace('\\', '/');
+                        if (name.startsWith("/") || name.contains("..")) {
+                            throw new IOException("Entri arsip tidak aman: " + name);
+                        }
+                        File outFile = new File(tmpDir, name);
+                        if (!outFile.getCanonicalPath().startsWith(rootCanonical)) {
+                            throw new IOException("Path arsip keluar folder tujuan.");
+                        }
+                        File parent = outFile.getParentFile();
+                        if (parent != null && !parent.exists()) parent.mkdirs();
+                        try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                            int r;
+                            while ((r = zis.read(buf)) >= 0) fos.write(buf, 0, r);
+                        }
+                        zis.closeEntry();
+                    }
+                }
+                emitPackProgress("verify", 95, received, total);
+                deleteRecursive(finalDir);
+                if (!tmpDir.renameTo(finalDir)) {
+                    throw new IOException("Gagal memasang paket data.");
+                }
+                JSONObject meta = new JSONObject();
+                meta.put("version", version);
+                meta.put("sha256", actualSha);
+                meta.put("installedAt", System.currentTimeMillis());
+                try (FileOutputStream mf = new FileOutputStream(getPackMetaFile())) {
+                    mf.write(meta.toString().getBytes(StandardCharsets.UTF_8));
+                }
+                tmpZip.delete();
+                emitPackProgress("done", 100, received, received);
+                call.resolve(buildPackStatus());
+            } catch (Exception e) {
+                tmpZip.delete();
+                deleteRecursive(tmpDir);
+                call.reject(e.getMessage() != null ? e.getMessage() : "Gagal mengunduh data tambahan.");
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+        }).start();
     }
 }

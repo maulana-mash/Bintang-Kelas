@@ -9,7 +9,13 @@ export const esc = (v) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 export const app = $('#app');
-export const assetPath = (file) => (typeof embedded === 'object' ? embedded[file] || '' : './assets/' + file);
+export const assetPath = (file) => {
+  if (typeof embedded === 'object') return embedded[file] || '';
+  if (typeof window !== 'undefined' && window.__bkDataPackBase && window.__bkDataPackFiles?.has?.(file)) {
+    return window.__bkDataPackBase + '/' + file;
+  }
+  return './assets/' + file;
+};
 export const img = (src, cls = '') => `<img class="${cls}" src="./assets/${src}.webp" alt="">`;
 export const koko = (mood='idle',size=54)=>liveKoko(wallet().active.id,mood,size);
 export const stars = (n) =>
