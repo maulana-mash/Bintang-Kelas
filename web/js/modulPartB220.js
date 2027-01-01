@@ -12,6 +12,44 @@ const svgEscB220 = (s) =>
 const svgWrapB220 = (w, h, body, bg = '#fbfaff') =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="presentation" style="font-family:Nunito,Fredoka,system-ui,sans-serif"><rect width="${w}" height="${h}" rx="14" fill="${bg}"/>${body}</svg>`;
 
+const svgFitFsB220 = (text, base, maxW) => {
+  const s = String(text ?? '');
+  if (!s.length) return base;
+  const est = s.length * base * 0.62;
+  return est <= maxW ? base : Math.max(8.4, Number(((maxW / (s.length * 0.62))).toFixed(1)));
+};
+
+const svgWrapLinesB220 = (text, maxChars, maxLines = 2) => {
+  const words = String(text ?? '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    if (!cur) cur = w;
+    else if ((cur + ' ' + w).length <= maxChars) cur += ' ' + w;
+    else { lines.push(cur); cur = w; }
+  }
+  if (cur) lines.push(cur);
+  if (lines.length <= maxLines) return lines;
+  const out = lines.slice(0, maxLines);
+  const last = out[maxLines - 1];
+  out[maxLines - 1] = last.length > maxChars - 1 ? last.slice(0, maxChars - 1) + '…' : last;
+  return out;
+};
+
+const svgFootB220 = (text, x, y, w, h, bg, fg, baseFs = 12.5) => {
+  const t = String(text ?? '').replace(/\s+/g, ' ').trim();
+  const maxW = w - 24;
+  if (t.length * baseFs * 0.62 <= maxW) {
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${bg}"/><text x="${x + w / 2}" y="${y + Math.round(h * 0.65)}" text-anchor="middle" font-size="${baseFs}" font-weight="800" fill="${fg}">${svgEscB220(t)}</text>`;
+  }
+  const smallFs = Math.max(9.6, Number((maxW / (t.length * 0.62)).toFixed(1)));
+  if (smallFs >= 9.6 && t.length <= 102) {
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${bg}"/><text x="${x + w / 2}" y="${y + Math.round(h * 0.64)}" text-anchor="middle" font-size="${smallFs}" font-weight="800" fill="${fg}">${svgEscB220(t)}</text>`;
+  }
+  const lines = svgWrapLinesB220(t, Math.floor(maxW / (9.4 * 0.6)), 2);
+  return `<rect x="${x}" y="${y}" width="${w}" height="${Math.max(h, 32)}" rx="10" fill="${bg}"/><text x="${x + w / 2}" y="${y + 13}" text-anchor="middle" font-size="9.4" font-weight="800" fill="${fg}">${lines.map((ln, i) => `<tspan x="${x + w / 2}" dy="${i === 0 ? 0 : 12}">${svgEscB220(ln)}</tspan>`).join('')}</text>`;
+};
+
 // 1. Blok Suku Kata / Struktur Kalimat berwarna sejajar
 function svgBlocksB220(title, blocks, footer = '') {
   const n = blocks.length;
@@ -28,19 +66,17 @@ function svgBlocksB220(title, blocks, footer = '') {
       return `<g>
         <rect x="${x}" y="54" width="${bw}" height="96" rx="14" fill="${b.bg}" stroke="${b.stroke || '#c8bff5'}" stroke-width="2"/>
         <rect x="${x + 10}" y="64" width="${bw - 20}" height="24" rx="12" fill="${b.badgeBg || '#4b35c4'}"/>
-        <text x="${x + bw / 2}" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">${svgEscB220(b.tag)}</text>
-        <text x="${x + bw / 2}" y="115" text-anchor="middle" font-size="${b.main.length > 12 ? 15 : 20}" font-weight="900" fill="#1f194d">${svgEscB220(b.main)}</text>
-        <text x="${x + bw / 2}" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#3f396b">${svgEscB220(b.sub || '')}</text>
+        <text x="${x + bw / 2}" y="80" text-anchor="middle" font-size="${svgFitFsB220(b.tag, 12, bw - 28)}" font-weight="800" fill="#ffffff">${svgEscB220(b.tag)}</text>
+        <text x="${x + bw / 2}" y="115" text-anchor="middle" font-size="${svgFitFsB220(b.main, b.main.length > 12 ? 15 : 20, bw - 18)}" font-weight="900" fill="#1f194d">${svgEscB220(b.main)}</text>
+        <text x="${x + bw / 2}" y="138" text-anchor="middle" font-size="${svgFitFsB220(b.sub || '', 12, bw - 18)}" font-weight="700" fill="#3f396b">${svgEscB220(b.sub || '')}</text>
       </g>${arrow}`;
     })
     .join('');
-  const foot = footer
-    ? `<rect x="22" y="164" width="596" height="32" rx="10" fill="#ece8ff"/><text x="320" y="185" text-anchor="middle" font-size="13.5" font-weight="800" fill="#241e54">${svgEscB220(footer)}</text>`
-    : '';
+  const foot = footer ? svgFootB220(footer, 22, 164, 596, 32, '#ece8ff', '#241e54', 12.5) : '';
   return svgWrapB220(
     640,
     footer ? 210 : 168,
-    `<text x="320" y="32" text-anchor="middle" font-size="16" font-weight="900" fill="#241e54">${svgEscB220(title)}</text>${items}${foot}`,
+    `<text x="320" y="32" text-anchor="middle" font-size="${svgFitFsB220(title, 16, 600)}" font-weight="900" fill="#241e54">${svgEscB220(title)}</text>${items}${foot}`,
   );
 }
 
@@ -61,19 +97,17 @@ function svgFlowB220(title, steps, footer = '') {
         <rect x="${x}" y="52" width="${bw}" height="100" rx="14" fill="${st.bg || '#f4f1ff'}" stroke="${st.stroke || '#c4b8f7'}" stroke-width="2"/>
         <circle cx="${x + 22}" cy="72" r="12" fill="${st.accent || '#4b35c4'}"/>
         <text x="${x + 22}" y="77" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">${i + 1}</text>
-        <text x="${x + 40}" y="77" font-size="13" font-weight="900" fill="#1f194d">${svgEscB220(st.head)}</text>
-        <text x="${x + 12}" y="106" font-size="12.5" font-weight="700" fill="#2c265c">${svgEscB220(st.line1 || '')}</text>
-        <text x="${x + 12}" y="126" font-size="12" font-weight="700" fill="#474178">${svgEscB220(st.line2 || '')}</text>
+        <text x="${x + 40}" y="77" font-size="${svgFitFsB220(st.head, 13, bw - 48)}" font-weight="900" fill="#1f194d">${svgEscB220(st.head)}</text>
+        <text x="${x + 12}" y="106" font-size="${svgFitFsB220(st.line1 || '', 12.5, bw - 22)}" font-weight="700" fill="#2c265c">${svgEscB220(st.line1 || '')}</text>
+        <text x="${x + 12}" y="126" font-size="${svgFitFsB220(st.line2 || '', 12, bw - 22)}" font-weight="700" fill="#474178">${svgEscB220(st.line2 || '')}</text>
       </g>${arrow}`;
     })
     .join('');
-  const foot = footer
-    ? `<rect x="18" y="166" width="604" height="30" rx="10" fill="#e9f8f2"/><text x="320" y="186" text-anchor="middle" font-size="13" font-weight="800" fill="#0f5c43">${svgEscB220(footer)}</text>`
-    : '';
+  const foot = footer ? svgFootB220(footer, 18, 166, 604, 30, '#e9f8f2', '#0f5c43', 12) : '';
   return svgWrapB220(
     640,
     footer ? 210 : 168,
-    `<text x="320" y="32" text-anchor="middle" font-size="16" font-weight="900" fill="#241e54">${svgEscB220(title)}</text>${body}${foot}`,
+    `<text x="320" y="32" text-anchor="middle" font-size="${svgFitFsB220(title, 16, 600)}" font-weight="900" fill="#241e54">${svgEscB220(title)}</text>${body}${foot}`,
   );
 }
 
@@ -89,16 +123,16 @@ function svgGrid4B220(title, cards) {
       return `<g>
         <rect x="${x}" y="${y}" width="296" height="82" rx="14" fill="${c.bg || '#ffffff'}" stroke="${c.stroke || '#cfc6f7'}" stroke-width="2"/>
         <rect x="${x + 10}" y="${y + 10}" width="276" height="24" rx="8" fill="${c.accent || '#4b35c4'}"/>
-        <text x="${x + 20}" y="${y + 26}" font-size="13" font-weight="900" fill="#ffffff">${svgEscB220(c.head)}</text>
-        <text x="${x + 16}" y="${y + 52}" font-size="12.5" font-weight="800" fill="#1f194d">${svgEscB220(c.line1 || '')}</text>
-        <text x="${x + 16}" y="${y + 70}" font-size="12" font-weight="700" fill="#464075">${svgEscB220(c.line2 || '')}</text>
+        <text x="${x + 20}" y="${y + 26}" font-size="${svgFitFsB220(c.head, 13, 256)}" font-weight="900" fill="#ffffff">${svgEscB220(c.head)}</text>
+        <text x="${x + 16}" y="${y + 52}" font-size="${svgFitFsB220(c.line1 || '', 12.2, 266)}" font-weight="800" fill="#1f194d">${svgEscB220(c.line1 || '')}</text>
+        <text x="${x + 16}" y="${y + 70}" font-size="${svgFitFsB220(c.line2 || '', 11.4, 266)}" font-weight="700" fill="#464075">${svgEscB220(c.line2 || '')}</text>
       </g>`;
     })
     .join('');
   return svgWrapB220(
     640,
     244,
-    `<text x="320" y="30" text-anchor="middle" font-size="16" font-weight="900" fill="#241e54">${svgEscB220(title)}</text>${body}`,
+    `<text x="320" y="30" text-anchor="middle" font-size="${svgFitFsB220(title, 16, 600)}" font-weight="900" fill="#241e54">${svgEscB220(title)}</text>${body}`,
   );
 }
 
@@ -108,22 +142,20 @@ function svgCompareB220(title, left, right, footer = '') {
     <rect x="${x}" y="48" width="290" height="140" rx="14" fill="${c.bg}" stroke="${c.stroke}" stroke-width="2"/>
     <rect x="${x}" y="48" width="290" height="34" rx="14" fill="${c.accent}"/>
     <rect x="${x}" y="68" width="290" height="14" fill="${c.accent}"/>
-    <text x="${x + 145}" y="70" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">${svgEscB220(c.head)}</text>
+    <text x="${x + 145}" y="70" text-anchor="middle" font-size="${svgFitFsB220(c.head, 14, 264)}" font-weight="900" fill="#ffffff">${svgEscB220(c.head)}</text>
     ${(c.lines || [])
       .slice(0, 4)
       .map(
         (ln, i) =>
-          `<text x="${x + 14}" y="${105 + i * 22}" font-size="12.5" font-weight="${i === 0 ? 800 : 700}" fill="#1f194d">${svgEscB220(ln)}</text>`,
+          `<text x="${x + 14}" y="${105 + i * 22}" font-size="${svgFitFsB220(ln, 12.5, 262)}" font-weight="${i === 0 ? 800 : 700}" fill="#1f194d">${svgEscB220(ln)}</text>`,
       )
       .join('')}
   </g>`;
-  const foot = footer
-    ? `<rect x="18" y="200" width="604" height="30" rx="10" fill="#ece8ff"/><text x="320" y="220" text-anchor="middle" font-size="13" font-weight="800" fill="#241e54">${svgEscB220(footer)}</text>`
-    : '';
+  const foot = footer ? svgFootB220(footer, 18, 200, 604, 30, '#ece8ff', '#241e54', 12) : '';
   return svgWrapB220(
     640,
     footer ? 242 : 204,
-    `<text x="320" y="30" text-anchor="middle" font-size="16" font-weight="900" fill="#241e54">${svgEscB220(title)}</text>
+    `<text x="320" y="30" text-anchor="middle" font-size="${svgFitFsB220(title, 16, 600)}" font-weight="900" fill="#241e54">${svgEscB220(title)}</text>
      ${drawCol(18, left)}
      <circle cx="320" cy="118" r="18" fill="#ffda48" stroke="#855a00" stroke-width="2"/>
      <text x="320" y="123" text-anchor="middle" font-size="12" font-weight="900" fill="#241e54">VS</text>
@@ -142,21 +174,19 @@ function svgTimelineB220(title, points, footer = '') {
       const cx = Math.round(startX + i * step);
       return `<g>
         <circle cx="${cx}" cy="92" r="16" fill="${p.color || '#4b35c4'}" stroke="#ffffff" stroke-width="3"/>
-        <text x="${cx}" y="97" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">${svgEscB220(p.badge || String(i + 1))}</text>
-        <text x="${cx}" y="62" text-anchor="middle" font-size="12.5" font-weight="900" fill="#241e54">${svgEscB220(p.top)}</text>
+        <text x="${cx}" y="97" text-anchor="middle" font-size="${svgFitFsB220(p.badge || String(i + 1), 12, 26)}" font-weight="900" fill="#ffffff">${svgEscB220(p.badge || String(i + 1))}</text>
+        <text x="${cx}" y="62" text-anchor="middle" font-size="${svgFitFsB220(p.top, 12.5, 110)}" font-weight="900" fill="#241e54">${svgEscB220(p.top)}</text>
         <rect x="${cx - 56}" y="118" width="112" height="52" rx="10" fill="${p.bg || '#f4f1ff'}" stroke="#cfc6f7" stroke-width="1.5"/>
-        <text x="${cx}" y="139" text-anchor="middle" font-size="12" font-weight="800" fill="#1f194d">${svgEscB220(p.label)}</text>
-        <text x="${cx}" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#464075">${svgEscB220(p.sub || '')}</text>
+        <text x="${cx}" y="139" text-anchor="middle" font-size="${svgFitFsB220(p.label, 12, 102)}" font-weight="800" fill="#1f194d">${svgEscB220(p.label)}</text>
+        <text x="${cx}" y="158" text-anchor="middle" font-size="${svgFitFsB220(p.sub || '', 11.2, 102)}" font-weight="700" fill="#464075">${svgEscB220(p.sub || '')}</text>
       </g>`;
     })
     .join('');
-  const foot = footer
-    ? `<rect x="20" y="182" width="600" height="28" rx="9" fill="#ece8ff"/><text x="320" y="200" text-anchor="middle" font-size="12.5" font-weight="800" fill="#241e54">${svgEscB220(footer)}</text>`
-    : '';
+  const foot = footer ? svgFootB220(footer, 20, 182, 600, 28, '#ece8ff', '#241e54', 11.8) : '';
   return svgWrapB220(
     640,
     footer ? 222 : 184,
-    `<text x="320" y="28" text-anchor="middle" font-size="16" font-weight="900" fill="#241e54">${svgEscB220(title)}</text>
+    `<text x="320" y="28" text-anchor="middle" font-size="${svgFitFsB220(title, 16, 600)}" font-weight="900" fill="#241e54">${svgEscB220(title)}</text>
      <line x1="${startX}" y1="92" x2="${endX}" y2="92" stroke="#5840d6" stroke-width="5" stroke-linecap="round"/>
      ${nodes}${foot}`,
   );
@@ -425,8 +455,8 @@ function svgScaleB220(title, leftHead, leftSub, rightHead, rightSub, footer) {
      <text x="140" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#146c51">${svgEscB220(leftSub)}</text>
      <rect x="394" y="54" width="212" height="58" rx="14" fill="#ece8ff" stroke="#5840d6" stroke-width="2.2"/>
      <text x="500" y="79" text-anchor="middle" font-size="14" font-weight="900" fill="#241e54">${svgEscB220(rightHead)}</text>
-     <text x="500" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#4b35c4">${svgEscB220(rightSub)}</text>
-     <rect x="24" y="182" width="592" height="26" rx="8" fill="#fff5d6"/><text x="320" y="199" text-anchor="middle" font-size="12.5" font-weight="800" fill="#6b4400">${svgEscB220(footer)}</text>`,
+     <text x="500" y="99" text-anchor="middle" font-size="${svgFitFsB220(rightSub, 12, 194)}" font-weight="700" fill="#4b35c4">${svgEscB220(rightSub)}</text>
+     ${svgFootB220(footer, 24, 180, 592, 28, '#fff5d6', '#6b4400', 11.5)}`,
   );
 }
 
@@ -535,7 +565,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Mengapa Huruf Vokal dan Konsonan Bekerja Sama?',
         isi: [
           'Bayangkan huruf vokal (a, i, u, e, o) seperti suara penyanyi utama yang membuka mulut dengan lega. Tanpa vokal, huruf konsonan seperti b, k, m, p, s, dan t sulit diucapkan dengan jelas.',
-          'Saat satu huruf konsonan digandengkan dengan satu huruf vokal, lahirlah suku kata (misalnya ba, bi, bu, be, bo). Dua atau tiga suku kata yang disusun berurutan akan membentuk kata bermakna.'
+          'Saat satu huruf konsonan digandengkan dengan satu huruf vokal, lahirlah suku kata (misalnya ba, bi, bu, be, bo). Dua atau tiga suku kata yang disusun berurutan akan membentuk kata bermakna.',
+          "Cobalah menepuk tangan pelan setiap kali mengucapkan satu potongan bunyi: \"ma–ta\" (2 tepukan = 2 suku kata) dan \"se–pe–da\" (3 tepukan = 3 suku kata). Cara tepuk suku kata membuat membaca kata baru terasa seperti bermain irama!"
         ],
         poin: [
           'Jumlah huruf abjad Indonesia ada 26: terdiri atas 5 vokal (a, i, u, e, o) dan 21 konsonan.',
@@ -574,9 +605,10 @@ export const MODUL_PART_B_220 = {
         contohAnalog: {
           tanya: 'Berapa banyak suku kata pada kata "selimut" dan bagaimana pemenggalannya?',
           langkah: [
-            'Ucapkan kata "selimut" perlahan sambil bertepuk tangan di setiap hentian bunyi.',
-            'Hentian 1: "se" (KV), hentian 2: "li" (KV), hentian 3: "mut" (KVK).',
-            'Hitung seluruh hentian yang terdengar: ada 3 bagian bunyi.'
+            "Pecah kata \"meja\" dengan tepukan bunyi: me – ja (2 suku kata).",
+            "Amati suku kata pertama \"me\": huruf konsonan m bertemu huruf vokal e.",
+            "Amati suku kata kedua \"ja\": huruf konsonan j bertemu huruf vokal a.",
+            "Gabungkan bunyinya tanpa terputus: me-ja → \"meja\" (terdiri atas 2 vokal dan 2 konsonan)."
           ],
           hasil: 'Kata "selimut" memiliki 3 suku kata dengan pemenggalan se-li-mut.',
         },
@@ -626,13 +658,22 @@ export const MODUL_PART_B_220 = {
         judul: 'Dari Kata Tunggal Menjadi Kalimat Bermakna',
         isi: [
           'Satu kata seperti "sepatu" atau "minum" baru menyebutkan nama benda atau kegiatan saja. Ketika beberapa kata dirangkai secara urut—misalnya "Bagas melipat selimut."—barulah terbentuk kalimat pendek yang menyampaikan cerita utuh.',
-          'Jarak kosong di antara dua kata disebut spasi. Bayangkan spasi seperti napas kecil agar kata-kata tidak saling bertabrakan.'
+          'Jarak kosong di antara dua kata disebut spasi. Bayangkan spasi seperti napas kecil agar kata-kata tidak saling bertabrakan.',
+          "Bayangkan kata-kata seperti kepingan puzzle: \"Ibu\" (siapa), \"menyiram\" (melakukan apa), dan \"bunga\" (benda apa). Jika kepingan disusun acak (\"bunga menyiram ibu\"), artinya jadi aneh! Begitu disusun urut (\"Ibu menyiram bunga\"), pesannya langsung jernih."
         ],
         poin: [
           'Kalimat pendek selalu diawali huruf kapital (huruf besar) pada huruf paling pertama.',
           'Kalimat berita yang memberi kabar ditutup dengan tanda titik (.).',
           'Membaca dengan suara sedang membantu telinga ikut memeriksa apakah bunyinya sudah masuk akal.'
         ],
+        tabel: {
+          headers: ["Unsur Kalimat Pendek", "Pertanyaan Bantuan", "Contoh Kata", "Hasil Kalimat Utuh"],
+          rows: [
+            ["Pelaku (Siapa?)", "Siapa yang melakukan?", "Adik / Kucing / Ayah", "Adik membaca buku."],
+            ["Kegiatan (Sedang apa?)", "Apa yang dikerjakan?", "membaca / minum / menyapu", "Kucing minum susu."],
+            ["Benda / Tempat (Apa/Di mana?)", "Apa yang dikenai?", "buku / susu / halaman", "Ayah menyapu halaman."],
+          ],
+        },
       },
       {
         id: 'rumus',
@@ -677,7 +718,8 @@ export const MODUL_PART_B_220 = {
     ringkasCepat: [
       'Kalimat pendek tersusun dari pelaku, kegiatan, dan benda atau tempat.',
       'Beri spasi di antara tiap kata, huruf kapital di awal, dan tanda titik di akhir.',
-      'Baca setiap kata hingga huruf terakhir agar maknanya tidak meleset.'
+      'Baca setiap kata hingga huruf terakhir agar maknanya tidak meleset.',
+      "Susun kalimat pendek dengan urutan alami: Pelaku (Siapa) → Kegiatan (Melakukan apa) → Benda/Tempat."
     ],
   },
 
@@ -704,7 +746,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Mengapa Empat Kata Ini Disebut Kata Ajaib?',
         isi: [
           'Kata santun disebut "kata ajaib" karena mampu mencairkan suasana, menenangkan hati orang yang kesal, dan mempererat persahabatan tanpa biaya apa pun.',
-          'Selain empat kata ajaib (tolong, terima kasih, maaf, permisi), kita juga memakai kata sapaan yang hangat sesuai waktu: Selamat pagi, Selamat siang, Selamat sore, dan Selamat malam.'
+          'Selain empat kata ajaib (tolong, terima kasih, maaf, permisi), kita juga memakai kata sapaan yang hangat sesuai waktu: Selamat pagi, Selamat siang, Selamat sore, dan Selamat malam.',
+          "Empat kata ajaib—Tolong, Maaf, Terima Kasih, dan Permisi—bekerja seperti kunci ramah yang membuat orang lain senang membantu kita. Mengucapkan kata sapaan yang tepat (Bu Guru, Pak, Kak, atau nama teman) menunjukkan rasa hormat dan sopan santun sejak dini."
         ],
         poin: [
           'Kata sapaan (Ibu, Bapak, Kakak, Nenek, atau nama teman) ditulis dengan huruf kapital saat dipakai menyapa langsung.',
@@ -764,7 +807,8 @@ export const MODUL_PART_B_220 = {
     ringkasCepat: [
       'Tolong (minta bantu), Terima kasih (usai dibantu), Maaf (berbuat salah), Permisi (lewat/masuk).',
       'Sertakan sapaan sopan (Bu, Pak, Kak, atau nama teman) dan salam sesuai waktu.',
-      'Ucapkan dengan nada lembut, tatapan ramah, dan tidak memotong pembicaraan.'
+      'Ucapkan dengan nada lembut, tatapan ramah, dan tidak memotong pembicaraan.',
+      "Empat kata ajaib: Tolong (minta bantuan), Maaf (akui salah), Terima Kasih (balas kebaikan), dan Permisi (lewat/meminta izin)."
     ],
   },
 
@@ -794,13 +838,22 @@ export const MODUL_PART_B_220 = {
         judul: 'Membaca Petunjuk dari Gambar dan Teks Bersamaan',
         isi: [
           'Dalam cerita bergambar, ilustrasi dan kalimat saling bekerja sama. Kadang teks hanya bilang "Kiki pulang basah kuyup", sementara gambarnya memperlihatkan langit mendung dan payung yang tertinggal di sekolah.',
-          'Dengan mengamati gambar secara teliti, kita bisa mengetahui siapa tokohnya, di mana lokasinya, kapan waktunya (siang/malam), serta bagaimana perasaan tokoh tersebut.'
+          'Dengan mengamati gambar secara teliti, kita bisa mengetahui siapa tokohnya, di mana lokasinya, kapan waktunya (siang/malam), serta bagaimana perasaan tokoh tersebut.',
+          "Membaca cerita bergambar seperti menonton film pendek yang berhenti di beberapa bingkai: ekspresi wajah tokoh (tersenyum, kaget, murung) dan benda di latar gambar sering menyimpan petunjuk penting yang melengkapi kalimat cerita!"
         ],
         poin: [
           'Tokoh: pelaku dalam cerita (bisa manusia maupun hewan).',
           'Ekspresi wajah: senyum lebar (gembira), mata berkaca-kaca (sedih), alis berkerut (bingung/marah).',
           'Urutan sebab–akibat: kejadian yang menjadi penyebab selalu datang LEBIH DULU daripada akibatnya.'
         ],
+        tabel: {
+          headers: ["Urutan Cerita", "Kata Penanda Waktu", "Apa yang Biasanya Terjadi?"],
+          rows: [
+            ["1. Awal (Mula-mula)", "Pagi itu, mula-mula, pertama", "Pengenalan tokoh, tempat, dan kegiatan awal"],
+            ["2. Tengah (Kejadian)", "Tiba-tiba, kemudian, lalu", "Muncul masalah kecil atau kejadian utama"],
+            ["3. Akhir (Penutup)", "Akhirnya, sesudah itu", "Masalah selesai dan tokoh mendapat pelajaran baik"],
+          ],
+        },
       },
       {
         id: 'rumus',
@@ -836,14 +889,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Kadang kita langsung menebak akhir cerita hanya dari satu gambar pertama saja.'],
         poin: [
           'Periksa semua panel dari kiri ke kanan (dan dari atas ke bawah) sampai selesai.',
-          'Pastikan jawaban atas pertanyaan cerita benar-benar terbukti oleh kalimat atau detail di dalam gambar.'
+          'Pastikan jawaban atas pertanyaan cerita benar-benar terbukti oleh kalimat atau detail di dalam gambar.',
+          "Perhatikan perubahan detail kecil antar gambar (seperti benda jatuh, cuaca berubah, atau senyum tokoh) agar urutan panel tidak tertukar!"
         ],
       },
     ],
     ringkasCepat: [
       'Gambar dan teks saling melengkapi untuk menjelaskan tokoh, latar, dan perasaan.',
       'Kejadian sebab selalu mendahului kejadian akibat (Awal → Tengah → Akhir).',
-      'Gunakan pertanyaan siapa, di mana, dan apa yang terjadi untuk memahami isi cerita.'
+      'Gunakan pertanyaan siapa, di mana, dan apa yang terjadi untuk memahami isi cerita.',
+      "Urutkan cerita bergambar dengan melihat alur Awal → Tengah (masalah/kejadian) → Akhir (penyelesaian)."
     ],
   },
 
@@ -873,7 +928,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Tanda Baca Seperti Rambu Lalu Lintas dalam Bacaan',
         isi: [
           'Bayangkan jalan raya tanpa lampu lalu lintas—semua kendaraan akan bingung kapan harus berhenti. Begitu pula tulisan: huruf kapital menandai awal kalimat atau nama khusus, sedangkan tanda titik (.), tanya (?), dan seru (!) memberi tahu pembaca nada suara yang tepat.',
-          'Tanpa tanda baca, satu kalimat bisa salah dipahami: "Kamu sudah makan." (memberi kabar) berbeda nada dan maknanya dengan "Kamu sudah makan?" (bertanya).'
+          'Tanpa tanda baca, satu kalimat bisa salah dipahami: "Kamu sudah makan." (memberi kabar) berbeda nada dan maknanya dengan "Kamu sudah makan?" (bertanya).',
+          "Bayangkan tanda baca seperti rambu lalu lintas di dalam bacaan: huruf kapital adalah lampu hijau penanda awal kalimat, tanda titik (.) adalah tanda berhenti penuh, tanda tanya (?) mengajak nada suara naik untuk bertanya, dan tanda seru (!) menunjukkan ajakan, perintah, atau rasa kagum!"
         ],
         poin: [
           'Huruf kapital wajib dipakai pada: huruf pertama awal kalimat, nama orang (Ardi, Siti), nama hari (Senin–Minggu), nama bulan (Januari–Desember), dan nama kota/geografi (Bandung, Sungai Brantas).',
@@ -933,7 +989,8 @@ export const MODUL_PART_B_220 = {
     ringkasCepat: [
       'Huruf kapital dipakai di awal kalimat, nama orang, nama hari, nama bulan, dan nama kota.',
       'Kalimat berita diakhiri (.), kalimat tanya diakhiri (?), dan perintah/ajakan diakhiri (!).',
-      'Tanda baca ditulis menempel langsung pada huruf terakhir tanpa spasi sebelumnya.'
+      'Tanda baca ditulis menempel langsung pada huruf terakhir tanpa spasi sebelumnya.',
+      "Huruf kapital wajib dipakai di awal kalimat, nama orang, nama hari, nama bulan, dan nama tempat/kota."
     ],
   },
 
@@ -964,7 +1021,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Empat Gerbong Penyusun Kalimat Lengkap',
         isi: [
           'Kalimat yang rapi ibarat rangkaian gerbong kereta yang tersusun teratur: Subjek (S) sebagai lokomotif pelaku, Predikat (P) sebagai kegiatan atau keadaan, Objek (O) sebagai benda yang dikenai pekerjaan, dan Keterangan (K) untuk melengkapi tempat, waktu, atau cara.',
-          'Dengan mengenal fungsi S–P–O–K, kita lebih mudah memahami maksud bacaan sekaligus menulis cerita yang tidak berbelit-belit.'
+          'Dengan mengenal fungsi S–P–O–K, kita lebih mudah memahami maksud bacaan sekaligus menulis cerita yang tidak berbelit-belit.',
+          "Bayangkan pola kalimat S–P–O–K seperti gerbong kereta yang rapi: lokomotifnya adalah SUBJEK (pelaku) diikuti PREDIKAT (aksi/kegiatan), lalu gerbong tambahan berupa OBJEK (sasaran langsung tanpa kata depan) dan KETERANGAN (waktu atau tempat)."
         ],
         poin: [
           'Subjek (S): menjawab pertanyaan "Siapa?" atau "Apa yang dibicarakan?"',
@@ -1018,14 +1076,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Inilah jebakan yang paling sering mengecoh siswa kelas 2–4 SD.'],
         poin: [
           'Pada "Tono bermain di lapangan", kata "di lapangan" BUKAN objek karena diawali kata depan "di" (pola kalimatnya S–P–K).',
-          'Tidak semua kalimat wajib punya Objek; kalimat seperti "Adik tidur pulas" sudah lengkap dengan pola S–P–K.'
+          'Tidak semua kalimat wajib punya Objek; kalimat seperti "Adik tidur pulas" sudah lengkap dengan pola S–P–K.',
+          "Pada kalimat aktif berpredikat \"me-\" transitif (seperti \"membaca\", \"menulis\"), Objek bisa diubah menjadi Subjek saat kalimat dijadikan pasif (\"Buku dibaca Rani\"), sedangkan Keterangan tidak bisa!"
         ],
       },
     ],
     ringkasCepat: [
       'S = pelaku, P = kegiatan/keadaan, O = sasaran kegiatan, K = tempat/waktu/cara.',
       'Cara tercepat membedah kalimat adalah mencari Predikat (kata kerja) lebih dahulu.',
-      'Frasa berawalan "di", "ke", "dari", atau "pada" adalah Keterangan, bukan Objek.'
+      'Frasa berawalan "di", "ke", "dari", atau "pada" adalah Keterangan, bukan Objek.',
+      "Uji cepat fungsi kalimat: Subjek = Siapa, Predikat = Melakukan apa, Objek = Apa (tanpa di/ke), Keterangan = Di mana/Kapan."
     ],
   },
 
@@ -1047,7 +1107,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Mengapa Denah Sangat Membantu Kita?',
         isi: [
           'Denah adalah gambaran sederhana tampak dari atas (seperti pandangan burung yang terbang di langit) untuk menunjukkan letak ruangan, bangunan, dan jalan agar pengunjung mudah menemukan tujuan.',
-          'Membaca denah melatih kita memadukan arah mata angin (Utara, Selatan, Timur, Barat) dengan kata posisi sehari-hari (lurus, belok kiri, belok kanan, di antara, dan di seberang).'
+          'Membaca denah melatih kita memadukan arah mata angin (Utara, Selatan, Timur, Barat) dengan kata posisi sehari-hari (lurus, belok kiri, belok kanan, di antara, dan di seberang).',
+          "Membaca denah melatih kita membayangkan posisi diri berdiri di atas jalan pada peta: arah kompas (Utara, Selatan, Timur, Barat) selalu tetap seperti patokan matahari terbit di Timur, sedangkan arah belok kanan/kiri bergantung ke mana wajah kita sedang menghadap!"
         ],
         poin: [
           'Di antara: sebuah tempat diapit oleh DUA tempat lain di sisi kiri dan kanannya.',
@@ -1098,14 +1159,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Arah kanan dan kiri bergantung pada arah hadap orang yang berjalan, berbeda dengan Utara/Selatan yang selalu tetap.'],
         poin: [
           'Saat berjalan ke arah Utara (ke atas denah), sisi kananmu = Timur (kanan kertas).',
-          'Saat berjalan ke arah Selatan (ke bawah denah), sisi kananmu justru = Barat (kiri kertas)!'
+          'Saat berjalan ke arah Selatan (ke bawah denah), sisi kananmu justru = Barat (kiri kertas)!',
+          "Ingat urutan searah jarum jam kompas agar tidak tertukar: Utara (atas) → Timur (kanan) → Selatan (bawah) → Barat (kiri) — disingkat U–T–S–B!"
         ],
       },
     ],
     ringkasCepat: [
       'Denah adalah gambaran tampak atas yang menunjukkan letak ruangan dan jalan.',
       'Pahami beda "di antara" (diapit dua tempat) dan "di seberang" (berhadapan dipisahkan jalan).',
-      'Utara/Selatan/Timur/Barat bersifat tetap, sedangkan kanan/kiri mengikuti arah hadap kita.'
+      'Utara/Selatan/Timur/Barat bersifat tetap, sedangkan kanan/kiri mengikuti arah hadap kita.',
+      "Hafalkan arah kompas searah jarum jam: Utara (atas) – Timur (kanan) – Selatan (bawah) – Barat (kiri)."
     ],
   },
 
@@ -1154,13 +1217,23 @@ export const MODUL_PART_B_220 = {
         judul: 'Mengenal Fabel dan Keindahan Puisi Anak',
         isi: [
           'Fabel adalah cerita fiksi dengan tokoh hewan yang dapat berbicara, berpikir, dan berperilaku seperti manusia—misalnya semut yang rajin atau kura-kura yang sabar. Fabel selalu menyisipkan nasihat kebaikan (amanat) agar mudah diingat anak-anak.',
-          'Puisi anak mengekspresikan perasaan kagum, senang, atau sayang dalam bentuk baris-baris pendek yang dikelompokkan menjadi bait.'
+          'Puisi anak mengekspresikan perasaan kagum, senang, atau sayang dalam bentuk baris-baris pendek yang dikelompokkan menjadi bait.',
+          "Fabel mengajarkan budi pekerti lewat kisah hewan yang dekat dengan dunia anak (seperti kancil yang cerdik atau semut yang rajin), sedangkan puisi melukiskan perasaan indah dengan kalimat pendek berirama yang enak didengar saat dibacakan penuh penghayatan."
         ],
         poin: [
           'Lafal: pengucapan setiap huruf dan suku kata secara jelas (tidak bergumam).',
           'Intonasi: naik-turunnya nada suara mengikuti tanda baca dan suasana cerita.',
           'Ekspresi: mimik wajah ceria saat bait gembira, dan tenang saat bait menyentuh hati.'
         ],
+        tabel: {
+          headers: ["Perbandingan", "Fabel (Cerita Hewan)", "Puisi Anak"],
+          rows: [
+            ["Bentuk tulisan", "Paragraf cerita berurutan", "Baris-baris pendek tersusun dalam bait"],
+            ["Tokoh / Ciri utama", "Hewan berperilaku seperti manusia", "Memiliki rima (persamaan bunyi) & diksi indah"],
+            ["Cara membacakan", "Suara ekspresif membedakan tiap tokoh", "Lafal jelas, jeda antarbaris, intonasi sesuai rasa"],
+            ["Hal yang dicari", "Pesan moral / amanat perilaku baik", "Isi perasaan & keindahan makna tiap bait"],
+          ],
+        },
       },
       {
         id: 'rumus',
@@ -1196,14 +1269,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Membaca datar dan terlalu cepat menghilangkan keindahan irama puisi.'],
         poin: [
           'Beri jeda sejenak di akhir setiap baris dan jeda agak panjang di antara dua bait.',
-          'Jangan mencampuradukkan jumlah baris dengan jumlah bait: 1 bait biasanya berisi 2–4 baris.'
+          'Jangan mencampuradukkan jumlah baris dengan jumlah bait: 1 bait biasanya berisi 2–4 baris.',
+          "Sesuaikan ekspresi wajah dan volume suara dengan suasana puisi: lembut dan pelan untuk puisi sedih/haru, lantang dan bersemangat untuk puisi perjuangan/gembira!"
         ],
       },
     ],
     ringkasCepat: [
       'Fabel adalah cerita bertokoh hewan yang menyampaikan pesan moral lewat akibat perbuatan tokoh.',
       'Puisi terdiri atas baris-baris yang dikelompokkan ke dalam bait.',
-      'Membaca puisi dan fabel yang menarik memadukan lafal jelas, intonasi, jeda, dan ekspresi.'
+      'Membaca puisi dan fabel yang menarik memadukan lafal jelas, intonasi, jeda, dan ekspresi.',
+      "Fabel adalah cerita tokoh hewan yang menyimpan amanat moral, sedangkan puisi tersusun atas baris dan bait berirama."
     ],
   },
 
@@ -1254,7 +1329,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Bayangkan Paragraf Seperti Payung dan Tetes Hujan',
         isi: [
           'Sebuah paragraf yang baik ibarat satu payung besar: kain payung yang memayungi semuanya adalah IDE POKOK (gagasan utama), sedangkan rangka penopang dan rincian di bawahnya adalah GAGASAN PENDUKUNG.',
-          'Ide pokok selalu bersemayam di dalam kalimat utama. Kalimat-kalimat lain bertugas menjelaskan, memberi contoh, atau merinci alasan agar kalimat utama mudah dipercaya pembaca.'
+          'Ide pokok selalu bersemayam di dalam kalimat utama. Kalimat-kalimat lain bertugas menjelaskan, memberi contoh, atau merinci alasan agar kalimat utama mudah dipercaya pembaca.',
+          "Bayangkan sebuah paragraf seperti payung besar: IDE POKOK adalah kanopi payungnya yang menaungi seluruh isi, sedangkan kalimat-kalimat penjelas adalah jari-jari penyangganya yang memberi contoh, rincian, atau alasan. Paragraf deduktif menaruh payung itu di kalimat pertama, sedangkan induktif menaruhnya di kalimat terakhir."
         ],
         poin: [
           'Deduktif: kalimat utama di awal paragraf (pola umum → khusus).',
@@ -1304,14 +1380,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Pembuat soal sering menjadikan satu kalimat penjelas yang menarik sebagai pengecoh pilihan ganda.'],
         poin: [
           'Jika sebuah pilihan hanya menyebut satu contoh kecil (misalnya "orang tua membaca buku bertani"), itu terlalu sempit karena tidak mencakup anak-anak.',
-          'Ide pokok tidak harus menyalin kalimat utama kata demi kata—boleh diringkas selama inti gagasannya tetap sama.'
+          'Ide pokok tidak harus menyalin kalimat utama kata demi kata—boleh diringkas selama inti gagasannya tetap sama.',
+          "Jangan langsung menyimpulkan ide pokok hanya dari kata yang paling panjang—uji apakah kalimat penjelas nomor 2, 3, dan 4 benar-benar sedang menjelaskan gagasan tersebut!"
         ],
       },
     ],
     ringkasCepat: [
       'Ide pokok adalah inti paragraf yang berada di kalimat utama (deduktif di awal, induktif di akhir).',
       'Kalimat yang diawali "misalnya", "selain itu", atau "hal tersebut" adalah kalimat penjelas.',
-      'Pilih rumusan ide pokok yang memayungi seluruh isi paragraf, tidak terlalu sempit maupun melebar.'
+      'Pilih rumusan ide pokok yang memayungi seluruh isi paragraf, tidak terlalu sempit maupun melebar.',
+      "Kenali letak kalimat utama: deduktif (awal paragraf), induktif (akhir paragraf, sering ditandai \"jadi/oleh karena itu\"), atau campuran."
     ],
   },
 
@@ -1342,7 +1420,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Apa Bedanya Ide Pokok dan Simpulan?',
         isi: [
           'Banyak siswa mengira ide pokok dan simpulan itu persis sama. Padahal, ide pokok biasanya berupa topik inti yang sangat ringkas ("manfaat kompos"), sedangkan simpulan adalah pernyataan pendapat akhir atau rangkuman menyeluruh yang menghubungkan ide pokok dengan inti rincian dalam paragraf.',
-          'Bayangkan kamu baru menonton film 10 menit lalu temanmu bertanya, "Jadi intinya apa?". Satu kalimat padat yang kamu ucapkan itulah simpulan!'
+          'Bayangkan kamu baru menonton film 10 menit lalu temanmu bertanya, "Jadi intinya apa?". Satu kalimat padat yang kamu ucapkan itulah simpulan!',
+          "Membuat simpulan ibarat memeras sari buah jeruk dari seluruh paragraf: kamu menyatukan ide pokok dengan pesan penting dari kalimat penjelas menjadi satu kalimat padat yang 100% didukung oleh isi bacaan."
         ],
         poin: [
           'Simpulan mencakup gagasan utama sekaligus informasi penting dari kalimat penjelas.',
@@ -1400,7 +1479,8 @@ export const MODUL_PART_B_220 = {
     ringkasCepat: [
       'Simpulan memadukan ide pokok dan inti penjelas penting dalam satu kalimat utuh.',
       'Perhatikan kata penanda seperti "jadi", "oleh karena itu", atau hubungan sebab–akibat.',
-      'Tolak pilihan simpulan yang menambah fakta di luar teks atau memakai kata ekstrem tanpa bukti.'
+      'Tolak pilihan simpulan yang menambah fakta di luar teks atau memakai kata ekstrem tanpa bukti.',
+      "Simpulan yang tepat merangkum inti seluruh paragraf secara ringkas tanpa keluar dari fakta teks."
     ],
   },
 
@@ -1451,7 +1531,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Mengapa Kalimat Efektif Itu Penting?',
         isi: [
           'Kalimat efektif adalah kalimat yang menyampaikan pesan secara tepat, singkat, jelas, dan langsung dipahami pembaca tanpa kebingungan. Bayangkan ransel sekolah: kalau kita membawa tiga penggaris yang sama, tas jadi berat tanpa manfaat tambahan—itulah pemborosan kata (pleonasme).',
-          'Selain hemat kata, kalimat efektif wajib memiliki Subjek dan Predikat yang jelas, bentuk kata yang sejajar pada perincian, serta masuk akal (logis).'
+          'Selain hemat kata, kalimat efektif wajib memiliki Subjek dan Predikat yang jelas, bentuk kata yang sejajar pada perincian, serta masuk akal (logis).',
+          "Kalimat efektif ibarat jalan lurus bebas hambatan: pesan penulis langsung sampai ke pikiran pembaca tanpa kata ganda yang mubazir (seperti \"para siswa-siswa\" atau \"sangat amat indah sekali\") dan memiliki struktur Subjek–Predikat yang utuh."
         ],
         poin: [
           'Hindari jamak ganda: jangan gabungkan "para / banyak / semua" dengan kata ulang ("para siswa-siswa" → "para siswa" atau "siswa-siswa").',
@@ -1503,14 +1584,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Di acara sekolah, beberapa ungkapan lisan terasa akrab padahal tidak logis secara bahasa baku.'],
         poin: [
           'Salah: "Untuk mempersingkat waktu, marilah..." → Benar: "Untuk menghemat waktu, marilah..." (waktu tidak bisa dipotong/dipersingkat!).',
-          'Salah: "Pencuri berhasil ditangkap warga." → Lebih tepat: "Warga berhasil menangkap pencuri." (kata "berhasil" tidak tepat bagi pelaku kejahatan).'
+          'Salah: "Pencuri berhasil ditangkap warga." → Lebih tepat: "Warga berhasil menangkap pencuri." (kata "berhasil" tidak tepat bagi pelaku kejahatan).',
+          "Hindari pleonasme (kata bermakna ganda) seperti \"naik ke atas\", \"turun ke bawah\", \"hanya ... saja\", dan \"agar supaya\"—pilih salah satu saja agar kalimat hemat dan tajam!"
         ],
       },
     ],
     ringkasCepat: [
       'Kalimat efektif wajib memiliki Subjek–Predikat jelas, hemat kata, sejajar, dan logis.',
       'Hindari jamak ganda ("para siswa-siswa") dan sinonim kembar ("agar supaya", "sangat ... sekali").',
-      'Jangan menaruh kata depan "di/bagi/kepada" sebelum subjek kalimat.'
+      'Jangan menaruh kata depan "di/bagi/kepada" sebelum subjek kalimat.',
+      "Ciri kalimat efektif: berstruktur S–P jelas, hemat kata (tanpa pleonasme), logis, dan memakai kata baku EYD V."
     ],
   },
 
@@ -1538,7 +1621,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Kapan Kita Wajib Menggunakan Kata Baku?',
         isi: [
           'Kata baku adalah kata yang cara penulisan dan pengucapannya sudah ditetapkan secara resmi dalam Kamus Besar Bahasa Indonesia (KBBI). Kata tidak baku biasanya muncul karena pengaruh bahasa lisan sehari-hari, dialek daerah, atau ejaan asing yang belum disesuaikan.',
-          'Kita wajib memakai kata baku pada tulisan resmi: soal ujian, laporan praktikum, surat resmi, berita, artikel ilmiah, dan pengumuman sekolah.'
+          'Kita wajib memakai kata baku pada tulisan resmi: soal ujian, laporan praktikum, surat resmi, berita, artikel ilmiah, dan pengumuman sekolah.',
+          "Kata baku adalah ejaan resmi bahasa Indonesia menurut Kamus Besar Bahasa Indonesia (KBBI) yang wajib dipakai pada teks pelajaran, surat resmi, dan karya tulis ilmiah—berbeda dengan bahasa percakapan santai yang sering terpengaruh lafal sehari-hari."
         ],
         poin: [
           'Kata sifat berakhiran "-if" memakai huruf f (aktif, kreatif, sportif), sedangkan kata benda berakhiran "-itas" memakai huruf v (aktivitas, kreativitas, sportivitas).',
@@ -1591,14 +1675,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Beberapa kata sering terbalik karena kebiasaan papan nama di jalan!'],
         poin: [
           'Banyak papan bertuliskan "Apotik" atau "Praktek Dokter", padahal yang baku di KBBI adalah "apotek" dan "praktik".',
-          'Kata "sekadar" (bukan "sekedar"), "merek" (bukan "merk"), "teladan" (bukan "tauladan"), dan "mengubah" (bukan "merubah").'
+          'Kata "sekadar" (bukan "sekedar"), "merek" (bukan "merk"), "teladan" (bukan "tauladan"), dan "mengubah" (bukan "merubah").',
+          "Hati-hati pasangan serapan asing yang sering salah tulis: \"analisis\" (bukan \"analisa\"), \"kualitas\" (bukan \"kwalitas\"), \"aktivitas\" (bukan \"aktifitas\"), dan \"kreativitas\" (bukan \"kreatifitas\")!"
         ],
       },
     ],
     ringkasCepat: [
       'Kata baku mengikuti pedoman resmi KBBI dan wajib dipakai dalam ragam tulisan resmi.',
       'Ingat pasangan f → v (aktif → aktivitas, kreatif → kreativitas) dan kw → ku (kualitas, kuitansi).',
-      'Hafalkan kata langganan ujian: apotek, praktik, nasihat, sistem, risiko, jadwal, ijazah, teknik, antre.'
+      'Hafalkan kata langganan ujian: apotek, praktik, nasihat, sistem, risiko, jadwal, ijazah, teknik, antre.',
+      "Gunakan kata baku KBBI pada teks resmi, laporan, dan ujian—waspadai akhiran \"-itas\" (aktivitas, kreativitas) yang memakai huruf v."
     ],
   },
 
@@ -1648,7 +1734,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Empat Pilar EYD Edisi V yang Paling Sering Diujikan',
         isi: [
           'Ejaan Bahasa Indonesia yang Disempurnakan (EYD) Edisi V adalah pedoman resmi tata tulis bahasa Indonesia saat ini. Empat aturan yang paling sering diuji dari SD hingga SMP adalah pemisahan kata depan "di/ke/dari", pemakaian tanda koma, huruf kapital unsur geografi, dan huruf miring.',
-          'Memahami alasan di balik tiap aturan membuatmu tidak perlu menghafal secara kaku.'
+          'Memahami alasan di balik tiap aturan membuatmu tidak perlu menghafal secara kaku.',
+          "Bayangkan EYD Edisi V sebagai buku aturan lalu lintas penulisan bahasa Indonesia modern: satu perbedaan spasi saja (\"di makan\" vs \"dimakan\") atau satu tanda koma yang salah tempat dapat mengubah makna kalimat secara drastis!"
         ],
         poin: [
           'Kata depan penunjuk tempat (di, ke, dari) ditulis TERPISAH; imbuhan pasif (di-) ditulis SERANGKAI.',
@@ -1700,14 +1787,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Perhatikan beda kata kerja berlawanan dengan "masuk" dan keterangan arah!'],
         poin: [
           '"keluar" (lawan kata "masuk") ditulis serangkai ("Ia keluar dari ruangan"), sedangkan "ke luar" (lawan "ke dalam") ditulis terpisah ("Ia melangkah ke luar rumah").',
-          '"di mana" selalu ditulis terpisah dan hanya untuk kalimat tanya/penunjuk tempat, bukan pengganti "yang".'
+          '"di mana" selalu ditulis terpisah dan hanya untuk kalimat tanya/penunjuk tempat, bukan pengganti "yang".',
+          "Pada EYD Edisi V, kata \"di-\" sebagai KATA DEPAN penunjuk tempat selalu ditulis TERPISAH (\"di sekolah\", \"di atas meja\"), sedangkan \"di-\" sebagai AWALAN kata kerja pasif selalu SERANGKAI (\"dibaca\", \"ditulis\")."
         ],
       },
     ],
     ringkasCepat: [
       'Kata depan tempat (di, ke, dari) ditulis terpisah; awalan kata kerja pasif (di-) ditulis serangkai.',
       'Gunakan koma pada perincian ≥ 3 unsur sebelum "dan/atau", serta sebelum "tetapi/melainkan/sedangkan".',
-      'Anak kalimat di depan induk kalimat dipisahkan tanda koma; nama geografi diikuti nama diri ditulis kapital.'
+      'Anak kalimat di depan induk kalimat dipisahkan tanda koma; nama geografi diikuti nama diri ditulis kapital.',
+      "Uji cepat \"di-\": jika bisa diubah menjadi \"me-\" (dibaca ↔ membaca) → serangkai; jika menunjuk tempat (di kelas) → pisah!"
     ],
   },
 
@@ -1738,7 +1827,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Memahami Hubungan Makna Kata dan Konteks Kalimat',
         isi: [
           'Sinonim adalah dua kata atau lebih yang bentuknya berbeda tetapi maknanya sama atau sangat mirip (misalnya "indah = elok", "bantuan = pertolongan"). Antonim adalah pasangan kata yang maknanya saling berlawanan ("luas × sempit", "jujur × curang").',
-          'Satu kata dalam bahasa Indonesia bisa memiliki makna lugas (denotasi, makna kamus sebenarnya) dan makna kias (konotasi, makna tambahan sesuai suasana kalimat). Karena itu, kita harus selalu membaca seluruh kalimatnya.'
+          'Satu kata dalam bahasa Indonesia bisa memiliki makna lugas (denotasi, makna kamus sebenarnya) dan makna kias (konotasi, makna tambahan sesuai suasana kalimat). Karena itu, kita harus selalu membaca seluruh kalimatnya.',
+          "Sinonim (persamaan makna) membuat karanganmu tidak membosankan karena kaya variasi kata, sedangkan antonim (lawan makna) mempertegas perbandingan. Ingat, satu kata bisa memiliki sinonim berbeda tergantung kalimatnya (misal \"cerah\" untuk cuaca ≠ \"cerah\" untuk masa depan)!"
         ],
         poin: [
           'Sinonim membantu kita menghindari pengulangan kata yang sama berulang-ulang saat mengarang.',
@@ -1790,14 +1880,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Kesalahan paling konyol di ujian adalah memilih sinonim padahal soal menanyakan antonim (atau sebaliknya).'],
         poin: [
           'Garis bawahi kata perintahnya: "persamaan kata / sinonim / padanan" vs "lawan kata / antonim".',
-          'Bentuk negasi dengan "tidak ..." (misalnya lawan "hemat" = "tidak hemat") kurang tepat jika tersedia kata antonim aslinya ("boros").'
+          'Bentuk negasi dengan "tidak ..." (misalnya lawan "hemat" = "tidak hemat") kurang tepat jika tersedia kata antonim aslinya ("boros").',
+          "Selalu uji pilihan sinonim dengan menggantikan langsung kata tersebut ke dalam kalimat aslinya—jika bunyi dan maknanya tetap pas, itulah sinonim kontekstual yang tepat!"
         ],
       },
     ],
     ringkasCepat: [
       'Sinonim = makna sama/mirip; Antonim = makna berlawanan.',
       'Uji ketepatan sinonim dengan memasukkannya langsung ke dalam kalimat konteks dan cek kelas katanya.',
-      'Selalu baca teliti apakah soal menanyakan persamaan (sinonim) atau lawan kata (antonim).'
+      'Selalu baca teliti apakah soal menanyakan persamaan (sinonim) atau lawan kata (antonim).',
+      "Periksa konteks kalimat saat memilih sinonim/antonim karena nuansa makna kata bisa berubah mengikuti kalimatnya."
     ],
   },
 
@@ -1829,7 +1921,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Empat Jenis Imbuhan dan Tugasnya',
         isi: [
           'Imbuhan (afiks) adalah potongan bunyi yang ditempelkan pada kata dasar untuk membentuk kata baru yang lebih kaya makna. Dari satu kata dasar "tulis", imbuhan bisa melahirkan "menulis" (melakukan), "ditulis" (pasif), "penulis" (pelaku), dan "tulisan" (hasil).',
-          'Ada empat jenis posisi imbuhan: awalan (prefiks: meN-, ber-, ter-, di-, peN-, se-), akhiran (sufiks: -kan, -i, -an), sisipan (infiks: -el-, -er-, -em- seperti getar → gemetar, tunjuk → telunjuk), dan gabungan sekaligus (konfiks: ke-an, pe-an, ber-an).'
+          'Ada empat jenis posisi imbuhan: awalan (prefiks: meN-, ber-, ter-, di-, peN-, se-), akhiran (sufiks: -kan, -i, -an), sisipan (infiks: -el-, -er-, -em- seperti getar → gemetar, tunjuk → telunjuk), dan gabungan sekaligus (konfiks: ke-an, pe-an, ber-an).',
+          "Imbuhan (awalan, sisipan, akhiran, dan konfiks) bekerja seperti peralatan bengkel kata yang dapat mengubah kata benda menjadi kata kerja (\"sapu\" → \"menyapu\") atau kata sifat menjadi kata benda (\"indah\" → \"keindahan\"). Kuncinya adalah hukum peluluhan huruf K–T–S–P!"
         ],
         poin: [
           'Hukum Peluluhan K-T-S-P berlaku saat meN- atau peN- bertemu kata dasar berawalan huruf k, t, s, p yang diikuti huruf VOKAL.',
@@ -1882,14 +1975,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Beberapa kata berimbuhan sangat sering meleset di koran maupun percakapan.'],
         poin: [
           'Yang baku: mengubah (dari "ubah", bukan "merubah"!), memengaruhi (dari "pengaruh"), mengonsumsi (dari "konsumsi"), mencolok (dari "colok", bukan "menyolok").',
-          'Pengecualian tetap: "punya" → "mempunyai" (bukan "memunyai"), dan "kaji" → "mengkaji" (ilmu) / "mengaji" (Al-Qur’an).'
+          'Pengecualian tetap: "punya" → "mempunyai" (bukan "memunyai"), dan "kaji" → "mengkaji" (ilmu) / "mengaji" (Al-Qur’an).',
+          "Huruf K–T–S–P HANYA luluh jika diikuti huruf VOKAL (sapu → menyapu, tulis → menulis); jika diikuti gugus konsonan (seperti \"kritik\", \"program\", \"syukur\", \"traktir\"), huruf depannya TIDAK luluh (mengkritik, memprogram)!"
         ],
       },
     ],
     ringkasCepat: [
       'Imbuhan terdiri atas awalan, akhiran, sisipan (-el-, -er-, -em-), dan konfiks (ke-an, pe-an).',
       'Hukum K-T-S-P meluluhkan k, t, s, p bila diikuti vokal; kluster konsonan (pr-, tr-, kr-) tidak luluh.',
-      'Kata dasar 1 suku kata memakai "menge-" (mengecat, mengetik); bentuk baku dari "ubah" adalah "mengubah".'
+      'Kata dasar 1 suku kata memakai "menge-" (mengecat, mengetik); bentuk baku dari "ubah" adalah "mengubah".',
+      "Hukum K–T–S–P: luluh jika huruf kedua vokal (tulis → menulis), tetapi tetap utuh jika gugus konsonan (kritik → mengkritik)."
     ],
   },
 
@@ -1922,7 +2017,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Mengapa Urutan Langkah Tidak Boleh Terbalik?',
         isi: [
           'Teks prosedur adalah panduan tertulis yang menjelaskan cara membuat sesuatu (resep, kerajinan), cara menggunakan alat (petunjuk blender/termometer), atau cara melakukan kegiatan (gerakan pemanasan, mencuci tangan).',
-          'Setiap langkah saling bergantung: kita tidak bisa menempelkan kertas sebelum mengoleskan lem, dan tidak bisa menyeduh teh sebelum menuangkan air panas.'
+          'Setiap langkah saling bergantung: kita tidak bisa menempelkan kertas sebelum mengoleskan lem, dan tidak bisa menyeduh teh sebelum menuangkan air panas.',
+          "Teks prosedur ibarat resep koki atau buku panduan merakit mainan: jika satu langkah tertukar urutannya (misal memasukkan telur sebelum menyalakan kompor) atau takarannya samar, hasilnya bisa gagal!"
         ],
         poin: [
           'Kalimat imperatif (perintah): memakai kata kerja dasar atau akhiran -kan/-i/-lah ("Potonglah...", "Aduk hingga rata").',
@@ -1972,14 +2068,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Instruksi yang tidak spesifik membuat hasil praktik berbeda-beda atau berisiko gagal.'],
         poin: [
           'Kurang jelas: "Panaskan sebentar." → Lebih baik: "Panaskan dengan api kecil selama 3 menit hingga mendidih."',
-          'Jangan lupa mencantumkan peringatan keselamatan bila memakai benda tajam, panas, atau listrik.'
+          'Jangan lupa mencantumkan peringatan keselamatan bila memakai benda tajam, panas, atau listrik.',
+          "Ciri bahasa khas teks prosedur adalah kalimat perintah (imperatif: \"Tuangkan\", \"Aduk\"), kata penghubung urutan (\"pertama\", \"kemudian\", \"setelah itu\"), serta ukuran/waktu yang terukur jelas."
         ],
       },
     ],
     ringkasCepat: [
       'Struktur teks prosedur: Tujuan, Alat & Bahan (bila perlu), Langkah-langkah urut, dan Penutup.',
       'Gunakan kalimat perintah (imperatif), konjungsi kronologis, serta ukuran/kriteria yang jelas.',
-      'Saat mengurutkan langkah acak, cek hubungan sebab–akibat antarlangkah dari persiapan hingga hasil akhir.'
+      'Saat mengurutkan langkah acak, cek hubungan sebab–akibat antarlangkah dari persiapan hingga hasil akhir.',
+      "Struktur utuh teks prosedur terdiri atas Tujuan, Alat & Bahan (bila membuat sesuatu), dan Langkah-langkah kronologis."
     ],
   },
 
@@ -2029,7 +2127,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Fungsi Formulir, Surat, dan Memo dalam Komunikasi Tertulis',
         isi: [
           'Formulir adalah lembar isian berpola tetap (seperti formulir pendaftaran ekskul, pengiriman paket, atau daftar riwayat hidup) yang memudahkan panitia membaca data puluhan orang secara seragam dan cepat.',
-          'Surat pribadi ditulis dengan bahasa akrab namun santun untuk sahabat atau kerabat, sedangkan surat dinas/resmi memakai bahasa baku dan kop lembaga. Memo (memorandum) adalah pesan singkat dan langsung pada intinya, biasanya untuk rekan kerja atau panitia kegiatan.'
+          'Surat pribadi ditulis dengan bahasa akrab namun santun untuk sahabat atau kerabat, sedangkan surat dinas/resmi memakai bahasa baku dan kop lembaga. Memo (memorandum) adalah pesan singkat dan langsung pada intinya, biasanya untuk rekan kerja atau panitia kegiatan.',
+          "Formulir menghimpun biodata secara seragam agar petugas cepat memproses pendaftaran lomba atau keanggotaan perpustakaan, sementara surat pribadi dan surat dinas dibedakan tegas oleh ragam bahasa dan keberadaan kop serta nomor surat."
         ],
         poin: [
           'Pengisian formulir wajib jujur, lengkap, terbaca jelas (sering diminta huruf kapital), dan sesuai petunjuk kolom.',
@@ -2081,14 +2180,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Soal sering menguji bagian mana yang HANYA ada pada surat resmi/dinas.'],
         poin: [
           'Kop surat (kepala surat), nomor surat, lampiran, dan perihal HANYA ada di surat dinas/resmi—tidak ada di surat pribadi.',
-          'Pada formulir bertuliskan "Coret yang tidak perlu" (misalnya Laki-laki / Perempuan), coret pilihan yang BUKAN dirimu, bukan melingkari keduanya.'
+          'Pada formulir bertuliskan "Coret yang tidak perlu" (misalnya Laki-laki / Perempuan), coret pilihan yang BUKAN dirimu, bukan melingkari keduanya.',
+          "Pada penulisan tempat dan tanggal surat sesuai EYD V, gunakan tanda koma setelah nama kota dan TANPA tanda titik di akhir: \"Surabaya, 12 Mei 2027\" (bukan \"Surabaya 12 Mei 2027.\")."
         ],
       },
     ],
     ringkasCepat: [
       'Formulir diisi jujur, rapi, lengkap, dan sesuai kolom petunjuk (misalnya "Kota, tanggal lahir").',
       'Surat pribadi memakai bahasa akrab santun tanpa kop surat; surat dinas memakai kop, nomor, dan bahasa baku.',
-      'Memo menyampaikan pesan singkat dan langsung pada tindakan yang diminta.'
+      'Memo menyampaikan pesan singkat dan langsung pada tindakan yang diminta.',
+      "Isi formulir dengan data asli dan rapi; bedakan surat pribadi (bahasa akrab, tanpa kop) dengan surat dinas (resmi, berkop & bernomor)."
     ],
   },
 
@@ -2118,7 +2219,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Enam Batu Bata Pembangun Setiap Cerita Fiksi',
         isi: [
           'Setiap dongeng, cerpen, atau novel dibangun dari dalam oleh unsur intrinsik. Tanpa unsur-unsur ini, sebuah cerita terasa pincang atau membingungkan.',
-          'Memahami watak tokoh, latar, alur, sudut pandang, tema, dan amanat membuat kita mampu menangkap pesan terdalam yang ingin disampaikan pengarang.'
+          'Memahami watak tokoh, latar, alur, sudut pandang, tema, dan amanat membuat kita mampu menangkap pesan terdalam yang ingin disampaikan pengarang.',
+          "Bayangkan cerita fiksi seperti panggung drama: TOKOH adalah para aktornya, WATAK adalah sifat mereka, LATAR adalah dekorasi tempat–waktu–suasananya, ALUR adalah rangkaian adegannya, SUDUT PANDANG adalah posisi kamera narator, dan AMANAT adalah pesan kebaikan yang dibawa pulang penonton!"
         ],
         poin: [
           'Tokoh & Watak: protagonis (tokoh utama pembawa nilai baik), antagonis (penentang/pemicu konflik), tritagonis (penengah/pembantu). Watak dapat terlihat dari dialog, tindakan, maupun penuturan langsung pengarang.',
@@ -2157,9 +2259,10 @@ export const MODUL_PART_B_220 = {
         contohAnalog: {
           tanya: 'Kutipan: "Tangan Dira gemetar memegang naskah saat tirai panggung mulai dibuka, tetapi ia menarik napas panjang lalu melangkah maju menggantikan temannya yang mendadak serak." Bagaimana latar suasana dan watak Dira?',
           langkah: [
-            'Perhatikan petunjuk suasana: "tangan gemetar" saat tirai dibuka → latar suasana tegang/gugup.',
-            'Perhatikan tindakan Dira: tetap mau menggantikan temannya meski gugup → watak berani dan setia kawan (bertanggung jawab).',
-            'Simpulkan keduanya secara ringkas.'
+            "Baca kutipan cerita tentang Dira secara cermat, perhatikan tindakan, ucapan, dan reaksi tokoh terhadap situasi.",
+            "Simpulkan watak Dira secara tersirat dari bukti perbuatannya (bukan sekadar menebak), lalu identifikasi suasana hati yang tergambar sebagai latar suasana.",
+            "Periksa kata ganti pada kalimat narasi di luar tanda petik dialog untuk memastikan sudut pandang penceritaan (orang ke-1 atau ke-3).",
+            "Rangkum nilai atau pelajaran baik yang dapat dipetik pembaca sebagai amanat cerita."
           ],
           hasil: 'Latar suasana tegang/gugup; watak Dira berani, peduli, dan bertanggung jawab.',
         },
@@ -2170,14 +2273,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Ini jebakan paling licin pada soal sudut pandang SMP.'],
         poin: [
           'Jika narator menulis: `"Aku siap berangkat!" seru Raka sambil menyandang tasnya.` → di luar tanda petik memakai nama "Raka" dan "-nya", berarti sudut pandangnya ORANG KE-3, bukan orang ke-1!',
-          'Sudut pandang selalu dilihat dari kalimat NARASI di luar dialog.'
+          'Sudut pandang selalu dilihat dari kalimat NARASI di luar dialog.',
+          "Bedakan TEMA (gagasan pokok cerita secara singkat, misal \"persahabatan\") dengan AMANAT (pesan moral berbentuk ajakan/nasihat, misal \"kita harus setia membantu sahabat saat kesusahan\")."
         ],
       },
     ],
     ringkasCepat: [
       'Unsur intrinsik cerita: tema, tokoh & watak, latar (tempat/waktu/suasana), alur, sudut pandang, dan amanat.',
       'Tema adalah pokok masalah singkat; amanat adalah nasihat kebaikan bagi pembaca.',
-      'Cek sudut pandang dari kalimat narasi di luar tanda petik dialog (aku/saya = ke-1; ia/nama = ke-3).'
+      'Cek sudut pandang dari kalimat narasi di luar tanda petik dialog (aku/saya = ke-1; ia/nama = ke-3).',
+      "Enam unsur intrinsik cerita: tema, tokoh & watak, latar (tempat/waktu/suasana), alur, sudut pandang, dan amanat."
     ],
   },
 
@@ -2200,7 +2305,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Unsur Lahir dan Unsur Batin dalam Puisi',
         isi: [
           'Puisi memadatkan perasaan dan pengalaman menjadi baris-baris (larik) yang tersusun dalam bait. Berbeda dengan prosa yang panjang lebar, setiap kata (diksi) dalam puisi dipilih dengan sangat hemat agar memunculkan bayangan indra (imaji) di benak pembaca.',
-          'Salah satu keindahan bunyi puisi adalah rima (persajakan), yaitu pengulangan bunyi akhir yang teratur—termasuk pada pantun Nusantara yang khas berima a–b–a–b.'
+          'Salah satu keindahan bunyi puisi adalah rima (persajakan), yaitu pengulangan bunyi akhir yang teratur—termasuk pada pantun Nusantara yang khas berima a–b–a–b.',
+          "Puisi adalah seni memadatkan perasaan yang luas ke dalam kata-kata pilihan (diksi) yang indah dan berirama. Pada puisi lama seperti pantun dan syair, aturan jumlah baris, suku kata, dan pola bunyi akhir (rima) sangat terikat, sedangkan puisi modern lebih bebas mengekspresikan suasana hati."
         ],
         poin: [
           'Unsur fisik (tampak di luar): diksi (pilihan kata), tipografi (bentuk baris/bait), rima (bunyi akhir), dan imaji (citraan penglihatan, pendengaran, perabaan).',
@@ -2251,14 +2357,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Banyak siswa keliru menjawab "pesan pantun adalah berlayar naik perahu" padahal itu hanya sampiran.'],
         poin: [
           'Baris 1–2 pantun hanyalah sampiran pembentuk irama; pesan selalu berada di baris 3–4.',
-          'Pada syair (a–a–a–a), keempat barisnya SEMUA berupa isi tanpa sampiran.'
+          'Pada syair (a–a–a–a), keempat barisnya SEMUA berupa isi tanpa sampiran.',
+          "Cek rima dari SUKU KATA TERAKHIR setiap baris (bukan hanya 1 huruf terakhir!): \"padi\" dan \"budi\" berima sama (-di), sehingga pola pantun yang tepat selalu a–b–a–b."
         ],
       },
     ],
     ringkasCepat: [
       'Puisi tersusun dari larik (baris) dan bait dengan diksi hemat, imaji, dan rima.',
       'Kenali pola rima: silang (a-b-a-b), terus (a-a-a-a), pasangan (a-a-b-b), dan peluk (a-b-b-a).',
-      'Pada pantun, pesan selalu berada di baris ke-3 dan ke-4 (bukan sampiran).'
+      'Pada pantun, pesan selalu berada di baris ke-3 dan ke-4 (bukan sampiran).',
+      "Ciri wajib pantun: 4 baris per bait, 8–12 suku kata, rima a–b–a–b, baris 1–2 sampiran, dan baris 3–4 isi/pesan."
     ],
   },
 
@@ -2286,7 +2394,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Majas dan Ungkapan: Bahasa Kias yang Menghidupkan Kalimat',
         isi: [
           'Majas (gaya bahasa) melukiskan sesuatu secara kias agar kalimat tidak terasa kaku. Selain empat majas utama (personifikasi, simile, metafora, hiperbola), bahasa Indonesia juga kaya akan ungkapan (idiom), yaitu gabungan dua kata atau lebih yang membentuk makna baru berbeda dari arti asalnya.',
-          'Contoh ungkapan populer: "banting tulang" (bekerja keras), "rendah hati" (tidak sombong), "buah tangan" (oleh-oleh), "ringan tangan" (suka menolong), dan "besar kepala" (sombong).'
+          'Contoh ungkapan populer: "banting tulang" (bekerja keras), "rendah hati" (tidak sombong), "buah tangan" (oleh-oleh), "ringan tangan" (suka menolong), dan "besar kepala" (sombong).',
+          "Majas membuat tulisan terasa hidup seperti lukisan: bukannya menulis \"angin bertiup pelan\", penulis memakai personifikasi \"angin berbisik lembut membelai dedaunan\". Adapun ungkapan (idiom) seperti \"ringan tangan\" (suka menolong) memiliki makna baru yang tidak bisa diterjemahkan kata per kata!"
         ],
         poin: [
           'Personifikasi: memberi sifat/tindakan manusia kepada benda mati atau alam (berbisik, menari, tersenyum, berlari).',
@@ -2348,7 +2457,8 @@ export const MODUL_PART_B_220 = {
     ringkasCepat: [
       'Personifikasi menghidupkan benda mati; Simile memakai "seperti/bagai"; Metafora membandingkan langsung; Hiperbola melebih-lebihkan.',
       'Ungkapan (idiom) menghasilkan makna kias baru: buah tangan (oleh-oleh), rendah hati (tidak sombong).',
-      'Jangan tertukar "rendah hati" (baik/santun) dengan "rendah diri" (minder).'
+      'Jangan tertukar "rendah hati" (baik/santun) dengan "rendah diri" (minder).',
+      "Empat majas populer: Personifikasi (benda mati seperti manusia), Simile (pakai bak/bagai/seperti), Metafora (kiasan langsung), dan Hiperbola (melebih-lebihkan)."
     ],
   },
 
@@ -2379,7 +2489,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Mengapa Membedakan Fakta dan Opini Sangat Penting?',
         isi: [
           'Setiap hari kita membaca berita, iklan, ulasan makanan, dan komentar media sosial yang sering mencampurkan fakta dengan opini dalam satu paragraf.',
-          'Fakta adalah keadaan atau peristiwa nyata yang telah terjadi dan dapat dibuktikan kebenarannya lewat pengukuran, dokumen resmi, atau pengamatan bersama. Opini adalah pendapat, penilaian selera, saran, atau perkiraan pribadi yang bisa berbeda antara satu orang dan orang lain.'
+          'Fakta adalah keadaan atau peristiwa nyata yang telah terjadi dan dapat dibuktikan kebenarannya lewat pengukuran, dokumen resmi, atau pengamatan bersama. Opini adalah pendapat, penilaian selera, saran, atau perkiraan pribadi yang bisa berbeda antara satu orang dan orang lain.',
+          "Di tengah banjir berita digital, membedakan FAKTA dan OPINI adalah perisai literasi terkuat: fakta dapat dibuktikan dengan foto, data angka terukur, tanggal, atau dokumen resmi, sedangkan opini adalah penilaian, perasaan, saran, atau dugaan pribadi yang tiap orang bisa berbeda pendapat."
         ],
         poin: [
           'Ciri fakta: objektif (hasil sama bagi semua pengamat), memuat data pasti (jumlah, tanggal, lokasi, hasil pengukuran), peristiwa sudah/sedang terjadi.',
@@ -2428,14 +2539,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Banyak siswa otomatis memilih kalimat yang mengandung angka sebagai fakta—padahal belum tentu!'],
         poin: [
           'Kalimat "Diperkirakan sekitar 500 penonton akan memadati lapangan besok sore" mengandung angka 500, TETAPI memakai kata "diperkirakan", "sekitar", dan "akan" → ini tetap OPINI/PREDIKSI!',
-          'Fakta menuntut kejadian yang sudah terbukti, bukan ramalan masa depan.'
+          'Fakta menuntut kejadian yang sudah terbukti, bukan ramalan masa depan.',
+          "Kata kunci detektor OPINI: \"menurut saya\", \"sebaiknya\", \"sangat indah\", \"paling enak\", \"seharusnya\", \"mungkin\", \"diperkirakan\", dan \"akan\"."
         ],
       },
     ],
     ringkasCepat: [
       'Fakta bersifat objektif, nyata terjadi, dan dapat dibuktikan dengan data atau pengamatan.',
       'Opini berupa penilaian subjektif ("paling enak"), saran ("sebaiknya"), atau dugaan ("mungkin/diperkirakan").',
-      'Angka yang didahului kata "diperkirakan" atau "akan" tetap termasuk opini, bukan fakta.'
+      'Angka yang didahului kata "diperkirakan" atau "akan" tetap termasuk opini, bukan fakta.',
+      "Fakta bersifat objektif dan sudah terbukti nyata, sedangkan opini bersifat subjektif (pendapat, saran, pujian, atau perkiraan)."
     ],
   },
 
@@ -2458,7 +2571,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Membaca Data Visual Secara Teliti dan Kritis',
         isi: [
           'Infografis adalah penyajian informasi yang menggabungkan teks ringkas, angka, ikon, dan grafik (batang, garis, atau lingkaran) agar pembaca cepat menangkap tren data.',
-          'Literasi kritis berarti tidak menelan mentah-mentah judul yang menghebohkan: kita mengecek angka aslinya, satuan sumbunya, tahun pengumpulan data, dan kredibilitas lembaga penerbitnya.'
+          'Literasi kritis berarti tidak menelan mentah-mentah judul yang menghebohkan: kita mengecek angka aslinya, satuan sumbunya, tahun pengumpulan data, dan kredibilitas lembaga penerbitnya.',
+          "Infografis menggabungkan teks singkat, ikon, dan grafik agar data rumit terbaca dalam sekali pandang. Membaca infografis secara kritis berarti memeriksa judul, satuan angka, tren tertinggi–terendah, serta sumber datanya sebelum menarik kesimpulan."
         ],
         poin: [
           'Grafik batang cocok untuk membandingkan jumlah antar kategori (misalnya jenis buku terlaris).',
@@ -2509,14 +2623,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Tidak semua grafik yang terlihat cantik menyajikan skala yang jujur.'],
         poin: [
           'Jika sumbu angka tidak dimulai dari 0 (misalnya mulai dari 95 ke 100), selisih kecil bisa terlihat seolah sangat raksasa—selalu baca angkanya, bukan hanya tinggi batangnya!',
-          'Infografis tanpa nama sumber, tanpa tahun, dan memakai huruf besar provokatif patut diragukan dan wajib diverifikasi.'
+          'Infografis tanpa nama sumber, tanpa tahun, dan memakai huruf besar provokatif patut diragukan dan wajib diverifikasi.',
+          "Hati-hati membandingkan persentase (%) antar dua kelompok yang jumlah totalnya berbeda: 50% dari 20 siswa (10 siswa) lebih sedikit daripada 25% dari 100 siswa (25 siswa)!"
         ],
       },
     ],
     ringkasCepat: [
       'Pilih grafik sesuai fungsinya: batang (perbandingan), garis (tren waktu), lingkaran (persentase porsi).',
       'Selalu baca judul, satuan sumbu, legenda warna, dan sumber data sebelum menarik kesimpulan.',
-      'Jangan terkecoh tampilan batang semata; selalu bandingkan angka pastinya secara kritis.'
+      'Jangan terkecoh tampilan batang semata; selalu bandingkan angka pastinya secara kritis.',
+      "Baca infografis secara utuh: judul → satuan sumbu → angka tertinggi/terendah → sumber data, lalu cek kewajaran perhitungannya."
     ],
   },
   // =========================================================================
@@ -2550,7 +2666,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Sapaan Ramah, Perkenalan Diri, dan Kata Sopan',
         isi: [
           'Ketika bertemu guru atau teman baru, kita membuka percakapan dengan greeting (salam sapaan) sesuai waktu, lalu menyebutkan nama sendiri menggunakan "My name is ...".',
-          'Bahasa Inggris juga memiliki kata ajaib sopan seperti "Please" (tolong), "Thank you" (terima kasih), dan "Sorry" (maaf) yang membuat pembicaraan terdengar hangat.'
+          'Bahasa Inggris juga memiliki kata ajaib sopan seperti "Please" (tolong), "Thank you" (terima kasih), dan "Sorry" (maaf) yang membuat pembicaraan terdengar hangat.',
+          "Bayangkan greeting seperti senyum pembuka saat bertemu orang baru: memilih salam yang pas dengan jam di jam dinding (pagi, siang, sore/malam) membuat lawan bicara langsung merasa dihargai dan ramah!"
         ],
         poin: [
           'Good morning = Selamat pagi · Good afternoon = Selamat siang/sore.',
@@ -2601,14 +2718,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Ini kekeliruan nomor satu bagi pelajar Indonesia saat menerjemahkan "Selamat malam".'],
         poin: [
           'Saat baru tiba di acara makan malam pukul 19.30, ucapkan "Good evening!" (BUKAN "Good night!").',
-          'Ucapkan "Good night!" hanya saat pamit pulang malam hari atau hendak pergi tidur.'
+          'Ucapkan "Good night!" hanya saat pamit pulang malam hari atau hendak pergi tidur.',
+          "Saat memperkenalkan teman, bedakan \"This is my friend, Rafi\" (untuk orang di dekat kita) dengan \"My name is ...\" (untuk diri sendiri)."
         ],
       },
     ],
     ringkasCepat: [
       'Good morning (pagi), Good afternoon (siang/sore), Good evening (sapaan malam), Good night (pamit tidur).',
       'Balas "How are you?" dengan "I am fine, thank you" dan "Thank you" dengan "You are welcome".',
-      'Perkenalkan diri dengan "Hello, my name is ... Nice to meet you."'
+      'Perkenalkan diri dengan "Hello, my name is ... Nice to meet you."',
+      "Gunakan \"Good morning/afternoon/evening\" untuk menyapa sesuai waktu, dan \"Good night\" khusus saat berpisah tidur di malam hari."
     ],
   },
 
@@ -2639,7 +2758,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Kosakata Warna Dasar dan Bilangan 1–10',
         isi: [
           'Menghafal warna dan angka 1–10 membuat kita bisa mendeskripsikan pensil, tas, balon, dan mainan di sekitar kelas dalam bahasa Inggris.',
-          'Perbedaan terpenting dari bahasa Indonesia adalah urutan katanya: bahasa Inggris menempatkan warna SEBELUM nama benda ("blue hat", bukan "hat blue").'
+          'Perbedaan terpenting dari bahasa Indonesia adalah urutan katanya: bahasa Inggris menempatkan warna SEBELUM nama benda ("blue hat", bukan "hat blue").',
+          "Dalam bahasa Inggris, urutan kata warna dan benda BERBALIK dengan bahasa Indonesia! Jika di Indonesia kita bilang \"balon biru\" (benda dulu baru warna), di bahasa Inggris kita bilang \"blue balloon\" (WARNA dulu baru BENDA)!"
         ],
         poin: [
           'Warna dasar: red (merah), blue (biru), yellow (kuning), green (hijau), orange (jingga), purple (ungu), pink (merah muda), brown (cokelat), black (hitam), white (putih).',
@@ -2699,7 +2819,8 @@ export const MODUL_PART_B_220 = {
     ringkasCepat: [
       'Angka 1–10: one, two, three, four, five, six, seven, eight, nine, ten.',
       'Urutan bahasa Inggris: [Number] + [Color] + [Object(s)] (contoh: four red hats).',
-      'Tambahkan -s pada nama benda apabila jumlahnya ≥ 2.'
+      'Tambahkan -s pada nama benda apabila jumlahnya ≥ 2.',
+      "Urutan baku bahasa Inggris: Angka + Warna + Benda (contoh: \"three red apples\", bukan \"apples red three\")."
     ],
   },
 
@@ -2726,7 +2847,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Keluarga Inti dan Benda di Sekitar Rumah',
         isi: [
           'Keluarga adalah orang-orang terdekat yang menyayangi kita setiap hari. Dalam bahasa Inggris, setiap anggota keluarga punya nama panggilan khusus dan kata ganti orang yang menyesuaikan jenis kelaminnya.',
-          'Untuk menunjuk benda rumah, kita menggunakan "This is..." bila benda dekat bisa dipegang, dan "That is..." bila benda agak jauh.'
+          'Untuk menunjuk benda rumah, kita menggunakan "This is..." bila benda dekat bisa dipegang, dan "That is..." bila benda agak jauh.',
+          "Mengenal sebutan anggota keluarga (father, mother, brother, sister, grandfather, grandmother) dan benda rumah membantu kita bercerita hangat tentang rumah kita kepada teman baru dalam bahasa Inggris."
         ],
         poin: [
           'Laki-laki (He): father (ayah), brother (saudara laki-laki), grandfather (kakek), uncle (paman).',
@@ -2777,14 +2899,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Dalam bahasa Inggris, kata ganti orang berbeda dengan kata ganti benda mati.'],
         poin: [
           'Gunakan "He/She" untuk manusia (ayah, ibu, kakak), dan gunakan "It" untuk 1 benda mati (table, lamp, book).',
-          'Bedakan "brother" (saudara laki-laki) dan "sister" (saudara perempuan).'
+          'Bedakan "brother" (saudara laki-laki) dan "sister" (saudara perempuan).',
+          "Gunakan \"an\" (bukan \"a\") di depan kata benda tunggal yang bunyi awalnya huruf vokal (a, i, u, e, o), misalnya \"an apple\" dan \"an umbrella\"!"
         ],
       },
     ],
     ringkasCepat: [
       'Father, brother, grandfather memakai kata ganti "He"; mother, sister, grandmother memakai "She".',
       'Gunakan "It" untuk menunjuk satu benda di rumah (bed, chair, lamp, cup).',
-      'Pakai "This is..." untuk benda/orang dekat dan "That is..." untuk yang jauh.'
+      'Pakai "This is..." untuk benda/orang dekat dan "That is..." untuk yang jauh.',
+      "Pakai \"He\" (laki-laki), \"She\" (perempuan), dan \"It\" (1 benda/hewan), serta \"a/an\" untuk 1 benda tunggal."
     ],
   },
 
@@ -2818,7 +2942,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Kosakata Rutinitas dari Pagi hingga Malam',
         isi: [
           'Daily activities adalah rangkaian kegiatan yang kita lakukan berulang setiap hari—mulai dari bangun tidur, mandi, sarapan, pergi ke sekolah, belajar, hingga tidur malam.',
-          'Untuk menceritakan seberapa sering kita melakukannya, kita menyelipkan adverbs of frequency (always, usually, often, sometimes, never) di dalam kalimat.'
+          'Untuk menceritakan seberapa sering kita melakukannya, kita menyelipkan adverbs of frequency (always, usually, often, sometimes, never) di dalam kalimat.',
+          "Bayangkan jadwal harianmu seperti garis waktu dari alarm berbunyi pukul 05.30 (\"wake up\") hingga tidur malam (\"go to bed\"). Menambahkan adverb of frequency (always, usually, sometimes, never) membuat ceritamu lebih hidup karena menjelaskan seberapa sering kegiatan itu dilakukan!"
         ],
         poin: [
           'Pagi: wake up (bangun), make the bed (merapikan kasur), take a bath (mandi), brush teeth (gosok gigi), have breakfast (sarapan), go to school.',
@@ -2870,14 +2995,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Dua detail kecil ini membedakan bahasa Inggris yang natural dari terjemahan kaku.'],
         poin: [
           'Gunakan "at night" (bukan "in the night") dan "at 6 o’clock" (bukan "in 6 o’clock").',
-          'Untuk makan pagi/siang/malam, ucapkan "have breakfast / have lunch / have dinner" TANPA kata "a".'
+          'Untuk makan pagi/siang/malam, ucapkan "have breakfast / have lunch / have dinner" TANPA kata "a".',
+          "Posisi adverb of frequency: diletakkan SEBELUM kata kerja biasa (\"I always study\"), tetapi SESUDAH to be (\"I am always ready\")!"
         ],
       },
     ],
     ringkasCepat: [
       'Hafalkan rutinitas pokok: wake up, take a bath, have breakfast, go to school, do homework, go to bed.',
       'Urutan keseringan: never (0%) < sometimes < often < usually < always (100%).',
-      'Gunakan "in the morning/afternoon/evening", tetapi "at night" dan "at [jam]".'
+      'Gunakan "in the morning/afternoon/evening", tetapi "at night" dan "at [jam]".',
+      "Letakkan always/usually/sometimes/never sebelum verb biasa (\"She usually walks\") dan sesudah am/is/are."
     ],
   },
 
@@ -2927,7 +3054,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Kapan Kita Menggunakan Simple Present Tense?',
         isi: [
           'Simple Present Tense dipakai untuk dua hal utama: kebiasaan yang berulang (routines) dan kebenaran umum/fakta ilmiah ("The sun rises in the east", "Water boils at 100°C").',
-          'Aturan emasnya sederhana: hanya subjek tunggal orang ketiga (he, she, it, my mother, the cat) yang menempelkan akhiran -s atau -es pada kata kerja dalam kalimat positif.'
+          'Aturan emasnya sederhana: hanya subjek tunggal orang ketiga (he, she, it, my mother, the cat) yang menempelkan akhiran -s atau -es pada kata kerja dalam kalimat positif.',
+          "Simple Present Tense dipakai untuk kebiasaan sehari-hari dan fakta alam yang selalu benar (\"The sun rises in the east\"). Aturan emasnya cuma satu: jika subjeknya satu orang/benda (He, She, It), kata kerjanya mendapat akhiran -s/-es (\"reads\", \"watches\", \"studies\")!"
         ],
         poin: [
           'Akhiran biasa → tambah -s: read → reads, swim → swims, drink → drinks.',
@@ -2987,7 +3115,8 @@ export const MODUL_PART_B_220 = {
     ringkasCepat: [
       'Simple Present dipakai untuk kebiasaan rutin dan fakta umum.',
       'Tambahkan -s / -es / -ies pada kata kerja kalimat positif khusus untuk He, She, It, atau 1 nama.',
-      'Setelah do/does/don’t/doesn’t, kata kerja selalu kembali ke bentuk dasar (V1).'
+      'Setelah do/does/don’t/doesn’t, kata kerja selalu kembali ke bentuk dasar (V1).',
+      "Untuk He/She/It, tambahkan -s/-es pada kalimat positif (\"She plays\"), dan gunakan \"does/doesn’t\" + V1 untuk tanya/negatif."
     ],
   },
 
@@ -3012,7 +3141,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Membaca Jam Analog dan Mengenal Hari dalam Bahasa Inggris',
         isi: [
           'Membaca jam dalam bahasa Inggris bisa memakai gaya digital sederhana ("seven thirty") atau gaya standar analog ("half past seven"). Gaya standar selalu menyebut MENIT lebih dulu, baru diikuti kata "past" (lewat) atau "to" (menuju) dan angka JAM-nya.',
-          'Selain jam, kita perlu menguasai 7 nama hari (Monday–Sunday) yang wajib diawali huruf kapital serta perbedaan a.m. (pagi hingga menjelang siang) dan p.m. (siang hingga malam).'
+          'Selain jam, kita perlu menguasai 7 nama hari (Monday–Sunday) yang wajib diawali huruf kapital serta perbedaan a.m. (pagi hingga menjelang siang) dan p.m. (siang hingga malam).',
+          "Dalam bahasa Inggris, menyebut jam analog memakai dua sisi: menit 01–30 memakai \"past\" (lewat dari jam sebelumnya), sedangkan menit 31–59 memakai \"to\" (kurang berapa menit menuju jam berikutnya, misal 07:45 = \"a quarter to eight\")!"
         ],
         poin: [
           'Tepat (:00) = o’clock · Lewat 15 menit (:15) = a quarter past · Lewat 30 menit (:30) = half past · Kurang 15 menit (:45) = a quarter to [jam berikutnya].',
@@ -3064,14 +3194,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Dua kesalahan ini paling sering muncul di kuis kelas 3–6 SD.'],
         poin: [
           'Di Indonesia 06:30 disebut "setengah tujuh", TETAPI dalam bahasa Inggris 06:30 adalah "half past SIX" (setengah lewat 6), BUKAN "half past seven"!',
-          'Bedakan Tuesday (Selasa) dan Thursday (Kamis), serta ingat huruf "d" pada Wednesday.'
+          'Bedakan Tuesday (Selasa) dan Thursday (Kamis), serta ingat huruf "d" pada Wednesday.',
+          "Bedakan akhiran angka belasan \"-teen\" (14 = fourteen) dengan puluhan \"-ty\" (40 = forty, TANPA huruf u!)."
         ],
       },
     ],
     ringkasCepat: [
       'Jam: :00 (o’clock), :15 (quarter past), :30 (half past), :45 (quarter to jam + 1).',
       '06:30 = half past six (lewat 30 menit dari pukul 6, bukan seven!).',
-      'Nama hari selalu huruf kapital dan memakai preposisi "on" (on Friday); jam memakai "at" (at 7 o’clock).'
+      'Nama hari selalu huruf kapital dan memakai preposisi "on" (on Friday); jam memakai "at" (at 7 o’clock).',
+      "Menit 01–30 pakai \"past\" (half past six = 06:30); menit 31–59 pakai \"to\" menuju jam berikutnya (a quarter to eight = 07:45)."
     ],
   },
 
@@ -3121,7 +3253,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Kosakata Makanan, Minuman, dan Menyatakan Kesukaan',
         isi: [
           'Membicarakan makanan dan minuman kesukaan sangat berguna saat memesan di kantin atau bercerita dengan teman. Dalam bahasa Inggris, kita juga mengenal benda yang bisa dihitung satu per satu (countable: banana, egg, cookie) dan yang tidak dihitung satuan (uncountable: rice, water, soup, milk, bread).',
-          'Untuk menyatakan suka atau tidak suka, gunakan "like / likes" serta "don’t like / doesn’t like" mengikuti subjeknya.'
+          'Untuk menyatakan suka atau tidak suka, gunakan "like / likes" serta "don’t like / doesn’t like" mengikuti subjeknya.',
+          "Di meja makan bahasa Inggris, ada makanan yang bisa dihitung satu per satu (countable: two apples, three eggs) dan ada yang tidak bisa dihitung satuan tanpa wadahnya (uncountable: water, milk, rice, sugar, soup)."
         ],
         poin: [
           'Food: rice (nasi), noodles (mi), bread (roti), soup (sup), fried egg (telur goreng), chicken (ayam), banana, mango, watermelon.',
@@ -3169,14 +3302,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Kata benda uncountable tidak memiliki bentuk jamak berakhiran -s.'],
         poin: [
           'Salah: "two waters", "some rices", "three breads" → Benar: "two glasses of water", "some rice", "three slices of bread".',
-          'Saat menawarkan makanan dengan "Would you like ...?", gunakan "some" (bukan "any") agar terdengar hangat dan sopan.'
+          'Saat menawarkan makanan dengan "Would you like ...?", gunakan "some" (bukan "any") agar terdengar hangat dan sopan.',
+          "Perhatikan akhiran -s pada subjek tunggal saat menyatakan kesukaan: \"I like milk\", tetapi \"He/She likes milk\" dan \"Does she like milk?\"."
         ],
       },
     ],
     ringkasCepat: [
       'Pakai "some" pada kalimat positif dan tawaran sopan ("Would you like some...?"); pakai "any" pada kalimat negatif dan tanya.',
       'Gunakan "like / don’t like" untuk I/You/We/They, dan "likes / doesn’t like" untuk He/She.',
-      'Pasangkan makanan/minuman tak terhitung dengan wadahnya: a bowl of soup, a glass of milk, a slice of bread.'
+      'Pasangkan makanan/minuman tak terhitung dengan wadahnya: a bowl of soup, a glass of milk, a slice of bread.',
+      "Gunakan \"some\" pada kalimat positif & tawaran sopan, serta \"any\" pada kalimat negatif dan pertanyaan umum."
     ],
   },
 
@@ -3227,7 +3362,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Benda di Ruang Kelas, Nama Hewan, dan Menyatakan Keberadaan',
         isi: [
           'Untuk menyebutkan apa saja yang ada di dalam kelas atau di kebun binatang, bahasa Inggris tidak memakai "Have", melainkan struktur "There is" (ada satu) dan "There are" (ada dua atau lebih).',
-          'Mengenali bentuk tunggal (singular) dan jamak (plural) benda serta hewan adalah kunci utama agar kalimatmu tepat.'
+          'Mengenali bentuk tunggal (singular) dan jamak (plural) benda serta hewan adalah kunci utama agar kalimatmu tepat.',
+          "Bayangkan kamu menjadi pemandu wisata kelas atau kebun binatang: gunakan \"There is\" saat menunjuk tepat SATU benda/hewan (\"There is a board\"), dan langsung ganti ke \"There are\" begitu jumlahnya DUA atau lebih (\"There are five zebras\")!"
         ],
         poin: [
           'Benda kelas: whiteboard (papan tulis), marker (spidol), eraser (penghapus), ruler (penggaris), bookshelf (rak buku), globe, map, calendar, desk, chair.',
@@ -3277,14 +3413,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Kesalahan terjemahan langsung dari bahasa Indonesia ini sangat sering terjadi.'],
         poin: [
           'Salah: "In my class have 20 desks." → Benar: "There are 20 desks in my class."',
-          'Jangan menambahkan -s pada kata "children", "mice", "sheep", atau "fish" (salah: "childrens", "sheeps").'
+          'Jangan menambahkan -s pada kata "children", "mice", "sheep", atau "fish" (salah: "childrens", "sheeps").',
+          "Jika ada daftar beberapa benda setelah \"There...\", perhatikan benda PERTAMA-nya: \"There is a book and two pens on the desk.\""
         ],
       },
     ],
     ringkasCepat: [
       'Gunakan "There is" untuk 1 benda/hewan dan "There are" untuk ≥ 2 benda/hewan.',
       'Pakai "an" sebelum bunyi vokal (an eraser, an owl) dan "a" sebelum bunyi konsonan.',
-      'Hafalkan irregular plural: child → children, mouse → mice, fish → fish, sheep → sheep.'
+      'Hafalkan irregular plural: child → children, mouse → mice, fish → fish, sheep → sheep.',
+      "Gunakan \"There is\" untuk benda tunggal/uncountable dan \"There are\" untuk benda jamak (≥ 2), bukan kata \"have\"."
     ],
   },
 
@@ -3307,7 +3445,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Menjelaskan Posisi Benda Secara Presisi',
         isi: [
           'Prepositions of place adalah kata depan yang menjawab pertanyaan "Where is it?" (Di mana letaknya?). Dengan melihat posisi bola terhadap kotak pada gambar di atas, kamu bisa langsung membedakan enam kata depan lokasi utama tanpa menghafal buta.',
-          'Selain enam posisi di gambar, ada juga "in front of" (di depan), "above" (di atas melayang tidak menyentuh), dan "among" (di antara tiga benda atau lebih).'
+          'Selain enam posisi di gambar, ada juga "in front of" (di depan), "above" (di atas melayang tidak menyentuh), dan "among" (di antara tiga benda atau lebih).',
+          "Prepositions of place bekerja seperti GPS mini yang menjelaskan posisi tepat suatu benda terhadap benda lain: di dalam kotak (in), menempel di permukaan atas (on), di bawah (under), di sebelah (next to), di depan (in front of), di belakang (behind), atau di antara dua benda (between)."
         ],
         poin: [
           'in = di dalam ruang/wadah tertutup (in the bag, in the pencil case).',
@@ -3360,14 +3499,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Dua pasangan ini sering jadi pembeda jawaban tepat di kelas 4–6 SD.'],
         poin: [
           'ON = menempel pada permukaan (buku di atas meja, jam menempel di dinding); ABOVE = di atas tanpa menyentuh (lampu gantung di atas meja).',
-          'BETWEEN = di antara tepat DUA benda (between A and B); AMONG = berada di tengah tiga benda atau lebih.'
+          'BETWEEN = di antara tepat DUA benda (between A and B); AMONG = berada di tengah tiga benda atau lebih.',
+          "Bedakan \"in front of\" (di depan, menghadap atau membelakangi di luar) dengan \"behind\" (di belakang/tersembunyi di balik benda lain)."
         ],
       },
     ],
     ringkasCepat: [
       'in (di dalam), on (menempel permukaan), under (di bawah), next to/beside (di samping), in front of (di depan), behind (di belakang).',
       'Gunakan "between" untuk diapit DUA benda dan "above" jika melayang di atas tanpa menyentuh.',
-      'Sesuaikan "is" untuk benda tunggal dan "are" untuk benda jamak.'
+      'Sesuaikan "is" untuk benda tunggal dan "are" untuk benda jamak.',
+      "Hafalkan 6 preposisi inti: in (dalam), on (atas menempel), under (bawah), next to (sebelah), behind (belakang), between (di antara 2)."
     ],
   },
 
@@ -3399,7 +3540,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Menceritakan Kejadian Kemarin dengan Regular & Irregular Verbs',
         isi: [
           'Simple Past Tense digunakan untuk menceritakan aktivitas yang terjadi dan SUDAH SELESAI di masa lalu, ditandai keterangan waktu seperti yesterday (kemarin), last night (tadi malam), last week (pekan lalu), atau three days ago (tiga hari lalu).',
-          'Kata kerja bentuk lampau (Verb 2) terbagi menjadi dua kelompok: beraturan (regular: cukup ditambah -d/-ed) dan tak beraturan (irregular: bentuk katanya berubah khusus sehingga perlu dihafal).'
+          'Kata kerja bentuk lampau (Verb 2) terbagi menjadi dua kelompok: beraturan (regular: cukup ditambah -d/-ed) dan tak beraturan (irregular: bentuk katanya berubah khusus sehingga perlu dihafal).',
+          "Simple Past Tense adalah mesin waktu untuk menceritakan kejadian yang sudah SELESAI di masa lalu (yesterday, last week, two days ago). Kata kerjanya berubah ke bentuk ke-2 (V2)—ada yang teratur berakhiran -ed (\"walked\") dan ada yang tak beraturan (\"go → went\", \"eat → ate\")!"
         ],
         poin: [
           'Regular verbs: visit → visited, clean → cleaned, cook → cooked, play → played, study → studied.',
@@ -3452,14 +3594,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Hindari dua jebakan ini saat mengerjakan soal cerita lampau.'],
         poin: [
           'Double past: salah "Did you went?" atau "He didn’t ate" → benar "Did you go?" dan "He didn’t eat".',
-          'Jangan memberi akhiran -ed pada irregular verb: salah "goed", "buyed", "eated" → benar "went", "bought", "ate".'
+          'Jangan memberi akhiran -ed pada irregular verb: salah "goed", "buyed", "eated" → benar "went", "bought", "ate".',
+          "Perhatikan bentuk lampau to be: \"I/He/She/It\" memakai \"was\" (\"I was happy\"), sedangkan \"You/We/They\" memakai \"were\" (\"They were at school\")."
         ],
       },
     ],
     ringkasCepat: [
       'Penanda waktu Simple Past: yesterday, last week, last night, ... ago.',
       'Kalimat positif memakai Verb 2 (regular +ed atau irregular); negatif & tanya memakai did/didn’t + Verb 1.',
-      'Gunakan was (I/he/she/it) dan were (you/we/they) bila tidak ada kata kerja aksi.'
+      'Gunakan was (I/he/she/it) dan were (you/we/they) bila tidak ada kata kerja aksi.',
+      "Simple Past memakai V2 di kalimat positif (\"She went\"), dan kembali ke V1 setelah \"did/didn’t\" (\"Did she go?\")."
     ],
   },
 
@@ -3509,7 +3653,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Menceritakan Rencana Esok Hari dan Akhir Pekan',
         isi: [
           'Ketika bercerita tentang kegiatan yang BELUM terjadi (tomorrow, tonight, next Sunday, next holiday), kita memakai Simple Future dengan dua pola utama: "will + V1" dan "be going to + V1".',
-          'Bayangkan "be going to" seperti rencana yang sudah tertulis di kalender, sedangkan "will" seperti janji atau ide cepat yang muncul seketika saat bercakap-cakap.'
+          'Bayangkan "be going to" seperti rencana yang sudah tertulis di kalender, sedangkan "will" seperti janji atau ide cepat yang muncul seketika saat bercakap-cakap.',
+          "Keduanya membicarakan masa depan, tetapi nuansanya berbeda: gunakan \"will\" untuk keputusan spontan saat itu juga atau janji (\"Wait, I will help you!\"), dan gunakan \"be going to\" untuk rencana yang sudah dipersiapkan sejak awal (\"We are going to visit Bali next holiday\")!"
         ],
         poin: [
           'I am going to ... · He / She / It is going to ... · You / We / They are going to ...',
@@ -3559,14 +3704,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Kesalahan yang paling sering muncul di kelas 5–6 SD adalah menulis "She going to swim".'],
         poin: [
           'Wajib lengkap: "She IS going to swim", "I AM going to study", "They ARE going to camp".',
-          'Jangan menambahkan "to" setelah "will": salah "I will to go" → benar "I will go".'
+          'Jangan menambahkan "to" setelah "will": salah "I will to go" → benar "I will go".',
+          "Dalam kalimat tanya, pindahkan \"Will\" atau \"Am/Is/Are\" ke paling depan (\"Will you join us?\" / \"Are you going to play?\"), lalu tetap gunakan Verb 1 polos."
         ],
       },
     ],
     ringkasCepat: [
       'Gunakan "will + V1" untuk keputusan spontan/janji, dan "am/is/are going to + V1" untuk rencana matang.',
       'Jangan pernah lupa "am/is/are" sebelum "going to", dan jangan menaruh "to" setelah "will".',
-      'Penanda waktu masa depan: tomorrow, tonight, next week, next month, soon.'
+      'Penanda waktu masa depan: tomorrow, tonight, next week, next month, soon.',
+      "Pakai \"will + V1\" untuk keputusan spontan/prediksi dan \"am/is/are going to + V1\" untuk rencana yang sudah disiapkan."
     ],
   },
 
@@ -3595,7 +3742,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Memahami Pesan Singkat di Papan Umum & Memo Pendek',
         isi: [
           'Notice atau sign sengaja ditulis sangat singkat (2–5 kata) agar orang yang sedang berjalan cepat dapat langsung menangkap maksudnya. Soal ujian biasanya menanyakan arti notice, tujuan penulisannya, serta di mana papan tersebut biasa dipasang.',
-          'Short message adalah pesan singkat tertulis (misalnya catatan di meja atau pesan singkat) yang selalu memiliki tiga bagian: penerima (To/Dear), isi pesan singkat, dan pengirim di bagian bawah.'
+          'Short message adalah pesan singkat tertulis (misalnya catatan di meja atau pesan singkat) yang selalu memiliki tiga bagian: penerima (To/Dear), isi pesan singkat, dan pengirim di bagian bawah.',
+          "Notice (pemberitahuan singkat) di tempat umum seperti \"Keep Off the Grass\" atau \"Silence Please\" dirancang pendek supaya pejalan kaki langsung paham larangan atau anjurannya dalam 2 detik!"
         ],
         poin: [
           '"No + V-ing" / "Do not + V1" → larangan keras (must not / are not allowed to).',
@@ -3646,14 +3794,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Ini jebakan yang sering mengecoh siswa yang membaca terburu-buru.'],
         poin: [
           'Nama setelah "To:" atau "Dear" di bagian ATAS adalah PENERIMA pesan (receiver).',
-          'Nama di bagian PALING BAWAH adalah PENGIRIM pesan (sender / writer).'
+          'Nama di bagian PALING BAWAH adalah PENGIRIM pesan (sender / writer).',
+          "Perhatikan kata larangan halus pada rambu: \"No smoking\", \"Do not touch\", \"Keep out\", dan \"Authorized personnel only\" semuanya berarti DILARANG dilakukan/dimasuki."
         ],
       },
     ],
     ringkasCepat: [
       'No/Do not = larangan (must not); Caution = peringatan berhati-hati; Keep = imbauan menjaga.',
       'Hubungkan isi notice dengan lokasi wajarnya (Keep Quiet → library; Wet Floor → corridor).',
-      'Pada short message: nama di atas ("Dear/To") = penerima, nama di bawah = pengirim.'
+      'Pada short message: nama di atas ("Dear/To") = penerima, nama di bawah = pengirim.',
+      "Cek tujuan notice/caution (melarang, memperingatkan bahaya, atau memberi instruksi) serta lokasi tempat rambu itu dipasang."
     ],
   },
 
@@ -3676,7 +3826,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Bertanya dan Memberi Petunjuk Arah dengan Sopan',
         isi: [
           'Ketika ingin mencari kantor pos, rumah sakit, atau taman kota di peta, kita memulai pertanyaan dengan "Excuse me" (Permisi), lalu mendengarkan petunjuk arah langkah demi langkah.',
-          'Kosakata arah selalu memadukan perintah gerakan (go straight, turn left, turn right) dengan nama persimpangan (crossroads, T-junction) dan patokan bangunan (next to, across from, at the corner).'
+          'Kosakata arah selalu memadukan perintah gerakan (go straight, turn left, turn right) dengan nama persimpangan (crossroads, T-junction) dan patokan bangunan (next to, across from, at the corner).',
+          "Memberi petunjuk arah dalam bahasa Inggris cukup merangkai tiga langkah sederhana: jalan lurus (\"Go straight ahead\"), belok di persimpangan (\"Turn left/right at the T-junction\"), lalu sebutkan patokan di dekat tujuan (\"It is next to the bank\")!"
         ],
         poin: [
           'Gerakan: go straight / go ahead (jalan lurus), turn left (belok kiri), turn right (belok kanan), pass / go past (lewati).',
@@ -3727,14 +3878,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Keduanya sama-sama dekat, tetapi dipisahkan atau tidak oleh jalan raya.'],
         poin: [
           '"Next to / beside" = bersebelahan di sisi jalan yang SAMA (School is next to Library).',
-          '"Across from / opposite" = berhadapan DIPISAHKAN jalan raya (Post Office is across from City Park).'
+          '"Across from / opposite" = berhadapan DIPISAHKAN jalan raya (Post Office is across from City Park).',
+          "Bedakan jenis persimpangan jalan: \"T-junction\" = pertigaan huruf T, \"crossroads / intersection\" = perempatan jalan, dan \"roundabout\" = bundaran."
         ],
       },
     ],
     ringkasCepat: [
       'Gerakan utama: go straight, turn left, turn right, go past.',
       'Persimpangan: crossroads (perempatan), T-junction (pertigaan), roundabout (bundaran).',
-      'Bedakan next to (sebelahan satu sisi) dengan across from/opposite (berhadapan di seberang jalan).'
+      'Bedakan next to (sebelahan satu sisi) dengan across from/opposite (berhadapan di seberang jalan).',
+      "Rangkai petunjuk arah dengan: Go straight → Turn left/right at (T-junction/crossroads) → posisi akhir (next to / across from)."
     ],
   },
 
@@ -3762,7 +3915,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Menggunakan Modal Sopan (May, Could, Would) dalam Percakapan',
         isi: [
           'Dalam percakapan sehari-hari di kelas, kita sering meminjam alat tulis, meminta izin ke toilet, menawarkan bantuan kepada guru, atau menolak tawaran secara halus.',
-          'Kata "May I...?", "Could you...?", dan "Would you like...?" terasa jauh lebih sopan dibandingkan perintah langsung.'
+          'Kata "May I...?", "Could you...?", dan "Would you like...?" terasa jauh lebih sopan dibandingkan perintah langsung.',
+          "Menambahkan kata \"Could you...\", \"May I...\", atau \"Would you like...\" mengubah perintah kaku menjadi percakapan hangat dan beradab—ibarat menambahkan kata \"Tolong\" dan \"Permisi\" saat berbicara dengan guru atau orang tua!"
         ],
         poin: [
           'Meminta izin (Permission): "May I go to the restroom?" / "Can I borrow your eraser?"',
@@ -3801,9 +3955,10 @@ export const MODUL_PART_B_220 = {
         contohAnalog: {
           tanya: 'Lengkapi dialog: Reno: "___" / Bu Sari: "Yes, please. These art boxes are quite heavy. Thank you, Reno!"',
           langkah: [
-            'Amati balasan Bu Sari: menerima tawaran ("Yes, please") sambil menyebut kotak yang berat.',
-            'Artinya Reno sedang MENAWARKAN BANTUAN membawa kotak.',
-            'Pilih ungkapan menawarkan bantuan yang sopan: "May I help you carry those boxes, Ma’am?"'
+            "Baca baik-baik ucapan balasan dari pembicara kedua untuk menemukan petunjuk maksud percakapan (meminjam, meminta tolong, atau menawarkan).",
+            "Pilih ungkapan sopan yang sepadan: \"May I borrow...?\" untuk izin/pinjam, \"Could you help me...?\" untuk meminta bantuan, atau \"Would you like...?\" untuk menawarkan.",
+            "Periksa kesesuaian kata kerja setelah modal (May/Could/Would selalu diikuti Verb 1 murni tanpa -s atau to).",
+            "Baca ulang seluruh dialog dari atas ke bawah agar alur tanya-jawabnya terasa alami dan santun."
           ],
           hasil: 'May I help you carry those boxes, Ma’am?',
         },
@@ -3814,14 +3969,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Kedua respons ini sering tertukar di pilihan jawaban dialog!'],
         poin: [
           '"You are welcome / My pleasure" adalah balasan untuk "Thank you".',
-          '"Never mind / That’s okay / Don’t worry" adalah balasan untuk "I am sorry".'
+          '"Never mind / That’s okay / Don’t worry" adalah balasan untuk "I am sorry".',
+          "Jangan menjawab \"Yes, I mind\" jika kamu BERSEDIA membantu saat ditanya \"Do you mind opening the window?\"—jawablah \"Not at all / Of course not\" (artinya tidak keberatan sama sekali)!"
         ],
       },
     ],
     ringkasCepat: [
       'Gunakan "May I...?" untuk izin, "Could you...?" untuk minta tolong, dan "Would you like...?" untuk menawarkan.',
       'Baca balasan lawan bicara untuk menebak kalimat rumpang ("Never mind" ← Sorry; "You’re welcome" ← Thank you).',
-      'Selalu sertakan "please" dan "thank you" agar percakapan santun.'
+      'Selalu sertakan "please" dan "thank you" agar percakapan santun.',
+      "Gunakan modal sopan May/Could/Would + V1 untuk meminta izin, meminta bantuan, dan menawarkan pertolongan."
     ],
   },
   // --- PECAHAN bing-5: Descriptive | Recount | Procedure Text (SMP 7–9) ---
@@ -3852,7 +4009,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Tujuan Sosial dan Struktur Umum Descriptive Text',
         isi: [
           'Descriptive text adalah teks yang menggambarkan SATU orang, hewan, benda, atau tempat tertentu secara terperinci (specific participant), misalnya "My Favorite Backpack", "Borobudur Temple", atau "My Science Teacher".',
-          'Tujuannya (social function) adalah "to describe a particular/specific person, place, or thing" sehingga pembaca dapat membayangkan ciri fisik, sifat, dan keistimewaannya dengan jelas.'
+          'Tujuannya (social function) adalah "to describe a particular/specific person, place, or thing" sehingga pembaca dapat membayangkan ciri fisik, sifat, dan keistimewaannya dengan jelas.',
+          "Descriptive text ibarat memotret satu orang, hewan peliharaan, atau tempat favorit tertentu memakai kata sifat (adjectives) yang hidup—pembaca seolah bisa membayangkan warna bulu, tinggi badan, dan kebiasaan unik objek spesifik tersebut!"
         ],
         poin: [
           'Identification (paragraf awal): memperkenalkan objek spesifik yang akan dibahas.',
@@ -3902,14 +4060,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Keduanya sama-sama memakai Simple Present Tense—perhatikan cakupan subjeknya!'],
         poin: [
           'Judul "My Pet Cat, Snowy" (1 kucing spesifik milik penulis) → DESCRIPTIVE TEXT.',
-          'Judul "Cats" atau "Volcanoes" (membahas seluruh spesies/fenomena ilmiah secara umum) → REPORT TEXT.'
+          'Judul "Cats" atau "Volcanoes" (membahas seluruh spesies/fenomena ilmiah secara umum) → REPORT TEXT.',
+          "Ciri bahasa khas Descriptive text: Simple Present Tense, fokus pada SATU objek spesifik (\"My Grandmother\", \"Borobudur Temple\"), dan banyak kata sifat (tall, friendly, ancient)."
         ],
       },
     ],
     ringkasCepat: [
       'Descriptive text menggambarkan SATU objek spesifik (Identification → Description).',
       'Ciri bahasanya: Simple Present Tense, specific participant, dan banyak kata sifat (adjectives).',
-      'Jika topiknya umum/ilmiah untuk satu kategori keseluruhan, itu Report text, bukan Descriptive.'
+      'Jika topiknya umum/ilmiah untuk satu kategori keseluruhan, itu Report text, bukan Descriptive.',
+      "Struktur Descriptive text: Identification (memperkenalkan 1 objek spesifik) diikuti Description (rincian fisik, sifat, dan kebiasaan)."
     ],
   },
 
@@ -3940,7 +4100,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Menceritakan Kembali Pengalaman Nyata Secara Kronologis',
         isi: [
           'Recount text bertujuan menceritakan kembali pengalaman pribadi atau peristiwa bersejarah yang benar-benar terjadi di masa lampau secara runtut (to retell past events or personal experiences).',
-          'Berbeda dengan Narrative text (dongeng yang memiliki konflik tajam/complication), Recount text mengalir kronologis mengikuti urutan waktu kejadian.'
+          'Berbeda dengan Narrative text (dongeng yang memiliki konflik tajam/complication), Recount text mengalir kronologis mengikuti urutan waktu kejadian.',
+          "Recount text seperti halaman buku harian (diary) yang menceritakan pengalaman nyata di masa lalu secara kronologis dari awal hingga akhir—misalnya kisah studi tur kelas ke museum atau pengalaman pertama naik kereta api."
         ],
         poin: [
           'Orientation: mengenalkan siapa yang terlibat (who), di mana (where), dan kapan kejadiannya (when).',
@@ -3990,14 +4151,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Keduanya sama-sama memakai Past Tense (V2), tetapi tujuannya berbeda jauh.'],
         poin: [
           'Recount = kisah nyata / catatan perjalanan / biografi sejarah tanpa klimaks fiksi → tujuan "to retell past events".',
-          'Narrative = dongeng / fabel / legenda yang memuat konflik (Complication) → tujuan "to entertain/amuse the readers".'
+          'Narrative = dongeng / fabel / legenda yang memuat konflik (Complication) → tujuan "to entertain/amuse the readers".',
+          "Perhatikan penanda urutan waktu (time connectives) seperti \"First\", \"Then\", \"After that\", dan \"Finally\" untuk menyusun paragraf acak atau menjawab urutan peristiwa."
         ],
       },
     ],
     ringkasCepat: [
       'Recount text (Orientation → Events → Re-orientation) menceritakan pengalaman/peristiwa lampau secara kronologis.',
       'Ciri bahasanya: Simple Past Tense (V2 / was–were) dan kata sambung waktu (first, then, finally).',
-      'Recount tidak memiliki Complication fiksi seperti Narrative.'
+      'Recount tidak memiliki Complication fiksi seperti Narrative.',
+      "Struktur Recount text: Orientation (siapa/kapan/di mana), Events (rangkaian kejadian urut memakai V2), dan Re-orientation (kesan penutup)."
     ],
   },
 
@@ -4028,7 +4191,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Tujuan dan Ciri Bahasa Procedure Text (Resep & Manual)',
         isi: [
           'Procedure text menjelaskan cara membuat sesuatu (recipe: "How to Make Mango Smoothie") atau cara mengoperasikan alat (manual: "How to Use a Digital Thermometer") melalui langkah-langkah berurutan.',
-          'Tujuannya adalah "to explain / to show how to make or operate something step by step".'
+          'Tujuannya adalah "to explain / to show how to make or operate something step by step".',
+          "Procedure text memandu pembaca langkah demi langkah mencapai satu hasil nyata—seperti resep jus buah atau panduan mengoperasikan mesin cuci—dengan kalimat perintah lugas yang langsung diawali kata kerja V1!"
         ],
         poin: [
           'Goal / Aim: biasanya sekaligus menjadi judul ("How to Make ...", "How to Operate ...").',
@@ -4065,9 +4229,10 @@ export const MODUL_PART_B_220 = {
         contohAnalog: {
           tanya: 'Bacalah langkah: "Peel two ripe avocados and remove the seeds. Then, mash them in a clean bowl." Kata "them" merujuk pada ...',
           langkah: [
-            'Perhatikan bentuk "them" = kata ganti jamak (lebih dari satu).',
-            'Mundur ke kalimat sebelumnya: ada "two ripe avocados" (dikupas) dan "the seeds" (sudah dibuang / removed).',
-            'Karena bijinya sudah dibuang, yang dilumatkan di mangkuk adalah "the two peeled avocados".'
+            "Temukan kata ganti rujukan (\"it\" untuk 1 benda/bahan tunggal, \"them\" untuk ≥ 2 benda jamak) pada langkah yang ditanyakan.",
+            "Mundur membaca satu hingga dua kalimat tepat SEBELUM kata rujukan tersebut.",
+            "Cocokkan makna aksinya (misal \"blend them\" merujuk pada potongan buah & susu yang baru saja dimasukkan ke blender).",
+            "Pastikan jumlah tunggal/jamak cocok dengan pilihan jawaban yang merujuk pada bahan tersebut."
           ],
           hasil: 'The two ripe (peeled) avocados.',
         },
@@ -4078,14 +4243,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Soal sering menanyakan "What should we do BEFORE / AFTER step X?".'],
         poin: [
           'Kata "before" meminta langkah SEBELUMNYA; kata "after" meminta langkah SESUDAHNYA—jangan terbalik!',
-          'Imperative verb selalu Verb 1 polos (Pour, Mix), bukan V-ing atau V2.'
+          'Imperative verb selalu Verb 1 polos (Pour, Mix), bukan V-ing atau V2.',
+          "Tujuan (purpose/social function) Procedure text selalu diawali frasa \"To tell / To show / To explain HOW TO make/operate ...\"."
         ],
       },
     ],
     ringkasCepat: [
       'Struktur Procedure Text: Goal ("How to..."), Materials/Ingredients, dan Steps.',
       'Ciri bahasa: imperative verbs (V1 polos tanpa subjek), sequence words (First, Then, Finally), dan takaran jelas.',
-      'Hati-hati membaca soal rujukan (it/them) serta kata "before" vs "after".'
+      'Hati-hati membaca soal rujukan (it/them) serta kata "before" vs "after".',
+      "Struktur Procedure text: Goal (tujuan), Materials/Ingredients (bahan/alat), dan Steps (kalimat imperatif V1 berurutan)."
     ],
   },
 
@@ -4115,7 +4282,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Menikmati Dongeng, Legenda, dan Fabel dalam Bahasa Inggris',
         isi: [
           'Narrative text adalah teks cerita imajinatif (fable, folktale, legend, fairy tale, myth) yang bertujuan menghibur pembaca sekaligus menanamkan pesan moral (to entertain/amuse the readers and teach a moral value).',
-          'Setiap Narrative text pasti memiliki konflik atau masalah (Complication) yang harus dihadapi tokoh sebelum mencapai penyelesaian (Resolution).'
+          'Setiap Narrative text pasti memiliki konflik atau masalah (Complication) yang harus dihadapi tokoh sebelum mencapai penyelesaian (Resolution).',
+          "Narrative text membawa pembaca bertualang dalam kisah imajinatif (dongeng, fabel, legenda seperti Malin Kundang atau Timun Mas) yang selalu memiliki puncak masalah (Complication), jalan keluar (Resolution), dan pelajaran hidup (Moral Value)!"
         ],
         poin: [
           'Orientation: pembuka ("Once upon a time", "Long ago") memperkenalkan tokoh, tempat, dan waktu.',
@@ -4175,7 +4343,8 @@ export const MODUL_PART_B_220 = {
     ringkasCepat: [
       'Struktur Narrative Text: Orientation → Complication (konflik) → Resolution → (Coda/Moral).',
       'Tujuan utamanya adalah menghibur pembaca (to entertain/amuse) dan memberi pelajaran moral.',
-      'Ciri bahasanya: Past Tense (V2), direct speech, dan penanda dongeng ("Once upon a time").'
+      'Ciri bahasanya: Past Tense (V2), direct speech, dan penanda dongeng ("Once upon a time").',
+      "Struktur Narrative text: Orientation → Complication (konflik/masalah) → Resolution (penyelesaian) → Re-orientation/Moral Value."
     ],
   },
 
@@ -4225,7 +4394,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Menyajikan Informasi Faktual Ilmiah Secara Umum',
         isi: [
           'Report text (information report) adalah teks nonfiksi yang menyajikan informasi faktual tentang suatu kategori objek secara umum—misalnya seluruh spesies paus ("Whales"), ekosistem bakau ("Mangrove Forests"), atau fenomena pelangi ("Rainbows").',
-          'Tujuan sosialnya adalah "to present factual information about something in general as a result of systematic observation".'
+          'Tujuan sosialnya adalah "to present factual information about something in general as a result of systematic observation".',
+          "Report text ibarat artikel ensiklopedia singkat yang menyajikan fakta ilmiah hasil pengamatan tentang satu kategori umum secara objektif—misalnya \"Komodo Dragons\", \"Tsunamis\", atau \"Mangrove Forests\" tanpa melibatkan pendapat pribadi penulis."
         ],
         poin: [
           'General Classification (paragraf 1): definisi umum dan pengelompokan ilmiah objek ("Komodo dragons are the largest living lizards on Earth").',
@@ -4275,14 +4445,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Kata "report" dalam pelajaran bahasa Inggris SMP merujuk pada teks fakta ilmiah ensiklopedis.'],
         poin: [
           'Report text memakai Simple Present Tense karena menjelaskan fakta umum yang terus berlaku, bukan kejadian berita kemarin.',
-          'Jangan tertukar istilah General Classification (Report) dengan Identification (Descriptive).'
+          'Jangan tertukar istilah General Classification (Report) dengan Identification (Descriptive).',
+          "Ciri bahasa Report text: memakai kata benda umum jamak (\"Dolphins are mammals\"), istilah ilmiah (habitat, carnivorous), dan Simple Present Tense."
         ],
       },
     ],
     ringkasCepat: [
       'Report text (General Classification → Description) menjelaskan fakta umum satu kategori objek secara objektif.',
       'Ciri bahasa: Simple Present Tense, general nouns, istilah teknis/ilmiah, dan sering menggunakan Passive Voice.',
-      'Report membahas kategori umum ("Whales"), sedangkan Descriptive membahas satu objek spesifik ("My Cat").'
+      'Report membahas kategori umum ("Whales"), sedangkan Descriptive membahas satu objek spesifik ("My Cat").',
+      "Struktur Report text terdiri atas General Classification (definisi/pengelompokan umum) dan Description (ciri fisik, habitat, perilaku)."
     ],
   },
 
@@ -4305,7 +4477,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Kapan dan Mengapa Kita Memakai Passive Voice?',
         isi: [
           'Dalam Active Voice, fokus kita pada PELAKU ("The museum staff cleaned the statues"). Dalam Passive Voice, fokus berpindah ke OBJEK yang dikenai tindakan atau hasilnya ("The statues were cleaned by the museum staff").',
-          'Passive Voice sangat sering muncul dalam teks sains (Report), resep/proses produksi, dan berita ketika hasil perbuatannya lebih penting daripada siapa pelakunya.'
+          'Passive Voice sangat sering muncul dalam teks sains (Report), resep/proses produksi, dan berita ketika hasil perbuatannya lebih penting daripada siapa pelakunya.',
+          "Active voice menyoroti SIAPA pelakunya (\"Koko painted the wall\"), sedangkan Passive voice membalik sorotan kamera ke APA yang menerima tindakan (\"The wall was painted by Koko\")—sangat sering dipakai dalam berita, teks ilmiah, dan proses pembuatan produk!"
         ],
         poin: [
           'Syarat wajib Passive Voice hanya dua: ada bentuk "BE" (sesuai tense & jumlah subjek baru) + "VERB 3" (past participle).',
@@ -4364,7 +4537,8 @@ export const MODUL_PART_B_220 = {
     ringkasCepat: [
       'Inti Passive Voice adalah: Subject baru (objek lama) + BE + Verb 3.',
       'Sesuaikan "be" dengan tense dan tunggal/jamak: is/are (Present), was/were (Past), modal + be (Future/Modal).',
-      'Wajib cek bentuk Verb 3 tak beraturan (written, broken, spoken, taken, eaten).'
+      'Wajib cek bentuk Verb 3 tak beraturan (written, broken, spoken, taken, eaten).',
+      "Rumus wajib Passive Voice: Objek jadi Subjek + [to be sesuai tense] + Verb 3 (+ by pelaku jika perlu)."
     ],
   },
 
@@ -4395,7 +4569,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Mengapa Kata Kerja Bahasa Inggris Berubah Mengikuti Waktu?',
         isi: [
           'Dalam bahasa Indonesia, kata "membaca" tidak berubah bentuk untuk kemarin, setiap hari, maupun besok. Sebaliknya, bahasa Inggris menandai waktu langsung pada perubahan kata kerja (verb) dan kata bantu (auxiliary: do/does, did, will).',
-          'Menguasai perbandingan tiga tense dasar secara berdampingan mencegah kebingungan saat menghadapi teks campuran SMP.'
+          'Menguasai perbandingan tiga tense dasar secara berdampingan mencegah kebingungan saat menghadapi teks campuran SMP.',
+          "Kunci menaklukkan soal tenses SMP adalah menjadi detektif penanda waktu (time signal): \"every day / always\" mengunci Simple Present, \"yesterday / last year / in 2020\" mengunci Simple Past, dan \"tomorrow / next week\" mengunci Simple Future!"
         ],
         poin: [
           'Simple Present: fakta & kebiasaan (every day, always, usually) → V1 / V1-s/es (bantu do/does).',
@@ -4445,14 +4620,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Menumpuk dua penanda tense dalam satu kalimat adalah jebakan tersering di ujian SMP.'],
         poin: [
           'Salah: "Did you went?", "Does she writes?", "Will he goes?" → Benar: "Did you go?", "Does she write?", "Will he go?".',
-          'Untuk kalimat tanpa kata kerja aksi (adjektiva/lokasi), pakai to be (am/is/are; was/were; will be), BUKAN do/does/did.'
+          'Untuk kalimat tanpa kata kerja aksi (adjektiva/lokasi), pakai to be (am/is/are; was/were; will be), BUKAN do/does/did.',
+          "Cek juga apakah subjeknya tunggal atau jamak sebelum memilih am/is/are, was/were, atau V1 vs V1-s/es!"
         ],
       },
     ],
     ringkasCepat: [
       'Temukan time signal lebih dahulu: every day (Present), yesterday/ago (Past), tomorrow/next (Future).',
       'Kata kerja selalu kembali ke V1 polos setelah do, does, did, dan will.',
-      'Kalimat nominal (tanpa verb aksi) memakai am/is/are (Present), was/were (Past), dan will be (Future).'
+      'Kalimat nominal (tanpa verb aksi) memakai am/is/are (Present), was/were (Past), dan will be (Future).',
+      "Selalu baca time signal dulu: Present (rutin/fakta: V1/V1-s), Past (lampau: V2 / did+V1), Future (akan datang: will+V1)."
     ],
   },
 
@@ -4474,7 +4651,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Membandingkan Sifat dan Memilih Quantifier Tepat',
         isi: [
           'Degrees of Comparison memiliki tiga tingkatan untuk membandingkan kata sifat: Positive (setara: as...as), Comparative (lebih daripada: -er/more ... than), dan Superlative (paling di antara ≥ 3: the ...-est / the most ...).',
-          'Quantifiers menyatakan banyaknya benda berdasarkan jenisnya: dapat dihitung (countable: many, a few) atau tidak dapat dihitung (uncountable: much, a little).'
+          'Quantifiers menyatakan banyaknya benda berdasarkan jenisnya: dapat dihitung (countable: many, a few) atau tidak dapat dihitung (uncountable: much, a little).',
+          "Degrees of Comparison membantu kita membandingkan dua benda (Comparative: taller than / more interesting than) hingga memilih juara nomor satu dari tiga benda atau lebih (Superlative: the tallest / the most interesting)!"
         ],
         poin: [
           '1 suku kata: tall → taller → the tallest; big → bigger → the biggest; wide → wider → the widest.',
@@ -4525,14 +4703,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Bentuk ganda adalah kesalahan paling umum pada bab perbandingan.'],
         poin: [
           'Salah: "more faster", "the most tallest", "more better" → Benar: "faster", "the tallest", "better".',
-          'Ingat: "money", "information", "homework", dan "advice" termasuk uncountable → pakai "much / a little", BUKAN "many".'
+          'Ingat: "money", "information", "homework", dan "advice" termasuk uncountable → pakai "much / a little", BUKAN "many".',
+          "Hafalkan 3 bentuk tak beraturan (irregular) yang paling sering keluar: good → better → the best; bad → worse → the worst; far → farther/further → the farthest."
         ],
       },
     ],
     ringkasCepat: [
       'Positive (as + adj + as), Comparative (-er/more + than untuk 2 hal), Superlative (the + -est/most untuk ≥ 3 hal).',
       'Hafalkan irregular: good–better–best, bad–worse–worst, far–farther–farthest.',
-      'Many/a few untuk countable jamak; much/a little untuk uncountable (water, money, information).'
+      'Many/a few untuk countable jamak; much/a little untuk uncountable (water, money, information).',
+      "1 suku kata tambah -er/-est (faster/the fastest); ≥ 2–3 suku kata panjang pakai more/the most; jangan pernah menggandakan keduanya!"
     ],
   },
 
@@ -4559,7 +4739,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Membedakan Tujuan & Rincian Teks Fungsional Pendek',
         isi: [
           'Teks fungsional pendek menyampaikan informasi praktis sehari-hari secara padat. Meski pendek, soal ujian sering menyelipkan jebakan pada tujuan teks (purpose), identitas pengirim/penerima, atau rincian RSVP.',
-          'Greeting card tidak hanya untuk selamat ulang tahun/juara (congratulations), tetapi juga untuk doa kesembuhan (get well soon), simpati duka (condolence), atau terima kasih (thank-you card).'
+          'Greeting card tidak hanya untuk selamat ulang tahun/juara (congratulations), tetapi juga untuk doa kesembuhan (get well soon), simpati duka (condolence), atau terima kasih (thank-you card).',
+          "Short functional texts (Announcement, Invitation, dan Greeting Card) adalah teks praktis kehidupan nyata: pengumuman menyampaikan info ke banyak orang, undangan mengajak hadir pada tanggal–jam–tempat tertentu, dan kartu ucapan menyampaikan selamat, simpati, atau doa hangat."
         ],
         poin: [
           'Announcement: ditujukan kepada khalayak ramai ("Attention all students!", "To all club members").',
@@ -4611,14 +4792,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Dua pertanyaan ini menanyakan dua orang yang BERLAWANAN!'],
         poin: [
           '"Who wrote / sent the card?" → cari nama di PALING BAWAH.',
-          '"To whom is the card addressed / Who received it?" → cari nama setelah "Dear / To" di PALING ATAS.'
+          '"To whom is the card addressed / Who received it?" → cari nama setelah "Dear / To" di PALING ATAS.',
+          "Perhatikan frasa tujuan teks: Announcement (\"to inform/announce...\"), Invitation (\"to invite someone to attend...\"), Greeting Card (\"to congratulate / to express sympathy / to wish...\")."
         ],
       },
     ],
     ringkasCepat: [
       'Announcement (to inform), Invitation (to invite), Greeting Card (to congratulate / wish / sympathize).',
       'Nama setelah "To/Dear" di atas adalah penerima; nama di paling bawah adalah pengirim.',
-      'RSVP pada undangan meminta penerima mengonfirmasi apakah bisa hadir atau tidak.'
+      'RSVP pada undangan meminta penerima mengonfirmasi apakah bisa hadir atau tidak.',
+      "Baca cepat 5W pada pengumuman/undangan (What, Who, When, Where, RSVP) serta bedakan pengirim (bawah) vs penerima (atas)."
     ],
   },
 
@@ -4667,7 +4850,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Menghubungkan Sebab–Akibat, Tujuan, Pertentangan, dan Pengandaian',
         isi: [
           'Conjunction (kata penghubung) merekatkan dua gagasan agar hubungan logisnya jelas: apakah itu sebab–akibat, tujuan, atau pertentangan. Memilih penghubung yang salah bukan hanya keliru tata bahasa, tetapi juga membalik makna kalimat.',
-          'Sementara itu, Conditional Sentence Type 1 menyatakan kemungkinan nyata yang akan terjadi di masa depan apabila syarat pada klausa "If" terpenuhi.'
+          'Sementara itu, Conditional Sentence Type 1 menyatakan kemungkinan nyata yang akan terjadi di masa depan apabila syarat pada klausa "If" terpenuhi.',
+          "Conjunctions bekerja seperti jembatan logika antar gagasan: menghubungkan sebab–akibat (because / so / therefore), pertentangan (although / however / but), tujuan (in order to / so that), dan pengandaian nyata masa depan (Conditional Type 1)!"
         ],
         poin: [
           'Sebab–akibat: because (+ S+V), because of (+ Noun/V-ing), so / therefore (+ akibat).',
@@ -4719,14 +4903,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Jangan pernah melakukan dua kekeliruan ini dalam bahasa Inggris baku.'],
         poin: [
           'Jangan menggandakan although + but dalam satu kalimat: salah "Although it rained, but they came." → benar "Although it rained, they came."',
-          'Jangan menaruh "will" di dalam klausa "If" pada Type 1: salah "If it will rain, we will stay." → benar "If it rains, we will stay."'
+          'Jangan menaruh "will" di dalam klausa "If" pada Type 1: salah "If it will rain, we will stay." → benar "If it rains, we will stay."',
+          "Bedakan \"because + Klausa (S + V)\" dengan \"because of + Kata Benda (Noun Phrase)\": \"because it rained\" vs \"because of the rain\"!"
         ],
       },
     ],
     ringkasCepat: [
       'Because/Although/So that + Klausa (S+V); Because of/Despite + Noun/V-ing; In order to + V1.',
       'Jangan pernah menggabungkan "although" dan "but" dalam satu kalimat yang sama.',
-      'Conditional Type 1: If + Simple Present (tanpa will!), S + will/can + V1.'
+      'Conditional Type 1: If + Simple Present (tanpa will!), S + will/can + V1.',
+      "Because + S+V vs because of + Noun; jangan gabungkan although + but dalam satu kalimat."
     ],
   },
   // =========================================================================
@@ -4736,39 +4922,41 @@ export const MODUL_PART_B_220 = {
     id: 'g1-ppkn-1-aturan-rumah',
     mapel: 'pendidikan-pancasila',
     kelas: [1, 2],
-    judul: 'Aturan di Rumah, Bermain, dan Sikap Santun',
+    judul: 'Aturan di Rumah, Budaya 5S (Salim), dan Sikap Santun',
     durasiMenit: 6,
     babRef: { mapel: 'pendidikan-pancasila', index: 6 },
-    keywords: ['aturan rumah', 'aturan bermain', 'tertib', 'santun', 'pamit', 'antre', 'disiplin'],
+    keywords: ['aturan rumah', 'aturan bermain', 'budaya 5s', 'salim', 'sopan santun', 'pamit', 'antre', 'disiplin'],
     visual: {
       svg: svgGrid4B220('Empat Aturan Emas di Rumah dan Saat Bermain', [
-        { head: '1. PAMIT SEBELUM PERGI', line1: 'Ucapkan salam kepada ayah/ibu', line2: 'Orang tua tenang tahu tujuan kita', bg: '#e6f7f1', stroke: '#146c51', accent: '#146c51' },
+        { head: '1. PAMIT & SALIM', line1: 'Ucapkan salam & salim ke ayah/ibu', line2: 'Orang tua tenang tahu tujuan kita', bg: '#e6f7f1', stroke: '#146c51', accent: '#146c51' },
         { head: '2. RAPIKAN MAINAN', line1: 'Kembalikan ke kotak selesai main', line2: 'Rumah aman, tidak ada yang tersandung', bg: '#ece8ff', stroke: '#5840d6', accent: '#4b35c4' },
         { head: '3. BERMAIN BERGILIRAN', line1: 'Antre perosotan / ayunan dengan sabar', line2: 'Tidak berebut & tidak curang', bg: '#fff5d6', stroke: '#b07200', accent: '#b07200' },
         { head: '4. PATUHI JAM PULANG', line1: 'Pulang sebelum gelap / sesuai janji', line2: 'Cuci tangan & kaki setiba di rumah', bg: '#fdecec', stroke: '#c0392b', accent: '#c0392b' },
       ]),
-      caption: 'Aturan bukan untuk membatasi kesenangan, melainkan menjaga semua anak tetap aman dan gembira.',
-      alt: 'Empat kartu warna berisi aturan di rumah dan saat bermain: pamit, merapikan mainan, bermain bergiliran, dan patuh jam pulang',
+      caption: 'Aturan dan budaya 5S menjaga setiap anak tetap aman, ramah, dan disayang keluarga maupun teman.',
+      alt: 'Empat kartu warna berisi aturan di rumah dan saat bermain: pamit dan salim, merapikan mainan, bermain bergiliran, dan patuh jam pulang',
     },
     sections: [
       {
         id: 'konsep',
-        judul: 'Mengapa di Rumah dan di Tempat Bermain Ada Aturan?',
+        judul: 'Mengapa Aturan dan Budaya 5S Membuat Semua Nyaman?',
         isi: [
           'Bayangkan permainan petak umpet atau perosotan tanpa aturan sama sekali: semua anak saling dorong, ada yang terjatuh, dan permainan langsung bubar. Aturan adalah kesepakatan bersama yang menjaga rumah tetap rapi dan permainan tetap adil.',
-          'Mematuhi aturan di rumah—seperti bangun tepat waktu, merapikan sepatu di rak, dan meminta izin sebelum bermain—melatih kita tumbuh menjadi anak yang mandiri dan dipercaya.'
+          'Selain mematuhi aturan di rumah—seperti bangun tepat waktu, merapikan sepatu di rak, dan meminta izin sebelum bermain—anak Indonesia membiasakan budaya 5S: Senyum, Sapa, Salam, Sopan, dan Santun. Mulai dari salim mencium tangan orang tua saat pamit, menyapa guru dengan ramah, antre tertib, berbicara lembut, hingga mengucap terima kasih setiap selesai dibantu.',
+          "Bayangkan bermain sepak bola tanpa garis batas dan tanpa aturan—semua berebut bola sampai bertabrakan dan permainan tidak seru lagi! Aturan di rumah dan saat bermain justru dibuat supaya semua anggota keluarga merasa aman, barang mudah ditemukan kembali, dan permainan berlangsung adil."
         ],
         poin: [
-          'Aturan pagi: merapikan tempat tidur, mandi, sarapan, dan berpamitan sebelum berangkat sekolah.',
-          'Aturan bermain: bergiliran dengan sabar, menjaga keselamatan teman, tidak mengejek yang kalah.',
-          'Aturan sore/malam: pulang tepat waktu, membersihkan diri, belajar, lalu tidur tidak terlalu malam.'
+          'Budaya 5S & salim: berpamitan dan salim kepada orang tua, menyapa guru serta teman dengan senyum hangat, dan berbicara sopan.',
+          'Aturan bermain: mengantre dan bergiliran dengan sabar, menjaga keselamatan teman, serta tidak mengejek yang kalah.',
+          'Aturan pulang: kembali sesuai waktu janji, merapikan mainan, mencuci tangan dan kaki, lalu mengucapkan terima kasih saat dibantu.'
         ],
         tabel: {
-          headers: ['Tempat', 'Contoh Sikap Patuh Aturan', 'Manfaat Langsung'],
+          headers: ['Situasi', 'Contoh Sikap 5S & Patuh Aturan', 'Manfaat Langsung'],
           rows: [
-            ['Rumah', 'Menaruh sepatu di rak setelah pulang', 'Lantai bersih dan sepatu mudah dicari'],
-            ['Taman bermain', 'Mengantre giliran naik perosotan', 'Tidak ada teman yang terdorong/terjatuh'],
-            ['Meja makan', 'Berdoa & makan sambil duduk rapi', 'Makanan tidak tumpah dan suasana tenang'],
+            ['Berangkat / pulang', 'Salim ke orang tua & menaruh sepatu di rak', 'Orang tua tenang dan rumah tetap rapi'],
+            ['Bertemu guru & teman', 'Senyum, sapa ramah, dan ucapkan salam', 'Suasana sekolah akrab dan penuh hormat'],
+            ['Taman bermain', 'Mengantre giliran naik perosotan dengan sabar', 'Tidak ada teman yang terdorong atau terjatuh'],
+            ['Setelah dibantu', 'Berbicara lembut dan mengucap terima kasih', 'Teman dan keluarga merasa dihargai'],
           ],
         },
       },
@@ -4806,14 +4994,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Disiplin sejati berarti tetap menaati aturan meski sedang tidak diawasi.'],
         poin: [
           'Tetap mengembalikan mainan dan mematikan keran air walaupun ibu sedang di ruang lain.',
-          'Jika tidak sengaja melanggar aturan, akui dengan jujur dan segera perbaiki.'
+          'Jika tidak sengaja melanggar aturan, akui dengan jujur dan segera perbaiki.',
+          "Aturan rumah bukan untuk membatasi kebebasan anak, melainkan melatih disiplin, keselamatan, dan kepedulian kepada seluruh penghuni rumah."
         ],
       },
     ],
     ringkasCepat: [
       'Aturan di rumah dan saat bermain dibuat agar semua orang merasa aman, adil, dan nyaman.',
-      'Biasakan berpamitan, merapikan mainan sendiri, bergiliran tanpa curang, dan pulang tepat waktu.',
-      'Patuhi aturan dengan sadar walaupun tidak sedang diawasi orang dewasa.'
+      'Biasakan budaya 5S (Senyum, Sapa, Salam, Sopan, Santun) termasuk salim kepada orang tua dan guru.',
+      'Antre bergiliran tanpa curang, rapikan mainan sendiri, dan patuhi aturan meski tidak diawasi.',
+      "Aturan yang dipatuhi bersama menciptakan suasana rumah dan waktu bermain yang aman, tertib, dan menyenangkan."
     ],
   },
 
@@ -4862,13 +5052,23 @@ export const MODUL_PART_B_220 = {
         judul: 'Aku Istimewa, Temanku Juga Istimewa',
         isi: [
           'Coba lihat kotak pensil warna di mejamu: andaikan semua pensil warnanya cuma abu-abu, gambarmu tentu kurang ceria. Begitu juga teman-teman di kelas! Ada yang rambutnya ikal, ada yang berkacamata, ada yang jago berhitung, dan ada yang pandai bernyanyi.',
-          'Mengenal identitas diri (nama lengkap, nama panggilan, alamat, anggota keluarga, dan hobi) melatih kita percaya diri sekaligus menghargai keistimewaan orang lain.'
+          'Mengenal identitas diri (nama lengkap, nama panggilan, alamat, anggota keluarga, dan hobi) melatih kita percaya diri sekaligus menghargai keistimewaan orang lain.',
+          "Sama seperti sebuah orkestra yang merdu karena memadukan suara gitar, seruling, dan gendang yang berbeda, kelas kita menjadi hangat dan kuat karena setiap anak memiliki keunikan fisik, kegemaran, serta bakat yang saling melengkapi!"
         ],
         poin: [
           'Setiap anak memiliki kelebihan dan hal yang masih perlu dilatih — tidak ada yang lebih rendah.',
           'Perbedaan warna kulit, bentuk rambut, agama, bahasa ibu, dan hobi adalah anugerah Tuhan Yang Maha Esa.',
           'Teman yang saling menghargai dapat saling melengkapi dalam kerja kelompok.'
         ],
+        tabel: {
+          headers: ["Bentuk Perbedaan Teman", "Contoh di Kelas", "Sikap Menghargai yang Tepat"],
+          rows: [
+            ["Ciri fisik", "Tinggi–pendek, rambut lurus–keriting, warna kulit", "Tidak mengejek; berteman akrab tanpa membeda-bedakan"],
+            ["Kegemaran / Hobi", "Suka menggambar, membaca, sepak bola, atau menyanyi", "Saling mendukung dan bergantian memilih permainan bersama"],
+            ["Bakat & Kelebihan", "Cepat berhitung, rapi menulis, ramah menyapa", "Saling belajar dan bekerja sama dalam tugas kelompok"],
+            ["Suku & Bahasa Daerah", "Jawa, Sunda, Minang, Bugis, Papua, dan lainnya", "Menghormati logat serta memakai Bahasa Indonesia saat bersama"],
+          ],
+        },
       },
       {
         id: 'rumus',
@@ -4904,14 +5104,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Mengejek ciri fisik, logat daerah, atau pakaian teman bisa melukai hati dengan dalam.'],
         poin: [
           'Jika melihat teman diejek, hibur teman yang sedih dan beri tahu guru dengan tenang.',
-          'Banggalah pada keunikan dirimu tanpa perlu merendahkan orang lain.'
+          'Banggalah pada keunikan dirimu tanpa perlu merendahkan orang lain.',
+          "Menganggap hobi atau penampilan sendiri paling hebat lalu mengucilkan teman yang berbeda melanggar semangat persatuan dan menyakiti perasaan teman."
         ],
       },
     ],
     ringkasCepat: [
       'Setiap anak punya identitas, ciri fisik, dan kegemaran unik yang patut disyukuri.',
       'Menghargai perbedaan berarti tidak mengejek dan tetap berteman akrab dengan siapa saja.',
-      'Perbedaan bakat justru membuat kerja sama di kelas semakin lengkap dan seru.'
+      'Perbedaan bakat justru membuat kerja sama di kelas semakin lengkap dan seru.',
+      "Menghargai perbedaan fisik, hobi, dan bakat teman tanpa mengejek adalah wujud nyata kasih sayang dan kerukunan."
     ],
   },
 
@@ -4960,7 +5162,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Tiga Simbol Kebanggaan Negara Indonesia',
         isi: [
           'Setiap hari Senin di halaman sekolah, kita melihat Bendera Merah Putih dikibarkan sambil menyanyikan lagu "Indonesia Raya", dan di atas papan tulis kelas terpasang burung Garuda Pancasila. Ketiganya adalah simbol pemersatu seluruh rakyat Indonesia dari Sabang sampai Merauke.',
-          'Mengenal makna warna bendera dan lambang negara menumbuhkan rasa cinta tanah air sejak kelas 1 SD.'
+          'Mengenal makna warna bendera dan lambang negara menumbuhkan rasa cinta tanah air sejak kelas 1 SD.',
+          "Sesuai UU No. 24 Tahun 2009 tentang Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan, Garuda Pancasila berwarna kuning keemasan (melambangkan keagungan dan kejayaan) dengan kepala menoleh lurus ke kanan (kebajikan). Jumlah bulunya sengaja menyimpan tanggal kemerdekaan kita: 17 helai pada masing-masing sayap, 8 helai pada ekor, 19 helai pada pangkal ekor (bawah perisai), dan 45 helai di leher — jika digabung membentuk 17 Agustus 1945! Kedua kaki Garuda mencengkeram pita putih bertuliskan \"Bhinneka Tunggal Ika\" (dari Kitab Sutasoma karya Mpu Tantular) yang berarti berbeda-beda tetapi tetap satu jua."
         ],
         poin: [
           'Bendera negara: Sang Merah Putih — Merah melambangkan keberanian, Putih melambangkan kesucian dan ketulusan.',
@@ -4983,8 +5186,18 @@ export const MODUL_PART_B_220 = {
         isi: ['Ingat posisi warna bendera agar tidak pernah terbalik saat menggambar!'],
         poin: [
           'Atas = Merah (Berani) · Bawah = Putih (Suci).',
-          'Jumlah sila Pancasila ada 5, tersusun dari Bintang (1), Rantai (2), Beringin (3), Banteng (4), sampai Padi dan Kapas (5).'
+          'Jumlah sila Pancasila ada 5, tersusun dari Bintang (1), Rantai (2), Beringin (3), Banteng (4), sampai Padi dan Kapas (5).',
+          "Perhatikan perisai di dada Garuda: terdapat 5 lambang sila Pancasila — Bintang (Sila 1: Ketuhanan), Rantai Emas bermata persegi & bulat (Sila 2: Kemanusiaan), Pohon Beringin berakar gantung (Sila 3: Persatuan), Kepala Banteng (Sila 4: Musyawarah/Kerakyatan), serta Padi dan Kapas (Sila 5: Pangan & Sandang untuk Keadilan Sosial)."
         ],
+        tabel: {
+          headers: ["Bagian Garuda / Perisai", "Detail Resmi (UU No. 24 Tahun 2009)", "Makna Sederhana untuk Anak"],
+          rows: [
+            ["Bulu Sayap & Ekor", "17 helai tiap sayap · 8 helai ekor", "Tanggal 17 dan Bulan 8 (Agustus)"],
+            ["Bulu Pangkal Ekor & Leher", "19 helai pangkal ekor · 45 helai leher", "Tahun 1945 → 17 Agustus 1945"],
+            ["Pita \"Bhinneka Tunggal Ika\"", "Dicengkeram kedua kaki Garuda", "Berbeda-beda suku/agama tetapi tetap satu jua"],
+            ["5 Lambang Perisai", "Bintang · Rantai · Beringin · Banteng · Padi & Kapas", "Pedoman 5 sila Pancasila dalam satu kesatuan"],
+          ],
+        },
         rumus: [
           { label: 'Bendera Indonesia', teks: 'MERAH (Atas = Berani)  /  PUTIH (Bawah = Suci)' },
         ],
@@ -4997,9 +5210,10 @@ export const MODUL_PART_B_220 = {
         contohAnalog: {
           tanya: 'Ketika Bendera Merah Putih sedang dikibarkan dan lagu "Indonesia Raya" dinyanyikan, teman di sebelahmu mengajak bercanda. Apa yang seharusnya kamu lakukan?',
           langkah: [
-            'Ingat bahwa pengibaran bendera adalah momen khidmat menghormati jasa pahlawan dan negara.',
-            'Jangan ikut tertawa atau mengobrol.',
-            'Tetap berdiri tegak, memberi hormat dengan tenang, dan memberi isyarat sopan agar berbicara setelah upacara usai.'
+            "Ingat bahwa bendera Sang Merah Putih, lambang Garuda Pancasila, dan lagu \"Indonesia Raya\" adalah simbol resmi negara yang dilindungi UU No. 24 Tahun 2009.",
+            "Saat pengibaran bendera berlangsung, jangan ikut tertawa, berbicara, atau bermain-main dengan teman.",
+            "Tetap berdiri tegak, pandangan ke bendera, dan memberi hormat dengan khidmat sampai lagu selesai.",
+            "Setelah barisan dibubarkan, baru ingatkan teman dengan kata-kata sopan agar tetap tertib di upacara berikutnya."
           ],
           hasil: 'Tetap berdiri tegak memberi hormat dengan khidmat dan mengingatkan teman secara tenang setelah upacara selesai.',
         },
@@ -5010,14 +5224,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Perhatikan warna bagian atas dan bawah saat mewarnai bendera di buku gambar.'],
         poin: [
           'Bendera Indonesia selalu MERAH di atas dan PUTIH di bawah (jika putih di atas dan merah di bawah, itu bendera Polandia!).',
-          'Pencipta lagu "Indonesia Raya" adalah W. R. Supratman (bukan pencipta lagu anak lainnya).'
+          'Pencipta lagu "Indonesia Raya" adalah W. R. Supratman (bukan pencipta lagu anak lainnya).',
+          "Jangan tertukar jumlah bulu Garuda: 17 pada tiap sayap, 8 pada ekor, 19 pada pangkal ekor (bawah perisai), dan 45 pada leher (17–8–1945)."
         ],
       },
     ],
     ringkasCepat: [
       'Bendera negara kita adalah Sang Merah Putih: Merah (atas) = berani, Putih (bawah) = suci.',
       'Lambang negara kita adalah Garuda Pancasila dengan pita "Bhinneka Tunggal Ika".',
-      'Lagu kebangsaan "Indonesia Raya" diciptakan oleh W. R. Supratman dan dinyanyikan dengan sikap tegak khidmat.'
+      'Lagu kebangsaan "Indonesia Raya" diciptakan oleh W. R. Supratman dan dinyanyikan dengan sikap tegak khidmat.',
+      "Sesuai UU No. 24 Tahun 2009, jumlah bulu Garuda (17 sayap, 8 ekor, 19 pangkal ekor, 45 leher) melambangkan 17 Agustus 1945, dan perisainya memuat 5 lambang sila Pancasila."
     ],
   },
 
@@ -5048,7 +5264,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Tata Tertib Sekolah dan Tanggung Jawab Piket Kelas',
         isi: [
           'Sekolah adalah rumah kedua tempat puluhan hingga ratusan anak belajar bersama setiap hari. Tanpa tata tertib sekolah—seperti jadwal masuk, aturan seragam, jadwal piket, dan aturan tenang di perpustakaan—suasana belajar akan gaduh dan kotor.',
-          'Jadwal piket kelas melatih kita membagi tugas secara adil: ada yang menyapu lantai, menghapus papan tulis, merapikan buku sudut baca, dan mengosongkan tempat sampah.'
+          'Jadwal piket kelas melatih kita membagi tugas secara adil: ada yang menyapu lantai, menghapus papan tulis, merapikan buku sudut baca, dan mengosongkan tempat sampah.',
+          "Bayangkan sekolah seperti rumah kedua yang dihuni ratusan siswa dan guru. Jika setiap anak membuang satu bungkus jajanan sembarangan saja, halaman langsung penuh ratusan sampah! Sebaliknya, jika semua anak tertib antre, memakai seragam rapi, dan melaksanakan piket, belajar jadi nyaman dan sehat."
         ],
         poin: [
           'Datang tepat waktu sebelum bel masuk berbunyi agar tidak mengganggu pelajaran yang sudah dimulai.',
@@ -5098,14 +5315,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Menjaga kelas tetap bersih adalah kewajiban semua siswa, guru, dan warga sekolah.'],
         poin: [
           'Membuang bungkus jajanan ke laci meja membuat kelas bau dan mengundang serangga.',
-          'Jika melihat sampah jatuh di lorong, langsung pungut dan masukkan ke tempat sampah terdekat.'
+          'Jika melihat sampah jatuh di lorong, langsung pungut dan masukkan ke tempat sampah terdekat.',
+          "Tata tertib sekolah berlaku di SEMUA area sekolah—termasuk perpustakaan (tenang), kantin (antre rapi), dan toilet (siram bersih setelah digunakan), bukan hanya di dalam ruang kelas!"
         ],
       },
     ],
     ringkasCepat: [
       'Tata tertib sekolah meliputi datang tepat waktu, berseragam rapi, menjaga ketenangan belajar, dan merawat fasilitas.',
       'Piket kelas dijalankan bersama secara adil agar kelas selalu bersih dan sehat.',
-      'Kebersihan sekolah adalah tanggung jawab seluruh warga sekolah.'
+      'Kebersihan sekolah adalah tanggung jawab seluruh warga sekolah.',
+      "Mematuhi tata tertib kelas, kantin, perpustakaan, dan jadwal piket melatih tanggung jawab sejak dini."
     ],
   },
 
@@ -5154,13 +5373,22 @@ export const MODUL_PART_B_220 = {
         judul: 'Makna Hidup Rukun di Keluarga, Sekolah, dan Lingkungan Tetangga',
         isi: [
           'Hidup rukun berarti hidup berdampingan dengan damai, saling menyayangi, mau berbagi, dan tidak mudah bertengkar. Ketika suasana rukun terjaga, kerja sama di rumah maupun di lingkungan sekitar berjalan penuh senyum.',
-          'Anak kelas 2 SD sudah bisa membantu banyak hal sesuai kemampuannya: membantu ibu melipat handuk, menyiram tanaman bersama ayah, berbagi mainan dengan adik, dan menyapa tetangga dengan ramah.'
+          'Anak kelas 2 SD sudah bisa membantu banyak hal sesuai kemampuannya: membantu ibu melipat handuk, menyiram tanaman bersama ayah, berbagi mainan dengan adik, dan menyapa tetangga dengan ramah.',
+          "Cobalah mematahkan sebatang lidi—sangat mudah patah! Sekarang gabungkan seratus lidi menjadi sapu lidi yang diikat kuat—sangat kokoh dan sanggup menyapu halaman luas dengan cepat. Itulah gambaran nyata kekuatan hidup rukun dan kerja sama!"
         ],
         poin: [
           'Rukun di rumah: menyayangi adik, menghormati kakak dan orang tua, membantu pekerjaan ringan.',
           'Rukun di sekolah: meminjamkan alat tulis jika teman lupa membawa, bekerja sama saat tugas kelompok.',
           'Rukun di masyarakat: ikut membersihkan halaman sekitar rumah, menyapa tetangga, tidak membuat keributan di jam istirahat warga.'
         ],
+        tabel: {
+          headers: ["Lingkungan", "Contoh Hidup Rukun & Kerja Sama", "Manfaat yang Dirasakan"],
+          rows: [
+            ["Keluarga (Rumah)", "Membantu menyapu, merapikan meja makan, berbagi mainan dengan adik", "Pekerjaan cepat selesai dan suasana rumah hangat"],
+            ["Sekolah", "Piket membersihkan kelas, diskusi kelompok adil, menolong teman jatuh", "Kelas bersih, belajar kompak, punya banyak sahabat"],
+            ["Tetangga / Masyarakat", "Kerja bakti membersihkan selokan, menjenguk tetangga sakit", "Lingkungan sehat, bebas banjir, warga saling menjaga"],
+          ],
+        },
       },
       {
         id: 'rumus',
@@ -5195,14 +5423,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Soal ujian PPKn sering menguji apakah siswa bisa membedakan kerja sama terpuji dan kecurangan.'],
         poin: [
           'Memberi contekan saat ulangan BUKAN sikap tolong-menolong maupun kerja sama, melainkan perbuatan tidak jujur.',
-          'Cara menolong teman yang kesulitan belajar adalah belajar bersama SEBELUM ulangan tiba.'
+          'Cara menolong teman yang kesulitan belajar adalah belajar bersama SEBELUM ulangan tiba.',
+          "Membiarkan satu teman mengerjakan seluruh tugas kelompok sementara anggota lain hanya mengobrol BUKAN kerja sama yang adil—setiap anggota wajib mengambil bagian tugas!"
         ],
       },
     ],
     ringkasCepat: [
       'Hidup rukun berarti hidup damai, saling menyayangi, berbagi, dan menghormati sesama.',
       'Kerja sama membuat pekerjaan berat menjadi ringan, cepat selesai, dan mempererat persatuan.',
-      'Kerja sama hanya dilakukan dalam kebaikan—menyontek saat ulangan bukan kerja sama.'
+      'Kerja sama hanya dilakukan dalam kebaikan—menyontek saat ulangan bukan kerja sama.',
+      "Kerja sama seperti sapu lidi yang terikat kuat: pekerjaan berat terasa ringan, cepat selesai, dan mempererat persahabatan."
     ],
   },
 
@@ -5226,7 +5456,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Makna Tersembunyi pada Perisai dan Jumlah Bulu Garuda',
         isi: [
           'Garuda Pancasila dirancang bukan sekadar hiasan dinding, melainkan buku sejarah dan pedoman nilai bangsa yang diringkas dalam satu lambang! Di dada burung Garuda tergantung perisai yang melambangkan perjuangan dan perlindungan diri untuk mencapai tujuan bangsa.',
-          'Garis hitam tebal melintang di tengah perisai melambangkan garis Khatulistiwa yang melintasi Kepulauan Indonesia, sedangkan jumlah helai bulunya mengabadikan tanggal Proklamasi Kemerdekaan Indonesia: 17 Agustus 1945.'
+          'Garis hitam tebal melintang di tengah perisai melambangkan garis Khatulistiwa yang melintasi Kepulauan Indonesia, sedangkan jumlah helai bulunya mengabadikan tanggal Proklamasi Kemerdekaan Indonesia: 17 Agustus 1945.',
+          "Ketentuan resmi Lambang Negara diatur dalam UU No. 24 Tahun 2009 tentang Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan (Bab V Pasal 46–57). Burung Garuda berwarna kuning keemasan melambangkan keagungan dan kejayaan bangsa, kepalanya menoleh lurus ke kanan melambangkan kebajikan, dan kedua kakinya mencengkeram erat pita putih bertuliskan semboyan \"Bhinneka Tunggal Ika\" (kutipan Kitab Sutasoma karya Mpu Tantular) yang bermakna berbeda-beda tetapi tetap satu jua."
         ],
         poin: [
           'Sila 1 — Bintang Emas berlatar hitam: cahaya kerohanian dari Tuhan Yang Maha Esa bagi seluruh manusia.',
@@ -5250,8 +5481,19 @@ export const MODUL_PART_B_220 = {
         judul: 'Trik Cepat Mengingat Urutan 5 Simbol Tanpa Tertukar',
         isi: ['Hafalkan jembatan keledai singkat 5 kata berurutan dari Sila 1 sampai Sila 5!'],
         poin: [
-          '1. Bin-tang (Tuhan di langit) · 2. Ran-tai (manusia saling bergandengan) · 3. Be-ri-ngin (pohon pemersatu) · 4. Ban-teng (kumpul bermusyawarah) · 5. Pa-di & Ka-pas (makan & pakaian adil makmur).'
+          '1. Bin-tang (Tuhan di langit) · 2. Ran-tai (manusia saling bergandengan) · 3. Be-ri-ngin (pohon pemersatu) · 4. Ban-teng (kumpul bermusyawarah) · 5. Pa-di & Ka-pas (makan & pakaian adil makmur).',
+          "Selain urutan simbolnya, perhatikan pula warna dasar 5 ruang perisai sesuai UU No. 24 Tahun 2009: ruang tengah Bintang berlatar HITAM (warna alam/keabadian), Rantai & Kepala Banteng berlatar MERAH (keberanian), sedangkan Pohon Beringin & Padi–Kapas berlatar PUTIH (kesucian dan kebenaran)."
         ],
+        tabel: {
+          headers: ["Sila", "Lambang Perisai & Warna Latar", "Makna Filosofis (UU No. 24 Tahun 2009)"],
+          rows: [
+            ["Sila 1", "Bintang bersudut lima (emas, latar hitam)", "Cahaya kerohanian dari Tuhan Yang Maha Esa bagi seluruh rakyat"],
+            ["Sila 2", "Rantai emas (persegi & bulat, latar merah)", "Mata persegi (laki-laki) & bulat (perempuan) saling terkait erat dalam kemanusiaan"],
+            ["Sila 3", "Pohon Beringin berakar gantung (latar putih)", "Tempat berteduh seluruh bangsa Indonesia dengan keragaman suku & budaya yang menyatu"],
+            ["Sila 4", "Kepala Banteng (hitam, latar merah)", "Hewan sosial yang suka berkumpul — melambangkan musyawarah untuk mufakat"],
+            ["Sila 5", "Padi dan Kapas (latar putih)", "Pangan (padi) dan sandang (kapas) sebagai syarat utama keadilan & kemakmuran bersama"],
+          ],
+        },
         rumus: [
           { label: 'Bulu Proklamasi', teks: 'Sayap 17 · Ekor 8 · Pangkal Ekor 19 · Leher 45 → 17–08–1945' },
         ],
@@ -5264,9 +5506,10 @@ export const MODUL_PART_B_220 = {
         contohAnalog: {
           tanya: 'Mengapa simbol Rantai Emas pada Sila ke-2 Pancasila tersusun dari mata rantai berbentuk persegi dan lingkaran yang saling menyambung tidak terputus?',
           langkah: [
-            'Mata rantai berbentuk persegi melambangkan laki-laki, sedangkan mata rantai berbentuk lingkaran melambangkan perempuan.',
-            'Keduanya saling berkait erat tanpa putus melambangkan manusia yang saling membutuhkan dan harus saling membantu.',
-            'Kesatuan itu mencerminkan nilai "Kemanusiaan yang adil dan beradab".'
+            "Identifikasi dua bentuk mata rantai emas pada perisai Sila ke-2 sesuai UU No. 24 Tahun 2009: persegi dan lingkaran.",
+            "Mata rantai berbentuk persegi melambangkan laki-laki, sedangkan mata rantai berbentuk lingkaran melambangkan perempuan.",
+            "Keduanya dirangkai berselang-seling tanpa putus membentuk lingkaran tertutup sebagai simbol bahwa manusia saling membutuhkan, setara, dan harus tolong-menolong.",
+            "Simpulkan nilainya: kesatuan tersebut mencerminkan Sila ke-2, \"Kemanusiaan yang adil dan beradab\"."
           ],
           hasil: 'Melambangkan laki-laki (persegi) dan perempuan (lingkaran) yang saling membutuhkan serta bersatu dalam kemanusiaan yang adil dan beradab.',
         },
@@ -5277,14 +5520,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Periksa dua bagian ini dengan cermat!'],
         poin: [
           'Kepala burung Garuda menoleh ke KANAN (dari sudut pandang burung Garuda itu sendiri, yaitu ke kiri kita saat melihat gambar), melambangkan kebajikan dan kebenaran.',
-          'Jangan tertukar jumlah bulu pangkal ekor (19) dengan bulu leher (45)!'
+          'Jangan tertukar jumlah bulu pangkal ekor (19) dengan bulu leher (45)!',
+          "Semboyan pada pita putih yang dicengkeram Garuda adalah \"Bhinneka Tunggal Ika\" (bukan \"Tut Wuri Handayani\", yang merupakan semboyan pendidikan), dan dasar hukum resminya adalah UU No. 24 Tahun 2009."
         ],
       },
     ],
     ringkasCepat: [
       'Lima simbol perisai: 1 Bintang, 2 Rantai, 3 Pohon Beringin, 4 Kepala Banteng, 5 Padi dan Kapas.',
       'Jumlah bulu Garuda melambangkan 17–8–1945 (sayap 17, ekor 8, pangkal ekor 19, leher 45).',
-      'Garis hitam tebal di tengah perisai melambangkan garis Khatulistiwa.'
+      'Garis hitam tebal di tengah perisai melambangkan garis Khatulistiwa.',
+      "Sesuai UU No. 24 Tahun 2009, warna emas Garuda melambangkan keagungan, kepala menoleh ke kanan melambangkan kebajikan, dan pita \"Bhinneka Tunggal Ika\" berarti berbeda-beda tetapi tetap satu jua."
     ],
   },
 
@@ -5316,7 +5561,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Menghidupkan Kelima Sila di Rumah, Sekolah, dan Masyarakat',
         isi: [
           'Pancasila bukan hanya untuk dihafal saat upacara bendera, melainkan pedoman sikap nyata setiap hari. Satu tindakan kecil—seperti memberi kesempatan teman beribadah, menjenguk teman sakit, atau menabung uang saku—sudah merupakan pengamalan Pancasila!',
-          'Agar tidak pernah tertukar antara Sila 2 dan Sila 5 (yang paling sering membingungkan), kenali kata kunci inti tiap sila pada tabel di bawah ini.'
+          'Agar tidak pernah tertukar antara Sila 2 dan Sila 5 (yang paling sering membingungkan), kenali kata kunci inti tiap sila pada tabel di bawah ini.',
+          "Bayangkan kelima sila Pancasila seperti lima jari tangan yang bekerja bersama: ibu jari hingga kelingking saling menopang saat kamu memegang pensil. Di kehidupan nyata, setiap lambang perisai Garuda mengingatkan aksi konkretnya — Bintang (ibadah & toleransi agama), Rantai (empati sesama), Beringin (persatuan bangsa), Banteng (musyawarah), serta Padi & Kapas (adil & hidup hemat)."
         ],
         poin: [
           'Sila 1 (Ketuhanan): rajin beribadah, berdoa sebelum belajar, toleransi antarumat beragama, tidak mengganggu ibadah teman.',
@@ -5356,9 +5602,10 @@ export const MODUL_PART_B_220 = {
         contohAnalog: {
           tanya: 'Farhan selalu menyisihkan sebagian uang jajannya ke celengan dan menghindari gaya hidup boros. Sikap Farhan mencerminkan pengamalan sila ke berapa?',
           langkah: [
-            'Temukan tindakan intinya: gemar menabung dan hidup hemat (tidak bergaya hidup mewah/boros).',
-            'Cocokkan dengan butir pengamalan: hidup sederhana, hemat, dan tidak boros adalah butir khas Sila ke-5 ("Keadilan sosial bagi seluruh rakyat Indonesia").',
-            'Pastikan bukan ibadah (1), empati darurat (2), persatuan bangsa (3), atau rapat (4).'
+            "Cermati tindakan utama Farhan dalam cerita: rutin menyisihkan uang jajan untuk ditabung dan menjauhi gaya hidup boros.",
+            "Ingat lambang Sila ke-5 (Padi dan Kapas — kemakmuran & keadilan sosial) yang mengajarkan sikap adil, kerja keras, hemat, dan tidak bergaya hidup mewah.",
+            "Uji perbandingan dengan sila lain: kasus ini tidak berfokus pada ibadah (Sila 1), menolong musibah (Sila 2), persatuan suku (Sila 3), maupun rapat bersama (Sila 4).",
+            "Kunci jawaban: perilaku hemat dan suka menabung adalah pengamalan Sila ke-5."
           ],
           hasil: 'Sila ke-5 (Keadilan sosial bagi seluruh rakyat Indonesia).',
         },
@@ -5369,14 +5616,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Perhatikan jenis perbedaan yang diceritakan dalam soal!'],
         poin: [
           'Menghargai teman berbeda AGAMA / cara beribadah → fokus SILA KE-1.',
-          'Menghargai teman berbeda SUKU / BAHASA DAERAH demi menjaga keutuhan bangsa → fokus SILA KE-3.'
+          'Menghargai teman berbeda SUKU / BAHASA DAERAH demi menjaga keutuhan bangsa → fokus SILA KE-3.',
+          "Mengikuti musyawarah pemilihan ketua kelas dengan tertib dan menerima hasilnya meski calon pilihanmu kalah termasuk pengamalan SILA KE-4 (lambang Kepala Banteng), bukan Sila ke-5."
         ],
       },
     ],
     ringkasCepat: [
       'Sila 1 = ibadah & toleransi agama; Sila 2 = empati, santun & kemanusiaan; Sila 3 = persatuan & cinta tanah air.',
       'Sila 4 = musyawarah & menghargai pendapat; Sila 5 = adil, hemat, menabung & menghargai hasil karya.',
-      'Baca kata kunci utama cerita untuk membedakan Sila 1 vs 3 dan Sila 2 vs 5.'
+      'Baca kata kunci utama cerita untuk membedakan Sila 1 vs 3 dan Sila 2 vs 5.',
+      "Setiap sila terhubung langsung ke lambang perisainya: Bintang (1), Rantai (2), Beringin (3), Banteng (4), dan Padi–Kapas (5)."
     ],
   },
 
@@ -5407,7 +5656,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Apa Itu Hak, Kewajiban, dan Tanggung Jawab?',
         isi: [
           'Hak adalah segala sesuatu yang pantas dan seharusnya kita terima (misalnya mendapatkan kasih sayang orang tua, memperoleh pelajaran dari guru, dan bermain di lingkungan bersih). Kewajiban adalah segala sesuatu yang wajib kita laksanakan dengan penuh kesadaran.',
-          'Tanggung jawab adalah kesadaran diri untuk menuntaskan kewajiban serta siap menanggung akibat dari pilihan kita. Bayangkan jika semua orang menuntut hak kelas bersih tetapi tidak ada satu pun yang mau piket—tentu kelas tetap kotor!'
+          'Tanggung jawab adalah kesadaran diri untuk menuntaskan kewajiban serta siap menanggung akibat dari pilihan kita. Bayangkan jika semua orang menuntut hak kelas bersih tetapi tidak ada satu pun yang mau piket—tentu kelas tetap kotor!',
+          "Bayangkan hak dan kewajiban seperti dua sisi sekeping uang logam yang tidak bisa dipisahkan: sebelum menikmati hak mendapatkan ruangan kelas yang bersih dan listrik yang terang, kita wajib menjalankan kewajiban menjaga kebersihan serta mematikan lampu ketika ruangan kosong."
         ],
         poin: [
           'Di rumah — Hak: mendapat makanan bergizi, tempat tinggal aman, waktu belajar & istirahat. Kewajiban: menghormati orang tua, membantu pekerjaan ringan, merapikan kamar.',
@@ -5456,14 +5706,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Gunakan uji kata kerja sederhana: "menerima/mendapatkan" vs "melaksanakan/menjaga".'],
         poin: [
           'Jika frasanya "mendapatkan nilai", "memperoleh perlindungan", "menggunakan fasilitas" → HAK.',
-          'Jika frasanya "mematuhi", "menjaga", "melaksanakan", "menghormati" → KEWAJIBAN.'
+          'Jika frasanya "mematuhi", "menjaga", "melaksanakan", "menghormati" → KEWAJIBAN.',
+          "Jangan menuntut hak secara berlebihan sambil mengabaikan kewajiban! Urutan bijak warga negara yang baik adalah menunaikan kewajiban terlebih dahulu lalu menerima hak dengan penuh tanggung jawab."
         ],
       },
     ],
     ringkasCepat: [
       'Hak adalah sesuatu yang pantas diterima; kewajiban adalah tugas yang wajib dijalankan.',
       'Laksanakan kewajiban dengan penuh tanggung jawab terlebih dahulu agar hak terwujud seimbang.',
-      'Pelaksanaan hak pribadi dibatasi oleh kewajiban menghormati hak orang lain.'
+      'Pelaksanaan hak pribadi dibatasi oleh kewajiban menghormati hak orang lain.',
+      "Keseimbangan hak dan kewajiban di rumah, sekolah, dan masyarakat menciptakan ketertiban, keadilan, dan kenyamanan bersama."
     ],
   },
 
@@ -5491,7 +5743,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Mengapa Masyarakat Membutuhkan Empat Norma Sekaligus?',
         isi: [
           'Norma adalah aturan atau kaidah hidup yang menjadi pedoman tingkah laku manusia dalam bermasyarakat agar tercipta ketertiban dan rasa aman. Indonesia mengenal empat jenis norma yang saling menguatkan: Agama, Kesusilaan, Kesopanan, dan Hukum.',
-          'Keempatnya memiliki ciri unik yang sangat mudah dibedakan dari SUMBER pembuatnya dan SANKSI yang diterima pelanggarnya.'
+          'Keempatnya memiliki ciri unik yang sangat mudah dibedakan dari SUMBER pembuatnya dan SANKSI yang diterima pelanggarnya.',
+          "Bayangkan persimpangan jalan raya yang ramai tanpa lampu lalu lintas dan tanpa rambu—semua kendaraan akan saling serobot hingga macet dan kecelakaan! Empat norma (Agama, Kesusilaan, Kesopanan, dan Hukum) hadir seperti rambu pengatur kehidupan agar manusia saling menghormati."
         ],
         poin: [
           'Norma Agama: berasal dari Tuhan Yang Maha Esa (beribadah, berbuat baik, dilarang mencuri) → sanksi berupa dosa.',
@@ -5542,14 +5795,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Contohnya, mencuri melanggar Norma Agama (dosa), Norma Kesusilaan (hati nurani), sekaligus Norma Hukum (dipenjara).'],
         poin: [
           'Jika soal menanyakan norma yang memiliki sanksi paling TEGAS dan MEMAKSA secara nyata oleh negara, jawabannya selalu NORMA HUKUM.',
-          'Norma kesopanan bisa sedikit berbeda antar daerah/budaya, sedangkan norma kesusilaan bersifat universal.'
+          'Norma kesopanan bisa sedikit berbeda antar daerah/budaya, sedangkan norma kesusilaan bersifat universal.',
+          "Norma Kesusilaan bersumber dari hati nurani (sanksinya rasa bersalah/menyesal meski tak dilihat orang lain), sedangkan Norma Kesopanan bersumber dari tata pergaulan masyarakat (sanksinya teguran atau cemoohan)."
         ],
       },
     ],
     ringkasCepat: [
       'Empat norma: Agama (Tuhan → dosa), Kesusilaan (hati nurani → menyesal), Kesopanan (pergaulan → teguran/malu), Hukum (negara → denda/penjara).',
       'Norma Hukum adalah satu-satunya norma tertulis negara dengan sanksi tegas dan memaksa.',
-      'Bedakan Kesusilaan (kejujuran batin) dengan Kesopanan (tata krama pergaulan).'
+      'Bedakan Kesusilaan (kejujuran batin) dengan Kesopanan (tata krama pergaulan).',
+      "Empat norma saling melengkapi: Agama (Tuhan), Kesusilaan (hati nurani), Kesopanan (pergaulan), dan Hukum (negara, sanksi tegas memaksa)."
     ],
   },
 
@@ -5581,7 +5836,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Makna Bhinneka Tunggal Ika dan Toleransi yang Benar',
         isi: [
           'Indonesia adalah negara kepulauan dengan ribuan pulau, ratusan suku bangsa dan bahasa daerah, serta enam agama yang diakui secara resmi. Semboyan "Bhinneka Tunggal Ika" (berbeda-beda tetapi tetap satu jua) yang dikutip dari Kitab Sutasoma karya Mpu Tantular mengingatkan kita bahwa perbedaan bukan alasan untuk terpecah belah.',
-          'Toleransi adalah sikap saling menghormati, menghargai, dan memberi ruang bagi orang lain yang berbeda keyakinan, suku, maupun pendapat agar semua bisa hidup rukun berdampingan.'
+          'Toleransi adalah sikap saling menghormati, menghargai, dan memberi ruang bagi orang lain yang berbeda keyakinan, suku, maupun pendapat agar semua bisa hidup rukun berdampingan.',
+          "Semboyan \"Bhinneka Tunggal Ika\" tercantum resmi pada pita putih Lambang Negara Garuda Pancasila (diatur dalam UU No. 24 Tahun 2009) dan berasal dari Kitab Sutasoma karya Mpu Tantular pada masa Kerajaan Majapahit. Artinya \"Berbeda-beda tetapi tetap satu jua\"—ibarat taman bunga yang indah justru karena bermekaran mawar, melati, dan anggrek beraneka warna dalam satu halaman."
         ],
         poin: [
           'Enam agama resmi di Indonesia: Islam, Kristen Protestan, Katolik, Hindu, Buddha, dan Konghucu.',
@@ -5632,14 +5888,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Pahami batas toleransi yang sehat dan saling menghormati.'],
         poin: [
           'Toleransi berarti menghormati hak orang lain beribadah dan menjaga kerukunan sosial, BUKAN memaksa orang lain mengikuti ibadah agama yang berbeda.',
-          'Jangan tertukar pengarang Kitab Sutasoma (Mpu Tantular) dengan Kitab Negarakertagama (Mpu Prapanca).'
+          'Jangan tertukar pengarang Kitab Sutasoma (Mpu Tantular) dengan Kitab Negarakertagama (Mpu Prapanca).',
+          "Menghindari sikap etnosentrisme (menganggap suku atau budaya sendiri paling unggul lalu merendahkan budaya daerah lain) merupakan kunci utama menjaga persatuan Indonesia."
         ],
       },
     ],
     ringkasCepat: [
       'Bhinneka Tunggal Ika berarti "berbeda-beda tetapi tetap satu jua", berasal dari Kitab Sutasoma karya Mpu Tantular.',
       'Toleransi diwujudkan lewat saling menghormati ibadah, menolak diskriminasi, dan menghindari sikap merasa paling unggul.',
-      'Bahasa Indonesia berfungsi sebagai bahasa pemersatu antarsuku di Nusantara.'
+      'Bahasa Indonesia berfungsi sebagai bahasa pemersatu antarsuku di Nusantara.',
+      "Semboyan Bhinneka Tunggal Ika dari Kitab Sutasoma (Mpu Tantular) terukir pada pita Garuda Pancasila sesuai UU No. 24 Tahun 2009."
     ],
   },
 
@@ -5663,7 +5921,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Mengapa Budaya Setiap Daerah di Nusantara Begitu Unik?',
         isi: [
           'Kondisi geografis Indonesia yang terdiri atas pegunungan dingin, pantai, hutan hujan, dan ribuan pulau melahirkan kekayaan budaya luar biasa. Lihat contohnya pada gambar di atas: Honai di pegunungan Papua dibuat bundar dan beratap jerami tebal agar menyimpan hangat di suhu dingin, sedangkan Rumah Betang di Kalimantan berbentuk panggung tinggi untuk menghindari banjir sungai.',
-          'Mengenal rumah adat, tarian, alat musik, dan lagu daerah membuat kita bangga sekaligus ikut melestarikan warisan leluhur Nusantara.'
+          'Mengenal rumah adat, tarian, alat musik, dan lagu daerah membuat kita bangga sekaligus ikut melestarikan warisan leluhur Nusantara.',
+          "Bayangkan perjalanan dari ujung barat Aceh hingga ujung timur Papua: setiap provinsi memiliki rumah adat yang pintar beradaptasi dengan alamnya (rumah panggung tahan banjir/gempa, Honai bundar menahan dingin pegunungan Papua), makanan khas, alat musik, dan tarian yang memperkaya identitas bangsa."
         ],
         poin: [
           'Sumatera: Rumah Gadang (Sumbar), Tari Saman (Aceh), Tari Piring (Sumbar), alat musik Gordang/Saluang.',
@@ -5716,14 +5975,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Hati-hati pada dua pasang daerah berdekatan berikut.'],
         poin: [
           'Angklung berasal dari Jawa Barat (Sunda), sedangkan Gamelan berkembang kuat di Jawa Tengah, DIY, Jawa Timur, dan Bali.',
-          'Rumah Gadang (atap tanduk kerbau, Sumatera Barat) ≠ Tongkonan (atap perahu, Toraja, Sulawesi Selatan).'
+          'Rumah Gadang (atap tanduk kerbau, Sumatera Barat) ≠ Tongkonan (atap perahu, Toraja, Sulawesi Selatan).',
+          "Jangan mencampuradukkan asal daerah budaya terkenal: Tari Kecak & Pendet dari Bali, Tari Saman dari Aceh, Tari Piring dari Sumatera Barat, dan Wayang Kulit berkembang kuat di Jawa."
         ],
       },
     ],
     ringkasCepat: [
       'Keragaman rumah adat, tari, alat musik, dan lagu daerah dipengaruhi oleh alam dan sejarah tiap wilayah.',
       'Pasangan wajib hafal: Gadang (Sumbar), Joglo (Jateng), Betang (Kalteng), Tongkonan (Sulsel), Honai (Papua), Angklung (Jabar), Sasando (NTT), Tifa (Papua).',
-      'Cobalah fitur "Buka di Lab" untuk menjelajahi peta budaya Nusantara secara interaktif!'
+      'Cobalah fitur "Buka di Lab" untuk menjelajahi peta budaya Nusantara secara interaktif!',
+      "Lestarikan budaya daerah dengan mempelajarinya, bangga memakai produk lokal, dan saling menghormati adat istiadat suku lain."
     ],
   },
 
@@ -5756,7 +6017,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Musyawarah untuk Mufakat: Cara Bijak Memutuskan Urusan Bersama',
         isi: [
           'Ketika satu kelas ingin memilih ketua kelas, menentukan warna cat mading, atau memilih tujuan kunjungan belajar, setiap anak pasti punya usul yang berbeda. Musyawarah adalah pembahasan bersama untuk menyatukan pendapat demi mencapai kesepakatan (mufakat) yang terbaik bagi kepentingan bersama.',
-          'Jika setelah berdiskusi panjang mufakat tetap belum tercapai, barulah diambil pemungutan suara terbanyak (voting) secara jujur dan adil.'
+          'Jika setelah berdiskusi panjang mufakat tetap belum tercapai, barulah diambil pemungutan suara terbanyak (voting) secara jujur dan adil.',
+          "Saat sekelompok teman ingin memilih tujuan karya wisata, ada yang ingin ke museum dan ada yang ingin ke kebun raya. Jika semua hanya berteriak memaksakan keinginan, rencana gagal total! Musyawarah—cerminan Sila ke-4 Pancasila—mengajak semua duduk tenang, mendengarkan alasan tiap pihak, dan mencari titik temu terbaik (mufakat)."
         ],
         poin: [
           'Asas utama musyawarah di Indonesia adalah KEKELUARGAAN dan KEPENTINGAN BERSAMA di atas kepentingan pribadi.',
@@ -5805,14 +6067,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Banyak siswa mengira musyawarah selalu berarti langsung angkat tangan hitung suara terbanyak.'],
         poin: [
           'Sebelum voting, peserta wajib BERDISKUSI lebih dulu mencari titik temu agar suara minoritas tetap didengar.',
-          'Keputusan tidak sah bila diambil sepihak oleh satu orang saja tanpa mendengarkan anggota lain.'
+          'Keputusan tidak sah bila diambil sepihak oleh satu orang saja tanpa mendengarkan anggota lain.',
+          "Jika mufakat tidak tercapai setelah diskusi mendalam, pemungutan suara terbanyak (voting) boleh ditempuh sebagai jalan terakhir—dan hasilnya tetap mengikat seluruh peserta."
         ],
       },
     ],
     ringkasCepat: [
       'Musyawarah adalah pembahasan bersama untuk mencapai mufakat demi kepentingan bersama (Sila ke-4).',
       'Utamakan musyawarah mufakat lebih dulu; voting dilakukan hanya bila mufakat belum tercapai.',
-      'Semua peserta wajib melaksanakan keputusan bersama dengan lapang dada meski usulnya tidak terpilih.'
+      'Semua peserta wajib melaksanakan keputusan bersama dengan lapang dada meski usulnya tidak terpilih.',
+      "Musyawarah mengutamakan kepentingan bersama di atas kepentingan pribadi sesuai nilai Sila ke-4 Pancasila."
     ],
   },
 
@@ -5835,7 +6099,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Gotong Royong sebagai Budaya Asli & Aksi Nyata Menjaga Bumi',
         isi: [
           'Gotong royong adalah bekerja bersama-sama secara sukarela tanpa mengharap imbalan untuk kepentingan umum—seperti kerja bakti membersihkan selokan sebelum musim hujan, memperbaiki jembatan desa, atau menanam pohon peneduh di halaman sekolah.',
-          'Gotong royong menjaga lingkungan makin efektif bila dipadukan dengan pemilahan sampah (organik vs anorganik) serta prinsip 3R (Reduce, Reuse, Recycle).'
+          'Gotong royong menjaga lingkungan makin efektif bila dipadukan dengan pemilahan sampah (organik vs anorganik) serta prinsip 3R (Reduce, Reuse, Recycle).',
+          "Gotong royong adalah warisan luhur bangsa Indonesia—mulai dari tradisi Subak di Bali hingga kerja bakti membersihkan selokan kampung. Ketika digabungkan dengan prinsip 3R (Reduce, Reuse, Recycle), lingkungan tetap asri, sehat, dan bebas banjir."
         ],
         poin: [
           'Sampah organik (sisa sayur, kulit buah, daun gugur) mudah terurai alami dan dapat diolah menjadi pupuk kompos.',
@@ -5885,14 +6150,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Sebagian orang mengira membakar sampah plastik adalah cara cepat membersihkan halaman—padahal sangat berbahaya!'],
         poin: [
           'Pembakaran plastik melepaskan asap beracun yang mencemari udara dan mengganggu pernapasan warga sekitar.',
-          'Cara benar adalah memilah sampah organik untuk kompos dan menyalurkan plastik bersih ke bank sampah atau tempat sampah terpilah.'
+          'Cara benar adalah memilah sampah organik untuk kompos dan menyalurkan plastik bersih ke bank sampah atau tempat sampah terpilah.',
+          "Bedakan REUSE (memakai ulang langsung tanpa mengubah bentuk, misal botol kaca jadi vas bunga) dengan RECYCLE (mengolah ulang bahan bekas di pabrik/kerajinan menjadi produk baru)."
         ],
       },
     ],
     ringkasCepat: [
       'Gotong royong adalah kerja bersama secara sukarela untuk kepentingan umum yang memperkuat persatuan.',
       'Pilah sampah organik (mudah terurai → kompos) dan anorganik (plastik/kaleng → bank sampah/3R).',
-      'Prioritas 3R: Reduce (kurangi), Reuse (pakai ulang), Recycle (daur ulang); hindari membakar plastik.'
+      'Prioritas 3R: Reduce (kurangi), Reuse (pakai ulang), Recycle (daur ulang); hindari membakar plastik.',
+      "Gotong royong menjaga lingkungan bukan hanya tugas petugas kebersihan, melainkan tanggung jawab seluruh warga setiap hari."
     ],
   },
 
@@ -5925,7 +6192,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Perjalanan Sejarah Perumusan Dasar Negara Indonesia',
         isi: [
           'Dasar negara Pancasila tidak muncul seketika, melainkan ditempa melalui diskusi penuh semangat persatuan di Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia (BPUPKI / Dokuritsu Junbi Cosakai) yang diketuai dr. K. R. T. Radjiman Wedyodiningrat.',
-          'Pada Sidang BPUPKI I (29 Mei–1 Juni 1945), tiga tokoh utama—Mr. Moh. Yamin (29 Mei), Prof. Dr. Soepomo (31 Mei), dan Ir. Soekarno (1 Juni)—menyampaikan gagasan dasar negara. Pada 1 Juni 1945 itulah Ir. Soekarno memperkenalkan nama "Pancasila", yang diperingati sebagai Hari Lahir Pancasila.'
+          'Pada Sidang BPUPKI I (29 Mei–1 Juni 1945), tiga tokoh utama—Mr. Moh. Yamin (29 Mei), Prof. Dr. Soepomo (31 Mei), dan Ir. Soekarno (1 Juni)—menyampaikan gagasan dasar negara. Pada 1 Juni 1945 itulah Ir. Soekarno memperkenalkan nama "Pancasila", yang diperingati sebagai Hari Lahir Pancasila.',
+          "Perjalanan lahirnya Pancasila adalah kisah keteladanan persatuan para pendiri bangsa: sejak sidang pertama BPUPKI (29 Mei–1 Juni 1945), kompromi Panitia Sembilan dalam Piagam Jakarta (22 Juni 1945), hingga pengesahan resmi Pancasila oleh PPKI pada 18 Agustus 1945 sehari setelah Proklamasi."
         ],
         poin: [
           'Panitia Sembilan (diketuai Ir. Soekarno) merumuskan Piagam Jakarta (Jakarta Charter) pada 22 Juni 1945.',
@@ -5984,7 +6252,8 @@ export const MODUL_PART_B_220 = {
     ringkasCepat: [
       'Sidang BPUPKI I (29 Mei–1 Juni 1945) merumuskan dasar negara; 1 Juni 1945 diperingati sebagai Hari Lahir Pancasila.',
       'Panitia Sembilan menyusun Piagam Jakarta (22 Juni 1945), lalu PPKI mengesahkan UUD 1945 & Pancasila pada 18 Agustus 1945.',
-      'Perubahan sila pertama pada 18 Agustus 1945 meneladankan sikap mengutamakan persatuan NKRI di atas golongan.'
+      'Perubahan sila pertama pada 18 Agustus 1945 meneladankan sikap mengutamakan persatuan NKRI di atas golongan.',
+      "Urutan tonggak penting: 1 Juni 1945 (Hari Lahir Pancasila), 22 Juni 1945 (Piagam Jakarta), 17 Agustus 1945 (Proklamasi), dan 18 Agustus 1945 (Pengesahan UUD 1945 & Pancasila)."
     ],
   },
 
@@ -6012,7 +6281,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Kedudukan UUD NRI Tahun 1945 sebagai Hukum Dasar Tertinggi',
         isi: [
           'Konstitusi adalah hukum dasar suatu negara yang dapat berbentuk tertulis (Undang-Undang Dasar) maupun tidak tertulis (konvensi, seperti pidato kenegaraan Presiden setiap 16 Agustus di depan DPR). Di Indonesia, konstitusi tertulisnya adalah UUD Negara Republik Indonesia Tahun 1945.',
-          'UUD NRI Tahun 1945 terdiri atas dua bagian utama: Pembukaan (4 alinea) dan Pasal-pasal. Sebagai hukum dasar tertinggi, seluruh peraturan di bawahnya (UU, PP, Perpres, Perda) tidak boleh bertentangan dengan UUD 1945.'
+          'UUD NRI Tahun 1945 terdiri atas dua bagian utama: Pembukaan (4 alinea) dan Pasal-pasal. Sebagai hukum dasar tertinggi, seluruh peraturan di bawahnya (UU, PP, Perpres, Perda) tidak boleh bertentangan dengan UUD 1945.',
+          "Bayangkan negara seperti sebuah kapal besar yang berlayar di samudra: UUD NRI Tahun 1945 adalah kompas sekaligus hukum dasar tertinggi yang mengarahkan tujuan pelayaran (alinea Pembukaan) serta membagi tugas kapten dan awak kapal (lembaga negara) agar tak saling bertabrakan."
         ],
         poin: [
           'Empat Tujuan Negara di Alinea IV: (1) Melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia, (2) Memajukan kesejahteraan umum, (3) Mencerdaskan kehidupan bangsa, (4) Ikut melaksanakan ketertiban dunia.',
@@ -6063,14 +6333,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Ini jebakan favorit di ujian PPKn SMP kelas 8 dan 9!'],
         poin: [
           'Pokok Pikiran PERTAMA bukan Sila 1, melainkan SILA KE-3 (Persatuan)!',
-          'Konvensi adalah aturan ketatanegaraan tidak tertulis yang tetap dipelihara, berbeda dengan hukum tertulis UUD.'
+          'Konvensi adalah aturan ketatanegaraan tidak tertulis yang tetap dipelihara, berbeda dengan hukum tertulis UUD.',
+          "Pembukaan UUD NRI Tahun 1945 TIDAK boleh diubah oleh siapa pun karena memuat dasar negara Pancasila dan cita-cita proklamasi—mengubah Pembukaan berarti membubarkan negara hasil Proklamasi 17 Agustus 1945!"
         ],
       },
     ],
     ringkasCepat: [
       'UUD NRI Tahun 1945 adalah konstitusi dan hukum dasar tertulis tertinggi di Indonesia.',
       'Pembukaan UUD 1945 (4 alinea) memuat tujuan negara & Pancasila (Alinea IV) dan tidak boleh diubah.',
-      'Amandemen dilakukan MPR sebanyak 4 kali (1999–2002) hanya pada pasal-pasal dengan tetap menjaga NKRI.'
+      'Amandemen dilakukan MPR sebanyak 4 kali (1999–2002) hanya pada pasal-pasal dengan tetap menjaga NKRI.',
+      "Empat Pokok Pikiran Pembukaan UUD 1945 berturut-turut mencerminkan Sila 3 (Persatuan), Sila 5 (Keadilan Sosial), Sila 4 (Kedaulatan Rakyat), dan Sila 1–2 (Ketuhanan & Kemanusiaan)."
     ],
   },
 
@@ -6099,7 +6371,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Demokrasi Pancasila: Dari Rakyat, Oleh Rakyat, untuk Rakyat',
         isi: [
           'Demokrasi berarti pemerintahan yang kekuasaan tertingginya berada di tangan rakyat. Demokrasi Pancasila memadukan kebebasan berpendapat dengan nilai ketuhanan, kemanusiaan, musyawarah mufakat, dan tanggung jawab hukum—bukan kebebasan tanpa batas.',
-          'Wujud nyata demokrasi di negara kita adalah Pemilihan Umum (Pemilu) setiap 5 tahun sekali untuk memilih Presiden–Wakil Presiden, DPR, DPD, dan DPRD. Di sekolah, latihan demokrasi paling dekat adalah pemilihan Ketua OSIS secara LUBER JURDIL.'
+          'Wujud nyata demokrasi di negara kita adalah Pemilihan Umum (Pemilu) setiap 5 tahun sekali untuk memilih Presiden–Wakil Presiden, DPR, DPD, dan DPRD. Di sekolah, latihan demokrasi paling dekat adalah pemilihan Ketua OSIS secara LUBER JURDIL.',
+          "Dalam Demokrasi Pancasila, rakyat memegang kekuasaan tertinggi melalui wakil yang dipilih secara langsung, umum, bebas, rahasia, jujur, dan adil (LUBER JURDIL). Di sekolah, kamu sudah berlatih demokrasi sejak dini saat memilih ketua kelas atau pengurus OSIS tanpa paksaan!"
         ],
         poin: [
           'Pasal 1 ayat (2) UUD NRI Tahun 1945: "Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar."',
@@ -6151,14 +6424,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Demokrasi tidak berarti boleh menyebarkan fitnah atau merusak fasilitas umum.'],
         poin: [
           'Menyampaikan pendapat di muka umum dijamin UUD 1945 (Pasal 28E), tetapi wajib menghormati hak orang lain, tertib, dan tidak menyebarkan hoaks.',
-          'Ingat: KPU = penyelenggara teknis Pemilu; Bawaslu = pengawas Pemilu (jangan tertukar!).'
+          'Ingat: KPU = penyelenggara teknis Pemilu; Bawaslu = pengawas Pemilu (jangan tertukar!).',
+          "Bedakan asas RAHASIA (pilihan pemilih di bilik suara tidak diketahui orang lain) dengan asas BEBAS (pemilih menentukan pilihan sesuai hati nurani tanpa tekanan/intimidasi)."
         ],
       },
     ],
     ringkasCepat: [
       'Demokrasi Pancasila menjunjung kedaulatan rakyat yang selaras dengan musyawarah dan aturan hukum.',
       'Enam asas Pemilu: Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil (LUBER JURDIL) tiap 5 tahun.',
-      'Penyelenggara Pemilu adalah KPU dan pengawasnya adalah Bawaslu; di sekolah dipraktikkan lewat pemilihan OSIS.'
+      'Penyelenggara Pemilu adalah KPU dan pengawasnya adalah Bawaslu; di sekolah dipraktikkan lewat pemilihan OSIS.',
+      "Enam asas Pemilu di Indonesia adalah LUBER JURDIL: Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil."
     ],
   },
 
@@ -6208,7 +6483,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Makna Bela Negara dan Sistem Pertahanan Rakyat Semesta',
         isi: [
           'Bela negara adalah tekad, sikap, dan perilaku warga negara yang dijiwai kecintaan kepada NKRI berdasarkan Pancasila dan UUD 1945 dalam menjamin kelangsungan hidup bangsa. Banyak siswa mengira bela negara hanya tugas tentara—padahal Pasal 27 ayat (3) UUD 1945 menyatakan bela negara adalah HAK sekaligus KEWAJIBAN setiap warga negara sesuai profesinya!',
-          'Wawasan Nusantara memandang Kepulauan Indonesia beserta lautan di antaranya sebagai SATU kesatuan utuh politik, ekonomi, sosial budaya, dan pertahanan keamanan (bukan terpisah oleh laut, melainkan dipersatukan oleh laut!).'
+          'Wawasan Nusantara memandang Kepulauan Indonesia beserta lautan di antaranya sebagai SATU kesatuan utuh politik, ekonomi, sosial budaya, dan pertahanan keamanan (bukan terpisah oleh laut, melainkan dipersatukan oleh laut!).',
+          "Bela negara (Pasal 27 Ayat 3 & Pasal 30 UUD NRI 1945) tidak melulu berarti mengangkat senjata di medan perang! Wawasan Nusantara memandang seluruh pulau dan lautan Indonesia sebagai satu kesatuan utuh politik, ekonomi, sosial budaya, dan pertahanan keamanan yang wajib dijaga tiap warga sesuai profesinya."
         ],
         poin: [
           'Pasal 30 ayat (1)–(2) UUD 1945: Sistem Pertahanan dan Keamanan Rakyat Semesta (Sishankamrata) — TNI & Polri sebagai kekuatan utama, rakyat sebagai kekuatan pendukung.',
@@ -6258,14 +6534,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Soal ujian sering menjebak dengan pilihan "pelajar harus meninggalkan sekolah untuk ikut latihan senjata".'],
         poin: [
           'Jalur bela negara paling tepat bagi pelajar adalah melalui Pendidikan Pancasila/Kewarganegaraan, prestasi akademik/nonakademik, taat aturan, dan kegiatan ekstrakurikuler positif.',
-          'Bedakan tugas utama TNI (pertahanan negara) dengan Polri (keamanan & ketertiban masyarakat serta penegakan hukum).'
+          'Bedakan tugas utama TNI (pertahanan negara) dengan Polri (keamanan & ketertiban masyarakat serta penegakan hukum).',
+          "Sistem pertahanan Indonesia adalah Sishankamrata (Sistem Pertahanan dan Keamanan Rakyat Semesta): TNI–Polri sebagai komponen utama, sedangkan seluruh rakyat dan sumber daya nasional sebagai komponen pendukung/cadangan."
         ],
       },
     ],
     ringkasCepat: [
       'Bela negara adalah hak dan kewajiban setiap warga negara (Pasal 27 ayat 3 UUD NRI Tahun 1945).',
       'Sishankamrata menempatkan TNI & Polri sebagai kekuatan utama dan rakyat sebagai kekuatan pendukung.',
-      'Wujud bela negara pelajar: belajar giat, berprestasi, mencintai budaya lokal, disiplin, dan melawan hoaks.'
+      'Wujud bela negara pelajar: belajar giat, berprestasi, mencintai budaya lokal, disiplin, dan melawan hoaks.',
+      "Wawasan Nusantara menyatukan seluruh daratan, perairan, dan ruang udara Indonesia dalam bingkai keutuhan NKRI."
     ],
   },
 
@@ -6288,7 +6566,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Mengapa Peraturan Negara Disusun Bertingkat Seperti Piramida?',
         isi: [
           'Indonesia adalah negara hukum (Pasal 1 ayat 3 UUD NRI Tahun 1945). Agar ribuan aturan dari tingkat pusat sampai kabupaten/kota tidak saling bertabrakan, Pasal 7 UU Nomor 12 Tahun 2011 menetapkan tujuh jenjang tata urutan (hierarki) peraturan perundang-undangan.',
-          'Berlaku asas "Lex superior derogat legi inferiori": hukum yang lebih tinggi mengesampingkan hukum yang lebih rendah. Jika sebuah Peraturan Daerah (Perda) bertentangan dengan Undang-Undang di atasnya, Perda tersebut dapat dibatalkan!'
+          'Berlaku asas "Lex superior derogat legi inferiori": hukum yang lebih tinggi mengesampingkan hukum yang lebih rendah. Jika sebuah Peraturan Daerah (Perda) bertentangan dengan Undang-Undang di atasnya, Perda tersebut dapat dibatalkan!',
+          "Bayangkan piramida hukum seperti tangga berjenjang: peraturan di anak tangga bawah (seperti Perda Kabupaten/Kota) boleh merinci aturan lokal, tetapi isinya TIDAK PERNAH boleh bertentangan dengan peraturan di atasnya hingga puncak piramida, yaitu UUD NRI Tahun 1945!"
         ],
         poin: [
           '1. UUD NRI Tahun 1945 (ditetapkan MPR) · 2. Ketetapan MPR (Tap MPR).',
@@ -6339,14 +6618,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Dua pasangan ini paling sering menjadi jebakan di ujian SMP kelas 8 dan 9.'],
         poin: [
           'Peraturan Pemerintah (PP, tingkat 4) SELALU lebih tinggi daripada Peraturan Presiden (Perpres, tingkat 5)!',
-          'UU vs UUD = Mahkamah Konstitusi (MK); peraturan di bawah UU (PP/Perpres/Perda) vs UU = Mahkamah Agung (MA).'
+          'UU vs UUD = Mahkamah Konstitusi (MK); peraturan di bawah UU (PP/Perpres/Perda) vs UU = Mahkamah Agung (MA).',
+          "Jangan lewatkan TAP MPR pada urutan ke-2 tepat di bawah UUD NRI Tahun 1945 sesuai Pasal 7 Ayat (1) UU No. 12 Tahun 2011!"
         ],
       },
     ],
     ringkasCepat: [
       'Hierarki UU No. 12 Tahun 2011: UUD 1945 → Tap MPR → UU/Perppu → PP → Perpres → Perda Provinsi → Perda Kab/Kota.',
       'Peraturan lebih rendah tidak boleh bertentangan dengan peraturan di atasnya.',
-      'MK menguji UU terhadap UUD 1945; MA menguji peraturan di bawah UU terhadap UU.'
+      'MK menguji UU terhadap UUD 1945; MA menguji peraturan di bawah UU terhadap UU.',
+      "Urutan 7 tingkat (UU No. 12 Tahun 2011): UUD 1945 → TAP MPR → UU/Perppu → PP → Perpres → Perda Provinsi → Perda Kab/Kota."
     ],
   },
 
@@ -6376,7 +6657,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Mengapa Perjuangan Berubah dari Bersifat Kedaerahan ke Nasional?',
         isi: [
           'Sebelum tahun 1908, perlawanan terhadap penjajah berlangsung sendiri-sendiri di tiap daerah sehingga mudah dipatahkan dengan politik adu domba (devide et impera). Lahirnya organisasi modern pertama, Budi Utomo, pada 20 Mei 1908 oleh dr. Soetomo dkk. (atas gagasan dr. Wahidin Soedirohoesodo) menandai babak baru perjuangan lewat pendidikan dan organisasi—yang diperingati sebagai Hari Kebangkitan Nasional.',
-          'Dua puluh tahun kemudian, organisasi pemuda kedaerahan (Jong Java, Jong Sumatranen Bond, Jong Ambon, Jong Celebes, dsb.) meleburkan ego daerahnya dalam Kongres Pemuda II pada 27–28 Oktober 1928 di Batavia dan melahirkan ikrar Sumpah Pemuda.'
+          'Dua puluh tahun kemudian, organisasi pemuda kedaerahan (Jong Java, Jong Sumatranen Bond, Jong Ambon, Jong Celebes, dsb.) meleburkan ego daerahnya dalam Kongres Pemuda II pada 27–28 Oktober 1928 di Batavia dan melahirkan ikrar Sumpah Pemuda.',
+          "Sebelum tahun 1908, perjuangan melawan penjajah masih bersifat kedaerahan dan mudah dipecah belah. Berdirinya Budi Utomo (20 Mei 1908 — Hari Kebangkitan Nasional) mengubah strategi menjadi perjuangan organisasi modern, lalu memuncak pada ikrar Sumpah Pemuda (28 Oktober 1928) yang menyatukan seluruh pemuda lintas pulau!"
         ],
         poin: [
           'Isi 3 Ikrar Sumpah Pemuda (28 Oktober 1928): (1) Bertumpah darah yang satu, tanah air Indonesia; (2) Berbangsa yang satu, bangsa Indonesia; (3) Menjunjung bahasa persatuan, bahasa Indonesia.',
@@ -6425,14 +6707,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Dua nama tokoh 1908 ini sering dipertanyakan di soal SMP.'],
         poin: [
           'Penggagas ide dana belajar & organisasi: dr. Wahidin Soedirohoesodo.',
-          'Ketua pertama Budi Utomo (mahasiswa STOVIA): dr. Soetomo.'
+          'Ketua pertama Budi Utomo (mahasiswa STOVIA): dr. Soetomo.',
+          "Perhatikan ketepatan isi ikrar Sumpah Pemuda ketiga: \"menjunjung bahasa persatuan, bahasa Indonesia\" (bukan \"berbahasa satu\" secara sempit—bahasa daerah tetap dihormati dan dilestarikan!)."
         ],
       },
     ],
     ringkasCepat: [
       '20 Mei 1908 (Budi Utomo) = Hari Kebangkitan Nasional; perjuangan beralih dari kedaerahan ke organisasi modern nasional.',
       '28 Oktober 1928 (Kongres Pemuda II) melahirkan Sumpah Pemuda: satu tanah air, satu bangsa, dan menjunjung bahasa persatuan Bahasa Indonesia.',
-      'Lagu "Indonesia Raya" pertama kali diperdengarkan W. R. Supratman dengan biola pada Kongres Pemuda II.'
+      'Lagu "Indonesia Raya" pertama kali diperdengarkan W. R. Supratman dengan biola pada Kongres Pemuda II.',
+      "Tiga ikrar Sumpah Pemuda 28 Oktober 1928: bertumpah darah satu (Indonesia), berbangsa satu (Indonesia), dan menjunjung bahasa persatuan (Bahasa Indonesia)."
     ],
   },
 
@@ -6459,7 +6743,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Kedaulatan Rakyat, Pembagian Kekuasaan & Otonomi Daerah',
         isi: [
           'Kedaulatan adalah kekuasaan tertinggi dalam suatu negara (sifatnya asli, permanen, tunggal, dan tidak terbatas). Indonesia menganut teori Kedaulatan Rakyat sekaligus Kedaulatan Hukum: rakyat pemegang kekuasaan tertinggi, tetapi pelaksanaannya tetap tunduk pada UUD NRI Tahun 1945.',
-          'Karena wilayah Indonesia sangat luas, diterapkan asas Desentralisasi / Otonomi Daerah: pemerintah daerah diberi kewenangan mengatur urusan daerahnya sendiri dalam bingkai NKRI, kecuali 6 urusan absolut yang tetap dipegang pemerintah pusat.'
+          'Karena wilayah Indonesia sangat luas, diterapkan asas Desentralisasi / Otonomi Daerah: pemerintah daerah diberi kewenangan mengatur urusan daerahnya sendiri dalam bingkai NKRI, kecuali 6 urusan absolut yang tetap dipegang pemerintah pusat.',
+          "Menurut Pasal 1 Ayat (2) UUD NRI Tahun 1945, kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD. Agar roda pemerintahan dekat dengan kebutuhan warga di pelosok pulau, Indonesia menerapkan Otonomi Daerah sambil tetap menjaga 6 urusan strategis absolut di tangan pemerintah pusat."
         ],
         poin: [
           'Tiga fungsi DPR: Legislasi (membentuk UU bersama Presiden), Anggaran (membahas APBN), dan Pengawasan (mengawasi kinerja pemerintah).',
@@ -6510,14 +6795,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Pembaruan penting pasca-amandemen UUD 1945 ini sering menjadi jebakan ujian SMP.'],
         poin: [
           'Sebelum amandemen, MPR adalah lembaga tertinggi; SESUDAH amandemen, kedaulatan langsung di tangan rakyat dan semua lembaga negara (MPR, DPR, Presiden, MA, MK, BPK) berkedudukan SEJAJAR di bawah UUD 1945.',
-          'Dalam sistem presidensial, Presiden TIDAK bertanggung jawab kepada DPR dan tidak dapat membubarkan DPR.'
+          'Dalam sistem presidensial, Presiden TIDAK bertanggung jawab kepada DPR dan tidak dapat membubarkan DPR.',
+          "Indonesia adalah negara KESATUAN (NKRI) yang menerapkan desentralisasi/otonomi daerah—BUKAN negara federal/serikat yang terdiri atas negara bagian berdaulat sendiri."
         ],
       },
     ],
     ringkasCepat: [
       'Indonesia menganut Kedaulatan Rakyat dan Kedaulatan Hukum (Pasal 1 ayat 2 & 3 UUD 1945).',
       'Lembaga negara (Eksekutif, Legislatif, Yudikatif, BPK) berkedudukan sejajar di bawah UUD 1945.',
-      'Enam urusan absolut pusat dalam otonomi daerah: Politik LN, Pertahanan, Keamanan, Yustisi, Moneter/Fiskal, dan Agama.'
+      'Enam urusan absolut pusat dalam otonomi daerah: Politik LN, Pertahanan, Keamanan, Yustisi, Moneter/Fiskal, dan Agama.',
+      "Dalam sistem presidensial Indonesia, Presiden adalah kepala negara sekaligus kepala pemerintahan yang dipilih langsung oleh rakyat."
     ],
   },
 
@@ -6548,7 +6835,8 @@ export const MODUL_PART_B_220 = {
         judul: 'Menjaga Harmoni Budaya di Era Globalisasi & Ruang Digital',
         isi: [
           'Globalisasi memudahkan kita mengenal ilmu pengetahuan, teknologi, dan budaya dari seluruh dunia hanya lewat satu layar ponsel. Dampak positifnya luar biasa, tetapi kita juga menghadapi tantangan berupa hoaks, perundungan siber (cyberbullying), gaya hidup konsumtif, serta lunturnya jati diri budaya lokal.',
-          'Kewargaan digital yang berlandaskan Pancasila berarti membawa kesantunan, toleransi, dan tanggung jawab dari dunia nyata ke setiap komentar, pesan, dan unggahan di internet.'
+          'Kewargaan digital yang berlandaskan Pancasila berarti membawa kesantunan, toleransi, dan tanggung jawab dari dunia nyata ke setiap komentar, pesan, dan unggahan di internet.',
+          "Di era internet, satu komentar atau unggahan di media sosial bisa terbaca ribuan orang dalam hitungan detik dan meninggalkan jejak digital permanen. Menjadi warga digital yang cerdas berarti menerapkan nilai Pancasila di layar gawai: saring informasi sebelum berbagi, santun berkomentar, dan lindungi data pribadi!"
         ],
         poin: [
           'Saring sebelum sharing: jangan meneruskan berita sensasional tanpa mengecek sumber resmi, tanggal, dan keaslian foto/videonya.',
@@ -6600,14 +6888,16 @@ export const MODUL_PART_B_220 = {
         isi: ['Sebagian orang mengira memakai nama samaran di internet membuat mereka bebas menghina orang lain.'],
         poin: [
           'Fitnah, perundungan siber, dan penyebaran hoaks melanggar Norma Kesusilaan, Norma Kesopanan, sekaligus aturan hukum informasi elektronik yang berlaku.',
-          'Hormati hak cipta: selalu cantumkan sumber saat mengutip tulisan, foto, atau karya orang lain untuk tugas sekolah.'
+          'Hormati hak cipta: selalu cantumkan sumber saat mengutip tulisan, foto, atau karya orang lain untuk tugas sekolah.',
+          "Jangan pernah membagikan kode OTP, kata sandi, alamat rumah lengkap, atau foto kartu identitas pribadi ke orang asing maupun kolom komentar publik."
         ],
       },
     ],
     ringkasCepat: [
       'Gunakan Pancasila sebagai filter menghadapi globalisasi: serap hal positif, jaga budaya bangsa.',
       'Terapkan prinsip "Saring Sebelum Sharing" dan cek sumber resmi untuk memutus rantai hoaks.',
-      'Jaga jejak digital, lindungi data pribadi/OTP, tolak cyberbullying, dan cantumkan sumber karya.'
+      'Jaga jejak digital, lindungi data pribadi/OTP, tolak cyberbullying, dan cantumkan sumber karya.',
+      "Terapkan rumus \"Saring Sebelum Sharing\": cek sumber, cek tanggal, dan cek dampak kata-kata sebelum mengirim pesan digital."
     ],
   },
 };

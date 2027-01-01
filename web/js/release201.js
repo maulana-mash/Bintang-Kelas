@@ -25,10 +25,15 @@ function isWebDownloadEligible201() {
 function formatApkSizeId201(bytes) {
   const n = Number(bytes);
   if (!Number.isFinite(n) || n <= 0) return '';
-  return (n / 1000000).toLocaleString('id-ID', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }) + ' MB';
+  return Math.round(n / 1_000_000) + ' MB';
+}
+
+function normalizeApkSizeLabel201(raw) {
+  const txt = String(raw || '').trim();
+  const m = txt.match(/^(\d+(?:[.,]\d+)?)\s*MB$/i);
+  if (!m) return txt;
+  const val = Number(m[1].replace(',', '.'));
+  return Number.isFinite(val) && val > 0 ? Math.round(val) + ' MB' : txt;
 }
 
 function isValidReleaseApkAsset201(asset) {
@@ -50,7 +55,7 @@ function getFallbackApkRelease201() {
     version: el?.dataset.version || '2.1.1',
     tag: 'v' + (el?.dataset.version || '2.1.1'),
     href: el?.getAttribute('href') || APK_RELEASES_PAGE_201,
-    size: el?.dataset.size || '90,79 MB',
+    size: normalizeApkSizeLabel201(el?.dataset.size || '92 MB'),
     prerelease: false,
     source: 'fallback',
   };
@@ -59,13 +64,19 @@ function getFallbackApkRelease201() {
 let apkReleaseState201 = getFallbackApkRelease201();
 
 function applyApkReleaseUi201(info = apkReleaseState201) {
-  apkReleaseState201 = { ...getFallbackApkRelease201(), ...info };
+  const merged = { ...getFallbackApkRelease201(), ...info };
+  merged.size = normalizeApkSizeLabel201(merged.size || '92 MB');
+  apkReleaseState201 = merged;
   const footer = document.querySelector('.apkFooterLink');
   if (footer) {
     footer.href = apkReleaseState201.href;
     footer.dataset.version = apkReleaseState201.version;
     footer.dataset.size = apkReleaseState201.size;
-    footer.textContent = 'Unduh APK Android · ' + apkReleaseState201.size;
+    if (typeof ico === 'function' && typeof esc === 'function') {
+      footer.innerHTML = ico('download', 16) + '<span>Unduh APK Android · ' + esc(apkReleaseState201.size) + '</span>';
+    } else {
+      footer.textContent = 'Unduh APK Android · ' + apkReleaseState201.size;
+    }
   }
   const menuApk = document.getElementById('mobileApk');
   if (menuApk) {

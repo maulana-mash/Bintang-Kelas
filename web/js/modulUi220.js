@@ -65,14 +65,165 @@ function openLabFromModul220(labId, questionText = '', onOpenLab = null) {
   location.hash = '#/lab/' + labId;
 }
 
+function resolveAsset220(file) {
+  if (typeof file !== 'string' || !file) return '';
+  return typeof assetPath === 'function' ? assetPath(file) : '';
+}
+
+function renderGarudaAnnotated220(hero, fallbackAlt) {
+  const src = resolveAsset220(hero.img || 'garuda-pancasila.webp');
+  if (!src) return '';
+  const alt =
+    hero.alt ||
+    fallbackAlt ||
+    'Lambang Negara Republik Indonesia Garuda Pancasila dengan 17 bulu sayap, 8 bulu ekor, 19 bulu pangkal ekor, 45 bulu leher, dan perisai 5 sila';
+  const shieldItems = [
+    ['1', 'Bintang', 'Ketuhanan'],
+    ['2', 'Rantai', 'Kemanusiaan'],
+    ['3', 'Pohon Beringin', 'Persatuan'],
+    ['4', 'Kepala Banteng', 'Kerakyatan'],
+    ['5', 'Padi & Kapas', 'Keadilan Sosial'],
+  ];
+  return `<section class="modulHero220 modulGarudaCard220" aria-label="Infografis Terpadu Garuda Pancasila">
+    <div class="modulHeroHead220">
+      <span class="modulHeroBadge220">UU No. 24 Tahun 2009</span>
+      <strong class="modulHeroTitle220">${esc(hero.title || 'Garuda Pancasila — Lambang Negara RI')}</strong>
+    </div>
+    <div class="modulGarudaStage220">
+      <div class="modulGarudaCol220">
+        <div class="modulGarudaCallout220" data-tone="amber">
+          <span class="gNum220">17</span>
+          <span class="gCopy220"><b>Bulu Sayap</b><small>Kanan &amp; kiri · Tanggal 17</small></span>
+        </div>
+        <div class="modulGarudaCallout220" data-tone="violet">
+          <span class="gNum220">19</span>
+          <span class="gCopy220"><b>Bulu Pangkal Ekor</b><small>Di bawah perisai · 19..</small></span>
+        </div>
+      </div>
+      <div class="modulGarudaCenter220">
+        <img src="${esc(src)}" alt="${esc(alt)}" class="modulGarudaImg220" decoding="async" />
+        <span class="modulGarudaDate220">17 Agustus 1945</span>
+      </div>
+      <div class="modulGarudaCol220">
+        <div class="modulGarudaCallout220" data-tone="emerald">
+          <span class="gNum220">8</span>
+          <span class="gCopy220"><b>Bulu Ekor</b><small>Bulan ke-8 · Agustus</small></span>
+        </div>
+        <div class="modulGarudaCallout220" data-tone="rose">
+          <span class="gNum220">45</span>
+          <span class="gCopy220"><b>Bulu Leher</b><small>Melambangkan tahun ..45</small></span>
+        </div>
+      </div>
+    </div>
+    <div class="modulGarudaPerisai220" aria-label="Lima lambang perisai Pancasila">
+      <span class="modulGarudaPerisaiHead220">5 Lambang Perisai:</span>
+      <div class="modulGarudaPerisaiList220">
+        ${shieldItems
+          .map(
+            ([no, sym, makna]) =>
+              `<span class="modulGarudaChip220"><b>${no}. ${esc(sym)}</b> <small>${esc(makna)}</small></span>`,
+          )
+          .join('')}
+      </div>
+    </div>
+    <div class="modulGarudaMotto220">
+      <strong>Bhinneka Tunggal Ika</strong> · <span>Berbeda-beda tetapi tetap satu jua (Kitab Sutasoma, Mpu Tantular)</span>
+    </div>
+  </section>`;
+}
+
+function renderHeroCard220(hero, fallbackAlt) {
+  if (!hero || typeof hero !== 'object') return '';
+  if (hero.garudaAnnotated === true) {
+    return renderGarudaAnnotated220(hero, fallbackAlt);
+  }
+  const src = resolveAsset220(hero.img);
+  if (!src) return '';
+  const alt = hero.alt || hero.caption || hero.title || fallbackAlt || 'Ilustrasi modul belajar';
+
+  if (Array.isArray(hero.panels) && hero.panels.length) {
+    const cols = Number(hero.cols) === 3 ? 3 : 2;
+    const headHtml =
+      hero.badge || hero.title
+        ? `<div class="modulHeroHead220">
+            ${hero.badge ? `<span class="modulHeroBadge220">${esc(hero.badge)}</span>` : ''}
+            ${hero.title ? `<strong class="modulHeroTitle220">${esc(hero.title)}</strong>` : ''}
+          </div>`
+        : '';
+    const panelsHtml = `<ol class="modulHeroPanels220" data-cols="${cols}">${hero.panels
+      .map(
+        (p, idx) =>
+          `<li class="modulPanelItem220"><span class="modulPanelNum220">${idx + 1}</span><span class="modulPanelTxt220"><b>${esc(p.title)}</b>${p.desc ? `<small>${esc(p.desc)}</small>` : ''}</span></li>`,
+      )
+      .join('')}</ol>`;
+    return `<section class="modulHero220 modulPosterCard220">
+      ${headHtml}
+      <div class="modulHeroMedia220">
+        <img src="${esc(src)}" alt="${esc(alt)}" class="modulHeroPoster220" decoding="async" />
+      </div>
+      ${panelsHtml}
+      ${hero.caption ? `<p class="modulHeroCaption220">${esc(hero.caption)}</p>` : ''}
+    </section>`;
+  }
+
+  if (hero.layout === 'banner') {
+    const tone = esc(hero.tone || 'violet');
+    return `<section class="modulHero220 modulBannerCard220" data-tone="${tone}">
+      <div class="modulBannerArt220">
+        <img src="${esc(src)}" alt="${esc(alt)}" class="modulBannerImg220" decoding="async" />
+      </div>
+      <div class="modulBannerCopy220">
+        ${hero.badge ? `<span class="modulHeroBadge220">${esc(hero.badge)}</span>` : ''}
+        ${hero.title ? `<strong class="modulHeroTitle220">${esc(hero.title)}</strong>` : ''}
+        ${hero.caption ? `<p class="modulBannerDesc220">${esc(hero.caption)}</p>` : ''}
+      </div>
+    </section>`;
+  }
+
+  return `<section class="modulHero220 modulPosterCard220">
+    ${
+      hero.badge || hero.title
+        ? `<div class="modulHeroHead220">
+            ${hero.badge ? `<span class="modulHeroBadge220">${esc(hero.badge)}</span>` : ''}
+            ${hero.title ? `<strong class="modulHeroTitle220">${esc(hero.title)}</strong>` : ''}
+          </div>`
+        : ''
+    }
+    <div class="modulHeroMedia220">
+      <img src="${esc(src)}" alt="${esc(alt)}" class="modulHeroPoster220" decoding="async" />
+    </div>
+    ${hero.caption ? `<p class="modulHeroCaption220">${esc(hero.caption)}</p>` : ''}
+  </section>`;
+}
+
 function renderVisualHtml220(visual) {
-  if (!visual || typeof visual.svg !== 'string' || !visual.svg.includes('<svg')) return '';
+  if (!visual) return '';
   const alt = visual.alt || visual.caption || 'Ilustrasi konsep modul belajar';
+  const heroHtml = renderHeroCard220(visual.hero, alt);
+  const hasImg = !heroHtml && typeof visual.img === 'string' && visual.img.length > 0;
+  const hasSvg = typeof visual.svg === 'string' && visual.svg.includes('<svg');
+  if (!heroHtml && !hasImg && !hasSvg) return '';
+  const imgSrc = hasImg ? resolveAsset220(visual.img) : '';
+  const imgHtml =
+    hasImg && imgSrc
+      ? `<figure class="modulVisualImgBox220"><img src="${esc(imgSrc)}" alt="${esc(visual.imgAlt || alt)}" class="modulVisualImg220" decoding="async" />${visual.imgCaption ? `<figcaption>${esc(visual.imgCaption)}</figcaption>` : ''}</figure>`
+      : '';
+  const svgHtml = hasSvg
+    ? `<div class="modulVisualSvg220" role="img" aria-label="${esc(alt)}">${visual.svg}</div>`
+    : '';
   const captionHtml = visual.caption ? `<figcaption>${esc(visual.caption)}</figcaption>` : '';
-  return `<figure class="modulVisual220">
-    <div class="modulVisualSvg220" role="img" aria-label="${esc(alt)}">${visual.svg}</div>
-    ${captionHtml}
-  </figure>`;
+  const diagramHtml =
+    imgHtml || svgHtml
+      ? `<figure class="modulVisual220">
+          ${imgHtml}
+          ${svgHtml}
+          ${captionHtml}
+        </figure>`
+      : '';
+  if (heroHtml && diagramHtml) {
+    return `<div class="modulVisualStack220">${heroHtml}${diagramHtml}</div>`;
+  }
+  return heroHtml || diagramHtml;
 }
 
 function renderTableHtml220(tabel) {
@@ -319,11 +470,30 @@ export function renderLessonRingkas220(el, ctx) {
 let drawerReturnFocus220 = null;
 let drawerKeyBound220 = false;
 
+function syncDrawerLayout220(dlg, bd, layout) {
+  const mode = layout === 'side' ? 'side' : 'center';
+  dlg.dataset.layout = mode;
+  if (bd) bd.classList.toggle('isSide220', mode === 'side');
+  document.body.classList.toggle('modulDrawerSide220', mode === 'side');
+  const toggleBtn = dlg.querySelector('#modulLayoutToggle220');
+  if (toggleBtn) {
+    if (mode === 'side') {
+      toggleBtn.innerHTML = `${ico('maximize', 14)} Tengah`;
+      toggleBtn.setAttribute('aria-label', 'Pindahkan jendela modul ke tengah layar');
+      toggleBtn.title = 'Tampilkan di tengah layar';
+    } else {
+      toggleBtn.innerHTML = `${ico('minimize', 14)} Samping`;
+      toggleBtn.setAttribute('aria-label', 'Pindahkan jendela modul ke samping kanan');
+      toggleBtn.title = 'Tampilkan berdampingan di samping';
+    }
+  }
+}
+
 export function closeModulDrawer220(restoreFocus = true) {
   const dlg = document.getElementById('modulDrawer220');
   const bd = document.getElementById('modulBackdrop220');
-  if (bd) bd.classList.remove('isOpen220');
-  document.body.classList.remove('modulDrawerOpen220');
+  if (bd) bd.classList.remove('isOpen220', 'isSide220');
+  document.body.classList.remove('modulDrawerOpen220', 'modulDrawerSide220');
   if (dlg && dlg.open) {
     try {
       dlg.close();
@@ -356,8 +526,8 @@ function ensureDrawerElements220() {
     dlg.className = 'modulDrawer220';
     dlg.setAttribute('aria-labelledby', 'modulDrawerTitle220');
     dlg.addEventListener('close', () => {
-      bd.classList.remove('isOpen220');
-      document.body.classList.remove('modulDrawerOpen220');
+      bd.classList.remove('isOpen220', 'isSide220');
+      document.body.classList.remove('modulDrawerOpen220', 'modulDrawerSide220');
     });
     document.body.appendChild(dlg);
   }
@@ -401,6 +571,9 @@ export function openModulDrawer220(modulOrId, opts = {}) {
     Array.isArray(modul.kelas) &&
     modul.kelas.includes(Number(opts.grade));
 
+  const initialLayout =
+    opts.layout === 'side' || opts.layout === 'center' ? opts.layout : opts.inQuiz ? 'side' : 'center';
+
   dlg.dataset.modulId = modul.id;
   dlg.dataset.sectionId = targetSec;
   dlg.innerHTML = `<header class="modulDrawerHead220">
@@ -408,7 +581,10 @@ export function openModulDrawer220(modulOrId, opts = {}) {
         <div class="modulDrawerLeft220">
           <button type="button" class="modulBackSecBtn220" id="modulBackSec220">← Bagian lain</button>
         </div>
-        <button type="button" class="modulCloseBtn220" id="modulClose220" aria-label="Tutup jendela modul">${ico('x', 16)} Tutup</button>
+        <div class="modulDrawerRight220">
+          <button type="button" class="modulLayoutBtn220" id="modulLayoutToggle220"></button>
+          <button type="button" class="modulCloseBtn220" id="modulClose220" aria-label="Tutup jendela modul">${ico('x', 16)} Tutup</button>
+        </div>
       </div>
       <h2 class="modulDrawerTitle220" id="modulDrawerTitle220">${esc(modul.judul)}</h2>
     </header>
@@ -434,6 +610,8 @@ export function openModulDrawer220(modulOrId, opts = {}) {
       </div>
     </div>`;
 
+  syncDrawerLayout220(dlg, bd, initialLayout);
+
   if (!dlg.open) {
     try {
       dlg.show();
@@ -453,6 +631,16 @@ export function openModulDrawer220(modulOrId, opts = {}) {
   const activate = wireSectionJump220(body, body);
 
   $('#modulClose220', dlg).onclick = () => closeModulDrawer220(true);
+  const layoutBtn = $('#modulLayoutToggle220', dlg);
+  if (layoutBtn) {
+    layoutBtn.onclick = () => {
+      const nextLayout = dlg.dataset.layout === 'side' ? 'center' : 'side';
+      syncDrawerLayout220(dlg, bd, nextLayout);
+      if (typeof window.bindScrollFade202 === 'function') {
+        requestAnimationFrame(() => window.bindScrollFade202(body));
+      }
+    };
+  }
   $('#modulBackSec220', dlg).onclick = () => {
     const behavior = prefersStill220() ? 'instant' : 'smooth';
     body.scrollTo({ top: 0, behavior });
@@ -468,7 +656,8 @@ export function openModulDrawer220(modulOrId, opts = {}) {
   $('#modulDrawerPrint220', dlg).onclick = () => printModulSummary220(modul);
 
   requestAnimationFrame(() => {
-    activate(targetSec, true);
+    if (opts.sectionId || opts.inQuiz) activate(targetSec, true);
+    else body.scrollTop = 0;
     $('#modulClose220', dlg)?.focus({ preventScroll: true });
   });
   return true;

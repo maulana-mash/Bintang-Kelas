@@ -463,7 +463,8 @@ async function runBrowserChecks() {
       assert.ok(dInfo.overflow <= 1, `Overflow saat drawer terbuka @ ${w}x${h}: ${dInfo.overflow}px`);
 
       if (mode === 'bottom') {
-        assert.ok(dInfo.height <= dInfo.maxH75, `Bottom-sheet @ ${w}x${h} melebihi 75vh (${dInfo.height} > ${dInfo.maxH75})`);
+        const maxH86 = Math.round(h * 0.86) + 4;
+        assert.ok(dInfo.height <= maxH86, `Center modal @ ${w}x${h} melebihi 86dvh (${dInfo.height} > ${maxH86})`);
         await page.keyboard.press('Escape');
       } else {
         const expectedMaxW = Math.min(440, Math.round(w * 0.44)) + 4;

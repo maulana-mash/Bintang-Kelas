@@ -13,15 +13,59 @@ export function vis220Wrap(w, h, body, bg = '#f8f9ff') {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="presentation" style="max-width:100%;height:auto;display:block;font-family:Nunito,Fredoka,system-ui,sans-serif"><rect width="${w}" height="${h}" rx="16" fill="${bg}" stroke="#dbe4ff" stroke-width="1.5"/>${body}</svg>`;
 }
 
+export function vis220WrapLines(text, maxChars = 48, maxLines = 3) {
+  const clean = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+  const words = clean.split(' ');
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    if (!cur) {
+      cur = w;
+    } else if ((cur + ' ' + w).length <= maxChars) {
+      cur += ' ' + w;
+    } else {
+      lines.push(cur);
+      cur = w;
+    }
+  }
+  if (cur) lines.push(cur);
+  if (lines.length <= maxLines) return lines;
+  const trimmed = lines.slice(0, maxLines);
+  const last = trimmed[maxLines - 1];
+  trimmed[maxLines - 1] = last.length > maxChars - 1 ? last.slice(0, Math.max(1, maxChars - 1)) + '…' : last;
+  return trimmed;
+}
+
 export function vis220Header(title, w = 640, subtitle = '') {
+  const t = String(title ?? '').trim();
+  const maxW = w - 36;
+  const fs = t.length > 80 ? 11.2 : t.length > 68 ? 12.2 : t.length > 56 ? 13.5 : 15.5;
+  const est = t.length * fs * 0.62;
+  let headEl = '';
+  if (est > maxW && t.length > 48) {
+    const lines = vis220WrapLines(t, Math.max(38, Math.floor(maxW / (12.2 * 0.62))), 2);
+    headEl = `<text x="${w / 2}" y="19" text-anchor="middle" font-size="12.2" font-weight="900" fill="#1e1b4b">${lines.map((ln, i) => `<tspan x="${w / 2}" dy="${i === 0 ? 0 : 14}">${vis220Esc(ln)}</tspan>`).join('')}</text>`;
+  } else {
+    headEl = `<text x="${w / 2}" y="28" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#1e1b4b">${vis220Esc(t)}</text>`;
+  }
   const sub = subtitle
-    ? `<text x="${w / 2}" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${vis220Esc(subtitle)}</text>`
+    ? `<text x="${w / 2}" y="46" text-anchor="middle" font-size="${subtitle.length > 84 ? 10 : 11.5}" font-weight="700" fill="#475569">${vis220Esc(subtitle)}</text>`
     : '';
-  return `<text x="${w / 2}" y="28" text-anchor="middle" font-size="16" font-weight="900" fill="#1e1b4b">${vis220Esc(title)}</text>${sub}`;
+  return headEl + sub;
 }
 
 export function vis220Footer(text, y, w = 640, bg = '#e0e7ff', fg = '#1e1b4b') {
-  return `<rect x="20" y="${y}" width="${w - 40}" height="32" rx="10" fill="${bg}"/><text x="${w / 2}" y="${y + 21}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${fg}">${vis220Esc(text)}</text>`;
+  const t = String(text ?? '').replace(/\s+/g, ' ').trim();
+  const pillW = w - 40;
+  const singleFs = t.length > 96 ? 9.8 : t.length > 84 ? 10.6 : t.length > 72 ? 11.3 : 12;
+  const estSingle = t.length * singleFs * 0.62;
+  if (estSingle <= pillW - 22) {
+    return `<rect x="20" y="${y}" width="${pillW}" height="32" rx="10" fill="${bg}"/><text x="${w / 2}" y="${y + 20}" text-anchor="middle" font-size="${singleFs}" font-weight="800" fill="${fg}">${vis220Esc(t)}</text>`;
+  }
+  const lines = vis220WrapLines(t, Math.floor((pillW - 24) / (9.8 * 0.60)), 2);
+  const pillH = 34;
+  return `<rect x="20" y="${y}" width="${pillW}" height="${pillH}" rx="10" fill="${bg}"/><text x="${w / 2}" y="${y + 14}" text-anchor="middle" font-size="9.8" font-weight="800" fill="${fg}">${lines.map((ln, i) => `<tspan x="${w / 2}" dy="${i === 0 ? 0 : 12.5}">${vis220Esc(ln)}</tspan>`).join('')}</text>`;
 }
 
 // 1. Balok Rasio & Perbandingan
@@ -814,12 +858,22 @@ export function vis220BodyFlow(title, steps, footer = '') {
         c < perRow - 1 && i < n - 1
           ? `<text x="${x + bw + gap / 2}" y="${y + 42}" text-anchor="middle" font-size="16" font-weight="900" fill="#4338ca">→</text>`
           : '';
+      const fitFs = (txt, base, maxW) => {
+        const len = String(txt || '').length;
+        if (!len) return base;
+        const est = len * base * 0.60;
+        return est <= maxW ? base : Math.max(8.2, Number(((maxW / (len * 0.60))).toFixed(1)));
+      };
+      const maxTxtW = bw - 18;
+      const headFs = fitFs(s.head || '', 12, bw - 44);
+      const d1Fs = fitFs(s.detail || '', 11, maxTxtW);
+      const d2Fs = fitFs(s.detail2 || '', 10.2, maxTxtW);
       return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="12" fill="${s.bg || '#eef2ff'}" stroke="${s.accent || '#4338ca'}" stroke-width="2"/>
         <rect x="${x + 8}" y="${y + 8}" width="22" height="22" rx="11" fill="${s.accent || '#4338ca'}"/>
         <text x="${x + 19}" y="${y + 23}" text-anchor="middle" font-size="11.5" font-weight="900" fill="#ffffff">${i + 1}</text>
-        <text x="${x + 36}" y="${y + 23}" font-size="12" font-weight="900" fill="#1e1b4b">${vis220Esc(s.head)}</text>
-        <text x="${x + 10}" y="${y + 47}" font-size="11" font-weight="700" fill="#334155">${vis220Esc(s.detail || '')}</text>
-        <text x="${x + 10}" y="${y + 63}" font-size="10.5" font-weight="700" fill="#475569">${vis220Esc(s.detail2 || '')}</text>${next}`;
+        <text x="${x + 36}" y="${y + 23}" font-size="${headFs}" font-weight="900" fill="#1e1b4b">${vis220Esc(s.head)}</text>
+        <text x="${x + 10}" y="${y + 47}" font-size="${d1Fs}" font-weight="700" fill="#334155">${vis220Esc(s.detail || '')}</text>
+        <text x="${x + 10}" y="${y + 63}" font-size="${d2Fs}" font-weight="700" fill="#475569">${vis220Esc(s.detail2 || '')}</text>${next}`;
     })
     .join('');
   const h = 64 + rows * (bh + 18) + (footer ? 36 : 4);
@@ -1224,7 +1278,7 @@ export function vis220PunnettAtom(title, mode = 'punnett') {
   return vis220Wrap(640, 232, vis220Header(title) + body);
 }
 
-// 39. Kartu Konsep 2x2 / 3-Kolom Serbaguna
+// 39. Kartu Konsep 2x2 / 3-Kolom Serbaguna (auto-wrap & anti-potong)
 export function vis220ConceptCards(title, cards, footer = '') {
   // cards: [{ tag, head, sub, bg, accent }]
   const n = cards.length;
@@ -1233,22 +1287,78 @@ export function vis220ConceptCards(title, cards, footer = '') {
   const gap = 14;
   const pad = 20;
   const cw = Math.floor((640 - pad * 2 - gap * (cols - 1)) / cols);
-  const ch = n <= 3 ? 112 : 84;
-  const items = cards
-    .map((c, i) => {
+  const maxHeadChars = Math.max(18, Math.floor((cw - 24) / (12.2 * 0.64)));
+  const maxSubChars = Math.max(24, Math.floor((cw - 24) / (10.2 * 0.59)));
+  const maxSubLines = n <= 3 ? 4 : 3;
+  const parsed = cards.map((c) => {
+    const headLines = vis220WrapLines(c.head || '', maxHeadChars, 2);
+    const subLines = vis220WrapLines(c.sub || '', maxSubChars, maxSubLines);
+    const needH = 44 + headLines.length * 15 + subLines.length * 13.5 + 12;
+    return { c, headLines, subLines, needH };
+  });
+  const ch = Math.max(n <= 3 ? 114 : 96, ...parsed.map((p) => p.needH));
+  const items = parsed
+    .map(({ c, headLines, subLines }, i) => {
       const r = Math.floor(i / cols);
       const col = i % cols;
       const x = pad + col * (cw + gap);
       const y = 52 + r * (ch + 12);
+      const headY = y + 50;
+      const subY = headY + (headLines.length - 1) * 15 + 18;
+      const headSvg = `<text x="${x + 12}" y="${headY}" font-size="${headLines.length > 1 ? 11.5 : 12.4}" font-weight="900" fill="#1e1b4b">${headLines.map((ln, li) => `<tspan x="${x + 12}" dy="${li === 0 ? 0 : 14}">${vis220Esc(ln)}</tspan>`).join('')}</text>`;
+      const subSvg = subLines.length
+        ? `<text x="${x + 12}" y="${subY}" font-size="10.2" font-weight="700" fill="#334155">${subLines.map((ln, li) => `<tspan x="${x + 12}" dy="${li === 0 ? 0 : 13.2}">${vis220Esc(ln)}</tspan>`).join('')}</text>`
+        : '';
       return `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="12" fill="${c.bg || '#eef2ff'}" stroke="${c.accent || '#4338ca'}" stroke-width="2"/>
-        <rect x="${x + 10}" y="${y + 10}" width="${Math.min(cw - 20, 128)}" height="22" rx="8" fill="${c.accent || '#4338ca'}"/>
-        <text x="${x + 18}" y="${y + 25}" font-size="11" font-weight="900" fill="#ffffff">${vis220Esc(c.tag)}</text>
-        <text x="${x + 12}" y="${y + 52}" font-size="13" font-weight="900" fill="#1e1b4b">${vis220Esc(c.head)}</text>
-        <text x="${x + 12}" y="${y + 72}" font-size="11.5" font-weight="700" fill="#334155">${vis220Esc(c.sub || '')}</text>`;
+        <rect x="${x + 10}" y="${y + 10}" width="${Math.min(cw - 20, 146)}" height="22" rx="8" fill="${c.accent || '#4338ca'}"/>
+        <text x="${x + 18}" y="${y + 25}" font-size="10.5" font-weight="900" fill="#ffffff">${vis220Esc(vis220WrapLines(c.tag || '', 20, 1)[0] || '')}</text>
+        ${headSvg}${subSvg}`;
     })
     .join('');
-  const h = 58 + rows * (ch + 12) + (footer ? 38 : 6);
+  const h = 58 + rows * (ch + 12) + (footer ? 40 : 6);
   return vis220Wrap(640, h, vis220Header(title) + items + (footer ? vis220Footer(footer, h - 40) : ''));
+}
+
+// 40. Lima Lambang Perisai Pancasila (catatan: siluet resmi Garuda Pancasila gunakan aset terverifikasi UU No. 24/2009)
+export function vis220PancasilaShield(title = 'Lima Lambang Perisai Pancasila') {
+  const sila = [
+    { no: 'Sila 1', label: 'Bintang', sub: 'Ketuhanan YME', bg: '#1e1b4b', fg: '#fde047', sym: '<polygon points="0,-16 4.7,-5 16,-5 6.8,2.5 10.5,14 0,7 -10.5,14 -6.8,2.5 -16,-5 -4.7,-5" fill="#fde047"/>' },
+    { no: 'Sila 2', label: 'Rantai', sub: 'Kemanusiaan', bg: '#b91c1c', fg: '#fde047', sym: '<circle cx="-7" cy="0" r="8" fill="none" stroke="#fde047" stroke-width="3.5"/><rect x="0" y="-8" width="14" height="16" rx="3" fill="none" stroke="#fde047" stroke-width="3.5"/>' },
+    { no: 'Sila 3', label: 'Pohon Beringin', sub: 'Persatuan', bg: '#f8fafc', fg: '#15803d', sym: '<rect x="-4" y="2" width="8" height="14" fill="#78350f"/><circle cx="0" cy="-6" r="14" fill="#15803d"/>' },
+    { no: 'Sila 4', label: 'Kepala Banteng', sub: 'Musyawarah', bg: '#b91c1c', fg: '#f8fafc', sym: '<path d="M-15,-12 Q-8,-20 0,-10 Q8,-20 15,-12 L10,-4 L10,10 Q0,16 -10,10 L-10,-4 Z" fill="#1e293b" stroke="#f8fafc" stroke-width="1.8"/>' },
+    { no: 'Sila 5', label: 'Padi & Kapas', sub: 'Keadilan Sosial', bg: '#f8fafc', fg: '#166534', sym: '<path d="M-10,14 Q-12,-4 -4,-14" fill="none" stroke="#d97706" stroke-width="3.5"/><circle cx="6" cy="-8" r="5" fill="#e2e8f0" stroke="#166534" stroke-width="2"/><circle cx="10" cy="1" r="5" fill="#e2e8f0" stroke="#166534" stroke-width="2"/><circle cx="5" cy="9" r="5" fill="#e2e8f0" stroke="#166534" stroke-width="2"/>' },
+  ];
+  const cards = sila.map((s, i) => {
+    const x = 18 + i * 122;
+    return `<rect x="${x}" y="54" width="114" height="126" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="${x + 12}" y="64" width="90" height="58" rx="12" fill="${s.bg}"/>
+      <g transform="translate(${x + 57},93)">${s.sym}</g>
+      <text x="${x + 57}" y="139" text-anchor="middle" font-size="10.5" font-weight="900" fill="#4338ca">${s.no}</text>
+      <text x="${x + 57}" y="155" text-anchor="middle" font-size="11" font-weight="900" fill="#1e1b4b">${vis220Esc(s.label)}</text>
+      <text x="${x + 57}" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">${vis220Esc(s.sub)}</text>`;
+  }).join('');
+  return vis220Wrap(640, 234, vis220Header(title) + cards + vis220Footer('Bulu Garuda (UU No. 24/2009): 17 sayap · 8 ekor · 19 pangkal ekor · 45 leher = 17-08-1945', 190));
+}
+
+// 41. Arah Mata Angin (8 Penjuru)
+export function vis220CompassDirections(title = 'Delapan Arah Mata Angin') {
+  const cx = 190, cy = 132, r = 68;
+  const pts = [
+    ['U', 0, -1], ['TL', 0.707, -0.707], ['T', 1, 0], ['TG', 0.707, 0.707],
+    ['S', 0, 1], ['BD', -0.707, 0.707], ['B', -1, 0], ['BL', -0.707, -0.707],
+  ];
+  const labels = pts.map(([l, dx, dy]) => {
+    const main = l.length === 1;
+    return `<line x1="${cx}" y1="${cy}" x2="${(cx + dx * (r - 12)).toFixed(1)}" y2="${(cy + dy * (r - 12)).toFixed(1)}" stroke="${main ? '#1d4ed8' : '#94a3b8'}" stroke-width="${main ? 3 : 1.8}"/>
+      <text x="${(cx + dx * (r + 8)).toFixed(1)}" y="${(cy + dy * (r + 8) + 4).toFixed(1)}" text-anchor="middle" font-size="${main ? 12.5 : 10}" font-weight="900" fill="${main ? '#be123c' : '#334155'}">${l}</text>`;
+  }).join('');
+  const legend = `<rect x="330" y="66" width="286" height="128" rx="14" fill="#eef2ff" stroke="#c7d2fe" stroke-width="2"/>
+    <text x="348" y="92" font-size="12" font-weight="900" fill="#1e1b4b">U = Utara · T = Timur · S = Selatan · B = Barat</text>
+    <text x="348" y="116" font-size="11" font-weight="800" fill="#334155">TL = Timur Laut (antara U &amp; T)</text>
+    <text x="348" y="138" font-size="11" font-weight="800" fill="#334155">TG = Tenggara (antara T &amp; S)</text>
+    <text x="348" y="160" font-size="11" font-weight="800" fill="#334155">BD = Barat Daya (antara S &amp; B)</text>
+    <text x="348" y="182" font-size="11" font-weight="800" fill="#334155">BL = Barat Laut (antara B &amp; U)</text>`;
+  return vis220Wrap(640, 232, vis220Header(title) + `<circle cx="${cx}" cy="${cy}" r="${r - 6}" fill="#ffffff" stroke="#312e81" stroke-width="2.5"/>` + labels + `<circle cx="${cx}" cy="${cy}" r="6" fill="#be123c"/>` + legend);
 }
 
 function svgNumberLine(title, min = 0, max = 10, jumps = [], footer = '') {
@@ -1606,6 +1716,9 @@ export const MODUL_VISUALS_220 = {
   vis220CellCompare,
   vis220PunnettAtom,
   vis220ConceptCards,
+  vis220PancasilaShield,
+  vis220CompassDirections,
+  vis220WrapLines,
   // Adapter 35 helper svg* untuk modulPartA220.js
   svgNumberLine,
   svgRatioBars,

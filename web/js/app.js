@@ -366,10 +366,16 @@ function information(k) {
       'Nilai latihan dihitung dari jawaban pertama. Mencoba kembali membantu memahami soal. Hasil terbaik disimpan setelah latihan selesai. Untuk mulai lagi, buka Progres.',
     ],
   ];
+  const audioCreditHtml =
+    k === 'bantuan'
+      ? `<details class="guide"><summary>Kredit Audio Latar Nusantara${ico('chevron-down')}</summary><p><strong>SWARNALOKA</strong> oleh <strong>Donkgedank</strong> (<a href="https://youtu.be/qomPCnav_Zg" target="_blank" rel="noopener noreferrer">https://youtu.be/qomPCnav_Zg</a>). Audio latar dunia Nusantara (periksa izin pembuat sebelum distribusi publik luas di luar YouTube).</p></details>`
+      : k === 'syarat'
+        ? `<section><h2>Kredit Audio Latar Nusantara</h2><p><strong>SWARNALOKA</strong> oleh <strong>Donkgedank</strong> (<a href="https://youtu.be/qomPCnav_Zg" target="_blank" rel="noopener noreferrer">https://youtu.be/qomPCnav_Zg</a>). Audio latar dunia Nusantara (periksa izin pembuat sebelum distribusi publik luas di luar YouTube).</p></section>`
+        : '';
   page(
     title,
     desc,
-    `<div class="guideList">${k === 'bantuan' ? FAQ.map((f) => `<details class="guide"><summary>${f.t}${ico('chevron-down')}</summary><p>${f.j}</p></details>`).join('') : k === 'fitur' ? tips.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('') : ''}</div><div class="actions">${link('kelas', 'Pilih kelas')}${link('progres', 'Lihat progres', 'trophy', 'soft')}<a class="btn primary webOnly apkBtn" href="${esc(apkReleaseState201.href)}" rel="noopener noreferrer">${ico('download', 19)}Unduh APK Android · v${esc(apkReleaseState201.version)} · ${esc(apkReleaseState201.size)}</a></div>`,
+    `<div class="guideList">${k === 'bantuan' ? FAQ.map((f) => `<details class="guide"><summary>${f.t}${ico('chevron-down')}</summary><p>${f.j}</p></details>`).join('') + audioCreditHtml : k === 'fitur' ? tips.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('') : audioCreditHtml}</div><div class="actions">${link('kelas', 'Pilih kelas')}${link('progres', 'Lihat progres', 'trophy', 'soft')}<a class="btn primary webOnly apkBtn" href="${esc(apkReleaseState201.href)}" rel="noopener noreferrer">${ico('download', 19)}Unduh APK Android · v${esc(apkReleaseState201.version)} · ${esc(apkReleaseState201.size)}</a></div>`,
   );
 }
 function router() {

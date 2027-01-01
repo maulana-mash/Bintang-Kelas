@@ -96,6 +96,559 @@ function fallbackSvgForModul220(mod) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 198" role="presentation" style="font-family:Nunito,Fredoka,system-ui,sans-serif"><rect width="640" height="198" rx="14" fill="#fbfaff"/><text x="320" y="30" text-anchor="middle" font-size="15.5" font-weight="900" fill="#241e54">${escXml(mod.judul)}</text>${cards}</svg>`;
 }
 
+const POSTER_HERO_PRESETS_220 = {
+  cuciTangan: {
+    img: 'modul-cuci-tangan.webp',
+    badge: 'Poster 6 Langkah Koko',
+    title: 'Cuci Tangan Pakai Sabun yang Benar',
+    cols: 3,
+    alt: 'Poster komik 6 langkah cuci tangan pakai sabun bersama Koko',
+    caption: 'Lakukan 6 langkah selama ±20 detik sebelum makan, setelah bermain, dan selesai dari kamar mandi.',
+    panels: [
+      { title: 'Basahi Tangan', desc: 'Basahi kedua tangan dengan air bersih mengalir.' },
+      { title: 'Ambil Sabun', desc: 'Tuangkan sabun secukupnya ke telapak tangan.' },
+      { title: 'Gosok Telapak', desc: 'Gosok kedua telapak dan punggung tangan merata.' },
+      { title: 'Sela & Ibu Jari', desc: 'Gosok sela-sela jari, ibu jari, dan ujung kuku.' },
+      { title: 'Bilas Air Mengalir', desc: 'Bilas seluruh busa sabun sampai benar-benar bersih.' },
+      { title: 'Keringkan Handuk', desc: 'Keringkan tangan memakai handuk atau tisu bersih.' },
+    ],
+  },
+  limaS: {
+    img: 'modul-5s-salim.webp',
+    badge: 'Poster Budaya 5S',
+    title: 'Kebiasaan Santun: Senyum, Sapa, Salam, Sopan, Santun',
+    cols: 3,
+    alt: 'Poster komik 6 adegan budaya 5S dan salim bersama Koko',
+    caption: 'Membiasakan 5S membuat rumah, kelas, dan lingkungan sekitar terasa hangat serta saling menghormati.',
+    panels: [
+      { title: 'Salim ke Orang Tua', desc: 'Cium tangan ayah dan ibu saat pamit maupun pulang.' },
+      { title: 'Sapa Guru', desc: 'Ucapkan salam ramah saat bertemu guru di sekolah.' },
+      { title: 'Salam ke Teman', desc: 'Tersenyum dan menyapa teman dengan hangat.' },
+      { title: 'Antre Tertib', desc: 'Menunggu giliran dengan sabar tanpa mendorong.' },
+      { title: 'Bicara Sopan', desc: 'Gunakan nada lembut dan kata santun kepada semua.' },
+      { title: 'Berterima Kasih', desc: 'Ucapkan terima kasih setiap selesai dibantu.' },
+    ],
+  },
+  aturanSekolah: {
+    img: 'modul-aturan-sekolah.webp',
+    badge: 'Poster Disiplin',
+    title: 'Empat Kebiasaan Tertib di Rumah & Sekolah',
+    cols: 2,
+    alt: 'Poster komik 4 aturan tertib belajar di rumah dan sekolah bersama Koko',
+    caption: 'Disiplin kecil setiap hari membuat kegiatan belajar berjalan nyaman dan adil bagi semua.',
+    panels: [
+      { title: 'Rapikan Buku & Kamar', desc: 'Tata meja belajar dan perlengkapan sebelum pergi.' },
+      { title: 'Buang Sampah di Tempatnya', desc: 'Masukkan sampah ke tong agar ruang tetap bersih.' },
+      { title: 'Antre Masuk Kelas', desc: 'Berbaris rapi saat masuk kelas atau kegiatan bersama.' },
+      { title: 'Angkat Tangan Bertanya', desc: 'Tunggu dipersilakan guru sebelum berbicara.' },
+    ],
+  },
+  gotongRoyong: {
+    img: 'modul-gotong-royong.webp',
+    badge: 'Poster Kerja Sama',
+    title: 'Gotong Royong & Hidup Rukun Bersama',
+    cols: 2,
+    alt: 'Poster komik 4 adegan gotong royong dan saling membantu bersama Koko',
+    caption: 'Berat sama dipikul, ringan sama dijinjing — kerja sama mempercepat kebaikan bersama.',
+    panels: [
+      { title: 'Piket Kelas Bersama', desc: 'Membagi tugas menyapu dan merapikan kelas secara adil.' },
+      { title: 'Berbagi Pensil Warna', desc: 'Meminjamkan alat tulis dengan tulus kepada teman.' },
+      { title: 'Menolong Teman Jatuh', desc: 'Segera membantu teman yang sedang kesulitan.' },
+      { title: 'Menanam Pohon Bersama', desc: 'Kerja bakti merawat lingkungan hijau bersama warga.' },
+    ],
+  },
+  upacaraBendera: {
+    img: 'modul-upacara-bendera.webp',
+    layout: 'poster',
+    badge: 'Cinta Tanah Air',
+    title: 'Khidmat Menghormat Sang Merah Putih',
+    alt: 'Ilustrasi Koko dan tiga teman berdiri tegak memberi hormat kepada Bendera Merah Putih saat upacara',
+    caption: 'Berdiri tegak, hormat khidmat, dan menyanyikan Indonesia Raya menumbuhkan semangat persatuan bangsa.',
+  },
+  rambuAman: {
+    img: 'modul-rambu-aman.webp',
+    badge: 'Poster Keselamatan Jalan',
+    title: 'Empat Langkah Aman di Jalan & Mematuhi Rambu',
+    cols: 2,
+    alt: 'Poster komik 4 langkah keselamatan lalu lintas dan rambu jalan bersama Koko',
+    caption: 'Membaca rambu dan petunjuk arah dengan teliti menjaga keselamatan diri sendiri serta orang lain.',
+    panels: [
+      { title: 'Tunggu Lampu Merah', desc: 'Berhenti sabar di belakang garis saat lampu merah menyala.' },
+      { title: 'Menyeberang Hijau Didampingi', desc: 'Seberangi zebra cross saat aman bersama pendamping.' },
+      { title: 'Tengok Kanan–Kiri', desc: 'Pastikan jalan benar-benar lengang sebelum melangkah.' },
+      { title: 'Pakai Helm Bersepeda', desc: 'Lindungi kepala saat bersepeda atau dibonceng motor.' },
+    ],
+  },
+  greetingsEn: {
+    img: 'modul-greetings-en.webp',
+    badge: 'English Time Poster',
+    title: 'Greetings Around the Clock',
+    cols: 3,
+    alt: 'Poster komik 3 salam bahasa Inggris sesuai waktu pagi, siang, dan malam bersama Koko',
+    caption: 'Gunakan Good Evening untuk menyapa saat bertemu malam hari, dan Good Night saat pamit tidur.',
+    panels: [
+      { title: 'Good Morning! (Pagi)', desc: 'Sapaan hangat saat pagi hingga pukul 12.00 siang.' },
+      { title: 'Good Afternoon! (Siang/Sore)', desc: 'Sapaan mulai pukul 12.00 siang hingga sore hari.' },
+      { title: 'Good Night! (Malam)', desc: 'Ucapan pamit menjelang istirahat dan tidur malam.' },
+    ],
+  },
+  rawatIndra: {
+    img: 'modul-rawat-indra.webp',
+    badge: 'Poster Rawat Tubuh',
+    title: 'Empat Kebiasaan Merawat Pancaindra & Tubuh',
+    cols: 2,
+    alt: 'Poster komik 4 kebiasaan sehat merawat mata, telinga, gigi, dan istirahat bersama Koko',
+    caption: 'Catatan edukatif umum: kebiasaan harian sederhana membantu menjaga kesehatan indra dan kebugaran tubuh.',
+    panels: [
+      { title: 'Baca Cahaya Terang', desc: 'Jaga jarak baca dan penerangan agar mata tetap nyaman.' },
+      { title: 'Volume Musik Aman', desc: 'Dengarkan suara dengan volume sedang untuk melindungi telinga.' },
+      { title: 'Sikat Gigi Rutin', desc: 'Sikat gigi pagi dan malam menjaga kebersihan mulut serta lidah.' },
+      { title: 'Tidur Cukup', desc: 'Istirahat teratur membantu tubuh dan indra kembali segar.' },
+    ],
+  },
+  sampah3r: {
+    img: 'modul-sampah-3r.webp',
+    badge: 'Poster Pilah Sampah & 3R',
+    title: 'Pilah Sampah & Terapkan 3R di Sekitar Kita',
+    cols: 3,
+    alt: 'Poster komik 3 langkah pilah sampah organik, daur ulang, dan reuse bersama Koko',
+    caption: 'Kurangi sampah sejak awal (Reduce), pakai ulang (Reuse), dan pilah untuk daur ulang (Recycle).',
+    panels: [
+      { title: 'Organik → Tong Hijau', desc: 'Sisa buah, sayur, dan daun kering untuk pupuk kompos.' },
+      { title: 'Daur Ulang → Tong Kuning', desc: 'Botol plastik, kertas, dan kaleng bersih siap diolah ulang.' },
+      { title: 'Reuse → Pot Botol Bekas', desc: 'Memakai ulang wadah layak pakai menjadi pot atau tempat pensil.' },
+    ],
+  },
+  daurHidup: {
+    img: 'modul-daur-hidup.webp',
+    badge: 'Poster Daur Hidup',
+    title: 'Empat Tahap Metamorfosis Sempurna Kupu-Kupu',
+    cols: 2,
+    alt: 'Poster komik 4 tahap daur hidup kupu-kupu dari telur, ulat, kepompong, hingga kupu-kupu',
+    caption: 'Metamorfosis sempurna melewati tahap kepompong (pupa) sebelum berubah menjadi hewan dewasa.',
+    panels: [
+      { title: 'Telur', desc: 'Tahap awal daur hidup yang menempel aman di permukaan daun.' },
+      { title: 'Ulat / Larva', desc: 'Aktif makan daun muda untuk bertumbuh besar dengan cepat.' },
+      { title: 'Kepompong / Pupa', desc: 'Masa istirahat dan perubahan bentuk di dalam bungkus pelindung.' },
+      { title: 'Kupu-Kupu / Imago', desc: 'Kupu-kupu dewasa bersayap indah yang membantu penyerbukan bunga.' },
+    ],
+  },
+  antiBullying: {
+    img: 'modul-anti-bullying.webp',
+    badge: 'Poster Sahabat Rukun',
+    title: 'Saling Menghargai & Tolak Perundungan',
+    cols: 2,
+    alt: 'Poster komik 4 sikap ramah anti-perundungan dan persahabatan bersama Koko',
+    caption: 'Setiap teman itu istimewa — saling mendukung membuat sekolah aman dan ceria bagi semua.',
+    panels: [
+      { title: 'Hibur Teman Sedih', desc: 'Dengarkan dan tenangkan teman yang sedang murung.' },
+      { title: 'Ajak Teman Baru', desc: 'Rangkul semua teman bermain tanpa pilih-pilih.' },
+      { title: 'Minta Maaf & Salaman', desc: 'Berani mengakui kekeliruan dan segera berdamai.' },
+      { title: 'Tos Berteman', desc: 'Rayakan persahabatan yang rukun, aman, dan saling menghargai.' },
+    ],
+  },
+  budayaNusantara: {
+    img: 'modul-budaya-nusantara.webp',
+    badge: 'Poster Budaya Nusantara',
+    title: 'Empat Rumah Adat Khas Kepulauan Indonesia',
+    cols: 2,
+    alt: 'Poster komik 4 rumah adat Nusantara: Honai, Rumah Gadang, Tongkonan, dan Joglo bersama Koko',
+    caption: 'Bentuk atap rumah adat dirancang cerdas mengikuti iklim, alam, dan kearifan lokal daerahnya.',
+    panels: [
+      { title: 'Honai (Papua)', desc: 'Rumah bundar beratap jerami hangat khas pegunungan Papua.' },
+      { title: 'Rumah Gadang (Sumbar)', desc: 'Beratap gonjong melengkung runcing khas Minangkabau.' },
+      { title: 'Tongkonan (Toraja)', desc: 'Beratap lengkung menyerupai perahu khas Sulawesi Selatan.' },
+      { title: 'Joglo (Jawa)', desc: 'Beratap limasan bertingkat anggun khas Jawa Tengah & DIY.' },
+    ],
+  },
+  sainsEkosistem: {
+    img: 'modul-sains-ekosistem.webp',
+    layout: 'poster',
+    badge: 'Diorama Sains Koko',
+    title: 'Ekosistem Sawah, Tumbuhan Hijau & Tata Surya',
+    alt: 'Diorama sains menampilkan ekosistem sawah, bunga matahari berakar, dan susunan tata surya',
+    caption: 'Energi matahari menggerakkan fotosintesis tumbuhan, rantai makanan ekosistem, hingga keseimbangan alam.',
+  },
+};
+
+const DIRECT_HERO_BY_MODUL_ID_220 = {
+  // Garuda Pancasila Terpadu (UU No. 24 Tahun 2009)
+  'g1-ppkn-1-lambang-garuda': {
+    garudaAnnotated: true,
+    img: 'garuda-pancasila.webp',
+    title: 'Garuda Pancasila — Lambang Negara RI',
+  },
+  'ppkn-0a-lambang-garuda': {
+    garudaAnnotated: true,
+    img: 'garuda-pancasila.webp',
+    title: 'Infografis Terpadu Perisai & Bulu Garuda Pancasila',
+  },
+  'ppkn-4a-sejarah-pancasila': {
+    garudaAnnotated: true,
+    img: 'garuda-pancasila.webp',
+    title: 'Garuda Pancasila — Warisan Konstitusi 17 Agustus 1945',
+  },
+  // 13 Poster Komik 3D Chibi Koko Baru
+  'g1-ipas-1a-cuci-tangan': POSTER_HERO_PRESETS_220.cuciTangan,
+  'g1-ppkn-1-aturan-rumah': POSTER_HERO_PRESETS_220.limaS,
+  'g1-bindo-1-sapaan-santun': POSTER_HERO_PRESETS_220.limaS,
+  'ppkn-1b-jenis-norma': POSTER_HERO_PRESETS_220.limaS,
+  'g1-ppkn-2-aturan-sekolah': POSTER_HERO_PRESETS_220.aturanSekolah,
+  'ppkn-1a-hak-kewajiban': POSTER_HERO_PRESETS_220.aturanSekolah,
+  'g1-ppkn-2-rukun-kerjasama': POSTER_HERO_PRESETS_220.gotongRoyong,
+  'ppkn-3a-musyawarah-mufakat': POSTER_HERO_PRESETS_220.gotongRoyong,
+  'ppkn-0b-penerapan-sila': POSTER_HERO_PRESETS_220.upacaraBendera,
+  'ppkn-5b-bela-negara-nkri': POSTER_HERO_PRESETS_220.upacaraBendera,
+  'g1-ppkn-smp-sumpah-pemuda': POSTER_HERO_PRESETS_220.upacaraBendera,
+  'bing-4a-notices-messages': POSTER_HERO_PRESETS_220.rambuAman,
+  'g1-bindo-2-denah-petunjuk': POSTER_HERO_PRESETS_220.rambuAman,
+  'bing-4b-giving-directions': POSTER_HERO_PRESETS_220.rambuAman,
+  'g1-bing-1-greetings': POSTER_HERO_PRESETS_220.greetingsEn,
+  'bing-0a-daily-activities': POSTER_HERO_PRESETS_220.greetingsEn,
+  'g1-ipas-12-tubuh-indra': POSTER_HERO_PRESETS_220.rawatIndra,
+  'ipas-6b-bunyi-pendengaran': POSTER_HERO_PRESETS_220.rawatIndra,
+  'g1-ipas-smp-cahaya-optik': POSTER_HERO_PRESETS_220.rawatIndra,
+  'ppkn-3b-gotong-royong-lingkungan': POSTER_HERO_PRESETS_220.sampah3r,
+  'ipas-5b-pelestarian-alam': POSTER_HERO_PRESETS_220.sampah3r,
+  'g1-ipas-12-makhluk-lingkungan': POSTER_HERO_PRESETS_220.daurHidup,
+  'ipas-3c-perkembangbiakan-tumbuhan': POSTER_HERO_PRESETS_220.daurHidup,
+  'g1-ppkn-1-aku-istimewa': POSTER_HERO_PRESETS_220.antiBullying,
+  'ppkn-2a-bhinneka-toleransi': POSTER_HERO_PRESETS_220.antiBullying,
+  'g1-ppkn-smp-harmoni-global': POSTER_HERO_PRESETS_220.antiBullying,
+  'ppkn-2b-keragaman-nusantara': POSTER_HERO_PRESETS_220.budayaNusantara,
+  'ipas-7b-geografis-indonesia': POSTER_HERO_PRESETS_220.budayaNusantara,
+  'ipas-5a-ekosistem-rantai': POSTER_HERO_PRESETS_220.sainsEkosistem,
+  'ipas-3a-bagian-tumbuhan': POSTER_HERO_PRESETS_220.sainsEkosistem,
+  'ipas-3b-fotosintesis': POSTER_HERO_PRESETS_220.sainsEkosistem,
+};
+
+function makeBannerHero220(img, badge, title, caption, tone = 'violet') {
+  return {
+    layout: 'banner',
+    img,
+    badge,
+    title,
+    caption,
+    tone,
+    alt: title + ' — ' + badge,
+  };
+}
+
+function resolveTier1BannerHero220(mod) {
+  const id = String(mod.id || '');
+  const mapel = String(mod.mapel || '');
+
+  if (mapel === 'matematika') {
+    if (/bangun-datar|keliling|luas|sudut|bangun-ruang|tabung|skala|pythagoras|kesebangunan|transformasi/.test(id)) {
+      return makeBannerHero220(
+        'koko-arsitek.webp',
+        'Koko Arsitek · Geometri',
+        'Rancang & Ukur Bangun dengan Presisi',
+        'Bayangkan bentuk, ukuran, dan garis bantu sebelum memasukkan angka ke rumus.',
+        'sky',
+      );
+    }
+    if (/pecahan|desimal|persen|rasio/.test(id)) {
+      return makeBannerHero220(
+        'koko-koki.webp',
+        'Koko Koki · Takaran & Bagian',
+        'Pahami Bagian, Persen, dan Perbandingan',
+        'Seperti membagi resep kue, pastikan penyebut atau satuan sudah setara dulu.',
+        'amber',
+      );
+    }
+    if (/statistika|peluang|ratarata|fpb|kpk|pola/.test(id)) {
+      return makeBannerHero220(
+        'koko-detektif.webp',
+        'Koko Detektif · Pola & Data',
+        'Lacak Pola Bilangan dan Peluang Secara Runtut',
+        'Urutkan data atau daftar kemungkinannya dulu supaya tidak ada yang terlewat.',
+        'violet',
+      );
+    }
+    if (/aljabar|plsv|spldv|fungsi|kuadrat|bulat|kecepatan/.test(id)) {
+      return makeBannerHero220(
+        'koko-robotika.webp',
+        'Koko Robotika · Logika & Rumus',
+        'Pecahkan Variabel Langkah demi Langkah',
+        'Jaga keseimbangan ruas kiri dan kanan, lalu cek ulang jawaban ke soal awal.',
+        'violet',
+      );
+    }
+    if (/berhitung|konkret|jam-dasar|puluhan/.test(id)) {
+      return makeBannerHero220(
+        'lab210-play.webp',
+        'Taman Bermain Angka Koko',
+        'Belajar Berhitung dari Benda di Sekitar Kita',
+        'Kelompokkan benda per sepuluh atau per kelompok sama agar mudah dihitung.',
+        'emerald',
+      );
+    }
+    return makeBannerHero220(
+      'laboratorium-angka.webp',
+      'Laboratorium Angka Koko',
+      'Latih Hitungan Rapi dari Konsep Dasarnya',
+      'Tulis langkah bersusun atau satuan dengan lurus agar hasil selalu akurat.',
+      'sky',
+    );
+  }
+
+  if (mapel === 'ipas') {
+    if (/energi-tubuh|keseimbangan-energi/.test(id)) {
+      return makeBannerHero220(
+        'koko-dokter-lelah.webp',
+        'Koko Dokter · Energi Tubuh',
+        'Seimbangkan Asupan Kalori & Aktivitas Harian',
+        'Catatan edukatif umum: kenali kebutuhan energi tubuh agar tetap bugar saat belajar dan bermain.',
+        'rose',
+      );
+    }
+    if (/gizi|makanan-bergizi/.test(id)) {
+      return makeBannerHero220(
+        'lab210-food.webp',
+        'Meja Gizi Seimbang Koko',
+        'Kenali Isi Piringku & Zat Gizi Utama',
+        'Padukan makanan pokok, lauk-pauk, sayuran, buah, dan air putih secara seimbang.',
+        'amber',
+      );
+    }
+    if (/pencernaan|pernapasan|peredaran-darah/.test(id)) {
+      return makeBannerHero220(
+        'lab210-body.webp',
+        'Eksplorasi Tubuh Manusia',
+        'Ikuti Alur Kerja Organ di Dalam Tubuh',
+        'Amati urutan tiap organ beserta fungsinya secara runtut dari awal hingga akhir.',
+        'rose',
+      );
+    }
+    if (/sistem-organ|sel-jaringan/.test(id)) {
+      return makeBannerHero220(
+        'koko-dokter.webp',
+        'Koko Dokter · Biologi',
+        'Pahami Struktur Sel & Kerja Sama Sistem Organ',
+        'Dari sel mungil sampai jaringan dan organ, semuanya bekerja kompak menjaga tubuh.',
+        'emerald',
+      );
+    }
+    if (/tata-surya|gerhana|cahaya-sifat/.test(id)) {
+      return makeBannerHero220(
+        'koko-surya.webp',
+        'Koko Penjelajah Surya',
+        'Amati Planet, Gerhana, dan Jalur Cahaya',
+        'Perhatikan posisi Matahari, Bumi, dan Bulan untuk menebak fenomena langit.',
+        'amber',
+      );
+    }
+    if (/siklus-air/.test(id)) {
+      return makeBannerHero220(
+        'koko-laut.webp',
+        'Koko Penjelajah Laut & Cuaca',
+        'Ikuti Perjalanan Air dari Laut ke Awan dan Tanah',
+        'Air bumi terus berputar lewat penguapan, pengembunan, hujan, dan resapan tanah.',
+        'sky',
+      );
+    }
+    if (/wujud-zat|suhu-kalor|massa-jenis/.test(id)) {
+      return makeBannerHero220(
+        'koko-es.webp',
+        'Koko Kutub · Zat & Kalor',
+        'Bedakan Padat, Cair, Gas, dan Perpindahan Panas',
+        'Perhatikan apakah benda menyerap kalor atau melepas kalor saat berubah wujud.',
+        'sky',
+      );
+    }
+    if (/bioteknologi|pewarisan-mendel/.test(id)) {
+      return makeBannerHero220(
+        'koko-pertanian.webp',
+        'Koko Pertanian & Bioteknologi',
+        'Sains Hayati untuk Pangan & Pewarisan Sifat',
+        'Pelajari peran mikroorganisme baik serta pola persilangan sifat keturunan.',
+        'emerald',
+      );
+    }
+    if (/gaya|energi-perubahan|magnet|listrik|pesawat|newton|gelombang|atom/.test(id)) {
+      return makeBannerHero220(
+        'koko-robotika.webp',
+        'Koko Robotika · Fisika & Energi',
+        'Eksperimen Gaya, Listrik, dan Gelombang',
+        'Cek arah gaya, jenis rangkaian, serta satuan besaran sebelum menghitung.',
+        'violet',
+      );
+    }
+    return makeBannerHero220(
+      'laboratorium-sains.webp',
+      'Laboratorium Sains Koko',
+      'Amati Gejala Alam Secara Ilmiah & Kritis',
+      'Hubungkan sebab dan akibat dari percobaan nyata di lingkungan sekitar kita.',
+      'emerald',
+    );
+  }
+
+  if (mapel === 'bahasa-indonesia') {
+    if (/teks-prosedur/.test(id)) {
+      return makeBannerHero220(
+        'koko-koki.webp',
+        'Koko Koki · Langkah Urut',
+        'Susun Petunjuk Langkah dari Awal Sampai Selesai',
+        'Gunakan kalimat perintah jelas, konjungsi urutan, dan takaran yang pasti.',
+        'amber',
+      );
+    }
+    if (/ide-pokok|simpulan|fakta-opini|infografis/.test(id)) {
+      return makeBannerHero220(
+        'koko-detektif.webp',
+        'Koko Detektif Literasi',
+        'Saring Inti Bacaan, Fakta, dan Data Visual',
+        'Cari kalimat paling umum untuk ide pokok, dan cek angka serta sumber pada grafik.',
+        'violet',
+      );
+    }
+    if (/huruf-suku|baca-kata|cerita-gambar/.test(id)) {
+      return makeBannerHero220(
+        'lab210-play.webp',
+        'Pojok Baca Ceria Koko',
+        'Rangkai Bunyi, Suku Kata, dan Cerita Bergambar',
+        'Baca dengan suara sedang dan amati petunjuk gambar dari awal hingga akhir.',
+        'emerald',
+      );
+    }
+    if (/puisi|majas|unsur-cerita/.test(id)) {
+      return makeBannerHero220(
+        'koko-batik.webp',
+        'Koko Sastra Nusantara',
+        'Nikmati Keindahan Cerita, Rima Puisi, dan Majas',
+        'Perhatikan tokoh, latar, bunyi akhir baris, dan makna kias di dalam karya.',
+        'rose',
+      );
+    }
+    if (/formulir-surat/.test(id)) {
+      return makeBannerHero220(
+        'rumah-koko.webp',
+        'Meja Tulis Rumah Koko',
+        'Menulis Formulir, Surat Pribadi, dan Memo Rapi',
+        'Isi setiap kolom dengan data jujur, ejaan kapital benar, dan bagian surat lengkap.',
+        'sky',
+      );
+    }
+    return makeBannerHero220(
+      'laboratorium-kata.webp',
+      'Laboratorium Kata Koko',
+      'Tulis Bahasa Indonesia Efektif Sesuai EYD V',
+      'Cek ejaan baku KBBI, pemisahan kata depan "di", serta pola S–P–O–K.',
+      'violet',
+    );
+  }
+
+  if (mapel === 'bahasa-inggris') {
+    if (/food-drinks|procedure-text/.test(id)) {
+      return makeBannerHero220(
+        'koko-koki.webp',
+        'Chef Koko · Kitchen English',
+        'Vocabulary for Food, Drinks & Recipes',
+        'Gunakan some/any secara tepat dan Verb 1 polos pada setiap langkah resep.',
+        'amber',
+      );
+    }
+    if (/family-things|prepositions-place/.test(id)) {
+      return makeBannerHero220(
+        'rumah-koko.webp',
+        'Koko’s Cozy Home',
+        'Talk About Family, Home & Object Positions',
+        'Amati posisi benda di ruangan (in, on, under, next to, behind, between).',
+        'emerald',
+      );
+    }
+    if (/classroom-animals/.test(id)) {
+      return makeBannerHero220(
+        'koko-rimba.webp',
+        'Koko Explorer · Animals & Class',
+        'Count Objects & Animals with There Is / There Are',
+        'Gunakan There is untuk 1 benda/hewan dan There are untuk 2 atau lebih.',
+        'emerald',
+      );
+    }
+    if (/colors-numbers/.test(id)) {
+      return makeBannerHero220(
+        'lab210-play.webp',
+        'Koko Fun Colors & Numbers',
+        'Count 1–10 and Name Bright Colors',
+        'Ingat urutan bahasa Inggris: Number → Color → Object(s) seperti "three yellow balls".',
+        'amber',
+      );
+    }
+    if (/past-simple|recount|narrative/.test(id)) {
+      return makeBannerHero220(
+        'koko-prasejarah.webp',
+        'Koko Time Traveler · Past Stories',
+        'Retell Past Events & Tales with Verb 2',
+        'Cek kata penanda lampau (yesterday, last week, once upon a time) dan bentuk V2.',
+        'rose',
+      );
+    }
+    if (/numbers-days-time|future-plans|tenses/.test(id)) {
+      return makeBannerHero220(
+        'koko-surya.webp',
+        'Koko Clock & Timeline',
+        'Master Time, Schedule & English Tenses',
+        'Temukan time signal terlebih dahulu untuk menentukan pola verb yang tepat.',
+        'sky',
+      );
+    }
+    if (/descriptive|report/.test(id)) {
+      return makeBannerHero220(
+        'koko-detektif.webp',
+        'Koko Field Notes · Reading',
+        'Describe Objects & Scientific Facts Clearly',
+        'Bedakan Descriptive (1 objek khusus) dengan Report (fakta umum satu kategori).',
+        'violet',
+      );
+    }
+    if (/passive-voice|conjunction|comparison/.test(id)) {
+      return makeBannerHero220(
+        'koko-robotika.webp',
+        'Koko Grammar Lab',
+        'Build Accurate Sentences & Comparisons',
+        'Periksa pasangan subjek, kata bantu (be/will), dan bentuk kata kerja (V1/V3).',
+        'violet',
+      );
+    }
+    return makeBannerHero220(
+      'laboratorium-kata.webp',
+      'Koko English Corner',
+      'Speak & Read English with Confidence',
+      'Perhatikan konteks dialog, penerima–pengirim pesan, dan ungkapan sopan.',
+      'sky',
+    );
+  }
+
+  // Pendidikan Pancasila (modul yang belum memakai Garuda Terpadu / poster komik)
+  if (/uud-konstitusi|tata-urutan/.test(id)) {
+    return makeBannerHero220(
+      'koko-batik.webp',
+      'Koko Nusantara · Konstitusi RI',
+      'Pahami UUD NRI 1945 & Tata Urutan Hukum',
+      'Setiap peraturan di bawah UUD NRI Tahun 1945 harus selaras dan melindungi rakyat.',
+      'amber',
+    );
+  }
+  if (/kedaulatan-nkri/.test(id)) {
+    return makeBannerHero220(
+      'koko-nusantara.webp',
+      'Koko Penjelajah NKRI',
+      'Kedaulatan Rakyat, Lembaga Negara & Otonomi Daerah',
+      'Lembaga negara bekerja sejajar di bawah UUD 1945 dalam bingkai keutuhan NKRI.',
+      'emerald',
+    );
+  }
+  return makeBannerHero220(
+    'laboratorium-harmoni.webp',
+    'Laboratorium Harmoni Koko',
+    'Wujudkan Demokrasi, Toleransi & Nilai Pancasila',
+    'Terapkan asas LUBER JURDIL, musyawarah, dan sikap santun di sekolah maupun masyarakat.',
+    'violet',
+  );
+}
+
 function hydrateVisuals220(mapObj) {
   for (const mod of Object.values(mapObj)) {
     const hasSvg = (vis) => vis && typeof vis.svg === 'string' && vis.svg.includes('<svg') && vis.svg.includes('viewBox');
@@ -106,6 +659,16 @@ function hydrateVisuals220(mapObj) {
         caption: 'Ringkasan visual konsep utama ' + mod.judul + '.',
         alt: 'Diagram visual konsep ' + mod.judul,
       };
+    }
+    const existingHero = mod.visual && mod.visual.hero;
+    if (!existingHero) {
+      const hero = DIRECT_HERO_BY_MODUL_ID_220[mod.id] || resolveTier1BannerHero220(mod);
+      if (hero) {
+        mod.visual = {
+          ...mod.visual,
+          hero,
+        };
+      }
     }
   }
   return mapObj;

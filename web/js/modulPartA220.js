@@ -139,7 +139,8 @@ export const MODUL_PART_A_220 = {
         isi: [
           'Ketika jumlah benda melewati 10—seperti 8 + 5 atau 15 − 7—jari kedua tangan kita tidak cukup lagi jika dihitung satu per satu dari awal. Di sinilah strategi Jembatan 10 (Make Ten) bekerja seperti jalan pintas yang cerdas.',
           'Angka 10 sangat ramah: menambahkan 10 dengan angka satuan apa pun langsung terlihat hasilnya (10 + 3 = 13, 10 + 6 = 16). Jadi, saat menjumlahkan dua angka, cukup ambil sebagian kecil dari angka kedua untuk melengkapi angka pertama menjadi 10, lalu tambahkan sisanya.',
-          'Sebaliknya pada pengurangan, kita bisa melompat mundur ke angka 10 terlebih dahulu, lalu melompat mundur lagi sesuai sisa pengurangnya.'
+          'Sebaliknya pada pengurangan, kita bisa melompat mundur ke angka 10 terlebih dahulu, lalu melompat mundur lagi sesuai sisa pengurangnya.',
+          "Bayangkan kamu menyusun permen di kotak isi 10 lubang (ten-frame): saat ada 8 permen dan datang 5 permen lagi, cukup isi 2 lubang kosong agar kotak pertama penuh 10, lalu 3 permen sisanya diletakkan di luar sehingga langsung terbaca 13!"
         ],
         poin: [
           'Penjumlahan berarti menggabungkan dua kelompok sehingga jumlahnya bertambah.',
@@ -165,6 +166,15 @@ export const MODUL_PART_A_220 = {
           'Jurus Tambah Lewat 10: cari berapa kurangnya menuju 10, pecah angka kedua, jumlahkan ke 10, lalu tambah sisanya.',
           'Jurus Kurang Lewat 10: buang dulu angka satuannya agar jadi 10, lalu kurangi 10 dengan sisa pengurangnya.'
         ],
+        tabel: {
+          headers: ["Operasi Lewat 10", "Cara Memecah Angka", "Langkah ke 10", "Hasil Akhir"],
+          rows: [
+            ["8 + 5", "5 = 2 + 3", "(8 + 2) + 3 = 10 + 3", "13"],
+            ["9 + 7", "7 = 1 + 6", "(9 + 1) + 6 = 10 + 6", "16"],
+            ["14 − 6", "6 = 4 + 2", "(14 − 4) − 2 = 10 − 2", "8"],
+            ["17 − 9", "9 = 7 + 2", "(17 − 7) − 2 = 10 − 2", "8"],
+          ],
+        },
         rumus: [
           { label: 'Tambah Lewat 10', teks: '7 + 6 = (7 + 3) + 3 = 10 + 3 = 13' },
           { label: 'Kurang Lewat 10', teks: '15 − 8 = (15 − 5) − 3 = 10 − 3 = 7' },
@@ -233,7 +243,8 @@ export const MODUL_PART_A_220 = {
         isi: [
           'Coba lihat sekeliling kamarmu: roda sepeda, penggaris segitiga, saputangan, dan permukaan buku tulis semuanya memiliki bentuk permukaan datar yang disebut bangun datar.',
           'Cara paling jitu mengenali bangun datar bukan dari warnanya atau besar-kecilnya, melainkan dari dua ciri utama: berapa banyak garis tepinya (sisi) dan berapa banyak pojoknya (titik sudut).',
-          'Lingkaran istimewa karena hanya memiliki 1 sisi lengkung yang menyambung mulus tanpa pojok sama sekali. Segitiga selalu punya 3 sisi lurus dan 3 pojok, sedangkan segiempat punya 4 sisi lurus dan 4 pojok.'
+          'Lingkaran istimewa karena hanya memiliki 1 sisi lengkung yang menyambung mulus tanpa pojok sama sekali. Segitiga selalu punya 3 sisi lurus dan 3 pojok, sedangkan segiempat punya 4 sisi lurus dan 4 pojok.',
+          "Cobalah meraba tepi buku tulismu dengan jari: kamu melewati 4 sisi lurus dan 4 sudut siku-siku dengan dua sisi lebih panjang (persegi panjang), lalu bandingkan dengan tutup toples bulat yang mulus tanpa satu pojok pun (lingkaran)."
         ],
         poin: [
           'Lingkaran: 1 sisi lengkung, 0 titik sudut (contoh: uang koin, tutup gelas, roda).',
@@ -332,7 +343,8 @@ export const MODUL_PART_A_220 = {
         isi: [
           'Pola adalah susunan gambar, warna, gerakan, atau bilangan yang tertata rapi mengikuti aturan tertentu sehingga kita bisa menebak bagian berikutnya dengan pasti.',
           'Kamu sebenarnya melihat pola setiap hari: belang zebra (hitam–putih–hitam–putih), lampu lalu lintas, hingga susunan lantai keramik yang selang-seling. Pada pola gambar berulang, rahasianya adalah menemukan satu paket kecil yang terus diulang, disebut Inti Pola.',
-          'Pada pola bilangan dasar, kita memperhatikan loncatan antar angka yang berdekatan: apakah selalu bertambah tetap (misalnya loncat +2: 2, 4, 6, 8) atau berkurang tetap (misalnya mundur −2: 12, 10, 8, 6).'
+          'Pada pola bilangan dasar, kita memperhatikan loncatan antar angka yang berdekatan: apakah selalu bertambah tetap (misalnya loncat +2: 2, 4, 6, 8) atau berkurang tetap (misalnya mundur −2: 12, 10, 8, 6).',
+          "Sama seperti ketukan tepuk tangan \"prok–prok–tok, prok–prok–tok\" saat bernyanyi, pola selalu memiliki irama berulang yang bisa kita dengarkan atau tandai batas paketnya agar mudah ditebak."
         ],
         poin: [
           'Pola AB–AB: 2 benda bergantian (contoh: apel, jeruk, apel, jeruk).',
@@ -362,6 +374,16 @@ export const MODUL_PART_A_220 = {
           'Langkah 2: Tandai batas setiap Inti Pola dengan garis tegak (|) untuk pola gambar.',
           'Langkah 3: Hitung maju jika bilangan membesar, atau hitung mundur jika bilangan mengecil.'
         ],
+        tabel: {
+          headers: ["Jenis Pola Dasar", "Aturan Inti", "Contoh Deret", "Lanjutan"],
+          rows: [
+            ["Pola Gambar AB", "2 bentuk bergantian", "● ▲ ● ▲ ● ___", "▲"],
+            ["Pola Gambar AAB", "Bentuk pertama 2× lalu ganti", "■ ■ ● ■ ■ ● ■ ___", "■ (kedua)"],
+            ["Pola Loncat +2", "Selalu bertambah 2", "3, 5, 7, 9, ___", "11"],
+            ["Pola Loncat +5", "Selalu bertambah 5", "5, 10, 15, 20, ___", "25"],
+            ["Pola Mundur −3", "Selalu berkurang 3", "18, 15, 12, 9, ___", "6"],
+          ],
+        },
         rumus: [
           { label: 'Pola Gambar', teks: 'Beri huruf A, B, C → cari blok berulang (AB, ABC, AAB)' },
           { label: 'Pola Bilangan', teks: 'Loncatan = angka sesudah − angka sebelum' },
@@ -1129,7 +1151,8 @@ export const MODUL_PART_A_220 = {
         isi: [
           'Kata "persen" berasal dari bahasa Latin per centum yang artinya "per seratus". Ketika baterai ponselmu tertulis 75%, artinya jika kapasitas baterai penuh dibagi menjadi 100 kotak kecil, sebanyak 75 kotak masih terisi daya (75/100 = 3/4).',
           'Persen sangat populer di toko, laporan cuaca, dan rapor karena semua besaran langsung disamakan ke standar 100 sehingga sangat mudah dibandingkan sekilas—kita langsung tahu diskon 30% lebih besar daripada diskon 25%.',
-          'Pecahan biasa, desimal, dan persen adalah "tiga baju berbeda untuk orang yang sama". Kamu bisa berpindah di antara ketiganya kapan saja memakai aturan kali atau bagi 100.'
+          'Pecahan biasa, desimal, dan persen adalah "tiga baju berbeda untuk orang yang sama". Kamu bisa berpindah di antara ketiganya kapan saja memakai aturan kali atau bagi 100.',
+          "Bayangkan papan cokelat besar dipotong menjadi tepat 100 kotak kecil seragam: 25 kotak berarti 25% (seperempat papan), 50 kotak berarti 50% (separuh papan), dan 100 kotak berarti 100% (1 papan utuh)."
         ],
         poin: [
           'a% berarti a/100 (contoh: 40% = 40/100 = 2/5 = 0,4).',
@@ -1177,9 +1200,10 @@ export const MODUL_PART_A_220 = {
         contohAnalog: {
           tanya: 'Sebuah tas sekolah berharga Rp150.000 mendapat diskon 20%. Berapa rupiah harga tas yang harus dibayar setelah diskon?',
           langkah: [
-            'Hitung besar potongan (diskon) 20% dari Rp150.000: (20/100) × 150.000 = 20 × 1.500 = Rp30.000.',
-            'Kurangkan harga awal dengan potongan: Rp150.000 − Rp30.000 = Rp120.000.',
-            'Cek dengan cara cepat (100% − 20% = 80%): (80/100) × 150.000 = 80 × 1.500 = Rp120.000 (cocok!).'
+            "Hitung besar potongan diskon 20% dari harga awal Rp150.000: (20 ÷ 100) × 150.000 = 20 × 1.500 = Rp30.000.",
+            "Kurangkan harga awal dengan besar diskon: Rp150.000 − Rp30.000 = Rp120.000.",
+            "Verifikasi dengan cara cepat persentase bayar (100% − 20% = 80%): (80 ÷ 100) × 150.000 = Rp120.000.",
+            "Pastikan jawaban sesuai pertanyaan soal: yang ditanya adalah harga bayar setelah diskon, yaitu Rp120.000."
           ],
           hasil: 'Harga tas sekolah yang harus dibayar adalah Rp120.000.',
         },
@@ -1449,6 +1473,16 @@ export const MODUL_PART_A_220 = {
           'Pada pola selang-seling (larik ganda), pisahkan suku ganjil (ke-1, 3, 5) dan suku genap (ke-2, 4, 6) menjadi dua barisan terpisah.',
           'Pada barisan Fibonacci, suku berikutnya adalah jumlah tepat DUA suku sebelumnya.'
         ],
+        tabel: {
+          headers: ["Jenis Barisan", "Ciri Antar Suku", "Rumus / Pola", "Contoh"],
+          rows: [
+            ["Aritmetika", "Beda (selisih) tetap (+ / −)", "Uₙ = a + (n − 1) × b", "5, 8, 11, 14 (+3)"],
+            ["Geometri", "Rasio (pengali) tetap (× / ÷)", "Uₙ = a × rⁿ⁻¹", "3, 6, 12, 24 (×2)"],
+            ["Bertingkat", "Selisihnya membentuk pola baru", "Cek selisih tingkat 1 & 2", "2, 5, 10, 17 (+3,+5,+7)"],
+            ["Persegi & Segitiga", "Luas persegi / tumpukan bola", "n²  ·  n(n + 1) ÷ 2", "1, 4, 9, 16 · 1, 3, 6, 10"],
+            ["Fibonacci", "Jumlah 2 suku sebelumnya", "Uₙ = Uₙ₋₁ + Uₙ₋₂", "1, 1, 2, 3, 5, 8, 13"],
+          ],
+        },
         rumus: [
           { label: 'Suku ke-n Aritmetika', teks: 'Uₙ = a + (n − 1) × b' },
           { label: 'Pola Persegi & Segitiga', teks: 'Persegi: Uₙ = n²  ·  Segitiga: Uₙ = n × (n + 1) ÷ 2' },
@@ -1615,7 +1649,8 @@ export const MODUL_PART_A_220 = {
         isi: [
           'Kecepatan menyatakan seberapa jauh jarak yang ditempuh dalam setiap 1 satuan waktu. Jika sepeda motor melaju dengan kecepatan 60 km/jam, artinya dalam 1 jam ia menempuh 60 km, dalam 2 jam menempuh 120 km, dan dalam setengah jam menempuh 30 km.',
           'Konsep yang kembar persis dengan kecepatan adalah DEBIT air. Jika keran kamar mandi memiliki debit 15 liter/menit, artinya setiap 1 menit mengalir 15 liter air—sehingga dalam 4 menit bak terisi 60 liter air.',
-          'Kunci sukses semua soal kecepatan dan debit adalah MENYAMAKAN SATUAN terlebih dahulu! Jika jarak dalam km dan kecepatan dalam km/jam, maka waktu WAJIB dalam jam (jangan dibiarkan menit!).'
+          'Kunci sukses semua soal kecepatan dan debit adalah MENYAMAKAN SATUAN terlebih dahulu! Jika jarak dalam km dan kecepatan dalam km/jam, maka waktu WAJIB dalam jam (jangan dibiarkan menit!).',
+          "Amati jarum speedometer saat dibonceng orang tua: jika jarum menunjuk 40 km/jam secara stabil, bayangkan setiap 1 jam perjalanan kamu menempuh 40 km, dan dalam setengah jam kamu menempuh tepat 20 km."
         ],
         poin: [
           'Jarak (J) berada di puncak segitiga karena jarak didapat dari perkalian kecepatan × waktu.',
@@ -2218,6 +2253,16 @@ export const MODUL_PART_A_220 = {
           'Diketahui jumlah (A + B): nilai A = [rasio A ÷ (rasio A + rasio B)] × Jumlah.',
           'Diketahui selisih (B − A): nilai A = [rasio A ÷ (rasio B − rasio A)] × Selisih.'
         ],
+        tabel: {
+          headers: ["Jenis Soal Rasio", "Ciri & Rumus Utama", "Contoh Singkat"],
+          rows: [
+            ["Sederhanakan Rasio", "Samakan satuan dulu, lalu bagi FPB", "30 cm : 1,2 m = 30 : 120 = 1 : 4"],
+            ["Diketahui Jumlah (A + B)", "Nilai A = [a ÷ (a + b)] × Jumlah", "A:B = 3:5, jumlah 48 → A = 3/8 × 48 = 18"],
+            ["Diketahui Selisih (B − A)", "Nilai A = [a ÷ (b − a)] × Selisih", "A:B = 3:7, selisih 16 → A = 3/4 × 16 = 12"],
+            ["Perbandingan Senilai", "Naik ↔ Naik → x₁/y₁ = x₂/y₂", "4 L untuk 48 km → 7 L untuk 84 km"],
+            ["Perbandingan Berbalik Nilai", "Naik ↔ Turun → x₁ × y₁ = x₂ × y₂", "6 pekerja 12 hari → 9 pekerja 8 hari"],
+          ],
+        },
         rumus: [
           { label: 'Rasio Jumlah/Selisih', teks: 'Nilai Dicari = (Rasio Dicari ÷ Rasio Diketahui) × Nilai Diketahui' },
           { label: 'Senilai vs Berbalik', teks: 'Senilai: x₁/y₁ = x₂/y₂   ·   Berbalik Nilai: x₁ × y₁ = x₂ × y₂' },
@@ -2285,7 +2330,8 @@ export const MODUL_PART_A_220 = {
         isi: [
           'Tidak mungkin kita menggambar jalan tol sepanjang 50 km dengan ukuran asli di selembar buku tulis. Karena itu, pembuat peta dan arsitek mengecilkan seluruh ukuran secara seragam memakai SKALA.',
           'Skala 1 : 50.000 selalu dibaca dalam satuan SENTIMETER (cm): setiap 1 cm pada peta mewakili 50.000 cm pada keadaan sebenarnya. Karena 1 km = 100.000 cm, maka 50.000 cm sama dengan 0,5 km (500 meter).',
-          'Makin KECIL angka penyebut skalanya (misal 1 : 200 untuk denah rumah vs 1 : 2.000.000 untuk peta provinsi), gambar di kertas makin besar dan makin detail.'
+          'Makin KECIL angka penyebut skalanya (misal 1 : 200 untuk denah rumah vs 1 : 2.000.000 untuk peta provinsi), gambar di kertas makin besar dan makin detail.',
+          "Bayangkan maket rumah mini di pameran properti yang dibuat 100 kali lebih kecil daripada rumah aslinya: setiap 1 cm tembok maket mewakili 100 cm (1 meter) tembok nyata—itulah cara kerja skala 1 : 100 pada denah!"
         ],
         poin: [
           'Skala adalah perbandingan tanpa satuan antara Jarak Peta (JP) dan Jarak Sebenarnya (JS) setelah keduanya dijadikan cm.',
@@ -2313,6 +2359,15 @@ export const MODUL_PART_A_220 = {
           'Cara cepat JS (skala 1 : n): kalikan JP × n (cm), lalu ubah ke meter (÷ 100) atau kilometer (÷ 100.000).',
           'Cara cepat JP (skala 1 : n): ubah JS ke cm dulu, lalu bagi dengan n.'
         ],
+        tabel: {
+          headers: ["Contoh Skala", "Arti 1 cm di Gambar", "Setara di Dunia Nyata", "Penggunaan Umum"],
+          rows: [
+            ["1 : 100", "100 cm", "1 meter", "Denah ruang kelas & rumah tinggal"],
+            ["1 : 250", "250 cm", "2,5 meter", "Denah halaman & kebun sekolah"],
+            ["1 : 50.000", "50.000 cm", "500 m = 0,5 km", "Peta kecamatan / topografi"],
+            ["1 : 1.000.000", "1.000.000 cm", "10 km", "Peta provinsi / pulau"],
+          ],
+        },
         rumus: [
           { label: 'Tiga Rumus Skala', teks: 'S = JP : JS   ·   JP = JS_cm ÷ n   ·   JS_cm = JP × n' },
           { label: 'Luas Sebenarnya', teks: 'L_asli = p_asli × l_asli  (= L_denah × n²)' },
@@ -2475,7 +2530,8 @@ export const MODUL_PART_A_220 = {
         isi: [
           'Saat kamu melempar sebuah dadu bersisi enam, kamu tidak bisa menebak pasti angka berapa yang muncul, tetapi kamu tahu seluruh hasil yang mungkin terjadi: {1, 2, 3, 4, 5, 6}. Kumpulan semua kemungkinan hasil ini disebut RUANG SAMPEL (S), dan banyak anggotanya ditulis n(S) = 6.',
           'PELUANG TEORETIS suatu kejadian A adalah perbandingan antara banyak hasil yang diharapkan n(A) terhadap seluruh kemungkinan n(S). Misalnya, kejadian muncul mata dadu genap {2, 4, 6} memiliki n(A) = 3, sehingga P(genap) = 3/6 = 1/2.',
-          'Nilai peluang selalu berkisar dari 0 sampai 1: P = 0 berarti kejadian mustahil (misal muncul mata dadu 7 pada dadu normal), sedangkan P = 1 berarti kejadian pasti terjadi.'
+          'Nilai peluang selalu berkisar dari 0 sampai 1: P = 0 berarti kejadian mustahil (misal muncul mata dadu 7 pada dadu normal), sedangkan P = 1 berarti kejadian pasti terjadi.',
+          "Bayangkan roda undian berputar yang dibagi 8 juring sama besar—3 juring berwarna hijau dan 5 juring biru. Tanpa perlu mencobanya, kita langsung tahu peluang berhenti di hijau adalah 3/8 (lebih kecil dari biru 5/8) karena proporsi juringnya lebih sedikit."
         ],
         poin: [
           'Ruang sampel 1 koin: n(S) = 2; 2 koin: 2 × 2 = 4; 3 koin: 2³ = 8.',
@@ -2661,7 +2717,8 @@ export const MODUL_PART_A_220 = {
         judul: 'Dua Wajah Pembagian: Bagi Rata & Pengurangan Berulang',
         isi: [
           'Jika perkalian menggabungkan beberapa kelompok sama banyak, maka pembagian melakukan kebalikannya: memecah satu kumpulan besar menjadi kelompok-kelompok yang adil sama banyak! Misalnya 12 biskuit dibagikan rata kepada 3 anak → tiap anak mendapat 4 biskuit (12 ÷ 3 = 4).',
-          'Kamu juga bisa melihat 12 ÷ 3 sebagai pengurangan berulang: dari 12 biskuit, ambil 3 terus-menerus sampai habis (12 − 3 − 3 − 3 − 3 = 0). Karena kita mengambil sebanyak 4 kali, maka 12 ÷ 3 = 4!'
+          'Kamu juga bisa melihat 12 ÷ 3 sebagai pengurangan berulang: dari 12 biskuit, ambil 3 terus-menerus sampai habis (12 − 3 − 3 − 3 − 3 = 0). Karena kita mengambil sebanyak 4 kali, maka 12 ÷ 3 = 4!',
+          "Bayangkan kamu membawa 12 potong kue lalu membaginya satu per satu secara adil ke 3 piring teman sampai habis. Setiap kali kamu menaruh 1 kue ke tiap piring, jumlah kue berkurang 3 (12 − 3 − 3 − 3 − 3 = 0). Karena terjadi 4 kali pengurangan penuh, tiap teman mendapat tepat 4 potong kue!"
         ],
         poin: [
           'Setiap kalimat perkalian melahirkan 2 kalimat pembagian: karena 4 × 6 = 24, maka 24 ÷ 4 = 6 dan 24 ÷ 6 = 4.',
@@ -2704,9 +2761,10 @@ export const MODUL_PART_A_220 = {
         contohAnalog: {
           tanya: 'Bu Guru mempunyai 36 penghapus yang dibagikan sama banyak kepada 9 siswa. Berapa penghapus yang diterima setiap siswa?',
           langkah: [
-            'Tuliskan kalimat pembagiannya: 36 ÷ 9 = …',
-            'Gunakan kebalikan perkalian: 9 × berapa = 36?',
-            'Karena 9 × 4 = 36, maka 36 ÷ 9 = 4.'
+            "Tuliskan kalimat pembagian dari cerita bagi rata: 36 ÷ 9 = …",
+            "Ubah ke pertanyaan perkalian balik yang mudah diingat: 9 × berapa = 36?",
+            "Dari tabel perkalian 9, diketahui 9 × 4 = 36 sehingga 36 ÷ 9 = 4.",
+            "Cek balik hasilnya: 4 penghapus × 9 siswa = 36 penghapus (pas tanpa sisa!)."
           ],
           hasil: 'Setiap siswa menerima 4 buah penghapus.',
         },
@@ -2719,7 +2777,8 @@ export const MODUL_PART_A_220 = {
         ],
         poin: [
           '12 ÷ 3 = 4, tetapi 3 ÷ 12 BUKAN 4! Bilangan yang dibagi (jumlah total) wajib berada di depan tanda ÷.',
-          '0 ÷ 5 = 0 (tidak punya permen dibagi ke 5 anak → tiap anak dapat 0), tetapi 5 ÷ 0 TIDAK TERDEFINISI (dilarang membagi dengan 0!).'
+          '0 ÷ 5 = 0 (tidak punya permen dibagi ke 5 anak → tiap anak dapat 0), tetapi 5 ÷ 0 TIDAK TERDEFINISI (dilarang membagi dengan 0!).',
+          "Pada pembagian bersisa (misalnya 14 ÷ 4 = 3 sisa 2), nilai sisa WAJIB lebih kecil daripada pembaginya (2 < 4)—jika sisa ≥ pembagi, berarti masih bisa dibagi lagi!"
         ],
       },
     ],
@@ -3897,7 +3956,104 @@ export const MODUL_PART_A_220 = {
     ],
   },
 
-  // B. IPAS & IPA (40 MODUL FOKUS)
+  // B. IPAS & IPA (41 MODUL FOKUS)
+  'g1-ipas-1a-cuci-tangan': {
+    id: 'g1-ipas-1a-cuci-tangan',
+    mapel: 'ipas',
+    kelas: [1, 2, 3],
+    judul: 'Cuci Tangan 6 Langkah Pakai Sabun Bersama Koko',
+    durasiMenit: 5,
+    keywords: ['cuci tangan', '6 langkah cuci tangan', 'sabun', 'kuman', 'hidup bersih', 'air mengalir', 'kebersihan diri', 'ctps'],
+    visual: {
+      svg: V220A.svgFlowSteps('Ringkasan 6 Langkah Cuci Tangan Pakai Sabun (CTPS)', [
+        { head: '1. Basahi', line1: 'Air mengalir', line2: 'Seluruh tangan', line3: 'Bersih awal' },
+        { head: '2. Sabuni', line1: 'Busa sabun', line2: 'Secukupnya', line3: 'Ratakan' },
+        { head: '3–4. Gosok', line1: 'Telapak & sela', line2: 'Punggung & jempol', line3: '≥ 20 detik' },
+        { head: '5–6. Bilas', line1: 'Air bersih', line2: 'Keringkan handuk', line3: 'Tangan higienis' },
+      ], 'Cuci tangan dengan sabun minimal 20 detik mampu membersihkan kuman yang menempel'),
+      caption: 'Ikuti urutan 6 langkah cuci tangan Koko memakai sabun dan air mengalir.',
+      alt: 'Diagram alur enam langkah cuci tangan pakai sabun dari membasahi tangan hingga mengeringkan dengan handuk bersih.',
+    },
+    sections: [
+      {
+        id: 'konsep',
+        judul: 'Mengapa Kita Harus Mencuci Tangan Pakai Sabun?',
+        isi: [
+          'Setiap hari tangan kita menyentuh banyak benda: meja kelas, gagang pintu, mainan, uang, bola, dan tanah di halaman. Di benda-benda tersebut dapat menempel kuman sangat kecil yang tidak terlihat oleh mata.',
+          'Jika kita langsung makan atau mengucek mata dengan tangan yang belum dicuci, kuman dapat masuk ke dalam tubuh dan membuat perut sakit atau badan demam.',
+          'Air saja belum cukup kuat melepas kotoran berminyak dan kuman. Sabun membantu mengangkat kuman seperti magnet lembut agar terbawa hanyut bersama air mengalir.'
+        ],
+        poin: [
+          'Gunakan air bersih yang mengalir dan sabun cair atau sabun batang yang bersih.',
+          'Lama menggosok seluruh bagian tangan sebaiknya minimal 20 detik (kira-kira selama menyanyikan lagu "Selamat Ulang Tahun" dua kali).',
+          'Keringkan tangan dengan handuk bersih atau tisu kering agar kuman baru tidak mudah menempel kembali.'
+        ],
+      },
+      {
+        id: 'rumus',
+        judul: 'Urutan 6 Langkah & Waktu Penting Mencuci Tangan',
+        isi: [
+          'Mengikuti 6 langkah berurutan membuat seluruh bagian tangan—bukan cuma telapak—benar-benar bersih dari kuman, termasuk sela-sela jari dan ibu jari yang sering terlupa.'
+        ],
+        poin: [
+          'Langkah 1–2: Basahi tangan dengan air mengalir, lalu ambil sabun secukupnya.',
+          'Langkah 3–4: Gosok telapak, punggung tangan, sela jari, dan kedua ibu jari ≥ 20 detik.',
+          'Langkah 5–6: Bilas busa sampai bersih, lalu keringkan dengan handuk atau tisu kering.'
+        ],
+        tabel: {
+          headers: ['Tahap / Waktu', 'Gerakan & Tujuan'],
+          rows: [
+            ['Langkah 1 & 2', 'Basahi tangan dengan air mengalir, lalu ambil sabun secukupnya hingga berbusa.'],
+            ['Langkah 3 & 4', 'Gosok kedua telapak, punggung tangan, sela jari, buku-buku jari, dan kedua ibu jari (≥ 20 detik).'],
+            ['Langkah 5 & 6', 'Bilas sampai seluruh busa sabun hilang, lalu keringkan memakai handuk bersih.'],
+            ['Sebelum makan', 'Mencegah kuman berpindah dari tangan langsung ke makanan dan mulut.'],
+            ['Sesudah dari toilet', 'Wajib selalu dilakukan untuk menjaga kesehatan diri dan keluarga.'],
+            ['Sesudah bermain / batuk', 'Membersihkan debu, tanah, serta kuman setelah bermain di luar atau memegang hewan.'],
+          ],
+        },
+      },
+      {
+        id: 'contoh',
+        judul: 'Kebiasaan Hebat Sebelum Makan Bekal',
+        isi: [
+          'Lihat bagaimana Koko membiasakan cuci tangan yang benar saat jam istirahat di sekolah:'
+        ],
+        poin: [
+          'Biasakan antre tertib di wastafel dan tidak bermain cipratan air bersama teman.',
+          'Matikan keran rapat-rapat setelah selesai membilas agar air bersih tetap hemat.'
+        ],
+        contohAnalog: {
+          tanya: 'Setelah selesai bermain lempar bola di lapangan, bel istirahat berbunyi. Koko ingin makan roti bekalnya. Apa urutan kebiasaan bersih yang tepat dilakukan Koko?',
+          langkah: [
+            'Berjalan menuju wastafel dan membuka keran air secukupnya (tidak membuang air).',
+            'Membasahi kedua tangan, menekan sabun hingga berbusa, lalu menggosok telapak, sela jari, punggung tangan, dan ibu jari selama ≥ 20 detik.',
+            'Membilas seluruh busa di bawah air mengalir sampai bersih, lalu mematikan keran dengan rapat.',
+            'Mengeringkan tangan dengan lap/handuk bersih, baru mengambil roti bekalnya untuk dimakan.'
+          ],
+          hasil: 'Tangan Koko bersih, bebas kuman, hemat air, dan roti bekal aman dimakan.',
+        },
+      },
+      {
+        id: 'hati-hati',
+        judul: 'Kebiasaan Salah yang Sering Terjadi',
+        isi: [
+          'Perhatikan hal-hal kecil berikut supaya cuci tanganmu benar-benar efektif:'
+        ],
+        poin: [
+          'Hanya mencelupkan tangan sebentar ke air tanpa sabun — kuman dan minyak belum hilang!',
+          'Melupakan sela-sela jari, punggung tangan, ujung kuku, dan ibu jari saat menggosok.',
+          'Mengeringkan tangan bersih di baju kotor atau lap yang sudah sangat basah dan jarang dicuci.',
+          'Membiarkan keran terus mengalir kencang saat sedang menyabuni tangan (memboroskan air bersih).'
+        ],
+      },
+    ],
+    ringkasCepat: [
+      'Air mengalir + sabun membantu mengangkat kuman yang tak terlihat mata.',
+      'Urutan 6 langkah: basahi → sabuni → gosok telapak → sela & ibu jari → bilas → keringkan.',
+      'Gosok tangan minimal 20 detik dan matikan keran saat menyabuni.',
+      'Waktu wajib: sebelum makan, sesudah dari toilet, sesudah bermain, dan sesudah batuk/bersin.'
+    ],
+  },
   'g1-ipas-12-tubuh-indra': {
     id: 'g1-ipas-12-tubuh-indra',
     mapel: 'ipas',
@@ -3923,7 +4079,8 @@ export const MODUL_PART_A_220 = {
         isi: [
           'Setiap pagi saat kamu bangun, bagaimana kamu tahu matahari sudah terbit, ibu sedang memasak nasi goreng, dan air mandi terasa hangat? Itu semua berkat lima alat pengenal hebat di tubuh kita yang disebut PANCAINDRA ("panca" berarti lima)!',
           'Mata melihat warna dan bentuk, telinga mendengar bunyi, hidung mencium bau, lidah mengecap rasa makanan, dan kulit meraba permukaan kasar–halus serta suhu panas–dingin.',
-          'Karena tubuh kita bekerja setiap hari, kita wajib menjaganya lewat kebiasaan hidup bersih: mencuci tangan pakai sabun sebelum makan, menggosok gigi dua kali sehari, mandi teratur, dan memotong kuku agar kuman tidak masuk ke tubuh.'
+          'Karena tubuh kita bekerja setiap hari, kita wajib menjaganya lewat kebiasaan hidup bersih: mencuci tangan pakai sabun sebelum makan, menggosok gigi dua kali sehari, mandi teratur, dan memotong kuku agar kuman tidak masuk ke tubuh.',
+          "Bayangkan pancaindra seperti lima jendela rumah yang menghubungkan otak kita dengan dunia luar: tanpa jendela-jendela ini, kita tidak tahu apakah sup masih terlalu panas, apakah jalan sedang ramai kendaraan, atau kapan bel sekolah berbunyi."
         ],
         poin: [
           'Mata adalah indra penglihatan; baca buku di tempat terang dengan jarak sekitar 30 cm.',
@@ -3969,9 +4126,10 @@ export const MODUL_PART_A_220 = {
         contohAnalog: {
           tanya: 'Ketika berada di ruang tamu dengan mata tertutup, Dika mencium aroma roti panggang dari dapur dan mendengar bunyi oven berdenting. Dua pancaindra apakah yang digunakan Dika?',
           langkah: [
-            'Perhatikan petunjuk pertama: "mencium aroma roti panggang" → mengenali bau adalah tugas HIDUNG (indra penciuman).',
-            'Perhatikan petunjuk kedua: "mendengar bunyi oven berdenting" → mengenali suara adalah tugas TELINGA (indra pendengaran).',
-            'Karena mata Dika tertutup, indra penglihatan tidak digunakan pada situasi itu.'
+            "Perhatikan petunjuk pertama: \"mencium aroma roti panggang\" → mengenali bau adalah tugas HIDUNG (indra penciuman).",
+            "Perhatikan petunjuk kedua: \"mendengar bunyi oven berdenting\" → menangkap suara adalah tugas TELINGA (indra pendengaran).",
+            "Periksa kondisi mata: karena mata Dika tertutup, indra penglihatan tidak digunakan pada momen tersebut.",
+            "Simpulkan kedua indra yang bekerja sama: hidung dan telinga."
           ],
           hasil: 'Dika menggunakan hidung (penciuman) dan telinga (pendengaran).',
         },
@@ -4112,7 +4270,8 @@ export const MODUL_PART_A_220 = {
         judul: 'Keluarga Besar Tata Surya & Dua Gerakan Penting Bumi',
         isi: [
           'Tata surya adalah keluarga besar benda langit dengan Matahari (bintang yang memancarkan cahaya sendiri) sebagai pusatnya, dikelilingi 8 planet yang tidak memancarkan cahaya sendiri. Urutannya dari yang paling dekat Matahari: Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, Neptunus.',
-          'Bumi kita melakukan DUA gerakan sekaligus tanpa pernah berhenti! Pertama, ROTASI (berputar pada porosnya seperti gasing selama ±24 jam) yang menyebabkan pergantian siang–malam dan perbedaan zona waktu. Kedua, REVOLUSI (mengelilingi Matahari selama 365¼ hari = 1 tahun) yang bersama kemiringan poros Bumi 23,5° menyebabkan pergantian musim dan rasi bintang!'
+          'Bumi kita melakukan DUA gerakan sekaligus tanpa pernah berhenti! Pertama, ROTASI (berputar pada porosnya seperti gasing selama ±24 jam) yang menyebabkan pergantian siang–malam dan perbedaan zona waktu. Kedua, REVOLUSI (mengelilingi Matahari selama 365¼ hari = 1 tahun) yang bersama kemiringan poros Bumi 23,5° menyebabkan pergantian musim dan rasi bintang!',
+          "Bayangkan gasing yang berputar cepat di tempat sambil meluncur mengelilingi lingkaran besar di lantai: putaran pada porosnya sendiri adalah ROTASI (menghasilkan siang-malam), sedangkan perjalanan mengelilingi Matahari adalah REVOLUSI (menghasilkan pergantian musim dan 1 tahun kalender)."
         ],
         poin: [
           'Planet Dalam (berbatu, kecil, padat): Merkurius, Venus, Bumi, Mars.',
@@ -4154,9 +4313,10 @@ export const MODUL_PART_A_220 = {
         contohAnalog: {
           tanya: 'Ketika di Surabaya (WIB) menunjukkan pukul 07.00 pagi, di Jayapura (WIT) sudah pukul 09.00 pagi. Gerakan Bumi manakah yang menyebabkan perbedaan waktu tersebut, dan mengapa Matahari seolah terbit di Timur?',
           langkah: [
-            'Perbedaan waktu antar wilayah di Bumi terjadi karena Bumi berputar pada porosnya (ROTASI Bumi selama 24 jam).',
-            'Bumi berotasi dari arah Barat ke Timur (360° ÷ 24 jam = 15° setiap 1 jam).',
-            'Karena wilayah Timur (Papua) lebih dulu menghadap Matahari, Matahari tampak terbit dari Timur dan waktu WIT lebih cepat 2 jam dari WIB.'
+            "Kenali ciri peristiwanya: perbedaan jam antara Surabaya (07.00 WIB) dan Jayapura (09.00 WIT) terjadi setiap hari dalam siklus 24 jam.",
+            "Siklus harian disebabkan oleh ROTASI Bumi pada porosnya selama 24 jam (360° ÷ 24 jam = 15° bujur per selisih 1 jam).",
+            "Bumi berotasi dari arah Barat ke Timur sehingga wilayah Timur (Papua) menghadap Matahari 2 jam lebih awal dibanding Jawa.",
+            "Akibat rotasi Barat → Timur pula, Matahari tampak seolah terbit di Timur dan tenggelam di Barat (gerak semu harian)."
           ],
           hasil: 'Disebabkan oleh Rotasi Bumi dari Barat ke Timur.',
         },
@@ -4169,7 +4329,8 @@ export const MODUL_PART_A_220 = {
         ],
         poin: [
           'Meski Merkurius paling dekat Matahari, planet TERPANAS adalah VENUS karena atmosfer karbon dioksidanya sangat tebal memerangkap panas!',
-          'Matahari TIDAK berputar mengelilingi Bumi! Pergerakan Matahari dari Timur ke Barat setiap hari hanyalah gerak semu harian akibat rotasi Bumi dari Barat ke Timur.'
+          'Matahari TIDAK berputar mengelilingi Bumi! Pergerakan Matahari dari Timur ke Barat setiap hari hanyalah gerak semu harian akibat rotasi Bumi dari Barat ke Timur.',
+          "Pergantian 4 musim di negara subtropis BUKAN karena Bumi mendekat atau menjauh dari Matahari, melainkan karena kemiringan poros Bumi 23,5° selama berevolusi!"
         ],
       },
     ],
@@ -4293,7 +4454,8 @@ export const MODUL_PART_A_220 = {
         judul: 'Tiga Tugas Besar Zat Gizi: Tenaga, Pembangun & Pengatur',
         isi: [
           'Tubuh kita seperti mobil sekaligus rumah yang terus tumbuh: ia butuh bahan bakar untuk bergerak (Zat Tenaga), batu bata untuk tumbuh tinggi dan memperbaiki luka (Zat Pembangun), serta pengawas agar semua mesin bekerja lancar dan kebal penyakit (Zat Pengatur).',
-          'Tidak ada satu jenis makanan pun yang memuat seluruh zat gizi lengkap seorang diri! Karena itulah pedoman "Isi Piringku" mengajak kita makan beraneka ragam: ⅓ piring makanan pokok (nasi/jagung/kentang), ⅓ piring sayuran, ⅙ piring lauk berprotein (ikan/telur/tempe/tahu), ⅙ piring buah-buahan, ditambah cukup air putih.'
+          'Tidak ada satu jenis makanan pun yang memuat seluruh zat gizi lengkap seorang diri! Karena itulah pedoman "Isi Piringku" mengajak kita makan beraneka ragam: ⅓ piring makanan pokok (nasi/jagung/kentang), ⅓ piring sayuran, ⅙ piring lauk berprotein (ikan/telur/tempe/tahu), ⅙ piring buah-buahan, ditambah cukup air putih.',
+          "Bayangkan tubuhmu seperti sebuah rumah yang sedang dibangun sekaligus dipakai beraktivitas setiap hari: kamu memerlukan bahan bakar (karbohidrat & lemak), batu bata pembangun dinding (protein), serta penjaga kesehatan (vitamin, mineral, serat, dan air putih)."
         ],
         poin: [
           'Karbohidrat & Lemak = Zat Tenaga (sumber energi utama untuk belajar dan bermain).',
@@ -4354,7 +4516,8 @@ export const MODUL_PART_A_220 = {
         ],
         poin: [
           'Terlalu banyak minuman manis kemasan dapat memicu kerusakan gigi dan kelebihan berat badan.',
-          'Membiasakan sarapan bergizi sebelum sekolah membantu otak lebih fokus dan tidak mudah mengantuk di kelas.'
+          'Membiasakan sarapan bergizi sebelum sekolah membantu otak lebih fokus dan tidak mudah mengantuk di kelas.',
+          "Minum air putih matang 6–8 gelas per hari tidak dapat digantikan oleh teh kemasan manis atau minuman bersoda, karena gula berlebih justru membuat tubuh cepat haus kembali."
         ],
       },
     ],
@@ -5466,7 +5629,8 @@ export const MODUL_PART_A_220 = {
         judul: 'Mengapa Pensil di Gelas Air Tampak Patah & Pelangi Berwarna-Warni?',
         isi: [
           'Kita dapat melihat benda karena cahaya dari sumber cahaya (Matahari/lampu) memantul dari benda lalu masuk ke mata kita. Cahaya merambat dalam garis lurus (itulah sebabnya terbentuk bayangan tajam saat benda gelap menghalangi cahaya) dan dapat menembus benda bening seperti kaca dan air jernih.',
-          'Saat cahaya berpindah dari dua medium berbeda kerapatan (misalnya dari udara ke air), kecepatannya berubah sehingga arahnya berbelok—peristiwa ini disebut PEMBIASAN (refraksi), yang membuat sendok dalam gelas bening tampak patah dan dasar kolam jernih tampak lebih dangkal! Sementara ketika cahaya putih melewati prisma atau tetes air hujan, ia terurai menjadi 7 spektrum warna pelangi (DISPERSI): Merah, Jingga, Kuning, Hijau, Biru, Nila, Ungu.'
+          'Saat cahaya berpindah dari dua medium berbeda kerapatan (misalnya dari udara ke air), kecepatannya berubah sehingga arahnya berbelok—peristiwa ini disebut PEMBIASAN (refraksi), yang membuat sendok dalam gelas bening tampak patah dan dasar kolam jernih tampak lebih dangkal! Sementara ketika cahaya putih melewati prisma atau tetes air hujan, ia terurai menjadi 7 spektrum warna pelangi (DISPERSI): Merah, Jingga, Kuning, Hijau, Biru, Nila, Ungu.',
+          "Bayangkan mobil yang melaju kencang di jalan aspal lalu satu rodanya masuk ke lumpur sehingga arahnya berbelok: persis seperti itulah cahaya saat berpindah dari udara ke air—kecepatannya berubah sehingga lintasannya dibelokkan (dibiaskan), membuat sedotan di gelas tampak patah!"
         ],
         poin: [
           'Pemantulan Teratur terjadi pada permukaan halus mengilap (cermin, air tenang) → menghasilkan bayangan jelas.',
@@ -5509,8 +5673,10 @@ export const MODUL_PART_A_220 = {
         contohAnalog: {
           tanya: 'Seorang anak melihat ikan koi di kolam jernih tampak berada lebih dekat ke permukaan air dibanding posisi aslinya, sementara temannya melihat bayangan wajahnya di kaca spion motor tampak lebih kecil. Sebutkan sifat cahaya dan jenis cermin pada kedua peristiwa tersebut!',
           langkah: [
-            'Ikan tampak lebih dangkal karena cahaya dari ikan dibelokkan saat berpindah dari air (rapat) ke udara (renggang) → sifat PEMBIASAN cahaya.',
-            'Kaca spion motor memantulkan bayangan yang selalu tegak dan diperkecil agar jangkauan pandang pengendara luas → sifat PEMANTULAN pada CERMIN CEMBUNG.'
+            "Analisis peristiwa pertama (ikan di kolam tampak lebih dekat): cahaya dari ikan melintasi dua medium berbeda kerapatan, yaitu dari AIR (lebih rapat) ke UDARA (lebih renggang).",
+            "Saat keluar ke udara, cahaya dibelokkan menjauhi garis normal → peristiwa ini adalah PEMBIASAN cahaya (refraksi).",
+            "Analisis peristiwa kedua (kaca spion motor): permukaan spion memantulkan cahaya kendaraan dari belakang dengan bayangan maya, tegak, dan diperkecil agar sudut pandang luas.",
+            "Sifat bayangan selalu maya, tegak, dan diperkecil merupakan ciri khas PEMANTULAN pada CERMIN CEMBUNG."
           ],
           hasil: 'Ikan tampak dangkal akibat pembiasan cahaya; kaca spion memanfaatkan pemantulan pada cermin cembung.',
         },
@@ -5523,7 +5689,8 @@ export const MODUL_PART_A_220 = {
         ],
         poin: [
           'PEMANTULAN = cahaya memantul balik (cermin, spion, periskop); PEMBIASAN = cahaya menembus dan berbelok pindah medium (pensil tampak patah, kolam tampak dangkal, lensa kacamata).',
-          'Kaca spion kendaraan adalah cermin CEMBUNG (permukaan melengkung keluar), bukan cekung!'
+          'Kaca spion kendaraan adalah cermin CEMBUNG (permukaan melengkung keluar), bukan cekung!',
+          "Pelangi muncul bukan karena satu sifat saja, melainkan gabungan PEMBIASAN, pemantulan di dalam tetesan hujan, dan PENGURAIAN (dispersi) cahaya putih menjadi 7 warna MeJiKuHiBiNiU!"
         ],
       },
     ],
@@ -6344,6 +6511,17 @@ export const MODUL_PART_A_220 = {
           'Pasangan satuan WAJIB cocok: gram (g) berpasangan dengan cm³ (mL) → g/cm³; kilogram (kg) berpasangan dengan m³ → kg/m³.',
           'Jika balok besi dipotong menjadi dua bagian sama besar, massa dan volumenya jadi setengah, tetapi MASSA JENIS-nya TETAP SAMA karena bahannya tidak berubah!'
         ],
+        tabel: {
+          headers: ["Jenis Zat", "Massa Jenis (g/cm³)", "Massa Jenis (kg/m³)", "Posisi dalam Air Murni"],
+          rows: [
+            ["Minyak goreng", "≈ 0,80", "800", "Terapung di atas air"],
+            ["Es batu", "0,92", "920", "Terapung (ρ_es < ρ_air)"],
+            ["Air murni", "1,00", "1.000", "Acuan (melayang jika ρ = 1)"],
+            ["Aluminium", "2,70", "2.700", "Tenggelam"],
+            ["Besi / Baja pejal", "7,90", "7.900", "Tenggelam (kecuali dibentuk berongga)"],
+            ["Emas murni", "19,30", "19.300", "Tenggelam sangat cepat"],
+          ],
+        },
         rumus: [
           { label: 'Rumus Massa Jenis', teks: 'ρ = m ÷ V   ·   m = ρ × V   ·   V = m ÷ ρ' },
           { label: 'Konversi Satuan', teks: '1 g/cm³ = 1.000 kg/m³   (misal: 2,7 g/cm³ = 2.700 kg/m³)' },
@@ -7287,7 +7465,8 @@ export const MODUL_PART_A_220 = {
         judul: 'Empat Ruang Jantung, Tiga Pembuluh Darah & Empat Komponen Darah',
         isi: [
           'Jantung manusia berukuran sekepalan tanganmu, namun mampu memompa ribuan liter darah setiap hari! Jantung terbagi menjadi 4 ruang bersekat rapat: 2 SERAMBI di atas (penerima darah masuk: Serambi Kanan & Serambi Kiri) dan 2 BILIK di bawah (pemompa darah keluar: Bilik Kanan & Bilik Kiri). Dinding BILIK KIRI adalah yang PALING TEBAL karena harus memompa darah bertekanan tinggi ke seluruh tubuh dari ujung kepala hingga kaki!',
-          'Darah beredar tertutup di dalam 3 jenis pembuluh: ARTERI (nadi, membawa darah KELUAR dari jantung, dinding tebal elastis, denyut terasa), VENA (balik, membawa darah MENUJU jantung, punya banyak katup), dan KAPILER (pembuluh mikro berdinding 1 sel tempat pertukaran O₂, CO₂, dan sari makanan).'
+          'Darah beredar tertutup di dalam 3 jenis pembuluh: ARTERI (nadi, membawa darah KELUAR dari jantung, dinding tebal elastis, denyut terasa), VENA (balik, membawa darah MENUJU jantung, punya banyak katup), dan KAPILER (pembuluh mikro berdinding 1 sel tempat pertukaran O₂, CO₂, dan sari makanan).',
+          "Bayangkan jantung seperti stasiun pompa bertingkat dengan dua rute terpisah: sisi kanan mengirim darah \"kosong oksigen\" ke stasiun isi ulang di paru-paru (peredaran kecil), lalu sisi kiri yang berotot jauh lebih tebal memompa darah \"penuh oksigen\" keliling seluruh kota tubuh (peredaran besar)."
         ],
         poin: [
           'Peredaran Darah KECIL (Pulmonalis): Bilik Kanan → Arteri Pulmonalis → Paru-paru → Vena Pulmonalis → Serambi Kiri.',
@@ -7332,9 +7511,10 @@ export const MODUL_PART_A_220 = {
         contohAnalog: {
           tanya: 'Setelah mengambil oksigen segar di alveolus paru-paru, pembuluh darah dan ruang jantung manakah yang pertama kali dilewati darah kaya O₂ tersebut sebelum dipompa keluar ke aorta?',
           langkah: [
-            'Darah kaya O₂ dari paru-paru mengalir menuju jantung melalui VENA PULMONALIS (satu-satunya vena yang membawa darah kaya O₂!).',
-            'Darah masuk pertama kali ke ruang SERAMBI KIRI (atrium kiri).',
-            'Dari serambi kiri, darah melewati katup mitral turun ke BILIK KIRI, lalu dipompa kuat keluar melalui AORTA ke seluruh tubuh.'
+            "Setelah mengikat oksigen di alveolus paru-paru, darah kaya O₂ keluar dari paru menuju jantung lewat VENA PULMONALIS (pengecualian: vena berkadar O₂ tinggi).",
+            "Darah kaya O₂ pertama kali masuk ke ruang atas kiri jantung, yaitu SERAMBI KIRI (atrium kiri).",
+            "Melewati katup bikuspid/mitral, darah turun ke ruang pompa terkuat, yaitu BILIK KIRI (ventrikel kiri).",
+            "Bilik kiri berkontraksi kuat mendorong darah keluar melalui pembuluh nadi terbesar AORTA menuju seluruh tubuh dan otak."
           ],
           hasil: 'Melewati vena pulmonalis → serambi kiri → bilik kiri → keluar lewat aorta.',
         },
@@ -7347,7 +7527,8 @@ export const MODUL_PART_A_220 = {
         ],
         poin: [
           'Definisi sejati: ARTERI = keluar dari jantung, VENA = menuju jantung! Ada 2 pengecualian wajib hafal: ARTERI PULMONALIS (keluar dari bilik kanan ke paru) justru membawa darah MISKIN O₂, sedangkan VENA PULMONALIS (dari paru ke serambi kiri) membawa darah KAYA O₂!',
-          'Catatan keselamatan: angka denyut/curah di simulasi adalah model tokoh rekaan untuk belajar fisiologi, bukan alat diagnosis medis pribadi.'
+          'Catatan keselamatan: angka denyut/curah di simulasi adalah model tokoh rekaan untuk belajar fisiologi, bukan alat diagnosis medis pribadi.',
+          "Pada gambar anatomi jantung di buku/layar, sisi KIRI gambar adalah bagian KANAN tubuh (serambi & bilik kanan), karena kita melihat dada seseorang yang berhadapan dengan kita!"
         ],
       },
     ],
@@ -7377,7 +7558,8 @@ export const MODUL_PART_A_220 = {
         judul: 'Apa Itu Kalori Makanan & Bagaimana Tubuh Membakarnya Menjadi Energi?',
         isi: [
           'Di belakang kemasan susu atau biskuit, kamu sering melihat tulisan "Energi Total: 150 kkal". Kilokalori (kkal) adalah satuan energi kimia yang tersimpan dalam zat makanan (karbohidrat ~4 kkal/g, protein ~4 kkal/g, lemak ~9 kkal/g). Di dalam mitokondria sel tubuh kita, glukosa bereaksi dengan oksigen lewat RESPIRASI SELULER menghasilkan energi siap pakai (ATP), air, dan CO₂!',
-          'Energi tubuh kita mengikuti prinsip NERACA ENERGI sederhana: ada Energi Masuk (dari makanan dan minuman) dan ada Energi Terpakai (untuk kerja organ dasar saat diam/BMR seperti jantung & otak + aktivitas fisik seperti berjalan, belajar, dan berolahraga). Bila energi terpakai jauh melebihi asupan, cadangan energi terkuras sehingga tubuh terasa lemas dan lelah.'
+          'Energi tubuh kita mengikuti prinsip NERACA ENERGI sederhana: ada Energi Masuk (dari makanan dan minuman) dan ada Energi Terpakai (untuk kerja organ dasar saat diam/BMR seperti jantung & otak + aktivitas fisik seperti berjalan, belajar, dan berolahraga). Bila energi terpakai jauh melebihi asupan, cadangan energi terkuras sehingga tubuh terasa lemas dan lelah.',
+          "Bayangkan tubuh kita seperti ponsel pintar: makanan bergizi adalah pengisi daya (energi masuk), sedangkan berjalan, berpikir di kelas, dan detak jantung adalah pemakaian baterai (energi terpakai). Jika baterai terus dipakai tanpa diisi ulang cukup, tubuh otomatis masuk \"mode hemat daya\" sehingga terasa lemas dan lelah."
         ],
         poin: [
           'BMR (Basal Metabolic Rate) adalah energi minimal yang tetap dipakai tubuh bahkan saat tidur (untuk detak jantung, bernapas, dan menjaga suhu tubuh ~37 °C).',
@@ -7420,9 +7602,10 @@ export const MODUL_PART_A_220 = {
         contohAnalog: {
           tanya: 'Dalam simulasi tokoh rekaan, Koko memperoleh energi masuk sebesar 250 kkal dari bekal makan lalu memakai 350 kkal saat latihan lari. Berapa kkal selisih energinya, bagaimana status neracanya, dan kira-kira berapa kilojoule (kJ) besar selisih tersebut?',
           langkah: [
-            'Bandingkan masuk (250 kkal) dan terpakai (350 kkal): energi terpakai lebih besar (defisit).',
-            'Hitung besar selisihnya: 350 − 250 = 100 kkal.',
-            'Ubah ke kilojoule: 100 × 4.184 ÷ 1.000 = 418,4 → dibulatkan ≈ 418 kJ.'
+            "Catat kedua nilai: energi masuk = 250 kkal dan energi terpakai = 350 kkal.",
+            "Bandingkan keduanya: karena 350 kkal > 250 kkal, status neraca adalah energi terpakai lebih besar (defisit sementara).",
+            "Hitung besar selisihnya: 350 − 250 = 100 kkal.",
+            "Konversikan ke kilojoule memakai 4.184 J/kkal: 100 × 4.184 ÷ 1.000 = 418,4 → dibulatkan ke bilangan bulat terdekat menjadi 418 kJ."
           ],
           hasil: 'Selisih energi 100 kkal (≈ 418 kJ) dengan status energi terpakai lebih besar.',
         },
@@ -7435,7 +7618,8 @@ export const MODUL_PART_A_220 = {
         ],
         poin: [
           'Anak usia SD dan SMP sedang berada dalam masa pertumbuhan aktif sehingga tetap membutuhkan kecukupan energi, protein, vitamin, dan mineral setiap hari.',
-          'Angka neraca energi di aplikasi adalah model edukatif untuk belajar konsep fisika-biologi, bukan rekomendasi diet medis.'
+          'Angka neraca energi di aplikasi adalah model edukatif untuk belajar konsep fisika-biologi, bukan rekomendasi diet medis.',
+          "Jangan tertukar 1 kalori kecil di fisika (4,184 Joule) dengan 1 kilokalori / kkal pada label makanan (1.000 kalori = 4.184 Joule ≈ 4,184 kJ)!"
         ],
       },
     ],
